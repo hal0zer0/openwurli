@@ -1767,4 +1767,43 @@ mod tests {
             println!("   {mv:8.1}  {:9.4}", thd_at(mv / 1000.0));
         }
     }
+
+    /// Every Speaker Character move lands exactly on its target: a move to 0 is a true bypass.
+    /// The engine feeds the speaker a 5 ms linear ramp, one value per sample. A deadband in the
+    /// speaker used to skip small changes, so a ramp could stop short of its target and stay
+    /// there, a move to 0 inside the "on" band, or a small target never reached. Every start
+    /// value on a 0.01 grid, to the endpoints, a target inside the old deadband and a mid
+    /// value, at three host rates.
+    #[test]
+    fn test_speaker_character_lands_exactly() {
+        /// 0 and 1 are the endpoints; 0.0017 sits inside the old 0.002 deadband of 0 and
+        /// above the speaker's bypass threshold; 0.5 is an ordinary mid setting.
+        const TARGETS: [f64; 4] = [0.0, 0.0017, 0.5, 1.0];
+        const GRID_STEPS: u32 = 100;
+        let mut block = [0.0f32; 1024];
+        for &sr in &[44_100.0f64, 48_000.0, 96_000.0] {
+            let mut e = WurliEngine::new(sr);
+            let mut stranded = Vec::new();
+            for step in 1..GRID_STEPS {
+                let start = f64::from(step) / f64::from(GRID_STEPS);
+                for &end in &TARGETS {
+                    e.set_speaker_character(start);
+                    e.render(&mut block);
+                    e.set_speaker_character(end);
+                    e.render(&mut block);
+                    if e.speaker.character() != end {
+                        stranded.push((start, end, e.speaker.character()));
+                    }
+                }
+            }
+            assert!(
+                stranded.is_empty(),
+                "{sr} Hz: {} of {} moves stopped short of their target, \
+                 e.g. (start, end, landed) = {:?}",
+                stranded.len(),
+                TARGETS.len() * (GRID_STEPS - 1) as usize,
+                &stranded[..stranded.len().min(4)]
+            );
+        }
+    }
 }

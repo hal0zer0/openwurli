@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Speaker Character now always lands on the value you set.** The speaker
+  skipped changes smaller than 0.002 along the 5 ms parameter ramp, so a move
+  could stop short of its target: 34 of 198 test moves to 0 or 1 did at
+  44.1 kHz. A move back to 0 could stop at ~0.0017, with the stage still
+  running (its filters and cone limiter) instead of bypassed. A small target
+  such as 0.0017 could never be reached. Every change now recomputes the speaker, so each ramp ends
+  exactly on its target. Sessions at fixed settings render byte-identically.
+
 ## [0.9.1] "RestlessHeart" - 2026-11-06
 
 A housekeeping release: the codebase is about 8,300 lines smaller, and the

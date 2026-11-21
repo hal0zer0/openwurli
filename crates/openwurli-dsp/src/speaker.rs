@@ -57,6 +57,10 @@ const LPF_BYPASS_HZ: f64 = 20000.0;
 /// Thermal compression time constant (seconds).
 const THERMAL_TAU: f64 = 5.0;
 
+/// Character below which `process` returns its input unchanged (a true bypass).
+/// Hand-set. A move to 0 lands exactly on 0 (see `set_character`).
+const BYPASS_BELOW: f64 = 0.001;
+
 pub struct Speaker {
     hpf: Biquad,
     lpf: Biquad,
@@ -88,12 +92,23 @@ impl Speaker {
     }
 
     /// Set speaker character: 0.0 = bypass (flat, linear), 1.0 = authentic.
+    ///
+    /// The engine calls this every sample along its 5 ms parameter ramp. Any
+    /// change recomputes the coefficients (filter state is kept), so a ramp
+    /// lands exactly on its target. A 0.002 deadband used to skip small
+    /// changes, which could leave a move to 0 inside the "on" band instead of
+    /// in bypass, or leave a small target unreached.
     pub fn set_character(&mut self, character: f64) {
         let c = character.clamp(0.0, 1.0);
-        if (c - self.character).abs() > 0.002 {
+        if c != self.character {
             self.character = c;
             self.update_coefficients();
         }
+    }
+
+    /// The character the stage is running at, 0.0..=1.0.
+    pub fn character(&self) -> f64 {
+        self.character
     }
 
     fn update_coefficients(&mut self) {
@@ -124,8 +139,9 @@ impl Speaker {
         // 2. Cone excursion limit (Xmax soft stop)
         //    Real speaker cones have physical excursion limits where the spider
         //    and surround stiffen rapidly. tanh models the soft mechanical stop.
-        //    Scaled by character: at 0.0 this is a pure passthrough.
-        let limited = if self.character < 0.001 {
+        //    NOT scaled by character: full strength whenever the stage is on
+        //    (character >= BYPASS_BELOW); off only in bypass.
+        let limited = if self.character < BYPASS_BELOW {
             shaped
         } else {
             shaped.tanh()
@@ -140,7 +156,11 @@ impl Speaker {
         //    state continuity but bypassed: the stage is a true passthrough.
         let filtered = self.hpf.process(limited * thermal_gain);
         let out = self.lpf.process(filtered);
-        if self.character < 0.001 { input } else { out }
+        if self.character < BYPASS_BELOW {
+            input
+        } else {
+            out
+        }
     }
 
     pub fn reset(&mut self) {
