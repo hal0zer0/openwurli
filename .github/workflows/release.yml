@@ -176,7 +176,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.RELEASE_TAG }}
-          sparse-checkout: CHANGELOG.md
+          sparse-checkout: |
+            CHANGELOG.md
+            .github/scripts/release-notes.sh
           sparse-checkout-cone-mode: false
 
       - uses: actions/download-artifact@v4
@@ -199,10 +201,16 @@ jobs:
           TITLE=$(grep "^## \[${VERSION}\]" CHANGELOG.md | sed 's/^## \[.*\] //' | sed 's/ - .*//')
           echo "title=${TAG} ${TITLE}" >> "$GITHUB_OUTPUT"
 
+      # The release notes ARE the CHANGELOG section (fails if it is missing).
+      # GitHub's generated "Full Changelog" link is appended after it.
+      - name: Extract release notes from CHANGELOG
+        run: bash .github/scripts/release-notes.sh "${{ env.RELEASE_TAG }}" > release-notes.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           name: ${{ steps.meta.outputs.title }}
           files: release/*
+          body_path: release-notes.md
           generate_release_notes: true
