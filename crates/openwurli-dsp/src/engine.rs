@@ -220,6 +220,11 @@ pub struct WurliEngine {
     pub(crate) drive_sumsq: f64,
     #[cfg(test)]
     pub(crate) drive_n: u64,
+    /// Test-only multiplier on the power amp's drive (1.0 = the circuit). It lets the
+    /// full-scale invariant push the amp past its rail, which no playable stimulus does
+    /// since the 0.9.0 levels. `cfg(test)`, so release builds carry nothing.
+    #[cfg(test)]
+    pub(crate) test_drive_scale: f64,
     tremolo: Tremolo,
     oversampler: Oversampler,
     power_amp: PowerAmp,
@@ -293,6 +298,8 @@ impl WurliEngine {
             drive_sumsq: 0.0,
             #[cfg(test)]
             drive_n: 0,
+            #[cfg(test)]
+            test_drive_scale: 1.0,
             tremolo: Tremolo::new(0.5, os_sr),
             oversampler: Oversampler::new(),
             // Power amp runs at the oversampled rate alongside the preamp so
@@ -838,6 +845,8 @@ impl WurliEngine {
                 let r11 = self.reed_bar_trim.next();
                 let drive_gain =
                     self.preamp.open_circuit_output_factor() * tables::volume_pot_gain(vol, r11);
+                #[cfg(test)]
+                let drive_gain = drive_gain * self.test_drive_scale;
                 self.c9_alpha =
                     Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
 
@@ -886,6 +895,8 @@ impl WurliEngine {
                 let r11 = self.reed_bar_trim.next();
                 let drive_gain =
                     self.preamp.open_circuit_output_factor() * tables::volume_pot_gain(vol, r11);
+                #[cfg(test)]
+                let drive_gain = drive_gain * self.test_drive_scale;
                 self.c9_alpha =
                     Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
                 self.c9_state += self.c9_alpha * (preamp_out * drive_gain - self.c9_state);
@@ -1125,14 +1136,49 @@ mod tests {
         assert!(e.volume.current < 1.0);
     }
 
+    /// Drive multipliers for the full-scale invariant (`test_drive_scale`). 1.0 is the
+    /// circuit, where the worst case (R-11 at 0, full volume and tremolo, worst-phase ff
+    /// chord) drives the amp to 53 % of its clip input (2026-11-21), short of the rail. The
+    /// overdriven runs put it about 2x and 8x past the rail, where the invariant bites.
+    const INVARIANT_DRIVE_SCALES: [f64; 3] = [1.0, 4.0, 16.0];
+
+    /// An overdriven run must bring the power amp this close to its rail, or the stimulus
+    /// has stopped reaching it and the invariant is not being exercised.
+    const RAIL_REACHED: f64 = 0.99;
+
+    /// f32 output rounding (2^-24 relative) with room to spare: the speaker and output
+    /// mapping may not raise the peak by more than this.
+    const DOWNSTREAM_ROUNDING: f64 = 1e-6;
+
+    /// What one sweep of the invariant measured, worst case over its settings.
+    struct InvariantPeaks {
+        /// Final output peak, and the settings that produced it.
+        output: f32,
+        output_at: String,
+        /// Peak after the power amp (and, at an oversampled rate, the decimator): the
+        /// speaker's input.
+        amp: f64,
+        /// Largest output peak / amp peak of any one run: what the speaker and the output
+        /// mapping add.
+        downstream_gain: f64,
+        downstream_at: String,
+    }
+
     /// Structural invariant (2026-09-23): with the mapping FULL_SCALE_VOLTS = the
     /// amp's rail, the output cannot exceed full scale at ANY setting — the rail
     /// tanh bounds the amp and nothing downstream has gain > 1. Sweep the
     /// settings that raise the drive or add downstream stages: trim at its
     /// hottest (0 Ω) and at default, full volume, tremolo off and full, speaker
     /// bypass and authentic, MLP corrections off and on; worst-phase ff chord.
-    fn worst_peak_across_settings(sr: f64) -> (f32, String) {
-        let mut worst = (0.0f32, String::new());
+    /// `drive_scale` multiplies the amp's drive (see `INVARIANT_DRIVE_SCALES`).
+    fn worst_peak_across_settings(sr: f64, drive_scale: f64) -> InvariantPeaks {
+        let mut worst = InvariantPeaks {
+            output: 0.0,
+            output_at: String::new(),
+            amp: 0.0,
+            downstream_gain: 0.0,
+            downstream_at: String::new(),
+        };
         for &trim in &[0.0f64, tables::R11_REED_BAR_VOLUME_DEFAULT] {
             for &trem in &[0.0f64, 1.0] {
                 for &spk in &[0.0f64, 1.0] {
@@ -1145,6 +1191,7 @@ mod tests {
                         e.set_speaker_character(spk);
                         e.set_mlp_enabled(mlp);
                         e.set_noise_enabled(false);
+                        e.test_drive_scale = drive_scale;
                         e.warm_up();
                         let mut buf = vec![0.0f32; 1024];
                         for _ in 0..6 {
@@ -1161,18 +1208,29 @@ mod tests {
                         for &n in &[48u8, 55, 60, 63, 67, 70] {
                             e.note_on(n, 1.0);
                         }
-                        let mut peak = 0.0f32;
+                        let (mut out_peak, mut amp_peak) = (0.0f32, 0.0f64);
                         let mut pos2 = 0;
                         while pos2 < sr as usize {
                             let len = 1024.min(sr as usize - pos2);
                             e.render(&mut buf[..len]);
-                            for &s in &buf[..len] {
-                                peak = peak.max(s.abs());
-                            }
+                            out_peak = buf[..len].iter().fold(out_peak, |m, &s| m.max(s.abs()));
+                            amp_peak = e.out_buf[..len]
+                                .iter()
+                                .fold(amp_peak, |m, &v| m.max(v.abs()));
                             pos2 += len;
                         }
-                        if peak > worst.0 {
-                            worst = (peak, format!("trim={trim} trem={trem} spk={spk} mlp={mlp}"));
+                        let at = format!(
+                            "drive x{drive_scale} trim={trim} trem={trem} spk={spk} mlp={mlp}"
+                        );
+                        if out_peak > worst.output {
+                            worst.output = out_peak;
+                            worst.output_at = at.clone();
+                        }
+                        worst.amp = worst.amp.max(amp_peak);
+                        let gain = out_peak as f64 / amp_peak;
+                        if gain > worst.downstream_gain {
+                            worst.downstream_gain = gain;
+                            worst.downstream_at = at;
                         }
                     }
                 }
@@ -1181,57 +1239,92 @@ mod tests {
         worst
     }
 
-    /// At 44.1 kHz the output passes the 2x decimator. Its response to a rail-clipped edge
-    /// overshoots the flat top (a bandlimited clipped waveform always does; a true-peak meter
-    /// shows the same), by more the richer the clipped waveform's upper harmonics. Measured:
-    /// 1.0089 (2026-09-23), 1.0200 with the overlap pickup law and the provisional reed swing
-    /// (2026-09-26) — while the same probe without the decimator reads exactly 1.0000
-    /// (`test_output_never_exceeds_full_scale_without_decimator`), so nothing else adds level.
-    ///
-    /// ⚠ Since the 0.9.0 levels this stimulus no longer reaches the rail: the worst case reads
-    /// 0.521 (trim 0, tremolo 1, 2026-11-21), and even a 16-note ff cluster peaks near 0.8.
-    /// The test still proves no stage adds level below the rail, but it no longer exercises
-    /// the clipped-edge overshoot it was written for. Restoring that needs a deliberately
-    /// overdriven stimulus and a re-check of the 1.025 margin.
-    #[test]
-    fn test_output_never_exceeds_full_scale_across_settings() {
-        let worst = worst_peak_across_settings(44_100.0);
+    /// The most the 2x decimator can output for an input bounded by 1: the L1 norm of its
+    /// impulse response at the oversampled rate (an input matching the response's signs
+    /// reaches it). An impulse on an even input sample reads the even taps, on an odd one
+    /// the odd taps.
+    fn decimator_l1_gain() -> f64 {
+        /// Output samples per phase; the IIR response is far below f64 resolution by then.
+        const RESPONSE_LEN: usize = 1 << 14;
+        let mut l1 = 0.0;
+        for phase in 0..2 {
+            let mut os = Oversampler::new();
+            let mut input = vec![0.0f64; 2 * RESPONSE_LEN];
+            input[phase] = 1.0;
+            let mut response = vec![0.0f64; RESPONSE_LEN];
+            os.downsample_2x(&input, &mut response);
+            l1 += response.iter().map(|h| h.abs()).sum::<f64>();
+        }
+        l1
+    }
+
+    /// Checks shared by both rates: the speaker and the output mapping never raise the peak,
+    /// and the overdriven runs reach the rail (else nothing here is being exercised).
+    fn assert_full_scale_invariant(sr: f64, amp_bound: f64) {
+        let mut overdriven_amp = 0.0f64;
+        for drive in INVARIANT_DRIVE_SCALES {
+            let w = worst_peak_across_settings(sr, drive);
+            println!(
+                "{sr} Hz drive x{drive}: output {:.4} ({}); amp {:.4} (bound {amp_bound:.4}); \
+                 downstream gain {:.7} ({})",
+                w.output, w.output_at, w.amp, w.downstream_gain, w.downstream_at
+            );
+            assert!(
+                w.downstream_gain <= 1.0 + DOWNSTREAM_ROUNDING,
+                "{sr} Hz: the speaker or the output mapping raised the peak by {:.7}x at {} — \
+                 a stage after the power amp adds level (tables::FULL_SCALE_VOLTS)",
+                w.downstream_gain,
+                w.downstream_at
+            );
+            assert!(
+                w.amp <= amp_bound,
+                "{sr} Hz: the power amp's output peaked at {:.4}, past its bound {amp_bound:.4}",
+                w.amp
+            );
+            if drive > 1.0 {
+                overdriven_amp = overdriven_amp.max(w.amp);
+            }
+        }
         assert!(
-            worst.0 <= 1.025,
-            "output exceeded full scale beyond the decimator margin: peak {:.4} at {} — a \
-             downstream stage adds level or the mapping no longer equals the rail \
-             (tables::FULL_SCALE_VOLTS)",
-            worst.0,
-            worst.1
-        );
-        println!(
-            "worst-case peak across settings: {:.4} at {}",
-            worst.0, worst.1
+            overdriven_amp >= RAIL_REACHED,
+            "{sr} Hz: the overdriven runs drove the amp only to {overdriven_amp:.4} of its rail, \
+             so this test is not exercising it"
         );
     }
 
-    /// The strict form of the invariant: at 96 kHz the engine does not oversample, so there is
-    /// no decimator overshoot and the output must not exceed the rail at all.
+    /// At 44.1 kHz the amp's output passes the 2x decimator, whose response to a rail-clipped
+    /// edge overshoots the flat top (a bandlimited clipped waveform always does; a true-peak
+    /// meter shows the same): 1.0177 at drive x4 and 1.0877 at x16 (2026-11-21), the harder
+    /// the clipping the closer to the Gibbs 9 %. Its bound is the decimator's own worst case,
+    /// `decimator_l1_gain` (2.81), a guarantee rather than a fitted margin; the decimator's
+    /// passband and stopband are tested in `oversampler.rs`. What this test holds sharp is
+    /// everything after it: the speaker and output mapping add no level.
+    #[test]
+    fn test_output_never_exceeds_full_scale_across_settings() {
+        assert_full_scale_invariant(44_100.0, decimator_l1_gain());
+    }
+
+    /// The strict form: at 96 kHz the engine does not oversample, so the amp's output is the
+    /// rail-bounded tanh itself and may not exceed full scale at all.
     #[test]
     fn test_output_never_exceeds_full_scale_without_decimator() {
-        let worst = worst_peak_across_settings(96_000.0);
-        assert!(
-            worst.0 <= 1.001,
-            "output exceeded full scale with no decimator in the path: peak {:.4} at {} — a \
-             stage adds level (tables::FULL_SCALE_VOLTS)",
-            worst.0,
-            worst.1
-        );
+        /// The rail, with room for f32 output rounding.
+        const RAIL_BOUND: f64 = 1.001;
+        assert_full_scale_invariant(96_000.0, RAIL_BOUND);
     }
 
     /// Where does a rail-clipped chord pick up its overshoot? Compare the
     /// post-amp buffer (after the decimator, before the speaker) with the
     /// final output, at 44.1 kHz (oversampled) and 88.2 kHz (no decimator).
+    /// The drive is overdriven to the invariant's hardest setting, since no
+    /// playable chord reaches the rail since the 0.9.0 levels.
     #[test]
     #[ignore = "diagnostic probe"]
     fn full_scale_overshoot_probe() {
+        let overdrive = INVARIANT_DRIVE_SCALES[INVARIANT_DRIVE_SCALES.len() - 1];
         for &sr in &[44_100.0f64, 88_200.0] {
             let mut e = WurliEngine::new(sr);
+            e.test_drive_scale = overdrive;
             e.ensure_buffer_capacity(1024);
             e.set_volume(1.0);
             e.set_reed_bar_trim(0.0);
