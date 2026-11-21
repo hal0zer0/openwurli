@@ -1187,6 +1187,12 @@ mod tests {
     /// 1.0089 (2026-09-23), 1.0200 with the overlap pickup law and the provisional reed swing
     /// (2026-09-26) — while the same probe without the decimator reads exactly 1.0000
     /// (`test_output_never_exceeds_full_scale_without_decimator`), so nothing else adds level.
+    ///
+    /// ⚠ Since the 0.9.0 levels this stimulus no longer reaches the rail: the worst case reads
+    /// 0.521 (trim 0, tremolo 1, 2026-11-21), and even a 16-note ff cluster peaks near 0.8.
+    /// The test still proves no stage adds level below the rail, but it no longer exercises
+    /// the clipped-edge overshoot it was written for. Restoring that needs a deliberately
+    /// overdriven stimulus and a re-check of the 1.025 margin.
     #[test]
     fn test_output_never_exceeds_full_scale_across_settings() {
         let worst = worst_peak_across_settings(44_100.0);
@@ -1785,87 +1791,89 @@ mod tests {
     /// Power-amp drive-headroom probe (Phase-2 closing measurement).
     ///
     /// Reports peak and RMS of the signal actually presented to the power amp
-    /// (`preamp_out * volume_pot_gain(vol)`, at vol 0.5 and 1.0) so it can be
-    /// compared against the amp's linearity envelope. Reference points:
+    /// (`preamp_out * volume_pot_gain(vol)`) so it can be compared against the
+    /// amp's linearity envelope, and the engine's output peak (dBFS at the rail
+    /// reference; the plugin adds `OUTPUT_ALIGNMENT_DB`). Reference points:
     ///   * behavioural amp closed-loop gain 68.93x, rails at 22 V
     ///     => hard rail clip at 22 / 68.93 = 319 mV input
     ///   * SPICE reference: THD crosses 1% near 295-300 mV input, razor cliff above
     ///
-    /// Since 2026-09-23 the drive follows the drawn volume network, so the
-    /// probe runs at the default pot position and at full.
+    /// Shipping settings (MLP off, speaker bypassed, full tremolo depth), at
+    /// the default and full pot positions, with R-11 at its factory default and
+    /// at 0 (its hottest).
     #[test]
     #[ignore = "diagnostic probe"]
     fn power_amp_drive_headroom_probe() {
+        /// The behavioural amp's input at the rail: 22 V / 68.93.
+        const CLIP_INPUT_V: f64 = 0.319;
+        /// Strike delays sampling the tremolo phase; 162 ms is the worst for the chord.
+        const DELAYS_MS: [usize; 5] = [0, 44, 89, 133, 162];
         let sr = 44_100.0;
-        for vol in [0.8f64, 1.0] {
-            println!("  --- pot position {vol} (R-11 at its default) ---");
-            let mk = || {
-                let mut e = WurliEngine::new(sr);
-                e.ensure_buffer_capacity(1024);
-                e.set_volume(vol);
-                e.set_tremolo_depth(1.0);
-                e.set_speaker_character(0.0);
-                e.set_mlp_enabled(true);
-                e.set_noise_enabled(false);
-                e.warm_up();
-                e
-            };
-            let run = |e: &mut WurliEngine, total: usize| {
-                let mut buf = vec![0.0f32; 1024];
-                let mut pos = 0;
-                while pos < total {
-                    let len = 1024.min(total - pos);
-                    e.render(&mut buf[..len]);
-                    pos += len;
-                }
-            };
-            println!("  stimulus            peak mV    RMS mV   % of 319 mV clip");
-            // (a) single ff notes across the register
-            for note in [36u8, 48, 60, 72, 84] {
-                let mut best = (0.0f64, 0.0f64);
-                for delay_ms in [0usize, 44, 89, 133, 162] {
-                    let mut e = mk();
-                    run(&mut e, (sr as usize) * delay_ms / 1000);
-                    e.drive_peak = 0.0;
-                    e.drive_sumsq = 0.0;
-                    e.drive_n = 0;
-                    e.note_on(note, 0.95);
-                    run(&mut e, sr as usize);
-                    let rms = (e.drive_sumsq / e.drive_n as f64).sqrt();
-                    if e.drive_peak > best.0 {
-                        best = (e.drive_peak, rms);
+        for r11 in [tables::R11_REED_BAR_VOLUME_DEFAULT, 0.0] {
+            for vol in [0.8f64, 1.0] {
+                println!("  --- pot position {vol}, R-11 {r11:.0} ohm ---");
+                let mk = || {
+                    let mut e = WurliEngine::new(sr);
+                    e.ensure_buffer_capacity(1024);
+                    e.set_volume(vol);
+                    e.set_reed_bar_trim(r11);
+                    e.set_tremolo_depth(1.0);
+                    e.set_speaker_character(0.0);
+                    e.set_mlp_enabled(false);
+                    e.set_noise_enabled(false);
+                    e.warm_up();
+                    e
+                };
+                // Render `total` samples; returns the output's sample peak.
+                let run = |e: &mut WurliEngine, total: usize| {
+                    let mut buf = vec![0.0f32; 1024];
+                    let mut pos = 0;
+                    let mut peak = 0.0f32;
+                    while pos < total {
+                        let len = 1024.min(total - pos);
+                        e.render(&mut buf[..len]);
+                        peak = buf[..len].iter().fold(peak, |m, &s| m.max(s.abs()));
+                        pos += len;
                     }
+                    peak
+                };
+                // Worst case over the strike delays: (drive peak, drive RMS, output peak).
+                let measure = |notes: &[u8]| {
+                    let mut best = (0.0f64, 0.0f64, 0.0f32);
+                    for delay_ms in DELAYS_MS {
+                        let mut e = mk();
+                        run(&mut e, (sr as usize) * delay_ms / 1000);
+                        e.drive_peak = 0.0;
+                        e.drive_sumsq = 0.0;
+                        e.drive_n = 0;
+                        for &n in notes {
+                            e.note_on(n, 0.95);
+                        }
+                        let out_peak = run(&mut e, sr as usize);
+                        let rms = (e.drive_sumsq / e.drive_n as f64).sqrt();
+                        if e.drive_peak > best.0 {
+                            best = (e.drive_peak, rms, out_peak);
+                        }
+                    }
+                    best
+                };
+                println!("  stimulus           peak mV    RMS mV   % of clip   out dBFS");
+                let row = |label: &str, (pk, rms, out): (f64, f64, f32)| {
+                    println!(
+                        "  {label:<17} {:8.1}  {:8.1}   {:7.1}%   {:7.1}",
+                        pk * 1000.0,
+                        rms * 1000.0,
+                        pk / CLIP_INPUT_V * 100.0,
+                        20.0 * (out as f64).log10()
+                    );
+                };
+                // (a) single ff notes across the register
+                for note in [36u8, 48, 60, 72, 84] {
+                    row(&format!("note {note:>3} ff"), measure(&[note]));
                 }
-                println!(
-                    "  note {note:>3} ff       {:8.1}  {:8.1}   {:6.1}%",
-                    best.0 * 1000.0,
-                    best.1 * 1000.0,
-                    best.0 / 0.319 * 100.0
-                );
+                // (b) worst-phase ff chord: the same stimulus as the peak invariant
+                row("chord ff worst-ph", measure(&[48, 55, 60, 63, 67, 70]));
             }
-            // (b) worst-phase ff chord — same stimulus as the peak invariant
-            let mut best = (0.0f64, 0.0f64);
-            for delay_ms in [0usize, 44, 89, 133, 162] {
-                let mut e = mk();
-                run(&mut e, (sr as usize) * delay_ms / 1000);
-                e.drive_peak = 0.0;
-                e.drive_sumsq = 0.0;
-                e.drive_n = 0;
-                for &n in &[48u8, 55, 60, 63, 67, 70] {
-                    e.note_on(n, 0.95);
-                }
-                run(&mut e, sr as usize);
-                let rms = (e.drive_sumsq / e.drive_n as f64).sqrt();
-                if e.drive_peak > best.0 {
-                    best = (e.drive_peak, rms);
-                }
-            }
-            println!(
-                "  chord ff worst-ph  {:8.1}  {:8.1}   {:6.1}%",
-                best.0 * 1000.0,
-                best.1 * 1000.0,
-                best.0 / 0.319 * 100.0
-            );
         }
     }
 

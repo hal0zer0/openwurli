@@ -26,7 +26,9 @@ use params::OpenWurliParams;
 /// −40..−43), more than many DAW faders can make up. +14 dB puts those
 /// peaks at −6..−10 dBFS. Like the real amp, there is no over-protection:
 /// the engine's worst case (six-note ff chord, worst tremolo phase, full
-/// volume and depth) lands ≈ +0.9 dBFS. Downstream gain is the user's.
+/// volume and depth) peaks at −13.0 dBFS at the rail reference, so ≈ +1.0 dBFS
+/// here (`power_amp_drive_headroom_probe`, 2026-11-21). Downstream gain is the
+/// user's.
 ///
 /// Anchor-dependent: these figures hold at the current reed-bar level anchor
 /// (`tables` target_db). If a bench reading raises it, full-volume chords

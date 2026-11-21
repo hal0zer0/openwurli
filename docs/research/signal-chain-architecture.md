@@ -747,27 +747,31 @@ This section traces signal levels through the entire chain. Note: the DkPreamp u
 ### Plugin Signal Levels (Current)
 
 The power amp is driven through the drawn volume network. Measured with the
-engine's drive-headroom probe (`power_amp_drive_headroom_probe`, 2026-09-23,
-R-11 (engine setting) at its 17.2K default): at the default pot position (0.80),
-single ff notes 37–70 mV peak at the amp input (11–22 % of the 319 mV clip
-knee) and a worst-phase ff chord 117 mV (37 %); at vol 1.0, 51–98 mV single
-(16–31 %) and 164 mV chord (51 %). The output mapping is `FULL_SCALE_VOLTS` =
-the amp's 22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +14 dB output alignment after the engine (0.9.0, see output-stage.md). *The figures below are 2026-09-23 engine-output measurements and predate the 0.9.0 pickup overlap law (ff 5–9 dB lower).*
+engine's drive-headroom probe (`power_amp_drive_headroom_probe`, 2026-11-21:
+MLP off, speaker bypassed, tremolo depth 1, worst strike phase, R-11 (engine
+setting) at its 17.2K default): at the default pot position (0.80), single ff
+notes 12–20 mV peak at the amp input (3.7–6.2 % of the 319 mV clip input) and
+a worst-phase ff chord 52 mV (16 %); at vol 1.0, 17–28 mV single (5.2–8.6 %)
+and 72 mV chord (23 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
+22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +14 dB
+output alignment after the engine (0.9.0, see output-stage.md). *Rows marked †
+are 2026-09-23 figures that predate the 0.9.0 pickup overlap law (ff 5–9 dB
+lower); the others are 2026-11-21.*
 
 | Point in Chain | Level | Notes |
 |---------------|-------|-------|
-| Single voice, mf | ~0.05-0.15 | After pickup |
-| 6-voice chord, ff | ~0.3-0.9 | Sum of voices |
-| After output_scale() | target_db=-35 dBFS | Into DkPreamp |
-| After preamp | ~50 mV RMS (C4 ff) | ≈14 dB closed-loop gain at the idle shunt |
-| After the volume network, vol 0.80 (default) | 7.6–8.3 mV RMS single ff, 17.5 mV RMS ff chord | 11–22 % / 37 % of the 319 mV clip knee |
-| After the volume network, vol 1.0 | 10.6–11.5 mV RMS single ff, 24 mV RMS ff chord | 16–31 % / 51 % of the knee (R-11 17.2K) |
-| After power amp | ~0.5 V RMS single ff at the default (69×) | Clean; crossover residual proportionally larger at low drive |
+| Single voice, mf † | ~0.05-0.15 | After pickup |
+| 6-voice chord, ff † | ~0.3-0.9 | Sum of voices |
+| After output_scale() † | target_db=-35 dBFS | Into DkPreamp |
+| After preamp † | ~50 mV RMS (C4 ff) | ≈14 dB closed-loop gain at the idle shunt |
+| After the volume network, vol 0.80 (default) | 3.3–5.0 mV RMS single ff, 10.0 mV RMS ff chord | peaks at 3.7–6.2 % / 16 % of the 319 mV clip input |
+| After the volume network, vol 1.0 | 4.5–7.0 mV RMS single ff, 13.9 mV RMS ff chord | peaks at 5.2–8.6 % / 23 % of the clip input (R-11 17.2K) |
+| After power amp † | ~0.5 V RMS single ff at the default (69×) | Clean; crossover residual proportionally larger at low drive |
 | After speaker | physics-level output | speaker character defaults to 0 (true passthrough) |
-| Output (22 V rail = 0 dBFS) | ≈ −18.8 dBFS peak single ff, −11.6 ff chord, at the defaults | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~9 dB more |
+| Output (22 V rail = 0 dBFS) | −24.1 to −28.6 dBFS peak single ff, −15.9 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
 
-Polyphonic headroom (measured 2026-09-23, six-note ff chord, speaker off):
-- −11.6 dBFS peak at the default pot position (0.80); −8.6 at full volume; −1.3 at full volume with R-11 at 0 Ω (the amp at its rail = full scale by construction)
+Polyphonic headroom (measured 2026-11-21, six-note ff chord, worst tremolo phase, speaker off):
+- −15.9 dBFS peak at the default pot position (0.80); −13.0 at full volume; −5.6 at full volume with R-11 at 0 Ω (53 % of the amp's clip input; before the 0.9.0 overlap law this setting reached the rail)
 
 ---
 

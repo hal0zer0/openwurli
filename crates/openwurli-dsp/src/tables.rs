@@ -754,9 +754,11 @@ pub const POST_SPEAKER_GAIN: f64 = crate::power_amp::HEADROOM_V / FULL_SCALE_VOL
 /// correspondence is functional, not topological (different amp, different
 /// preamp), and nothing printed says Wurlitzer kept the same sensitivity
 /// target on the A. Better grounded than mid-travel; not a measurement. The
-/// bench reading (list item 11) outranks it the moment it arrives. With R-11
-/// at 0 the amp reaches its clip knee on ff chords at full volume; at 17.2K
-/// it does not.
+/// bench reading (list item 11) outranks it the moment it arrives. At full
+/// volume a worst-phase ff six-note chord drives the amp to 23 % of its 319 mV
+/// clip input at 17.2K and 53 % at R-11 = 0, so neither setting clips
+/// (`power_amp_drive_headroom_probe`, 2026-11-21; the 0.9.0 pickup overlap law
+/// lowered ff levels, and before it R-11 = 0 did clip).
 pub const R11_REED_BAR_VOLUME_DEFAULT: f64 = 17_200.0;
 /// Full travel of R-11.
 pub const R11_REED_BAR_VOLUME_MAX: f64 = 25_000.0;
