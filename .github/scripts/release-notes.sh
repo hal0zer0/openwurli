@@ -3,9 +3,9 @@
 # heading (the release title carries the version and codename).
 #
 # The rule: a GitHub release's notes ARE its CHANGELOG section. The Release
-# workflow publishes this output as the release body, and GitHub appends its
-# "Full Changelog" compare link. A later correction to a released section is
-# re-published with the same output (gh release edit <tag> --notes-file ...).
+# workflow publishes this output as the release body when the release is
+# created, and GitHub appends its "Full Changelog" compare link. Published
+# releases are not edited afterwards.
 #
 # Usage: .github/scripts/release-notes.sh <tag> [changelog]
 #   tag        e.g. v0.9.1
