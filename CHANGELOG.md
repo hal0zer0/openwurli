@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
+  `render_with_key`). A read-only, tremolo-free copy of the output, for hosts
+  that build dynamics around the instrument (a compressor's detector, a
+  meter). While on, the engine runs a second copy of the shared chain with the
+  preamp held where the vibrato pot leaves it at depth 0, so the key is
+  exactly what the engine would play with tremolo depth 0: same notes, bark,
+  volume and speaker. Sample-aligned with the output; off by default and free
+  while off. On, it costs one more preamp and power-amp pass (about +40 % engine
+  CPU on a jazz piece). Tests prove the output unchanged and the key
+  bit-identical to a tremolo-off engine. The bench's `render-midi --key` writes
+  it to a WAV. The plugin does not use it.
+
 ### Fixed
 - **Speaker Character now always lands on the value you set.** The speaker
   skipped changes smaller than 0.002 along the 5 ms parameter ramp, so a move

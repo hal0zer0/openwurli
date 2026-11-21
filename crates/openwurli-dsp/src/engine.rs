@@ -18,7 +18,7 @@ use crate::power_amp::PowerAmp;
 use crate::preamp::PreampModel;
 use crate::speaker::Speaker;
 use crate::tables;
-use crate::tremolo::Tremolo;
+use crate::tremolo::{self, Tremolo};
 use crate::voice::Voice;
 
 const MAX_VOICES: usize = 64;
@@ -129,6 +129,49 @@ impl LinearSmoother {
     }
 }
 
+/// The key tap's own copy of the shared chain (see [`WurliEngine::set_key_tap`]):
+/// the preamp held at the vibrato-off shunt, the C-9 pole, the power amp, the
+/// decimator and the speaker. It hears the same reed sum, volume, trim and
+/// speaker setting as the main chain.
+struct KeyChain {
+    preamp: DkPreamp,
+    c9_state: f64,
+    oversampler: Oversampler,
+    power_amp: PowerAmp,
+    speaker: Speaker,
+}
+
+impl KeyChain {
+    fn new(sample_rate: f64, os_sample_rate: f64) -> Self {
+        let mut chain = Self {
+            preamp: DkPreamp::new(os_sample_rate),
+            c9_state: 0.0,
+            oversampler: Oversampler::new(),
+            power_amp: PowerAmp::new_at_sample_rate(os_sample_rate),
+            speaker: Speaker::new(sample_rate),
+        };
+        chain.rest();
+        chain
+    }
+
+    /// Back to rest: the preamp at its DC operating point with the vibrato
+    /// off, every other state cleared. Allocation-free; one DC solve.
+    fn rest(&mut self) {
+        // Set the shunt on both sides of the reset: the hand-written preamp's
+        // reset solves the DC point at the shunt it holds, while the melange
+        // adapter's restores its settled state at the netlist's nominal shunt
+        // (the main chain re-applies the tremolo's value at its next sample).
+        let shunt = tremolo::vibrato_off_shunt();
+        self.preamp.set_ldr_resistance(shunt);
+        self.preamp.reset();
+        self.preamp.set_ldr_resistance(shunt);
+        self.c9_state = 0.0;
+        self.oversampler.reset();
+        self.power_amp.reset();
+        self.speaker.reset();
+    }
+}
+
 /// Wurlitzer 200A synth engine — owns voices, signal chain, and all
 /// params except the host-facing parameter container.
 ///
@@ -182,11 +225,18 @@ pub struct WurliEngine {
     power_amp: PowerAmp,
     speaker: Speaker,
 
+    /// The key tap's chain and switch (see [`WurliEngine::set_key_tap`]).
+    key_chain: KeyChain,
+    key_tap: bool,
+
     // Pre-allocated scratch buffers
     voice_buf: Vec<f64>,
     sum_buf: Vec<f64>,
     up_buf: Vec<f64>,
     out_buf: Vec<f64>,
+    /// Key tap: oversampled power-amp output, then the decimated key.
+    key_up_buf: Vec<f64>,
+    key_buf: Vec<f64>,
 
     // Sample rates
     sample_rate: f64,
@@ -252,10 +302,14 @@ impl WurliEngine {
             // doesn't benefit from oversampling).
             power_amp: PowerAmp::new_at_sample_rate(os_sr),
             speaker: Speaker::new(sample_rate),
+            key_chain: KeyChain::new(sample_rate, os_sr),
+            key_tap: false,
             voice_buf: vec![0.0; MAX_BLOCK_SIZE],
             sum_buf: vec![0.0; MAX_BLOCK_SIZE],
             up_buf: vec![0.0; MAX_BLOCK_SIZE * 2],
             out_buf: vec![0.0; MAX_BLOCK_SIZE],
+            key_up_buf: vec![0.0; MAX_BLOCK_SIZE * 2],
+            key_buf: vec![0.0; MAX_BLOCK_SIZE],
             sample_rate,
             os_sample_rate: os_sr,
             oversample,
@@ -282,6 +336,7 @@ impl WurliEngine {
         self.oversampler.reset();
         self.power_amp.reset();
         self.speaker.reset();
+        self.key_chain.rest();
         self.age_counter = 0;
         self.sustain_held = false;
         // Snap smoothers so a ramp doesn't survive a transport reset.
@@ -321,6 +376,7 @@ impl WurliEngine {
         self.oversampler = Oversampler::new();
         self.power_amp = PowerAmp::new_at_sample_rate(self.os_sample_rate);
         self.speaker = Speaker::new(sr);
+        self.key_chain = KeyChain::new(sr, self.os_sample_rate);
         let ramp = ramp_samples_for_rate(sr);
         self.volume.set_ramp_samples(ramp);
         self.tremolo_depth.set_ramp_samples(ramp);
@@ -334,6 +390,8 @@ impl WurliEngine {
             self.sum_buf.resize(max_samples, 0.0);
             self.up_buf.resize(max_samples * 2, 0.0);
             self.out_buf.resize(max_samples, 0.0);
+            self.key_up_buf.resize(max_samples * 2, 0.0);
+            self.key_buf.resize(max_samples, 0.0);
         }
     }
 
@@ -597,6 +655,58 @@ impl WurliEngine {
 
     /// Render `out.len()` mono samples through the full chain.
     pub fn render(&mut self, out: &mut [f32]) {
+        self.render_inner(out, None);
+    }
+
+    /// Key tap: a read-only, tremolo-free copy of the output, for hosts that
+    /// build dynamics around the instrument (a compressor's detector, a meter).
+    ///
+    /// While on, the engine runs a second copy of the shared chain (preamp,
+    /// volume network, power amp, decimator, speaker) that hears the same reeds
+    /// and settings, with its preamp held at the shunt the vibrato pot leaves at
+    /// depth 0. The tremolo acts only inside the preamp, so the key is what this
+    /// engine would play with tremolo depth 0: the same notes, bark, volume,
+    /// trim and speaker, and no tremolo. At depth 0 it matches the output.
+    ///
+    /// Off by default and free while off. On costs one more preamp and
+    /// power-amp pass per sample. Turning it on starts the copy from rest (the
+    /// preamp at its DC operating point, everything else silent), so notes
+    /// already sounding enter it abruptly: turn it on before playing. It stays
+    /// in step through [`reset`](Self::reset), [`warm_up`](Self::warm_up) and
+    /// [`set_sample_rate`](Self::set_sample_rate). Allocation-free; turning it
+    /// on runs one DC solve.
+    pub fn set_key_tap(&mut self, on: bool) {
+        if on && !self.key_tap {
+            self.key_chain.rest();
+        }
+        self.key_tap = on;
+    }
+
+    /// Whether the key tap is running (see [`set_key_tap`](Self::set_key_tap)).
+    pub fn key_tap(&self) -> bool {
+        self.key_tap
+    }
+
+    /// Render `out` exactly as [`render`](Self::render) does, and the key tap
+    /// into `key` (see [`set_key_tap`](Self::set_key_tap)). The two are
+    /// sample-aligned: the key passes its own copy of the same decimator, so it
+    /// needs no delay compensation. With the tap off, `key` is zeroed.
+    ///
+    /// # Panics
+    /// If `key` and `out` differ in length.
+    pub fn render_with_key(&mut self, out: &mut [f32], key: &mut [f32]) {
+        assert_eq!(
+            key.len(),
+            out.len(),
+            "render_with_key: key and out must be the same length"
+        );
+        if !self.key_tap {
+            key.fill(0.0);
+        }
+        self.render_inner(out, Some(key));
+    }
+
+    fn render_inner(&mut self, out: &mut [f32], mut key: Option<&mut [f32]>) {
         let len = out.len();
         if len == 0 {
             return;
@@ -604,11 +714,27 @@ impl WurliEngine {
         self.ensure_buffer_capacity(len);
 
         // After this call, out_buf holds the post-power-amp signal at base rate
-        // (preamp + volume network + power amp ran inside the OS bus together).
+        // (preamp + volume network + power amp ran inside the OS bus together),
+        // and key_buf the key chain's, when the tap is on.
         self.render_voices_to_preamp_out(0, len);
 
         for (i, sample_slot) in out.iter_mut().enumerate() {
             let speaker_char = self.speaker_character.next();
+            if self.key_tap {
+                let chain = &mut self.key_chain;
+                chain.speaker.set_character(speaker_char);
+                let shaped = chain.speaker.process(self.key_buf[i]);
+                let sample = (shaped * tables::POST_SPEAKER_GAIN) as f32;
+                let sample = if sample.is_finite() {
+                    sample
+                } else {
+                    chain.rest();
+                    0.0f32
+                };
+                if let Some(key) = key.as_deref_mut() {
+                    key[i] = sample;
+                }
+            }
             self.speaker.set_character(speaker_char);
             let shaped = self.speaker.process(self.out_buf[i]);
             // User volume is the drawn pot between preamp and power amp and
@@ -717,6 +843,13 @@ impl WurliEngine {
 
                 for j in 0..2 {
                     let idx = i * 2 + j;
+                    if self.key_tap {
+                        // Key chain first: the main chain overwrites up_buf[idx].
+                        let chain = &mut self.key_chain;
+                        let key_pre = chain.preamp.process_sample(self.up_buf[idx]);
+                        chain.c9_state += self.c9_alpha * (key_pre * drive_gain - chain.c9_state);
+                        self.key_up_buf[idx] = chain.power_amp.process(chain.c9_state);
+                    }
                     let r_ldr = self.tremolo.process();
                     self.preamp.set_ldr_resistance(r_ldr);
                     let preamp_out = self.preamp.process_sample(self.up_buf[idx]);
@@ -736,6 +869,12 @@ impl WurliEngine {
                 &self.up_buf[..len * 2],
                 &mut self.out_buf[offset..offset + len],
             );
+            if self.key_tap {
+                self.key_chain.oversampler.downsample_2x(
+                    &self.key_up_buf[..len * 2],
+                    &mut self.key_buf[offset..offset + len],
+                );
+            }
         } else {
             for i in 0..len {
                 let depth = self.tremolo_depth.next();
@@ -758,6 +897,12 @@ impl WurliEngine {
                     self.drive_n += 1;
                 }
                 self.out_buf[offset + i] = self.power_amp.process(drive);
+                if self.key_tap {
+                    let chain = &mut self.key_chain;
+                    let key_pre = chain.preamp.process_sample(self.sum_buf[i]);
+                    chain.c9_state += self.c9_alpha * (key_pre * drive_gain - chain.c9_state);
+                    self.key_buf[offset + i] = chain.power_amp.process(chain.c9_state);
+                }
             }
         }
     }
@@ -1803,6 +1948,92 @@ mod tests {
                 stranded.len(),
                 TARGETS.len() * (GRID_STEPS - 1) as usize,
                 &stranded[..stranded.len().min(4)]
+            );
+        }
+    }
+
+    /// Settings shared by the key-tap tests: full volume, a speaker setting off both ends, and
+    /// a chord struck after the chain has settled.
+    const KEY_TEST_CHORD: [u8; 4] = [41, 53, 60, 64];
+    const KEY_TEST_BLOCK: usize = 256;
+    const KEY_TEST_SECONDS: f64 = 1.5;
+
+    fn key_test_engine(sr: f64, tremolo_depth: f64) -> WurliEngine {
+        let mut e = WurliEngine::new(sr);
+        e.set_volume(1.0);
+        e.set_speaker_character(0.3);
+        e.set_tremolo_depth(tremolo_depth);
+        e
+    }
+
+    /// Strike the chord and render `KEY_TEST_SECONDS`, returning (out, key) concatenated.
+    fn key_test_play(e: &mut WurliEngine) -> (Vec<f32>, Vec<f32>) {
+        for &n in &KEY_TEST_CHORD {
+            e.note_on(n, 0.9);
+        }
+        let total = (e.sample_rate * KEY_TEST_SECONDS) as usize;
+        let (mut out, mut key) = (Vec::with_capacity(total), Vec::with_capacity(total));
+        let mut o = [0.0f32; KEY_TEST_BLOCK];
+        let mut k = [0.0f32; KEY_TEST_BLOCK];
+        while out.len() < total {
+            e.render_with_key(&mut o, &mut k);
+            out.extend_from_slice(&o);
+            key.extend_from_slice(&k);
+        }
+        (out, key)
+    }
+
+    /// The tap is read-only: turning it on leaves the output bit-identical.
+    #[test]
+    fn test_key_tap_leaves_output_unchanged() {
+        for &sr in &[44_100.0f64, 96_000.0] {
+            let mut tapped = key_test_engine(sr, 1.0);
+            tapped.set_key_tap(true);
+            tapped.reset();
+            let mut plain = key_test_engine(sr, 1.0);
+            plain.reset();
+            let (out_tapped, _) = key_test_play(&mut tapped);
+            let (out_plain, key_plain) = key_test_play(&mut plain);
+            assert!(
+                out_tapped == out_plain,
+                "{sr} Hz: the key tap changed the output"
+            );
+            assert!(
+                key_plain.iter().all(|&s| s == 0.0),
+                "{sr} Hz: with the tap off, render_with_key must zero the key"
+            );
+        }
+    }
+
+    /// The key IS the output with tremolo depth 0: a tapped engine at full tremolo gives a
+    /// key bit-identical to the output of a second engine at depth 0, at an oversampled
+    /// rate and a native one. Both start from the same rest: the depth-0 engine renders a
+    /// block so its preamp holds the vibrato-off shunt, then both reset.
+    #[test]
+    fn test_key_is_the_output_with_tremolo_off() {
+        for &sr in &[44_100.0f64, 96_000.0] {
+            let mut tapped = key_test_engine(sr, 1.0);
+            tapped.set_key_tap(true);
+            let mut off = key_test_engine(sr, 0.0);
+            let mut block = [0.0f32; KEY_TEST_BLOCK];
+            off.render(&mut block);
+            tapped.reset();
+            off.reset();
+            let (out_tapped, key_tapped) = key_test_play(&mut tapped);
+            let (out_off, _) = key_test_play(&mut off);
+            assert!(
+                key_tapped == out_off,
+                "{sr} Hz: the key differs from the output at tremolo depth 0"
+            );
+            let peak = out_off.iter().fold(0.0f32, |m, &s| m.max(s.abs()));
+            let tremolo_diff = out_tapped
+                .iter()
+                .zip(&out_off)
+                .fold(0.0f32, |m, (a, b)| m.max((a - b).abs()));
+            assert!(
+                tremolo_diff > 0.01 * peak,
+                "{sr} Hz: full tremolo barely moved the output ({tremolo_diff} vs peak {peak}); \
+                 the comparison would not show a tremolo leak"
             );
         }
     }

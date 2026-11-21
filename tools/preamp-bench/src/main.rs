@@ -2016,6 +2016,8 @@ fn cmd_render_midi(args: &[String]) {
         eprintln!("  --mlp                Enable MLP corrections (default off, as shipped)");
         eprintln!("  --tail T             Extra seconds after last note (default 2.0)");
         eprintln!("  --track N            Only render track N (0-based, default: all)");
+        eprintln!("  --key FILE.wav       Also write the engine's key tap (the output with");
+        eprintln!("                       tremolo depth 0; WurliEngine::set_key_tap)");
         eprintln!();
         eprintln!("  NOTE: --no-poweramp is not available here — this command renders");
         eprintln!("  through the shipping engine, which has no power-amp bypass. Use");
@@ -2149,10 +2151,21 @@ fn cmd_render_midi(args: &[String]) {
     engine.set_mlp_enabled(mlp);
     engine.set_hammer_contact_scale(parse_flag(args, "--hammer-contact", 1.0));
     engine.set_damper_scale(parse_flag(args, "--damper-scale", 1.0));
+    let key_path = parse_flag_str(args, "--key", "");
+    engine.set_key_tap(!key_path.is_empty());
     engine.ensure_buffer_capacity(64);
     engine.warm_up();
 
     let mut output = vec![0.0f32; total_samples];
+    let mut key = vec![
+        0.0f32;
+        if key_path.is_empty() {
+            0
+        } else {
+            total_samples
+        }
+    ];
+    let render_start = std::time::Instant::now();
     let chunk_size = 64;
     let mut sample_pos: usize = 0;
     let mut event_idx = 0;
@@ -2174,9 +2187,17 @@ fn cmd_render_midi(args: &[String]) {
             event_idx += 1;
         }
 
-        engine.render(&mut output[sample_pos..chunk_end]);
+        if key.is_empty() {
+            engine.render(&mut output[sample_pos..chunk_end]);
+        } else {
+            engine.render_with_key(
+                &mut output[sample_pos..chunk_end],
+                &mut key[sample_pos..chunk_end],
+            );
+        }
         sample_pos = chunk_end;
     }
+    let render_secs = render_start.elapsed().as_secs_f64();
 
     let output_f64: Vec<f64> = output.iter().map(|&x| x as f64).collect();
     let peak = peak_abs(&output_f64);
@@ -2188,6 +2209,10 @@ fn cmd_render_midi(args: &[String]) {
     }
 
     write_wav_24bit(output_path, &output_f64, BASE_SR, 1.0);
+    if !key.is_empty() {
+        let key_f64: Vec<f64> = key.iter().map(|&x| x as f64).collect();
+        write_wav_24bit(key_path, &key_f64, BASE_SR, 1.0);
+    }
 
     println!("MIDI render complete");
     println!("  File:      {midi_path}");
@@ -2199,6 +2224,13 @@ fn cmd_render_midi(args: &[String]) {
     println!("  MLP:       {}", if mlp { "on" } else { "off (shipped)" });
     println!("  Peak:      {peak_dbfs:.1} dBFS");
     println!("  Output:    {output_path}");
+    if !key.is_empty() {
+        println!("  Key:       {key_path}");
+    }
+    println!(
+        "  Render:    {render_secs:.2} s wall ({:.1}x real time)",
+        total_duration / render_secs
+    );
 }
 
 fn to_dbfs(val: f64) -> f64 {

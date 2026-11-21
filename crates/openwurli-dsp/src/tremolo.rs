@@ -165,6 +165,35 @@ fn led_intensity(i_ma: f64) -> f64 {
     (ln_at(i_ma) - ln_at(LED_I_FULL_MA)).exp()
 }
 
+/// Shunt impedance from fb_junction to ground through the vibrato depth
+/// network: `Z = (R_upper ∥ 18 kΩ) + (R_lower ∥ R_ldr)`, with the
+/// 50 kΩ pot split by `depth` (wiper). See the constants block for the
+/// topology. At depth = 0 the LDR branch is grounded (vibrato off).
+fn shunt_impedance_at(depth: f64, r_ldr: f64) -> f64 {
+    let r_upper = R_VIB_POT * (1.0 - depth);
+    let r_lower = R_VIB_POT * depth;
+    let top = if r_upper > 0.0 {
+        r_upper * R_VIB_BRIDGE / (r_upper + R_VIB_BRIDGE)
+    } else {
+        0.0
+    };
+    let low = if r_lower > 0.0 {
+        r_lower * r_ldr / (r_lower + r_ldr)
+    } else {
+        0.0
+    };
+    top + low
+}
+
+/// The shunt the preamp's feedback junction sees with the vibrato off (depth
+/// 0): the pot grounds the LDR branch, leaving R_VIB_POT ∥ R_VIB_BRIDGE
+/// (≈13.24 kΩ) whatever the cell is doing. Bit-identical to what
+/// [`Tremolo::process`] returns at depth 0.
+pub fn vibrato_off_shunt() -> f64 {
+    // The LDR value is unused at depth 0 (its branch is shorted by the pot).
+    shunt_impedance_at(0.0, f64::INFINITY)
+}
+
 impl Tremolo {
     pub fn new(depth: f64, sample_rate: f64) -> Self {
         Self {
@@ -228,25 +257,8 @@ impl Tremolo {
         self.shunt_impedance()
     }
 
-    /// Shunt impedance from fb_junction to ground through the vibrato depth
-    /// network: `Z = (R_upper ∥ 18 kΩ) + (R_lower ∥ R_ldr)`, with the
-    /// 50 kΩ pot split by `depth` (wiper). See the constants block for the
-    /// topology. At depth = 0 the LDR branch is grounded (vibrato off).
     fn shunt_impedance(&self) -> f64 {
-        let r_upper = R_VIB_POT * (1.0 - self.depth);
-        let r_lower = R_VIB_POT * self.depth;
-        let top = if r_upper > 0.0 {
-            r_upper * R_VIB_BRIDGE / (r_upper + R_VIB_BRIDGE)
-        } else {
-            0.0
-        };
-        let branch = self.r_ldr;
-        let low = if r_lower > 0.0 {
-            r_lower * branch / (r_lower + branch)
-        } else {
-            0.0
-        };
-        top + low
+        shunt_impedance_at(self.depth, self.r_ldr)
     }
 
     /// The oscillator's LED drive as normalised light (0..1).
