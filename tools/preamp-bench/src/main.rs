@@ -1999,10 +1999,11 @@ impl TempoMap {
 /// Routed through `WurliEngine` — the SAME engine the plugin runs — rather than a
 /// hand-assembled copy of it. The previous implementation rebuilt voice management
 /// and the output stage locally and drifted: it applied `volume * volume` BEFORE
-/// the power amp, which was the pre-2026-04-26 coupled topology. The shipping chain
-/// pins circuit drive and applies user volume as a LINEAR post-speaker multiplier,
+/// the power amp, which was the pre-2026-04-26 coupled topology. The chain then
+/// pinned circuit drive and applied user volume as a LINEAR post-speaker multiplier,
 /// so the old code changed the amp's operating point with the volume knob and its
-/// renders did not match the plugin at any setting but one.
+/// renders did not match the plugin at any setting but one. (Since 2026-09-23 the
+/// volume is the drawn pot ahead of the amp again, inside the engine.)
 ///
 /// Usage:
 ///   preamp-bench render-midi --midi path/to/file.mid --output /tmp/output.wav
@@ -2010,7 +2011,12 @@ fn cmd_render_midi(args: &[String]) {
     let midi_path = parse_flag_str(args, "--midi", "");
     if midi_path.is_empty() {
         eprintln!("Usage: preamp-bench render-midi --midi <file.mid> [--output <file.wav>]");
-        eprintln!("  --volume V           Volume 0-1, linear post-speaker (default 0.60)");
+        eprintln!("  --volume V           Volume pot 0-1, the drawn pot ahead of the power amp");
+        eprintln!("                       (default 0.60)");
+        eprintln!(
+            "  --r11 OHMS           R-11 Reed Bar Trim 0-25000 (default {:.0})",
+            tables::R11_REED_BAR_VOLUME_DEFAULT
+        );
         eprintln!("  --speaker S          Speaker character 0-1 (default 1.0)");
         eprintln!("  --tremolo-depth D    Tremolo depth 0-1 (default 0.0)");
         eprintln!("  --mlp                Enable MLP corrections (default off, as shipped)");
