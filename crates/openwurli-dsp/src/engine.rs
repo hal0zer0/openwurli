@@ -15,7 +15,7 @@
 use crate::dk_preamp::DkPreamp;
 use crate::oversampler::Oversampler;
 use crate::power_amp::PowerAmp;
-use crate::preamp::PreampModel;
+use crate::preamp::{self, PreampModel};
 use crate::speaker::Speaker;
 use crate::tables;
 use crate::tremolo::{self, Tremolo};
@@ -23,6 +23,10 @@ use crate::voice::Voice;
 
 const MAX_VOICES: usize = 64;
 const MAX_BLOCK_SIZE: usize = 8192;
+
+/// Length of the silent settle in [`WurliEngine::warm_up`] [s]. Sized when the retired
+/// shadow pump lengthened the tremolo's settle; not re-derived since.
+const WARM_UP_SECONDS: f64 = 0.6;
 
 /// Voice slot lifecycle. Public for engine introspection from tests and
 /// debug tooling; not part of the realtime API surface — hosts shouldn't
@@ -172,6 +176,26 @@ impl KeyChain {
     }
 }
 
+/// Levels on two wires inside the instrument, from the last render (see
+/// [`WurliEngine::set_stage_levels`]). One value per output sample: the peak |x| over
+/// that sample (at oversampled rates, the larger of its two oversampled values) as a
+/// fraction of the stage's own full scale, so 1.0 is that stage at its limit.
+#[derive(Clone, Copy, Debug)]
+pub struct StageLevels<'a> {
+    /// Preamp output, after the tremolo and before the volume network, taken as the
+    /// open-circuit voltage at R-9, against [`crate::preamp::OUTPUT_SATURATION_SWING_V`]
+    /// (4.96 V): 1.0 is TR-2 at saturation, the preamp's first limit. The shipping
+    /// preamp solver has no saturation region, so above 1.0 it diverges instead of
+    /// clipping (docs/research/preamp-circuit.md §6.2).
+    pub preamp: &'a [f32],
+    /// Power-amp output, before the speaker, against its rail
+    /// [`crate::power_amp::HEADROOM_V`] (22 V), which is also the engine's digital full scale
+    /// (`tables::FULL_SCALE_VOLTS`): 1.0 is the amp at its clip ceiling. The opt-in
+    /// circuit amp clips at its modelled rails instead (22.5 V; with rail sag, up to
+    /// the 24.5 V idle rail), so it can read slightly above 1.0.
+    pub amp: &'a [f32],
+}
+
 /// Wurlitzer 200A synth engine — owns voices, signal chain, and all
 /// params except the host-facing parameter container.
 ///
@@ -242,6 +266,13 @@ pub struct WurliEngine {
     /// Key tap: oversampled power-amp output, then the decimated key.
     key_up_buf: Vec<f64>,
     key_buf: Vec<f64>,
+
+    /// Stage levels (see [`WurliEngine::set_stage_levels`]): the switch, the
+    /// per-sample levels of the last render, and how many of them are current.
+    levels_on: bool,
+    preamp_level_buf: Vec<f32>,
+    amp_level_buf: Vec<f32>,
+    levels_len: usize,
 
     // Sample rates
     sample_rate: f64,
@@ -317,6 +348,10 @@ impl WurliEngine {
             out_buf: vec![0.0; MAX_BLOCK_SIZE],
             key_up_buf: vec![0.0; MAX_BLOCK_SIZE * 2],
             key_buf: vec![0.0; MAX_BLOCK_SIZE],
+            levels_on: false,
+            preamp_level_buf: vec![0.0; MAX_BLOCK_SIZE],
+            amp_level_buf: vec![0.0; MAX_BLOCK_SIZE],
+            levels_len: 0,
             sample_rate,
             os_sample_rate: os_sr,
             oversample,
@@ -365,13 +400,15 @@ impl WurliEngine {
     /// Not on the per-buffer path — a one-time settle, allocation-free.
     pub fn warm_up(&mut self) {
         let mut scratch = [0.0f32; 512];
-        let total = (self.sample_rate * 0.6) as usize;
+        let total = (self.sample_rate * WARM_UP_SECONDS) as usize;
         let mut done = 0;
         while done < total {
             let len = 512.min(total - done);
             self.render(&mut scratch[..len]);
             done += len;
         }
+        // Stage levels describe the host's renders, not the settle.
+        self.levels_len = 0;
     }
 
     pub fn set_sample_rate(&mut self, sr: f64) {
@@ -399,6 +436,8 @@ impl WurliEngine {
             self.out_buf.resize(max_samples, 0.0);
             self.key_up_buf.resize(max_samples * 2, 0.0);
             self.key_buf.resize(max_samples, 0.0);
+            self.preamp_level_buf.resize(max_samples, 0.0);
+            self.amp_level_buf.resize(max_samples, 0.0);
         }
     }
 
@@ -713,6 +752,40 @@ impl WurliEngine {
         self.render_inner(out, Some(key));
     }
 
+    /// Stage levels: a read-only window on the level at two wires inside the
+    /// instrument, for hosts that draw the signal chain. While on, every render
+    /// records the level at the preamp output (after the tremolo, before the
+    /// volume network) and at the power-amp output (before the speaker), per
+    /// output sample, each as a fraction of that stage's own full scale; read them
+    /// with [`stage_levels`](Self::stage_levels). The main chain is measured, so
+    /// the preamp level moves with the tremolo, as the sound does.
+    ///
+    /// The reed sum into the preamp has no level: the pickup is a passive
+    /// capacitive network with no limit of its own, and the limit it does meet,
+    /// the preamp's referred back to its input, moves with the tremolo.
+    ///
+    /// Off by default and free while off; on costs a compare per oversampled
+    /// sample and two stores per output sample. The output is bit-identical
+    /// either way. Allocation-free.
+    pub fn set_stage_levels(&mut self, on: bool) {
+        self.levels_on = on;
+        if !on {
+            self.levels_len = 0;
+        }
+    }
+
+    /// The stage levels from the last [`render`](Self::render) or
+    /// [`render_with_key`](Self::render_with_key) call, one value per output
+    /// sample (see [`set_stage_levels`](Self::set_stage_levels) and
+    /// [`StageLevels`]). Empty while off, and after a reset or rate change until
+    /// the next render.
+    pub fn stage_levels(&self) -> StageLevels<'_> {
+        StageLevels {
+            preamp: &self.preamp_level_buf[..self.levels_len],
+            amp: &self.amp_level_buf[..self.levels_len],
+        }
+    }
+
     fn render_inner(&mut self, out: &mut [f32], mut key: Option<&mut [f32]>) {
         let len = out.len();
         if len == 0 {
@@ -724,6 +797,7 @@ impl WurliEngine {
         // (preamp + volume network + power amp ran inside the OS bus together),
         // and key_buf the key chain's, when the tap is on.
         self.render_voices_to_preamp_out(0, len);
+        self.levels_len = if self.levels_on { len } else { 0 };
 
         for (i, sample_slot) in out.iter_mut().enumerate() {
             let speaker_char = self.speaker_character.next();
@@ -826,6 +900,12 @@ impl WurliEngine {
             }
         }
 
+        // Stage levels: the preamp's `out` sample re-referred to its open-circuit
+        // output, then to its full scale. The amp's output is already rail-normalised.
+        let levels_on = self.levels_on;
+        let preamp_level_scale =
+            self.preamp.open_circuit_output_factor() / preamp::OUTPUT_SATURATION_SWING_V;
+
         if self.oversample {
             self.oversampler
                 .upsample_2x(&self.sum_buf[..len], &mut self.up_buf[..len * 2]);
@@ -850,6 +930,7 @@ impl WurliEngine {
                 self.c9_alpha =
                     Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
 
+                let (mut preamp_peak, mut amp_peak) = (0.0f64, 0.0f64);
                 for j in 0..2 {
                     let idx = i * 2 + j;
                     if self.key_tap {
@@ -871,6 +952,14 @@ impl WurliEngine {
                         self.drive_n += 1;
                     }
                     self.up_buf[idx] = self.power_amp.process(drive);
+                    if levels_on {
+                        preamp_peak = preamp_peak.max(preamp_out.abs());
+                        amp_peak = amp_peak.max(self.up_buf[idx].abs());
+                    }
+                }
+                if levels_on {
+                    self.preamp_level_buf[offset + i] = (preamp_peak * preamp_level_scale) as f32;
+                    self.amp_level_buf[offset + i] = amp_peak as f32;
                 }
             }
 
@@ -908,6 +997,11 @@ impl WurliEngine {
                     self.drive_n += 1;
                 }
                 self.out_buf[offset + i] = self.power_amp.process(drive);
+                if levels_on {
+                    self.preamp_level_buf[offset + i] =
+                        (preamp_out.abs() * preamp_level_scale) as f32;
+                    self.amp_level_buf[offset + i] = self.out_buf[offset + i].abs() as f32;
+                }
                 if self.key_tap {
                     let chain = &mut self.key_chain;
                     let key_pre = chain.preamp.process_sample(self.sum_buf[i]);
@@ -2136,6 +2230,205 @@ mod tests {
                 "{sr} Hz: full tremolo barely moved the output ({tremolo_diff} vs peak {peak}); \
                  the comparison would not show a tremolo leak"
             );
+        }
+    }
+
+    /// Strike the key-test chord and render `KEY_TEST_SECONDS` through `render`, calling
+    /// `check` after every block. Returns the output.
+    fn levels_test_play(e: &mut WurliEngine, mut check: impl FnMut(&WurliEngine)) -> Vec<f32> {
+        for &n in &KEY_TEST_CHORD {
+            e.note_on(n, 0.9);
+        }
+        let total = (e.sample_rate * KEY_TEST_SECONDS) as usize;
+        let mut out = Vec::with_capacity(total);
+        let mut o = [0.0f32; KEY_TEST_BLOCK];
+        while out.len() < total {
+            e.render(&mut o);
+            check(e);
+            out.extend_from_slice(&o);
+        }
+        out
+    }
+
+    /// Stage levels are read-only: turning them on leaves the output bit-identical. While
+    /// on they cover every rendered sample; while off, and after a reset, they read empty.
+    #[test]
+    fn test_stage_levels_leave_output_unchanged() {
+        for &sr in &[44_100.0f64, 96_000.0] {
+            let mut measured = key_test_engine(sr, 1.0);
+            measured.set_stage_levels(true);
+            measured.reset();
+            assert!(
+                measured.stage_levels().preamp.is_empty() && measured.stage_levels().amp.is_empty(),
+                "{sr} Hz: stage levels must read empty after a reset"
+            );
+            let mut plain = key_test_engine(sr, 1.0);
+            plain.reset();
+            let out_measured = levels_test_play(&mut measured, |e| {
+                let lv = e.stage_levels();
+                assert_eq!(lv.preamp.len(), KEY_TEST_BLOCK, "{sr} Hz: preamp levels");
+                assert_eq!(lv.amp.len(), KEY_TEST_BLOCK, "{sr} Hz: amp levels");
+            });
+            let out_plain = levels_test_play(&mut plain, |e| {
+                let lv = e.stage_levels();
+                assert!(
+                    lv.preamp.is_empty() && lv.amp.is_empty(),
+                    "{sr} Hz: stage levels must read empty while off"
+                );
+            });
+            assert!(
+                out_measured == out_plain,
+                "{sr} Hz: turning the stage levels on changed the output"
+            );
+        }
+    }
+
+    /// Each stage level is exactly its stage's output over its full scale. The preamp's
+    /// is checked against a twin preamp (and upsampler) fed the engine's reed sum; at
+    /// tremolo depth 0 the twin, held at the vibrato-off shunt from the same rest, hears
+    /// what the main preamp does (`test_key_is_the_output_with_tremolo_off`). The amp's
+    /// is checked against the amp output the engine leaves in its buffers: the
+    /// oversampled samples ahead of the decimator, or the base-rate samples.
+    #[test]
+    fn test_stage_levels_are_the_stage_outputs() {
+        for &sr in &[44_100.0f64, 96_000.0] {
+            let mut e = key_test_engine(sr, 0.0);
+            e.set_stage_levels(true);
+            // Render once so the main preamp holds the vibrato-off shunt, then rest.
+            let mut block = [0.0f32; KEY_TEST_BLOCK];
+            e.render(&mut block);
+            e.reset();
+
+            // The twin, from the same rest, through the same silent settle.
+            let mut twin = KeyChain::new(e.sample_rate, e.os_sample_rate);
+            let os_factor = if e.oversample { 2 } else { 1 };
+            for _ in 0..(e.sample_rate * WARM_UP_SECONDS) as usize * os_factor {
+                twin.preamp.process_sample(0.0);
+            }
+            let scale =
+                twin.preamp.open_circuit_output_factor() / preamp::OUTPUT_SATURATION_SWING_V;
+            let mut up = vec![0.0f64; KEY_TEST_BLOCK * 2];
+            let (mut preamp_peak, mut amp_peak) = (0.0f32, 0.0f32);
+
+            levels_test_play(&mut e, |e| {
+                let lv = e.stage_levels();
+                for i in 0..KEY_TEST_BLOCK {
+                    let (want_preamp, want_amp) = if e.oversample {
+                        if i == 0 {
+                            twin.oversampler
+                                .upsample_2x(&e.sum_buf[..KEY_TEST_BLOCK], &mut up);
+                        }
+                        let a = twin.preamp.process_sample(up[2 * i]).abs();
+                        let b = twin.preamp.process_sample(up[2 * i + 1]).abs();
+                        let amp = e.up_buf[2 * i].abs().max(e.up_buf[2 * i + 1].abs());
+                        ((a.max(b) * scale) as f32, amp as f32)
+                    } else {
+                        let p = twin.preamp.process_sample(e.sum_buf[i]).abs();
+                        ((p * scale) as f32, e.out_buf[i].abs() as f32)
+                    };
+                    assert!(
+                        lv.preamp[i] == want_preamp,
+                        "{sr} Hz: preamp level {} != {want_preamp} at sample {i}",
+                        lv.preamp[i]
+                    );
+                    assert!(
+                        lv.amp[i] == want_amp,
+                        "{sr} Hz: amp level {} != {want_amp} at sample {i}",
+                        lv.amp[i]
+                    );
+                    preamp_peak = preamp_peak.max(lv.preamp[i]);
+                    amp_peak = amp_peak.max(lv.amp[i]);
+                }
+            });
+            // The chord must register, or the equalities above prove nothing.
+            assert!(
+                preamp_peak > 1e-3 && amp_peak > 1e-2,
+                "{sr} Hz: the chord barely registered (preamp {preamp_peak}, amp {amp_peak})"
+            );
+        }
+    }
+
+    /// Stage levels at the playing extremes, in dB re each stage's full scale: the preamp
+    /// against TR-2's saturation swing, the amp against its rail. The preamp's level
+    /// depends only on the reeds and the tremolo; the amp's also on the pot and R-11, so
+    /// it is shown at the plugin default (pot 0.8, factory R-11) and at the hottest
+    /// setting (pot 1.0, R-11 at 0). Worst case over strike delays that sample one
+    /// tremolo period. MLP off, speaker bypassed, velocity 1.0.
+    #[test]
+    #[ignore = "diagnostic probe"]
+    fn stage_levels_probe() {
+        /// Strike delays sampling the tremolo phase (one period is about 175 ms).
+        const DELAYS_MS: [usize; 5] = [0, 44, 89, 133, 162];
+        /// Rendered after the strike: past every register's envelope peak.
+        const AFTER_STRIKE_S: f64 = 1.0;
+        let sr = 44_100.0;
+        let db = |x: f32| 20.0 * (x as f64).log10();
+        // Worst-phase (preamp peak, amp peak) for one stimulus and setting.
+        let measure = |notes: &[u8], depth: f64, vol: f64, r11: f64| {
+            let mut worst = (0.0f32, 0.0f32);
+            for delay_ms in DELAYS_MS {
+                let mut e = WurliEngine::new(sr);
+                e.ensure_buffer_capacity(1024);
+                e.set_volume(vol);
+                e.set_reed_bar_trim(r11);
+                e.set_tremolo_depth(depth);
+                e.set_speaker_character(0.0);
+                e.set_mlp_enabled(false);
+                e.set_noise_enabled(false);
+                e.warm_up();
+                e.set_stage_levels(true);
+                let mut buf = vec![0.0f32; 1024];
+                let mut run = |e: &mut WurliEngine, total: usize, track: bool| {
+                    let mut pos = 0;
+                    while pos < total {
+                        let len = 1024.min(total - pos);
+                        e.render(&mut buf[..len]);
+                        if track {
+                            let lv = e.stage_levels();
+                            worst.0 = lv.preamp.iter().fold(worst.0, |m, &x| m.max(x));
+                            worst.1 = lv.amp.iter().fold(worst.1, |m, &x| m.max(x));
+                        }
+                        pos += len;
+                    }
+                };
+                run(&mut e, (sr as usize) * delay_ms / 1000, false);
+                for &n in notes {
+                    e.note_on(n, 1.0);
+                }
+                run(&mut e, (sr * AFTER_STRIKE_S) as usize, true);
+            }
+            worst
+        };
+        let stimuli: [(&str, &[u8]); 8] = [
+            ("note 36", &[36]),
+            ("note 48", &[48]),
+            ("note 60", &[60]),
+            ("note 72", &[72]),
+            ("note 84", &[84]),
+            ("chord 6", &[48, 55, 60, 63, 67, 70]),
+            ("two hands 10", &[36, 43, 48, 52, 55, 60, 64, 67, 72, 76]),
+            (
+                "cluster 24",
+                &[
+                    48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+                    68, 69, 70, 71,
+                ],
+            ),
+        ];
+        for depth in [0.0f64, 0.5, 1.0] {
+            println!("  --- tremolo depth {depth} (dB re full scale, velocity 1.0) ---");
+            println!("  stimulus       preamp   amp@default   amp@hottest");
+            for (label, notes) in stimuli {
+                let (pre, amp_default) =
+                    measure(notes, depth, 0.8, tables::R11_REED_BAR_VOLUME_DEFAULT);
+                let (_, amp_hot) = measure(notes, depth, 1.0, 0.0);
+                println!(
+                    "  {label:<13} {:7.1}   {:11.1}   {:11.1}",
+                    db(pre),
+                    db(amp_default),
+                    db(amp_hot)
+                );
+            }
         }
     }
 }

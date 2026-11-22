@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CPU on a jazz piece). Tests prove the output unchanged and the key
   bit-identical to a tremolo-off engine. The bench's `render-midi --key` writes
   it to a WAV. The plugin does not use it.
+- **Stage levels, for library hosts** (`WurliEngine::set_stage_levels`,
+  `stage_levels`). A read-only window on the level at two wires inside the
+  instrument, for hosts that draw the signal chain: the preamp output (after
+  the tremolo, before the volume network) and the power-amp output (before the
+  speaker), per output sample, each as a fraction of that stage's own full
+  scale. The preamp's is TR-2's swing to saturation, 4.96 V from its DC point;
+  the amp's is its 22 V rail, which is also the engine's digital full scale.
+  The reed sum into the preamp gets no level: the pickup has no limit of its
+  own. Off by default and free while off; the output is bit-identical either
+  way. Tests check both levels sample-exact against the stages' own outputs.
+  The plugin does not use it.
 
 ### Fixed
 - **Speaker Character now always lands on the value you set.** The speaker
