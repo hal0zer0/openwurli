@@ -1922,6 +1922,32 @@ stage 7 does not run.**
   - **Not found anywhere:** reed free length, tip thickness for reeds 52–64, solder mass, hammer
     mass, felt hardness, damper decay.
 
+**Top-felt lever curve (registered 2026-11-23, before any run; report-only; physics review).**
+- **Why:** C7's verdict likely hangs mainly on the top felt, and nobody has measured it.
+  - Harder felt shortens the contact down to a floor set by the reed's own spring:
+    τ ≥ ½·√(1 + m_h/M_eff)·T1 (two-body on a spring, rigid felt).
+  - On the current reeds (m_h 1.35–1.65 g, M_eff 0.7–1.8 g at C7) that floor is 0.66–0.91 T1. It
+    leaves the swing about 4–8 dB under an impulsive strike, against the −24 dB mode-1 share now.
+  - The floor is conditional on the known-wrong top reeds.
+- **Form:**
+  - Stated assumption: a strain-based felt law, so z* scales with the felt thickness h.
+  - Δ at MIDI 90 and 96 is reported against an h factor of 1, 0.75 and 0.5, and in the rigid limit
+    (z* → 0; two small factors, 0.05 and 0.02, to show convergence). The rigid limit is the lever's
+    ceiling.
+  - Everything else is held at the posterior. Instruments are drawn from the latest stage-6
+    level-F4 posterior; the reeds, strike points and C4 are as in the keyboard runs. Δ is given at
+    both verdict corners.
+- **Not applied over a key range** such as MIDI 91–96: that range would be chosen from the cliff,
+  which makes it target-driven. The curve per F4 note answers "how much thinner would the felt
+  have to be" without choosing.
+- **No pass/fail:** one practitioner is not evidence for a rule.
+- **Wear against manufacture:** the top keys are played least, so wear is unlikely to thin their
+  felt more than the middle's. The likelier route is manufacture: felt cut from a strip tapered
+  across its width, as piano hammer felt is (a rule of thumb). The part number would then cover the
+  hammer body, not a uniform felt.
+- **Technician ask, added:** the felt thickness on hammer 64 against a lower-treble hammer (around
+  45), both part 201782, with hardness by feel if there is no gauge.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
