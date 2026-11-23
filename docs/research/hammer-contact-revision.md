@@ -1435,6 +1435,42 @@ folded in below.
   - The listening copies carry one common +14 dB gain, the plugin's output alignment, so the
     candidates keep their level differences.
 
+**Ear gate (2026-11-23): B, by the maintainer's ear. Provisional, and not an objective result.**
+- B is the maintainer's by-ear selection: a voicing choice, not a finding. Nothing in the evidence
+  prefers B to A. The A1 strike stays conditional on the unsourced clearance and the unmeasured
+  felt loss (§5n), and B's row is never cited as a clearance read.
+- **How it was reached:**
+  - The first listening copies joined the held notes end to end, so each still-ringing note was cut
+    to zero on the next note's first sample. Every attack but each file's first carried that click,
+    fading up the keyboard as the cut note had decayed. On those copies the maintainer leaned A.
+  - The rebuilt copies end each note with a 30 ms raised-cosine fade and 0.5 s of silence; the audio
+    before each fade is byte-identical. The clicks were gone, and the maintainer leaned B.
+  - The attack is where A and B differ, so the click-free listen is the one that counts. The flip
+    also says the preference is weak.
+- **What differs, measured** (Sensor Array partial tracks, 30 ms segments over the first second;
+  the onset needed a −110 dBFS noise pre-roll, because the tracker reads no phase in digital
+  silence):
+  - At ff, A's upper partials (H2–H8 against H1) fade more than B's from 60–150 ms to 0.6–1.2 s:
+    3.3 against 1.1 dB at A1, 4.4 / 1.8 at C2, 6.0 / 3.7 at F2 and 7.6 / 6.1 at A2.
+  - B's fundamental opens 3.3 / 2.0 dB above its 0.6–1.2 s level for the first 60 ms at A1 / C2,
+    then dips and swells. A's swells from the strike.
+  - At v/4, A's bass is darker: its upper partials sit 5–8 dB lower against H1 than B's (A1–A2,
+    60–150 ms).
+- **When the clearance is measured** (asked of a technician, 2026-11-23): the candidates are
+  defined per row.
+  - Below 14 mm only A's rows remain, and the selection moves to A.
+  - Above 16 mm only B's row remains.
+  - From 14 to 16 mm both remain, and the ear selection stands.
+  - A reading whose own stated uncertainty reaches into 14–16 mm counts as inside it.
+- **Open: the top note is far quieter in the full chain than F4 implies.** Attack RMS over the first
+  250 ms at ff puts C7 27.5 dB (A) and 25.5 dB (B) below C4. The shipping engine, rendered through
+  the same bench chain at the same settings, puts it 3.7 dB below. F4 equates a C7 swing of
+  0.012 mm with "within 20 dB of C4", and A and B clear that swing by at least 4.5 and 6.3 dB (the
+  F4 margin is the minimum over MIDI 84, 90 and 96). So the bound implies at most about 15.5 and
+  13.7 dB below C4: about 12 dB short of the render. Not yet traced:
+  the swing-to-level relation behind the bound, the C4 reference it assumes, or the render path.
+  This comes before the velocity map (§6 step 3), and it holds for every candidate.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
@@ -1454,5 +1490,5 @@ folded in below.
    Downstream library hosts that build against this checkout must be told while the branch is
    checked out.
 5. Re-hold the level anchor. Run the registered checks. Independent review of the diff.
-6. Ear gate. MLP retrain (blocked until the reference recordings are recovered). Release as a
+6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.
