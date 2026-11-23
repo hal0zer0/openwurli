@@ -1462,14 +1462,45 @@ folded in below.
   - Above 16 mm only B's row remains.
   - From 14 to 16 mm both remain, and the ear selection stands.
   - A reading whose own stated uncertainty reaches into 14–16 mm counts as inside it.
-- **Open: the top note is far quieter in the full chain than F4 implies.** Attack RMS over the first
+- **The top note is far quieter in the full chain than F4 implies.** Attack RMS over the first
   250 ms at ff puts C7 27.5 dB (A) and 25.5 dB (B) below C4. The shipping engine, rendered through
-  the same bench chain at the same settings, puts it 3.7 dB below. F4 equates a C7 swing of
-  0.012 mm with "within 20 dB of C4", and A and B clear that swing by at least 4.5 and 6.3 dB (the
-  F4 margin is the minimum over MIDI 84, 90 and 96). So the bound implies at most about 15.5 and
-  13.7 dB below C4: about 12 dB short of the render. Not yet traced:
-  the swing-to-level relation behind the bound, the C4 reference it assumes, or the render path.
-  This comes before the velocity map (§6 step 3), and it holds for every candidate.
+  the same bench chain at the same settings, puts it 3.7 dB below (the same with or without the
+  MLP). F4 equates a C7 swing of 0.012 mm with "within 20 dB of C4", and A and B clear that swing
+  by at least 4.5 and 6.3 dB (the F4 margin is the minimum over MIDI 84, 90 and 96). So the bound
+  implies at most about 15.5 and 13.7 dB below C4: about 12 dB short of the render.
+
+**The C7 gap, diagnosed (2026-11-23; bench renders of B's own modal specs, Sensor Array).**
+- **Not the render path.** C7 against C4 is −25.4 dB at the pickup output (preamp, power amp and
+  speaker bypassed). The preamp, the power amp and the speaker each move it by ≤ 0.1 dB.
+- **F4's bound holds on its own terms.** Rendered at the bound's swings, C7's fundamental at the
+  strike sits 19.4 dB (0.012 mm against a 0.6 mm C4) and 18.6 dB (0.015 against 1.2 mm) below C4's.
+- **But it compares the wrong things for these instruments:**
+  - **C4 swings far more than the bound assumed:** 2.85 mm at ff (B) and 3.22 mm (A), against
+    the bound's 0.6–1.2 mm.
+  - **At that swing the pickup makes C4 harmonic-dominated.** At the pickup output H2 sits
+    +7.3 dB and H3 +6.4 dB above H1, and H1 itself is 6–8 dB lower than at 1.2 mm, while the
+    broadband level rises about 4 dB. Shipping's 1.11 mm C4 has H2 at −26 and H3 at −7 dB re H1.
+  - **C7 is a near-pure fundamental.** A fundamental-only bound against a 0.6–1.2 mm C4 therefore
+    can't see a level gap that comes from C4's harmonics.
+- **Against F4's intent, both candidates fail at C7.** The intent is "no reading of uniform volume
+  admits more than 20 dB". Best voicing adds 1.2–1.4 dB, which still leaves C7 about 24 dB (B) and
+  26 dB (A) below C4.
+- **The report-only swing cross-check (§1) was never run until now.** Against the shipping table's
+  p10–p90 band, 45 (B) and 54 (A) of 64 notes fall outside:
+  - Bass and middle sit above the table's centre: B by 5.7–14.0 dB over MIDI 33–72, A by
+    7.3–10.3 dB over 33–72 and about 5 dB over 73–81. B's A1 swings 12.3 mm, A's 7.7 mm.
+  - The top notes fall below it: MIDI 92–96 for B, 91–96 for A. Swing drops 16–18 dB over those
+    four to five semitones (B: 0.155 mm at MIDI 92 down to 0.025 mm at 96). That is the
+    shock-spectrum cliff the physics review described for pass 3d.
+  - §1 asks for every such note to be explained. They are not yet.
+- **Consequence:** the step-3 candidates, and so the provisional ear selection above, rest on a
+  check that does not test its intent.
+  - A level-based F4 must be registered and reviewed before any further step: the F4 notes'
+    broadband level against the instrument's own C4 at the same speed, at the pickup output
+    (which equals the full chain here) and at best voicing.
+  - The stage-6 posterior must then be re-scored under it, and step 3 re-run if anything survives.
+  - If nothing survives, the top notes need something the model lacks (harder top-note felt, or
+    a lighter top hammer than the treble grade allows), and that is a new stage.
 
 ## 6. Steps
 
