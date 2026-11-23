@@ -1876,6 +1876,34 @@ stage 7 does not run.**
     (generation 4), with treble F1 and F4 conditional on the reed geometry (above).
   - Any other geometry hypothesis, for instance a base on the plate-free top reeds only, is a new
     registration with its own review.
+- **Top-reed identity check and reading (2026-11-23, physics review).**
+  - The surveyed lines at MIDI 81–96 form two clusters. Each holds its ratio across notes while its
+    frequency moves by thousands of Hz, so neither is a fixed-frequency artefact:
+    - reeds 51–56: 4.83–4.87;
+    - reeds 57–64: 5.61–5.74.
+    - Reed 63's 4.96 is off pattern, consistent with a replaced reed from another batch; no rule is
+      built on it.
+  - Both clusters are flapwise mode 2. The reed's other low modes land elsewhere (uniform-beam
+    estimates, derived):
+    - lateral mode 1, whose frequency is thickness-free, sits near 2.7× f1 on the pitch-implied
+      free lengths and 1.8× on the whole length;
+    - torsion 1 sits near 15–20×.
+  - So the ~4.85 cluster is a fact about the profile.
+    - Stiffening the root raises f1 more than f2, so a root-heavy grind (thick near the clamp, then
+      a thin tongue) lowers the ratio below anything a linear taper reaches at the documented
+      .022–.026″ tongue.
+    - A pitch-plus-ratio solve under the linear-taper parameterisation would be mis-specified for
+      reeds 51–56. Restricting it to the 5.6–5.7 reeds would choose reeds by their fit to the model
+      form, from one instrument. Neither is registered.
+  - **The caliper ask, sharpened:**
+    - one reed per cluster (e.g. reeds 54 and 61);
+    - each reed's thickness profile: at the clamp line and at ≥ 3 points along the tongue to the
+      tip (root and tip alone can't separate a linear grind from a stepped one);
+    - its base length to the clamp line, and its width;
+    - plus, from the earlier asks: one bass reed's base, and the position and mass of the plate on a
+      reed ≤ 52.
+  - With those, both clusters become checks, not inputs. Until then, the whole-length geometry stays
+    the working model and the treble checks stay conditional.
 
 ## 6. Steps
 
