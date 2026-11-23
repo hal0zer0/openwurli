@@ -1904,6 +1904,23 @@ stage 7 does not run.**
       reed ≤ 52.
   - With those, both clusters become checks, not inputs. Until then, the whole-length geometry stays
     the working model and the treble checks stay conditional.
+- **Sources found 2026-11-23 (document sweep; graded as stated).**
+  - **Hammers:**
+    - The factory ACTION PARTS page (printed p. 17, in another scan of the same typeset edition)
+      lists three hammer parts, BASS 201775, MIDDLE 201785 and TREBLE 201782, with no key ranges
+      and no separate top-treble part. The treble drawing has the slimmest felt.
+    - A practitioner (206A, forum): "the extreme treble hammers feel a bit harder, since their felt
+      is thinner there". A thesis (206): "three different types of hammers of three different
+      thicknesses".
+    - No felt thickness, hardness or mass figure anywhere.
+  - **Reed profile:**
+    - A production-era Wurlitzer patent, US 3,154,997 "Reed with curved taper" (1964), describes a
+      curved, not linear, taper. It bears on the root-heavy reading above.
+    - Thickness, one reed each: a 200A reed #21 (micrometer, forum) has its base at 0.831 mm and its
+      speaking portion at 0.622–0.645 mm. A 200 reed #34 tapers to .020″ from a .030″ blank.
+    - A 1969 service note: "Note #43 thru #52 have reed plates".
+  - **Not found anywhere:** reed free length, tip thickness for reeds 52–64, solder mass, hammer
+    mass, felt hardness, damper decay.
 
 ## 6. Steps
 
