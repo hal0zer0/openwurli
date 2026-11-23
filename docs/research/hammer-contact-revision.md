@@ -1719,7 +1719,11 @@ folded in below.
     speed (+2.3 dB), a near-elastic contact (e_eff 0.97–1.18 against the old 0.5), and a larger
     mode-1 share (D 0.85–0.89 against 0.51). In the bass, add the heavier hammer.
   - **At the top**, D collapses (0.45, 0.19 and 0.03 at MIDI 84, 90 and 96): the contact-time cliff.
-    There e_eff exceeds 1, because a contact longer than T1 is no longer a two-body collision.
+  - **Footnote, MIDI 72–96 (physics review):** once the contact approaches T1, the reed acts as a
+    spring to ground through the clamp, not as a free mass. Momentum returns to the hammer from the
+    reed bar through the reed's stiffness, so 1 + e_eff can exceed 2 (bounded by about
+    2(m_h + M_eff)/M_eff), while D tends to 0 as the push hands its energy back. There, neither
+    factor is a restitution or a spread on its own; only their product means anything.
   - **The energy-share residual** (D as mode 1's share of the reed's energy):
     - −1.4 dB [−1.9, −1.1] at C4; −0.6 and −1.0 dB medians in the bass.
     - It grows only where the contact reaches T1, as the two-body picture fails. The contact-time
@@ -1754,6 +1758,64 @@ folded in below.
       (MIDI 74–90) shares that condition.
     - Open asks: the free length or base length by caliper on one NOS top reed (technician; listed as
       wanted), and the strike point on the top reeds (photo read, asked).
+
+## 5p. Stage 7 registration: reed free length from pitch (DRAFT 2026-11-23, under physics review; nothing run)
+
+**Why.**
+- The tabulated reed lengths are whole reeds, base included (§5o). From MIDI 69 up, the FE reed
+  built on them sits below pitch and can take no solder.
+- If every reed is shorter by a clamped base, the reeds from MIDI 69 up become sharp and take
+  solder (as real reeds do up to reed 52), and μ moves mode 2's ratio and shape.
+- F1-middle binds at MIDI 65–71 (§5o step 3), exactly where the FE now sits at pitch with μ = 0. So
+  the stage-6 posterior's shape, not only treble F1 and F4, is conditional on the free length.
+- The physics review: fix the geometry before step 3, since a step 3 and ear gate now would select
+  instruments the re-run replaces.
+
+**Construction** (no caliper needed; one stated assumption).
+- **Facts:**
+  - the tabulated length is end to end (technician, measured NOS reeds);
+  - reeds 53–64 carry no plate (technician). Whether they carry tuning solder is unknown, which is
+    why b below is a lower bound.
+- **Assumption:** one base length b, common to reeds 21–64 (one stamping). The bass reeds 1–20 (a
+  different, unground blank) keep their current geometry. Whether the base applies there is
+  reported as open.
+- **Solve:**
+  1. For each reed n in 53–64, solve b_n so that the bare FE reed of free length L_n − b_n sounds at
+     pitch. Its taper (.034″ root to the tip) runs over the free length; the tip is the band's middle
+     (0.585 mm). The b_n at tips 0.51 and 0.66 mm are reported as the band.
+  2. b is the median of b_n. It is a lower bound: any tuning solder on those reeds would lengthen
+     the base.
+  3. Apply L_free = L − b to reeds 21–64, and solve solder to pitch wherever a reed comes out sharp,
+     as `reed()` already does.
+- **What else changes with it:**
+  - The strike law's L and L_ref become free lengths: the anchor reed 38/39 at 40.1 − b mm. The
+    strike point stays measured from the fillet, where the reed leaves the bar.
+  - The pickup's finger region stays defined from the tip.
+
+**Falsifiers, registered before any run.** Failing any one means the common base is wrong, and a
+caliper reading becomes the prerequisite.
+1. **Agreement:** every b_n in 53–64 lies within ±1.0 mm of b. That is the length data's precision:
+   ruler readings on NOS reeds, and the vendor chart's 1–4 % spread is 0.25–1 mm at these lengths.
+   The medians over 53–58 and 59–64 are reported separately, which bears on the two-blank dispute.
+2. **Solder pattern at b:**
+   - every reed ≤ 52 (MIDI ≤ 84) is sharp at zero solder;
+   - every reed ≥ 53 is within ±2 % of pitch at zero solder (the pitch error of a ±1 % length
+     reading), so needs none.
+3. **Mode 2, recorded data:** at C4 (1466–1472 Hz, ratio 5.613), the FE mode-2 ratio over the tip
+   band (0.51–0.66 mm), with its pitch-solved μ, must contain the measured ratio. The other
+   surveyed lines are reported against the same band, under §5c's identity caveats, unscored.
+
+**If all three pass: stage 7 = stage 6 re-run on the new reeds.**
+- Unchanged: the same priors, shield rows, let-off grid, level-based F4 (§5o), verdict corners and
+  stopping rule (ESS ≥ 300 per registered row at both corners, or report after 8 generations).
+- Generation 0 is the latest stage-6 level-F4 posterior, lifted.
+- Re-checked before weighing:
+  - F1's chain calibration (proxy to chain, per note), on the new reeds;
+  - the level tables: L(m, s) depends only on the pickup and the swing, so they stand, but they are
+    spot-checked.
+- Reported beside the posterior: the swing cross-check (§1) and the decomposition (§5o) on the new
+  reeds.
+- **The caliper reading,** when it arrives, checks the registered b. It does not gate the work.
 
 ## 6. Steps
 
