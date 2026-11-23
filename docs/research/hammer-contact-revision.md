@@ -1470,8 +1470,10 @@ folded in below.
   implies at most about 15.5 and 13.7 dB below C4: about 12 dB short of the render.
 
 **The C7 gap, diagnosed (2026-11-23; bench renders of B's own modal specs, Sensor Array).**
-- **Not the render path.** C7 against C4 is −25.4 dB at the pickup output (preamp, power amp and
-  speaker bypassed). The preamp, the power amp and the speaker each move it by ≤ 0.1 dB.
+- **Not the render path.** C7 against C4 is −25.4 dB at the voice output (preamp, power amp and
+  speaker bypassed; RMS over the first 250 ms). The preamp, the power amp and the speaker each move
+  it by ≤ 0.1 dB. The voice output carries the per-note `output_scale` gain, which lifts C7 0.6 dB
+  against C4 at v127, so the raw pickup gap is −26.0 dB.
 - **F4's bound holds on its own terms.** Rendered at the bound's swings, C7's fundamental at the
   strike sits 19.4 dB (0.012 mm against a 0.6 mm C4) and 18.6 dB (0.015 against 1.2 mm) below C4's.
 - **But it compares the wrong things for these instruments:**
@@ -1482,9 +1484,15 @@ folded in below.
     broadband level rises about 4 dB. Shipping's 1.11 mm C4 has H2 at −26 and H3 at −7 dB re H1.
   - **C7 is a near-pure fundamental.** A fundamental-only bound against a 0.6–1.2 mm C4 therefore
     can't see a level gap that comes from C4's harmonics.
-- **Against F4's intent, both candidates fail at C7.** The intent is "no reading of uniform volume
-  admits more than 20 dB". Best voicing adds 1.2–1.4 dB, which still leaves C7 about 24 dB (B) and
-  26 dB (A) below C4.
+- **Against F4's intent, the candidates' verdict depends on the level statistic** (corrected the
+  same day: an earlier line here said both fail).
+  - The intent is "no reading of uniform volume admits more than 20 dB".
+  - Over a 250 ms window, even with best voicing's 1.2–1.4 dB, C7 sits about 24 dB (B) and 26 dB
+    (A) below C4.
+  - That window includes the decay law. C7 decays at 56 dB/s and C4 at 4.5 dB/s, which costs C7
+    about 4.7 dB against C4 in the window. At the strike, decay-free, the candidates sit near the
+    threshold instead.
+  - The level-based F4 below fixes the statistic before anything is scored under it.
 - **The report-only swing cross-check (§1) was never run until now.** Against the shipping table's
   p10–p90 band, 45 (B) and 54 (A) of 64 notes fall outside:
   - Bass and middle sit above the table's centre: B by 5.7–14.0 dB over MIDI 33–72, A by
@@ -1501,6 +1509,54 @@ folded in below.
   - The stage-6 posterior must then be re-scored under it, and step 3 re-run if anything survives.
   - If nothing survives, the top notes need something the model lacks (harder top-note felt, or
     a lighter top hammer than the treble grade allows), and that is a new stage.
+
+**Level-based F4 (DRAFT 2026-11-23, under physics review; nothing is scored under it yet).**
+- **Replaces** F4's swing threshold. It implements the operator-approved rule as worded (§5h):
+  reject a top note more than 20 dB below C4 at its best voicing, and report 6 and 10 dB.
+- **Statistic,** per instrument, for each F4 note m (MIDI 84, 90, 96):
+  Δ_m = L(m, s_m) + V − L(60, s_60).
+  - s are the instrument's own ff swings at the pickup, the stored values F4 used (v_ff).
+  - L is the pickup's broadband level at that swing, from a chain-identical table
+    (`tools/f4_level_table.py`).
+  - V = 1.4 dB is the best-voicing allowance, the upper end of the physics review's 1.2–1.4 dB for
+    raising a top reed toward the band. C4 stays at the engine's voicing.
+- **Pass:** every Δ_m ≥ −20 dB. The shares at −6 and −10 dB are reported.
+- **The table.**
+  - Each point is a bench render of the real voice path (`render --modal-spec`, the overlap-law
+    pickup and its network) with mode 1 alone at a fixed swing: no decay, no air drag.
+  - Preamp, power amp and speaker are bypassed; they move the C7/C4 difference by ≤ 0.1 dB.
+  - The level is the Sensor Array's RMS over 0.2–0.6 s, after the network settles.
+  - The note's `output_scale` at the same velocity is subtracted, so L is referred to the raw
+    pickup output.
+  - 25 log-spaced swings per note (C4 0.3–6 mm, MIDI 84 0.05–2, MIDI 90 0.01–1, MIDI 96
+    0.002–0.5). Swings outside a grid are refused, never extrapolated.
+  - The held-out geometric midpoints reproduce direct renders within 0.04 dB.
+- **Method check (no candidate involved).**
+  - At the old bound's own swings the table gives −20.3 dB (C7 at 0.012 mm against C4 at 0.6 mm)
+    and −21.7 dB (0.015 against 1.2 mm). So the swing bound holds in broadband at its reference.
+  - The reference is what moves. C4's level grows 3.7 dB from 1.2 to 3 mm and then saturates
+    (+3.8 dB at 4 mm, +3.7 at 5), while C7 grows 6 dB per doubling of swing.
+- **Why decay-free.** The hammer check must not lean on the decay law, which this revision leaves
+  unchanged and unverified (§3).
+  - Disclosure: the step-3 candidates were measured with a 250 ms window before this draft
+    (above). Decay-free, they would sit near the threshold, so this choice is decisive for them.
+  - It is fixed here, before any instrument is scored under it.
+- **Why before `output_scale`.** A real 200A has no per-note gain: "even loudness must come from
+  the swing" (§5e (ii)).
+  - `output_scale` normalises each note's RMS proxy to C4's at the same velocity, then adds the
+    register trim and the voicing slope.
+  - §3 keeps it, following the new velocity → swing map. That would flatten by gain exactly the
+    level this check tests.
+  - **Open for the review and the maintainer:** does `output_scale`'s per-note normalisation retire
+    with this revision? If it stays, F4 is the only thing holding the top notes' swing to a
+    physical level, and the shipped balance will not show F4's result.
+- **Re-score:** stage-6 generation 3 under the level-based F4 in place of the swing F4.
+  - Scores only: the stored runs hold every instrument's v_ff swing at MIDI 60, 84, 90 and 96.
+  - Report per row: the old and new F4 pass shares, and the instruments whose swings fall outside
+    a grid.
+  - Then step 3 is re-run per row, and the ear gate repeats on click-free copies.
+- **Also asked of the physics review:** the explanation §1 requires for the swing cross-check (45
+  and 54 of 64 notes outside the shipping table's p10–p90).
 
 ## 6. Steps
 
