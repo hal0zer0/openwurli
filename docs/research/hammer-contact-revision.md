@@ -1963,13 +1963,21 @@ stage 7 does not run.**
 
   - **The lever is strong at C7.** A treble felt a quarter to a half thinner brings C7 within about
     4–8 dB of C4. At MIDI 90 the rigid limit has converged (+6 dB).
-  - **Not yet resolved at C7:**
-    - Its rigid limit has not converged: 0.05 → 0.02 still moves Δ by +4.7 dB.
-    - Its contact (0.33 T1) falls below the two-body floor (0.66–0.91 T1). That may be the
-      patch's multi-mode impact, or the integrator at extreme stiffness; it is unexplained.
+  - **Quoted over h 0.5–1 only** (felt up to half as thick, the plausible range). There the
+    contacts run 1.2–1.7 T1, inside the validated regime. The rows at h ≤ 0.05 are UNCONVERGED and
+    are not quoted:
+    - C7's rigid limit has not converged: 0.05 → 0.02 still moves Δ by +4.7 dB;
+    - at 7e4 times the nominal stiffness, quoting a ceiling would first need step halving, energy
+      closure, 20 → 40 modes, the patch width and the felt's own mass checked.
+  - **The 0.33 T1 contact is not a defect sign** (physics review). The two-body floor
+    (0.66–0.91 T1) assumes mode 1 alone. On a multi-mode reed a stiff hammer can be thrown off early
+    by the reed's higher-mode response, the first flexural reflection from the clamp, as hard treble
+    hammers leave short piano strings (Hall; Askenfelt & Jansson).
   - **Reading:** C7's verdict rests mainly on the top felt, which nobody has measured. The
-    technician's felt reading (hammer 64 against about 45) is the decisive input. Report-only, as
-    registered.
+    technician's felt reading is the decisive input. Report-only, as registered.
+  - **The ask, corrected:** 25 % thinner felt is worth about +5.6 dB at C7, so a ruler does not
+    settle it. Measure the felt thickness at the crown with calipers, resolving about 10 % of it,
+    on hammer 64 against one around 45, in one instrument.
 - **Top-reed strike points (photo read, 2026-11-23):** not measurable from any held image. No held
   frame shows reeds 52–64 with a scale, and a resting hammer is not a strike position (the felt
   rises on an arc). New frames or a physical action are the only routes.
