@@ -33,6 +33,7 @@ Commands:
     weigh   CAL SURVEY --prefix P --out PARTICLES.json [--f4-level TOP TOP0 C4]
                                                       reads P_c{i}_{split}.json, weights, reports (stage 6: per row)
     lift    PARTICLES.json --seed S --out PARTICLES.json  stage 6 generation 0: a stage-5 posterior with tau_d prior draws
+    pool    CAL SURVEY --prefixes P ... [--f4-level ...]       REPORT-ONLY: generations pooled under their own weights
     mix     PARTICLES.json ... --out PARTICLES.json     one generation weighed under several calibrations (the bracket's
                                                       verdict corners): mean of the normalised weights, so the next
                                                       proposal covers every corner's posterior
@@ -402,9 +403,10 @@ def report_f4_level(base, ok_old, needs_all, f4d):
               f"C4 off grid {np.sum(Wr[f4d['c4_off_grid']]):.3f}")
 
 
-def cmd_weigh(args):
-    fits, rec = load_refs(args.cal, args.survey)
-    meta = json.load(open(f"{args.prefix}.meta.json"))
+def load_gen(prefix, fits, rec, f4_level_paths=None):
+    """Read one generation's keyboard runs and score them (cmd_weigh's loading, shared with cmd_pool). Returns the
+    per-proposal arrays the weighing and the reports use."""
+    meta = json.load(open(f"{prefix}.meta.json"))
     lay = layout_of(meta)
     x, log_q = np.asarray(meta["x"]), np.asarray(meta["log_q"])
     # Stage 6 (plan §5n) marginalises the let-off grid and reports per shield row, so a proposal passes with a
@@ -419,11 +421,11 @@ def cmd_weigh(args):
     a1_frac = np.full(meta["n"], np.nan)
     f4_db = np.full(meta["n"], np.nan)
     c4_tc = np.full(meta["n"], np.nan)
-    f4_fn, f4_rec = None, []
-    if getattr(args, "f4_level", None):
+    f4_fn, f4_rec, ok_old, f4d = None, [], None, None
+    if f4_level_paths:
         if not stage6:
             sys.exit("--f4-level is a stage-6 re-score")
-        tabs = f4_level.load(*args.f4_level)
+        tabs = f4_level.load(*f4_level_paths)
         f4_fn = f4_level.mask_fn(tabs, f4_rec)
         ok_old = np.zeros((meta["n"], len(SPLIT_NAMES)), bool)
         f4d = {k: np.zeros(meta["n"]) for k in ("delta", "delta_100ms")}
@@ -432,7 +434,7 @@ def cmd_weigh(args):
         seeds = set()
         want = lay.to_inst(x[idx])
         for s, sp in enumerate(SPLIT_NAMES):
-            kb = json.load(open(f"{args.prefix}_c{i}_{sp}.json"))
+            kb = json.load(open(f"{prefix}_c{i}_{sp}.json"))
             if kb["n"] != len(idx) or kb["split"] != sp:
                 sys.exit(f"chunk {i} {sp}: n {kb['n']} split {kb['split']}, expected {len(idx)} {sp}")
             for key in ("m_h", "tau_d"):
@@ -462,6 +464,17 @@ def cmd_weigh(args):
                         c4_first[idx] = c4["t_first_T1"]
         if len(seeds) != 1:
             sys.exit(f"chunk {i}: splits run with seeds {sorted(seeds)}; one seed must draw all three")
+    return dict(meta=meta, lay=lay, x=x, log_q=log_q, stage6=stage6, passes=passes, ok_all=ok_all,
+                needs_all=needs_all, c4_first=c4_first, a1_frac=a1_frac, f4_db=f4_db, c4_tc=c4_tc, f4_fn=f4_fn,
+                ok_old=ok_old, f4d=f4d)
+
+
+def cmd_weigh(args):
+    fits, rec = load_refs(args.cal, args.survey)
+    G = load_gen(args.prefix, fits, rec, getattr(args, "f4_level", None))
+    meta, lay, x, log_q, stage6, passes = G["meta"], G["lay"], G["x"], G["log_q"], G["stage6"], G["passes"]
+    ok_all, needs_all, c4_first, a1_frac = G["ok_all"], G["needs_all"], G["c4_first"], G["a1_frac"]
+    f4_db, c4_tc, f4_fn, ok_old, f4d = G["f4_db"], G["c4_tc"], G["f4_fn"], G["ok_old"], G["f4d"]
     if stage6:
         def row_lik(band):
             return np.column_stack([band_pass(ok_all[:, k], needs_all[:, k].T, band) for k in range(len(SPLIT_NAMES))])
@@ -545,6 +558,44 @@ def cmd_weigh(args):
                    **({"rows": rows_out} if stage6 else {})), open(args.out, "w"))
 
 
+def cmd_pool(args):
+    """REPORT-ONLY (plan §5o, pooling ruling): generations pooled with each point under its OWN generation's weight,
+    prior / q_g x P(pass), per registered row, on one common scale. Registered verdicts stay on cmd_weigh's
+    single-generation estimator; this is reported beside it."""
+    fits, rec = load_refs(args.cal, args.survey)
+    gens = [load_gen(p, fits, rec, args.f4_level) for p in args.prefixes]
+    if len({g["lay"].stage for g in gens}) != 1 or not all(g["stage6"] for g in gens):
+        sys.exit("pool: stage-6 generations of one layout only")
+    lay = gens[0]["lay"]
+    log_base = np.concatenate([-g["lay"].log_vol - g["log_q"] for g in gens])  # no per-generation shift
+    base = np.exp(log_base - log_base.max())
+    inst_all = {k: np.concatenate([g["lay"].to_inst(g["x"])[k] for g in gens]) for k in lay.to_inst(gens[0]["x"][:1])}
+    a1_frac, c4_tc, c4_first = (np.concatenate([g[k] for g in gens]) for k in ("a1_frac", "c4_tc", "c4_first"))
+
+    def row_lik(band):
+        return np.concatenate([np.column_stack([band_pass(g["ok_all"][:, k], g["needs_all"][:, k].T, band)
+                                                for k in range(len(SPLIT_NAMES))]) for g in gens])
+    print(f"POOLED (report-only, own-generation weights): {', '.join(args.prefixes)}; "
+          f"{sum(g['meta']['n'] for g in gens)} proposals")
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    shares = []
+    named = [(f"{lo:g}-{hi:g} mm", row_lik((lo, hi)), A1_EXPECT[r], r < A1_TAU_ROWS_SCORED)
+             for r, (lo, hi) in enumerate(SHIELD_ROWS_MM)]
+    named.append(("no F3 (report only)", row_lik(None), None, False))
+    for name, L, expect, scored_tau in named:
+        ws = base[:, None] * L / len(SPLIT_NAMES)
+        wr = ws.sum(axis=1)
+        sel = wr > 0
+        Wr = wr[sel] / wr[sel].sum()
+        shares.append(report_row(name, Wr, {k: v[sel] for k, v in inst_all.items()}, a1_frac[sel], c4_tc[sel],
+                                 c4_first[sel], ws[sel], expect, scored_tau, rng))
+    for r in range(len(SHIELD_ROWS_MM) - 1):
+        (a, (a_lo, a_hi)), (b, (b_lo, b_hi)) = shares[r], shares[r + 1]
+        half = max((a_hi - a_lo) / 2, (b_hi - b_lo) / 2)
+        print(f"  rule 1, {SHIELD_ROWS_MM[r]} -> {SHIELD_ROWS_MM[r + 1]} mm: A1 share {a:.2f} -> {b:.2f} "
+              f"(rise {b - a:+.2f}, allowed {half:.2f}) -> {'FAILS' if b - a > half else 'holds'}")
+
+
 def cmd_mix(args):
     sets = [json.load(open(p)) for p in args.particles]
     if len({s["gen"] for s in sets}) != 1 or len({s.get("stage", 4) for s in sets}) != 1:
@@ -583,10 +634,14 @@ def main():
     li = sub.add_parser("lift")
     li.add_argument("particles"), li.add_argument("--seed", type=int, required=True)
     li.add_argument("--out", required=True)
+    po = sub.add_parser("pool")
+    po.add_argument("cal"), po.add_argument("survey"), po.add_argument("--prefixes", nargs="+", required=True)
+    po.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None)
     x = sub.add_parser("mix")
     x.add_argument("particles", nargs="+"), x.add_argument("--out", required=True)
     a = ap.parse_args()
-    {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "mix": cmd_mix}[a.cmd](a)
+    {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "pool": cmd_pool,
+     "mix": cmd_mix}[a.cmd](a)
 
 
 if __name__ == "__main__":
