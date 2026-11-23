@@ -1947,6 +1947,32 @@ stage 7 does not run.**
   hammer body, not a uniform felt.
 - **Technician ask, added:** the felt thickness on hammer 64 against a lower-treble hammer (around
   45), both part 201782, with hardness by feel if there is no gauge.
+- **Results** (`tools/top_felt_lever.py`).
+  - Setup: 400 instruments from stage-6 generation 4's level-F4 posterior; C4 swing p50 2.61 mm;
+    the survey-matched reeds (C4 on the 0.51 mm tip, MIDI 96 on 0.66, MIDI 90 on the middle 0.585).
+  - The two corners agree within 0.1 dB.
+  - Median Δ re C4 [p10, p90]:
+
+    | felt h | MIDI 90 | MIDI 96 | MIDI 96 contact |
+    |---|---|---|---|
+    | 1 | −0.3 [−5.0, +2.0] | −13.5 [−18.6, −8.9] | 1.67 T1 |
+    | 0.75 | +1.3 [−1.1, +3.7] | −7.9 [−13.9, −5.4] | 1.42 T1 |
+    | 0.5 | +2.8 [+0.9, +5.2] | −4.4 [−9.7, −2.1] | 1.21 T1 |
+    | 0.05 | +6.0 [+4.6, +7.0] | −2.0 [−5.1, +1.0] | 0.55 T1 |
+    | 0.02 | +5.7 [+4.2, +7.4] | +2.7 [−0.2, +4.3] | 0.33 T1 |
+
+  - **The lever is strong at C7.** A treble felt a quarter to a half thinner brings C7 within about
+    4–8 dB of C4. At MIDI 90 the rigid limit has converged (+6 dB).
+  - **Not yet resolved at C7:**
+    - Its rigid limit has not converged: 0.05 → 0.02 still moves Δ by +4.7 dB.
+    - Its contact (0.33 T1) falls below the two-body floor (0.66–0.91 T1). That may be the
+      patch's multi-mode impact, or the integrator at extreme stiffness; it is unexplained.
+  - **Reading:** C7's verdict rests mainly on the top felt, which nobody has measured. The
+    technician's felt reading (hammer 64 against about 45) is the decisive input. Report-only, as
+    registered.
+- **Top-reed strike points (photo read, 2026-11-23):** not measurable from any held image. No held
+  frame shows reeds 52–64 with a scale, and a resting hammer is not a strike position (the felt
+  rises on an arc). New frames or a physical action are the only routes.
 
 ## 6. Steps
 
