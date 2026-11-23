@@ -10,8 +10,14 @@ For each row (and the report-only no-F3 row), in order of distance from the pool
      level is the particle's own; the grade split is the pair's;
   7. re-check under every check at both corners, with the drift guards; a failing pair is replaced by the next.
 
+With --f4-level (plan §5o amendment, after review): F4 is the level rule at each corner (C4 at the candidate's
+shipped offset in the re-check, the stored random-offset figure reported beside it), the pinned F4 margin is the level
+margin (mean over the corners), guard 1 reports the level margin, the difference table carries each candidate's Delta at
+MIDI 84/90/96 per speed, and F1-middle's pass shares are reported with MIDI 69-71 left out beside the full ones.
+
 Usage:
-    python tools/hammer_step3.py SURVEY CAL_A CAL_B --prefix G3_PREFIX --out-dir DIR [--render --bench BENCH]
+    python tools/hammer_step3.py SURVEY CAL_A CAL_B --prefix PREFIX --out-dir DIR [--render --bench BENCH]
+        [--f4-level TOP_A TOP0_A C4_A TOP_B TOP0_B C4_B]
 """
 
 import argparse
@@ -32,7 +38,11 @@ from hammer_contact import (ANCHORS, BASS_BLANK_LEVELS_IN, BASS_REEDS, CROWN_MM,
 import hammer_contact_smc as H  # noqa: E402
 from hammer_contact_score import ALLOW_DB, SCORED  # noqa: E402
 from hammer_contact_score3c import (DPEAK_MAX_MM, F4_MIN_SWING_MM, F4_NOTES, LETOFF_GAP_MM, LETOFF_NB,  # noqa: E402
-                                    PRIMARY, band_pass, load_refs, score, shield_inputs, shield_need)
+                                    PRIMARY, band_pass, f1_by_grade, load_refs, score, shield_inputs, shield_need)
+import f4_level  # noqa: E402
+
+F1_MIDDLE_TOP = (69, 70, 71)          # §5o (review): F1-middle reported with these left out (70 is not scored)
+MIDDLE = 1                            # grade index of the middle grade
 
 ORIGIN = "fillet-floor"               # the stage-5/6 strike geometry (plan §5j)
 P_MEDIAN = 0.5 * (PRIORS["p"][1] + PRIORS["p"][2])  # step 4: p at the prior median (uniform prior)
@@ -123,8 +133,14 @@ def note_arrays(kb):
             for m, d in kb["notes"].items()}
 
 
-def pinned(notes, i, tau_d, note_set=None):
-    """Step 3's pinned vector for instrument i of a notes dict (keyboard3b layout)."""
+def level_margin(notes, tabs_list):
+    """The level-F4 margin per instrument, Delta - F4_LEVEL_DB, averaged over the corners (dB)."""
+    return np.mean([f4_level.deltas(notes, t)["delta"] - f4_level.F4_LEVEL_DB for t in tabs_list], axis=0)
+
+
+def pinned(notes, i, tau_d, note_set=None, f4_pin=None):
+    """Step 3's pinned vector for instrument i of a notes dict (keyboard3b layout). f4_pin replaces the swing F4
+    margin (the level margin under --f4-level)."""
     use = [m for m in notes if note_set is None or m in note_set]
     c = [np.median([notes[m]["t_contact_T1"][i] for m in use if notes[m]["grade"] == g]) for g in range(3)]
     ends = []
@@ -132,11 +148,11 @@ def pinned(notes, i, tau_d, note_set=None):
         v = notes[m]
         ok = v["voiced_d_peak_mm"][i] <= DPEAK_MAX_MM
         ends.append(np.max(v["voiced_crown_end_mm"][i][ok]) if ok.any() else -np.inf)
-    f4 = min(20 * np.log10(notes[m]["swing_mm"][i] / F4_MIN_SWING_MM) for m in F4_NOTES)
+    f4 = min(20 * np.log10(notes[m]["swing_mm"][i] / F4_MIN_SWING_MM) for m in F4_NOTES) if f4_pin is None else f4_pin
     return np.array(c + [np.median(ends), f4, np.log(tau_d)])
 
 
-def margins(notes, i, fits, rec):
+def margins(notes, i, fits, rec, tabs=None):
     """Guard 1: the worst passing F1 note per grade (dB; fails counted), the F4 margin (dB), the largest d_peak
     against the validity limit (mm), and the bass reach against the primary gap (mm, best valid voiced offset)."""
     f1 = {}
@@ -148,7 +164,10 @@ def margins(notes, i, fits, rec):
                 mg.append(rec[m] + ALLOW_DB - (notes[m]["m2_out_db"][i] + a * notes[m]["swing_mm"][i] + b))
         mg = np.array(mg)
         f1[GRADES[g]] = (float(mg[mg >= 0].min()) if (mg >= 0).any() else np.nan, int((mg < 0).sum()))
-    f4 = min(20 * np.log10(notes[m]["swing_mm"][i] / F4_MIN_SWING_MM) for m in F4_NOTES if m in notes)
+    if tabs is None:
+        f4 = min(20 * np.log10(notes[m]["swing_mm"][i] / F4_MIN_SWING_MM) for m in F4_NOTES if m in notes)
+    else:
+        f4 = float(f4_level.deltas(notes, tabs)["delta"][i] - f4_level.F4_LEVEL_DB)
     dp = max(max(float(v["d_peak_mm"][i]) for v in notes.values()),
              max(float(np.nanmax(v["voiced_d_peak_mm"][i])) if v["voiced"] else float(v["d_peak_vmax_mm"][i])
                  for v in notes.values()))
@@ -157,11 +176,12 @@ def margins(notes, i, fits, rec):
         if v["voiced"] and m - (MIDI_LOWEST - 1) <= PRIMARY[0]:
             ok = v["voiced_d_peak_mm"][i] <= DPEAK_MAX_MM
             reach.append(np.max(v["voiced_crown_end_mm"][i][ok]) - PRIMARY[1] if ok.any() else -np.inf)
-    return dict(f1_worst_pass_db=f1, f4_margin_db=f4, d_peak_vs_limit_mm=dp - DPEAK_MAX_MM,
+    return dict(f1_worst_pass_db=f1, f4_margin_db=f4, f4_kind="swing" if tabs is None else "level",
+                d_peak_vs_limit_mm=dp - DPEAK_MAX_MM,
                 reach_vs_gap_mm=float(min(reach)))
 
 
-def load_pool(prefix, cals, survey):
+def load_pool(prefix, cals, survey, tabs_list=None):
     """Every (proposal, split) pair of the generation: row likelihoods per corner, pinned vectors, run locations."""
     meta = json.load(open(f"{prefix}.meta.json"))
     lay = H.layout_of(meta)
@@ -171,23 +191,32 @@ def load_pool(prefix, cals, survey):
     rows = list(H.SHIELD_ROWS_MM) + [None]
     L = np.zeros((len(rows), len(cals), n, ns))
     pins = np.full((n, ns, 6), np.nan)
+    f1m = np.zeros((len(cals), n, ns), bool)      # F1-middle passes under the full rule, per corner
+    L_skip = np.zeros_like(L)                     # row likelihoods with F1_MIDDLE_TOP unscored (report)
     where = {}
     tau = lay.to_inst(x)["tau_d"]
     for ci, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
         for s, sp in enumerate(H.SPLIT_NAMES):
             path = f"{prefix}_c{ci}_{sp}.json"
             kb = json.load(open(path))
+            notes = note_arrays(kb)
             for c, (fits, rec) in enumerate(refs):
-                ok, needs = shield_inputs(kb, fits, rec)
+                f4_fn = None if tabs_list is None else f4_level.mask_fn(tabs_list[c])
+                ok, needs = shield_inputs(kb, fits, rec, f4_fn)
                 for r, band in enumerate(rows):
                     L[r, c, idx, s] = band_pass(ok, needs, band)
-            notes = note_arrays(kb)
+                ok_s, needs_s = shield_inputs(kb, fits, rec, f4_fn, F1_MIDDLE_TOP)
+                for r, band in enumerate(rows):
+                    L_skip[r, c, idx, s] = band_pass(ok_s, needs_s, band)
+                f1m[c, idx, s] = f1_by_grade(notes, kb["n"], fits, rec).get(MIDDLE, True)
+            lvl = None if tabs_list is None else level_margin(notes, tabs_list)
             for j, i in enumerate(idx):
-                pins[i, s] = pinned(notes, j, tau[i])
+                pins[i, s] = pinned(notes, j, tau[i], f4_pin=None if lvl is None else float(lvl[j]))
                 where[(int(i), s)] = (path, j)
             print(f"  pool: chunk {ci} split {sp} read", flush=True)
     base = np.exp((-lay.log_vol - log_q) - (-lay.log_vol - log_q).max())
-    return dict(meta=meta, lay=lay, x=x, L=L, pins=pins, where=where, base=base, rows=rows, refs=refs)
+    return dict(meta=meta, lay=lay, x=x, L=L, pins=pins, where=where, base=base, rows=rows, refs=refs, f1m=f1m,
+                L_skip=L_skip, tabs=tabs_list)
 
 
 def ranked(pool, r):
@@ -297,7 +326,7 @@ def build(pool, i, s, row_lo, measured):
     return cand, rep
 
 
-def recheck(cand, refs, row_lo):
+def recheck(cand, refs, row_lo, tabs_list=None):
     """Step 7: every check at both corners on the finished candidate (n = 1)."""
     kb = dict(n=1, instruments={k: np.atleast_1d(v).tolist() for k, v in cand.items()
                                 if k not in ("notes", "split")} | dict(z_star=[cand["z_star"].tolist()],
@@ -305,13 +334,19 @@ def recheck(cand, refs, row_lo):
                                                                         m_h=[np.asarray(cand["m_h"]).tolist()]),
               notes=cand["notes"])
     out = []
-    for fits, rec in refs:
-        notes, _, f1, _, _, f4, valid = score(kb, fits, rec)
+    for c, (fits, rec) in enumerate(refs):
+        tabs = None if tabs_list is None else tabs_list[c]
+        notes, _, f1, _, _, f4, valid = score(kb, fits, rec, None if tabs is None else f4_level.mask_fn(tabs))
         s_prim = float(shield_need(notes, 1, *PRIMARY)[0])
         grid = np.mean([shield_need(notes, 1, nb, gap)[0] <= row_lo for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
         out.append(dict(f1=bool(f1[0]), f4=bool(f4[0]), valid=bool(valid[0]), s_star_primary_mm=s_prim,
                         f2f3_primary=bool(s_prim <= row_lo), letoff_grid_share=float(grid),
-                        margins=margins(notes, 0, fits, rec),
+                        margins=margins(notes, 0, fits, rec, tabs),
+                        f1_middle={"full": bool(f1_by_grade(notes, 1, fits, rec).get(MIDDLE, [True])[0]),
+                                   "without_69_71": bool(f1_by_grade(notes, 1, fits, rec,
+                                                                     F1_MIDDLE_TOP).get(MIDDLE, [True])[0])},
+                        **({} if tabs is None else {"f4_level_delta_db_shipped_c4":
+                                                    float(f4_level.deltas(notes, tabs)["delta"][0])}),
                         passes=bool(f1[0] and f4[0] and valid[0] and s_prim <= row_lo)))
     return out, note_arrays(kb)
 
@@ -373,11 +408,16 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--bench", default="target/release/preamp-bench")
+    ap.add_argument("--f4-level", nargs=6, default=None,
+                    metavar=("TOP_A", "TOP0_A", "C4_A", "TOP_B", "TOP0_B", "C4_B"),
+                    help="level-based F4 tables per corner, in CAL_A / CAL_B order (plan §5o)")
     a = ap.parse_args()
+    tabs_list = None if a.f4_level is None else [f4_level.load(*a.f4_level[0:3]), f4_level.load(*a.f4_level[3:6])]
+    table_notes = TABLE_NOTES if tabs_list is None else tuple(sorted(set(TABLE_NOTES) | {f4_level.C4_MIDI}))
     os.makedirs(a.out_dir, exist_ok=True)
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
                 if r.get("onset", {}).get("status") == "line"}
-    pool = load_pool(a.prefix, (a.cal_a, a.cal_b), a.survey)
+    pool = load_pool(a.prefix, (a.cal_a, a.cal_b), a.survey, tabs_list)
     report = {}
     for r, band in enumerate(pool["rows"]):
         name = "noF3" if band is None else f"row{band[0]:g}-{band[1]:g}"
@@ -385,6 +425,17 @@ def main():
         order, med, spread, d2_med, n_pool = ranked(pool, r)
         print(f"== {name}: pool {n_pool} pairs; centre {np.round(med, 3).tolist()}; weighted median distance "
               f"{d2_med:.3f}", flush=True)
+        # How the row leans on F1-middle's top (review): the posterior with MIDI 69-71 unscored, its mass against the
+        # registered posterior's, and the share of it the full F1-middle keeps (the rest is what 69-71 exclude).
+        w_full = pool["base"][None, :, None] * pool["L"][r]
+        w_skip = pool["base"][None, :, None] * pool["L_skip"][r]
+        f1_mid = {f"corner_{c}": {"mass_unscored_over_scored": float(w_skip[c].sum() / w_full[c].sum()),
+                                  "share_kept_by_full_f1_middle": float(np.sum(w_skip[c] * pool["f1m"][c])
+                                                                        / w_skip[c].sum())}
+                  for c in range(len(pool["refs"]))}
+        print(f"  F1-middle with MIDI 69-71 unscored: posterior mass x, share the full rule keeps: "
+              + "; ".join(f"{k} x{v['mass_unscored_over_scored']:.2f}, {v['share_kept_by_full_f1_middle']:.3f}"
+                          for k, v in f1_mid.items()), flush=True)
         tried = []
         for (i, s, d2) in order[:MAX_TRIES]:
             cand, rep = build(pool, i, s, lo, measured)
@@ -392,21 +443,36 @@ def main():
                 tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, rejected=rep))
                 print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): {rep}", flush=True)
                 continue
-            checks, notes_c = recheck(cand, pool["refs"], lo)
+            checks, notes_c = recheck(cand, pool["refs"], lo, tabs_list)
             run_notes = set(int(m) for m in json.load(open(pool["where"][(i, s)][0]))["notes"])
-            d2_after = float(np.sum(((pinned(notes_c, 0, cand["tau_d"], run_notes) - med) / spread) ** 2))
+            pin = None if tabs_list is None else float(level_margin(notes_c, tabs_list)[0])
+            d2_after = float(np.sum(((pinned(notes_c, 0, cand["tau_d"], run_notes, pin) - med) / spread) ** 2))
             ok = all(c["passes"] for c in checks) and d2_after <= d2_med
             path, j = pool["where"][(i, s)]
-            before = [margins(note_arrays(json.load(open(path))), j, fits, rec) for fits, rec in pool["refs"]]
+            notes_pair = note_arrays(json.load(open(path)))
+            before = [margins(notes_pair, j, fits, rec, None if tabs_list is None else tabs_list[c])
+                      for c, (fits, rec) in enumerate(pool["refs"])]
             entry = dict(rep, distance_before=d2, distance_after=d2_after, distance_limit=d2_med, checks=checks,
-                         margins_before=before)
+                         margins_before=before, f1_middle_share=f1_mid)
+            if tabs_list is not None:  # the stored random-offset C4 figure, beside the shipped one in the checks
+                entry["f4_level_delta_db_stored_c4"] = [float(f4_level.deltas(notes_pair, t)["delta"][j])
+                                                        for t in tabs_list]
             tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, accepted=ok))
             print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f} -> {d2_after:.3f}, limit {d2_med:.3f}): "
                   f"checks {[c['passes'] for c in checks]} -> {'ACCEPTED' if ok else 'next'}", flush=True)
             if ok:
-                tab = speed_table(cand, TABLE_NOTES, SPEEDS)
+                tab = speed_table(cand, table_notes, SPEEDS)
                 entry["table"] = {m: [{k: v for k, v in t.items() if k not in ("r", "rd")} for t in rows]
                                   for m, rows in tab.items()}
+                if tabs_list is not None:  # step 8 (review): each candidate's top-octave balance, per speed
+                    entry["f4_level_delta_db"] = {
+                        f"corner_{c}": {f"{sp:g}": {str(m): float(f4_level._top_level(t["top0"], m, [tab[m][k]["swing_mm"]],
+                                                                                   "level_db")[0][0]
+                                                                - f4_level.interp(t["c4"], f4_level.C4_MIDI,
+                                                                                  [tab[f4_level.C4_MIDI][k]["swing_mm"]])[0])
+                                                    for m in F4_NOTES}
+                                        for k, sp in enumerate(SPEEDS)}
+                        for c, t in enumerate(tabs_list)}
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
                 if a.render:
                     entry["renders"] = render(cand, name, a.out_dir, a.bench)

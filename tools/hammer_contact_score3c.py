@@ -69,18 +69,12 @@ def shield_share(need, band):
     return np.clip((hi - need) / (hi - lo), 0.0, 1.0)
 
 
-def score(kb, fits, rec, f4_fn=None):
-    """Apply the §5i rules. Returns (notes, inst, f1, f23, f3_only, f4, valid); f23(n_b, gap) gives the let-off +
-    shield mask at one grid point. f4_fn(notes) replaces the swing F4 with another F4 mask (the level-based F4,
-    plan §5o); None keeps the registered swing rule."""
-    n = kb["n"]
-    notes = {int(m): {k: (np.array(v, dtype=float) if isinstance(v, list) else v) for k, v in d.items()}
-             for m, d in kb["notes"].items()}
-    inst = {k: np.array(v) for k, v in kb["instruments"].items()}
-
+def f1_by_grade(notes, n, fits, rec, skip=()):
+    """F1 (mode 2, §5d robust rule) per felt grade: {grade: pass mask}. `skip` leaves scored notes out (a report of how
+    a grade's verdict depends on them, plan §5o); the registered rule is skip=()."""
     fails, cnt = {}, {}
     for m in SCORED:
-        if m not in notes or m not in rec:
+        if m not in notes or m not in rec or m in skip:
             continue
         v = notes[m]
         a, b = fits.get(m, (0.0, 0.0))
@@ -89,9 +83,21 @@ def score(kb, fits, rec, f4_fn=None):
         fails.setdefault(g, np.zeros(n, int))
         cnt[g] = cnt.get(g, 0) + 1
         fails[g] += chain > rec[m] + ALLOW_DB
+    return {g: f <= MAX_FAIL_FRACTION * cnt[g] for g, f in fails.items()}
+
+
+def score(kb, fits, rec, f4_fn=None, f1_skip=()):
+    """Apply the §5i rules. Returns (notes, inst, f1, f23, f3_only, f4, valid); f23(n_b, gap) gives the let-off +
+    shield mask at one grid point. f4_fn(notes) replaces the swing F4 with another F4 mask (the level-based F4,
+    plan §5o); None keeps the registered swing rule. f1_skip leaves scored notes out of F1 (a report, plan §5o)."""
+    n = kb["n"]
+    notes = {int(m): {k: (np.array(v, dtype=float) if isinstance(v, list) else v) for k, v in d.items()}
+             for m, d in kb["notes"].items()}
+    inst = {k: np.array(v) for k, v in kb["instruments"].items()}
+
     f1 = np.ones(n, bool)
-    for g, f in fails.items():
-        f1 &= f <= MAX_FAIL_FRACTION * cnt[g]
+    for g_pass in f1_by_grade(notes, n, fits, rec, f1_skip).values():
+        f1 &= g_pass
 
     def f23(n_b, gap):
         return shield_need(notes, n, n_b, gap) <= SHIELD_MM
@@ -116,10 +122,10 @@ def survivors(kb, fits, rec):
     return f1 & f23(*PRIMARY) & f4 & valid
 
 
-def shield_inputs(kb, fits, rec, f4_fn=None):
+def shield_inputs(kb, fits, rec, f4_fn=None, f1_skip=()):
     """Stage 6 (plan §5n): what every shield row needs, computed once per run. Returns (ok, needs): ok is F1, F4 and
     the validity flag together; needs[j] is the smallest passing clearance at the j-th let-off grid point."""
-    notes, _, f1, _, _, f4, valid = score(kb, fits, rec, f4_fn)
+    notes, _, f1, _, _, f4, valid = score(kb, fits, rec, f4_fn, f1_skip)
     needs = np.array([shield_need(notes, kb["n"], nb, gap) for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
     return f1 & f4 & valid, needs
 
