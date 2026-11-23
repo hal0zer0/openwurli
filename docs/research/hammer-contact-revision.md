@@ -27,6 +27,30 @@ cross-checks:
 
 The experimental `set_hammer_contact_scale` becomes a felt-stiffness (hardness) multiplier.
 
+**Also retired (maintainer decision, 2026-11-23): the per-note part of `tables::output_scale`.**
+It does two jobs, and only one of them goes.
+- **Kept: the absolute level anchor,** `CalibrationConfig::target_db` (−29.55 dB). It holds C4 v100
+  at about 9.5 mV peak at the preamp input, inside the physical estimate for the plate swing at
+  TR-1 (147 V × dC/C_node). The plugin's output gain then scales the result for use in a DAW. It
+  is one constant for the whole keyboard, and step 5 re-holds it.
+- **Retired: the per-note levelling layered on top of it.** It was added for reasons the
+  revision removes:
+  - **Treble roll-off "to simulate technician voicing"** (2026-02-15): a hand-set slope, now
+    −0.04 dB per semitone above C4.
+  - **Normalising every note to C4 at the same velocity** (2026-02-18): through an RMS estimate
+    of the note's own pickup law. It was added because the old 1/(1−y) pickup and its misread
+    2312 Hz corner unbalanced the registers (spread at v40 14 → 5.6 dB). As a side effect, C4's
+    velocity curve sets the span for the whole keyboard (pickup-overlap-law.md).
+  - **An empirical register trim** (2026-02-19; re-measured 2026-09-23): 13 anchors fitted to
+    full-chain renders, which took the ff spread from 13.9 to 0.2 dB.
+- **Why it goes.** A 200A has no per-note gain. Its evenness comes from the swing and from the
+  bounded voicing variables: the rest gap (about 1 dB) and lateral centring. Per-note levelling
+  would flatten, by gain, exactly what the hammer physics and F4 decide.
+  - Anything that replaces it must be a voicing allowance inside that physical range.
+  - Whatever F4 passes is the balance that ships (§5o).
+- **Goes with it in step 4:** the pickup RMS estimate (`tables::pickup_rms_proxy_law` and its
+  numeric core), whose only user is `output_scale`.
+
 ## 2. A shipping defect this revision fixes
 
 `tables::eigenvalues(mu)` is wrong above mode 1 whenever the tip mass ratio μ > 0. Its table
@@ -115,8 +139,8 @@ on its own first would be a separate sound change, then a second one when the FE
   - the decay law (separately unverified), air drag and the damper
   - the C4 v100 level anchor
 - **MIDI velocity → hammer speed** is a controller convention, registered before any render, not
-  tuned: log-linear from v_pp to v_ff. `output_scale`'s velocity-aware RMS proxy follows the new
-  velocity → swing map.
+  tuned: log-linear from v_pp to v_ff. Each note's velocity response comes from its own physics:
+  the per-note levelling in `output_scale` retires (§1), and only the global level anchor stays.
 
 ## 4. Inputs: priors stated before any render
 
@@ -1566,11 +1590,11 @@ folded in below.
     2 kHz gains a few dB on the equal-loudness contours (ISO 226). But a C4 at 2.85 mm spreads its
     power over H1–H3 in separate critical bands, and their summation (Zwicker) is worth an
     estimated 5–10 dB.
-- **`output_scale`: physically it retires (physics review).**
+- **`output_scale`: its per-note levelling retires (physics review; maintainer decision 2026-11-23, §1).**
   - A 200A has no per-note gain. Evenness comes from the swing and the bounded voicing variables:
     rest gap (about 1 dB) and lateral centring. Anything that replaces it must be a voicing
     allowance inside that range.
-  - **Decision for the maintainer.** If it retires, whatever F4 passes is what ships. Shipping C7
+  - **Decided: it retires,** so whatever F4 passes is what ships. The level anchor stays. Shipping C7
     sits 3.7 dB under C4. The step-3 candidates would sit about 20 dB under (decay-free) and
     24–26 dB under (250 ms).
   - −20 dB was approved as a falsifier, not a target. A technician would call a note 100× down in
