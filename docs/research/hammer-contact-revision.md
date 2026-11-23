@@ -2011,12 +2011,27 @@ stage 7 does not run.**
     % shorter, with bootstrap intervals spanning both the 5 % and the 10 % clause.
   - Per the plan's bootstrap reading, that is "unresolved at this ESS", not a reversal of g3–g4.
 - **Generation 6 runs per the stopping rule** (proposal seed 6006, keyboard seeds 6600–6602).
-- **Pooling, asked for a ruling and not used unless ruled in:**
-  - Whether generations may be pooled under multiple-importance-sampling (deterministic-mixture)
-    weights is an estimator question. Re-weighting earlier samples with proposals built from them is
-    adaptive importance sampling's consistency subtlety.
-  - The pooled set is fixed now, before g6 is weighed: g4, g5 and g6. If pooling is allowed, pooled
-    and single-generation results are reported side by side.
+- **Pooling: the ruling (estimator review, 2026-11-23).**
+  - The pooled set was fixed before g6 was weighed: g4, g5 and g6.
+  - **Deterministic-mixture (balance) weights: NO.**
+    - Each proposal's kernel is centred on the previous generation's own particles. So a pooled
+      point's mixture denominator contains a component centred on that point, carrying the point's
+      own weight.
+    - The heaviest points get the largest denominator boost. At this ESS that is an O(1) bias of
+      unknown sign (the adaptive-importance-sampling problem in concrete form).
+  - **Valid: each point under its own generation's weight,** prior/q_g × P(pass), per row and per
+    corner, on one common scale (no per-generation shift). Every weight is then conditionally
+    unbiased. The 20 % defensive share bounds every weight at prior/q ≤ 5.
+  - **Report-only.**
+    - The pooling question arose after g5 fell short, with g4 and g5 already seen, so a pooled stop
+      would be decided by data already seen.
+    - Every registered verdict is read off the registered single-generation estimator, under the
+      stopping rule (g6, then up to g8).
+    - The own-weight pool of g4–g6 is reported beside it: per-row Kish ESS, the C4 bootstrap at that
+      ESS, and any disagreement stated, not reconciled.
+  - **Optional route to the bar:** change the proposal, not the estimator, for instance a kernel
+    weighted toward the binding row. It is valid with the defensive share kept, but must be
+    registered before g7 is proposed.
 
 ## 6. Steps
 
