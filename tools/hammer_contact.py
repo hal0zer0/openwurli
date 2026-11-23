@@ -581,13 +581,16 @@ def calibrate(notes, n, seed, bench, sensor, workdir, out):
 
 
 
-def strike_w_chunked(rd, m_h, v, z_star, p, d_s_mm, chunk=STIFFNESS_CHUNK, tau_d=None):
+STRIKE_KEYS = ("n_contacts", "t_contact_T1", "t_first_T1", "tip_mm", "pick_mm", "crown_end_swing_mm", "d_peak_mm",
+               "energy_err")
+
+
+def strike_w_chunked(rd, m_h, v, z_star, p, d_s_mm, chunk=STIFFNESS_CHUNK, tau_d=None, keys=STRIKE_KEYS):
     """strike_batch_w in chunks of similar contact stiffness, so the stiffest sample doesn't set every
-    sample's step. Same physics and per-chunk step rule; results reassembled in the input order."""
+    sample's step. Same physics and per-chunk step rule; results reassembled in the input order. `keys`
+    selects which of strike_batch_w's per-sample results come back."""
     dmax = ((p + 1) * 0.5 * m_h * v ** 2 / (F_REF / z_star ** p)) ** (1 / (p + 1))
     order = np.argsort(dmax / v)
-    keys = ("n_contacts", "t_contact_T1", "t_first_T1", "tip_mm", "pick_mm", "crown_end_swing_mm", "d_peak_mm",
-            "energy_err")
     out = {}
     for i0 in range(0, len(order), chunk):
         idx = order[i0:i0 + chunk]

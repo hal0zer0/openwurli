@@ -1696,6 +1696,65 @@ folded in below.
   - Guard 1 reports the level margin.
   - Nothing else changes.
 
+**§1 decomposition and the top-reed bracket (2026-11-23; physics review: before step 3).**
+- **Decomposition** (`tools/swing_decomposition.py`):
+  - Setup: 300 instruments drawn from the level-F4 posterior, struck again at zero offset under the
+    damper-felt split.
+  - The integration's own two-body quantities are read back: restitution from the hammer's
+    momentum, and the mode-1 share D.
+  - Every factor is in dB against the old law's prior centre (2.24 g, 2.21 m/s, e 0.5, D 0.51,
+    strike at 0.5 L). The factors multiply out exactly at every note, and the old cap never binds.
+
+  | MIDI | integrated / old centre | speed | mass | strike point | 1 + e | D | felt loss |
+  |---|---|---|---|---|---|---|---|
+  | 33 | +9.5 | +2.3 | +2.0 | +0.1 | +2.5 | +4.8 | 11 % |
+  | 48 | +7.7 | +2.3 | −0.2 | −0.6 | +2.7 | +4.6 | 13 % |
+  | 60 | +6.3 | +2.3 | −0.2 | −2.3 | +2.4 | +4.4 | 21 % |
+  | 72 | +5.0 | +2.3 | −0.2 | −1.3 | +3.3 | +1.3 | 24 % |
+  | 84 | +2.6 | +2.3 | −1.7 | −0.9 | +3.6 | −1.1 | 36 % |
+  | 90 | −2.2 | +2.3 | −1.6 | −0.0 | +5.7 | −8.7 | 36 % |
+  | 96 | −13.7 | +2.3 | −1.5 | +0.3 | +8.1 | −24.0 | 42 % |
+
+  - **Up to C5**, the departures are the physics review's explanation, now sized per note: the ff
+    speed (+2.3 dB), a near-elastic contact (e_eff 0.97–1.18 against the old 0.5), and a larger
+    mode-1 share (D 0.85–0.89 against 0.51). In the bass, add the heavier hammer.
+  - **At the top**, D collapses (0.45, 0.19 and 0.03 at MIDI 84, 90 and 96): the contact-time cliff.
+    There e_eff exceeds 1, because a contact longer than T1 is no longer a two-body collision.
+  - **The energy-share residual** (D as mode 1's share of the reed's energy):
+    - −1.4 dB [−1.9, −1.1] at C4; −0.6 and −1.0 dB medians in the bass.
+    - It grows only where the contact reaches T1, as the two-body picture fails. The contact-time
+      factor carries it, so there is no defect sign.
+  - The bass offset against the table itself also includes the table's cut at the tables' reach.
+- **Reed geometry: model debt from MIDI 69 up** (sources as graded below).
+  - The tabulated reed lengths are the whole reed, end to end, base included: the technician's
+    formula from 8 measured NOS reeds ("end to end"; MEASURED, forum). A vendor cutting chart runs
+    1–4 % under it at reeds 52–64 (DERIVED).
+  - No source gives the free length or the clamp line. Base thickness is .032–.034″; a 200A tongue
+    is "around .026″" (one vendor figure).
+  - The FE reed built on the whole length:
+    - From MIDI 69 up its bare pitch is BELOW the note's: ×1.00 at 69, ×1.09 at C5, ×1.48 at C6,
+      ×1.83 at C7.
+    - No solder can then be added. `reed_data` scales the frequencies to pitch but keeps that
+      geometry's mass and mode shapes.
+    - Real reeds carry tip plates or solder up to reed 52 (MIDI 84): the technician names 53 as the
+      first without.
+    - So the mismatch points at the length, not at the tip mass.
+  - **Bracket at MIDI 84 / 90 / 96** (`tools/top_reed_bracket.py`; 400 posterior instruments, strike
+    law and floor re-applied in mm). Two geometries that reach pitch:
+    - **short:** the tabulated taper over a free length solved to pitch, 26.5 / 22.3 / 18.8 mm. That
+      implies a base of 5.8–6.6 mm, consistent across the three notes.
+    - **thick:** the whole profile scaled up, which needs a root past .034″ and is implausible.
+    - Median change in Δ: short −2.3 / −4.0 / +2.0 dB, thick −1.6 / −1.1 / +1.4 dB. Per-instrument
+      p10–p90 reaches −10 to +5 dB.
+    - The cliff survives every geometry: C7 stays about 12 dB under C4 in the short geometry.
+  - **Consequence:**
+    - F4 at the top rests on an unsourced free length, so it is reported as conditional on the reed
+      geometry.
+    - The same geometry sets the treble grade's mode ratios and contact, so F1 in the treble grade
+      (MIDI 74–90) shares that condition.
+    - Open asks: the free length or base length by caliper on one NOS top reed (technician; listed as
+      wanted), and the strike point on the top reeds (photo read, asked).
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
