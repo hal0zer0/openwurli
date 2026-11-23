@@ -1840,6 +1840,43 @@ a caliper reading becomes the prerequisite.
     mass, which the technician's "mysterious" does not confirm. If they are not at the tip, the
     ≤ 52 clause and the μ reading both change.
 
+**Stage 7 checks, run 2026-11-23 (`tools/reed_geometry.py build`): the common base is contradicted;
+stage 7 does not run.**
+- **Falsifier 1 passes.**
+  - b_n over reeds 53–64 at the middle tip: 5.96–6.67 mm, median b = 6.57 mm, largest |b_n − b|
+    0.61 mm.
+  - Reeds 53–58 median 6.31 mm, 59–64 median 6.65 mm: 0.34 mm apart, which gives the two-blank
+    dispute no support.
+  - Tip band: 5.75–6.50 mm (0.51 mm tip) and 6.15–6.82 mm (0.66 mm tip).
+- **Falsifier 2 passes.** Every reed ≤ 52 is sharp at zero solder: at b (least sharp MIDI 84,
+  ×1.062), at both band ends (×1.014 and ×1.070), and at both tip ends.
+- **The C4 mode-2 check FAILS for the free length.**
+  - With the base, C4 needs μ 0.44–0.46 of tip mass to reach pitch, and its band is 6.88–7.50:
+    5.613 lies outside.
+  - The old whole-length geometry (μ 0.15) gives 5.53–6.06, which contains it.
+  - So the check discriminates, against the new geometry.
+- **The other surveyed lines** (unscored, §5c's identity caveats), on reeds 21–64: 26 lines; 13
+  inside the old band, 7 inside the new.
+  - Reeds 23–33 (MIDI 55–65): old 8 of 8, new 0 of 8. Shortening those reeds forces tip masses of
+    μ 0.29–0.67, which put mode 2 far above every measurement.
+  - MIDI 67–81: mixed (old 5, new 6 of 9).
+  - MIDI 83–96: neither band holds several lines (ratios 4.8–4.9 and 5.6–5.7), which may be
+    identity cases.
+- **Reading.**
+  - Where plates exist, the recorded mode-2 lines fit the whole length with a light tip mass, not a
+    6.6 mm shorter reed with a heavy one.
+  - Only the plate-free top reeds need the shorter length to reach pitch at all.
+  - So at least one of the construction's premises fails: the common base across 21–64, the plates
+    as tip mass, or the linear taper over the free length. The data cannot say which.
+- **Consequence, as registered:**
+  - The common base is wrong as constructed, and a caliper reading is the prerequisite. The
+    caliper ask stands: a top reed's base and thicknesses, one bass reed's base, and the plate's
+    position and mass on a reed ≤ 52.
+  - The working model stays the whole-length geometry. Stage 6 continues under the level-based F4
+    (generation 4), with treble F1 and F4 conditional on the reed geometry (above).
+  - Any other geometry hypothesis, for instance a base on the plate-free top reeds only, is a new
+    registration with its own review.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
