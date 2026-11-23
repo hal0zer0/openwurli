@@ -2032,6 +2032,19 @@ stage 7 does not run.**
   - **Optional route to the bar:** change the proposal, not the estimator, for instance a kernel
     weighted toward the binding row. It is valid with the defensive share kept, but must be
     registered before g7 is proposed.
+- **Proposal amendment for generation 7 (registered 2026-11-23, before g6 is weighed; applies only
+  if g6 misses the stopping rule).** Agreed by the maintainer, subject to the estimator review.
+  - **Kernel weights:** 0.5 × the usual equal-corner mix of the sampling-target weights, plus 0.5 ×
+    the binding row's own weights from the same source generation.
+  - **The binding row, by rule:** the registered (row, corner) with the lowest ESS in the source
+    generation. Nothing is chosen by eye.
+  - **Unchanged:**
+    - the 20 % defensive share of prior draws;
+    - the importance weights, which use the realised proposal density that `propose` computes from
+      the blended kernel, so every weight stays valid;
+    - the estimator, the stopping rule, the rows and the corners.
+  - **Seeds:** proposal 6007, keyboard 6700–6702.
+  - **Later generations:** the same rule, re-applied at each generation from its own source.
 
 ## 6. Steps
 
