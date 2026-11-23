@@ -2045,6 +2045,18 @@ stage 7 does not run.**
     - the estimator, the stopping rule, the rows and the corners.
   - **Seeds:** proposal 6007, keyboard 6700–6702.
   - **Later generations:** the same rule, re-applied at each generation from its own source.
+  - **Estimator review: valid** (it changes only the proposal).
+    - Hardened so the rule holds by construction: `mix --toward-binding-row` takes the argmin of the
+      stored row ESS over the mixed files' registered rows. The source is always one of the files
+      being mixed, and the row's mass on the mix support must equal 1 to 1e-9.
+    - Known risk: the binding corner's loosest rows. Where only loose rows pass, the blend halves
+      the kernel density, so their weights can roughly double. The rule then re-targets the next
+      generation, which is a chase, not a validity problem.
+    - Optional pre-check if g6 misses, before the 70-minute run: predict each (row, corner)'s ESS
+      under the blended proposal from g6's own samples, ESS′ ≈ N·(mean w)² / mean(w²·q6/q′), at
+      share 0.5 against 0. q′ is evaluated leave-one-out (each point's own kernel component dropped),
+      since the full q′ carries the same self-term as mixture pooling. Any change of share is still
+      proposal-only, and is registered before g7 is proposed.
 
 ## 6. Steps
 

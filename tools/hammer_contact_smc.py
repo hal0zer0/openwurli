@@ -608,19 +608,21 @@ def cmd_mix(args):
     w = np.array(list(W.values()))
     w = w / w.sum()
     toward = None
-    if args.toward:
-        # Registered g7 amendment (plan §5o): blend the binding row's own weights into the kernel. Only the proposal
-        # changes; propose computes log_q from these weights, so every importance weight stays valid.
-        t = json.load(open(args.toward))
-        if t["gen"] != sets[0]["gen"]:
-            sys.exit("--toward comes from a different generation")
-        row = t["rows"][args.toward_row]
-        wr = {tuple(xx): ww for xx, ww in zip(t["x"], row["W"])}
+    if args.toward_binding_row:
+        # Registered g7 amendment (plan §5o): blend the binding row's own weights into the kernel. The binding row is
+        # chosen BY RULE, in code: the registered (row, corner) with the lowest stored ESS among the files being mixed.
+        # Only the proposal changes; propose computes log_q from these weights, so every importance weight stays valid.
+        cands = [(row["ess"], fi, ri) for fi, st in enumerate(sets) for ri, row in enumerate(st.get("rows", []))]
+        if not cands:
+            sys.exit("--toward-binding-row: the mixed files carry no registered rows")
+        _, fi, ri = min(cands)
+        src, row = sets[fi], sets[fi]["rows"][ri]
+        wr = {tuple(xx): ww for xx, ww in zip(src["x"], row["W"])}
         w_row = np.array([wr.get(tuple(xx), 0.0) for xx in x])
-        if not w_row.sum() > 0:
-            sys.exit("--toward row has no weight on the mix's support")
-        w = (1 - args.toward_share) * w + args.toward_share * w_row / w_row.sum()
-        toward = dict(file=args.toward, row=row["band"], row_ess=row["ess"], share=args.toward_share)
+        if abs(w_row.sum() - 1.0) > 1e-9:  # every row particle must sit on the mix's support (no silent renormalising)
+            sys.exit(f"--toward-binding-row: row mass on the mix support is {w_row.sum():.12f}, not 1")
+        w = (1 - args.toward_share) * w + args.toward_share * w_row
+        toward = dict(file=args.particles[fi], row=row["band"], row_ess=row["ess"], share=args.toward_share)
     json.dump(dict(gen=sets[0]["gen"], stage=sets[0].get("stage", 4), x=x.tolist(), W=w.tolist(),
                    ess=float(1.0 / np.sum(w ** 2)), mixed_from=args.particles,
                    **({} if toward is None else {"toward": toward})), open(args.out, "w"))
@@ -656,8 +658,8 @@ def main():
     po.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None)
     x = sub.add_parser("mix")
     x.add_argument("particles", nargs="+"), x.add_argument("--out", required=True)
-    x.add_argument("--toward", default=None, help="g7 amendment: a weighed particles file whose row to blend in")
-    x.add_argument("--toward-row", type=int, default=0, help="index into that file's registered rows")
+    x.add_argument("--toward-binding-row", action="store_true",
+                   help="g7 amendment: blend in the registered row with the lowest ESS among the mixed files (by rule)")
     x.add_argument("--toward-share", type=float, default=0.5, help="kernel weight share given to that row (registered 0.5)")
     a = ap.parse_args()
     {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "pool": cmd_pool,
