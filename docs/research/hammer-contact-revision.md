@@ -1999,6 +1999,25 @@ stage 7 does not run.**
   frame shows reeds 52–64 with a scale, and a resting hammer is not a strike position (the felt
   rises on an arc). New frames or a physical action are the only routes.
 
+**Stage 6 under the level-based F4: generations 4–5 (2026-11-23; stopping rule §5n).**
+- **ESS per registered row:**
+  - g4: plane −12 309 / 402 / 541 / 635; converged 241 / 310 / 391 / 460.
+  - g5: plane −12 246 / 323 / 441 / 531; converged 140 / 190 / 271 / 341.
+  - Not degenerate: g5's strictest row at the converged corner has top-1 / top-5 weight 0.059 /
+    0.120. Each generation is a noisy sample.
+- **Registered checks:** the A1 expectation holds in every row and generation, and rule 1 holds.
+  Rule 2 fails as before.
+  - The C4 prediction HOLDS at plane −12 in g5 but reads "neither" at the converged corner: 6.9–9.6
+    % shorter, with bootstrap intervals spanning both the 5 % and the 10 % clause.
+  - Per the plan's bootstrap reading, that is "unresolved at this ESS", not a reversal of g3–g4.
+- **Generation 6 runs per the stopping rule** (proposal seed 6006, keyboard seeds 6600–6602).
+- **Pooling, asked for a ruling and not used unless ruled in:**
+  - Whether generations may be pooled under multiple-importance-sampling (deterministic-mixture)
+    weights is an estimator question. Re-weighting earlier samples with proposals built from them is
+    adaptive importance sampling's consistency subtlety.
+  - The pooled set is fixed now, before g6 is weighed: g4, g5 and g6. If pooling is allowed, pooled
+    and single-generation results are reported side by side.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
