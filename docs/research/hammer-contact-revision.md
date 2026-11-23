@@ -1921,6 +1921,23 @@ stage 7 does not run.**
     - A 1969 service note: "Note #43 thru #52 have reed plates".
   - **Not found anywhere:** reed free length, tip thickness for reeds 52–64, solder mass, hammer
     mass, felt hardness, damper decay.
+  - **Held for the caliper-gated geometry stage (fetched 2026-11-23, not yet read):**
+    - Mabie & Rogers 1964 (JASA 36:463): a linearly tapered cantilever with an end mass.
+    - Auciello 1996 (JSV 194:25): a tapered cantilever with an offset tip mass carrying rotary
+      inertia (the solder or plate).
+    - Laura, Maurizi & Pombo 1975 (JSV 41:397): an elastically restrained root with an end mass (the
+      screw clamp).
+    - Chapman 2012 (JASA 131:945): measured kalimba-tongue mode ratios against boundary conditions.
+    - Weighed and set aside (physics review): a compliant clamp. A rotational spring at the root
+      lowers f1 proportionally more than f2 (mode 1's strain sits at the root; the limit, pinned-free,
+      has f1 = 0). So compliance RAISES the mode-2 ratio, as tip mass does, and stage 7 already failed
+      by being too high.
+    - The profile reading is quantitatively plausible. To first order (uniform-beam scaling, derived):
+      - removing b = 6.57 mm from C4's 46.18 mm raises f1 ×1.36;
+      - a speaking portion at reed 21's 0.622–0.645 mm on its 0.831 mm base lowers f1 ×0.75–0.78;
+      - the net is ×1.02–1.06, which needs only light solder, the regime of the 8/8 fit.
+      The ratio is then set by the tongue's own taper shape, where the curved-taper patent enters.
+      One reed (reed 21, not C4) only; the caliper profile is still the test.
 
 **Top-felt lever curve (registered 2026-11-23, before any run; report-only; physics review).**
 - **Why:** C7's verdict likely hangs mainly on the top felt, and nobody has measured it.
