@@ -2057,6 +2057,29 @@ stage 7 does not run.**
       share 0.5 against 0. q′ is evaluated leave-one-out (each point's own kernel component dropped),
       since the full q′ carries the same self-term as mixture pooling. Any change of share is still
       proposal-only, and is registered before g7 is proposed.
+- **Generation 6 (2026-11-23):**
+  - ESS per row: plane −12 310 / 380 / 519 / 613; converged 209 / 270 / 385 / 459. The stopping
+    rule is missed at the converged corner's two strictest rows.
+  - Every registered check holds: the A1 expectation in every row; the C4 prediction (17–20 %
+    shorter, at both corners); rule 1. Rule 2 fails as before.
+  - **Report-only own-weight pool of g4–g6** (the set fixed before g6 was weighed):
+    - ESS per row 829 / 1069 / 1461 / 1747 (plane −12) and 526 / 704 / 989 / 1218 (converged);
+    - the A1 expectation is inside every row, the C4 prediction holds (13.5–18.6 % shorter) and rule
+      1 holds;
+    - no disagreement with the single-generation verdicts.
+- **Pre-check for g7** (leave-one-out, from g6's own samples). The "this generation" column
+  reproduces g6's ESS exactly. Predicted g7 ESS per row:
+  - converged, strictest row (the binding row by rule): 259 / 292 / 304 / 333 at shares 0 / 0.5 /
+    0.75 / 1;
+  - the binding corner's loosest row: 546 / 543 / 520 / 504;
+  - every plane −12 row stays at ≥ 345 at every share.
+- **Share change, registered before g7 is proposed: 1.0.**
+  - The kernel is built from the binding row's weights alone. The 20 % defensive prior share and
+    everything else are unchanged.
+  - It is the only share predicted to clear 300 on the binding row with margin, while every other
+    row stays ≥ 345.
+  - It is proposal-only (allowed on the pre-check by the estimator review). Seeds 6007 and
+    6700–6702 as registered.
 
 ## 6. Steps
 

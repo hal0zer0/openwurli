@@ -596,22 +596,66 @@ def cmd_pool(args):
               f"(rise {b - a:+.2f}, allowed {half:.2f}) -> {'FAILS' if b - a > half else 'holds'}")
 
 
-def cmd_mix(args):
+def cmd_precheck(args):
+    """REPORT-ONLY pre-check of a blended next-generation kernel (plan §5o, estimator review): from one generation's
+    own samples, predict each registered (row, corner)'s ESS under the next proposal q' at kernel shares 0 and the
+    registered one, ESS' = N mean(w)^2 / mean(w^2 q_g / q'). q' is evaluated LEAVE-ONE-OUT at each point that is
+    also a kernel particle (its own component dropped and the rest renormalised), since the full q' carries the
+    same self-term as mixture pooling."""
+    corners = []
+    for cal, *tabs in args.corner:
+        fits, rec = load_refs(cal, args.survey)
+        corners.append((cal, load_gen(args.prefix, fits, rec, tabs if tabs else None)))
+    G0 = corners[0][1]
+    lay, x6, log_q6 = G0["lay"], G0["x"], G0["log_q"]
+    log_base = -lay.log_vol - log_q6
+    base = np.exp(log_base - log_base.max())
+    W_rc = {}
+    for cal, G in corners:
+        for band in SHIELD_ROWS_MM:
+            L = np.column_stack([band_pass(G["ok_all"][:, k], G["needs_all"][:, k].T, band)
+                                 for k in range(len(SPLIT_NAMES))])
+            w = base * L.sum(axis=1) / len(SPLIT_NAMES)
+            W_rc[(os.path.basename(cal), band)] = w / w.mean()
     sets = [json.load(open(p)) for p in args.particles]
-    if len({s["gen"] for s in sets}) != 1 or len({s.get("stage", 4) for s in sets}) != 1:
-        sys.exit("particle files come from different generations or stages")
+    rng = np.random.default_rng(args.seed)
+    d = x6.shape[1]
+    print(f"pre-check from {args.prefix} ({len(x6)} points), kernel built from {len(sets)} weighed files")
+    rows = {}
+    for share in (0.0, args.share):
+        mixed = mix_weights(sets, args.particles, share if share > 0 else None)
+        xk, Wk, L = kernel(dict(sets[0], x=mixed["x"], W=tempered(mixed["W"])[0].tolist()))
+        z = np.mean(lay.in_support(kernel_draw(rng, xk, Wk, L, Z_MC)))
+        logk = log_kernel_density(x6, xk, Wk, L)
+        # Leave-one-out at points that are kernel particles: drop the own component, renormalise the rest.
+        own = {tuple(v): j for j, v in enumerate(xk)}
+        log_n0 = -0.5 * (d * np.log(2 * np.pi) + 2.0 * np.sum(np.log(np.diag(L))))
+        for i, v in enumerate(x6):
+            j = own.get(tuple(v))
+            if j is not None:
+                rest = np.exp(logk[i]) - Wk[j] * np.exp(log_n0)
+                logk[i] = np.log(max(rest, 1e-300)) - np.log(1.0 - Wk[j])
+        log_qp = np.logaddexp(np.log1p(-FRESH_SHARE) + logk - np.log(z), np.log(FRESH_SHARE) - lay.log_vol)
+        ratio = np.exp(log_q6 - log_qp)
+        for key, w in W_rc.items():
+            rows.setdefault(key, {})[share] = len(w) / np.mean(w ** 2 * ratio)
+    for key, w in W_rc.items():
+        actual = len(w) / np.mean(w ** 2)
+        print(f"  {key[0]:28s} row {key[1]}: this generation's ESS {actual:6.0f} | predicted next, share 0 "
+              f"{rows[key][0.0]:6.0f}, share {args.share:g} {rows[key][args.share]:6.0f}")
+
+
+def mix_weights(sets, paths, toward_share=None):
+    """The mixed (and, with toward_share, binding-row-blended) kernel weights cmd_mix writes."""
     W = {}
-    for s in sets:
-        for x, w in zip(s["x"], s["W"]):
+    for st in sets:
+        for x, w in zip(st["x"], st["W"]):
             W[tuple(x)] = W.get(tuple(x), 0.0) + w / len(sets)
     x = np.array(list(W))
     w = np.array(list(W.values()))
     w = w / w.sum()
     toward = None
-    if args.toward_binding_row:
-        # Registered g7 amendment (plan §5o): blend the binding row's own weights into the kernel. The binding row is
-        # chosen BY RULE, in code: the registered (row, corner) with the lowest stored ESS among the files being mixed.
-        # Only the proposal changes; propose computes log_q from these weights, so every importance weight stays valid.
+    if toward_share is not None:
         cands = [(row["ess"], fi, ri) for fi, st in enumerate(sets) for ri, row in enumerate(st.get("rows", []))]
         if not cands:
             sys.exit("--toward-binding-row: the mixed files carry no registered rows")
@@ -621,8 +665,22 @@ def cmd_mix(args):
         w_row = np.array([wr.get(tuple(xx), 0.0) for xx in x])
         if abs(w_row.sum() - 1.0) > 1e-9:  # every row particle must sit on the mix's support (no silent renormalising)
             sys.exit(f"--toward-binding-row: row mass on the mix support is {w_row.sum():.12f}, not 1")
-        w = (1 - args.toward_share) * w + args.toward_share * w_row
-        toward = dict(file=args.particles[fi], row=row["band"], row_ess=row["ess"], share=args.toward_share)
+        w = (1 - toward_share) * w + toward_share * w_row
+        toward = dict(file=paths[fi], row=row["band"], row_ess=row["ess"], share=toward_share)
+        keep = w > 0  # at share 1 the non-row particles carry no kernel weight: dropped, the density is unchanged
+        x, w = x[keep], w[keep]
+    return dict(x=x, W=w, toward=toward)
+
+
+def cmd_mix(args):
+    sets = [json.load(open(p)) for p in args.particles]
+    if len({s["gen"] for s in sets}) != 1 or len({s.get("stage", 4) for s in sets}) != 1:
+        sys.exit("particle files come from different generations or stages")
+    # Registered g7 amendment (plan §5o): with --toward-binding-row, the binding row (lowest stored ESS among the
+    # mixed files' registered rows, chosen in code) is blended into the kernel. Only the proposal changes; propose
+    # computes log_q from these weights, so every importance weight stays valid.
+    m = mix_weights(sets, args.particles, args.toward_share if args.toward_binding_row else None)
+    x, w, toward = m["x"], m["W"], m["toward"]
     json.dump(dict(gen=sets[0]["gen"], stage=sets[0].get("stage", 4), x=x.tolist(), W=w.tolist(),
                    ess=float(1.0 / np.sum(w ** 2)), mixed_from=args.particles,
                    **({} if toward is None else {"toward": toward})), open(args.out, "w"))
@@ -656,6 +714,13 @@ def main():
     po = sub.add_parser("pool")
     po.add_argument("cal"), po.add_argument("survey"), po.add_argument("--prefixes", nargs="+", required=True)
     po.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None)
+    pc = sub.add_parser("precheck")
+    pc.add_argument("survey"), pc.add_argument("--prefix", required=True)
+    pc.add_argument("--corner", nargs="+", action="append", required=True,
+                    help="CAL [TOP TOP0 C4]: one per verdict corner, with that corner's level-F4 tables")
+    pc.add_argument("--particles", nargs="+", required=True, help="the weighed files the next kernel is mixed from")
+    pc.add_argument("--share", type=float, default=0.5)
+    pc.add_argument("--seed", type=int, default=0)
     x = sub.add_parser("mix")
     x.add_argument("particles", nargs="+"), x.add_argument("--out", required=True)
     x.add_argument("--toward-binding-row", action="store_true",
@@ -663,7 +728,7 @@ def main():
     x.add_argument("--toward-share", type=float, default=0.5, help="kernel weight share given to that row (registered 0.5)")
     a = ap.parse_args()
     {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "pool": cmd_pool,
-     "mix": cmd_mix}[a.cmd](a)
+     "precheck": cmd_precheck, "mix": cmd_mix}[a.cmd](a)
 
 
 if __name__ == "__main__":
