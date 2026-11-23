@@ -69,9 +69,10 @@ def shield_share(need, band):
     return np.clip((hi - need) / (hi - lo), 0.0, 1.0)
 
 
-def score(kb, fits, rec):
+def score(kb, fits, rec, f4_fn=None):
     """Apply the §5i rules. Returns (notes, inst, f1, f23, f3_only, f4, valid); f23(n_b, gap) gives the let-off +
-    shield mask at one grid point."""
+    shield mask at one grid point. f4_fn(notes) replaces the swing F4 with another F4 mask (the level-based F4,
+    plan §5o); None keeps the registered swing rule."""
     n = kb["n"]
     notes = {int(m): {k: (np.array(v, dtype=float) if isinstance(v, list) else v) for k, v in d.items()}
              for m, d in kb["notes"].items()}
@@ -97,9 +98,12 @@ def score(kb, fits, rec):
 
     f3_only = f23(0, 0.0)  # shield alone: no reed carries the let-off bound
     f4 = np.ones(n, bool)
-    for m in F4_NOTES:
-        if m in notes:
-            f4 &= notes[m]["swing_mm"] >= F4_MIN_SWING_MM
+    if f4_fn is not None:
+        f4 = f4_fn(notes)
+    else:
+        for m in F4_NOTES:
+            if m in notes:
+                f4 &= notes[m]["swing_mm"] >= F4_MIN_SWING_MM
     valid = np.ones(n, bool)
     for m, v in notes.items():
         valid &= v["d_peak_mm"] <= DPEAK_MAX_MM
@@ -112,10 +116,10 @@ def survivors(kb, fits, rec):
     return f1 & f23(*PRIMARY) & f4 & valid
 
 
-def shield_inputs(kb, fits, rec):
+def shield_inputs(kb, fits, rec, f4_fn=None):
     """Stage 6 (plan §5n): what every shield row needs, computed once per run. Returns (ok, needs): ok is F1, F4 and
     the validity flag together; needs[j] is the smallest passing clearance at the j-th let-off grid point."""
-    notes, _, f1, _, _, f4, valid = score(kb, fits, rec)
+    notes, _, f1, _, _, f4, valid = score(kb, fits, rec, f4_fn)
     needs = np.array([shield_need(notes, kb["n"], nb, gap) for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
     return f1 & f4 & valid, needs
 

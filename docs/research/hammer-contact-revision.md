@@ -1639,6 +1639,63 @@ folded in below.
     off-grid counts.
   - Then step 3 is re-run per row, and the ear gate repeats on click-free copies.
 
+**Level-based F4 results (2026-11-23; stage-6 generation 3 re-scored; scores only).**
+- **Built:**
+  - Reeds 21–42 (C4's section) re-solved whole with the fixed solver to ±12 mm (h 0.005; 241 knots
+    across ±3 mm at 0.025 mm, 180 beyond at 0.1 mm). It agrees with the 12 knots re-solved in the
+    solver-defect study within 0.03 % of range.
+  - Closure and neighbour knots at planes −12 and −120 mm (`tools/pickup_closure_knots.py`).
+  - The corner tables (`tools/pickup_bracket.py`). The tilt uses C4's FE reed, the middle tip
+    variant (0.585 mm tip on the 0.034″ root; the tool's new `--root-in`).
+  - One scratch bench per corner and voicing: no change to the repo's DSP.
+  - Every level table reproduces direct renders at held-out swings within 0.07 dB.
+- **Finding: the tables' unit moves with the normalising section.**
+  - All sections are scaled by reeds 21–42's full swing, down to that section's lowest solved
+    point. Extending that section to ±12 mm changes the unit: every note in a corner build sits
+    1.76 dB (plane −12) or 1.32 dB (converged) lower.
+  - So every F4 difference is taken within one build: C4 and the top notes come from the same
+    corner build.
+  - The bass bracket builds were unaffected: the section they extended was not the normalising one.
+- **C4's saturation is the law's, not the shipping clamp's.** Within each build, the corners match
+  the shipping law to within +0.3–0.4 dB up to 5 mm.
+- **The off-grid rule is exact.**
+  - MIDI 84's floor moved from 0.05 to 0.002 mm: at 0.05 mm a best-voiced C6 still sat only
+    9.5 dB under the quietest stored C4.
+  - The MIDI 90 and 96 floors already sit ≥ 22 and 36 dB down.
+  - No instrument with posterior weight sits off a grid. 126 and 230 of the 12,000 proposals swing
+    below the MIDI 90 and 96 floors; they fail exactly, as they failed the swing rule too.
+- **The default weigh path is unchanged:** without the flag, the report and the particles are
+  byte-identical to the stored generation-3 weighing.
+- **Against the swing-F4 posterior, per row and corner:**
+  - 67–70 % pass the level rule at −20 dB; 8–11 % are within −10 dB, and ≤ 1 % within −6 dB.
+  - Worst-note Δ p10/50/90: about −23.8 / −16.5 / −10.0 dB (100 ms, report-only: about −26 /
+    −19 / −12.5).
+- **Re-weighted under the level rule:**
+  - ESS per row is 256 / 329 / 442 / 510 (plane −12) and 231 / 285 / 357 / 389 (converged). The
+    strictest row falls below 300 at both corners, the second at the converged one.
+  - Overall ESS falls from 657 to 448 (plane −12) and from 552 to 391 (converged). The parameters
+    barely move, and the split posterior is unchanged within 0.02.
+  - The A1 expectation holds in every row, rule 1 holds, rule 2 fails as before, and the C4
+    prediction holds.
+  - 23–24 % of the mass passes within 3 dB of the threshold.
+- **Per note** (new posterior, the same in every row and at both corners):
+  - Δ re C4 at the median: MIDI 84 +5.6 dB, MIDI 90 −0.3 dB, MIDI 96 −14 dB (p10 −18.6, p90 −9.2).
+  - Median ff swings: C4 2.5 mm, C7 0.044 mm.
+  - Shipping, on the same statistic and with its table swings: +6.2 / +4.7 / +2.4 dB.
+- **Reading.**
+  - The deficit is the top half-octave, the contact-time cliff, not the treble as a whole.
+  - A vendor's hammer grouping (Vintage Vibe, secondary) is bass 1–14, middle 15–40, treble 41–64:
+    MIDI 33–46 / 47–72 / 73–96, the damper-felt split's boundaries. It puts the top keys in the one
+    treble group, which argues against a separate top hammer.
+  - A technician's recording of C4 against C7 at the same force would test the cliff directly.
+- **Step 3 amendment** (to be registered after review, before step 3 re-runs per row under the
+  level rule):
+  - Rule 3's pinned "F4 margin" becomes the level margin, Δ + 20 dB at the corner.
+  - Rule 7's re-check scores the level rule with C4 at the candidate's shipped offset 0, and reports
+    the stored random-offset figure beside it.
+  - Guard 1 reports the level margin.
+  - Nothing else changes.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.

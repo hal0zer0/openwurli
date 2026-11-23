@@ -40,10 +40,12 @@ def knots(path, plane):
     return np.array([u for u, _ in pts], float), np.array([c for _, c in pts])
 
 
-def tilt_ratio(midi, blank_in):
-    """Mode-1 displacement across the finger region relative to its mean (the reported pickup swing)."""
+def tilt_ratio(midi, blank_in, root_in=None):
+    """Mode-1 displacement across the finger region relative to its mean (the reported pickup swing).
+    A uniform blank by default (the bass reeds); root_in gives a tapered reed (tip blank_in, root
+    root_in), as the FE model draws reeds 21-64."""
     import hammer_contact as H
-    r = H.reed(midi, blank_in * H.INCH, blank_in * H.INCH, nm=H.N_MODES)
+    r = H.reed(midi, blank_in * H.INCH, (blank_in if root_in is None else root_in) * H.INCH, nm=H.N_MODES)
     xx = np.linspace(r["L"] - H.FINGER_REGION_MM[0] * H.MM, r["L"] - H.FINGER_REGION_MM[1] * H.MM,
                      H.FINGER_REGION_PTS)
     phi = np.interp(xx, r["xe"], r["phi"][:, 0])
@@ -56,6 +58,8 @@ def main():
     ap.add_argument("--section", required=True)
     ap.add_argument("--midi", type=int, required=True, help="note whose FE mode shape sets the tilt")
     ap.add_argument("--blank-in", type=float, required=True, help="reed blank thickness for that FE reed, inches")
+    ap.add_argument("--root-in", type=float, default=None,
+                    help="root thickness, inches, for a tapered reed (tip = --blank-in); default uniform")
     ap.add_argument("--out-dir", required=True)
     a = ap.parse_args()
     sec = a.section
@@ -70,8 +74,9 @@ def main():
             assert np.allclose(uk2, uk), (path, plane)
             corr = CubicSpline(uk, c - c_ref, bc_type="natural")
             variants[f"{plane_name}_{nb_name}"] = C_main + corr(u)
-    ratio = tilt_ratio(a.midi, a.blank_in)
-    print(f"tilt: MIDI {a.midi}, blank {a.blank_in} in: displacement {ratio.min():.3f}..{ratio.max():.3f} x pickup swing")
+    ratio = tilt_ratio(a.midi, a.blank_in, a.root_in)
+    root = "" if a.root_in is None else f", root {a.root_in} in"
+    print(f"tilt: MIDI {a.midi}, blank {a.blank_in} in{root}: displacement {ratio.min():.3f}..{ratio.max():.3f} x pickup swing")
     shipping = json.load(open(a.shipping))
     for name, C in list(variants.items()):
         sm = F.law_smooth(u, C, sec)
@@ -84,7 +89,7 @@ def main():
         chosen = dict(shipping)
         chosen[sec] = dict(main_t, C_pF_per_m=C.tolist(), bracket_corner=name,
                            bracket_sources=[a.main, a.half_knots, a.rest_knots], tilt_midi=a.midi,
-                           tilt_blank_in=a.blank_in)
+                           tilt_blank_in=a.blank_in, **({} if a.root_in is None else {"tilt_root_in": a.root_in}))
         json.dump(chosen, open(os.path.join(out, "chosen.json"), "w"))
         F.emit_rust(os.path.join(out, "chosen.json"), os.path.join(out, "pickup_tables.rs"))
         rest = float(F.law_smooth(u, C, sec)(-REST_U_MM))

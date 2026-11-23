@@ -30,7 +30,7 @@ Commands:
                                                       only instruments with v_ff in the window, mass copied to all grades
     propose PARTICLES.json --n N --chunks C --seed S --prefix P
                                                       writes P.meta.json and P_c{i}.inst.json (keyboard3b --instruments)
-    weigh   CAL SURVEY --prefix P --out PARTICLES.json
+    weigh   CAL SURVEY --prefix P --out PARTICLES.json [--f4-level TOP TOP0 C4]
                                                       reads P_c{i}_{split}.json, weights, reports (stage 6: per row)
     lift    PARTICLES.json --seed S --out PARTICLES.json  stage 6 generation 0: a stage-5 posterior with tau_d prior draws
     mix     PARTICLES.json ... --out PARTICLES.json     one generation weighed under several calibrations (the bracket's
@@ -48,6 +48,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hammer_contact import BASS_BLANKS_IN, MIDI_LOWEST, PRIORS, SPLITS, STRIKE_K_RANGE, V_MAX_CEIL
 from hammer_contact_pool import K_EDGE_BAND, MARGINAL_F4_DB
+import f4_level  # noqa: E402
 from hammer_contact_score3c import (F4_MIN_SWING_MM, F4_NOTES, LETOFF_GAP_MM, LETOFF_NB, band_pass, load_refs,
                                     shield_inputs, survivors)
 
@@ -378,6 +379,29 @@ def cmd_propose(args):
           f"{ess(w_kernel):.0f})")
 
 
+def report_f4_level(base, ok_old, needs_all, f4d):
+    """The level-based F4 against the swing F4 (plan §5o), per shield row: under the swing-F4 posterior, the
+    share passing the level rule and its report tolerances, the off-grid shares, and the worst-note Delta's
+    quantiles (decay-free and the report-only 100 ms)."""
+    print("  level-based F4 (plan §5o), under each row's SWING-F4 posterior:")
+    for band in list(SHIELD_ROWS_MM) + [None]:
+        L = np.column_stack([band_pass(ok_old[:, k], needs_all[:, k].T, band) for k in range(len(SPLIT_NAMES))])
+        wr = base * L.sum(axis=1)
+        if not wr.sum() > 0:
+            continue
+        Wr = wr / wr.sum()
+        d, d100 = f4d["delta"], f4d["delta_100ms"]
+        fin = np.isfinite(d)
+        name = "no F3" if band is None else f"{band[0]:g}-{band[1]:g} mm"
+        pass_s = " ".join(f">= {t:g} dB {np.sum(Wr[d >= t]):.3f}" for t in (f4_level.F4_LEVEL_DB, *f4_level.REPORT_DB))
+        q = "/".join(f"{v:.1f}" for v in wquant(d[fin], Wr[fin] / Wr[fin].sum())) if fin.any() else "-"
+        fin100 = np.isfinite(d100)
+        q100 = "/".join(f"{v:.1f}" for v in wquant(d100[fin100], Wr[fin100] / Wr[fin100].sum())) if fin100.any() else "-"
+        print(f"    {name:12s} pass {pass_s} | Delta p10/50/90 {q} dB (100 ms {q100}) | top below grid "
+              f"{np.sum(Wr[f4d['top_below_grid']]):.3f}, above {np.sum(Wr[f4d['top_above_grid']]):.3f}, "
+              f"C4 off grid {np.sum(Wr[f4d['c4_off_grid']]):.3f}")
+
+
 def cmd_weigh(args):
     fits, rec = load_refs(args.cal, args.survey)
     meta = json.load(open(f"{args.prefix}.meta.json"))
@@ -395,6 +419,15 @@ def cmd_weigh(args):
     a1_frac = np.full(meta["n"], np.nan)
     f4_db = np.full(meta["n"], np.nan)
     c4_tc = np.full(meta["n"], np.nan)
+    f4_fn, f4_rec = None, []
+    if getattr(args, "f4_level", None):
+        if not stage6:
+            sys.exit("--f4-level is a stage-6 re-score")
+        tabs = f4_level.load(*args.f4_level)
+        f4_fn = f4_level.mask_fn(tabs, f4_rec)
+        ok_old = np.zeros((meta["n"], len(SPLIT_NAMES)), bool)
+        f4d = {k: np.zeros(meta["n"]) for k in ("delta", "delta_100ms")}
+        f4d.update({k: np.zeros(meta["n"], bool) for k in ("top_below_grid", "top_above_grid", "c4_off_grid")})
     for i, idx in enumerate(chunks):
         seeds = set()
         want = lay.to_inst(x[idx])
@@ -408,8 +441,13 @@ def cmd_weigh(args):
                     sys.exit(f"chunk {i} {sp}: instruments differ from the proposal ({key})")
             seeds.add(kb["seed"])
             if stage6:
-                ok_all[idx, s], needs = shield_inputs(kb, fits, rec)
+                ok_all[idx, s], needs = shield_inputs(kb, fits, rec, f4_fn)
                 needs_all[idx, s] = needs.T
+                if f4_fn is not None:
+                    ok_old[idx, s], _ = shield_inputs(kb, fits, rec)
+                    if s == 0:
+                        for k in f4d:
+                            f4d[k][idx] = f4_rec[-1][k]
             else:
                 passes[idx, s] = survivors(kb, fits, rec)
             if s == 0:
@@ -463,8 +501,12 @@ def cmd_weigh(args):
     k_prev = STRIKE_K_RANGE[1]
     print(f"  k above the previous edge {k_prev}: {np.sum(W[inst['k'] > k_prev]):.2f}; within {K_EDGE_BAND} of "
           f"{k_hi}: {np.sum(W[inst['k'] >= k_hi - K_EDGE_BAND]):.2f} (prior {K_EDGE_BAND / (k_hi - k_lo):.2f})")
-    print(f"  A1 struck beyond {A1_HALFWAY_FRAC} L: {np.sum(W[a1_frac[keep] > A1_HALFWAY_FRAC]):.2f}; "
-          f"F4 margin < {MARGINAL_F4_DB} dB: {np.sum(W[f4_db[keep] < MARGINAL_F4_DB]):.2f}")
+    if f4_fn is not None:  # the level rule's own margin: Delta within MARGINAL_F4_DB of F4_LEVEL_DB
+        f4_margin = f"level-F4 margin < {MARGINAL_F4_DB} dB: " \
+                    f"{np.sum(W[f4d['delta'][keep] - f4_level.F4_LEVEL_DB < MARGINAL_F4_DB]):.2f}"
+    else:
+        f4_margin = f"F4 margin < {MARGINAL_F4_DB} dB: {np.sum(W[f4_db[keep] < MARGINAL_F4_DB]):.2f}"
+    print(f"  A1 struck beyond {A1_HALFWAY_FRAC} L: {np.sum(W[a1_frac[keep] > A1_HALFWAY_FRAC]):.2f}; {f4_margin}")
     if inst["m_h"].ndim == 2:
         ceil = PRIORS["m_h"][2]
         print(f"  m_h_bass within {M_H_EDGE_FRAC:.0%} of its {ceil * 1e3:.0f} g ceiling: "
@@ -489,6 +531,8 @@ def cmd_weigh(args):
             if expect is not None:
                 rows_out.append(dict(band=list(SHIELD_ROWS_MM[r]), W=(wr[keep] / wr[keep].sum()).tolist(),
                                      ess=float(1.0 / np.sum(Wr ** 2))))
+        if f4_fn is not None:
+            report_f4_level(base, ok_old, needs_all, f4d)
         row_ess = ", ".join(f"{d['ess']:.0f}" for d in rows_out)
         print(f"  ESS per registered row: {row_ess} (target {ESS_TARGET} each)")
         for r in range(len(SHIELD_ROWS_MM) - 1):
@@ -533,6 +577,9 @@ def main():
     w = sub.add_parser("weigh")
     w.add_argument("cal"), w.add_argument("survey"), w.add_argument("--prefix", required=True)
     w.add_argument("--out", required=True)
+    w.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None,
+                   help="stage 6: score F4 on level (plan §5o, tools/f4_level.py) instead of swing; C4's table "
+                        "must be the corner CAL belongs to")
     li = sub.add_parser("lift")
     li.add_argument("particles"), li.add_argument("--seed", type=int, required=True)
     li.add_argument("--out", required=True)
