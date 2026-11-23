@@ -1510,17 +1510,29 @@ folded in below.
   - If nothing survives, the top notes need something the model lacks (harder top-note felt, or
     a lighter top hammer than the treble grade allows), and that is a new stage.
 
-**Level-based F4 (DRAFT 2026-11-23, under physics review; nothing is scored under it yet).**
+**Level-based F4 (2026-11-23; drafted, physics review folded in; nothing is scored under it yet).**
 - **Replaces** F4's swing threshold. It implements the operator-approved rule as worded (§5h):
   reject a top note more than 20 dB below C4 at its best voicing, and report 6 and 10 dB.
 - **Statistic,** per instrument, for each F4 note m (MIDI 84, 90, 96):
-  Δ_m = L(m, s_m) + V − L(60, s_60).
-  - s are the instrument's own ff swings at the pickup, the stored values F4 used (v_ff).
+  Δ_m = L0(m, s_m) − L(60, s_60).
+  - s are the instrument's own ff swings at the pickup.
   - L is the pickup's broadband level at that swing, from a chain-identical table
-    (`tools/f4_level_table.py`).
-  - V = 1.4 dB is the best-voicing allowance, the upper end of the physics review's 1.2–1.4 dB for
-    raising a top reed toward the band. C4 stays at the engine's voicing.
-- **Pass:** every Δ_m ≥ −20 dB. The shares at −6 and −10 dB are reported.
+    (`tools/f4_level_table.py`), with the reed at the engine's rest gap (0.085 mm,
+    `PICKUP_REST_OFFSET_MM`).
+  - L0 is the same table with the top reed raised to the band (rest gap 0), which is best voicing.
+    The allowance V_m = L0 − L is per note at its own swing.
+    - Review correction: the draft's constant 1.4 dB was for a 0.10 mm rest. From 0.085 mm the
+      allowance is 1.1–1.2 dB up to 0.1 mm swing, 0.9–1.0 at 0.22 and 0.6 at 0.5 (fundamental),
+      and A sits close enough to −20 for that to decide it.
+  - **C4 at both verdict corners.** C4's saturated level comes from the law's large-swing tails,
+    which the clamp refutation does not cover (§5k). So L(60, ·) is built at the plane −12 and
+    converged corners (neighbours at rest, tilt on), and F4 is scored per corner, as F1 is.
+    C4's section needs its own corner solves for that.
+  - **Which C4 swing:**
+    - the stored random-offset swing in the posterior re-score, as F1 uses;
+    - the candidate's shipped C4 (offset 0) in step 3's re-check;
+    - both are reported.
+- **Pass:** every Δ_m ≥ −20 dB at the corner being scored. The shares at −6 and −10 dB are reported.
 - **The table.**
   - Each point is a bench render of the real voice path (`render --modal-spec`, the overlap-law
     pickup and its network) with mode 1 alone at a fixed swing: no decay, no air drag.
@@ -1529,34 +1541,79 @@ folded in below.
   - The note's `output_scale` at the same velocity is subtracted, so L is referred to the raw
     pickup output.
   - 25 log-spaced swings per note (C4 0.3–6 mm, MIDI 84 0.05–2, MIDI 90 0.01–1, MIDI 96
-    0.002–0.5). Swings outside a grid are refused, never extrapolated.
-  - The held-out geometric midpoints reproduce direct renders within 0.04 dB.
+    0.002–0.5). The held-out geometric midpoints reproduce direct renders within 0.04 dB.
+  - **Off the grid:** a top-note swing below its floor is a FAIL, not a refusal. Level is monotone
+    in swing, so that is a bound, not an extrapolation. C4's grid extends upward instead of
+    refusing. Both counts are reported.
 - **Method check (no candidate involved).**
   - At the old bound's own swings the table gives −20.3 dB (C7 at 0.012 mm against C4 at 0.6 mm)
     and −21.7 dB (0.015 against 1.2 mm). So the swing bound holds in broadband at its reference.
   - The reference is what moves. C4's level grows 3.7 dB from 1.2 to 3 mm and then saturates
     (+3.8 dB at 4 mm, +3.7 at 5), while C7 grows 6 dB per doubling of swing.
-- **Why decay-free.** The hammer check must not lean on the decay law, which this revision leaves
-  unchanged and unverified (§3).
+- **Decay-free, and what is reported beside it.** A hammer falsifier must not carry the decay law,
+  which this revision leaves unchanged and unverified (§3).
+  - The choice is not lenient on every axis: it also drops air drag, which costs C4 at 2.85 mm far
+    more than C7 at 0.025 mm.
   - Disclosure: the step-3 candidates were measured with a 250 ms window before this draft
-    (above). Decay-free, they would sit near the threshold, so this choice is decisive for them.
-  - It is fixed here, before any instrument is scored under it.
-- **Why before `output_scale`.** A real 200A has no per-note gain: "even loudness must come from
-  the swing" (§5e (ii)).
-  - `output_scale` normalises each note's RMS proxy to C4's at the same velocity, then adds the
-    register trim and the voicing slope.
-  - §3 keeps it, following the new velocity → swing map. That would flatten by gain exactly the
-    level this check tests.
-  - **Open for the review and the maintainer:** does `output_scale`'s per-note normalisation retire
-    with this revision? If it stays, F4 is the only thing holding the top notes' swing to a
-    physical level, and the shipped balance will not show F4's result.
-- **Re-score:** stage-6 generation 3 under the level-based F4 in place of the swing F4.
+    (above). Decay-free, they sit near the threshold, so this choice is decisive for them. It is
+    fixed here, before any instrument is scored under it.
+  - **Report-only, every instrument:** the same Δ over a 100 ms window, about a transient's
+    loudness integration time (Zwicker & Fastl), with the decay law and air drag on.
+  - **Re-score clause:** if the decay law is ever verified, F4 is re-scored windowed.
+  - **Weighting:** pass/fail stays unweighted, because the 20 dB was registered on level. An
+    ISO 532-1 loudness figure is reported when the measurement tool has one (requested).
+  - The physics review expects loudness to make C7 sound weaker, not stronger, against these C4s.
+    2 kHz gains a few dB on the equal-loudness contours (ISO 226). But a C4 at 2.85 mm spreads its
+    power over H1–H3 in separate critical bands, and their summation (Zwicker) is worth an
+    estimated 5–10 dB.
+- **`output_scale`: physically it retires (physics review).**
+  - A 200A has no per-note gain. Evenness comes from the swing and the bounded voicing variables:
+    rest gap (about 1 dB) and lateral centring. Anything that replaces it must be a voicing
+    allowance inside that range.
+  - **Decision for the maintainer.** If it retires, whatever F4 passes is what ships. Shipping C7
+    sits 3.7 dB under C4. The step-3 candidates would sit about 20 dB under (decay-free) and
+    24–26 dB under (250 ms).
+  - −20 dB was approved as a falsifier, not a target. A technician would call a note 100× down in
+    power a fault, in an instrument whose manual voices notes individually (§18). So the −10 and
+    −6 dB shares go in front of the operator at the ear gate, with a C4-to-C7 ff run.
+  - **Real-instrument reading: not available.** The reference set is peak-normalised per file, and
+    its noise floors can't recover relative levels (§5e (ii), the noise-floor self-test). The
+    other recording set tops out at D6 (true pitch), with no C7.
+- **The §1 explanation (physics review): mostly physical, from how the old band was built**
+  (`tools/swing_prior.py`).
+  - **Bass:** the old band was cut at the solved tables' reach, 4.29 mm. Its own header calls that
+    a numerical limit and the band biased low, so it can't speak above 4.29 mm. The physical cap is
+    the shield clearance (F3), now being asked of a technician.
+  - **Middle** (C4 +8.2 dB), two factors:
+    - the ff speed: 2.9 against the old median 2.2 m/s, +2.4 dB;
+    - the momentum factor: the old (1 + e)·D median of 0.75 against about 1.7–1.9 for a short,
+      near-elastic single contact under the posterior's small τ_d, up to +7–8 dB where energy does
+      not cap it. The plan's felt sources (Giordano & Winans; Hall & Askenfelt) support the low
+      loss over the old 0.3–0.7 restitution.
+  - **Top cliff** (MIDI 91/92–96): physical for one felt per grade. The contact grows against a
+    shrinking T1: the half-sine residual is −9.5, −23.5 and −31 dB at 1, 2 and 3 T1. The old flat
+    D prior couldn't show it.
+    - Whether a real 200A shows it depends on whether its top hammers differ (harder, smaller,
+      lighter). The parts list has been asked for hammer part numbers by key range, and the
+      technician request carries a top-hammer question.
+    - If they differ, the treble grade must split before F4 can fairly fail the top notes.
+  - **Still owed before §1 counts as explained:** a per-note decomposition.
+    - Re-run the old law at each instrument's own m_h, v_ff and x_s (M1, φ_s), with the
+      integration's own effective restitution and energy share into mode 1.
+    - Report the dB per factor. A residual over about 1–2 dB that no factor carries is a sign of
+      a defect.
+    - This check cannot indict v_ff or the m_h prior: the old ranges contain 2.9 m/s and every
+      candidate's m_h.
+- **Before the re-score:**
+  1. the L0 table, for V per note;
+  2. C4's corner solves and the per-corner L(60, ·);
+  3. the off-grid rule above;
+  4. the 100 ms figure and the windowed re-score clause.
+- **Re-score:** stage-6 generation 3 under the level-based F4, in place of the swing F4.
   - Scores only: the stored runs hold every instrument's v_ff swing at MIDI 60, 84, 90 and 96.
-  - Report per row: the old and new F4 pass shares, and the instruments whose swings fall outside
-    a grid.
+  - Report per row and per corner: the old and new F4 pass shares, the −6 / −10 shares, and the
+    off-grid counts.
   - Then step 3 is re-run per row, and the ear gate repeats on click-free copies.
-- **Also asked of the physics review:** the explanation §1 requires for the swing cross-check (45
-  and 54 of 64 notes outside the shipping table's p10–p90).
 
 ## 6. Steps
 
