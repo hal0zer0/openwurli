@@ -31,7 +31,7 @@ TOL_PCT = 0.06                                            # registered: the ship
 def solve_prefix(args):
     """One knot with the fix disabled, set inside the worker so no start method can lose it."""
     F.GRID_MERGE_MM = PRE_FIX_MERGE_MM
-    return F._solve_point(args)
+    return F._solve_point(args)[0]   # the mutual: the shipped data's quantity
 
 
 def main():

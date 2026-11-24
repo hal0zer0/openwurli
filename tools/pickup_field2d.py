@@ -50,9 +50,16 @@ def plane_of(t):
     return t.get("far_below", FAR_BELOW)
 
 
+def charge_of(t):
+    """Which charge a solved table's law is: "total" (the fingers' own) if recorded, else the reed's
+    induced "mutual"."""
+    return t.get("charge", "mutual")
+
+
 def plane_note(t):
-    """The far plane for a table's description, only when it is not the default."""
-    return "" if "far_below" not in t else f", far plane {t['far_below']} mm"
+    """The far plane (and a non-default charge) for a table's description, only when not the default."""
+    note = "" if "far_below" not in t else f", far plane {t['far_below']} mm"
+    return note + ("" if charge_of(t) == "mutual" else ", the fingers' total charge")
 
 
 def merge_close(g):
@@ -97,7 +104,21 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None):
 
 
 def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
-    """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u.
+    """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u: the charge induced on
+    the reed (see solve_charges)."""
+    return solve_charges(W, t_r, t_p, g_s, us, h, neighbour_u, far_below)[0]
+
+
+def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
+    """(mutual, total) capacitance (F/m, full reed = 2 x half-domain) at each penetration u, from one solve
+    with the fingers at 1 V and every other conductor at 0.
+
+    mutual: the charge induced on the reed, the law the shipped tables were built from.
+    total: the fingers' own charge, their self-coefficient with every other conductor grounded. The pickup
+        current is V_p dQ_f/dt, so this is the signal quantity: it also counts the lines the moving reed
+        takes from the shield, the closure and the neighbours (found 2026-11-24, hammer-contact plan §5s).
+        Taken from the fingers' surface flux; the induced charges on all grounded conductors must sum to
+        minus it (checked to TOTAL_CHARGE_CHECK).
 
     neighbour_u: None mirrors at the finger centre (P/2), so the neighbouring reeds move with this
     one. A value holds the neighbours still at that penetration instead: the cell spans [0, P] with
@@ -151,9 +172,14 @@ def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
         phi = phi_fixed.copy()
         phi[free] = spla.spsolve(A.tocsc(), b)
         # induced charge on the reed = -eps0 * (L phi) summed over reed nodes (per mm -> per m)
-        q = -(L @ phi)[reed.ravel()].sum()
-        out.append(abs(2 * EPS0 * q))  # both halves; F/m (lengths cancel in face/d)
-    return np.array(out)
+        flux = L @ phi
+        q = -flux[reed.ravel()].sum()
+        q_f = flux[finger.ravel()].sum()
+        # the operator's rows sum to zero, so the fingers' flux is minus the grounded conductors' flux
+        q_grounded = -flux[(reed | boundary0).ravel()].sum()
+        assert abs(q_f - q_grounded) <= TOTAL_CHARGE_CHECK * abs(q_f), (u, q_f, q_grounded)
+        out.append((abs(2 * EPS0 * q), abs(2 * EPS0 * q_f)))  # both halves; F/m (lengths cancel in face/d)
+    return tuple(np.array(c) for c in zip(*out))
 
 
 def lorentz_F(v):
@@ -451,14 +477,17 @@ def emit_spice(path_in, path_out):
 
 
 def _solve_point(args):
+    """(mutual, total) at one penetration (see solve_charges)."""
     W, t_r, t_p, g_s, u, h, neighbour_u, far_below = args
-    return float(solve_case(W, t_r, t_p, g_s, np.array([u]), h=h, neighbour_u=neighbour_u, far_below=far_below)[0])
+    mutual, total = solve_charges(W, t_r, t_p, g_s, np.array([u]), h=h, neighbour_u=neighbour_u, far_below=far_below)
+    return float(mutual[0]), float(total[0])
 
 
 # Peak resident memory of one point's solve per grid node (the direct solve's fill-in dominates).
 # Measured 2026-11-24 at h 0.0025, reeds 1-14: 2.10 / 2.43 / 2.50 kB per node at 2.1 / 3.5 / 4.0 M
 # nodes (u -4.6 / +12 / -12 mm), rising slowly with size; 10 % margin over the largest.
 BYTES_PER_NODE = 2750
+TOTAL_CHARGE_CHECK = 1e-6   # relative: the grounded conductors' induced charges must sum to minus the fingers'
 ADMIT_POLL_S = 2.0      # how often the admitted scheduler looks at finished points and free memory
 WAIT_NOTICE_S = 60.0    # how often it says it is waiting for memory
 
@@ -532,7 +561,7 @@ def map_admitted(tasks, jobs, reserve_bytes):
 
 
 def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=None, neighbour_u=None,
-               mem_reserve_gb=None, far_below=None):
+               mem_reserve_gb=None, far_below=None, charge="mutual"):
     """Re-solve one shipping section on a sub-range of u at a finer grid, one point per job —
     for a targeted convergence check where a table is resolution-limited. With mem_reserve_gb, each
     point starts only when its memory leaves that much free (map_admitted)."""
@@ -545,12 +574,17 @@ def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=No
     tasks = [(s["W"], s["t_r"], s["t_p"], s["g_s"], u, h, neighbour_u, far_below) for u in us]
     if mem_reserve_gb is None:
         with Pool(jobs) as pool:
-            C = pool.map(_solve_point, tasks)
+            both = pool.map(_solve_point, tasks)
     else:
-        C = map_admitted(tasks, jobs, mem_reserve_gb * 2**30)
+        both = map_admitted(tasks, jobs, mem_reserve_gb * 2**30)
+    mutual, total = (np.array(c) for c in zip(*both))
+    C = total if charge == "total" else mutual
     res = {section: {"section": section, "W": s["W"], "t_r": s["t_r"], "t_p": s["t_p"],
                      "g_s": s["g_s"], "h": h, "u": us.tolist(),
-                     "C_pF_per_m": (np.array(C) * 1e12).tolist()}}
+                     "C_pF_per_m": (C * 1e12).tolist()}}
+    if charge == "total":
+        res[section]["charge"] = "total"
+        res[section]["C_mutual_pF_per_m"] = (mutual * 1e12).tolist()
     if neighbour_u is not None:
         res[section]["neighbour_u"] = neighbour_u
     if far_below is not None:
@@ -571,9 +605,11 @@ def merge_refine(base_path, part_path, out_path):
         for f in ("W", "t_r", "t_p", "g_s", "h"):
             assert abs(b[f] - t[f]) < 1e-12, (key, f, b[f], t[f])
         assert plane_of(b) == plane_of(t), (key, "far plane", plane_of(b), plane_of(t))
+        assert charge_of(b) == charge_of(t), (key, "charge", charge_of(b), charge_of(t))
         pos = {round(u, 5): i for i, u in enumerate(b["u"])}
-        for u, c in zip(t["u"], t["C_pF_per_m"]):
-            b["C_pF_per_m"][pos[round(u, 5)]] = c  # KeyError = knot mismatch: refuse
+        for field in [f for f in ("C_pF_per_m", "C_mutual_pF_per_m") if f in t]:
+            for u, c in zip(t["u"], t[field]):
+                b[field][pos[round(u, 5)]] = c  # KeyError = knot mismatch: refuse
         b["resolved_above_u"] = min(t["u"])
     with open(out_path, "w") as f:
         json.dump(base, f)
@@ -592,11 +628,15 @@ def merge_extension(base_path, out_path, ext_paths):
             for f in ("W", "t_r", "t_p", "g_s", "h"):
                 assert abs(b[f] - t[f]) < 1e-12, (path, key, f, b[f], t[f])
             assert plane_of(b) == plane_of(t), (path, key, "far plane", plane_of(b), plane_of(t))
+            assert charge_of(b) == charge_of(t), (path, key, "charge", charge_of(b), charge_of(t))
             lo, hi = min(b["u"]), max(b["u"])
-            new = [(u, c) for u, c in zip(t["u"], t["C_pF_per_m"])]
-            assert all(u < lo or u > hi for u, _ in new), f"{path}: knots inside {key}'s range"
-            pts = sorted(list(zip(b["u"], b["C_pF_per_m"])) + new)
-            b["u"], b["C_pF_per_m"] = [u for u, _ in pts], [c for _, c in pts]
+            fields = ["C_pF_per_m"] + (["C_mutual_pF_per_m"] if "C_mutual_pF_per_m" in b else [])
+            new = [(u, *(t[f][i] for f in fields)) for i, u in enumerate(t["u"])]
+            assert all(p[0] < lo or p[0] > hi for p in new), f"{path}: knots inside {key}'s range"
+            pts = sorted(list(zip(b["u"], *(b[f] for f in fields))) + new)
+            b["u"] = [p[0] for p in pts]
+            for j, f in enumerate(fields):
+                b[f] = [p[j + 1] for p in pts]
             b.setdefault("extended_by", []).append(path)
     with open(out_path, "w") as f:
         json.dump(base, f)
@@ -650,6 +690,7 @@ def check_window(path_ship, path_half, rel_above_db=-30.0, rel_tol_db=0.5, abs_t
     ok = True
     for key in sorted(set(a) & set(b)):
         assert plane_of(a[key]) == plane_of(b[key]), (key, "far plane", plane_of(a[key]), plane_of(b[key]))
+        assert charge_of(a[key]) == charge_of(b[key]), (key, "charge", charge_of(a[key]), charge_of(b[key]))
         ua, Ca = np.array(a[key]["u"]), np.array(a[key]["C_pF_per_m"])
         ub, Cb = np.array(b[key]["u"]), np.array(b[key]["C_pF_per_m"])
         m = (ua >= ub[0] - 1e-9) & (ua <= ub[-1] + 1e-9)
@@ -753,6 +794,9 @@ def main():
     ap.add_argument("--merge-refine", nargs=3, metavar=("BASE.json", "PART.json", "OUT.json"))
     ap.add_argument("--merge-extension", nargs="+", metavar="JSON",
                     help="BASE.json OUT.json EXT.json [EXT.json ...]: add solves outside a section's range")
+    ap.add_argument("--charge", choices=("mutual", "total"), default="mutual",
+                    help="--refine: the law's charge: the reed's induced (mutual, the shipped tables) or the "
+                         "fingers' own (total, the pickup's signal quantity); a total run keeps the mutual beside it")
     ap.add_argument("--far-below", type=float, default=None,
                     help="--refine: the grounded plane on the reed's far side, mm (default FAR_BELOW, "
                          "-12: a numerical closure, not evidenced; -120 is converged)")
@@ -765,7 +809,7 @@ def main():
     if a.refine:
         run_refine(a.refine[0], float(a.refine[1]), float(a.refine[2]), a.h, a.u_step, a.out,
                    a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb,
-                   far_below=a.far_below)
+                   far_below=a.far_below, charge=a.charge)
         return
     if a.emit_rust:
         emit_rust(*a.emit_rust)

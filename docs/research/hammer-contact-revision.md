@@ -3178,6 +3178,40 @@ review's real-unit route).**
     against its 3.0 dB/s reed rate, so H1 does not measure the reed here.
   - The clean measure of the bass swing's decay is study P's pulse timing.
 
+**R. The pickup law from the fingers' total charge (registered 2026-11-24, before any run; the
+physics review agrees on the principle).**
+- **Finding.** The pickup is the only conductor off AC ground. Its current is V_p dQ_f / dt, with
+  Q_f = C_ff V_p, where C_ff is the fingers' self-coefficient with every other conductor grounded
+  (Maxwell's capacitance coefficients).
+  - Since the 2026-09 solve, the shipped law has been the charge induced on the reed: the mutual,
+    one term of that.
+  - When the reed moves, it takes field lines from the shield, the closure and the neighbours, and
+    the mutual misses that hand-over.
+  - Size: 2.7 % of the range at the shipped plane. With the converged plane, the upper tail is
+    about 4 % deeper, where the reed shades the shield.
+- **Regeneration.** All four sections from the fingers' charge (`--charge total`: the fingers'
+  surface flux, with the grounded conductors' induced charges required to sum to it). The mutual
+  is kept beside it for attribution.
+  - Same geometry, h (0.0025), knots and smoothing as shipped: the bass to ±12 mm (0.025 mm in
+    range, 0.1 mm beyond), the middle and treble to ±3 mm.
+  - At both planes, -12 and -120 mm. The -12 result is not read alone: part of its total-minus-
+    mutual is the reed shading a plane that does not exist. The shield's share is real.
+  - h-halving gate on the total law at -12 mm (h 0.005 against 0.0025), as for the shipped law.
+- **Every derived quantity is recomputed from the finger charge; no mutual-based delta is
+  reused.** That covers the bracket corners (neighbours at rest, where the neighbours pick up the
+  lines the struck reed gives away, so the at-rest deltas may change size or sign), tilt, and E's
+  edge study.
+- **Inputs picked under the mutual law stay as they are:** the swing prior, the stage-6 posterior,
+  the level anchor's history.
+  - The anchor (`target_db`) is re-held on the new law.
+  - The registered checks are re-scored without re-fitting: criteria 1, 2, 6 and 7, 10a/b, K, E,
+    and the step-5 report checks.
+  - A check that flips goes to the maintainer as a finding, not a re-pick.
+- **Also checked:** whether the pickup network's ~880 Hz corner rests on a mutual-based value. It
+  should rest on the static total C.
+- **Shipping** the regenerated law changes the sound (small at -12 mm). It is the maintainer's
+  call; the far plane stays a step-6 ear-gate choice.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
