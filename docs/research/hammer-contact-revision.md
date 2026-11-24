@@ -2159,6 +2159,33 @@ stage 7 does not run.**
       - A real equal-force recording of a bass note, C4 and C7 would settle the keyboard's balance
         at both ends at once. It is a candidate for the next technician question.
     - Common to every candidate, so it does not decide the ear gate.
+  - **Ear gate (2026-11-23): candidate 3, pair 1371** (row [14, 18], blank-pickup split), by the
+    maintainer's ear. A voicing choice, not a finding.
+    - It is conditional on the unsourced shield clearance, the unmeasured felt loss, the reed
+      geometry debt (§5p) and the unmeasured top felt. The row is never cited as a clearance read.
+    - Candidate 2 was liked least. On what is heard it is not "between" the others: it strikes A1
+      furthest out (0.63 L), with the smallest A1 swing (4.3 mm), the weakest bass at ff and v/4
+      and the softest middle felt.
+    - The maintainer's reason: candidate 3 gives the most "bark, which we've always lacked".
+      Measured (Sensor Array partial tracks, 0.2–1.2 s, ff), "bark" here names these:
+      - at A1 and C2, H4, H6, H7 and H9 (about 200–600 Hz) are 3–9 dB above candidate 1 and up to
+        14 dB above candidate 2;
+      - H1 and H3 are 2–7 dB lower;
+      - A2 and F2 show the same pattern in H4 and H7.
+      - Mechanism (model): the strike nearest halfway (0.51 L), the lightest bass hammer
+        (2.18 g) and the softest bass felt swing the reed furthest (9.1 mm), deep through the
+        pickup, where the overlap law makes the upper partials.
+    - In both ear gates the row-[14, 18] candidate was chosen (B on 2026-11-23 morning, candidate 3
+      now). That is reported, not read as evidence.
+    - **Flag, unregistered evidence:** candidate 3's felt grades follow the blank-pickup split (bass
+      ≤ MIDI 52, middle 53–74, treble ≥ 75). The vendor's hammer part groups found today (bass 1–14,
+      middle 15–40, treble 41–64 = MIDI 33–46 / 47–72 / 73–96) match the damper-felt split.
+      - The split was a nuisance in every stage, and this vendor evidence (secondary) was never
+        registered as a check.
+      - Candidate 3's A1–C2 bark does not depend on the split, which moves only MIDI 47–52 and
+        73–74.
+      - Whether the split should be conditioned on that evidence before step 4 is put to the physics
+        review.
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
