@@ -2921,6 +2921,43 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
   C2}, and a read. A mechanism with evidence and enough size goes to its own registration and to
   the maintainer. Nothing ships from this study directly.
 
+**M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
+- **Question.** Which physically motivated decay law do the real reed's higher modes follow?
+  - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
+  - Check 10b found C4's model mode 2 19 dB above the reference unit late in the note.
+  - Check 10's own route to a sourced law is that "the measured mode-2 rate should pick the
+    exponent".
+- **Candidates.** Each is fixed by physics, with no constant fitted. α_1 is the fundamental's linear
+  rate, as the engine has it.
+  1. **Rate at the fundamental's** (shipped): α_n = α_1. This is also roughly the thermoelastic
+     floor, which is frequency-flat above the Zener frequency.
+  2. **Constant Q**, rate ∝ frequency: α_n = (f_n / f_1) α_1.
+  3. **Rayleigh**, rate ∝ frequency², from H1: α_n = (f_n / f_1)^2 α_1. This is the retired law,
+     which already fails 10b; it is kept as the upper end.
+- **Observable, chain-identical, as 10a.** The change in the mode-2 line's level re H1, from the
+  reference survey's onset window (5-905 ms, band ±40 Hz) to its late window (0.3-2.8 s, ±20 Hz),
+  with the survey's own Sensor decay-mode procedure.
+  - Recording side: the top layer (v126), every scored note of §5d whose file covers the late
+    window. The eight short treble files are excluded, as the survey recorded.
+  - Model side: each candidate rendered through `render --modal-spec` (preamp tap, MLP off) from
+    the shipped instrument's own strike at v_ff, with the model line taken at its known frequency.
+  - A level change, unlike a level, cancels the chain's fixed gain at f2 and the strike's level.
+    What remains is the decay difference plus the pickup's transduction change as mode 1 decays,
+    and the model carries the transduction through its own field-solved law. Nothing is fitted.
+- **Read.**
+  - A candidate is consistent at a note if the recording's change lies within ±6 dB of the
+    candidate's. The 6 dB is a judgement made now, about half the ±10 dB per-reed scatter of 10a,
+    since a change cancels part of that scatter.
+  - Where the recording's late line is below detection, its change is an upper bound, scored
+    one-sided.
+  - A candidate is supported if it is consistent at >= 2/3 of the two-sided notes and no other
+    candidate is. If two are supported, both are reported and none is chosen. If none is, the
+    spread is reported.
+- **Confound, reported beside the result:** the model's H1 decays at the fitted linear law (known
+  debt), so the model's H1 change is shown next to the recording's.
+- **Outcome.** The data only (`high_mode_decay` in tools/data/hammer_instrument.json). Adopting a
+  law changes the sound, so it is the maintainer's call.
+
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
 prescribed separation states. This re-scores the shipped instrument on the engine's own strike,
