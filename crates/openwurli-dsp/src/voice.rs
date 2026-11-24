@@ -7,10 +7,11 @@
 //! ([`crate::hammer::Contact`]): each output sample during contact is the reed's displacement at the
 //! pickup, and once the hammer has left, the free reed carries on from exactly the state the
 //! contact left. Everything ahead of the pickup is in millimetres at the pickup's finger region.
-use crate::hammer::{Contact, hammer_note};
+use crate::hammer::{Contact, FreeModes, hammer_note};
 use crate::mlp_correction::MlpCorrections;
 use crate::pickup::Pickup;
 use crate::reed::ModalReed;
+use crate::strike_cache::StrikeCacheSlot;
 use crate::tables::{self, NUM_MODES};
 use crate::variation;
 
@@ -19,7 +20,7 @@ const PICKUP_MM_PER_UNIT: f64 = 1.0;
 /// Modes 2-6 carry the MLP's frequency and decay corrections (mode 1 is never corrected).
 const MLP_MODES: std::ops::Range<usize> = 1..6;
 /// Every mode heard.
-const ALL_MODES: [f64; NUM_MODES] = [1.0; NUM_MODES];
+pub(crate) const ALL_MODES: [f64; NUM_MODES] = [1.0; NUM_MODES];
 
 /// A prescribed modal state for the free reed (see [`Voice::note_on_modal`]). Amplitudes are
 /// signed and relative to mode 1, as seen at the pickup's finger region; `swing_mm` is mode 1's
@@ -62,6 +63,32 @@ pub struct Voice {
     samples: u64,
     /// A note-off arrived during the contact: damp the free reed as it starts.
     damper_pending: bool,
+    /// The strike, precomputed (see [`crate::strike_cache`]): the cache and the strike's index. While
+    /// set, the contact plays from it; `contact` stays as the live fallback.
+    cached: Option<(StrikeCacheSlot, usize)>,
+}
+
+/// One sample of a live strike at sample `n` after the first touch: the reed's displacement at the
+/// pickup's finger region (mm, each mode weighted by `weights`), or `None` once the strike is over
+/// (the voice hands over to the free reed at this sample). The voice and the strike cache both run
+/// the contact through this function, so cached and live strikes are bit-identical.
+pub(crate) fn contact_sample(
+    contact: &mut Contact,
+    n: u64,
+    sample_rate: f64,
+    weights: &[f64; NUM_MODES],
+) -> Option<f64> {
+    let t = n as f64 / sample_rate;
+    if contact.advance_to(t) {
+        return None;
+    }
+    Some(contact.pickup_displacement_mm(t, weights))
+}
+
+/// The free reed at handover sample `n` (the sample [`contact_sample`] returned `None` at).
+pub(crate) fn handover(contact: &Contact, n: u64, sample_rate: f64) -> FreeModes {
+    let t = n as f64 / sample_rate;
+    contact.free_modes(t - contact.time_s())
 }
 
 impl Voice {
@@ -134,6 +161,7 @@ impl Voice {
             mode_weights: ALL_MODES,
             samples: 0,
             damper_pending: false,
+            cached: None,
         }
     }
 
@@ -164,6 +192,7 @@ impl Voice {
             mode_weights: ALL_MODES,
             samples: 0,
             damper_pending: false,
+            cached: None,
         };
         voice.start_reed(&spec.amplitudes, &spec.phases, spec.swing_mm);
         voice
@@ -197,9 +226,31 @@ impl Voice {
 
     /// Hand over from the contact to the free reed at the current sample.
     fn release_reed(&mut self, contact: &Contact) {
-        let t = self.samples as f64 / self.sample_rate;
-        let free = contact.free_modes(t - contact.time_s());
+        let free = handover(contact, self.samples, self.sample_rate);
         self.start_reed(&free.amplitudes, &free.phases, free.swing_mm);
+    }
+
+    /// Play the strike from the engine's cache (`index` into the filled `slot`) instead of
+    /// integrating it. Call before rendering.
+    pub(crate) fn use_cached_strike(&mut self, slot: &StrikeCacheSlot, index: usize) {
+        debug_assert!(
+            slot.get().is_some(),
+            "a strike is cached only from a filled slot"
+        );
+        if self.contact.is_some() && self.mode_weights == ALL_MODES {
+            self.cached = Some((std::sync::Arc::clone(slot), index));
+        }
+    }
+
+    /// Integrate the rest of the strike live (the cache is being replaced).
+    pub(crate) fn drop_cached_strike(&mut self) {
+        self.cached = None;
+    }
+
+    /// Whether the strike is playing from the cache (until the handover).
+    #[cfg(test)]
+    pub(crate) fn is_strike_cached(&self) -> bool {
+        self.cached.is_some()
     }
 
     /// Prescribe mode 1's swing at the pickup, mm, by scaling the whole strike (contact and free
@@ -226,6 +277,10 @@ impl Voice {
     /// the strike still integrates every mode). Call before rendering.
     pub fn set_mode_weights(&mut self, weights: [f64; NUM_MODES]) {
         self.mode_weights = weights;
+        // The cache holds the whole reed's motion; a weighted strike integrates live.
+        if weights != ALL_MODES {
+            self.cached = None;
+        }
     }
 
     /// Mode 1's swing at the pickup, mm, once the contact has ended.
@@ -259,18 +314,38 @@ impl Voice {
         output.fill(0.0);
         let mut start = 0;
         let mut contact_over = false;
-        if let Some(contact) = self.contact.as_mut() {
+        let mut cached_free = None;
+        if let Some((slot, index)) = &self.cached {
+            let cache = slot
+                .get()
+                .expect("a strike is cached only from a filled slot");
+            let strike = cache.contact_samples(*index);
             while start < output.len() {
-                let t = self.samples as f64 / self.sample_rate;
-                if contact.advance_to(t) {
-                    contact_over = true;
+                let Some(&u) = strike.get(self.samples as usize) else {
+                    cached_free = Some(cache.free_modes(*index).clone());
                     break;
-                }
-                output[start] =
-                    contact.pickup_displacement_mm(t, &self.mode_weights) * self.displacement_scale;
+                };
+                output[start] = u * self.displacement_scale;
                 start += 1;
                 self.samples += 1;
             }
+        } else if let Some(contact) = self.contact.as_mut() {
+            while start < output.len() {
+                let Some(u) =
+                    contact_sample(contact, self.samples, self.sample_rate, &self.mode_weights)
+                else {
+                    contact_over = true;
+                    break;
+                };
+                output[start] = u * self.displacement_scale;
+                start += 1;
+                self.samples += 1;
+            }
+        }
+        if let Some(free) = cached_free {
+            self.cached = None;
+            self.contact = None;
+            self.start_reed(&free.amplitudes, &free.phases, free.swing_mm);
         }
         if contact_over && let Some(contact) = self.contact.take() {
             self.release_reed(&contact);

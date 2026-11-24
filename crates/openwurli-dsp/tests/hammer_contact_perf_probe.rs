@@ -4,6 +4,7 @@
 use openwurli_dsp::WurliEngine;
 use openwurli_dsp::hammer::{Contact, hammer_note, hammer_speed};
 use openwurli_dsp::hammer_tables::{NOTES, TAU_D_S, V_MAX_MS, V_PP_MS};
+use openwurli_dsp::strike_cache::{StrikeCache, StrikeCacheSlot};
 use std::time::Instant;
 
 /// Repetitions per timed case; the median is reported.
@@ -114,46 +115,56 @@ const CHORD_BLOCKS: usize = 16;
 fn engine_chord_block_probe() {
     let spread: [u8; 10] = [36, 43, 48, 55, 60, 64, 67, 72, 76, 84];
     let top: [u8; 10] = [87, 88, 89, 90, 91, 92, 93, 94, 95, 96];
-    for &block in &BLOCKS {
-        let n = block as usize;
-        let block_us = 1e6 * block / SAMPLE_RATE;
-        for (name, notes) in [("spread C2-C6", &spread), ("top ten D#6-C7", &top)] {
-            for (label, vel) in [
-                ("MIDI 1", 1.0f32 / 127.0),
-                ("MIDI 64", 64.0 / 127.0),
-                ("MIDI 127", 1.0),
-            ] {
-                let mut worst = Vec::with_capacity(REPS);
-                let mut quiet = Vec::with_capacity(REPS);
-                for _ in 0..REPS {
-                    let mut e = WurliEngine::new(SAMPLE_RATE);
-                    e.ensure_buffer_capacity(n);
-                    e.warm_up();
-                    let mut buf = vec![0.0f32; n];
-                    // One block with nothing struck: the chain's own cost.
-                    let t0 = Instant::now();
-                    e.render(&mut buf);
-                    quiet.push(t0.elapsed().as_secs_f64() * 1e6);
-                    for &m in notes.iter() {
-                        e.note_on(m, vel);
-                    }
-                    let mut w = 0.0f64;
-                    for _ in 0..CHORD_BLOCKS {
+    // The strike cache (hammer-contact plan §5s, decision 2), built once and shared by every engine.
+    let cache = StrikeCacheSlot::default();
+    let t0 = Instant::now();
+    let _ = cache.set(StrikeCache::build(SAMPLE_RATE));
+    println!("strike cache built in {:.2} s", t0.elapsed().as_secs_f64());
+    for (path, slot) in [("live", None), ("cached", Some(&cache))] {
+        for &block in &BLOCKS {
+            let n = block as usize;
+            let block_us = 1e6 * block / SAMPLE_RATE;
+            for (name, notes) in [("spread C2-C6", &spread), ("top ten D#6-C7", &top)] {
+                for (label, vel) in [
+                    ("MIDI 1", 1.0f32 / 127.0),
+                    ("MIDI 64", 64.0 / 127.0),
+                    ("MIDI 127", 1.0),
+                ] {
+                    let mut worst = Vec::with_capacity(REPS);
+                    let mut quiet = Vec::with_capacity(REPS);
+                    for _ in 0..REPS {
+                        let mut e = WurliEngine::new(SAMPLE_RATE);
+                        if let Some(slot) = slot {
+                            e.set_strike_cache_slot(StrikeCacheSlot::clone(slot));
+                        }
+                        e.ensure_buffer_capacity(n);
+                        e.warm_up();
+                        let mut buf = vec![0.0f32; n];
+                        // One block with nothing struck: the chain's own cost.
                         let t0 = Instant::now();
                         e.render(&mut buf);
-                        w = w.max(t0.elapsed().as_secs_f64() * 1e6);
+                        quiet.push(t0.elapsed().as_secs_f64() * 1e6);
+                        for &m in notes.iter() {
+                            e.note_on(m, vel);
+                        }
+                        let mut w = 0.0f64;
+                        for _ in 0..CHORD_BLOCKS {
+                            let t0 = Instant::now();
+                            e.render(&mut buf);
+                            w = w.max(t0.elapsed().as_secs_f64() * 1e6);
+                        }
+                        std::hint::black_box(&buf);
+                        worst.push(w);
                     }
-                    std::hint::black_box(&buf);
-                    worst.push(w);
+                    worst.sort_by(f64::total_cmp);
+                    quiet.sort_by(f64::total_cmp);
+                    let (w, q) = (worst[REPS / 2], quiet[REPS / 2]);
+                    println!(
+                        "{path}: {block:.0}-sample blocks, {name}, {label}: worst block {w:.0} us = {:.0}% of the block ({:.0} us); empty chain {q:.0} us",
+                        100.0 * w / block_us,
+                        block_us
+                    );
                 }
-                worst.sort_by(f64::total_cmp);
-                quiet.sort_by(f64::total_cmp);
-                let (w, q) = (worst[REPS / 2], quiet[REPS / 2]);
-                println!(
-                    "{block:.0}-sample blocks, {name}, {label}: worst block {w:.0} us = {:.0}% of the block ({:.0} us); empty chain {q:.0} us",
-                    100.0 * w / block_us,
-                    block_us
-                );
             }
         }
     }

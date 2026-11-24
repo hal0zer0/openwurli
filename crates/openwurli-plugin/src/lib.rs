@@ -9,6 +9,7 @@
 use nih_plug::midi::control_change;
 use nih_plug::prelude::*;
 use openwurli_dsp::engine::WurliEngine;
+use openwurli_dsp::strike_cache::StrikeCacheJob;
 use std::num::NonZeroU32;
 use std::sync::Arc;
 
@@ -39,6 +40,9 @@ const OUTPUT_ALIGNMENT_DB: f32 = 14.0;
 struct OpenWurli {
     params: Arc<OpenWurliParams>,
     engine: WurliEngine,
+    /// The engine's strike cache being built off the audio thread (strikes integrate live, with the
+    /// same result, until it is done). Dropping it cancels and joins the build.
+    strike_cache_job: Option<StrikeCacheJob>,
 }
 
 impl Default for OpenWurli {
@@ -46,6 +50,7 @@ impl Default for OpenWurli {
         Self {
             params: Arc::new(OpenWurliParams::default()),
             engine: WurliEngine::new(44_100.0),
+            strike_cache_job: None,
         }
     }
 }
@@ -143,12 +148,19 @@ impl Plugin for OpenWurli {
         buffer_config: &BufferConfig,
         _context: &mut impl InitContext<Self>,
     ) -> bool {
+        // A build for the previous sample rate is cancelled before the rate changes.
+        self.strike_cache_job = None;
         self.engine
             .set_sample_rate(buffer_config.sample_rate as f64);
         self.engine
             .ensure_buffer_capacity(buffer_config.max_buffer_size as usize);
         self.sync_params();
+        self.strike_cache_job = self.engine.spawn_strike_cache_build();
         true
+    }
+
+    fn deactivate(&mut self) {
+        self.strike_cache_job = None;
     }
 
     fn reset(&mut self) {

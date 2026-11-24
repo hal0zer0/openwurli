@@ -61,6 +61,7 @@ crates/
     pickup.rs                 #   Capacitive pickup (field-solved overlap law + RC network)
     pickup_tables.rs          #   Generated overlap-law capacitance tables
     voice.rs                  #   Voice assembly (hammer contact -> free reed -> pickup -> level anchor)
+    strike_cache.rs           #   Precomputed strikes (every key x MIDI velocity), built off the audio thread
     engine.rs                 #   Engine: voices, shared chain, parameter smoothing
     tables.rs                 #   Per-note parameters (pitch, decay, air drag, level anchor, volume network)
     variation.rs              #   Per-note detuning

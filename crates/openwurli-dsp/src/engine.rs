@@ -17,6 +17,7 @@ use crate::oversampler::Oversampler;
 use crate::power_amp::PowerAmp;
 use crate::preamp::{self, PreampModel};
 use crate::speaker::Speaker;
+use crate::strike_cache::{StrikeCache, StrikeCacheJob, StrikeCacheSlot};
 use crate::tables;
 use crate::tremolo::{self, Tremolo};
 use crate::voice::Voice;
@@ -286,6 +287,9 @@ pub struct WurliEngine {
     /// Per-voice calibration handed to each note-on. Only the hammer-contact and damper
     /// multipliers are host-settable; the rest stays at the shipping defaults.
     voicing: tables::CalibrationConfig,
+    /// Precomputed strikes at this sample rate, once a host has filled the slot
+    /// ([`WurliEngine::spawn_strike_cache_build`]); empty, every strike integrates live.
+    strike_cache: StrikeCacheSlot,
 
     // Smoothed audio-rate params (target set by host, ramped per sample)
     volume: LinearSmoother,
@@ -361,6 +365,7 @@ impl WurliEngine {
             sustain_held: false,
             mlp_enabled: false,
             voicing: tables::CalibrationConfig::default(),
+            strike_cache: StrikeCacheSlot::default(),
             volume: LinearSmoother::new(0.8, ramp),
             tremolo_depth: LinearSmoother::new(0.5, ramp),
             speaker_character: LinearSmoother::new(0.0, ramp),
@@ -415,6 +420,19 @@ impl WurliEngine {
     }
 
     pub fn set_sample_rate(&mut self, sr: f64) {
+        if sr != self.sample_rate {
+            // Strikes are recorded per sample rate: start an empty cache, and let sounding voices
+            // finish their strikes live, so none of them holds the old cache.
+            self.strike_cache = StrikeCacheSlot::default();
+            for slot in &mut self.voices {
+                for voice in [slot.voice.as_mut(), slot.steal_voice.as_mut()]
+                    .into_iter()
+                    .flatten()
+                {
+                    voice.drop_cached_strike();
+                }
+            }
+        }
         self.sample_rate = sr;
         self.oversample = sr < 88_200.0;
         self.os_sample_rate = if self.oversample { sr * 2.0 } else { sr };
@@ -429,6 +447,58 @@ impl WurliEngine {
         self.tremolo_depth.set_ramp_samples(ramp);
         self.speaker_character.set_ramp_samples(ramp);
         self.warm_up();
+    }
+
+    /// The slot the engine reads precomputed strikes from (see [`crate::strike_cache`]). A host may
+    /// fill it from any thread with a [`StrikeCache`] built at [`WurliEngine::sample_rate`]; a
+    /// sample-rate change replaces it with an empty one.
+    pub fn strike_cache_slot(&self) -> StrikeCacheSlot {
+        StrikeCacheSlot::clone(&self.strike_cache)
+    }
+
+    /// Read strikes from `slot` instead: one cache shared by several engines at the same sample rate.
+    /// A slot built at another rate never matches, so strikes then integrate live. Not on the audio
+    /// thread: the engine's previous slot may be freed here.
+    pub fn set_strike_cache_slot(&mut self, slot: StrikeCacheSlot) {
+        for voice_slot in &mut self.voices {
+            for voice in [voice_slot.voice.as_mut(), voice_slot.steal_voice.as_mut()]
+                .into_iter()
+                .flatten()
+            {
+                voice.drop_cached_strike();
+            }
+        }
+        self.strike_cache = slot;
+    }
+
+    /// Build the strike cache now, on this thread (about 1.3 s of one core at 44.1 kHz; never on
+    /// the audio thread). Does nothing if it is already built.
+    pub fn build_strike_cache(&self) {
+        let sr = self.sample_rate;
+        self.strike_cache.get_or_init(|| StrikeCache::build(sr));
+    }
+
+    /// Build the strike cache on a background thread. Until it is done, strikes integrate live,
+    /// with the same result. Keep the job while the engine runs: dropping it cancels the build and
+    /// joins the thread. `None` if the cache is already built (or no thread could start).
+    pub fn spawn_strike_cache_build(&self) -> Option<StrikeCacheJob> {
+        StrikeCacheJob::spawn(self.strike_cache_slot(), self.sample_rate)
+    }
+
+    /// The host sample rate the engine runs at.
+    pub fn sample_rate(&self) -> f64 {
+        self.sample_rate
+    }
+
+    /// Whether the most recent note-on's strike plays from the cache.
+    #[cfg(test)]
+    pub(crate) fn newest_strike_is_cached(&self) -> bool {
+        self.voices
+            .iter()
+            .filter(|slot| slot.voice.is_some())
+            .max_by_key(|slot| slot.age)
+            .and_then(|slot| slot.voice.as_ref())
+            .is_some_and(Voice::is_strike_cached)
     }
 
     pub fn ensure_buffer_capacity(&mut self, max_samples: usize) {
@@ -483,13 +553,24 @@ impl WurliEngine {
         }
 
         self.age_counter += 1;
-        slot.voice = Some(Voice::note_on_with_config(
+        let mut voice = Voice::note_on_with_config(
             note,
             velocity as f64,
             self.sample_rate,
             self.mlp_enabled,
             &self.voicing,
-        ));
+        );
+        if let Some(i) = self.strike_cache.get().and_then(|cache| {
+            cache.index(
+                note,
+                velocity as f64,
+                self.voicing.hammer_contact_scale,
+                self.sample_rate,
+            )
+        }) {
+            voice.use_cached_strike(&self.strike_cache, i);
+        }
+        slot.voice = Some(voice);
         slot.state = VoiceState::Held;
         slot.midi_note = note;
         slot.age = self.age_counter;

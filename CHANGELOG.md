@@ -45,6 +45,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at the same preamp-input level as before (`target_db` -29.55 -> -31.86 dB).
 
 ### Added
+- **Precomputed hammer strikes.** Integrating the hammer's contact at every
+  note-on is costly on the top keys: ten of them at once overran a 64-sample
+  block. The plugin now precomputes every key x MIDI velocity at the default
+  felt on a background thread when it starts (about 1.5 s of one core,
+  13-15 MB at 44.1-48 kHz). Cached strikes play bit-identical to live ones,
+  and the worst block after a ten-key chord falls to about 6 % of a
+  64-sample block. Until the cache is ready, and for high-resolution
+  velocities or another felt setting, strikes integrate live as before.
+  Library hosts opt in with `WurliEngine::spawn_strike_cache_build` (or
+  `build_strike_cache`); `set_strike_cache_slot` shares one cache between
+  engines.
 - **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
   `render_with_key`). A read-only, tremolo-free copy of the output, for hosts
   that build dynamics around the instrument (a compressor's detector, a

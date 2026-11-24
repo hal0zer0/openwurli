@@ -12,6 +12,7 @@ pub mod mlp_correction;
 pub mod pickup;
 pub mod pickup_tables;
 pub mod reed;
+pub mod strike_cache;
 pub mod tables;
 pub mod variation;
 pub mod voice;

@@ -2990,6 +2990,39 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
         then a new budget run registered against the 20-mode prototype, as §5r's was. Gains unknown
         until measured; the contact's onset and release are not smooth, which limits a higher order.
      4. *A wider vector path* (AVX-512 on CPUs that have it): perhaps 1.3-1.5x on top of AVX2, untested.
+   - **The strike cache, built (2026-11-24; decision 2 of §5s; `strike_cache.rs`).**
+     - What is cached: every key x MIDI 1.0 velocity at the default felt, for the engine's sample
+       rate. Per strike, the samples the voice writes during the contact and the free reed's state
+       at the handover.
+     - Both are recorded through the voice's own per-sample functions (`contact_sample`,
+       `handover`), which the live path now also runs. So a cached strike is the live strike, not
+       a copy of it.
+     - **Bit-identical, every strike:** all 8128 strikes at 44.1 and 48 kHz, cached against live
+       through the voice's whole output, in 37-sample blocks (an ignored test, run in release). The
+       regular tests cover:
+       - a sampled set at 44.1 and 96 kHz;
+       - an engine sequence: a top-key chord, a note-off during the contact, a re-strike, a
+         high-resolution velocity, voice stealing, odd block sizes;
+       - the lookup misses and the weighted-mode fallback.
+     - **Cost:** 1.4-1.5 s of one core to build. 13.4 MB at 44.1 kHz and 14.5 MB at 48 kHz (1.55 M
+       contact samples; the longest contact is 553 samples).
+     - **A cached strike is used only on an exact match:** the sample rate, the default felt, and a
+       velocity value a MIDI 1.0 host delivers (k / 127 in f32, as the plugin framework gives it).
+       High-resolution velocities and another felt integrate live, as before.
+     - **Engine API:** `spawn_strike_cache_build` (a background thread; dropping the job cancels and
+       joins it), `build_strike_cache` (on the caller's thread), and `strike_cache_slot` /
+       `set_strike_cache_slot` (one cache shared by several engines). A sample-rate change starts
+       an empty cache, and the sounding voices finish their strikes live.
+     - **Plugin:** it starts the build in `initialize` and cancels it in `deactivate`. Until the
+       build is done, strikes integrate live, with the same result.
+     - **Worst engine block after a ten-note chord** (`engine_chord_block_probe`, 44.1 kHz; the
+       development machine was running field solves at the time, so the live figures read high):
+       | Chord | Live, 64-sample block | Cached, 64-sample block | Cached, 256-sample block |
+       |---|---|---|---|
+       | Top ten keys | 149-204 % | 5-6 % | 5 % |
+       | Spread chord | 49 % | 5 % | 5 % |
+
+       The empty chain alone costs 3.5 % of a block.
    - **Onset, contact played against the ear gate's path** (`tools/contact_onset_check.py`; the ear
      gate's notes at 0.7 / 1.4 / 2.9 m/s; Sensor Array, sample peak over the first 2 ms against the
      note's own 20-120 ms body):
