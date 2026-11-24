@@ -64,7 +64,7 @@ def analyze_single(rows):
     vels = velocities_in(rows)
 
     # 1. Register spread at each velocity
-    print_section("Register Spread (t3_rms_db: after output_scale)")
+    print_section("Register Spread (t3_rms_db: after the level anchor)")
     print(f"  {'Vel':>4}  {'Spread (dB)':>11}  {'Min':>8}  {'Max':>8}  {'Min Note':>8}  {'Max Note':>8}")
     print(f"  {'-' * 55}")
     for v in vels:
@@ -80,22 +80,21 @@ def analyze_single(rows):
             f"  {midi_name(mn[1]):>8}  {midi_name(mx[1]):>8}"
         )
 
-    # 2. Trim values and proxy error
-    print_section("Trim & Proxy Error (v=127 or highest velocity)")
+    # 2. Output gain (the level anchor) and the level against it
+    print_section("Output Gain & Anchor Error (v=127 or highest velocity)")
     max_vel = max(vels)
     vrows = sorted(
         [r for r in rows if int(r["velocity"]) == max_vel],
         key=lambda r: int(r["midi"]),
     )
-    print(f"  {'Note':>6}  {'MIDI':>4}  {'Trim':>6}  {'Proxy':>6}  {'ProxErr':>7}  {'t3_rms':>6}  {'t5_rms':>6}  {'Compress':>8}")
-    print(f"  {'-' * 65}")
+    print(f"  {'Note':>6}  {'MIDI':>4}  {'Gain':>6}  {'AnchErr':>7}  {'t3_rms':>6}  {'t5_rms':>6}  {'Compress':>8}")
+    print(f"  {'-' * 57}")
     for r in vrows:
         print(
             f"  {r.get('note_name', midi_name(int(r['midi']))):>6}"
             f"  {int(r['midi']):>4}"
-            f"  {r['trim_db']:>6.1f}"
-            f"  {r['proxy_db']:>6.1f}"
-            f"  {r['proxy_error_db']:>7.1f}"
+            f"  {r['output_gain_db']:>6.1f}"
+            f"  {r['anchor_error_db']:>7.1f}"
             f"  {r['t3_rms_db']:>6.1f}"
             f"  {r['t5_rms_db']:>6.1f}"
             f"  {r['tanh_compression_db']:>8.1f}"
@@ -162,40 +161,7 @@ def analyze_sensitivity(rows):
             f"  {midi_name(mn[1]):>8}  {midi_name(mx[1]):>8}"
         )
     if best_ds is not None:
-        print(f"\n  >>> Lowest-spread swing scale = {best_ds:.2f} (spread = {best_spread:.1f} dB) — DIAGNOSTIC ONLY: swing is physics-set; register balance belongs to the output mapping")
-
-    # 2. New trim anchors at the lowest-spread swing scale
-    if best_ds is not None:
-        print_section(f"Suggested Trim Anchors (swing scale={best_ds:.2f}, v={max_vel})")
-        ds_rows = sorted(
-            [r for r in rows if abs(r["swing_scale"] - best_ds) < 1e-4 and int(r["velocity"]) == max_vel],
-            key=lambda r: int(r["midi"]),
-        )
-        if ds_rows:
-            # Target: median of t3_rms values (flatten to center)
-            t3_vals = [r["t3_rms_db"] for r in ds_rows]
-            target = sorted(t3_vals)[len(t3_vals) // 2]
-            print(f"  Target t3_rms: {target:.1f} dB (median)")
-            print()
-            print(f"  {'Note':>6}  {'MIDI':>4}  {'t3_rms':>7}  {'New Trim':>8}")
-            print(f"  {'-' * 30}")
-            anchors = []
-            for r in ds_rows:
-                midi = int(r["midi"])
-                new_trim = target - r["t3_rms_db"]
-                anchors.append((midi, new_trim))
-                print(
-                    f"  {midi_name(midi):>6}  {midi:>4}"
-                    f"  {r['t3_rms_db']:>7.1f}  {new_trim:>+8.1f}"
-                )
-
-            # Code snippet
-            print()
-            print("  // Ready-to-paste anchor array for tables.rs:")
-            print("  const ANCHORS: [(f64, f64); {}] = [".format(len(anchors)))
-            for midi, trim in anchors:
-                print(f"      ({float(midi):.1f}, {trim:.1f}),  // {midi_name(midi)}")
-            print("  ];")
+        print(f"\n  >>> Lowest-spread swing scale = {best_ds:.2f} (spread = {best_spread:.1f} dB) — DIAGNOSTIC ONLY: the swing is the strike's; a 200A has no per-note gain")
 
     # 3. Sensitivity coefficients: dt3_rms / d_ds per note
     if len(ds_vals) >= 3:

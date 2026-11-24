@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Velocity response of a finished step-3 instrument (hammer-contact plan §6 step 3): every note struck at a
 ladder of hammer speeds, its modal state at separation saved, and its output level measured through the
-full chain without per-note levelling (`render --modal-spec --anchor-only`, the balance that ships).
+full chain without per-note levelling (`render --modal-spec`; the bench has rendered anchor-only since the
+levelling retired, the balance that ships).
 
 What it reports, per note and speed: pickup swing, contact time and count, mode-2 re mode 1 at the pickup,
 and the Sensor Array's attack RMS over the first 250 ms. From those: each note's level against its own ff
@@ -31,7 +32,7 @@ from hammer_step3 import note_variants, reed  # noqa: E402
 # Hammer-speed ladder (m/s), log-spaced: from the let-off floor (the hammer must fly the 1/8" let-off against
 # gravity, ~0.25 m/s; plan §5l) through the ff convention (2.9 m/s) to the instrument's fastest key (v_max).
 LADDER_MS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.9)
-RENDER_VELOCITY = 127      # with --anchor-only the output gain is the level anchor for every note and velocity
+RENDER_VELOCITY = 127      # the output gain is the level anchor for every note and velocity
 RENDER_S = 1.0             # render length; the level window is the attack
 ATTACK_WINDOW_MS = 250     # attack RMS window, as for the ear-gate measurements
 C4 = 60
@@ -88,7 +89,7 @@ def main():
                     sp, wav = os.path.join(tmp, "s.spec"), os.path.join(tmp, "s.wav")
                     open(sp, "w").write(txt)
                     subprocess.run([a.bench, "render", "--note", str(midi), "--velocity", str(RENDER_VELOCITY),
-                                    "--duration", str(RENDER_S), "--modal-spec", sp, "--anchor-only", "--output", wav],
+                                    "--duration", str(RENDER_S), "--modal-spec", sp, "--output", wav],
                                    check=True, capture_output=True)
                     o = subprocess.run([a.analyze, wav, "--window-ms", str(ATTACK_WINDOW_MS), "--json"],
                                        check=True, capture_output=True, text=True).stdout

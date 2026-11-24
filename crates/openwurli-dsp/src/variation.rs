@@ -4,7 +4,6 @@
 //! solder mass, and mounting characteristics. This module provides fixed
 //! per-note offsets so note 60 always sounds the same, but differs
 //! slightly from note 61.
-use crate::tables::NUM_MODES;
 
 /// Simple deterministic hash: takes MIDI note + seed, returns 0.0..1.0.
 fn hash_f64(midi: u8, seed: u32) -> f64 {
@@ -28,15 +27,6 @@ pub fn freq_detune(midi: u8) -> f64 {
     1.0 + r * 0.00173
 }
 
-/// Per-mode amplitude variation factors: multipliers in range [1-max, 1+max].
-/// max = 0.08 (+/-8%).
-pub fn mode_amplitude_offsets(midi: u8) -> [f64; NUM_MODES] {
-    std::array::from_fn(|i| {
-        let r = hash_f64(midi, 0xBEEF + i as u32) * 2.0 - 1.0;
-        1.0 + r * 0.08
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -44,7 +34,6 @@ mod tests {
     #[test]
     fn test_deterministic() {
         assert_eq!(freq_detune(60), freq_detune(60));
-        assert_eq!(mode_amplitude_offsets(60), mode_amplitude_offsets(60));
     }
 
     #[test]
@@ -60,19 +49,6 @@ mod tests {
                 d > 0.99 && d < 1.01,
                 "detune out of range for MIDI {midi}: {d}"
             );
-        }
-    }
-
-    #[test]
-    fn test_amplitude_range() {
-        for midi in 33..=96 {
-            let offsets = mode_amplitude_offsets(midi);
-            for (i, &o) in offsets.iter().enumerate() {
-                assert!(
-                    o > 0.90 && o < 1.10,
-                    "amplitude offset out of range for MIDI {midi} mode {i}: {o}"
-                );
-            }
         }
     }
 }

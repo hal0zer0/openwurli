@@ -56,13 +56,14 @@ cargo run -p preamp-bench -- render --note 60 --velocity 100 --duration 1.0 --no
 crates/
   openwurli-dsp/src/          # DSP library (pure math, no framework deps)
     reed.rs                   #   Modal oscillator (7 modes)
-    hammer.rs                 #   Dwell filter + onset ramp
+    hammer.rs                 #   Felt-hammer contact integrator (velocity map, Stulov felt, FE reed modes)
+    hammer_tables.rs          #   Generated per-note reed/strike tables (tools/gen_hammer_tables.py)
     pickup.rs                 #   Capacitive pickup (field-solved overlap law + RC network)
     pickup_tables.rs          #   Generated overlap-law capacitance tables
-    voice.rs                  #   Voice assembly (reed + hammer + pickup)
+    voice.rs                  #   Voice assembly (hammer contact -> free reed -> pickup -> level anchor)
     engine.rs                 #   Engine: voices, shared chain, parameter smoothing
-    tables.rs                 #   Per-note parameters (freq, decay, mode ratios)
-    variation.rs              #   Per-note detuning and amplitude variation
+    tables.rs                 #   Per-note parameters (pitch, decay, air drag, level anchor, volume network)
+    variation.rs              #   Per-note detuning
     filters.rs                #   Biquad wrapper (backed by melange-primitives)
     oversampler.rs            #   2x polyphase IIR half-band
     dk_preamp/                #   Feature-toggled preamp (hand 9-node default; --features melange-preamp for 12-node)

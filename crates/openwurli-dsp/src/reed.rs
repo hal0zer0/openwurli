@@ -13,7 +13,7 @@
 //! amplitude-dependent frequency shift is <= ~0.003 %. What the recordings DO show
 //! is a deterministic pitch glide over the decay; that awaits a derived mechanism.
 
-use std::f64::consts::{PI, TAU};
+use std::f64::consts::TAU;
 
 use crate::tables::NUM_MODES;
 
@@ -49,10 +49,6 @@ struct Mode {
 pub struct ModalReed {
     modes: [Mode; NUM_MODES],
     sample: u64,
-    // Onset ramp
-    onset_ramp_samples: u64,
-    onset_ramp_inc: f64,
-    onset_shape_exp: f64,
     // Damper state
     damper_active: bool,
     damper_ramp_samples: f64,
@@ -64,22 +60,24 @@ pub struct ModalReed {
 }
 
 impl ModalReed {
-    /// Create a new modal reed oscillator.
+    /// Create a new modal reed oscillator, ringing freely from its first sample.
     ///
     /// - `fundamental_hz`: fundamental frequency after detuning
     /// - `mode_ratios`: f_n / f_1 for each mode
-    /// - `amplitudes`: initial amplitude for each mode (post dwell-filter, post variation)
+    /// - `amplitudes`: each mode's amplitude (signed)
+    /// - `phases`: each mode's phase at the first sample (radians): the mode outputs
+    ///   `amplitude * sin(phase + 2 pi f t)`
     /// - `decay_rates_db`: decay rate in dB/s for each mode
-    /// - `onset_time_s`: onset ramp duration in seconds (reed mechanical inertia)
-    /// - `velocity`: 0.0 (pp) to 1.0 (ff), controls onset ramp shape
     /// - `sample_rate`: audio sample rate in Hz
+    ///
+    /// The strike itself (the felt hammer's contact) is not the reed's job: the voice integrates it
+    /// and starts the reed from the state the contact leaves (see [`crate::hammer::Contact`]).
     pub fn new(
         fundamental_hz: f64,
         mode_ratios: &[f64; NUM_MODES],
         amplitudes: &[f64; NUM_MODES],
+        phases: &[f64; NUM_MODES],
         decay_rates_db: &[f64; NUM_MODES],
-        onset_time_s: f64,
-        velocity: f64,
         sample_rate: f64,
     ) -> Self {
         // Build Mode structs with precomputed quadrature rotation coefficients
@@ -90,8 +88,8 @@ impl ModalReed {
             let decay_per_sample = alpha_nepers / sample_rate;
 
             Mode {
-                s: 0.0,                   // sin(0) = 0
-                c: 1.0,                   // cos(0) = 1
+                s: phases[i].sin(),
+                c: phases[i].cos(),
                 cos_inc: phase_inc.cos(), // precomputed rotation
                 sin_inc: phase_inc.sin(), // precomputed rotation
                 amplitude: amplitudes[i],
@@ -102,37 +100,14 @@ impl ModalReed {
             }
         });
 
-        // Onset ramp
-        let ramp_samps = (onset_time_s * sample_rate).round() as u64;
-        let ramp_inc = if ramp_samps > 0 {
-            PI / ramp_samps as f64
-        } else {
-            0.0
-        };
-
-        let onset_shape_exp = 1.0 + (1.0 - velocity);
-
         Self {
             modes,
             sample: 0,
-            onset_ramp_samples: ramp_samps,
-            onset_ramp_inc: ramp_inc,
-            onset_shape_exp,
             damper_active: false,
             damper_ramp_samples: 0.0,
             damper_release_count: 0.0,
             damper_ramp_done: false,
             drag_k: 0.0,
-        }
-    }
-
-    /// Start each mode at a given phase (radians) instead of zero: the mode outputs
-    /// `amplitude * sin(phase + 2 pi f t)`. Used to start the reed from a prescribed modal state
-    /// (see [`crate::voice::Voice::note_on_modal`]); the shipping path never calls it.
-    pub fn set_phases(&mut self, phases: &[f64; NUM_MODES]) {
-        for (mode, &ph) in self.modes.iter_mut().zip(phases) {
-            mode.s = ph.sin();
-            mode.c = ph.cos();
         }
     }
 
@@ -211,26 +186,9 @@ impl ModalReed {
                 }
             }
 
-            // Onset ramp: all modes ramp together during hammer contact.
-            // Shape exponent: ff -> cosine^1 (standard), pp -> cosine^2 (softer)
-            let onset = if self.sample < self.onset_ramp_samples {
-                let n = self.sample as f64;
-                let cosine = 0.5 * (1.0 - (n * self.onset_ramp_inc).cos());
-                // Optimized powf: ff (exp~1.0) uses cosine, pp (exp~2.0) uses cosine²
-                if self.onset_shape_exp <= 1.001 {
-                    cosine
-                } else if self.onset_shape_exp >= 1.999 {
-                    cosine * cosine
-                } else {
-                    cosine.powf(self.onset_shape_exp)
-                }
-            } else {
-                1.0
-            };
-
             // Quadrature oscillator: 0 transcendentals per mode per sample
             for mode in &mut self.modes {
-                sum += mode.amplitude * mode.s * onset * mode.envelope;
+                sum += mode.amplitude * mode.s * mode.envelope;
 
                 let s_new = mode.s * mode.cos_inc + mode.c * mode.sin_inc;
                 let c_new = mode.c * mode.cos_inc - mode.s * mode.sin_inc;
@@ -301,7 +259,7 @@ mod tests {
         let decays = [4.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0];
         let fall_db = |amp: f64, beta: f64| {
             let amps = [amp, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
-            let mut reed = ModalReed::new(440.0, &ratios, &amps, &decays, 0.0, 1.0, sr);
+            let mut reed = ModalReed::new(440.0, &ratios, &amps, &[0.0; NUM_MODES], &decays, sr);
             reed.set_air_drag(beta, 1.2, sr);
             let mut buf = vec![0.0f64; sr as usize];
             reed.render(&mut buf);
@@ -330,7 +288,7 @@ mod tests {
         let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
         let decays = [0.0f64; NUM_MODES];
 
-        let mut reed = ModalReed::new(440.0, &ratios, &amps, &decays, 0.0, 1.0, 44100.0);
+        let mut reed = ModalReed::new(440.0, &ratios, &amps, &[0.0; NUM_MODES], &decays, 44100.0);
         let mut buf = vec![0.0f64; 44100];
         reed.render(&mut buf);
 
@@ -355,7 +313,7 @@ mod tests {
         decays[0] = 60.0;
 
         let sr = 44100.0;
-        let mut reed = ModalReed::new(440.0, &ratios, &amps, &decays, 0.0, 1.0, sr);
+        let mut reed = ModalReed::new(440.0, &ratios, &amps, &[0.0; NUM_MODES], &decays, sr);
 
         let half_sec = (sr * 0.5) as usize;
         let mut buf = vec![0.0f64; half_sec];
@@ -370,90 +328,17 @@ mod tests {
     }
 
     #[test]
-    fn test_onset_ramp_shapes_attack() {
-        // With a 20ms ramp (bass ring-up), the onset should build up smoothly.
-        let sr = 44100.0;
-        let ramp = 0.020;
-        let mut amps = [0.0f64; NUM_MODES];
-        amps[0] = 1.0;
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let decays = [0.0f64; NUM_MODES];
-
-        let mut reed = ModalReed::new(440.0, &ratios, &amps, &decays, ramp, 1.0, sr);
-        let n = (sr * 0.050) as usize;
-        let mut buf = vec![0.0f64; n];
+    fn test_reed_starts_at_the_given_phases() {
+        // The first sample is the sum of amplitude * sin(phase): the reed continues the state the
+        // hammer contact left, with no ramp.
+        let ratios = [1.0, 5.53, 15.37, 30.66, 51.46, 77.79, 109.6];
+        let amps = [1.0, -0.01, 0.003, 0.0, 0.0, 0.0, 0.0];
+        let phases = [0.7, -1.2, 2.5, 0.0, 0.0, 0.0, 0.0];
+        let mut reed = ModalReed::new(262.0, &ratios, &amps, &phases, &[0.0; NUM_MODES], 44100.0);
+        let mut buf = [0.0f64; 1];
         reed.render(&mut buf);
-
-        assert!(
-            buf[0].abs() < 0.01,
-            "First sample should be near zero, got {:.6}",
-            buf[0]
-        );
-
-        let mid_ramp = (ramp * 0.5 * sr) as usize;
-        let mid_peak = buf[mid_ramp.saturating_sub(5)..mid_ramp + 5]
-            .iter()
-            .map(|x| x.abs())
-            .fold(0.0f64, f64::max);
-        assert!(
-            mid_peak < 0.8,
-            "Mid-ramp peak should be < 0.8, got {mid_peak:.4}"
-        );
-
-        let late_start = (sr * 0.030) as usize;
-        let late_peak = buf[late_start..late_start + 200]
-            .iter()
-            .map(|x| x.abs())
-            .fold(0.0f64, f64::max);
-        assert!(
-            late_peak > 0.85,
-            "Post-ramp peak should be ~1.0, got {late_peak:.4}"
-        );
-    }
-
-    #[test]
-    fn test_onset_ramp_ff_vs_pp() {
-        let sr = 44100.0;
-        let mut amps = [0.0f64; NUM_MODES];
-        amps[0] = 1.0;
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let decays = [0.0f64; NUM_MODES];
-
-        let mut reed_ff = ModalReed::new(440.0, &ratios, &amps, &decays, 0.001, 1.0, sr);
-        let mut reed_pp = ModalReed::new(440.0, &ratios, &amps, &decays, 0.005, 0.0, sr);
-
-        let n = (sr * 0.010) as usize;
-        let mut buf_ff = vec![0.0f64; n];
-        let mut buf_pp = vec![0.0f64; n];
-        reed_ff.render(&mut buf_ff);
-        reed_pp.render(&mut buf_pp);
-
-        let t2ms = (sr * 0.002) as usize;
-        let ff_energy: f64 = buf_ff[..t2ms].iter().map(|x| x * x).sum();
-        let pp_energy: f64 = buf_pp[..t2ms].iter().map(|x| x * x).sum();
-        assert!(
-            ff_energy > pp_energy * 1.5,
-            "ff should be louder than pp at 2ms: ff={ff_energy:.6}, pp={pp_energy:.6}"
-        );
-    }
-
-    #[test]
-    fn test_onset_zero_dwell_is_instant() {
-        let sr = 44100.0;
-        let mut amps = [0.0f64; NUM_MODES];
-        amps[0] = 1.0;
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let decays = [0.0f64; NUM_MODES];
-
-        let mut reed = ModalReed::new(440.0, &ratios, &amps, &decays, 0.0, 1.0, sr);
-        let mut buf = vec![0.0f64; 100];
-        reed.render(&mut buf);
-
-        let early_peak = buf[..10].iter().map(|x| x.abs()).fold(0.0f64, f64::max);
-        assert!(
-            early_peak > 0.05,
-            "Zero dwell should give immediate amplitude, got {early_peak:.6}"
-        );
+        let want: f64 = amps.iter().zip(&phases).map(|(a, p)| a * p.sin()).sum();
+        assert!((buf[0] - want).abs() < 1e-15, "{} vs {want}", buf[0]);
     }
 
     #[test]
@@ -466,7 +351,7 @@ mod tests {
         amps[0] = 1.0;
         let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
         let decays = [0.0f64; NUM_MODES];
-        let mut reed = ModalReed::new(f, &ratios, &amps, &decays, 0.0, 1.0, sr);
+        let mut reed = ModalReed::new(f, &ratios, &amps, &[0.0; NUM_MODES], &decays, sr);
         let mut buf = vec![0.0f64; sr as usize];
         reed.render(&mut buf);
         let worst = buf

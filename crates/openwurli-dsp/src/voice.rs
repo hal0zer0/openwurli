@@ -1,16 +1,29 @@
-//! Single voice: reed + hammer + pickup + decay.
+//! Single voice: the felt hammer strikes the reed, the reed rings, the pickup reads it.
 //!
-//! Signal flow: modal_oscillator -> pickup_hpf -> output
-use crate::hammer::{dwell_attenuation, onset_ramp_time};
+//! Signal flow: hammer contact (the reed's motion while the felt touches it) -> free modal reed
+//! -> pickup -> level anchor.
+//!
+//! The strike is integrated a step at a time inside the voice's first samples
+//! ([`crate::hammer::Contact`]): each output sample during contact is the reed's displacement at the
+//! pickup, and once the hammer has left, the free reed carries on from exactly the state the
+//! contact left. Everything ahead of the pickup is in millimetres at the pickup's finger region.
+use crate::hammer::{Contact, hammer_note};
 use crate::mlp_correction::MlpCorrections;
 use crate::pickup::Pickup;
 use crate::reed::ModalReed;
 use crate::tables::{self, NUM_MODES};
 use crate::variation;
 
-/// A prescribed modal state for the reed at the end of hammer contact (see
-/// [`Voice::note_on_modal`]). Amplitudes are signed and relative to mode 1, as seen at the pickup's
-/// finger region; `swing_mm` is mode 1's swing there.
+/// The pickup takes the reed's displacement in mm: one unit of input is 1 mm.
+const PICKUP_MM_PER_UNIT: f64 = 1.0;
+/// Modes 2-6 carry the MLP's frequency and decay corrections (mode 1 is never corrected).
+const MLP_MODES: std::ops::Range<usize> = 1..6;
+/// Every mode heard.
+const ALL_MODES: [f64; NUM_MODES] = [1.0; NUM_MODES];
+
+/// A prescribed modal state for the free reed (see [`Voice::note_on_modal`]). Amplitudes are
+/// signed and relative to mode 1, as seen at the pickup's finger region; `swing_mm` is mode 1's
+/// swing there.
 #[derive(Clone, Debug)]
 pub struct ModalSpec {
     pub ratios: [f64; NUM_MODES],
@@ -21,22 +34,41 @@ pub struct ModalSpec {
 }
 
 pub struct Voice {
-    reed: ModalReed,
+    /// The strike while the hammer is in play; `None` once the free reed has taken over.
+    contact: Option<Contact>,
+    /// The free reed, from the end of the contact on (units of mode 1's swing).
+    reed: Option<ModalReed>,
+    /// Free-reed parameters, fixed at note-on: detuned pitch, mode ratios, decay rates (dB/s).
+    fundamental_hz: f64,
+    ratios: [f64; NUM_MODES],
+    decay_db_s: [f64; NUM_MODES],
     pickup: Pickup,
-    post_pickup_gain: f64,
+    /// The level anchor (`tables::CalibrationConfig::target_db`): one gain for every note.
+    output_gain: f64,
     sample_rate: f64,
     midi_note: u8,
     /// Mode-1 air-drag coefficient, dB/s per mm of finger-region swing (0 = off).
     air_drag_db_per_mm: f64,
     /// Damper-rate multiplier used at note-off (1.0 = shipping).
     damper_scale: f64,
+    /// Mode 1's swing at the pickup, mm, once the contact has ended (0 before).
+    swing_mm: f64,
+    /// Multiplier on the reed's displacement (1.0 = the strike as integrated; see
+    /// [`Voice::set_swing_mm`]).
+    displacement_scale: f64,
+    /// Each mode's weight in the output (1 = heard; see [`Voice::set_mode_weights`]).
+    mode_weights: [f64; NUM_MODES],
+    /// Samples rendered since the strike, while the contact lasts.
+    samples: u64,
+    /// A note-off arrived during the contact: damp the free reed as it starts.
+    damper_pending: bool,
 }
 
 impl Voice {
-    /// Initialize a voice for a given note and velocity.
+    /// Strike a note.
     ///
     /// - `midi_note`: MIDI note number (33-96)
-    /// - `velocity`: 0.0 (pp) to 1.0 (ff)
+    /// - `velocity`: MIDI velocity / 127 (the velocity map turns it into hammer speed)
     /// - `sample_rate`: audio sample rate
     pub fn note_on(midi_note: u8, velocity: f64, sample_rate: f64, mlp_enabled: bool) -> Self {
         Self::note_on_with_config(
@@ -48,9 +80,12 @@ impl Voice {
         )
     }
 
-    /// [`Voice::note_on`] with explicit calibration: the swing pick (central or a band corner)
-    /// and scale reach both the pickup and the output normalisation, so a corner render is
-    /// levelled the same way the shipping pick is.
+    /// [`Voice::note_on`] with explicit calibration (felt contact time, air drag, damper, level).
+    ///
+    /// The hammer strikes at the speed the velocity map gives; the reed's modes are the FE beam's,
+    /// detuned with the note; modes 2-7 decay at the high-mode law's multiple of the fundamental's
+    /// rate (`hammer_tables`). The MLP, when enabled, corrects the free reed's modes 2-6 (trained
+    /// on the retired excitation; off by default until it is retrained).
     pub fn note_on_with_config(
         midi_note: u8,
         velocity: f64,
@@ -58,168 +93,149 @@ impl Voice {
         mlp_enabled: bool,
         cfg: &tables::CalibrationConfig,
     ) -> Self {
-        let (reed, swing_mm, _, air_drag_db_per_mm) =
-            Self::build_reed(midi_note, velocity, sample_rate, mlp_enabled, cfg, None);
-        let pickup = Pickup::new_for_note(sample_rate, midi_note, swing_mm);
+        let note = hammer_note(midi_note);
+        let detune = variation::freq_detune(midi_note);
+        let contact = Contact::for_note(midi_note, velocity, cfg.hammer_contact_scale, detune);
 
-        // Post-pickup gain: technician voicing (gap adjustment) affects volume
-        // without changing the reed's swing.
-        let base_output_scale = tables::output_scale_with_config(midi_note, velocity, cfg);
-
-        let post_pickup_gain = base_output_scale;
+        let mut ratios: [f64; NUM_MODES] = std::array::from_fn(|n| note.omega[n] / note.omega[0]);
+        let base_decay = tables::fundamental_decay_rate(midi_note);
+        let mut decay_db_s: [f64; NUM_MODES] =
+            std::array::from_fn(|n| base_decay * note.decay_multiple[n]);
+        if mlp_enabled {
+            let corrections = MlpCorrections::infer(midi_note, velocity);
+            for (ratio, &cents) in ratios[MLP_MODES]
+                .iter_mut()
+                .zip(&corrections.freq_offsets_cents)
+            {
+                *ratio *= f64::powf(2.0, cents / 1200.0);
+            }
+            for (decay, &ratio) in decay_db_s[MLP_MODES]
+                .iter_mut()
+                .zip(&corrections.decay_offsets)
+            {
+                *decay /= ratio;
+            }
+        }
 
         Self {
-            reed,
-            pickup,
-            post_pickup_gain,
+            contact: Some(contact),
+            reed: None,
+            fundamental_hz: note.f1_hz * detune,
+            ratios,
+            decay_db_s,
+            pickup: Pickup::new_for_note(sample_rate, midi_note, PICKUP_MM_PER_UNIT),
+            output_gain: tables::anchor_gain(cfg),
             sample_rate,
             midi_note,
-            air_drag_db_per_mm,
+            air_drag_db_per_mm: tables::air_drag_db_per_mm_with_config(midi_note, cfg),
             damper_scale: cfg.damper_scale,
+            swing_mm: 0.0,
+            displacement_scale: 1.0,
+            mode_weights: ALL_MODES,
+            samples: 0,
+            damper_pending: false,
         }
     }
 
-    /// A voice whose reed starts from a prescribed modal state instead of the shipping excitation
-    /// (no dwell filter, no onset ramp, no velocity curve). The pickup, its output scale and the
-    /// mode-1 air drag are the shipping ones. For the hammer-contact prototype's chain-identical
-    /// renders (docs/research/hammer-contact-revision.md); the shipping engine never calls it.
+    /// A voice whose reed starts ringing from a prescribed modal state at its first sample, with no
+    /// hammer contact: the path the hammer-contact plan's ear-gate renders took
+    /// (docs/research/hammer-contact-revision.md). The pickup, the level anchor and the mode-1 air
+    /// drag are the shipping ones; the shipping engine never calls it.
     pub fn note_on_modal(
         midi_note: u8,
-        velocity: f64,
         sample_rate: f64,
         cfg: &tables::CalibrationConfig,
         spec: &ModalSpec,
     ) -> Self {
-        let params = tables::note_params(midi_note);
-        let fundamental = params.fundamental_hz * variation::freq_detune(midi_note);
-        let mut reed = ModalReed::new(
-            fundamental,
-            &spec.ratios,
-            &spec.amplitudes,
-            &spec.decay_db_s,
-            0.0, // no onset ramp: the prescribed state already includes the contact
-            velocity,
-            sample_rate,
-        );
-        reed.set_phases(&spec.phases);
-        let air_drag_db_per_mm = tables::air_drag_db_per_mm_with_config(midi_note, cfg);
-        reed.set_air_drag(air_drag_db_per_mm, spec.swing_mm, sample_rate);
-        Self {
-            reed,
-            pickup: Pickup::new_for_note(sample_rate, midi_note, spec.swing_mm),
-            post_pickup_gain: tables::output_scale_with_config(midi_note, velocity, cfg),
+        let mut voice = Self {
+            contact: None,
+            reed: None,
+            fundamental_hz: hammer_note(midi_note).f1_hz * variation::freq_detune(midi_note),
+            ratios: spec.ratios,
+            decay_db_s: spec.decay_db_s,
+            pickup: Pickup::new_for_note(sample_rate, midi_note, PICKUP_MM_PER_UNIT),
+            output_gain: tables::anchor_gain(cfg),
             sample_rate,
             midi_note,
-            air_drag_db_per_mm,
+            air_drag_db_per_mm: tables::air_drag_db_per_mm_with_config(midi_note, cfg),
             damper_scale: cfg.damper_scale,
-        }
+            swing_mm: 0.0,
+            displacement_scale: 1.0,
+            mode_weights: ALL_MODES,
+            samples: 0,
+            damper_pending: false,
+        };
+        voice.start_reed(&spec.amplitudes, &spec.phases, spec.swing_mm);
+        voice
     }
 
-    /// The reed exactly as [`Voice::note_on_with_config`] builds it, plus the ff swing (mm) that
-    /// one unit of its displacement stands for at the pickup's finger region. `keep_mode = Some(k)`
-    /// zeroes every other mode's amplitude, for measuring one mode on its own (the modes are
-    /// independent, so the per-mode renders superpose to the full reed).
-    /// Returns (reed, swing_mm, detuned fundamental Hz, air-drag coefficient dB/s/mm).
-    pub fn build_reed(
-        midi_note: u8,
-        velocity: f64,
-        sample_rate: f64,
-        mlp_enabled: bool,
-        cfg: &tables::CalibrationConfig,
-        keep_mode: Option<usize>,
-    ) -> (ModalReed, f64, f64, f64) {
-        let params = tables::note_params(midi_note);
-
-        let detuned_fundamental = params.fundamental_hz * variation::freq_detune(midi_note);
-
-        let dwell = dwell_attenuation(
-            velocity,
-            detuned_fundamental,
-            &params.mode_ratios,
-            cfg.hammer_contact_scale,
+    /// Start the free reed: amplitudes relative to mode 1, phases at the reed's first sample,
+    /// mode 1's swing at the pickup (mm, before `displacement_scale`).
+    fn start_reed(
+        &mut self,
+        amplitudes: &[f64; NUM_MODES],
+        phases: &[f64; NUM_MODES],
+        swing_mm: f64,
+    ) {
+        let amps: [f64; NUM_MODES] = std::array::from_fn(|n| amplitudes[n] * self.mode_weights[n]);
+        let mut reed = ModalReed::new(
+            self.fundamental_hz,
+            &self.ratios,
+            &amps,
+            phases,
+            &self.decay_db_s,
+            self.sample_rate,
         );
-        let onset_time = onset_ramp_time(velocity, detuned_fundamental, cfg.hammer_contact_scale);
-        let amp_offsets = variation::mode_amplitude_offsets(midi_note);
-
-        let mut amplitudes = [0.0f64; NUM_MODES];
-        for (i, amp) in amplitudes.iter_mut().enumerate() {
-            *amp = params.mode_amplitudes[i] * dwell[i] * amp_offsets[i];
+        self.swing_mm = swing_mm * self.displacement_scale;
+        // Amplitude-dependent loss (air drag on mode 1), referred to the swing at the pickup.
+        reed.set_air_drag(self.air_drag_db_per_mm, self.swing_mm, self.sample_rate);
+        if self.damper_pending {
+            reed.start_damper(self.midi_note, self.sample_rate, self.damper_scale);
         }
+        self.reed = Some(reed);
+    }
 
-        // Sigmoid → power-law velocity curve (physical hammer force — pre-pickup).
-        // S-curve models progressive felt stiffness: pp barely deflects the reed,
-        // bark onset at ~mf, ff saturates. Then power-law applies register-dependent
-        // dynamic range scaling.
-        // output_scale is applied POST-pickup to decouple volume from nonlinearity.
-        let vel_exp = tables::velocity_exponent(midi_note);
-        let vel_scale = tables::velocity_scurve(velocity).powf(vel_exp);
-        for a in &mut amplitudes {
-            *a *= vel_scale;
-        }
+    /// Hand over from the contact to the free reed at the current sample.
+    fn release_reed(&mut self, contact: &Contact) {
+        let t = self.samples as f64 / self.sample_rate;
+        let free = contact.free_modes(t - contact.time_s());
+        self.start_reed(&free.amplitudes, &free.phases, free.swing_mm);
+    }
 
-        // MLP v2 per-note corrections (zero per-sample cost — runs once at note-on).
-        // Adjusts mode frequencies, decay rates, and pickup displacement scale
-        // based on learned residuals vs OBM recordings.
-        let corrections = if mlp_enabled {
-            MlpCorrections::infer(midi_note, velocity)
-        } else {
-            MlpCorrections::identity()
+    /// Prescribe mode 1's swing at the pickup, mm, by scaling the whole strike (contact and free
+    /// reed) to it: a bench probe of the pickup at a chosen swing. Call before rendering.
+    pub fn set_swing_mm(&mut self, swing_mm: f64) {
+        let physical = match &self.contact {
+            Some(contact) => {
+                let mut probe = contact.clone();
+                probe.run();
+                probe.free_modes(0.0).swing_mm
+            }
+            None => self.swing_mm / self.displacement_scale,
         };
-
-        // Apply frequency corrections to modes 1-5 (mode 0 = fundamental, never corrected)
-        let mut corrected_ratios = params.mode_ratios;
-        for (ratio, &cents) in corrected_ratios[1..NUM_MODES.min(6)]
-            .iter_mut()
-            .zip(&corrections.freq_offsets_cents)
-        {
-            *ratio *= f64::powf(2.0, cents / 1200.0);
-        }
-
-        // Apply decay corrections to modes 1-5
-        let mut corrected_decay = params.mode_decay_rates;
-        for (decay, &ratio) in corrected_decay[1..NUM_MODES.min(6)]
-            .iter_mut()
-            .zip(&corrections.decay_offsets)
-        {
-            *decay /= ratio;
-        }
-
-        // Pickup drive: the note's ff swing at the pickup (mm, provisional; the velocity curve
-        // scales the reed's amplitude from there). The MLP has no displacement-scale correction:
-        // its old target assumed the 1/(1-y) law, and the head was retired at the true-pitch
-        // retrain (2026-09-27).
-        let swing_mm = tables::pickup_swing_mm_with_config(midi_note, cfg);
-
-        if let Some(k) = keep_mode {
-            for (i, a) in amplitudes.iter_mut().enumerate() {
-                if i != k {
-                    *a = 0.0;
-                }
+        self.displacement_scale = swing_mm / physical;
+        if self.reed.is_some() {
+            self.swing_mm = swing_mm;
+            if let Some(reed) = self.reed.as_mut() {
+                reed.set_air_drag(self.air_drag_db_per_mm, swing_mm, self.sample_rate);
             }
         }
-
-        let mut reed = ModalReed::new(
-            detuned_fundamental,
-            &corrected_ratios,
-            &amplitudes,
-            &corrected_decay,
-            onset_time,
-            velocity,
-            sample_rate,
-        );
-        // Amplitude-dependent loss (air drag on mode 1), referred to the same finger-region
-        // swing as the pickup drive.
-        let air_drag_db_per_mm = tables::air_drag_db_per_mm_with_config(midi_note, cfg);
-        reed.set_air_drag(air_drag_db_per_mm, swing_mm, sample_rate);
-
-        (reed, swing_mm, detuned_fundamental, air_drag_db_per_mm)
     }
 
-    /// Override the ff swing at the pickup, mm.
-    pub fn set_swing_mm(&mut self, swing_mm: f64) {
-        self.pickup.set_amplitude_mm(swing_mm);
-        self.reed
-            .set_air_drag(self.air_drag_db_per_mm, swing_mm, self.sample_rate);
+    /// Weight each mode's share of the output (bench taps: 0 leaves a mode out of the sum, while
+    /// the strike still integrates every mode). Call before rendering.
+    pub fn set_mode_weights(&mut self, weights: [f64; NUM_MODES]) {
+        self.mode_weights = weights;
+    }
+
+    /// Mode 1's swing at the pickup, mm, once the contact has ended.
+    pub fn swing_mm(&self) -> Option<f64> {
+        self.reed.as_ref().map(|_| self.swing_mm)
+    }
+
+    /// The gain after the pickup (the level anchor).
+    pub fn output_gain(&self) -> f64 {
+        self.output_gain
     }
 
     /// Damper-rate multiplier for this voice's next note-off (1.0 = shipping).
@@ -228,24 +244,51 @@ impl Voice {
     }
 
     /// Start the damper (called on note_off).
-    /// Activates progressive damping — higher modes die first.
+    /// Activates progressive damping — higher modes die first. A note-off during the hammer's
+    /// contact damps the reed as soon as the hammer has left.
     pub fn note_off(&mut self) {
-        self.reed
-            .start_damper(self.midi_note, self.sample_rate, self.damper_scale);
+        match self.reed.as_mut() {
+            Some(reed) => reed.start_damper(self.midi_note, self.sample_rate, self.damper_scale),
+            None => self.damper_pending = true,
+        }
     }
 
-    /// Render samples into the output buffer.
-    /// Buffer is cleared first, then filled with the voice output.
-    pub fn render(&mut self, output: &mut [f64]) {
+    /// Render the reed's displacement at the pickup's finger region, mm (before the pickup).
+    /// The buffer is overwritten.
+    pub fn render_reed_mm(&mut self, output: &mut [f64]) {
         output.fill(0.0);
+        let mut start = 0;
+        let mut contact_over = false;
+        if let Some(contact) = self.contact.as_mut() {
+            while start < output.len() {
+                let t = self.samples as f64 / self.sample_rate;
+                if contact.advance_to(t) {
+                    contact_over = true;
+                    break;
+                }
+                output[start] =
+                    contact.pickup_displacement_mm(t, &self.mode_weights) * self.displacement_scale;
+                start += 1;
+                self.samples += 1;
+            }
+        }
+        if contact_over && let Some(contact) = self.contact.take() {
+            self.release_reed(&contact);
+        }
+        if let Some(reed) = self.reed.as_mut() {
+            let rest = &mut output[start..];
+            reed.render(rest);
+            for s in rest.iter_mut() {
+                *s *= self.swing_mm;
+            }
+        }
+    }
 
-        self.reed.render(output);
-
+    /// Render samples into the output buffer (overwritten): the reed, the pickup, the level anchor.
+    pub fn render(&mut self, output: &mut [f64]) {
+        self.render_reed_mm(output);
         self.pickup.process(output);
-
-        // Apply post-pickup voicing gain (technician gap/level adjustment).
-        // This affects volume without changing bark character.
-        let gain = self.post_pickup_gain;
+        let gain = self.output_gain;
         for s in output.iter_mut() {
             *s *= gain;
         }
@@ -254,10 +297,13 @@ impl Voice {
     /// Check if the voice has decayed to silence.
     /// Also returns true after 10 seconds of release (safety timeout).
     pub fn is_silent(&self) -> bool {
-        if self.reed.is_damping() && self.reed.release_seconds(self.sample_rate) > 10.0 {
-            return true;
+        match &self.reed {
+            None => false,
+            Some(reed) => {
+                (reed.is_damping() && reed.release_seconds(self.sample_rate) > 10.0)
+                    || reed.is_silent(-80.0)
+            }
         }
-        self.reed.is_silent(-80.0)
     }
 
     /// Render a complete note of given duration to a Vec.
@@ -267,21 +313,7 @@ impl Voice {
         duration_secs: f64,
         sample_rate: f64,
     ) -> Vec<f64> {
-        Self::render_note_with_scale(midi_note, velocity, duration_secs, sample_rate, None)
-    }
-
-    /// Render a complete note with an optional ff-swing override (mm).
-    pub fn render_note_with_scale(
-        midi_note: u8,
-        velocity: f64,
-        duration_secs: f64,
-        sample_rate: f64,
-        swing_mm: Option<f64>,
-    ) -> Vec<f64> {
         let mut voice = Voice::note_on(midi_note, velocity, sample_rate, false);
-        if let Some(swing) = swing_mm {
-            voice.set_swing_mm(swing);
-        }
         let num_samples = (duration_secs * sample_rate) as usize;
         let mut output = vec![0.0f64; num_samples];
 
@@ -296,6 +328,16 @@ impl Voice {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::hammer::hammer_speed;
+
+    /// Render a voice's reed displacement in blocks of `block` samples.
+    fn reed_mm(voice: &mut Voice, n: usize, block: usize) -> Vec<f64> {
+        let mut out = vec![0.0f64; n];
+        for chunk in out.chunks_mut(block) {
+            voice.render_reed_mm(chunk);
+        }
+        out
+    }
 
     #[test]
     fn test_render_note_produces_audio() {
@@ -329,5 +371,94 @@ mod tests {
         let a = Voice::render_note(60, 0.8, 0.1, 44100.0);
         let b = Voice::render_note(72, 0.8, 0.1, 44100.0);
         assert_ne!(a, b);
+    }
+
+    #[test]
+    fn test_block_size_does_not_change_the_strike() {
+        // The contact advances by sample time, so how the host slices the audio cannot matter.
+        let render = |block: usize| {
+            let mut v = Voice::note_on(48, 0.6, 44100.0, false);
+            reed_mm(&mut v, 4096, block)
+        };
+        let whole = render(4096);
+        for block in [1, 7, 64, 511] {
+            assert_eq!(render(block), whole, "block {block}");
+        }
+    }
+
+    #[test]
+    fn test_reed_starts_at_rest_and_moves_with_the_hammer() {
+        // At the first touch the reed is at rest. Its first sizeable excursion at the pickup (past
+        // 1 % of the swing; a sudden push mid-reed reaches the tip through dispersive bending, so
+        // a tiny precursor of either sign comes first) goes the hammer's way.
+        const SIZEABLE: f64 = 0.01;
+        for midi in [33u8, 60, 96] {
+            for x in [1.0 / 127.0, 1.0] {
+                let mut v = Voice::note_on(midi, x, 44100.0, false);
+                let out = reed_mm(&mut v, 4096, 64);
+                assert_eq!(out[0], 0.0, "MIDI {midi}");
+                let swing = v.swing_mm().expect("contact over");
+                let first = out.iter().find(|u| u.abs() > SIZEABLE * swing).unwrap();
+                assert!(*first > 0.0, "MIDI {midi} at {x}: {first}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_handover_is_continuous() {
+        // The free reed continues the contact's motion: across the handover sample the
+        // displacement steps by no more than the neighbouring samples move. Checked over the
+        // keyboard at the map's ends and in the middle.
+        let sr = 44100.0;
+        for midi in (33u8..=96).step_by(3) {
+            for x in [1.0 / 127.0, 64.0 / 127.0, 1.0] {
+                let mut probe = Contact::for_note(midi, x, 1.0, variation::freq_detune(midi));
+                probe.run();
+                let k = (probe.time_s() * sr).ceil() as usize; // first free sample
+                let mut v = Voice::note_on(midi, x, sr, false);
+                let out = reed_mm(&mut v, k + 3, 64);
+                let jump = (out[k] - out[k - 1]).abs();
+                let before = (out[k - 1] - out[k - 2]).abs();
+                let after = (out[k + 1] - out[k]).abs();
+                assert!(
+                    jump <= 1.5 * before.max(after),
+                    "MIDI {midi} at {} m/s: step {jump} against {before} / {after}",
+                    hammer_speed(x)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_note_off_during_contact_damps_once_the_hammer_leaves() {
+        let sr = 44100.0;
+        let n = (0.5 * sr) as usize;
+        let mut held = Voice::note_on(36, 0.8, sr, false);
+        let mut released = Voice::note_on(36, 0.8, sr, false);
+        released.note_off(); // before the first sample: the hammer is still in contact
+        let a = reed_mm(&mut held, n, 256);
+        let b = reed_mm(&mut released, n, 256);
+        let tail = |x: &[f64]| x[n - 2000..].iter().fold(0.0f64, |m, v| m.max(v.abs()));
+        assert!(tail(&b) < 0.1 * tail(&a), "{} vs {}", tail(&b), tail(&a));
+    }
+
+    #[test]
+    fn test_swing_override_scales_the_whole_strike() {
+        // Air drag off: its loss depends on the swing, so with it on the scaling is not linear.
+        let sr = 44100.0;
+        let cfg = tables::CalibrationConfig {
+            air_drag_scale: 0.0,
+            ..tables::CalibrationConfig::default()
+        };
+        let mut ship = Voice::note_on_with_config(60, 0.8, sr, false, &cfg);
+        let mut probe = Voice::note_on_with_config(60, 0.8, sr, false, &cfg);
+        probe.set_swing_mm(0.5);
+        let a = reed_mm(&mut ship, 8192, 512);
+        let b = reed_mm(&mut probe, 8192, 512);
+        assert!((probe.swing_mm().unwrap() - 0.5).abs() < 1e-12);
+        let k = 0.5 / ship.swing_mm().unwrap();
+        for (x, y) in a.iter().zip(&b) {
+            assert!((x * k - y).abs() <= 1e-12 * x.abs().max(1e-9), "{x} {y}");
+        }
     }
 }

@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The hammer strike is now integrated from physics.** The felt hammer's
+  contact with the reed is computed at every note-on from the key's speed: a
+  point-mass hammer through a felt crown sampled at 41 points (Stulov's
+  hereditary felt law, with loss) into the reed's first seven modes, whose
+  frequencies, shapes and pickup coupling come from a finite-element model of
+  each reed. The reed's motion during the contact is played out, so the attack
+  builds from rest, and the free reed rings on from exactly the state the
+  hammer left. This replaces five hand-set or recording-fitted pieces: the
+  dwell filter, the onset ramp, the velocity curve, the mode-amplitude table and
+  the provisional swing table. MIDI velocity now maps to hammer speed,
+  log-linear from 0.25 m/s at velocity 1 to 2.9 m/s at 127.
+- **Higher reed modes now follow the finite-element beam.** The old analytic
+  mode ratios ran up to 1.6 semitones sharp in the bass. Modes 2-7 now decay
+  at the fundamental's rate (provisional) instead of a ratio-squared law that
+  removed them within milliseconds; a real 200A's C4 mode 2 lingers for
+  seconds.
+- **No per-note level correction.** A 200A has no per-note gain, so the
+  keyboard's balance is now whatever the strike and the pickup produce; one
+  level anchor sets the absolute level. The per-mode amplitude scatter is gone
+  with the hand-set amplitudes it scattered.
+- `WurliEngine::set_hammer_contact_scale` keeps its meaning (a multiplier on
+  the felt's contact time; below 1 is harder) and its 0.5-2 range; it now
+  changes the felt's stiffness inside the contact integration.
+
 ### Added
 - **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
   `render_with_key`). A read-only, tremolo-free copy of the output, for hosts

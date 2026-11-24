@@ -299,8 +299,11 @@ pub struct WurliEngine {
     nan_guard_fires: u64,
 }
 
-/// Safety clamp for [`WurliEngine::set_hammer_contact_scale`]: keeps the dwell filter and onset ramp
-/// inside the model's valid domain. Not a sourced range; the credible span is unmeasured.
+/// Clamp for [`WurliEngine::set_hammer_contact_scale`], a multiplier on the hammer felt's
+/// rigid-target contact time. Not a sourced range (felt hardness on a 200A is unmeasured): it is
+/// the span the knob had before the hammer contact was integrated, kept so a host's settings keep
+/// their meaning. Across it every strike on the keyboard separates inside the integration window
+/// (`hammer` tests).
 pub const HAMMER_CONTACT_SCALE_RANGE: (f64, f64) = (0.5, 2.0);
 
 /// Safety clamp for [`WurliEngine::set_damper_scale`]: wide enough to hear the trend, no wider. The
@@ -646,11 +649,11 @@ impl WurliEngine {
         self.speaker_character.set_target(c);
     }
 
-    /// Hammer contact-time multiplier (experimental; 1.0 = shipping, clamped to
-    /// [`HAMMER_CONTACT_SCALE_RANGE`]).
-    /// Below 1.0 models a harder hammer pad: shorter contact, so the upper modes are excited
-    /// more strongly and the onset ramp is shorter. Above 1.0 models a softer pad. Latched at
-    /// note-on; the range is not sourced (see `hammer::dwell_time`).
+    /// Hammer felt hardness, as a multiplier on the felt's rigid-target contact time
+    /// (experimental; 1.0 = the shipped felt, clamped to [`HAMMER_CONTACT_SCALE_RANGE`]).
+    /// Below 1.0 is a harder felt: a shorter contact, so the upper modes are excited more strongly.
+    /// Above 1.0 is a softer felt. The felt's stiffness scales by `scale^-(p+1)` and the strike is
+    /// integrated with it (`hammer::Contact`). Latched at note-on.
     pub fn set_hammer_contact_scale(&mut self, scale: f64) {
         let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
         self.voicing.hammer_contact_scale = scale.clamp(lo, hi);

@@ -2437,7 +2437,8 @@ physics review asked for before the velocity map).**
     speed and does not depend on the map. Both ends come from sources fixed earlier (§4, §5l). The
     top end was kept at v_ff, the choice that makes the treble weaker at MIDI 127, not v_max.
 - **What it implies** (the report above, read through the map; attack RMS, anchor-only):
-  - MIDI 1 / 16 / 33 / 64 / 100 / 127 strike at 0.25 / 0.34 / 0.47 / 0.85 / 1.72 / 2.9 m/s.
+  - MIDI 1 / 16 / 33 / 64 / 100 / 127 strike at 0.25 / 0.33 / 0.47 / 0.85 / 1.72 / 2.9 m/s.
+    (Corrected in step 4: MIDI 16 is 0.3347 m/s, first printed here as 0.34.)
   - C4 against MIDI 127: −21.8 / −17.3 / −12.9 / −6.8 / −2.7 / 0 dB.
     - The shipping 0.9.x engine at the same velocities: −69.2 / −27.9 / −16.8 / −7.0 / −1.7 / 0.
     - So the same at mf and above, and much louder at the soft end (attribution, not a gate).
@@ -2631,6 +2632,72 @@ the first run; local-docs/pickup-rev/velocity/contact_budget.json).
      - `cargo test -p openwurli-dsp` (and the bench's crate); never workspace-wide by reflex.
      - Keep the stage-levels API and `WurliEngine::note_on`'s signature stable (a downstream host
        uses both). Tell downstream hosts when the branch is checked out.
+   **Step 4 results (2026-11-23, branch `hammer-contact`).**
+   - **Decisions, settled by the maintainer before the code:**
+     1. High-mode decay: modes 2-7 at the fundamental's rate, provisional. It is data
+        (`tools/data/hammer_instrument.json`, `high_mode_decay`), folded per note and mode into the
+        generated tables, so a measured law changes the data, not the engine.
+     2. `variation::mode_amplitude_offsets` is dropped (the ear-gate renders had none).
+     3. The contact-phase motion is played (results below).
+     4. The soft treble waits on the technician: the maintainer has no 200A to test.
+     5. (Raised in step 4.) `set_hammer_contact_scale` keeps its meaning, a multiplier on the felt's
+        rigid-target contact time (below 1 harder), its direction and its 0.5-2 clamp. Taken
+        literally, a K multiplier would have inverted the knob under a downstream host. It acts as
+        K x scale^-(p+1), i.e. z* x scale^((p+1)/p). Across the clamp every note and speed of the
+        ladder separates inside the window; the hard end recontacts on 7 strikes (felt chatter),
+        and the soft end's worst strike takes 5866 steps against the shipped 3020.
+   - **Tables:** `tools/gen_hammer_tables.py` writes `hammer_tables.rs` (64 notes; mode-major crown
+     shapes, 17 significant digits) and, with `--oracle`, the test fixture `hammer_oracle.rs`: all
+     576 strikes (64 notes x the ladder and v_max) rebuilt from tracked data by `strike_batch_w` at
+     the port's settings. The fixture reproduces the budget run's `m7_steps50` bit for bit.
+   - **Exactness:** Rust against the fixture, same step and step count and contact count at every
+     strike; q and q-dot within 2.9e-8 of each mode's own amplitude (the test allows 1e-6). Relative
+     to the coordinate itself the error reaches 6e-6 on modes 6-7, all of it at coordinates near a
+     zero crossing or buried 150-180 dB under mode 1 (1.2e-12 of mode 1 absolute); the amplitude is
+     the right base for an oscillator's state.
+   - **Physics tests:** lossless felt conserves energy to 1.0e-8; the lossy felt only loses (8.8-57 %);
+     every strike is one contact; the mode-1 swing rises with speed at every step of the ladder up to
+     MIDI 87 (it falls between some speeds at 88, 89, 91, 93, 94 and 96: the pulse-symmetry nulls;
+     89's fall is 0.2 dB, under the level report's 1 dB rule).
+   - **The felt law in Rust** uses fdlibm's log and exp without branches (their published kernels and
+     IEEE constants), with p ln(delta) carried in two parts: within 4 ulp of `powf`, and the crown
+     loop vectorises. 321 ns per step on the development machine (690 ns with `powf`).
+   - **Real time.** The contact is integrated inside the voice's first samples (no buffer, no
+     allocation; the block size cannot change the strike, tested). Per strike: p50 173 us, p95
+     541 us, worst 0.97 ms (C7 at v_pp, 3020 steps). The engine's worst render block after a
+     ten-note chord lands (44.1 kHz; the empty chain costs 3 % of a block):
+     - spread chord C2-C6: 63-66 % of a 64-sample block, 28-50 % of 256, 16-29 % of 512;
+     - the top ten keys D#6-C7: 198-269 % of 64, 52-136 % of 256, 28-71 % of 512 (MIDI 127 to 1).
+     - The top keys cost because the T1/500 cap sets the step there: about 10^6 steps per second
+       of audio per C7 voice in contact. Open: whether a top-register cap of T1/250 is adequate
+       (not in the budget run; it would be registered and checked like the others), and a wider
+       vector path. Nothing is relaxed without that.
+   - **Onset, contact played against the ear gate's path** (`tools/contact_onset_check.py`; the ear
+     gate's notes at 0.7 / 1.4 / 2.9 m/s; Sensor Array, sample peak over the first 2 ms against the
+     note's own 20-120 ms body):
+     - The ear-gate renders started each note with a displacement step: the reed jumped from rest to
+       its separation state, median 0.65 of the swing, up to the whole swing. At the pickup that
+       onset stood up to 11.5 dB above the note's body (median +1.8 dB, 23 of 30 above it). Played,
+       the contact starts from rest and the bass and middle attacks build: 2-16 dB under the body.
+     - The top notes gain a pulse instead. Over a long contact the felt pushes the reed far more than
+       the free swing it leaves: 8x at C7 ff, 25x at 1.4 and 40x at 0.7 m/s (C4 at 1.4 m/s: 1x). The
+       push reaches the pickup as a 1-2 ms pulse, 12 / 22 / 25 dB above C7's body at 2.9 / 1.4 /
+       0.7 m/s, 1-4.5 dB at C6.
+     - So the played contact changes what was heard at both ends; the ear gate repeats on it (step 6).
+       The top-note pulse also bears on the soft-treble question: a light top-key strike still makes
+       an attack even where its tone collapses.
+   - **The shipped pickup tables' solved range is exceeded in the bass.** Every bass note (MIDI 33-52)
+     swings past the tables' +-4.5 mm at MIDI 127 (A1 9.1 mm; 11.2 mm at v_max); the law is held flat
+     beyond. The ear-gate renders went through the same tables, so this is what was heard, but the
+     step-3 corner builds already solved sections to +-12 mm: extending the shipped tables is a
+     pickup-law change of its own, registered before it is made.
+   - **Retired** (§1): the dwell filter, onset ramp and velocity curve; `BASE_MODE_AMPLITUDES`,
+     `PROVISIONAL_FF_SWING_MM` and its swing picks; the analytic eigenvalues, shapes and coupling;
+     the ratio-squared decay law; the per-note `output_scale` with its proxy, voicing slope and
+     register trim (`tables::anchor_gain` is the anchor alone); the intermod risk moved to the bench,
+     on the integrated strike's amplitudes. The bench's stage taps now read the voice itself.
+   - **Not yet re-held:** `target_db` (step 5).
+
 5. Re-hold the level anchor. Run the registered checks. Independent review of the diff.
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.

@@ -80,6 +80,17 @@ pub fn hammer_speed(velocity_norm: f64) -> f64 {
     ht::V_PP_MS * (ht::V_FF_MS / ht::V_PP_MS).powf(t)
 }
 
+/// The velocity map's inverse: the engine's normalised velocity that strikes at `v_ms`, for
+/// speeds inside the map's range ([`ht::V_PP_MS`] to [`ht::V_FF_MS`]); `None` outside it. A bench
+/// convenience for working in hammer speed, as the plan's reports do.
+pub fn velocity_for_speed(v_ms: f64) -> Option<f64> {
+    if !(ht::V_PP_MS..=ht::V_FF_MS).contains(&v_ms) {
+        return None;
+    }
+    let t = (v_ms / ht::V_PP_MS).ln() / (ht::V_FF_MS / ht::V_PP_MS).ln();
+    Some((ht::VEL_MIDI_MIN + t * (ht::VEL_MIDI_MAX - ht::VEL_MIDI_MIN)) / MIDI_VELOCITY_FULL_SCALE)
+}
+
 /// The reed's free modal state, as the free oscillators take it: each mode is
 /// `amplitudes[n] * sin(phases[n] + omega_n t)`, in units of mode 1's swing at the pickup's finger
 /// region (`swing_mm`, mm). Amplitudes are signed by the mode's coupling at the pickup, so the sum is
@@ -233,6 +244,7 @@ fn dot_points(a: &[f64; CROWN_POINTS], b: &[f64; CROWN_POINTS]) -> f64 {
 /// [`Contact::run`] integrates to the stop rule at once; [`Contact::advance_to`] integrates only as
 /// far as a given time, so a voice can spread the contact over its first samples and read the reed's
 /// motion during it ([`Contact::pickup_displacement_mm`]). Either way the steps are identical.
+#[derive(Clone)]
 pub struct Contact {
     note: &'static HammerNote,
     omega: [f64; NUM_MODES],
@@ -273,22 +285,23 @@ pub struct Contact {
 impl Contact {
     /// A strike on `note` at hammer speed `v_ms` (m/s).
     ///
-    /// - `stiffness_scale` multiplies the felt's K (1.0 = the shipped felt): z* becomes
-    ///   z* · scale^(-1/p).
+    /// - `contact_scale` multiplies the felt's rigid-target contact time (1.0 = the shipped felt;
+    ///   below 1 a harder felt, above a softer one). The contact time goes as K^(-1/(p+1)), so K is
+    ///   scaled by `contact_scale^-(p+1)`: z* becomes z* · contact_scale^((p+1)/p).
     /// - `omega_scale` multiplies every mode frequency (1.0 = exact pitch; the voice passes its
     ///   detune, so the contact and the free reed ring at the same frequencies).
     /// - `tau_d_s` is the felt loss (0 = lossless); the shipped felt is [`ht::TAU_D_S`].
     pub fn new(
         note: &'static HammerNote,
         v_ms: f64,
-        stiffness_scale: f64,
+        contact_scale: f64,
         omega_scale: f64,
         tau_d_s: f64,
     ) -> Self {
         let grade = &ht::GRADES[note.grade];
         let p = grade.p;
         let m_h = grade.m_h_kg;
-        let z_star = grade.z_star_m * stiffness_scale.powf(-1.0 / p);
+        let z_star = grade.z_star_m * contact_scale.powf((p + 1.0) / p);
         let k_rigid = ht::F_REF_N / z_star.powf(p);
         let k_point = ht::F_REF_N / CROWN_POINTS as f64 / z_star.powf(p);
         let t1 = 1.0 / (note.f1_hz * omega_scale);
@@ -333,13 +346,13 @@ impl Contact {
         }
     }
 
-    /// The shipped strike for `midi` at the engine's normalised velocity, felt stiffness scaled by
-    /// `stiffness_scale`, mode frequencies by `omega_scale`.
-    pub fn for_note(midi: u8, velocity_norm: f64, stiffness_scale: f64, omega_scale: f64) -> Self {
+    /// The shipped strike for `midi` at the engine's normalised velocity, the felt's contact time
+    /// scaled by `contact_scale`, mode frequencies by `omega_scale`.
+    pub fn for_note(midi: u8, velocity_norm: f64, contact_scale: f64, omega_scale: f64) -> Self {
         Self::new(
             hammer_note(midi),
             hammer_speed(velocity_norm),
-            stiffness_scale,
+            contact_scale,
             omega_scale,
             ht::TAU_D_S,
         )
@@ -474,8 +487,10 @@ impl Contact {
     /// The reed's displacement at the pickup's finger region, mm, at `t_s` (s after the first
     /// touch), from the last completed step: the step's free modal flow, which the integrator itself
     /// follows between kicks (exact under its scheme). `t_s` must lie at or after the last completed
-    /// step and before the next ([`Contact::advance_to`] first).
-    pub fn pickup_displacement_mm(&self, t_s: f64) -> f64 {
+    /// step and before the next ([`Contact::advance_to`] first). Each mode's share is weighted by
+    /// `weights` (all 1 for the reed's whole motion; a 0 leaves that mode out of the sum, not out
+    /// of the strike).
+    pub fn pickup_displacement_mm(&self, t_s: f64, weights: &[f64; NUM_MODES]) -> f64 {
         let tau = t_s - self.time_s();
         let half = self.dt / 2.0;
         let mut u = 0.0;
@@ -483,7 +498,7 @@ impl Contact {
             let w = self.omega[n];
             let qd_half = self.qd[n] + self.gen_force[n] * half;
             let qn = self.q[n] * (w * tau).cos() + qd_half / w * (w * tau).sin();
-            u += self.note.phi_pickup[n] * qn;
+            u += weights[n] * self.note.phi_pickup[n] * qn;
         }
         u * MM_PER_M
     }
@@ -562,189 +577,8 @@ impl Contact {
     }
 }
 
-// ─── Retired excitation (removed once the voice is rewired) ──────────────────
-
-/// Hammer dwell time (contact duration) in seconds — for spectral filtering only.
-///
-/// Register-dependent per Miessner patent US 2,932,231: the hammer contacts
-/// the reed for "three fourths to one cycle of vibration at its fundamental
-/// frequency." This makes dwell strongly register-dependent:
-///   - A1 (55 Hz) ff: 13.6 ms    pp: 18.2 ms
-///   - C4 (262 Hz) ff: 2.9 ms    pp: 3.8 ms
-///   - C6 (1047 Hz) ff: 0.72 ms  pp: 0.95 ms
-///
-/// The velocity mapping: ff = 0.75 cycles (hard, brief contact), pp = 1.0 cycle
-/// (soft, lingering contact as the felt compresses).
-///
-/// Production hammers are "three ply maple covered with mothproofed felt" (200/200A service
-/// manual, specifications). The patent's preferred neoprene foam pad was not used.
-///
-/// `contact_scale` multiplies the contact time: 1.0 is the patent's design point (the shipping
-/// voicing). A harder felt rebounds sooner (< 1.0); a softer one lingers (> 1.0). Felt hardness
-/// is a serviced variable: the manual (§5D) softens hammer felt with methanol "to remove a
-/// 'clicking' sound". How far it moves the contact time on a 200A has not been measured.
-///
-/// For the time-domain onset ramp, see `onset_ramp_time`.
-pub fn dwell_time(velocity: f64, fundamental_hz: f64, contact_scale: f64) -> f64 {
-    let cycles = (0.75 + 0.25 * (1.0 - velocity)) * contact_scale;
-    (cycles / fundamental_hz).clamp(0.0003, 0.020)
-}
-
-/// Register-dependent onset ramp time — models reed mechanical inertia.
-///
-/// Heavier bass reeds take longer to reach full vibration amplitude after
-/// the hammer strike. OBM cycle-by-cycle analysis shows the real 200A
-/// reaches 90% amplitude by cycle 2 across all registers:
-///   - D3 (147 Hz): 50% at cycle 1, 90% at cycle 2
-///   - D4 (294 Hz): 50% at cycle 1, 90% at cycle 2
-///   - D6 (1175 Hz): near-instant (full by cycle 0-1)
-///
-/// Formula: 1.0 period at ff, 2.0 at pp, with 2ms floor.
-///
-/// 2026-07: shortened from 2.5/5.0 periods. The old ramp made the low bass
-/// *swell in* over ~38 ms (C2 ff) — the growl faded up instead of the hammer
-/// cracking, so the bass "never seemed to growl even when slammed" and had no
-/// percussive thump (user-confirmed). The physical anchor is the hammer contact
-/// (dwell ≈ 0.75 cycle, Miessner): the reed reaches near-peak by the end of
-/// contact, ~1 cycle — not cycle 2. The old "90% at cycle 2" target came from
-/// room-coupled OBM whose smeared attack over-reads the rise time; the ear
-/// (final gate) wants the crack. Because the ramp is period-scaled, this
-/// primarily speeds up the bass (C2 ff 38 → ~15 ms); treble already sits at the
-/// 2 ms floor and is unchanged. The raised cosine reaches 90% at 79.5% of T, so
-/// 1.0 period ⇒ 90% by ~cycle 0.8.
-///
-/// The ramp stands for the contact, so `contact_scale` (see `dwell_time`) scales it too.
-pub fn onset_ramp_time(velocity: f64, fundamental_hz: f64, contact_scale: f64) -> f64 {
-    let period_s = 1.0 / fundamental_hz;
-    let periods = (1.0 + 1.0 * (1.0 - velocity)) * contact_scale;
-    (periods * period_s).max(0.002)
-}
-
-/// Compute per-mode attenuation from the Gaussian dwell filter.
-///
-/// Uses a wide Gaussian (sigma=8 in f*T units) per the recommendation in
-/// Section 4.3.4 of reed-and-hammer-physics.md.
-///
-/// - `velocity`: 0.0 (pp) to 1.0 (ff)
-/// - `fundamental_hz`: fundamental frequency of this note
-/// - `mode_ratios`: f_n/f_1 for each mode
-/// - `contact_scale`: contact-time multiplier, 1.0 = shipping (see `dwell_time`)
-///
-/// Returns per-mode multipliers (normalized so mode 0 = 1.0).
-pub fn dwell_attenuation(
-    velocity: f64,
-    fundamental_hz: f64,
-    mode_ratios: &[f64; NUM_MODES],
-    contact_scale: f64,
-) -> [f64; NUM_MODES] {
-    let t_dwell = dwell_time(velocity, fundamental_hz, contact_scale);
-    let sigma_sq = 8.0 * 8.0;
-
-    let mut atten = [0.0f64; NUM_MODES];
-    for i in 0..NUM_MODES {
-        let ft = fundamental_hz * mode_ratios[i] * t_dwell;
-        atten[i] = (-ft * ft / (2.0 * sigma_sq)).exp();
-    }
-
-    let a0 = atten[0];
-    if a0 > 1e-30 {
-        for a in &mut atten {
-            *a /= a0;
-        }
-    }
-    atten
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-
-    #[test]
-    fn test_dwell_ff_brighter_than_pp() {
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let ff = dwell_attenuation(1.0, 262.0, &ratios, 1.0);
-        let pp = dwell_attenuation(0.1, 262.0, &ratios, 1.0);
-
-        for i in 1..NUM_MODES {
-            assert!(ff[i] >= pp[i], "mode {i}: ff={} < pp={}", ff[i], pp[i]);
-        }
-    }
-
-    #[test]
-    fn test_dwell_fundamental_unity() {
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let atten = dwell_attenuation(0.5, 440.0, &ratios, 1.0);
-        assert!((atten[0] - 1.0).abs() < 1e-10);
-    }
-
-    #[test]
-    fn test_onset_ramp_register_dependent() {
-        // Bass reeds should have longer onset than treble reeds
-        let bass = onset_ramp_time(1.0, 65.0, 1.0); // C2 ff
-        let mid = onset_ramp_time(1.0, 262.0, 1.0); // C4 ff
-        let treble = onset_ramp_time(1.0, 1047.0, 1.0); // C6 ff
-
-        assert!(
-            bass > mid,
-            "bass onset ({bass:.4}) should exceed mid ({mid:.4})"
-        );
-        assert!(
-            mid > treble,
-            "mid onset ({mid:.4}) should exceed treble ({treble:.4})"
-        );
-
-        // C2 ff: 1.0 period of 65 Hz = 15.4ms (percussive bass crack)
-        assert!(
-            (bass - 1.0 / 65.0).abs() < 0.001,
-            "C2 ff should be ~15.4ms, got {bass:.4}"
-        );
-        // C6 ff: 1.0/1047 = 0.95ms → clamped to the 2ms floor
-        assert!(
-            (treble - 0.002).abs() < 0.0001,
-            "C6 ff should hit the 2ms floor, got {treble:.6}"
-        );
-        // C4 ff: 1.0/262 = 3.8ms
-        assert!(
-            (mid - 1.0 / 262.0).abs() < 0.001,
-            "C4 ff should be ~3.8ms, got {mid:.4}"
-        );
-    }
-
-    #[test]
-    fn test_contact_scale_moves_brightness_and_onset() {
-        let ratios = [1.0, 6.267, 17.547, 34.386, 56.842, 85.1, 119.3];
-        let hard = dwell_attenuation(0.8, 262.0, &ratios, 0.7);
-        let ship = dwell_attenuation(0.8, 262.0, &ratios, 1.0);
-        let soft = dwell_attenuation(0.8, 262.0, &ratios, 1.4);
-        for i in 1..NUM_MODES {
-            assert!(hard[i] > ship[i] && ship[i] > soft[i], "mode {i}");
-        }
-        let (h, s) = (
-            onset_ramp_time(0.8, 65.0, 0.7),
-            onset_ramp_time(0.8, 65.0, 1.4),
-        );
-        assert!(h < onset_ramp_time(0.8, 65.0, 1.0) && s > onset_ramp_time(0.8, 65.0, 1.0));
-        // The treble ramp sits on the 2 ms floor either way.
-        assert_eq!(onset_ramp_time(1.0, 1047.0, 0.7), 0.002);
-    }
-
-    #[test]
-    fn test_onset_ramp_velocity_dependent() {
-        // pp should have longer onset than ff (softer hit = longer contact)
-        let ff = onset_ramp_time(1.0, 262.0, 1.0);
-        let pp = onset_ramp_time(0.0, 262.0, 1.0);
-
-        assert!(pp > ff, "pp onset ({pp:.4}) should exceed ff ({ff:.4})");
-        // ff = 1.0 period, pp = 2.0 periods (softer hit = longer contact/ramp)
-        let expected_ff = 1.0 / 262.0;
-        let expected_pp = 2.0 / 262.0;
-        assert!((ff - expected_ff).abs() < 0.001);
-        assert!((pp - expected_pp).abs() < 0.001);
-    }
-}
-
-#[cfg(test)]
-mod contact_tests {
     use super::*;
     use crate::hammer_oracle::ORACLE;
 
@@ -895,6 +729,13 @@ mod contact_tests {
         for (m, v) in [(16.0, 0.335), (33.0, 0.466), (64.0, 0.851), (100.0, 1.715)] {
             assert!((midi(m) - v).abs() < 0.0005, "MIDI {m}: {}", midi(m));
         }
+        // The inverse round-trips inside the range and refuses outside it.
+        for v in [ht::V_PP_MS, 0.7, 1.4, ht::V_FF_MS] {
+            let x = velocity_for_speed(v).unwrap();
+            assert!((hammer_speed(x) - v).abs() < 1e-12, "{v} m/s");
+        }
+        assert_eq!(velocity_for_speed(ht::V_MAX_MS), None);
+        assert_eq!(velocity_for_speed(0.1), None);
         // Out of range clamps to the ends; a non-finite velocity to the soft end.
         assert_eq!(hammer_speed(0.0), ht::V_PP_MS);
         assert_eq!(hammer_speed(-1.0), ht::V_PP_MS);
@@ -932,7 +773,7 @@ mod contact_tests {
                 .map(|n| free.amplitudes[n] * free.phases[n].sin())
                 .sum::<f64>()
                 * free.swing_mm;
-            let contact_u = c.pickup_displacement_mm(t);
+            let contact_u = c.pickup_displacement_mm(t, &[1.0; NUM_MODES]);
             assert!(
                 (free_u - contact_u).abs() <= 1e-9 * free.swing_mm,
                 "MIDI {midi}: {free_u} vs {contact_u}"
@@ -941,17 +782,38 @@ mod contact_tests {
     }
 
     #[test]
-    fn stiffness_scale_one_is_the_shipped_felt_and_stiffer_shortens_the_contact() {
+    fn every_strike_separates_across_the_hardness_clamp() {
+        // The engine clamps the felt's contact-time multiplier to HAMMER_CONTACT_SCALE_RANGE; at
+        // both ends every note and speed must separate inside the integration window. (The hard
+        // end recontacts on a few bass strikes: felt chatter, which the integrator follows.)
+        let (lo, hi) = crate::engine::HAMMER_CONTACT_SCALE_RANGE;
+        for scale in [lo, hi] {
+            for note in ht::NOTES.iter() {
+                for &v in &LADDER_MS {
+                    let mut c = Contact::new(note, v, scale, 1.0, ht::TAU_D_S);
+                    c.run();
+                    assert!(
+                        !c.window_exhausted(),
+                        "MIDI {} at {v} m/s, contact x{scale}",
+                        note.midi
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn contact_scale_one_is_the_shipped_felt_and_scales_the_contact_time() {
         let note = hammer_note(60);
         let ship = strike(note, 1.0, ht::TAU_D_S);
         let mut one = Contact::new(note, 1.0, 1.0, 1.0, ht::TAU_D_S);
         one.run();
         assert_eq!(one.q(), ship.q());
-        let mut hard = Contact::new(note, 1.0, 2.0, 1.0, ht::TAU_D_S);
+        let mut hard = Contact::new(note, 1.0, 0.5, 1.0, ht::TAU_D_S);
         hard.run();
-        let mut soft = Contact::new(note, 1.0, 0.5, 1.0, ht::TAU_D_S);
+        let mut soft = Contact::new(note, 1.0, 2.0, 1.0, ht::TAU_D_S);
         soft.run();
-        // A stiffer felt makes a shorter contact ...
+        // A harder felt (shorter rigid-target contact) makes a shorter contact on the reed ...
         assert!(hard.contact_time_s() < ship.contact_time_s());
         assert!(ship.contact_time_s() < soft.contact_time_s());
         // ... and excites mode 2 more strongly against mode 1.

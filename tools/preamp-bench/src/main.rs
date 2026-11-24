@@ -8,15 +8,16 @@
 //!   preamp-bench harmonics [--freq F] [--amplitude A]
 //!   preamp-bench tremolo-sweep [--ldr-min R1] [--ldr-max R2] [--steps N] [--csv FILE]
 //!   preamp-bench render [--note N] [--velocity V] [--duration D] [--output FILE]
-//!                       [--modal-spec FILE] [--anchor-only]   (--anchor-only: output_scale keeps only
-//!                       the level anchor, no per-note levelling; hammer-contact plan §1)
+//!                       [--modal-spec FILE] [--swing-mm MM] [--hammer-contact X] [--hammer-speed M_S]
+//!                       (--modal-spec starts the free reed from a prescribed state, no hammer;
+//!                       --swing-mm scales the whole strike to that mode-1 swing at the pickup)
 
 use std::f64::consts::PI;
 use std::io::Write;
 
 use openwurli_dsp::WurliEngine;
 use openwurli_dsp::dk_preamp::DkPreamp;
-use openwurli_dsp::hammer::{dwell_attenuation, onset_ramp_time};
+use openwurli_dsp::hammer::{Contact, hammer_note, hammer_speed, velocity_for_speed};
 use openwurli_dsp::oversampler::Oversampler;
 use openwurli_dsp::power_amp::PowerAmp;
 use openwurli_dsp::preamp::PreampModel;
@@ -460,27 +461,18 @@ fn cmd_render(args: &[String]) {
     let no_preamp = has_flag(args, "--no-preamp");
     let no_mlp = has_flag(args, "--no-mlp");
     let normalize = has_flag(args, "--normalize");
+    // Mode 1's swing at the pickup, mm: scales the whole strike to it (a pickup probe).
     let swing_override: Option<f64> = if has_flag(args, "--swing-mm") {
         Some(parse_flag(args, "--swing-mm", 1.0))
     } else {
         None
     };
-    // Which point of the provisional swing band: central (shipping), low, high (band ends).
-    let swing_pick = match parse_flag_str(args, "--swing-pick", "central") {
-        "low" => tables::SwingPick::Low,
-        "high" => tables::SwingPick::High,
-        "central" => tables::SwingPick::Central,
-        other => panic!("--swing-pick must be central, low or high (got {other})"),
-    };
     // Air drag on mode 1: 1.0 = C_d 4.47 (shipping), 0.447 / 2.236 = C_d 2 / 10 corners, 0 = off.
     let air_drag_scale = parse_flag(args, "--air-drag-scale", 1.0);
     let calib = CalibrationConfig {
-        swing_pick,
         air_drag_scale,
+        // The felt's contact-time multiplier: 1.0 = the shipped felt, below = harder.
         hammer_contact_scale: parse_flag(args, "--hammer-contact", 1.0),
-        // --anchor-only: output_scale keeps only the level anchor (no per-note levelling), the balance the
-        // hammer-contact revision ships (plan §1).
-        per_note_level: !has_flag(args, "--anchor-only"),
         ..CalibrationConfig::default()
     };
     let default_out = temp_default("preamp_render.wav");
@@ -494,14 +486,19 @@ fn cmd_render(args: &[String]) {
         sample_rate
     };
 
-    // Render reed voice (reed → pickup with nonlinearity + HPF)
-    let reed_output = {
-        let vel_norm = velocity as f64 / 127.0;
+    // Render the voice (hammer contact -> reed -> pickup -> level anchor)
+    // --hammer-speed M_S strikes at that speed (inside the velocity map's range) instead of --velocity.
+    let vel_norm = if has_flag(args, "--hammer-speed") {
+        let v = parse_flag(args, "--hammer-speed", 1.0);
+        velocity_for_speed(v)
+            .unwrap_or_else(|| panic!("--hammer-speed {v} m/s is outside the velocity map's range"))
+    } else {
+        velocity as f64 / 127.0
+    };
+    let (reed_output, swing_rendered) = {
         let mut voice = match parse_flag_str(args, "--modal-spec", "") {
             "" => Voice::note_on_with_config(note, vel_norm, sample_rate, !no_mlp, &calib),
-            path => {
-                Voice::note_on_modal(note, vel_norm, sample_rate, &calib, &read_modal_spec(path))
-            }
+            path => Voice::note_on_modal(note, sample_rate, &calib, &read_modal_spec(path)),
         };
         if let Some(swing) = swing_override {
             voice.set_swing_mm(swing);
@@ -515,7 +512,7 @@ fn cmd_render(args: &[String]) {
             voice.render(&mut output[offset..end]);
             offset = end;
         }
-        output
+        (output, voice.swing_mm())
     };
 
     // Process through preamp (oversampled or native rate)
@@ -623,11 +620,20 @@ fn cmd_render(args: &[String]) {
     }
     println!("  Volume:    {volume:.3} (PA gain: 69x, headroom: 22V)");
     println!("  Speaker:   {speaker_char:.1}");
-    println!("  Swing:     {swing_pick:?} pick (provisional)");
-    println!("  Air drag:  x{air_drag_scale:.3} (1.0 = C_d 4.47)");
-    if let Some(swing) = swing_override {
-        println!("  Swing override: {swing:.3} mm");
+    println!(
+        "  Hammer:    {:.3} m/s (velocity map), felt contact x{:.2}",
+        hammer_speed(vel_norm),
+        calib.hammer_contact_scale
+    );
+    if let Some(swing) = swing_rendered {
+        let how = if swing_override.is_some() {
+            "prescribed"
+        } else {
+            "from the strike"
+        };
+        println!("  Swing:     {swing:.3} mm at the pickup, mode 1 ({how})");
     }
+    println!("  Air drag:  x{air_drag_scale:.3} (1.0 = C_d 4.47)");
     if no_preamp {
         println!("  Preamp:    BYPASSED");
     }
@@ -651,44 +657,46 @@ fn cmd_render(args: &[String]) {
 // ─── Reed tap ───────────────────────────────────────────────────────────────
 
 /// The signal BEFORE any electronics: the reed's displacement at the pickup's finger region (mm),
-/// per mode, and the pickup law's raw source term (before its RC network), from the same reed
-/// construction the plugin uses (`Voice::build_reed`). Writes 24-bit WAVs (full scale stated in
+/// per mode, and the pickup law's raw source term (before its RC network), from the voice the
+/// plugin plays (the hammer contact, then the free reed). Writes 24-bit WAVs (full scale stated in
 /// the JSON summary) and prints an operating-point summary per 100 ms window: the fraction of each
-/// cycle the reed spends past full overlap with the fingers and past the far face.
+/// cycle the reed spends past full overlap with the fingers and past the far face. `--swing-mm`
+/// scales the whole strike to that mode-1 swing.
 fn cmd_reed_tap(args: &[String]) {
     use openwurli_dsp::pickup::{PICKUP_REST_OFFSET_MM, pickup_band_sign, pickup_law_for};
     let note = parse_flag(args, "--note", 60.0) as u8;
     let velocity = parse_flag(args, "--velocity", 100.0);
     let duration = parse_flag(args, "--duration", 2.0);
     let sr = parse_flag(args, "--sample-rate", BASE_SR);
-    let swing_pick = match parse_flag_str(args, "--swing-pick", "central") {
-        "low" => tables::SwingPick::Low,
-        "high" => tables::SwingPick::High,
-        _ => tables::SwingPick::Central,
-    };
     let cfg = CalibrationConfig {
-        swing_pick,
         air_drag_scale: parse_flag(args, "--air-drag-scale", 1.0),
+        hammer_contact_scale: parse_flag(args, "--hammer-contact", 1.0),
         ..CalibrationConfig::default()
     };
+    let swing_override = has_flag(args, "--swing-mm").then(|| parse_flag(args, "--swing-mm", 1.0));
     let default_prefix = temp_default("reed_tap");
     let prefix = parse_flag_str(args, "--output-prefix", &default_prefix);
     let n = (duration * sr) as usize;
     let vel = velocity / 127.0;
 
-    let render = |keep: Option<usize>| -> (Vec<f64>, f64) {
-        let (mut reed, mut swing, _, drag) = Voice::build_reed(note, vel, sr, false, &cfg, keep);
-        if has_flag(args, "--swing-mm") {
-            swing = parse_flag(args, "--swing-mm", swing);
-            reed.set_air_drag(drag, swing, sr);
+    // The reed's displacement at the finger region, mm, summing only the modes `weights` keeps (the
+    // strike integrates every mode either way, so the per-mode renders superpose to the total).
+    let render = |weights: [f64; NUM_MODES]| -> (Vec<f64>, f64) {
+        let mut voice = Voice::note_on_with_config(note, vel, sr, false, &cfg);
+        if let Some(swing) = swing_override {
+            voice.set_swing_mm(swing);
         }
+        voice.set_mode_weights(weights);
         let mut buf = vec![0.0f64; n];
-        reed.render(&mut buf);
-        (buf.iter().map(|d| d * swing).collect(), swing)
+        for chunk in buf.chunks_mut(1024) {
+            voice.render_reed_mm(chunk);
+        }
+        (buf, voice.swing_mm().unwrap_or(0.0))
     };
-    let (total, swing) = render(None);
-    let (m1, _) = render(Some(0));
-    let (m2, _) = render(Some(1));
+    let only = |k: usize| std::array::from_fn(|i| if i == k { 1.0 } else { 0.0 });
+    let (total, swing) = render([1.0; NUM_MODES]);
+    let (m1, _) = render(only(0));
+    let (m2, _) = render(only(1));
     let rest: Vec<f64> = (0..n).map(|i| total[i] - m1[i] - m2[i]).collect();
 
     let law = pickup_law_for(note);
@@ -714,7 +722,7 @@ fn cmd_reed_tap(args: &[String]) {
     let far = law.t_p;
     println!(
         "{{\"note\": {note}, \"velocity\": {velocity}, \"sample_rate\": {sr}, \
-         \"ff_swing_mm\": {swing:.4}, \"g0_mm\": {g0}, \"t_r_mm\": {}, \"t_p_mm\": {}, \
+         \"swing_mm\": {swing:.4}, \"g0_mm\": {g0}, \"t_r_mm\": {}, \"t_p_mm\": {}, \
          \"band_sign\": {sign}, \"mm_full_scale\": {MM_FULL_SCALE}, \"source_full_scale\": {src_fs:.6e}}}",
         law.t_r, law.t_p
     );
@@ -760,57 +768,30 @@ fn cmd_h2_audit(args: &[String]) {
     println!();
     println!(
         "{:>6} {:>4}  {:>10} {:>10} {:>10} {:>10} {:>10}",
-        "Note", "Vel", "Reed pk", "y_peak", "PU H2/H1", "PU pk(mV)", "Pre H2/H1"
+        "Note", "Vel", "swing", "y_peak", "PU H2/H1", "PU pk(mV)", "Pre H2/H1"
     );
     println!("{}", "-".repeat(76));
 
     for &note in &notes {
-        let params = tables::note_params(note);
-        let freq = params.fundamental_hz;
+        let freq = tables::midi_to_freq(note);
         let h2_freq = freq * 2.0;
 
         for &vel_byte in &velocities {
             let velocity = vel_byte as f64 / 127.0;
 
-            // ── Stage 1: Raw reed ──
-            let detuned = params.fundamental_hz * variation::freq_detune(note);
-            let dwell = dwell_attenuation(velocity, detuned, &params.mode_ratios, 1.0);
-            let amp_offsets = variation::mode_amplitude_offsets(note);
-            let vel_exp = tables::velocity_exponent(note);
-            let vel_scale = tables::velocity_scurve(velocity).powf(vel_exp);
-
-            let mut amplitudes = [0.0f64; NUM_MODES];
-            for i in 0..NUM_MODES {
-                amplitudes[i] = params.mode_amplitudes[i] * dwell[i] * amp_offsets[i] * vel_scale;
-            }
-
-            let mut reed = ModalReed::new(
-                detuned,
-                &params.mode_ratios,
-                &amplitudes,
-                &params.mode_decay_rates,
-                0.0,
-                velocity,
-                BASE_SR,
-            );
-            reed.set_air_drag(
-                tables::air_drag_db_per_mm_with_config(note, &CalibrationConfig::default()),
-                tables::pickup_swing_mm(note),
-                BASE_SR,
-            );
-
+            // ── Stage 1: the reed at the pickup (mm): the hammer contact, then the free reed ──
             let n_samples = (duration * BASE_SR) as usize;
             let measure_offset = (measure_start * BASE_SR) as usize;
+            let mut voice = Voice::note_on(note, velocity, BASE_SR, false);
             let mut reed_buf = vec![0.0f64; n_samples];
-            reed.render(&mut reed_buf);
+            for chunk in reed_buf.chunks_mut(1024) {
+                voice.render_reed_mm(chunk);
+            }
+            let swing_mm = voice.swing_mm().unwrap_or(0.0);
+            let y_peak = peak_abs(&reed_buf[measure_offset..]);
 
-            let reed_steady = &reed_buf[measure_offset..];
-            let reed_peak = peak_abs(reed_steady);
-            let swing_mm = tables::pickup_swing_mm(note);
-            let y_peak = reed_peak * swing_mm;
-
-            // ── Stage 2: After pickup (overlap law + RC network) ──
-            let mut pickup = Pickup::new_for_note(BASE_SR, note, swing_mm);
+            // ── Stage 2: After pickup (overlap law + RC network); its input is in mm ──
+            let mut pickup = Pickup::new_for_note(BASE_SR, note, 1.0);
             let mut pu_buf = reed_buf.clone();
             pickup.process(&mut pu_buf);
             let pu_steady = &pu_buf[measure_offset..];
@@ -837,7 +818,7 @@ fn cmd_h2_audit(args: &[String]) {
                 "{:>6} {:>4}  {:>10.4} {:>10.4} {:>9.1}% {:>10.2} {:>9.1}%",
                 note_name,
                 vel_byte,
-                reed_peak,
+                swing_mm,
                 y_peak,
                 pu_h2_h1 * 100.0,
                 pu_peak * 1000.0,
@@ -849,18 +830,17 @@ fn cmd_h2_audit(args: &[String]) {
 
     // Summary
     println!("Legend:");
-    println!("  Reed pk   = peak reed displacement (model units)");
-    println!("  y_peak    = reed swing at the pickup, mm (reed_pk * ff swing)");
+    println!("  swing     = mode 1's swing at the pickup after the strike, mm");
+    println!("  y_peak    = peak reed displacement at the pickup over the window, mm");
     println!(
         "  PU H2/H1  = H2/H1 after time-varying RC pickup (coupled NL + HPF at {:.0} Hz)",
         openwurli_dsp::pickup::PICKUP_FC
     );
     println!(
-        "  PU pk     = peak signal after pickup, x1000 (MODEL UNITS, not volts —\n\
-         \x20             displacement_scale absorbs the undetermined rest gap d_0, so the\n\
-         \x20             absolute scale is a calibration convention. The shipping chain\n\
-         \x20             applies output_scale before the preamp; this audit does NOT, so\n\
-         \x20             the preamp here is driven far hotter than in the instrument.)"
+        "  PU pk     = peak signal after pickup, x1000 (pickup model units, before the level\n\
+         \x20             anchor. The shipping chain applies the anchor before the preamp;\n\
+         \x20             this audit does NOT, so the preamp here is driven far hotter than\n\
+         \x20             in the instrument.)"
     );
     println!(
         "  Pre H2/H1 = H2/H1 after preamp, shunt fixed at 1 MΩ (a solver-linearity\n\
@@ -927,6 +907,86 @@ fn spectral_grass(
     (h_db, m_db, h_db - m_db)
 }
 
+/// Psychoacoustic weighting for audible beating.
+///
+/// Peak (1.0) at 5-10 Hz (worst audible beating), ramps up from 0.5-2 Hz,
+/// decays 15-40 Hz, floor at 0.1 above 40 Hz, zero below 0.5 Hz.
+fn perceptual_beat_weight(beat_hz: f64) -> f64 {
+    if beat_hz < 0.5 {
+        return 0.0;
+    }
+    if beat_hz < 2.0 {
+        // Ramp from 0 at 0.5 Hz to ~0.5 at 2 Hz
+        return 0.5 * (beat_hz - 0.5) / 1.5;
+    }
+    if beat_hz <= 5.0 {
+        // Ramp from 0.5 at 2 Hz to 1.0 at 5 Hz
+        return 0.5 + 0.5 * (beat_hz - 2.0) / 3.0;
+    }
+    if beat_hz <= 10.0 {
+        // Plateau at 1.0
+        return 1.0;
+    }
+    if beat_hz <= 40.0 {
+        // Decay from 1.0 at 10 Hz to 0.1 at 40 Hz
+        return 0.1 + 0.9 * (40.0 - beat_hz) / 30.0;
+    }
+    // Floor above 40 Hz
+    0.1
+}
+
+/// One inharmonic mode's beating risk against its nearest harmonic.
+struct IntermodProduct {
+    mode: usize,
+    mode_ratio: f64,
+    nearest_integer: u32,
+    fractional_offset: f64,
+    beat_hz: f64,
+    effective_amplitude: f64,
+    perceptual_weight: f64,
+    risk_score: f64,
+}
+
+struct IntermodReport {
+    products: Vec<IntermodProduct>,
+    max_risk: f64,
+}
+
+/// Beating risk of each inharmonic mode (2-7) against its nearest harmonic, for a strike at
+/// `velocity` (MIDI velocity / 127): the mode's amplitude at the pickup relative to mode 1, from
+/// the integrated strike (the contact and the pickup coupling included), times how audible a beat
+/// at its offset is ([`perceptual_beat_weight`]). A screening heuristic, not a measurement; the
+/// `--render` pass measures.
+fn intermod_risk(midi: u8, velocity: f64) -> IntermodReport {
+    let note = hammer_note(midi);
+    let f1 = tables::midi_to_freq(midi);
+    let mut strike = Contact::for_note(midi, velocity, 1.0, 1.0);
+    strike.run();
+    let free = strike.free_modes(0.0);
+    let products: Vec<IntermodProduct> = (1..NUM_MODES)
+        .map(|i| {
+            let ratio = note.omega[i] / note.omega[0];
+            let nearest = ratio.round() as u32;
+            let fractional_offset = (ratio - f64::from(nearest)).abs();
+            let beat_hz = fractional_offset * f1;
+            let effective_amplitude = free.amplitudes[i].abs();
+            let weight = perceptual_beat_weight(beat_hz);
+            IntermodProduct {
+                mode: i + 1,
+                mode_ratio: ratio,
+                nearest_integer: nearest,
+                fractional_offset,
+                beat_hz,
+                effective_amplitude,
+                perceptual_weight: weight,
+                risk_score: effective_amplitude * weight,
+            }
+        })
+        .collect();
+    let max_risk = products.iter().map(|p| p.risk_score).fold(0.0, f64::max);
+    IntermodReport { products, max_risk }
+}
+
 fn cmd_intermod_audit(args: &[String]) {
     let threshold = parse_flag(args, "--threshold", 0.07);
     let do_render = has_flag(args, "--render");
@@ -942,16 +1002,17 @@ fn cmd_intermod_audit(args: &[String]) {
     println!("=== INTERMOD RISK AUDIT ===");
     println!("Threshold: {threshold:.4}");
     println!();
+    println!("Strike: MIDI velocity 127 (v_ff); amplitudes re mode 1 at the pickup");
     println!(
-        "{:>6} {:>4} {:>6}  {:>5} {:>6} {:>8} {:>8} {:>7} {:>7} {:>8}",
-        "Note", "MIDI", "mu", "Mode", "Ratio", "Offset", "Beat Hz", "Eff Amp", "Weight", "Risk"
+        "{:>6} {:>4}  {:>5} {:>6} {:>8} {:>8} {:>9} {:>7} {:>8}",
+        "Note", "MIDI", "Mode", "Ratio", "Offset", "Beat Hz", "Eff Amp", "Weight", "Risk"
     );
     println!("{}", "-".repeat(82));
 
     let mut flagged_notes = Vec::new();
 
     for &midi in &notes {
-        let report = tables::intermod_risk(midi);
+        let report = intermod_risk(midi, 1.0);
         let note_name = midi_note_name(midi);
         let flagged = report.max_risk >= threshold;
 
@@ -967,10 +1028,9 @@ fn cmd_intermod_audit(args: &[String]) {
         {
             let flag = if flagged { " ***" } else { "" };
             println!(
-                "{:>6} {:>4} {:>6.4}  {:>5} {:>6.3} {:>8.5} {:>8.2} {:>7.4} {:>7.3} {:>8.5}{}",
+                "{:>6} {:>4}  {:>5} {:>6.3} {:>8.5} {:>8.2} {:>9.2e} {:>7.3} {:>8.2e}{}",
                 note_name,
                 midi,
-                report.mu,
                 worst.mode,
                 worst.mode_ratio,
                 worst.fractional_offset,
@@ -1072,7 +1132,7 @@ fn cmd_intermod_audit(args: &[String]) {
 
         // For marginal/dirty: print per-product detail
         if ratio_db <= 30.0 {
-            let report = tables::intermod_risk(midi);
+            let report = intermod_risk(midi, 1.0);
             println!("  Per-product detail:");
             for p in &report.products {
                 if p.risk_score < 0.001 {
@@ -1400,22 +1460,25 @@ fn cmd_alias_audit(args: &[String]) {
 fn cmd_calibrate(args: &[String]) {
     let notes: Vec<u8> = parse_csv_list(args, "--notes", "36,40,44,48,52,56,60,64,68,72,76,80,84");
     let velocities: Vec<u8> = parse_csv_list(args, "--velocities", "40,80,127");
-    // Multiplier on the provisional per-note ff swing (1.0 = the shipping pick).
+    // Multiplier on the strike's own mode-1 swing at the pickup (1.0 = as integrated).
     let swing_scale = parse_flag(args, "--swing-scale", 1.0);
     let volume = parse_flag(args, "--volume", 0.40);
     let speaker_char = parse_flag(args, "--speaker", 1.0);
-    let zero_trim = has_flag(args, "--zero-trim");
     let mlp = has_flag(args, "--mlp");
     let default_out = temp_default("calibrate.csv");
     let output_path = parse_flag_str(args, "--output", &default_out);
 
-    let cfg = CalibrationConfig {
+    let cfg = CalibrationConfig::default();
+    let rows = run_calibrate(
+        &notes,
+        &velocities,
+        &cfg,
         swing_scale,
-        zero_trim,
-        ..CalibrationConfig::default()
-    };
-
-    let rows = run_calibrate(&notes, &velocities, &cfg, volume, speaker_char, mlp, args);
+        volume,
+        speaker_char,
+        mlp,
+        args,
+    );
 
     write_calibrate_csv(output_path, &rows);
     eprintln!(
@@ -1445,19 +1508,23 @@ struct CalibrateRow {
     t5_peak_db: f64,
     t5_rms_db: f64,
     t5_h2_h1_db: f64,
-    proxy_db: f64,
-    trim_db: f64,
-    proxy_error_db: f64,
+    output_gain_db: f64,
+    anchor_error_db: f64,
     tanh_compression_db: f64,
 }
 
+/// The chain at five taps, per note and velocity: T1 the reed at the pickup (mm), T2 after the
+/// pickup, T3 after the level anchor, T4 after the preamp, T5 after the volume network, power amp
+/// and speaker. `swing_scale` scales each strike's own mode-1 swing.
+#[allow(clippy::too_many_arguments)]
 fn run_calibrate(
     notes: &[u8],
     velocities: &[u8],
     cfg: &CalibrationConfig,
+    swing_scale: f64,
     volume: f64,
     speaker_char: f64,
-    _mlp: bool,
+    mlp: bool,
     args: &[String],
 ) -> Vec<CalibrateRow> {
     use openwurli_dsp::pickup::Pickup;
@@ -1469,54 +1536,33 @@ fn run_calibrate(
     let mut rows = Vec::new();
 
     for &note in notes {
-        let params = tables::note_params(note);
-        let freq = params.fundamental_hz;
-        let swing_mm = tables::pickup_swing_mm_with_config(note, cfg);
+        let freq = tables::midi_to_freq(note);
 
         for &vel_byte in velocities {
             let velocity = vel_byte as f64 / 127.0;
 
-            // ── T1: Raw reed ──
-            let detuned = params.fundamental_hz * variation::freq_detune(note);
-            let dwell = dwell_attenuation(
-                velocity,
-                detuned,
-                &params.mode_ratios,
-                cfg.hammer_contact_scale,
-            );
-            let amp_offsets = variation::mode_amplitude_offsets(note);
-            let vel_exp = tables::velocity_exponent(note);
-            let vel_scale = tables::velocity_scurve(velocity).powf(vel_exp);
-
-            let mut amplitudes = [0.0f64; NUM_MODES];
-            for i in 0..NUM_MODES {
-                amplitudes[i] = params.mode_amplitudes[i] * dwell[i] * amp_offsets[i] * vel_scale;
+            // ── T1: the reed at the pickup (mm): the hammer contact, then the free reed ──
+            let mut voice = Voice::note_on_with_config(note, velocity, BASE_SR, mlp, cfg);
+            if swing_scale != 1.0 {
+                let mut strike = Contact::for_note(
+                    note,
+                    velocity,
+                    cfg.hammer_contact_scale,
+                    variation::freq_detune(note),
+                );
+                strike.run();
+                voice.set_swing_mm(strike.free_modes(0.0).swing_mm * swing_scale);
             }
-
-            let mut reed = ModalReed::new(
-                detuned,
-                &params.mode_ratios,
-                &amplitudes,
-                &params.mode_decay_rates,
-                0.0,
-                velocity,
-                BASE_SR,
-            );
-            reed.set_air_drag(
-                tables::air_drag_db_per_mm_with_config(note, cfg),
-                swing_mm,
-                BASE_SR,
-            );
-
             let n_samples = (duration * BASE_SR) as usize;
             let mut reed_buf = vec![0.0f64; n_samples];
-            reed.render(&mut reed_buf);
+            for chunk in reed_buf.chunks_mut(1024) {
+                voice.render_reed_mm(chunk);
+            }
+            let swing_mm = voice.swing_mm().unwrap_or(0.0);
+            let y_peak = peak_abs(&reed_buf[measure_start..measure_end]);
 
-            let reed_peak = peak_abs(&reed_buf[measure_start..measure_end]);
-            let y_peak = reed_peak * swing_mm;
-
-            // ── T2: After pickup (overlap law + RC network) ──
-            let mut pickup = Pickup::new_for_note(BASE_SR, note, swing_mm);
+            // ── T2: After pickup (overlap law + RC network); its input is in mm ──
+            let mut pickup = Pickup::new_for_note(BASE_SR, note, 1.0);
             let mut t2_buf = reed_buf.clone();
             pickup.process(&mut t2_buf);
             let t2_window = &t2_buf[measure_start..measure_end];
@@ -1524,9 +1570,9 @@ fn run_calibrate(
             let t2_rm = rms_db(t2_window);
             let t2_h2 = h2_h1_ratio_db(t2_window, freq, BASE_SR);
 
-            // ── T3: After output_scale ──
-            let out_scale = tables::output_scale_with_config(note, velocity, cfg);
-            let t3_buf: Vec<f64> = t2_buf.iter().map(|s| s * out_scale).collect();
+            // ── T3: After the level anchor ──
+            let out_gain = voice.output_gain();
+            let t3_buf: Vec<f64> = t2_buf.iter().map(|s| s * out_gain).collect();
             let t3_window = &t3_buf[measure_start..measure_end];
             let t3_pk = peak_db(t3_window);
             let t3_rm = rms_db(t3_window);
@@ -1559,20 +1605,10 @@ fn run_calibrate(
             let t5_rm = rms_db(t5_window);
             let t5_h2 = h2_h1_ratio_db(t5_window, freq, BASE_SR);
 
-            // ── Derived metrics ──
-            let proxy = 20.0 * out_scale.log10();
-            let trim = if cfg.zero_trim {
-                0.0
-            } else {
-                tables::register_trim_db(note)
-            };
-            let proxy_error = t3_rm - cfg.target_db; // how far from target
-            let tanh_compression = t4_pk - t5_pk;
-
             rows.push(CalibrateRow {
                 midi: note,
                 velocity: vel_byte,
-                swing_scale: cfg.swing_scale,
+                swing_scale,
                 swing_mm,
                 y_peak,
                 t2_peak_db: t2_pk,
@@ -1586,10 +1622,9 @@ fn run_calibrate(
                 t5_peak_db: t5_pk,
                 t5_rms_db: t5_rm,
                 t5_h2_h1_db: t5_h2,
-                proxy_db: proxy,
-                trim_db: trim,
-                proxy_error_db: proxy_error,
-                tanh_compression_db: tanh_compression,
+                output_gain_db: 20.0 * out_gain.log10(),
+                anchor_error_db: t3_rm - cfg.target_db, // how far from the anchor's level
+                tanh_compression_db: t4_pk - t5_pk,
             });
 
             eprint!(".");
@@ -1608,7 +1643,7 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
          t3_peak_db,t3_rms_db,\
          t4_peak_db,t4_rms_db,t4_h2_h1_db,\
          t5_peak_db,t5_rms_db,t5_h2_h1_db,\
-         proxy_db,trim_db,proxy_error_db,tanh_compression_db"
+         output_gain_db,anchor_error_db,tanh_compression_db"
     )
     .unwrap();
     for r in rows {
@@ -1619,7 +1654,7 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
              {:.2},{:.2},\
              {:.2},{:.2},{:.2},\
              {:.2},{:.2},{:.2},\
-             {:.2},{:.2},{:.2},{:.2}",
+             {:.2},{:.2},{:.2}",
             r.midi,
             midi_note_name(r.midi),
             r.velocity,
@@ -1637,9 +1672,8 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
             r.t5_peak_db,
             r.t5_rms_db,
             r.t5_h2_h1_db,
-            r.proxy_db,
-            r.trim_db,
-            r.proxy_error_db,
+            r.output_gain_db,
+            r.anchor_error_db,
             r.tanh_compression_db,
         )
         .unwrap();
@@ -1648,20 +1682,13 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
 
 // ─── Sensitivity subcommand ────────────────────────────────────────────────
 
-/// Swing-scale sweep: run calibrate at each multiplier on the provisional ff swing.
+/// Swing-scale sweep: run calibrate at each multiplier on the strike's own mode-1 swing.
 fn cmd_sensitivity(args: &[String]) {
     let notes: Vec<u8> = parse_csv_list(args, "--notes", "36,48,54,60,66,72,78,84");
     let velocities: Vec<u8> = parse_csv_list(args, "--velocities", "40,80,127");
     let ds_values: Vec<f64> = parse_csv_list(args, "--swing-range", "0.5,0.75,1.0,1.5,2.0");
     let volume = parse_flag(args, "--volume", 0.40);
     let speaker_char = parse_flag(args, "--speaker", 1.0);
-    let scale_mode_raw = parse_flag_str(args, "--scale-mode", "track");
-    // Honor --zero-trim as shorthand for --scale-mode zero-trim
-    let scale_mode = if has_flag(args, "--zero-trim") {
-        "zero-trim"
-    } else {
-        scale_mode_raw
-    };
     let mlp = has_flag(args, "--mlp");
     let default_out = temp_default("sensitivity.csv");
     let output_path = parse_flag_str(args, "--output", &default_out);
@@ -1675,39 +1702,19 @@ fn cmd_sensitivity(args: &[String]) {
         total
     );
 
+    let cfg = CalibrationConfig::default();
     let mut all_rows = Vec::new();
-
     for &ds in &ds_values {
-        let cfg = match scale_mode {
-            // "freeze" = the shipping swing; run_calibrate uses cfg for both pickup and
-            // output_scale, so freeze just keeps it. The swing_scale column reports the sweep
-            // value for plotting.
-            "freeze" => CalibrationConfig {
-                swing_scale: 1.0,
-                zero_trim: false,
-                ..CalibrationConfig::default()
-            },
-            "zero-trim" => CalibrationConfig {
-                swing_scale: ds,
-                zero_trim: true,
-                ..CalibrationConfig::default()
-            },
-            // "track" (default): override the swing scale, keep trim
-            _ => CalibrationConfig {
-                swing_scale: ds,
-                zero_trim: false,
-                ..CalibrationConfig::default()
-            },
-        };
-
-        let mut rows = run_calibrate(&notes, &velocities, &cfg, volume, speaker_char, mlp, args);
-
-        // Stamp the swing_scale column to the sweep value for analysis
-        for r in &mut rows {
-            r.swing_scale = ds;
-        }
-
-        all_rows.extend(rows);
+        all_rows.extend(run_calibrate(
+            &notes,
+            &velocities,
+            &cfg,
+            ds,
+            volume,
+            speaker_char,
+            mlp,
+            args,
+        ));
     }
 
     write_calibrate_csv(output_path, &all_rows);
@@ -1755,7 +1762,7 @@ fn cmd_render_poly(args: &[String]) {
 
     let n_samples = (duration * BASE_SR) as usize;
 
-    // Render each voice independently (reed → pickup → output_scale)
+    // Render each voice independently (hammer contact → reed → pickup → level anchor)
     eprintln!(
         "Rendering {} voices, {:.1}s @ {:.0} Hz...",
         notes.len(),
@@ -2255,7 +2262,7 @@ fn to_dbfs(val: f64) -> f64 {
 // ─── Bench reed ─────────────────────────────────────────────────────────────
 
 /// Isolate reed rendering performance: N voices × D seconds, reed-only.
-/// No pickup, no preamp, no IO — just the quadrature oscillator.
+/// No hammer contact, pickup, preamp or IO — just the free quadrature oscillators.
 fn cmd_bench_reed(args: &[String]) {
     let voices = parse_flag(args, "--voices", 64.0) as usize;
     let duration = parse_flag(args, "--duration", 2.0);
@@ -2273,31 +2280,30 @@ fn cmd_bench_reed(args: &[String]) {
         .map(|i| 0.3 + 0.7 * (i as f64 / voices.max(1) as f64))
         .collect();
 
+    // Each reed starts where its strike leaves it (the contact is integrated here, not timed).
     let mut reeds: Vec<ModalReed> = Vec::with_capacity(voices);
     for i in 0..voices {
         let note = notes[i];
         let vel = velocities[i];
-        let params = tables::note_params(note);
-        let detuned = params.fundamental_hz * variation::freq_detune(note);
-        let dwell = dwell_attenuation(vel, detuned, &params.mode_ratios, 1.0);
-        let onset = onset_ramp_time(vel, detuned, 1.0);
-        let amp_off = variation::mode_amplitude_offsets(note);
-        let mut amps = [0.0f64; NUM_MODES];
-        for m in 0..NUM_MODES {
-            amps[m] = params.mode_amplitudes[m] * dwell[m] * amp_off[m];
-        }
+        let hn = hammer_note(note);
+        let detune = variation::freq_detune(note);
+        let mut strike = Contact::for_note(note, vel, 1.0, detune);
+        strike.run();
+        let free = strike.free_modes(0.0);
+        let ratios: [f64; NUM_MODES] = std::array::from_fn(|n| hn.omega[n] / hn.omega[0]);
+        let base = tables::fundamental_decay_rate(note);
+        let decays: [f64; NUM_MODES] = std::array::from_fn(|n| base * hn.decay_multiple[n]);
         let mut reed = ModalReed::new(
-            detuned,
-            &params.mode_ratios,
-            &amps,
-            &params.mode_decay_rates,
-            onset,
-            vel,
+            hn.f1_hz * detune,
+            &ratios,
+            &free.amplitudes,
+            &free.phases,
+            &decays,
             sr,
         );
         reed.set_air_drag(
             tables::air_drag_db_per_mm_with_config(note, &CalibrationConfig::default()),
-            tables::pickup_swing_mm(note),
+            free.swing_mm,
             sr,
         );
         reeds.push(reed);
@@ -2339,6 +2345,27 @@ fn cmd_bench_reed(args: &[String]) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_perceptual_beat_weight_shape() {
+        // Sub-1 Hz: near zero (below audible beating)
+        assert!(perceptual_beat_weight(0.3) < 0.01);
+        // 7 Hz: in the peak zone (5-10 Hz)
+        assert!(perceptual_beat_weight(7.0) > 0.9);
+        // 50 Hz: well above beating range, should be at floor
+        assert!(perceptual_beat_weight(50.0) < 0.2);
+    }
+
+    #[test]
+    fn test_intermod_risk_below_the_audit_threshold() {
+        // The audit's default flag level (0.07). With the integrated strike, every inharmonic mode
+        // at ff sits far under mode 1 at the pickup, so no note should come near it.
+        const AUDIT_THRESHOLD: f64 = 0.07;
+        for midi in tables::MIDI_LO..=tables::MIDI_HI {
+            let r = intermod_risk(midi, 1.0);
+            assert!(r.max_risk < AUDIT_THRESHOLD, "MIDI {midi}: {}", r.max_risk);
+        }
+    }
 
     /// The estimator's own noise floor, measured the only way that means
     /// anything: push a PURE, UNDISTORTED sine through it and see what THD it

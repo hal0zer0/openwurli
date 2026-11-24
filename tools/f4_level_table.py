@@ -65,11 +65,12 @@ def spec_text(swing_mm, decay_db_s):
 
 
 def output_scale_db(bench, tmp, notes):
-    """tables::output_scale at VELOCITY per note, dB, from calibrate's proxy_db column (T3 - T2)."""
+    """The gain after the pickup at VELOCITY per note, dB, from calibrate's output_gain_db column (T3 - T2): the
+    per-note output_scale when these tables were built, the level anchor alone since it retired."""
     path = os.path.join(tmp, "calibrate.csv")
     subprocess.run([bench, "calibrate", "--notes", ",".join(str(m) for m in notes), "--velocities",
                     str(VELOCITY), "--output", path], check=True, capture_output=True)
-    return {int(r["midi"]): float(r["proxy_db"]) for r in csv.DictReader(open(path))}
+    return {int(r["midi"]): float(r["output_gain_db"]) for r in csv.DictReader(open(path))}
 
 
 def rms_db(analyze, wav, skip_s, window_s):

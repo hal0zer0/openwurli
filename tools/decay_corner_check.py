@@ -23,7 +23,7 @@ FACTORS = (1.0, 2.0, 3.0)          # modes 2-7 decay rate over the fundamental's
 BARK_PARTIALS = (4, 6, 7, 9)       # the harmonics named as "bark" at the ear gate (plan §5o)
 N_PARTIALS = 9
 SKIP_MS, WINDOW_MS = 200, 1000     # the ear-gate bark measurement's window, 0.2-1.2 s
-RENDER_VELOCITY = 127              # with --anchor-only the gain is the level anchor at every velocity
+RENDER_VELOCITY = 127              # the gain is the level anchor at every velocity
 RENDER_S = 1.5
 READ_DB = 1.0                      # registered: a bark partial moving more than this is reported to the maintainer
 A4_HZ, A4_MIDI = 440.0, 69
@@ -70,7 +70,7 @@ def main():
             wav = os.path.join(a.out_dir, f"m{midi}_x{fac:g}.wav")
             open(sp, "w").write(spec_text(spec, fac))
             subprocess.run([a.bench, "render", "--note", str(midi), "--velocity", str(RENDER_VELOCITY), "--duration",
-                            str(RENDER_S), "--modal-spec", sp, "--anchor-only", "--output", wav],
+                            str(RENDER_S), "--modal-spec", sp, "--output", wav],
                            check=True, capture_output=True)
             rows[f"{fac:g}"] = partial_levels(a.analyze, wav, f0)
         base = rows["1"]
