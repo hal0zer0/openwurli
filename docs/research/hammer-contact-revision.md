@@ -2584,6 +2584,13 @@ pickup as an onset pulse, at C7 12 / 22 / 25 dB above the note's body at 2.9 / 1
   matters here: the push pulse sits below C7's fundamental, so the chain's response moves the
   pulse-to-body ratio. No number was taken. (The set also carries a fixed 9.40 Hz modulation from
   its recording chain, and it is peak-normalised.)
+- **Screen on the other reference set (physics review; same preconditions, dropped if either
+  fails): dropped.** Its top-register files (true F#5, A#5, D6; it has no C7) all open on sound: the
+  Sensor's onset mode finds no pre-onset span in any of them. No number was taken.
+- **The route left is a technician recording** (via the maintainer, with the pending C4-against-C7
+  request): C6, F#6 and C7 at a light and a firm touch, three strikes each, DI at a stated tap (the
+  200A's preamp output or aux out), at least 100 ms of pre-roll, unedited and unnormalised. It would
+  score T with the registered metric and answer the soft-treble question in the same session.
 
 **E. The bass table edge (report; physics review).** Every bass note swings past the shipped tables'
 +-4.5 mm at MIDI 127, where the law is held flat. The bass fundamentals sit far below the pickup
