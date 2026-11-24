@@ -2861,6 +2861,31 @@ local-docs/pickup-rev/step4/step5_report_checks.json), report-only.**
     goes to the bass-swing study as a second symptom.
   - The treble's wide span is the soft-treble collapse, which waits on the technician.
 
+**Pickup-law criteria 1 and 7 on the engine (2026-11-24; `tools/decay_check.py`;
+local-docs/pickup-rev/step4/decay_check_engine.json).**
+- Criterion 1 is graded in the pickup-law spec; criterion 7 is report-only (check 1). Both compare
+  against the reference unit at true pitch: v~80, full chain, MLP off, speaker passthrough.
+- **A tool fault, fixed first.** The ml/ pipeline has stored the reference set at true pitch since
+  2026-09-27. `decay_check.py`, `swell_check.py` and `steepness_check.py` were written the day
+  before, and they still subtracted 12, which compared each recording with the model an octave
+  below it.
+  - Every result recorded from these tools predates the switch, so all of them stand.
+  - The tools now share one loader, which refuses any note set other than the true D2-D6.
+- **Criterion 1 (fundamental decay, 0.1-1.5 s): 8/13 pass**, against 5/13 at true pitch in
+  September.
+  - In the bass the real unit's fundamental RISES at mf: +1.0 / +2.4 / +1.5 / +0.6 dB/s at D2 /
+    F#2 / A#2 / D3. The model rises with it: +4.4 / +3.5 / +1.8 / +0.4.
+  - D2 fails on the high side (the model swells more), which is a third bass-swing symptom for
+    study B.
+  - The misses at 58, 62, 70 and 82 are the model decaying slower than the unit. That is the linear
+    decay law's known debt (pickup-law spec, decay criteria), not the hammer.
+- **Criterion 7 (report-only; the registered reading is a floor 6 dB under the recording):**
+  - D2: recording H2/H1 +9.3 and H3/H1 +6.9 dB; model +6.9 and +8.5.
+  - F#2: recording +3.9 and +6.4; model +3.8 and +6.6.
+  - Both are above the floor, and within 2.4 dB of the unit. In September the model read -31.1
+    against +9.3.
+  - Caveat: the recording chain (transformer and tube preamp) adds its own H2, so this is no verdict.
+
 **B. The bass-swing study (registered 2026-11-24, before any run; decision 1).**
 - **Question.** Which physical mechanism, absent or mis-set in the model, would make C2's ff output
   fall at least half as fast as its reed (criterion 2)? And is any such mechanism evidenced?

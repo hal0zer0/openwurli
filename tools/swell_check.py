@@ -3,7 +3,7 @@
 
 Hypothesis: the real bass fundamental's slow swell is the pickup operating past its fundamental
 peak as the swing decays through it. One extraction function (ENVELOPE) is applied to both the
-reference recordings (at their true pitch, assigned MIDI - 12) and to model signals synthesised
+reference recordings (at their true pitch, the pack label - 12, as ml/harmonics.json stores it) and to model signals synthesised
 from the field-solved law, so both sides come from the same code:
 
     ENVELOPE: Hann-windowed DFT, 200 ms windows starting 0.05 s after onset, hop 0.2 s; f0 refined
@@ -82,9 +82,21 @@ def summary(starts, h1, h2, rms):
     return h1[i] - h1[0], starts[i], h2[k] - h2[0], rms[k] - rms[0]
 
 
+# The reference pack covers D2-D6 in major thirds, at TRUE pitch (the file labels run an octave high).
+OBM_TRUE_NOTES = tuple(range(38, 87, 4))
+
+
+def obm_reference():
+    """ml/harmonics.json keyed by TRUE MIDI note. The ml/ pipeline has stored the true pitch since
+    commit 0e83d74 (2026-09-27); before that it stored the label pitch, and this module subtracted 12.
+    A file holding any other note set is refused rather than shifted."""
+    ref = {x["midi_note"]: x for x in json.load(open(os.path.join(HERE, "..", "ml", "harmonics.json")))}
+    assert tuple(sorted(ref)) == OBM_TRUE_NOTES, f"ml/harmonics.json notes {sorted(ref)} are not the true D2-D6 set"
+    return ref
+
+
 def recording(midi_true):
-    e = {x["midi_note"] - 12: x for x in json.load(open(os.path.join(HERE, "..", "ml",
-                                                                        "harmonics.json")))}[midi_true]
+    e = obm_reference()[midi_true]
     x, sr = read_wav(e["source_file"])
     onset = int(np.argmax(np.abs(x) > 0.1 * np.abs(x).max()))
     return summary(*envelope(x, sr, onset, 440 * 2 ** ((midi_true - 69) / 12)))

@@ -5,7 +5,7 @@ Scale-free test of the law's knee: identify the swing from self-normalised traje
 predict the change of H3/H1 over the post-attack interval and compare with the recording.
 
     Windows:  Sensor Array, 600 ms starting 0.7 s and 1.3 s after onset, fundamental pinned at the
-              TRUE pitch (assigned MIDI - 12), FFT 16384 below ~100 Hz else 8192. Same settings on
+              TRUE pitch (the pack label - 12), FFT 16384 below ~100 Hz else 8192. Same settings on
               the recording and on the synthesised model audio.
     Model:    a pure exponentially decaying swing A0 exp(-r t / 8.686) through the section's static
               law and the pickup's one-pole high-pass (tools/swell_check.py `synth`).
@@ -114,8 +114,7 @@ def main():
     a = ap.parse_args()
     cases = json.load(open(a.cases))
     tmp = tempfile.mkdtemp(prefix="steepness_")
-    hjson = {x["midi_note"] - 12: x for x in json.load(open(os.path.join(HERE, "..", "ml",
-                                                                          "harmonics.json")))}
+    hjson = SW.obm_reference()
     for n in (int(v) for v in a.notes.split(",")):
         row, f0 = NOTES[n], f_true(n)
         x, sr = SW.read_wav(hjson[n]["source_file"])

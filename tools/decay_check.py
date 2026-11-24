@@ -2,7 +2,7 @@
 """Criteria 1 and 7 at the reference recordings' TRUE pitch (docs/research/pickup-overlap-law.md §9).
 
 Criterion 1 (decay, graded): the fundamental in 100 ms Hann windows starting 0.1/0.3/0.5/0.8/1.0/1.5 s
-    after onset, at the true fundamental (assigned MIDI - 12, refined +-8 cents), log-linear fit in
+    after onset, at the true fundamental (the pack label - 12, as ml/harmonics.json stores it; refined +-8 cents), log-linear fit in
     dB/s; the same code on the recording and on the model (full chain, v80, MLP off, speaker
     passthrough). Pass per note: within +-30 % of the recording's rate or +-1.5 dB/s, whichever is
     larger. A note is dropped (reported) if its recorded fundamental falls below the floor + 6 dB
@@ -81,8 +81,7 @@ def main():
     ap.add_argument("--sensor", required=True)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    ref = {x["midi_note"] - 12: x for x in json.load(open(os.path.join(HERE, "..", "ml",
-                                                                         "harmonics.json")))}
+    ref = SW.obm_reference()
     tmp = tempfile.mkdtemp(prefix="decay_")
     res, npass, ngraded = {}, 0, 0
     print("true  rec dB/s  model dB/s  band        verdict")
