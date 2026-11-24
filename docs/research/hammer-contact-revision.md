@@ -2753,8 +2753,76 @@ of the closure decision).**
     - Reeds 15-20 swing less: mode 1 at MIDI 127 reaches 5.79 mm at C3 and 4.80 mm at E3, against
       9.06 mm at A1. They cross the old edge by less, and only early in the note. Over 0-0.45 s
       (the shortest window the partial tracker accepts at C3), C3 moves H4 -0.27 and H6 +0.51 dB.
-      Over 0-0.9 s, A1 moves H1 -1.69 and H2 +1.73 dB. Both are reported, not registered.
+      Over 0-0.9 s, A1 moves H1 -1.69 and H2 +1.72 dB. Both are reported, not registered (MLP off,
+      as in E2).
   - Open after X: the far-field plane (K) goes to step 6's ear gate as before.
+
+**Check 1 on the engine (2026-11-24; `tools/ff_criteria_check.py`;
+local-docs/pickup-rev/step4/ff_criteria.json).** These are the pickup-law criteria that §5 check 1 keeps:
+2 as a falsifier, 6 report-only by the operator's 2026-10-30 decision, and 3 report-only. They are
+scored as registered in pickup-overlap-law.md. Settings: MIDI 127, full chain at the bench's defaults,
+MLP off, the shipped instrument and the extended tables. This is the first time criterion 2 has been
+scored in this revision. (One C2 fundamental track was looked at before the tool was written.)
+- **Criterion 2 (ff falloff), falsifier: FAILS at C2, passes at C4.**
+  - C2: no window rises more than 0.05 dB above the one before, but the output falls 4.20 dB over
+    0.1-2.1 s, and the bar is 4.44 (half the reed's own mode-1 fall, 8.88 dB).
+  - C4: falls 7.02 dB against a bar of 5.82; largest rise -0.23 dB.
+  - The C2 miss is not the chain: the preamp tap falls 3.98 dB and the bare pickup 3.98 dB. It is
+    not the table extension either: the ±4.5 mm tables fall 4.14 dB. Nor is it the plane: the
+    converged plane falls 4.22 dB.
+  - At this swing (mode 1 8.52 mm at the pickup) the output decays at under half the reed's rate.
+    Its fundamental grows as the swing decays, and that holds the RMS up. This is the Andersen
+    signature, the same mechanism criterion 6 measures.
+  - **Read, as registered:** the joint pick {swing, finger thickness, g0, 2D law} is falsified at C2
+    ff, narrowly (0.24 dB). It is reported to the maintainer. It is not a reason to choose a value:
+    no input is moved to pass it.
+- **Criterion 6 (bass ff fundamental swell), report-only:** the fundamental's rise above its first
+  100 ms window is C2 +10.4 dB and C3 +13.8 dB. Both peak in the last window scored (1.9-2.0 s), so
+  they are still rising at 2 s; the line criterion 6 reads is 6 dB. Pre-extension tables: C2 +8.8,
+  C3 +13.6. Converged plane: C2 +11.4.
+  - Fundamental = the Sensor's H1 partial track (20 ms segments), power-averaged per window, with a
+    -110 dBFS noise pre-roll.
+  - A known-answer tone (a steady sine from the onset) reads within 0.5 dB of its steady level in
+    the first window. The tracker reaches full level 18 ms after onset.
+  - Above the second window, the rises are C2 +11.4 and C3 +13.0 dB.
+- **Criterion 3 (fundamental alone at ff), report-only:** C2 +10.4 dB, still rising at 2 s; C4
+  +5.7 dB, peaking at 1.0 s and +3.5 dB at 2 s.
+- For scale: the reference unit at mf (true pitch) swells +1.9 to +3.4 dB at D2-D3. Criterion 6's
+  6 dB line is a judgement made for ff growth over that; no ff bass recording exists.
+- **What would bear on it** (not run; for the maintainer):
+  - what physically bounds the bass swing (the hammer inputs at the bass, damper or action
+    clearance: §5e's open question (i));
+  - the bass finger geometry (thickness band, the later angled fingers);
+  - 3D end fringing at large swing;
+  - amplitude-dependent reed loss beyond air drag.
+
+  The step-6 ear gate hears it either way. Criterion 2 at C2 at its 0.1-2.1 s window is the
+  objective handle.
+
+**Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
+local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
+prescribed separation states. This re-scores the shipped instrument on the engine's own strike,
+contact phase included, with the same measurement:
+- MIDI 127 (v_ff), preamp tap, MLP off.
+- The survey's onset-window Sensor fit.
+- The model's line at its known FE frequency. Every line found lies within 0.15 % of it, i.e. inside
+  the voice's detune.
+
+Scored against the reference set's top layer (v126), at the shipped grades (46|47 · 72|73):
+- **10a (§5d per-note rule): pass in both scored grades.**
+  - Middle grade: 1 of 10 notes over the recording + 10 dB. C5: model -68.7 dB re H1 against a
+    recording of -86.1.
+  - Treble grade: 2 of 9 over. D5 -58.4 against -76.1; D6 -64.3 against -81.2. The rule falsifies
+    above a quarter, so the treble passes by one note.
+  - B2, C3 and D3: no model line (passes, as amended).
+  - C4 itself: -64.0 dB against -59.8, under its bar of -49.8.
+- **10b (persistence, C4, 0.3-2.8 s): pass.** The model's mode 2 is -54.3 dB re H1; the bar is
+  -88.6 (the recording's -73.6 - 15).
+  - The model sits 19 dB above the recording late in the note, and its mode 2 rises against H1
+    from onset (-64.0) to the late window. The recording's falls (-59.8 to -73.6).
+  - That is the provisional high-mode decay law (modes 2-7 at the fundamental's rate, the low
+    corner), with air drag on mode 1 only. 10b is one-sided and cannot see it. A measured mode-2
+    rate (check 10's "ω² anchored at the measured mode-2 rate") is the sourced fix, and it is data.
 
 ## 6. Steps
 
