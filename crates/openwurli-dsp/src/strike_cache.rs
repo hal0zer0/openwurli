@@ -66,7 +66,7 @@ impl StrikeCache {
         .expect("an uncancelled build completes")
     }
 
-    /// Build the whole cache, checking `cancel` between keys; `None` if it was cancelled.
+    /// Build the whole cache, checking `cancel` before each strike; `None` if it was cancelled.
     pub fn build_cancellable(sample_rate: f64, cancel: &AtomicBool) -> Option<Self> {
         Self::build_keys(sample_rate, tables::MIDI_LO..=tables::MIDI_HI, cancel)
     }
@@ -94,12 +94,13 @@ impl StrikeCache {
         let mut free = Vec::with_capacity(KEYS * MIDI_VELOCITIES);
         offsets.push(0);
         for (key, &is_built) in built.iter().enumerate() {
-            if cancel.load(Ordering::Relaxed) {
-                return None;
-            }
             let midi = tables::MIDI_LO + key as u8;
             let detune = variation::freq_detune(midi);
             for &velocity in &velocities {
+                // Checked per strike, so dropping a job returns within one strike (about 1 ms).
+                if cancel.load(Ordering::Relaxed) {
+                    return None;
+                }
                 if is_built {
                     // The voice's own strike: the same constructor and the same per-sample steps.
                     let mut contact = Contact::for_note(midi, velocity, contact_scale, detune);

@@ -49,7 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   note-on is costly on the top keys: ten of them at once overran a 64-sample
   block. The plugin now precomputes every key x MIDI velocity at the default
   felt on a background thread when it starts (about 1.5 s of one core,
-  13-15 MB at 44.1-48 kHz). Cached strikes play bit-identical to live ones,
+  13-15 MB at 44.1-48 kHz, shared by every instance at the same sample
+  rate). Cached strikes play bit-identical to live ones,
   and the worst block after a ten-key chord falls to about 6 % of a
   64-sample block. Until the cache is ready, and for high-resolution
   velocities or another felt setting, strikes integrate live as before.

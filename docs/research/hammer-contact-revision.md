@@ -3242,8 +3242,11 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        joins it), `build_strike_cache` (on the caller's thread), and `strike_cache_slot` /
        `set_strike_cache_slot` (one cache shared by several engines). A sample-rate change starts
        an empty cache, and the sounding voices finish their strikes live.
-     - **Plugin:** it starts the build in `initialize` and cancels it in `deactivate`. Until the
-       build is done, strikes integrate live, with the same result.
+     - **Plugin:** instances share one cache per sample rate (a process-wide registry of weak
+       references). The first instance at a rate starts the build in `initialize`, and later ones
+       wait on it. The cache is freed with the last instance at its rate, and a build stops when
+       no instance waits on it. A cancelled build stops within one strike. Until the build is
+       done, strikes integrate live, with the same result.
      - **Worst engine block after a ten-note chord** (`engine_chord_block_probe`, 44.1 kHz; the
        development machine was running field solves at the time, so the live figures read high):
        | Chord | Live, 64-sample block | Cached, 64-sample block | Cached, 256-sample block |
@@ -3300,5 +3303,23 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      -55.646 dBFS (Sensor Array and the tool's own RMS agree to 1e-8 dB).
 
 5. Re-hold the level anchor. Run the registered checks. Independent review of the diff.
+   **Independent review (2026-11-24; a fresh reviewer, read-only, on the hand-written Rust).** No
+   high- or medium-severity defect.
+   - Clean: real-time safety, the voice lifecycle (a note-off during the contact, stealing,
+     re-strike, sample-rate change, out-of-range velocities), the integrator and handover numerics,
+     the cache's bit-identity and lookups, API stability (`note_on`, stage levels), project rules.
+   - Five low findings:
+     1. **Every plugin instance built its own cache.** Fixed: one cache per sample rate, shared.
+     2. **A cancel waited for a whole key's 127 strikes.** Fixed: it is checked per strike.
+     3. **Open, for the maintainer.** The free reed's amplitudes are now relative to mode 1, so the
+        voice's silence gate (-80 dB) is relative to each note's own level. Soft notes now hold a
+        voice longer than on v0.9: a CPU and voice-stealing matter, not a sound change below the
+        64-voice limit. An absolute, output-referenced gate is the fix, but it decides which notes
+        are stolen, so it waits for a decision.
+     4. **The bench's `--hammer-contact` took any positive value**, and absurd ones stall the
+        integrator. Fixed: it refuses values outside the engine's validated range.
+     5. **Public items removed by this revision** (the retired `CalibrationConfig` fields and
+        `tables` functions, and changed `ModalReed::new` and `Voice::note_on_modal` signatures).
+        Downstream library hosts are told.
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.

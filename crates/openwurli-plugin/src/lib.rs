@@ -9,9 +9,9 @@
 use nih_plug::midi::control_change;
 use nih_plug::prelude::*;
 use openwurli_dsp::engine::WurliEngine;
-use openwurli_dsp::strike_cache::StrikeCacheJob;
+use openwurli_dsp::strike_cache::{StrikeCacheJob, StrikeCacheSlot};
 use std::num::NonZeroU32;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError, Weak};
 
 mod params;
 use params::OpenWurliParams;
@@ -40,9 +40,45 @@ const OUTPUT_ALIGNMENT_DB: f32 = 14.0;
 struct OpenWurli {
     params: Arc<OpenWurliParams>,
     engine: WurliEngine,
-    /// The engine's strike cache being built off the audio thread (strikes integrate live, with the
-    /// same result, until it is done). Dropping it cancels and joins the build.
-    strike_cache_job: Option<StrikeCacheJob>,
+    /// The build of this sample rate's shared strike cache, held while it runs (strikes integrate
+    /// live, with the same result, until it is done). The last holder's drop cancels and joins it.
+    strike_cache_job: Option<Arc<StrikeCacheJob>>,
+}
+
+/// One strike cache per sample rate, shared by every instance in the process (13-15 MB at 44.1-48 kHz,
+/// more at higher rates; 1.5 s of one core to build). Weak references: a cache is freed when the last
+/// instance at its rate goes, and a build stops when no instance waits on it any more.
+struct SharedStrikeCache {
+    sample_rate: f64,
+    slot: Weak<std::sync::OnceLock<openwurli_dsp::strike_cache::StrikeCache>>,
+    job: Weak<StrikeCacheJob>,
+}
+
+static SHARED_STRIKE_CACHES: Mutex<Vec<SharedStrikeCache>> = Mutex::new(Vec::new());
+
+/// This sample rate's shared cache slot, and the build filling it if it is not full yet (this
+/// instance starts one only if no other instance's build is running). Never on the audio thread.
+fn shared_strike_cache(sample_rate: f64) -> (StrikeCacheSlot, Option<Arc<StrikeCacheJob>>) {
+    let mut caches = SHARED_STRIKE_CACHES
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner);
+    caches.retain(|c| c.slot.strong_count() > 0);
+    let shared = caches.iter().find(|c| c.sample_rate == sample_rate);
+    let slot = shared.and_then(|c| c.slot.upgrade()).unwrap_or_default();
+    if slot.get().is_some() {
+        return (slot, None);
+    }
+    if let Some(job) = shared.and_then(|c| c.job.upgrade()) {
+        return (slot, Some(job));
+    }
+    let job = StrikeCacheJob::spawn(StrikeCacheSlot::clone(&slot), sample_rate).map(Arc::new);
+    caches.retain(|c| c.sample_rate != sample_rate);
+    caches.push(SharedStrikeCache {
+        sample_rate,
+        slot: Arc::downgrade(&slot),
+        job: job.as_ref().map_or_else(Weak::new, Arc::downgrade),
+    });
+    (slot, job)
 }
 
 impl Default for OpenWurli {
@@ -155,7 +191,9 @@ impl Plugin for OpenWurli {
         self.engine
             .ensure_buffer_capacity(buffer_config.max_buffer_size as usize);
         self.sync_params();
-        self.strike_cache_job = self.engine.spawn_strike_cache_build();
+        let (slot, job) = shared_strike_cache(buffer_config.sample_rate as f64);
+        self.engine.set_strike_cache_slot(slot);
+        self.strike_cache_job = job;
         true
     }
 
@@ -437,5 +475,39 @@ mod tests {
                 "{retired} is exposed again: {ids:?}"
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod strike_cache_sharing_tests {
+    use super::*;
+
+    /// Rates no other test uses, so the process-wide registry holds only these entries.
+    const RATE_A: f64 = 44_101.0;
+    const RATE_B: f64 = 48_001.0;
+
+    #[test]
+    fn instances_share_one_cache_and_one_build_per_rate() {
+        let (a, job_a) = shared_strike_cache(RATE_A);
+        let (b, job_b) = shared_strike_cache(RATE_A);
+        assert!(Arc::ptr_eq(&a, &b), "one slot per rate");
+        let (job_a, job_b) = (
+            job_a.expect("a build started"),
+            job_b.expect("the same build"),
+        );
+        assert!(
+            Arc::ptr_eq(&job_a, &job_b),
+            "the second instance waits on the first's build"
+        );
+        let (c, _job_c) = shared_strike_cache(RATE_B);
+        assert!(!Arc::ptr_eq(&a, &c), "another rate, another cache");
+        // Dropping every holder cancels the build; the registry forgets the slot with its last user.
+        drop((job_a, job_b, a, b));
+        let (fresh, _job) = shared_strike_cache(RATE_A);
+        assert!(
+            fresh
+                .get()
+                .is_none_or(|cache| cache.sample_rate() == RATE_A)
+        );
     }
 }

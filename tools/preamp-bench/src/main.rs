@@ -108,12 +108,15 @@ fn parse_flag_str<'a>(args: &'a [String], flag: &str, default: &'a str) -> &'a s
     default
 }
 
-/// `--hammer-contact X`: the felt's contact-time multiplier (1.0 = the shipped felt). Any finite
-/// positive value is allowed here (the engine's setter clamps to its own range); others refuse.
+/// `--hammer-contact X`: the felt's contact-time multiplier (1.0 = the shipped felt), inside the
+/// engine's range (`HAMMER_CONTACT_SCALE_RANGE`), the span the contact integrator is validated on
+/// (every strike separates inside its window). Outside it a strike's step can collapse toward zero,
+/// so other values refuse rather than clamp.
 fn parse_contact_scale(args: &[String]) -> f64 {
+    let (lo, hi) = openwurli_dsp::engine::HAMMER_CONTACT_SCALE_RANGE;
     let s = parse_flag(args, "--hammer-contact", 1.0);
-    if !(s.is_finite() && s > 0.0) {
-        eprintln!("--hammer-contact must be a positive number (got {s})");
+    if !(s.is_finite() && (lo..=hi).contains(&s)) {
+        eprintln!("--hammer-contact must lie in {lo}..={hi} (got {s})");
         std::process::exit(2);
     }
     s
