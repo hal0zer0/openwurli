@@ -2602,6 +2602,23 @@ slope jump, not C.
   the table edge, and the maintainer is told.
 - Prior result: for reeds 15-20, the clamp did not move the mode-2 statistic (§5k). That result does
   not cover the harmonic balance at large swing, which is what E2 measures.
+- **Result (2026-11-23; `tools/bass_table_edge_check.py`; local-docs/pickup-rev/step4/bass_edge_E.json).**
+  - E1: the shipped law's slope at its edges is 0.059 / 0.109 of its peak slope (reeds 1-14, low /
+    high edge) and 0.047 / 0.088 (reeds 15-20).
+  - Reeds 1-14 re-solved whole with the fixed solver (h 0.005, the shipped plane and geometry; 361
+    in-range knots at 0.025 mm and 75 per flank at 0.1 mm, to +-12 mm). Smoothed once across the
+    junction, C and C' are continuous at +-4.5 mm (steps ~1e-5 of range and of peak slope), and the
+    law has flattened by +-12 mm (|C'| 0.007 / 0.025 of peak).
+  - E2, Sensor partial tracks, 0.2-1.2 s, dB:
+
+    | | A1 H1 / H2 / H4 / H8 | C2 H1 / H2 / H4 / H8 | worst of H4-H9 |
+    |---|---|---|---|
+    | (b) - (a): the solver fix alone | -0.09 / -0.03 / -0.03 / -0.01 | -0.08 / -0.03 / -0.03 / 0.00 | 0.03 |
+    | (c) - (b): the table edge alone | -0.83 / +1.13 / -0.76 / +0.92 | -0.39 / +0.70 / -0.66 / +1.28 | 0.92 / 1.28 |
+
+  - **Read: the bark rests partly on the table edge** (H4 and H8 move 0.7-1.3 dB at both notes, past
+    the 0.5 dB read). The maintainer is told. The flat hold is a numerical artifact, so X follows,
+    subject to its acceptance.
 
 **K. The far-field closure on the bark (report; physics review).** The closure study puts 2.7-3.2 dB
 on static H2-H5 at 8 mm swings (plane -12 against -120 mm), the bass's own regime at MIDI 127.
