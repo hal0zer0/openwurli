@@ -2921,6 +2921,60 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
   C2}, and a read. A mechanism with evidence and enough size goes to its own registration and to
   the maintainer. Nothing ships from this study directly.
 
+- **Physics review of the candidate list (2026-11-24), folded in:**
+  - **Criterion 2 is a regime marker.** Over the window the output follows s(A) = dB(out) / dB(swing),
+    which rises from about 0.3 at 8 mm to 0.74 at 3 mm. Any change that moves C2's swing window 2-3
+    dB down passes, so passing cannot pick a mechanism.
+  - **Missing first-order items:**
+    - the verdict corners (§5k);
+    - the bass linear decay rate: C2 sits on the 3.0 dB/s floor, whose evidence predates the
+      octave correction;
+    - strike point and felt restitution, beside m_h and v_ff.
+  - **Candidate 4 has no member steeper than drag.** Slot loss is flat or falls with amplitude,
+    and partial slip goes as A. The only steeper loss is a threshold, i.e. a stop (candidate 2).
+    What is left of it is magnitude: the drag band and the decay rate.
+  - **No squeeze film exists:** the gaps are edge gaps. Slot loss is about 0.02-0.06 dB/s.
+  - **A C2 swing of 8.5 mm (tip about 9.5 mm) is plausible as the MIDI 127 ceiling.**
+    - Root stress is 375-451 MPa nominal. With a clamp stress factor it nears the fatigue knee,
+      consistent with documented bass breakage under hard use.
+    - The shield leaves 2.4 mm of margin.
+  - **A near-stop.** The technician's note that bass solder faces down so the tips "would not hit
+    the damper arms" puts the lifted damper arms within reach of a bass tip. A photo with a bass key
+    held down and a rule in frame would settle it.
+- **Sensitivity results (2026-11-24; C2, MIDI 127; output fall over 0.1-2.1 s against the bar of
+  half the reed's fall, dB):**
+
+  | Change | Fall | Bar | Criterion 2 |
+  |---|---|---|---|
+  | Shipped tables (main corner) | 4.20 | 4.44 | FAIL |
+  | Verdict corner, plane -12 (neighbours at rest, tilt) | 4.18 | 4.44 | FAIL |
+  | Verdict corner, converged plane (neighbours at rest, tilt) | 4.19 | 4.44 | FAIL |
+  | Air drag x0.447 (C_d 2, the band's low end) | 3.13 | 3.65 | FAIL |
+  | Air drag x2.236 (C_d 10, the band's high end) | 6.71 | 5.72 | PASS |
+  | Law tails beyond the band halved (lambda 0.5) | 3.24 | 4.44 | FAIL |
+  | Law tails flat (lambda 0) | 2.16 | 4.44 | FAIL |
+
+  - **The verdict holds at both verdict corners.** It is not a table-configuration effect.
+  - **It sits inside the drag band.** The band's high end passes. With the decay floor, that makes
+    two unsourced magnitudes that can each flip it.
+  - **3D end fringing is not closed for criterion 2.** The law's tails beyond the band (where the
+    reed overlaps no finger: u > t_p + t_r or u < -t_r) carry about 2 dB of C2's fall.
+    - The sign of a 3D correction is not given: finite fingers lose coupling far out, but the
+      finger ends see the reed body inboard.
+    - The review's next step is a coarse 3D ratio solve, finite fingers against the same fingers
+      extruded, at u = 3 / 5 / 7 / 9 / 12 mm. No 3D solver exists here yet.
+    - Doubling the tail (lambda 2) drives the capacitance negative at ±12 mm, so that ceiling is
+      not physical and was not run.
+  - **Read so far:** the C2 falsification is real at the shipped inputs, but two unsourced
+    magnitudes (the drag coefficient and the bass decay floor) and one unbracketed geometry effect
+    (3D tails) each move it by more than its 0.24 dB margin. Evidence on any of them settles more
+    than another sensitivity run would.
+  - **A real-unit route (physics review):** once the reed folds through the band, the two crossings
+    per cycle sit at θ and π - θ, with sin θ = u_c / A. Their spacing gives A(t) / A(t0), with the
+    pickup's gain and edge position cancelling. On the technician's held A1 / C2 recording, that
+    scores criterion 2 on a real 200A. It is to be registered and proven on an engine render
+    through the same tap first, because the chain's phase adds a constant timing bias.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.

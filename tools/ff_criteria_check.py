@@ -109,7 +109,10 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--analyze", required=True)
     ap.add_argument("--bench", default="target/release/preamp-bench")
+    ap.add_argument("--air-drag-scale", type=float, default=1.0,
+                    help="mode-1 air drag multiplier for every render and reed tap (1.0 = shipped C_d)")
     a = ap.parse_args()
+    drag = ["--air-drag-scale", str(a.air_drag_scale)]
     report = {"criterion_2": {}, "criterion_6": {}, "criterion_3": {}, "known_answer": {}}
     starts = list(range(C2_FIRST_MS, C2_LAST_MS + 1, WINDOW_MS))
     with tempfile.TemporaryDirectory() as tmp:
@@ -117,13 +120,13 @@ def main():
             wav = os.path.join(tmp, f"m{midi}.wav")
             if not os.path.exists(wav):
                 subprocess.run([a.bench, "render", "--note", str(midi), "--velocity", str(VELOCITY), "--duration",
-                                str(RENDER_S), "--no-mlp", "--output", wav], check=True, capture_output=True)
+                                str(RENDER_S), "--no-mlp", *drag, "--output", wav], check=True, capture_output=True)
             return wav
 
         for midi in CRIT2_NOTES:
             prefix = os.path.join(tmp, f"tap{midi}")
             subprocess.run([a.bench, "reed-tap", "--note", str(midi), "--velocity", str(VELOCITY), "--duration",
-                            str(RENDER_S), "--output-prefix", prefix], check=True, capture_output=True)
+                            str(RENDER_S), *drag, "--output-prefix", prefix], check=True, capture_output=True)
             out = window_rms(a.analyze, render(midi), starts)
             reed = window_rms(a.analyze, f"{prefix}_mode1_mm.wav", starts)
             rise = max(b - c for c, b in zip(out, out[1:]))
