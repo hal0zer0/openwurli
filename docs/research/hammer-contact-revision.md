@@ -2975,6 +2975,35 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     scores criterion 2 on a real 200A. It is to be registered and proven on an engine render
     through the same tap first, because the chain's phase adds a constant timing bias.
 
+**P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
+review's real-unit route).**
+- **Why.** Criterion 2's verdict at C2 sits inside two unsourced magnitudes: the bass decay floor and
+  the drag coefficient. Both set how fast a hard-struck bass reed's swing decays. A recording's
+  level cannot show that decay, because the pickup's transduction changes with the swing (s(A)).
+- **Estimator.** Once the reed folds through the band, each cycle carries two passes at phase θ and
+  π - θ, with sin θ = u_c / A.
+  - Their spacing per cycle, Δ = (π - 2θ) / ω, gives A(t) / A(t0) = sin θ0 / sin θ(t).
+  - The band's position u_c and the chain's gain cancel. A constant chain delay moves both passes
+    alike and cancels too.
+  - Fit: the dB-per-second of A(t) over the span where the reed is folded (spacing measurably
+    below half a period).
+- **Proof first, on known answers.**
+  - Engine renders of A1, C2 and D3 at MIDI 127 through the same tap as the recording. The
+    estimator's A(t) must match the reed tap's mode-1 swing within 0.5 dB over the scored span.
+  - Fails -> the estimator is not used.
+- **Then, recordings:**
+  - the reference set's top layer (v126) at its bass keys that fold;
+  - the technician's held A1 / C2 when it arrives;
+  - for the technician's recording, criterion 2 itself (output fall against half the swing fall)
+    is also scored.
+- **Read.** Each real bass swing-decay rate is reported against the model's reed at the same key and
+  strike (the 3.0 dB/s floor plus drag).
+  - A difference over 1 dB/s at two or more keys says the shipped bass decay inputs are wrong. It
+    goes to the maintainer with the direction.
+  - Inside 1 dB/s, the inputs stand and criterion 2's verdict stands with them.
+- **Tooling.** Per-cycle pulse timing is not a Sensor mode. It is requested from the Sensor's
+  maintainers rather than hand-rolled, and the study waits on it.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
