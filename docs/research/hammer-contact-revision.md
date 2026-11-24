@@ -3074,6 +3074,33 @@ review's real-unit route).**
   0.23-0.34x the first sharp lobe. The window opens with the trace already moving, so the strike
   instant is not in the plot.
 
+**L. The bass reed's linear decay rate, measured (registered 2026-11-24, before any run).**
+- **Why.** Criterion 2 at C2 still rests on one unsourced magnitude: the bass linear decay floor of
+  3.0 dB/s, whose stated evidence came from octave-mislabelled recordings. Study D bounded the
+  other one (the drag).
+- **Estimator.** At a light enough touch the bass reed barely enters the band. The pickup is then
+  near-linear in the swing, so H1 tracks mode 1 one to one, and drag (which goes as amplitude) is
+  negligible. The fundamental's decay rate is then the reed's linear rate.
+  - Recording: the reference set's three softest layers (velocity 10, 21 and 31) at every bass
+    white key, true A1-E3.
+  - Measure: Sensor partial tracks H1 and H2, 40 ms segments, over 0.3-3.0 s. The rate is the
+    least-squares slope of the H1 level.
+  - Linear-regime test: the median H2/H1 over the window must be below -30 dB, or the layer is
+    not scored. That bound is a judgement made now; the fringe's curvature makes H2 the first
+    sign of entering the band.
+- **Known answer first.** The same estimator on engine renders (the same keys at MIDI 10 / 21 /
+  31, full chain, MLP off) must return the engine's own linear rate, the floor plus the small drag
+  at that swing, within 0.3 dB/s at the layers it scores. If not, the estimator is not used.
+- **Read.**
+  - Per key, the softest scored layer's rate is set against 3.0 dB/s.
+  - The floor stands if the median over the scored keys lies within 0.5 dB/s of it.
+  - Otherwise the measured rates go to the maintainer with their direction (faster helps
+    criterion 2).
+- **Caveats.**
+  - The set carries a fixed 9.4 Hz modulation from its recording chain. The 2.7 s regression
+    spans about 25 of its periods.
+  - The set's tap is unstated. A linear chain does not change a decay rate.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
