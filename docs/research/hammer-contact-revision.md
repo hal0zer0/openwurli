@@ -2969,6 +2969,43 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     magnitudes (the drag coefficient and the bass decay floor) and one unbracketed geometry effect
     (3D tails) each move it by more than its 0.24 dB margin. Evidence on any of them settles more
     than another sensitivity run would.
+  - **Follow-up (2026-11-24, physics review):**
+    - **3D tails: what holds, and the open side.**
+      - A u-stretch of the 2D tail about the band edge, C(u) = C2D(u_e + (u - u_e) / σ), blended
+        in, does not flip C2: σ 1.2 falls 4.11 and σ 1.1 falls 4.15 (2D 4.20). Stretching cuts C'
+        by 1/σ, which outweighs the longer reach. The physics review had predicted the opposite
+        sign, and the stretch was the wrong form anyway: the reed body inboard of the finger ends
+        ADDS a coupling term at the ends, roughly C_end(0.8-0.9u), on top of a 2D tail that the
+        fingers' finite length trims.
+      - A shallower tail deepens the miss (λ 0.5: 3.24; λ 0: 2.16). This is the trim side.
+      - A deeper tail is the open side.
+        - λ 1.1, about the deepest edge-scaling that keeps C positive at ±12 mm, falls 4.35
+          against 4.44: still FAIL, by 0.09 dB.
+        - An end term of a different shape is not excluded, and the net depth can go either way.
+          Only a 3D solve sizes it.
+      - That solve is worth doing for fidelity anyway, since the tails carry about 2 dB of the bass
+        ff decay. It needs the real overlap length: about 9 mm for reeds 21-42 per a practitioner,
+        against the model's 6 mm.
+      - (The earlier "λ = 2" overshot the asymptote and is withdrawn.)
+    - **Sidewall drag, bounded.** The fingers flank the reed only over the overlap and only within
+      the band: about 6-8 % of the drag's dissipation at C2 ff. Even Eastman and Kimber's 5x there
+      adds at most 25-30 % of the drag, about 0.8 dB/s.
+      - That bound is the size that flips C2, so the paper (10.1016/j.jfluidstructs.2014.07.016,
+        not held) is worth acquiring.
+    - **Field breakage does not convict the bass swing.**
+      - The model's root stress peaks at the clamp in every reed, as the field reports ("base or
+        root").
+      - At v_ff it is 348-443 MPa in reeds 1-20, 230-315 in 21-40, and falls to 18 above.
+      - Reeds 1-20 lead the tenor (reeds 30-32) by 1.2-1.6x. But across reed 20|21 the comparison
+        is not like for like:
+        - the tenor makes 5x the cycles per strike;
+        - from reed 21 up the reeds are ground, with a shoulder near the clamp (stress
+          concentration about 1.5-2.5);
+        - the model's tenor root thickness is a suspect.
+      - Within the ground reeds the model fits the field: reeds 30-37 sit 10-20 % above 21-29,
+        and every confirmed break is at reed 30 or above.
+    - **Remaining flip candidates, all evidence-gated:** a deeper 3D tail (a 3D solve), the
+      sidewall drag (the paper) and the bass linear floor (study P).
   - **A real-unit route (physics review):** once the reed folds through the band, the two crossings
     per cycle sit at θ and π - θ, with sin θ = u_c / A. Their spacing gives A(t) / A(t0), with the
     pickup's gain and edge position cancelling. On the technician's held A1 / C2 recording, that
@@ -3003,6 +3040,11 @@ review's real-unit route).**
   - Inside 1 dB/s, the inputs stand and criterion 2's verdict stands with them.
 - **Tooling.** Per-cycle pulse timing is not a Sensor mode. It is requested from the Sensor's
   maintainers rather than hand-rolled, and the study waits on it.
+- **Caveat (physics review).** A constant delay cancels, but a dispersive chain phase acts
+  differently on the time-mirrored up and down pulses. The engine proof therefore covers the
+  model's chain, not the unit's. For the technician's recording the tap is stated, so the chain
+  between it and the pickup can be modelled. For the reference set the tap is unknown, so its rates
+  carry that caveat.
 
 **D. Air drag from a sourced law (registered 2026-11-24, before any run).**
 - **Why.** The mode-1 drag ships with a constant C_d of 4.47, guess-grade, in a band of 2-10.
