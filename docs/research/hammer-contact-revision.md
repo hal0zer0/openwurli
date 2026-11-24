@@ -3004,6 +3004,40 @@ review's real-unit route).**
 - **Tooling.** Per-cycle pulse timing is not a Sensor mode. It is requested from the Sensor's
   maintainers rather than hand-rolled, and the study waits on it.
 
+**D. Air drag from a sourced law (registered 2026-11-24, before any run).**
+- **Why.** The mode-1 drag ships with a constant C_d of 4.47, guess-grade, in a band of 2-10.
+  Criterion 2 at C2 passes at the band's high end and fails at its centre. A sourced C_d would
+  replace the guess.
+- **Source.** Egorov, Kamalutdinov, Nuriev and Paimushin 2014 (Mech. Compos. Mater. 50:267-278;
+  read here off the page). It is a 2D strip theory for a cantilever plate oscillating in air, fitted
+  to about 200 Navier-Stokes simulations and to the Keulegan-Carpenter data:
+  - C_D = 4.61 / (κ √β) + (6.2 / √κ) K(ξ) (eq. 9);
+  - K = ξ^2 / (ξ^2 + 1.7) (eq. 11);
+  - ξ = κ [2 + 1.78 ln Δ - (0.54 + 0.88 ln Δ) ln β] (eq. 10);
+  - with κ = a / b (local amplitude over width), β = b^2 ω0 / (2πν) and Δ = h / b.
+  - Validated for β 58-1000, Δ 0.05-0.32 and κ up to about 3 (Re < 4000).
+- **Application, like for like.** The same Morrison integral the shipped table uses, over the
+  same finite-element reeds (tapered, soldered to pitch, tip-normalised mode W):
+  - C_eff(A) = <C_D(A |W(x)| / b, β, Δ(x)) |W|^3> / <|W|^3>, which replaces the constant 4.47;
+  - air at 20 °C: ν = 1.5e-5 m^2/s;
+  - the blank widths are `reed_fe.width`.
+- **The viscous term** (4.61 / (κ √β)) is amplitude-independent linear damping, about 0.4 dB/s at
+  C2. The shipped linear decay law already claims viscous air loss, so it is reported but kept out
+  of the drag. The drag takes the vortical term only.
+- **Reported:**
+  - per note, C_eff across the swing range against 4.47 and the band [2, 10];
+  - out-of-range parameters (β < 58 at the lowest keys; κ > 3), flagged;
+  - then, if the engine is given the law as an option, criterion 2 at C2 under it.
+- **Read.**
+  - If the bass's C_eff over its ff swing range lies outside [2, 10], the band was wrong, and the
+    maintainer is told.
+  - Inside it, the sourced law is offered as the replacement for the guess.
+  - Adoption changes the sound, so it is the maintainer's call (or the ear gate's).
+- **Caveat.** Free air. Near the tip the pickup fingers are walls facing the reed's edges.
+  Sidewall-bounded cantilevers damp up to 5x more as the gap narrows (Eastman and Kimber 2014,
+  per its abstract; the paper is not held). The fingers cover a short stretch of the reed, and only
+  while it is in the band, so the law is a lower bound there.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
