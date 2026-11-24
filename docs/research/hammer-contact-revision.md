@@ -2666,6 +2666,29 @@ of the closure decision).**
     not move; checked anyway).
 - **Caveat:** once |u| nears the finger's length along the reed, a 2D section overstates the tail.
   The tail is small, and the reed moves slowly there.
+- **Continuity clause, ruled (2026-11-23, after the reeds 1-14 re-solve): FAIL as registered.**
+  - Reeds 1-14, fixed against shipped, in range: 0.25 % of range worst law against law (0.29 % raw
+    knot against raw knot, which carries the shipped data's knot noise), mean 0.10 %, peaking at
+    u +0.5..+1.6.
+  - Diagnosis, post hoc: the 0.2 % bound misquoted its referent. The documented 0.12 / 0.19 % are
+    means over 14 / 12 knots, not bounds; those sections' own worst values are 0.22 / 0.32 %
+    (law against law 0.20 / 0.30 %), so the referent fails the bound too. This says nothing about
+    reeds 1-14.
+  - What the clause guards, attribution (the in-range change is the solver fix and nothing else),
+    holds by another route: the solver's history since the shipped data changes the solve only by
+    the fix (merging near-duplicate grid lines). The remaining differences are h (0.0025 shipped,
+    0.005 now) and batching, both at the discretisation level. The audible size is E2's (b) - (a),
+    0.09 dB.
+  - The extension does not wait on this clause, only on the others (continuity of C and C' at
+    +-4.5 mm, which passes; the h-halving gate; the harmonic gate at the v_max swing; the anchor
+    re-hold).
+- **Attribution check (registered 2026-11-23, before running; recommended, not a gate).** With the
+  fix disabled (grid-merge tolerance 0, which restores the pre-fix grids exactly), re-solve reeds 1-14
+  and 15-20 at h 0.0025 at u = -4.0, -2.0, +0.5, +0.8, +1.1, +1.4, +1.6 and +4.0 mm.
+  - Pass: every knot reproduces the shipped data within 0.06 % of range (the shipped data's own knot
+    noise). Then fixed minus pre-fix at those knots, at the same h, is the fix alone, measured.
+  - If a knot does not reproduce, something besides the fix moved, and it is found before the
+    extension ships.
 
 ## 6. Steps
 

@@ -170,7 +170,8 @@ The model targets the most typical setup of one configuration:
   - Lines closer than 1e-9 mm are now merged: residuals ~1e-15, and h 0.0025 / 0.005 agree to
     0.004 %.
   - The shipping tables were solved before the fix. Their data sit high by a smooth 0.12 % (reeds
-    15–20) and 0.19 % (21–42) of range, at 14 / 12 re-solved knots.
+    15–20) and 0.19 % (21–42) of range: MEANS over 14 / 12 re-solved knots, not bounds. The worst
+    knots sit 0.22 % and 0.32 % high (both near u +0.5..+1.0; recomputed 2026-11-23).
   - On resolved harmonics (above −35 dB re H1), static H2–H5 move by ≤ 0.17 dB, inside the 0.5 dB
     gate. The shipping tables stand, emitted from their stored data. New solves use the fixed
     operator, so a table extended later must be re-solved whole, keeping one solve path.
