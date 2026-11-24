@@ -2799,6 +2799,24 @@ scored in this revision. (One C2 fundamental track was looked at before the tool
   The step-6 ear gate hears it either way. Criterion 2 at C2 at its 0.1-2.1 s window is the
   objective handle.
 
+**Decisions, by the maintainer (2026-11-24), on the step-5 findings:**
+1. **The C2 falsification: a non-blocking study.** It is recorded as an open falsification and the
+   work goes on toward step 6. A desk study of what bounds the bass ff swing runs beside it,
+   registered before any run. Its candidates are the bass hammer mass and speed, damper or action
+   clearance, finger geometry, and 3D fringing. No input moves to pass criterion 2.
+2. **Real time: cache the strikes.** Every note x MIDI velocity at the default felt is precomputed
+   off the audio thread at engine start and sample-rate change. Cached strikes must play
+   bit-identical to live ones, and that is tested. High-resolution velocities and a non-default
+   felt still integrate live.
+3. **One technician request, drafted and forwarded by the maintainer.** It covers:
+   - C6, F#6 and C7, light and firm, three strikes each (check T and the soft treble);
+   - A1, C2, C4 and C7 at one firm touch, held about 3 s (criteria 2 and 6 on a real 200A, and the
+     keyboard balance);
+   - a photo under the bass pickup with a rule in frame (the far-field plane);
+   - all DI at a stated tap, at least 100 ms of pre-roll, unedited, not normalised, one gain.
+4. **The far-field plane:** both planes are heard at step 6, as registered. If the photo arrives
+   first, it decides, and the ear gate confirms.
+
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
 prescribed separation states. This re-scores the shipped instrument on the engine's own strike,
@@ -2958,7 +2976,8 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        T1/250 halves the worst strike (1510 steps) but misses mode 1 by 0.118 dB (rule 0.1) at C7 at
        0.5 m/s, in its null, with the phase at 0.099 rad (rule 0.1); T1/125 (755 steps) misses by
        0.47 dB. The cap stays at T1/500; the cost is an engineering problem, not a numerics one.
-   - **Real-time options, for the maintainer (none taken):** ten top keys at once still overrun a
+   - **Real-time options, for the maintainer (decided 2026-11-24: option 1, the cache; §5s):** ten
+     top keys at once still overrun a
      64-sample block (136-183 %); a spread chord takes 44-46 %.
      1. *Cache the strikes off the audio thread.* Every note x MIDI velocity at the default felt is
         64 x 127 strikes: 1.27 s of one core at engine start or sample-rate change, and 12.4 MB of
