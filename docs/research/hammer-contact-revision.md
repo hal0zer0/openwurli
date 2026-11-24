@@ -2817,6 +2817,41 @@ scored in this revision. (One C2 fundamental track was looked at before the tool
 4. **The far-field plane:** both planes are heard at step 6, as registered. If the photo arrives
    first, it decides, and the ear gate confirms.
 
+**B. The bass-swing study (registered 2026-11-24, before any run; decision 1).**
+- **Question.** Which physical mechanism, absent or mis-set in the model, would make C2's ff output
+  fall at least half as fast as its reed (criterion 2)? And is any such mechanism evidenced?
+- **Not the question:** which input value passes criterion 2. No input is chosen to pass it.
+- **Candidates.** Each is assessed for evidence first: sources via the source holder, physics via the
+  physics review. One is sized by a sensitivity run only if a source or a physics argument puts it
+  in play.
+  1. **The bass hammer.** The bass grade's m_h and the shared v_ff come from the stage-6 selection
+     under the registered checks. The bass m_h is unmeasured (it is in the technician ask).
+     - Size: criterion 2 at C2 across the bass m_h that the stage-6 posterior admits. This is a
+       spread, not a re-pick.
+  2. **A mechanical stop.** Anything the bass reed meets inside its swing: damper felt, the comb's
+     structure, the RF shield (the registered F3 bound: 12 mm at the tip), the hammer at rest.
+     - The model's A1 reaches 9.06 mm at the pickup at v_ff. Its tip excursion is reported beside
+       it.
+     - Emma's note that the bottom ~10 reeds "move quite a lot more and could choke out the reed"
+       under a 1/8" let-off is a practitioner's two-sided bound at the strike point (§5h F2). It
+       is reported against the model's strike-point swing.
+  3. **Pickup geometry at large swing.**
+     - The bass finger-thickness band (t_p 1.08-1.44 mm).
+     - The later angled bass fingers, a documented variant.
+     - 3D end fringing: the 2D section overstates the tail once the reed tip is far past the
+       finger's end. It is unbracketed, so it is sized by a bracket if one can be built.
+  4. **Amplitude-dependent reed loss beyond mode-1 air drag:** clamp micro-slip, squeeze-film or
+     viscous loss in the finger gaps (the Stokes layer is comparable to the 50-270 µm gaps), and
+     drag on the higher modes.
+     - Loss steeper in amplitude than the quadratic drag would shorten the large-swing span.
+     - It would also raise the reed's own fall, so criterion 2's bar moves with it. Both are
+       reported.
+  5. **The far plane:** measured (check 1 above). It does not move criterion 2 (4.22 against 4.20
+     dB).
+- **Result form.** A table of mechanisms x {evidence for it, its first-order size on criterion 2 at
+  C2}, and a read. A mechanism with evidence and enough size goes to its own registration and to
+  the maintainer. Nothing ships from this study directly.
+
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
 prescribed separation states. This re-scores the shipped instrument on the engine's own strike,
