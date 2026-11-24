@@ -13,7 +13,8 @@ read is any of H4-H9 moving by more than EDGE_READ_DB.
 
 Usage:
     python3 -I tools/bass_table_edge_check.py OUT.json --analyze ANALYZE --shipping SHIPPING.json \\
-        --build ship=BENCH_A --build cropped=BENCH_B ... --compare ship cropped --compare cropped extended
+        --build ship=BENCH_A --build cropped=BENCH_B ... --compare ship cropped --compare cropped extended \\
+        [--notes 33 36 48]
 """
 
 import argparse
@@ -61,13 +62,15 @@ def main():
     ap.add_argument("--shipping", required=True, help="the shipping --chosen JSON (for E1)")
     ap.add_argument("--build", action="append", default=[], help="LABEL=PATH of a preamp-bench build")
     ap.add_argument("--compare", nargs=2, action="append", default=[], metavar=("A", "B"))
+    ap.add_argument("--notes", type=int, nargs="+", default=list(NOTES),
+                    help="MIDI notes to render (default: E2's registered A1 and C2)")
     a = ap.parse_args()
     builds = dict(b.split("=", 1) for b in a.build)
     res = dict(e1=edge_slopes(a.shipping), levels={}, compare={})
     with tempfile.TemporaryDirectory() as tmp:
         for label, bench in builds.items():
             res["levels"][label] = {}
-            for midi in NOTES:
+            for midi in a.notes:
                 wav = os.path.join(tmp, f"{label}_{midi}.wav")
                 subprocess.run([bench, "render", "--note", str(midi), "--velocity", str(VELOCITY), "--duration",
                                 str(RENDER_S), "--no-mlp", "--output", wav], check=True, capture_output=True)
@@ -75,7 +78,7 @@ def main():
                 res["levels"][label][str(midi)] = partial_levels(a.analyze, wav, f0)
     for x, y in a.compare:
         res["compare"][f"{y} - {x}"] = {}
-        for midi in NOTES:
+        for midi in a.notes:
             lx, ly = res["levels"][x][str(midi)], res["levels"][y][str(midi)]
             d = {k: ly[k] - lx[k] for k in range(1, N_PARTIALS + 1) if k in lx and k in ly}
             worst = max((abs(d[k]) for k in BARK_PARTIALS if k in d), default=float("nan"))

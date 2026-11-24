@@ -67,12 +67,8 @@ def axis(fine_lo, fine_hi, h_fine, lo, hi, growth=1.15, h_max=0.5):
     return merge_close(np.concatenate([[lo], left[::-1], core, right, [hi]]))
 
 
-def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None):
-    """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u.
-
-    neighbour_u: None mirrors at the finger centre (P/2), so the neighbouring reeds move with this
-    one. A value holds the neighbours still at that penetration instead: the cell spans [0, P] with
-    mirrors at both reed centres, so only every second reed moves (2P away)."""
+def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None):
+    """The solve's grid lines (x, y) for penetrations us (see solve_case)."""
     xe = W / 2
     xs = axis(max(0.0, xe - 0.6), xe + g_s + 0.6, h, 0.0, P / 2)
     xs = merge_close(np.concatenate([xs, [xe, xe + g_s]]))
@@ -85,6 +81,17 @@ def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None):
     # solve with u past t_r + 0.6 used to leave the finger's bottom face in the graded cells, whose
     # positions move with u (jitter that halving h does not remove).
     ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, FAR_BELOW, t_p + RF_ABOVE)
+    return xs, ys
+
+
+def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None):
+    """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u.
+
+    neighbour_u: None mirrors at the finger centre (P/2), so the neighbouring reeds move with this
+    one. A value holds the neighbours still at that penetration instead: the cell spans [0, P] with
+    mirrors at both reed centres, so only every second reed moves (2P away)."""
+    xe = W / 2
+    xs, ys = grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u)
     nx, ny = len(xs), len(ys)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     idx = np.arange(nx * ny).reshape(nx, ny)
@@ -436,17 +443,99 @@ def _solve_point(args):
     return float(solve_case(W, t_r, t_p, g_s, np.array([u]), h=h, neighbour_u=neighbour_u)[0])
 
 
-def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=None, neighbour_u=None):
+# Peak resident memory of one point's solve per grid node (the direct solve's fill-in dominates).
+# Measured 2026-11-24 at h 0.0025, reeds 1-14: 2.10 / 2.43 / 2.50 kB per node at 2.1 / 3.5 / 4.0 M
+# nodes (u -4.6 / +12 / -12 mm), rising slowly with size; 10 % margin over the largest.
+BYTES_PER_NODE = 2750
+ADMIT_POLL_S = 2.0      # how often the admitted scheduler looks at finished points and free memory
+WAIT_NOTICE_S = 60.0    # how often it says it is waiting for memory
+
+
+def _point_bytes(args):
+    W, t_r, t_p, g_s, u, h, neighbour_u = args
+    xs, ys = grid_axes(W, g_s, t_r, t_p, np.array([u]), h, neighbour_u)
+    return BYTES_PER_NODE * len(xs) * len(ys)
+
+
+def _rss_bytes(pid):
+    """Resident memory of a running point; 0 once it has exited (a zombie has no VmRSS line)."""
+    try:
+        with open(f"/proc/{pid}/status") as f:
+            for line in f:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) * 1024
+    except FileNotFoundError:
+        pass
+    return 0
+
+
+def _mem_available_bytes():
+    with open("/proc/meminfo") as f:
+        for line in f:
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    raise RuntimeError("no MemAvailable in /proc/meminfo")
+
+
+def _point_worker(args, conn):
+    conn.send(_solve_point(args))
+    conn.close()
+
+
+def map_admitted(tasks, jobs, reserve_bytes):
+    """_solve_point over tasks, at most `jobs` at once, each point starting only when it fits: the
+    memory still to come (each running point's estimate less what it already holds, plus the new
+    point's estimate) must leave reserve_bytes of MemAvailable. Largest points first. Same solves
+    as Pool.map, scheduled so that a desktop keeps its headroom (Linux /proc)."""
+    import multiprocessing as mp
+    import time
+    est = [_point_bytes(t) for t in tasks]
+    todo = sorted(range(len(tasks)), key=lambda i: -est[i])
+    out, running, last_notice = [None] * len(tasks), {}, 0.0
+    while todo or running:
+        for i, (p, conn) in list(running.items()):
+            if conn.poll():
+                out[i] = conn.recv()
+                p.join()
+                del running[i]
+            elif not p.is_alive():
+                raise RuntimeError(f"point {i} (u {tasks[i][4]}) exited {p.exitcode} without a result")
+        coming = sum(max(0, est[i] - _rss_bytes(p.pid)) for i, (p, _) in running.items())
+        room = _mem_available_bytes() - coming - reserve_bytes
+        nxt = next((i for i in todo if est[i] <= room), None) if len(running) < jobs else None
+        if nxt is not None:
+            todo.remove(nxt)
+            parent, child = mp.Pipe(duplex=False)
+            p = mp.Process(target=_point_worker, args=(tasks[nxt], child))
+            p.start()
+            child.close()
+            running[nxt] = (p, parent)
+            continue
+        if todo and not running and time.monotonic() - last_notice > WAIT_NOTICE_S:
+            print(f"waiting for memory: the smallest point needs {min(est[i] for i in todo) / 2**30:.1f} GiB "
+                  f"above the {reserve_bytes / 2**30:.0f} GiB reserve", flush=True)
+            last_notice = time.monotonic()
+        time.sleep(ADMIT_POLL_S)
+    return out
+
+
+def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=None, neighbour_u=None,
+               mem_reserve_gb=None):
     """Re-solve one shipping section on a sub-range of u at a finer grid, one point per job —
-    for a targeted convergence check where a table is resolution-limited."""
+    for a targeted convergence check where a table is resolution-limited. With mem_reserve_gb, each
+    point starts only when its memory leaves that much free (map_admitted)."""
     from multiprocessing import Pool
     s = dict(CHOSEN[section])
     for k, v in (("t_p", t_p), ("W", W), ("g_s", g_s)):  # band-end overrides
         if v is not None:
             s[k] = v
     us = np.round(np.arange(u_lo, u_hi + 1e-9, step), 5)
-    with Pool(jobs) as pool:
-        C = pool.map(_solve_point, [(s["W"], s["t_r"], s["t_p"], s["g_s"], u, h, neighbour_u) for u in us])
+    tasks = [(s["W"], s["t_r"], s["t_p"], s["g_s"], u, h, neighbour_u) for u in us]
+    if mem_reserve_gb is None:
+        with Pool(jobs) as pool:
+            C = pool.map(_solve_point, tasks)
+    else:
+        C = map_admitted(tasks, jobs, mem_reserve_gb * 2**30)
     res = {section: {"section": section, "W": s["W"], "t_r": s["t_r"], "t_p": s["t_p"],
                      "g_s": s["g_s"], "h": h, "u": us.tolist(),
                      "C_pF_per_m": (np.array(C) * 1e12).tolist()}}
@@ -631,7 +720,11 @@ def main():
                     help="solve every evidence-band case (SECTIONS x SIDE_GAPS) instead of the fit survey")
     ap.add_argument("--u-step", type=float, default=U_STEP)
     ap.add_argument("--jobs", type=int, default=4,
-                    help="worker processes; each holds one solve (~1 GB at --h 0.0025, ~4 GB at 0.00125)")
+                    help="worker processes; each holds one solve, whose memory grows with the grid: "
+                         "at --h 0.0025 about 2 GB near rest, 4 GB at |u| 4.6 mm, 10 GB at 12 mm")
+    ap.add_argument("--mem-reserve-gb", type=float, default=None,
+                    help="--refine: start each point only when its estimated memory leaves this "
+                         "much available (GiB); --jobs stays the most at once")
     ap.add_argument("--chosen", action="store_true",
                     help="solve only the shipping configuration (CHOSEN), one table per section")
     ap.add_argument("--emit-spice", nargs=2, metavar=("CHOSEN.json", "OUT.inc"),
@@ -651,7 +744,7 @@ def main():
     a = ap.parse_args()
     if a.refine:
         run_refine(a.refine[0], float(a.refine[1]), float(a.refine[2]), a.h, a.u_step, a.out,
-                   a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u)
+                   a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb)
         return
     if a.emit_rust:
         emit_rust(*a.emit_rust)
