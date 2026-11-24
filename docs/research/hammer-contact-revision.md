@@ -2794,6 +2794,19 @@ of the closure decision).**
        T1/250 halves the worst strike (1510 steps) but misses mode 1 by 0.118 dB (rule 0.1) at C7 at
        0.5 m/s, in its null, with the phase at 0.099 rad (rule 0.1); T1/125 (755 steps) misses by
        0.47 dB. The cap stays at T1/500; the cost is an engineering problem, not a numerics one.
+   - **Real-time options, for the maintainer (none taken):** ten top keys at once still overrun a
+     64-sample block (136-183 %); a spread chord takes 44-46 %.
+     1. *Cache the strikes off the audio thread.* Every note x MIDI velocity at the default felt is
+        64 x 127 strikes: 1.27 s of one core at engine start or sample-rate change, and 12.4 MB of
+        contact-phase samples at 44.1 kHz (27 MB at 96 kHz; half as f32). Cached strikes play
+        bit-identical to live ones; velocities off the 7-bit grid, and a felt other than the default
+        (`set_hammer_contact_scale`), integrate live as now. Cost: start-up time, memory, a second path.
+     2. *Accept it,* and state the cost: ordinary chords fit 64-sample blocks; clusters of top keys
+        need 256.
+     3. *A higher-order integrator* (fewer steps at equal accuracy). Numerics work: a Python prototype,
+        then a new budget run registered against the 20-mode prototype, as §5r's was. Gains unknown
+        until measured; the contact's onset and release are not smooth, which limits a higher order.
+     4. *A wider vector path* (AVX-512 on CPUs that have it): perhaps 1.3-1.5x on top of AVX2, untested.
    - **Onset, contact played against the ear gate's path** (`tools/contact_onset_check.py`; the ear
      gate's notes at 0.7 / 1.4 / 2.9 m/s; Sensor Array, sample peak over the first 2 ms against the
      note's own 20-120 ms body):
