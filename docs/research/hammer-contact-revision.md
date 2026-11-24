@@ -2109,6 +2109,62 @@ stage 7 does not run.**
   - **The ear-gate renders drop `output_scale`'s per-note levelling** (bench `--anchor-only`): the
     maintainer hears the balance that ships once the levelling retires (§1).
 
+## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
+
+**Why.**
+- Technicians voice each note through physical adjustments. The manual lists lateral centring among
+  them (§18), and the technician says of the side gaps: "one or two thousandths makes a big
+  difference".
+- `output_scale`'s per-note levelling retires (§1), and its replacement must be voicing inside
+  physical ranges. The rest gap is in (about 1 dB at the top). Lateral centring is the unsized
+  lever, and at the top notes, whose pickups are too thick to bend, it may be the main one besides
+  the felt.
+
+**A discrepancy found while registering this.**
+- The pickup tables take the side gap g_s per section from one measured 140B comb (a different
+  model): 0.267 / 0.229 / 0.229 / 0.19 mm for reeds 1–14 / 15–20 / 21–42 / 43–64.
+- The technician, by feeler gauge (forum): ".006 inch on each side" from D#-43 to C-64, and
+  ".008 inch" in the middle range. That is 0.152 and 0.203 mm.
+- The model's gaps are therefore wider by about 25 % in the treble and 13 % in the middle. A
+  narrower gap couples the reed more strongly, so on the technician's gaps the top section would
+  gain against C4. That bears directly on the C7 deficit.
+
+**Part 1: the side gaps (the larger question, sized first).**
+- Re-solve reeds 43–64 at g_s 0.152 mm and reeds 21–42 at g_s 0.203 mm, whole sections, with the
+  fixed solver at the verdict corners' settings (neighbours at rest, tilt on, both planes), as for
+  the C4 corners.
+- Build chain-identical level tables (`tools/f4_level_table.py`), each F4 difference within one
+  build.
+- Report the change in Δ at MIDI 84 / 90 / 96 for stage-6 g8's posterior, and the change in the
+  mode-2 ratio at the surveyed notes (pickup coupling does not move the reed's modes, so that
+  ratio should not change: a consistency check).
+- Whether the shipping tables move to the technician's gaps is a separate decision. It is not made
+  here.
+
+**Part 2: lateral centring (the voicing lever).**
+- Solver extension: a full-width cell.
+  - The struck reed is offset by e from the slot centre, giving side gaps g_s − e and g_s + e.
+  - Its neighbours stay centred and at rest (u = −0.085 mm), with mirrors at their centres: the
+    verdict corners' neighbours-at-rest geometry, widened.
+- Offsets: e = 0, 0.025, 0.05, 0.075 and 0.1 mm (about 0–4 thousandths), up to g_s − 0.025 mm (a
+  touch margin). Run at both side-gap values, the 140B comb's and the technician's.
+- Sections: reeds 43–64 first (the top), then reeds 21–42 (C4).
+- **Solver checks, registered:**
+  1. At e = 0, the full cell reproduces the existing neighbours-at-rest half-cell knots within
+     0.05 % of range.
+  2. C(u; +e) = C(u; −e) within that tolerance (symmetry).
+  3. Halving h at the largest offset moves the law by < 0.1 % of range.
+- **Reported:** per section and offset, the change in static H1–H5 (dB) at representative swings
+  (MIDI 96 at 0.02–0.05 mm, MIDI 90 at 0.2, MIDI 84 at 0.6, C4 at 2.5), re the centred reed.
+  Asymmetric gaps break the overlap law's left-right symmetry, so the even-harmonic balance can
+  move; H2/H1 is reported explicitly.
+- **If any offset within the touch margin moves a top note's broadband level by more than 1 dB:**
+  a chain-identical level table at that offset follows, and a voicing-allowance amendment to F4
+  (centring plus rest gap, both inside their physical ranges) is drafted, registered and reviewed
+  before any use.
+
+**Not done:** no per-note gain and no fitting. The result is a physical range, not a choice.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
