@@ -3207,8 +3207,9 @@ physics review agrees on the principle).**
   - The registered checks are re-scored without re-fitting: criteria 1, 2, 6 and 7, 10a/b, K, E,
     and the step-5 report checks.
   - A check that flips goes to the maintainer as a finding, not a re-pick.
-- **Also checked:** whether the pickup network's ~880 Hz corner rests on a mutual-based value. It
-  should rest on the static total C.
+- **Also checked (2026-11-24): the pickup network's ~880 Hz corner rests on no mutual-based value.**
+  It is set by `C_TOTAL` (240 pF, a forum value for the plate node's static total, LOW confidence)
+  and C-2. `C_REED0` is only the law's gain convention, which the anchor re-hold absorbs.
 - **Shipping** the regenerated law changes the sound (small at -12 mm). It is the maintainer's
   call; the far plane stays a step-6 ear-gate choice.
 

@@ -64,6 +64,9 @@ def main():
     a = ap.parse_args()
     sec = a.section
     main_t = json.load(open(a.main))[sec]
+    for path in (a.half_knots, a.rest_knots):   # a correction is the same charge as the law it corrects
+        k_charge = json.load(open(path)).get("charge", "mutual")
+        assert k_charge == F.charge_of(main_t), (path, "charge", k_charge, F.charge_of(main_t))
     u = np.array(main_t["u"])
     C_main = np.array(main_t["C_pF_per_m"])
     uk, c_ref = knots(a.half_knots, MAIN_PLANE_MM)

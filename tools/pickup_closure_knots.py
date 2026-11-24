@@ -2,12 +2,14 @@
 """Closure and neighbour knots for one pickup section: the coarse solves `tools/pickup_bracket.py`
 turns into large-swing corner corrections (overlap-law §6; hammer-contact plan §5k).
 
-Each knot is the section's mutual capacitance at one penetration u with the grounded far-field
-plane at a given depth, solved with the fixed solver (`pickup_field2d.solve_case`). With
---neighbour-u the neighbouring reeds are held at that penetration instead of mirrored.
+Each knot is the section's capacitance at one penetration u with the grounded far-field plane at a
+given depth, solved with the fixed solver (`pickup_field2d.solve_charges`): the reed's induced charge
+(mutual, the default) or, with --charge total, the fingers' own charge (the pickup's signal quantity;
+hammer-contact plan §5s R). With --neighbour-u the neighbouring reeds are held at that penetration
+instead of mirrored; they then pick up lines the struck reed gives away, which only the total counts.
 
 Output (the format pickup_bracket.knots() reads):
-    {"section": S, "h": h, ["neighbour_u": u,] "points": [[plane_mm, u_mm, C_pF_per_m], ...]}
+    {"section": S, "h": h, ["neighbour_u": u,] ["charge": "total",] "points": [[plane_mm, u_mm, C_pF_per_m], ...]}
 
 Usage:
     python tools/pickup_closure_knots.py SECTION OUT.json [--planes -12 -120] [--neighbour-u -0.085]
@@ -32,11 +34,11 @@ CONVERGED_PLANE_MM = -120.0   # converged to ~1 % by -60 mm (overlap-law §6)
 
 
 def _solve(args):
-    section, plane, u, h, neighbour_u = args
-    F.FAR_BELOW = plane       # module constant read by solve_case's mesh; set per worker task
+    section, plane, u, h, neighbour_u, charge = args
     s = F.CHOSEN[section]
-    c = F.solve_case(s["W"], s["t_r"], s["t_p"], s["g_s"], np.array([u]), h=h, neighbour_u=neighbour_u)[0]
-    return [plane, u, float(c * 1e12)]
+    mutual, total = F.solve_charges(s["W"], s["t_r"], s["t_p"], s["g_s"], np.array([u]), h=h,
+                                    neighbour_u=neighbour_u, far_below=plane)
+    return [plane, u, float((total if charge == "total" else mutual)[0] * 1e12)]
 
 
 def main():
@@ -47,13 +49,16 @@ def main():
     ap.add_argument("--neighbour-u", type=float, default=None)
     ap.add_argument("--h", type=float, default=0.005)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--charge", choices=("mutual", "total"), default="mutual")
     a = ap.parse_args()
-    work = [(a.section, p, float(u), a.h, a.neighbour_u) for p in a.planes for u in KNOTS_U_MM]
+    work = [(a.section, p, float(u), a.h, a.neighbour_u, a.charge) for p in a.planes for u in KNOTS_U_MM]
     with Pool(a.jobs) as pool:
         pts = pool.map(_solve, work)
     out = {"section": a.section, "h": a.h, "points": pts}
     if a.neighbour_u is not None:
         out["neighbour_u"] = a.neighbour_u
+    if a.charge == "total":
+        out["charge"] = "total"
     json.dump(out, open(a.out, "w"))
     print(f"wrote {len(pts)} knots for {a.section} to {a.out}")
 
