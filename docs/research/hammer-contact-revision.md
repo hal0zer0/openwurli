@@ -2213,6 +2213,20 @@ stage 7 does not run.**
     - **Technician ask, added:** with the same calipers, the felt thickness on adjacent hammer pairs
       14/15, 20/21, 40/41, 42/43 and 51/52 of one 200A. A step between neighbours locates the grade
       boundaries directly.
+    - **Result:** pair 1371 rebuilt under the damper-felt split PASSES every check at both corners.
+      - Distance to the row centre 0.326 → 0.433, under the 0.749 limit.
+      - The same pair under its picked split reproduces candidate 3 exactly (0.061 → 0.179). Without
+        `--pair`, step 3 still reproduces the stored step-3 result field for field.
+    - **What moves:** z* 2.24 / 1.44 / 0.71 mm against 2.23 / 1.41 / 0.71; m_h unchanged.
+      - MIDI 47–52 join the middle grade: ff swing 4.8–6.0 mm against 5.6–6.8, attack 0.1–0.5 dB
+        lower at ff and v/4. They need no voiced offsets (the picked split moved 51 and 52).
+      - MIDI 73–74 join the treble grade: ff swing 1.2–1.5 dB lower. At v/4 their attack is 6.5–7.9 dB
+        LOUDER (−47.1 / −48.3 against −53.6 / −56.2 dBFS), because the stiffer, lighter treble
+        hammer excites them better at soft speeds. That smooths the soft-playing fall-off at the
+        middle|treble break.
+      - The top-octave balance is unchanged (MIDI 84 / 90 / 96 at ff: +4.7 / −1.3 / −16.8 dB).
+    - **A/B for the maintainer:** MIDI 47–52 and 73–74, as picked against the vendor boundaries, at
+      ff, v/2 and v/4 (local-docs/pickup-rev/step3_g8/pair1371/listen-gapped/).
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
