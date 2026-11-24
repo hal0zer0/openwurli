@@ -2689,6 +2689,15 @@ of the closure decision).**
     noise). Then fixed minus pre-fix at those knots, at the same h, is the fix alone, measured.
   - If a knot does not reproduce, something besides the fix moved, and it is found before the
     extension ships.
+  - **Result, reeds 1-14 (2026-11-23; `tools/pickup_fix_attribution.py`;
+    local-docs/pickup-rev/step4/fix_attribution_r01_14.json): PASS.** With the fix disabled, every
+    knot reproduces the shipped data to 0.0000 % of range. The fix alone, at the same h (0.0025):
+    +0.07 / -0.06 % at u -4 / -2 mm, -0.33 % at +0.5, -0.27 to -0.29 % over +0.8..+1.4, -0.24 % at
+    +1.6, -0.07 % at +4. Reeds 15-20 wait on their h 0.0025 solve.
+- **h-halving gate, partial (2026-11-23):** reeds 1-14, the in-range window (+-4.5 mm) at h 0.0025
+  against the h 0.005 re-solve, like for like: grid -85.7 dB linear, 0.01 dB above -30 dB re H1:
+  PASS. The full gate (to +-12 mm, swings to the window's edge) and reeds 15-20 wait on the flank
+  solves, which were stopped by the host for low system memory and are not restarted unattended.
 
 ## 6. Steps
 
