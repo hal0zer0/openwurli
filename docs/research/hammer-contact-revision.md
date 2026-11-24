@@ -2227,6 +2227,18 @@ stage 7 does not run.**
       - The top-octave balance is unchanged (MIDI 84 / 90 / 96 at ff: +4.7 / −1.3 / −16.8 dB).
     - **A/B for the maintainer:** MIDI 47–52 and 73–74, as picked against the vendor boundaries, at
       ff, v/2 and v/4 (local-docs/pickup-rev/step3_g8/pair1371/listen-gapped/).
+    - **A/B verdict (maintainer, 2026-11-23):** very little difference, a slight preference for the
+      vendor boundaries.
+    - **The shipped instrument:** pair 1371 (stage-6 g8) with damper-felt boundaries.
+      - Grades: bass ≤ MIDI 46, middle 47–72, treble ≥ 73.
+      - z* 2.24 / 1.44 / 0.71 mm; m_h 2.18 / 1.87 / 1.19 g; p 2.85; k 1.69; τ_d 0.077 ms; v_max
+        3.61 m/s; bass blank 24.5 mil.
+      - Strike points, reeds and offsets as built by steps 4–6.
+      - It is a voicing choice, conditional on the unmeasured shield clearance, felt loss, reed
+        geometry (§5p) and top felt; it is never cited as a clearance read.
+    - **Next (§6 step 3):** the C6 / C7 swing against hammer speed is reported first, then the
+      velocity map is registered (MIDI velocity → hammer speed, log-linear from v_pp to the ff end,
+      above the let-off floor of about 0.25 m/s). The maintainer sees the numbers before any Rust.
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
