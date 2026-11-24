@@ -74,7 +74,13 @@ def main():
                 rec = dict(speed_ms=v, swing_mm=float(pick[0]),
                            mode2_re_mode1_db=float(20 * np.log10(max(pick[1], 1e-30) / max(pick[0], 1e-30))),
                            t_contact_T1=float(r["t_contact_T1"][0]), contacts=int(r["n_contacts"][0]),
-                           modal_spec={k: [float(x) for x in s.split()] for k, s in spec.items()})
+                           modal_spec={k: [float(x) for x in s.split()] for k, s in spec.items()},
+                           # the integrator's own figures, for the Rust port's tests and step budget
+                           dt_s=float(r["dt"]), t_end_T1=float(r["t_end_T1"][0]),
+                           steps=float(r["t_end_T1"][0] / rd["f"] / r["dt"]), unfinished=int(r["unfinished"]),
+                           energy_err=float(r["energy_err"][0]), rebound=float(r["rebound"][0]),
+                           d_peak_mm=float(r["d_peak_mm"][0]),
+                           q=[float(x) for x in r["q"][0]], qd=[float(x) for x in r["qd"][0]])
                 if a.analyze:
                     sp, wav = os.path.join(tmp, "s.spec"), os.path.join(tmp, "s.wav")
                     open(sp, "w").write(txt)

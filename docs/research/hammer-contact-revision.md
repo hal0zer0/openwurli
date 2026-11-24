@@ -2374,6 +2374,8 @@ stage 7 does not run.**
       heard, are themselves voiced away in a real instrument.
     - Neighbour-by-neighbour voicing would leave a smooth slope alone (a rule of thumb).
 
+## 5r. Velocity map (§6 step 3; 2026-11-23)
+
 **Velocity response of the shipped instrument (2026-11-23; `tools/velocity_response.py`; the report the
 physics review asked for before the velocity map).**
 - **Setup:**
@@ -2411,6 +2413,84 @@ physics review asked for before the velocity map).**
     (§5p).
   - It also gives new weight to the open operator question: does a real 200A's top octave speak at
     a light touch?
+
+**Velocity map, registered 2026-11-23 (§6 step 3; physics review requested).**
+- **The map.** Hammer speed at the reed, from MIDI velocity m (1–127):
+  v(m) = v_pp · (v_ff / v_pp)^((m − 1) / 126), log-linear as registered in §3.
+  - The engine receives velocity normalised as x = m / 127. A finer-grained host velocity maps
+    through the same formula with m = 127 x; anything below m = 1 clamps to v_pp.
+  - **v_ff = 2.9 m/s at MIDI 127.** This is the ff convention fixed in stage 5 (§5l), from two
+    routes that agree: Askenfelt & Jansson's forte hammer speed (5 m/s) scaled by the blow
+    (27.4 / 47 mm), and their peak key speed (1 m/s) times the 200A's action ratio (about 2.9,
+    blow over key dip, §4). It also keeps check 10a's identification of the reference set's top
+    layer with v_ff.
+  - **v_pp = 0.25 m/s at MIDI 1.** Again two routes that agree within 15 %: the let-off floor
+    √(2 g h) for the 1/8″ let-off, and Askenfelt & Jansson's p key speed (0.1 m/s) times the action
+    ratio (0.29 m/s).
+    - Caveat: the let-off floor bounds the LAUNCH speed. An impact slower than it is possible from a
+      launch just above it, but not controllably, so v_pp is a convention.
+    - Taking 0.29 instead moves C4 at MIDI 1 by about 1.3 dB.
+  - **v_max (3.61 m/s for the shipped instrument) is outside the map.** It stays the speed at which
+    F2 and F3 guarantee the let-off and the shield, a margin above MIDI 127.
+  - Nothing in the map is tuned to recordings or to the ear.
+  - Order: the map is registered after the speed-ladder report above. That report is in hammer
+    speed and does not depend on the map. Both ends come from sources fixed earlier (§4, §5l). The
+    top end was kept at v_ff, the choice that makes the treble weaker at MIDI 127, not v_max.
+- **What it implies** (the report above, read through the map; attack RMS, anchor-only):
+  - MIDI 1 / 16 / 33 / 64 / 100 / 127 strike at 0.25 / 0.34 / 0.47 / 0.85 / 1.72 / 2.9 m/s.
+  - C4 against MIDI 127: −21.8 / −17.3 / −12.9 / −6.8 / −2.7 / 0 dB.
+    - The shipping 0.9.x engine at the same velocities: −69.2 / −27.9 / −16.8 / −7.0 / −1.7 / 0.
+    - So the same at mf and above, and much louder at the soft end (attribution, not a gate).
+  - Each note's own range, MIDI 1 → 127: A1 14.4, C3 13.3, C4 21.8, C5 55.7, C6 59.7, F#6 68.9,
+    C7 56.5 dB.
+  - Against C4 at the same velocity:
+    - MIDI 64: 88–96 more than 20 dB under, 90–96 more than 30 dB under.
+    - MIDI 100: 92–96 and 94–96.
+    - MIDI 127: only C7 is more than 20 dB under (−23.1).
+    - 0.9.x stays within −7…+1 dB everywhere, through its per-note levelling, which retires (§1).
+- **Open, and not the map's job:**
+  1. **The soft treble.** Whether a real 200A's top octave speaks at a light touch decides
+     whether this is the instrument or a defect.
+     - Evidence: the maintainer's own 200A, or the technician.
+     - The reference set cannot say: its files are peak-normalised, and its level use was stood
+       down (pickup-overlap-law.md).
+     - If it does speak, the levers are physical: the top felt (§5o lever curve), the felt law at
+       small compressions, the treble hammer's mass, and the top reeds' geometry (§5p).
+  2. **The high-mode decay law** (§1, the sixth row).
+     - Every step-3 render, and so the ear gate, used the LOW-damping corner: modes 2–7 decay at
+       the fundamental's rate.
+     - Today's ratio² law fails check 10b by tens of dB.
+     - Step 4's data must state which law ships. The code should take it as data, so a later
+       sourced law (check 10's "ω² anchored at the measured mode-2 rate") changes no code.
+  3. **The level anchor:** C4 at MIDI 100 now strikes at 1.72 m/s. Step 5 re-holds `target_db`
+     there.
+
+**Integrator budget for step 4** (`tools/contact_budget.py`; adequacy stated in the tool before
+the first run; local-docs/pickup-rev/velocity/contact_budget.json).
+- **The prototype** integrates 20 modes over a 41-point crown, with a step of 1/200 of the
+  rigid-target compression time and at most T1/2000.
+  - Over the keyboard and the nine speeds: 2125 / 6569 / 12 080 steps (p50 / p95 / max). The most
+    is C7 at 0.25 m/s, which runs 6 T1.
+  - Every strike is a single contact, none is unfinished, and the felt loses 9–57 % of the
+    hammer's energy.
+- **Adequate** (same contact count; mode 1 within 0.1 dB; modes 2–7 within 1 dB above −40 dB re
+  mode 1 and 3 dB to −60 dB; phases within 0.1 rad), at every note and speed:
+  - 7 or 12 modes in place of 20: mode 1 within 0.001 dB.
+  - 50 steps per compression time with a T1/500 cap: 531 / 1642 / 3020 steps, mode 1 within
+    0.028 dB.
+  - Both together: 7 modes, 41 points, 1/50, T1/500. This cuts the inner-loop work by 11× at the
+    worst strike (8.7 × 10⁵ against 9.9 × 10⁶ steps × modes × points).
+- **Not adequate:** fewer crown points.
+  - 31 points miss mode 1 by 0.13 dB, and 21 by 0.39 dB. 25 steps per compression time miss mode 1
+    by 0.12 dB.
+  - Every one of these misses is at C7 at 0.5 m/s, in its null, 79.5 dB under C4.
+  - Outside the cases more than 30 dB under C4 (report-only), 31 points stay within 0.043 dB.
+- **For the port:**
+  - Integrate 7 modes over 41 points at 1/50 with a T1/500 cap.
+  - Test the port against the Python integrator at the SAME settings, to rounding. The
+    discretisation against the prototype is settled here.
+  - After separation, no crown point can touch while the hammer sits below the reed's reach.
+    Skipping the force evaluation there leaves only the contact steps' cost.
 
 ## 6. Steps
 
