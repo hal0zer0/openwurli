@@ -8,6 +8,8 @@
 //!   preamp-bench harmonics [--freq F] [--amplitude A]
 //!   preamp-bench tremolo-sweep [--ldr-min R1] [--ldr-max R2] [--steps N] [--csv FILE]
 //!   preamp-bench render [--note N] [--velocity V] [--duration D] [--output FILE]
+//!                       [--modal-spec FILE] [--anchor-only]   (--anchor-only: output_scale keeps only
+//!                       the level anchor, no per-note levelling; hammer-contact plan §1)
 
 use std::f64::consts::PI;
 use std::io::Write;
@@ -476,6 +478,9 @@ fn cmd_render(args: &[String]) {
         swing_pick,
         air_drag_scale,
         hammer_contact_scale: parse_flag(args, "--hammer-contact", 1.0),
+        // --anchor-only: output_scale keeps only the level anchor (no per-note levelling), the balance the
+        // hammer-contact revision ships (plan §1).
+        per_note_level: !has_flag(args, "--anchor-only"),
         ..CalibrationConfig::default()
     };
     let default_out = temp_default("preamp_render.wav");

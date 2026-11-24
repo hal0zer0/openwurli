@@ -2093,6 +2093,21 @@ stage 7 does not run.**
   - The pre-check from g7 predicts the binding row at 355 (275 at share 0); the others ≥ 426.
   - If g8 misses, the rule's own exit applies: report at g8. Step 3 then runs on g8, with each
     row's ESS stated beside its candidate.
+- **Generation 8 result: the stopping rule is not met. Reported at g8, as the rule provides.**
+  - ESS per row: plane −12 324 / 399 / 513 / 586; converged 202 / 264 / 355 / 414.
+  - The pre-check had predicted 355 for the binding row. It ran optimistic in both steered
+    generations (333 → 268, 355 → 202), so the leave-one-out prediction is biased high for a
+    steered kernel.
+  - Every registered check holds: the A1 expectation in every row; the C4 prediction (13.7–17.9 %
+    shorter); rule 1. Rule 2 fails at both corners' scored rows.
+  - The posterior is stable across g4–g8. Medians at plane −12 / converged:
+    - z* (mm): bass 1.64 / 1.69, middle 1.28 / 1.31, treble 0.65 / 0.66;
+    - m_h (g): bass 3.14 / 3.39, middle 2.21 / 2.37, treble 1.31 / 1.32;
+    - v_max 3.48 / 3.42 m/s; k 1.81 / 1.82; τ_d 0.05 ms.
+  - **Step 3 runs on g8,** under the level-based F4 amendment, with each row's ESS stated beside its
+    candidate.
+  - **The ear-gate renders drop `output_scale`'s per-note levelling** (bench `--anchor-only`): the
+    maintainer hears the balance that ships once the levelling retires (§1).
 
 ## 6. Steps
 

@@ -368,7 +368,7 @@ def speed_table(cand, notes_sel, speeds):
     return rows
 
 
-def render(cand, name, out_dir, bench):
+def render(cand, name, out_dir, bench, anchor_only=False):
     """Step 9: full-chain renders, one WAV per speed with the ear-gate notes in sequence."""
     tab = speed_table(cand, RENDER_NOTES, SPEEDS)
     paths = []
@@ -387,8 +387,8 @@ def render(cand, name, out_dir, bench):
             wav = os.path.join(out_dir, f"{name}_m{midi}_v{f:g}.wav")
             open(spec, "w").write(txt)
             subprocess.run([bench, "render", "--note", str(midi), "--velocity", str(RENDER_VELOCITY),
-                            "--duration", str(RENDER_NOTE_S), "--modal-spec", spec, "--output", wav],
-                           check=True, capture_output=True)
+                            "--duration", str(RENDER_NOTE_S), "--modal-spec", spec, "--output", wav]
+                           + (["--anchor-only"] if anchor_only else []), check=True, capture_output=True)
             with wave.open(wav) as w:
                 params = params or w.getparams()
                 frames.append(w.readframes(w.getnframes()))
@@ -408,6 +408,8 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--bench", default="target/release/preamp-bench")
+    ap.add_argument("--render-anchor-only", action="store_true",
+                    help="render without output_scale's per-note levelling (the balance that ships, plan §1)")
     ap.add_argument("--f4-level", nargs=6, default=None,
                     metavar=("TOP_A", "TOP0_A", "C4_A", "TOP_B", "TOP0_B", "C4_B"),
                     help="level-based F4 tables per corner, in CAL_A / CAL_B order (plan §5o)")
@@ -475,7 +477,7 @@ def main():
                         for c, t in enumerate(tabs_list)}
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
                 if a.render:
-                    entry["renders"] = render(cand, name, a.out_dir, a.bench)
+                    entry["renders"] = render(cand, name, a.out_dir, a.bench, a.render_anchor_only)
                 report[name] = dict(entry, tried=tried)
                 break
         else:

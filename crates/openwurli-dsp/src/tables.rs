@@ -353,6 +353,11 @@ pub struct CalibrationConfig {
     pub target_db: f64,
     pub voicing_slope: f64,
     pub zero_trim: bool,
+    /// `false` drops `output_scale`'s per-note levelling (the proxy normalisation, voicing slope and
+    /// register trim) and keeps only the absolute level anchor `target_db`: the balance that ships
+    /// once the hammer-contact revision retires the levelling (docs/research/hammer-contact-revision.md
+    /// §1). Bench use; `true` (the default) is today's shipping chain.
+    pub per_note_level: bool,
 }
 
 impl Default for CalibrationConfig {
@@ -373,6 +378,7 @@ impl Default for CalibrationConfig {
             target_db: -29.55,
             voicing_slope: -0.04,
             zero_trim: false,
+            per_note_level: true,
         }
     }
 }
@@ -858,6 +864,9 @@ pub fn output_scale(midi: u8, velocity_norm: f64) -> f64 {
 }
 
 pub fn output_scale_with_config(midi: u8, velocity_norm: f64, cfg: &CalibrationConfig) -> f64 {
+    if !cfg.per_note_level {
+        return f64::powf(10.0, cfg.target_db / 20.0);
+    }
     // The pickup's small-signal corner. Was hardcoded 2312.0 — the superseded
     // corner from the misread input network — which left this proxy
     // mis-normalising by up to 4.4 dB across register and drive, and fighting
@@ -1479,6 +1488,25 @@ mod tests {
             ..CalibrationConfig::default()
         };
         assert_eq!(air_drag_db_per_mm_with_config(60, &off), 0.0);
+    }
+
+    #[test]
+    fn test_anchor_only_output_scale_is_the_level_anchor() {
+        let cfg = CalibrationConfig::default();
+        let anchor = CalibrationConfig {
+            per_note_level: false,
+            ..CalibrationConfig::default()
+        };
+        let expect = f64::powf(10.0, cfg.target_db / 20.0);
+        for midi in [33u8, 48, 60, 72, 84, 96] {
+            for vel in [0.1, 0.5, 1.0] {
+                assert_eq!(output_scale_with_config(midi, vel, &anchor), expect);
+            }
+        }
+        // C4 at full velocity is the anchor note: per-note levelling leaves it exactly at target_db.
+        assert!((output_scale_with_config(60, 1.0, &cfg) / expect - 1.0).abs() < 1e-12);
+        // Elsewhere the levelling is a real per-note gain, which the anchor-only path drops.
+        assert!((output_scale_with_config(96, 1.0, &cfg) / expect - 1.0).abs() > 1e-3);
     }
 
     #[test]
