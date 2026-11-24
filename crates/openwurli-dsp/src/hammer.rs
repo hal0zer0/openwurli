@@ -206,6 +206,18 @@ fn felt_pow(delta: f64, p: f64, p_hi: f64, p_lo: f64) -> f64 {
     felt_exp(delta, p_hi * a, p_lo * a + p * b)
 }
 
+/// Whether this CPU can run the AVX2 build of the contact step (see [`Contact::step`]).
+fn wide_available() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    {
+        std::arch::is_x86_feature_detected!("avx2")
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        false
+    }
+}
+
 /// Independent accumulators for the sums over the crown's points (two SSE2 vectors).
 const LANES: usize = 4;
 /// Crown points covered by whole groups of [`LANES`].
@@ -280,6 +292,9 @@ pub struct Contact {
     contacts: u32,
     in_contact: bool,
     finished: bool,
+    /// Run the step through the AVX2 build of the same code (x86-64 CPUs that have it): four
+    /// lanes instead of SSE2's two, the same operations in the same order, so the same result.
+    wide: bool,
 }
 
 impl Contact {
@@ -343,6 +358,7 @@ impl Contact {
             contacts: 0,
             in_contact: false,
             finished: false,
+            wide: wide_available(),
         }
     }
 
@@ -361,6 +377,7 @@ impl Contact {
     /// Felt force at the crown for the hammer at `y` and the reed at `q`: the total and its
     /// projection on each mode. Advances the felt memory by one step. Laid out over the crown's
     /// points (mode-major shapes) so the compiler can vectorise it.
+    #[inline(always)]
     fn felt_force(&mut self, y: f64, q: &[f64; NUM_MODES]) -> (f64, [f64; NUM_MODES]) {
         let phi = &self.note.crown_phi;
         let mut delta = [0.0; CROWN_POINTS];
@@ -396,6 +413,7 @@ impl Contact {
     }
 
     /// The felt memory's step with no point compressed (g = 0 everywhere): the force is zero.
+    #[inline(always)]
     fn relax_felt(&mut self) {
         for (h, g_prev) in self.mem.iter_mut().zip(self.g_prev.iter_mut()) {
             *h = *h * self.mem_decay + 0.0 * self.w_new + *g_prev * self.w_old;
@@ -405,6 +423,24 @@ impl Contact {
 
     /// One kick-drift-kick step. Returns true once the strike is over.
     pub fn step(&mut self) -> bool {
+        #[cfg(target_arch = "x86_64")]
+        if self.wide {
+            // SAFETY: `wide` is set only where the CPU reports AVX2 (`wide_available`).
+            return unsafe { self.step_avx2() };
+        }
+        self.step_body()
+    }
+
+    /// [`Contact::step`] compiled for AVX2: the same body, inlined, so only the vector width
+    /// differs. No fused multiply-add is enabled, so every operation rounds as in the SSE2 build.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn step_avx2(&mut self) -> bool {
+        self.step_body()
+    }
+
+    #[inline(always)]
+    fn step_body(&mut self) -> bool {
         if self.finished {
             return true;
         }
@@ -741,6 +777,28 @@ mod tests {
         assert_eq!(hammer_speed(-1.0), ht::V_PP_MS);
         assert_eq!(hammer_speed(f64::NAN), ht::V_PP_MS);
         assert_eq!(hammer_speed(1.5), midi(127.0));
+    }
+
+    #[test]
+    fn wide_and_narrow_builds_agree_bit_for_bit() {
+        // The AVX2 build of the step runs the same operations in the same order as the SSE2 one.
+        // (On a CPU without AVX2 both runs take the SSE2 build and the test is trivially true.)
+        for o in ORACLE.iter().step_by(7) {
+            let mut wide = Contact::new(hammer_note(o.midi), o.v_ms, 1.0, 1.0, ht::TAU_D_S);
+            let mut narrow = wide.clone();
+            narrow.wide = false;
+            wide.run();
+            narrow.run();
+            assert_eq!(
+                wide.steps(),
+                narrow.steps(),
+                "MIDI {} at {}",
+                o.midi,
+                o.v_ms
+            );
+            assert_eq!(wide.q(), narrow.q(), "MIDI {} at {}", o.midi, o.v_ms);
+            assert_eq!(wide.qd(), narrow.qd(), "MIDI {} at {}", o.midi, o.v_ms);
+        }
     }
 
     #[test]

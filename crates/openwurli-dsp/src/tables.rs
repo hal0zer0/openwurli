@@ -113,9 +113,11 @@ impl Default for CalibrationConfig {
             // at onset, ~19 mV p-p; fundamental ~5.7 mV peak at 100-400 ms). That sits inside
             // the physical estimate for the plate swing at TR-1 (147 V x dC/C_node), at the low
             // end of its band; only a bench reading at TR-1's base settles the absolute level.
-            // NOT YET RE-HELD for the hammer contact: the plan's step 5 re-holds it at C4, MIDI
-            // 100 (1.72 m/s), with tools/pickup_rev_metrics.py.
-            target_db: -29.55,
+            // Held statistic: C4 at MIDI 100, RMS over 100-400 ms at the bench's preamp tap
+            // (tools/pickup_rev_metrics.py `typical_rms`: volume 0.80, speaker 0, MLP off) =
+            // -55.644 dBFS. Re-held for the hammer contact (C4 at MIDI 100 now strikes at
+            // 1.72 m/s): -29.55 -> -31.86 dB, measured -55.646 dBFS.
+            target_db: -31.86,
         }
     }
 }

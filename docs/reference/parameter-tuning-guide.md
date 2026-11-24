@@ -12,7 +12,7 @@ saturation.
 | Parameter | Location | Current | Role |
 |-----------|----------|---------|------|
 | `pickup_swing_mm` | tables.rs | per note (provisional ff swing table) | Swing at the pickup: physics-set, NOT a voicing knob |
-| `target_db` (`CalibrationConfig`) | tables.rs | −29.55 | Level anchor: holds C4 v100 at the preamp input |
+| `target_db` (`CalibrationConfig`) | tables.rs | −31.86 | Level anchor: holds C4 v100 at the preamp input (−55.644 dBFS RMS, 100–400 ms, preamp tap) |
 | `voicing_slope` (`CalibrationConfig`) | tables.rs | −0.04 | Treble roll-off (dB/semitone above C4) |
 | Register trim `ANCHORS` | tables.rs (`register_trim_db`) | 13 anchors | Per-note empirical correction |
 | Speaker Xmax | speaker.rs | tanh(polynomial) | Cone excursion limiting (speaker character > 0 only) |

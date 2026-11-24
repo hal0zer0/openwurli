@@ -17,8 +17,13 @@ and speed,
 
 Cost is reported as steps per strike and as steps x modes x crown points (the inner loop's work).
 
+Variants added 2026-11-23, before their first run, under the same adequacy rule: m7_steps50_t250 and
+m7_steps50_t125, the port's settings with the T1 step cap relaxed to T1/250 and T1/125. In the Rust engine
+the top register's cost is set by that cap (step 4 results: about 10^6 steps per second of audio per C7
+voice in contact), so these ask whether a coarser cap is adequate there.
+
 Usage:
-    python tools/contact_budget.py CANDIDATE.json OUT.json [--notes ...] [--speeds ...] [--jobs 6]
+    python tools/contact_budget.py CANDIDATE.json OUT.json [--notes ...] [--speeds ...] [--jobs 6] [--variants ...]
 """
 
 import argparse
@@ -49,6 +54,8 @@ VARIANTS = {
     "m7_c31_steps50": (HC.N_RENDER_MODES, 31, 50.0, 500.0),
     "m7_c21_steps25": (HC.N_RENDER_MODES, 21, 25.0, 250.0),
     "lean": (HC.N_RENDER_MODES, 11, 50.0, 500.0),
+    "m7_steps50_t250": (HC.N_RENDER_MODES, HC.CROWN_PTS, 50.0, 250.0),
+    "m7_steps50_t125": (HC.N_RENDER_MODES, HC.CROWN_PTS, 50.0, 125.0),
 }
 LEVEL_TIGHT_DB, LEVEL_LOOSE_DB = -40.0, -60.0   # the adequacy bands above, dB re mode 1
 TOL_M1_DB, TOL_TIGHT_DB, TOL_LOOSE_DB, TOL_PHASE_RAD = 0.1, 1.0, 3.0, 0.1
@@ -122,14 +129,17 @@ def main():
     ap.add_argument("--notes", type=int, nargs="+", default=list(range(33, 97)))
     ap.add_argument("--speeds", type=float, nargs="+", default=None)
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--variants", nargs="+", default=list(VARIANTS),
+                    help="variants to run (the reference always runs: every variant is scored against it)")
     a = ap.parse_args()
+    run = [REFERENCE] + [v for v in a.variants if v != REFERENCE]
     cand = load_candidate(a.candidate)
     speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), 3)})
     with Pool(a.jobs) as pool:
-        res = dict(pool.map(run_variant, [(a.candidate, v, a.notes, speeds) for v in VARIANTS]))
-    out = dict(candidate=a.candidate, speeds_ms=speeds, variants={k: list(v) for k, v in VARIANTS.items()},
+        res = dict(pool.map(run_variant, [(a.candidate, v, a.notes, speeds) for v in run]))
+    out = dict(candidate=a.candidate, speeds_ms=speeds, variants={k: list(VARIANTS[k]) for k in run},
                results=res, summary={})
-    for name in VARIANTS:
+    for name in run:
         steps = np.array([s["steps"] for m in res[name] for s in res[name][m]])
         work = np.array([s["work"] for m in res[name] for s in res[name][m]])
         cmp = compare(res[REFERENCE], res[name])

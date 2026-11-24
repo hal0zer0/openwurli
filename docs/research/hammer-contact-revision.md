@@ -2669,9 +2669,19 @@ the first run; local-docs/pickup-rev/velocity/contact_budget.json).
      - spread chord C2-C6: 63-66 % of a 64-sample block, 28-50 % of 256, 16-29 % of 512;
      - the top ten keys D#6-C7: 198-269 % of 64, 52-136 % of 256, 28-71 % of 512 (MIDI 127 to 1).
      - The top keys cost because the T1/500 cap sets the step there: about 10^6 steps per second
-       of audio per C7 voice in contact. Open: whether a top-register cap of T1/250 is adequate
-       (not in the budget run; it would be registered and checked like the others), and a wider
-       vector path. Nothing is relaxed without that.
+       of audio per C7 voice in contact.
+     - **AVX2 build of the step** (runtime-dispatched on x86-64 CPUs that have it; the same
+       operations in the same order, so bit-identical to the SSE2 build, tested): 220 ns per step;
+       per strike p50 114 us, p95 355 us, worst 0.66 ms. Worst engine block after a ten-note chord:
+       spread C2-C6 44-46 % of a 64-sample block, 21-36 % of 256, 13-21 % of 512; the top ten keys
+       136-183 % of 64, 37-94 % of 256, 21-49 % of 512. Ten simultaneous top keys still overrun a
+       64-sample block. (A whole-build x86-64-v3 target was measured slower for the engine as a
+       whole and skipped, 2026-11-05; this dispatches only the contact step.)
+     - **A coarser cap is not adequate** (`tools/contact_budget.py`, two variants added before their
+       first run, the tool's own adequacy rule; local-docs/pickup-rev/step4/contact_budget_t1cap.json):
+       T1/250 halves the worst strike (1510 steps) but misses mode 1 by 0.118 dB (rule 0.1) at C7 at
+       0.5 m/s, in its null, with the phase at 0.099 rad (rule 0.1); T1/125 (755 steps) misses by
+       0.47 dB. The cap stays at T1/500; the cost is an engineering problem, not a numerics one.
    - **Onset, contact played against the ear gate's path** (`tools/contact_onset_check.py`; the ear
      gate's notes at 0.7 / 1.4 / 2.9 m/s; Sensor Array, sample peak over the first 2 ms against the
      note's own 20-120 ms body):
@@ -2696,7 +2706,11 @@ the first run; local-docs/pickup-rev/velocity/contact_budget.json).
      the ratio-squared decay law; the per-note `output_scale` with its proxy, voicing slope and
      register trim (`tables::anchor_gain` is the anchor alone); the intermod risk moved to the bench,
      on the integrated strike's amplitudes. The bench's stage taps now read the voice itself.
-   - **Not yet re-held:** `target_db` (step 5).
+   - **Level anchor re-held** (step 5's first item, 2026-11-23): the held statistic is C4 at MIDI 100,
+     RMS over 100-400 ms at the bench's preamp tap (volume 0.80, speaker 0, MLP off; the
+     `typical_rms` of `tools/pickup_rev_metrics.py`) = -55.644 dBFS. C4 at MIDI 100 now strikes at
+     1.72 m/s and read -53.336 dBFS at the old anchor; `target_db` -29.55 -> -31.86 dB, measured
+     -55.646 dBFS (Sensor Array and the tool's own RMS agree to 1e-8 dB).
 
 5. Re-hold the level anchor. Run the registered checks. Independent review of the diff.
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
