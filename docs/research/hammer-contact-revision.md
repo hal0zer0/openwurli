@@ -2235,6 +2235,23 @@ stage 7 does not run.**
     moves by more than 10 %.
 - **Later technician question** (through the maintainer): do technicians off-centre a reed on
   purpose to lift a weak treble note, and does it then sound harsh?
+- **The manual answers the mechanism (2026-11-23): the reed is moved, not a finger.**
+  - Printed p. 34, "Extra Loud or Harsh": "Check to see if the reed involved is slightly off center
+    in the pickup or electrode. If so, loosen the reed mounting screw, center reed, and retighten
+    screw. If the reed is centered and still too loud, bend the ends of the pickup up slightly (1/32"
+    to 1/16")." The pre-A edition reads the same.
+  - §18 checks centring with "an automotive feeler gauge". It prints no gap value or tolerance.
+  - Fig. O illustrates the VERTICAL adjustment ("moving the pickup up or down adjacent to the reed").
+    It is not a lateral finger bend.
+  - So the offset is symmetric (e), as first registered. The one-gap cases are kept only as the
+    screening check's input, not as a voicing mechanism.
+  - **The vertical lever's range.** A note still too loud after centring gets its pickup ends bent UP
+    by 1/32–1/16″ (0.8–1.6 mm): a large lever for bringing LOUD notes down. Raising a weak note is
+    limited, because a reed resting inside the pickup gives "a very strong undesirable harmonic"
+    (§18), which is the rest-gap allowance already in F4.
+  - So a physical voicing replacement for the retired levelling works mainly downward: loud notes
+    voiced toward the rest, weak notes raised only by in-plane alignment and centring. That is noted
+    for the voicing design; it changes nothing registered here.
 
 ## 6. Steps
 
