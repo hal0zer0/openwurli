@@ -2080,6 +2080,19 @@ stage 7 does not run.**
     row stays ≥ 345.
   - It is proposal-only (allowed on the pre-check by the estimator review). Seeds 6007 and
     6700–6702 as registered.
+- **Generation 7** (binding-row kernel, share 1):
+  - ESS per row: plane −12 372 / 442 / 529 / 568; converged 268 / 320 / 405 / 454. The stopping rule
+    is missed at the converged strictest row; the pre-check had predicted 333, so it runs
+    optimistic.
+  - Every registered check holds: the A1 expectation in every row, the C4 prediction (11–24 %
+    shorter), rule 1.
+  - Rule 2, which failed in g3–g6, now holds in three of the four scored row-corner cases. It is
+    reported as unstable across generations at these ESS, not as a change.
+- **Generation 8: the last the stopping rule allows.**
+  - The same registered kernel rule (binding row by rule, share 1); seeds 6008 and 6800–6802.
+  - The pre-check from g7 predicts the binding row at 355 (275 at share 0); the others ≥ 426.
+  - If g8 misses, the rule's own exit applies: report at g8. Step 3 then runs on g8, with each
+    row's ESS stated beside its candidate.
 
 ## 6. Steps
 
