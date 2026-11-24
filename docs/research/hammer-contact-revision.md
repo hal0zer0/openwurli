@@ -2274,9 +2274,25 @@ stage 7 does not run.**
     by 1/32–1/16″ (0.8–1.6 mm): a large lever for bringing LOUD notes down. Raising a weak note is
     limited, because a reed resting inside the pickup gives "a very strong undesirable harmonic"
     (§18), which is the rest-gap allowance already in F4.
-  - So a physical voicing replacement for the retired levelling works mainly downward: loud notes
-    voiced toward the rest, weak notes raised only by in-plane alignment and centring. That is noted
-    for the voicing design; it changes nothing registered here.
+  - So a physical voicing replacement for the retired levelling works downward. Loud notes are voiced
+    toward the rest; a weak note can be raised only by the rest-gap (in-plane) alignment, bounded by
+    §18's warning about a reed resting inside the pickup. That is noted for the voicing design; it
+    changes nothing registered here.
+  - **Correction (physics review):** centring cannot raise a weak note. C is even and convex in e,
+    so the centred position is the MINIMUM-level one: centring an off-centre reed only lowers it, and
+    the only lateral raise is the off-centring that p. 34 cures as a fault. §18's "same plane"
+    alignment is the vertical rest offset, already F4's rest-gap allowance.
+  - The earlier "one or two thousandths fits a single gap" reading is withdrawn, since the manual
+    moves the reed. The remark is explained only by symmetric centring (+0.24 / +1.0 dB in band at
+    .001″ / .002″).
+  - Uniform e stands. With one mounting screw, centring is a small rotation about the screw, and the
+    spread of e across the engagement enters the level only at second order.
+  - **Technician question:** with the levers mostly downward, a technician voicing for "uniform"
+    volume levels by bringing loud notes DOWN. Do they level the register slope (the middle down
+    toward the ends), or only local outliers against their neighbours?
+    - That decides whether F4's C4 reference, and the bass-against-middle balance the maintainer
+      heard, are themselves voiced away in a real instrument.
+    - Neighbour-by-neighbour voicing would leave a smooth slope alone (a rule of thumb).
 
 ## 6. Steps
 
