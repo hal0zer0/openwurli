@@ -2510,6 +2510,72 @@ the first run; local-docs/pickup-rev/velocity/contact_budget.json).
 
    Downstream library hosts that build against this checkout must be told while the branch is
    checked out.
+
+   **Step 4 in detail (2026-11-23, written for the implementer; nothing here is built yet).**
+   - **Data, all tracked:**
+     - `tools/data/hammer_instrument.json` (`tools/export_hammer_instrument.py`): the shipped
+       instrument per note and per grade, the velocity map, the felt constants and the integrator
+       settings. Rebuilding the step-3 strikes from it matches `shipped_velocity.json` exactly
+       (checked at nine notes across the speed ladder).
+     - The FE reed: `hammer_contact.reed_data(midi, t_tip_m, t_root_m)`, which gives frequencies
+       scaled to pitch, mass-normalised shapes, and the signed pickup coupling averaged over the
+       finger region.
+     - A new generator (in the style of `pickup_tables.rs`) emits `hammer_tables.rs`. Per note:
+       f1, the 7 FE ratios, φ_n at the 41 crown points (centred on the strike point, clipped to the
+       reed), φ̄_n at the pickup (signed), the crown's largest reach per mode, and the grade. Per
+       grade: z*, p, m_h. Shared: τ_d, ε, F_ref, the velocity map. No FE solve runs in Rust.
+   - **Integrator** (`hammer.rs`):
+     - The prototype's `strike_batch_w` at §5r's settings: 7 modes, 41 points, a step of 1/50 of
+       the rigid-target compression time capped at T1/500, and a 60 T1 window.
+     - Kick-drift-kick with the exact modal rotation, Stulov memory per crown point with the
+       first-order-hold weights, and the force clamped at ≥ 0.
+     - The same stop rule: the hammer moving away and below the reed's reach.
+     - Fixed arrays and no allocation. Skip the force evaluation while the hammer sits below the
+       reach bound.
+     - The hardness setter (`set_hammer_contact_scale`) becomes the felt-stiffness multiplier on
+       K, i.e. z* × scale^(−1/p). Keep its name (a downstream host calls it), and re-derive its
+       clamp for the felt: today's guards the dwell filter.
+   - **Voice:**
+     - Note-on maps velocity to speed (§5r), strikes, and starts `ModalReed` from the separation
+       state (amplitudes and phases, as `note_on_modal` does today).
+     - `Pickup::new_for_note` takes the mode-1 swing; the output gain is the anchor alone.
+     - The reed's motion during contact (§3, Output) was NOT in the ear-gate renders, which start
+       the free modes at separation from t = 0. Implement it as §3 says, and check the onset for
+       a step or click against the `--modal-spec` path.
+     - Detune: the prototype strikes at exact pitch. The exactness tests run without detune.
+   - **Retire** (per §1):
+     - the dwell filter, onset ramp and velocity curve;
+     - `BASE_MODE_AMPLITUDES`, `PROVISIONAL_FF_SWING_MM`;
+     - `eigenvalues` and the analytic shapes and coupling;
+     - the per-note part of `output_scale` and `pickup_rms_proxy_law`.
+     - Keep the `--modal-spec` bench path.
+     - The MLP was trained on the old excitation and stays off until step 6's retrain.
+   - **Decisions open at handoff, to be settled before step 5's checks (the code takes them as
+     data):**
+     1. The high-mode decay law (§5r, open item 2).
+     2. Per-note mode-amplitude scatter (`variation::mode_amplitude_offsets`): the ear-gate renders
+        had none.
+     3. Whether the contact-phase motion changes what was heard.
+     4. The soft treble (§5r, open item 1). This needs evidence, not code. It can change the treble
+        grade's data, never the integrator.
+   - **Tests that pin the physics:**
+     - Exactness: Rust against the Python integrator at the SAME settings
+       (`tools/contact_budget.py`, variant `m7_steps50`, which stores the raw state), to rounding:
+       relative 1e-6 on q, q̇, the contact count and the step count.
+     - Lossless felt (τ_d = 0) conserves energy. With loss, energy only falls.
+     - A single contact at every note and speed of the ladder.
+     - Monotonic in speed at MIDI 33–87, as measured. The five top notes that are not (88, 91, 93,
+       94, 96) are left unpinned, and the test says why.
+     - Out-of-range velocities clamp to the map's ends.
+   - **Real-time:**
+     - The worst strike is C7 at v_pp: 3020 steps at the port settings.
+     - Benchmark it, and a ten-note chord, in Rust before deciding between note-on integration and
+       spreading the contact over the first samples of the voice (the contact-phase buffer makes
+       the second natural).
+   - **Scope:**
+     - `cargo test -p openwurli-dsp` (and the bench's crate); never workspace-wide by reflex.
+     - Keep the stage-levels API and `WurliEngine::note_on`'s signature stable (a downstream host
+       uses both). Tell downstream hosts when the branch is checked out.
 5. Re-hold the level anchor. Run the registered checks. Independent review of the diff.
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.
