@@ -5,20 +5,22 @@
 //! 64-sample block (docs/research/hammer-contact-revision.md, §6 step 4, real time). The maintainer
 //! chose to cache the strikes (§5s, decision 2).
 //!
-//! The cache holds every key x MIDI 1.0 velocity at the default felt, for one sample rate. Per strike
-//! it stores the samples the voice would write during the contact and the free reed's state at the
-//! handover. It records them through the voice's own per-sample functions
-//! ([`crate::voice::contact_sample`], [`crate::voice::handover`]), so a cached strike plays
-//! bit-identical to a live one (tested). A note-on uses a cached strike only on an exact match of
+//! The cache holds every key x MIDI 1.0 velocity for one sample rate and one felt (the engine's
+//! hammer-contact scale). Per strike it stores the samples the voice would write during the contact
+//! and the free reed's state at the handover. It records them through the voice's own per-sample
+//! functions (`voice::contact_sample`, `voice::handover`), so a cached strike plays bit-identical
+//! to a live one (tested). A note-on uses a cached strike only on an exact match of
 //! sample rate, felt and velocity value; anything else (a high-resolution velocity, another felt)
 //! integrates live, as before.
 //!
 //! The engine owns the cache in a [`StrikeCacheSlot`]. A host fills it off the audio thread:
 //! [`StrikeCacheJob::spawn`] builds it on a background thread, and dropping the job cancels and joins
-//! that thread. Until the slot is filled, every strike integrates live.
+//! that thread. Until the slot is filled, every strike integrates live. Engines in one process
+//! share one cache per sample rate and felt
+//! ([`crate::engine::WurliEngine::use_shared_strike_cache`]).
 
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 use std::thread::JoinHandle;
 
 use crate::hammer::{Contact, FreeModes};
@@ -38,7 +40,7 @@ const JOB_THREAD_NAME: &str = "openwurli-strike-cache";
 /// The engine's strike cache, filled once from any thread and read lock-free on the audio thread.
 pub type StrikeCacheSlot = Arc<OnceLock<StrikeCache>>;
 
-/// Every key x MIDI 1.0 velocity strike at the default felt, for one sample rate.
+/// Every key x MIDI 1.0 velocity strike, for one sample rate and one felt.
 pub struct StrikeCache {
     sample_rate: f64,
     contact_scale: f64,
@@ -56,10 +58,12 @@ pub struct StrikeCache {
 }
 
 impl StrikeCache {
-    /// Build the whole cache on this thread (about 1.3 s of one core at 44.1 kHz).
-    pub fn build(sample_rate: f64) -> Self {
+    /// Build the whole cache on this thread (about 1.3 s of one core at 44.1 kHz), for the felt
+    /// `contact_scale` (the engine's hammer-contact scale, after its clamp).
+    pub fn build(sample_rate: f64, contact_scale: f64) -> Self {
         Self::build_keys(
             sample_rate,
+            contact_scale,
             tables::MIDI_LO..=tables::MIDI_HI,
             &AtomicBool::new(false),
         )
@@ -67,17 +71,26 @@ impl StrikeCache {
     }
 
     /// Build the whole cache, checking `cancel` before each strike; `None` if it was cancelled.
-    pub fn build_cancellable(sample_rate: f64, cancel: &AtomicBool) -> Option<Self> {
-        Self::build_keys(sample_rate, tables::MIDI_LO..=tables::MIDI_HI, cancel)
+    pub fn build_cancellable(
+        sample_rate: f64,
+        contact_scale: f64,
+        cancel: &AtomicBool,
+    ) -> Option<Self> {
+        Self::build_keys(
+            sample_rate,
+            contact_scale,
+            tables::MIDI_LO..=tables::MIDI_HI,
+            cancel,
+        )
     }
 
     /// Build the strikes of `keys` only (the others always miss); `None` if cancelled.
     pub(crate) fn build_keys(
         sample_rate: f64,
+        contact_scale: f64,
         keys: impl IntoIterator<Item = u8>,
         cancel: &AtomicBool,
     ) -> Option<Self> {
-        let contact_scale = tables::CalibrationConfig::default().hammer_contact_scale;
         let velocities: [f64; MIDI_VELOCITIES] =
             std::array::from_fn(|i| f64::from((i + 1) as f32 / MIDI_VELOCITY_FULL_SCALE));
         let mut built = [false; KEYS];
@@ -128,8 +141,8 @@ impl StrikeCache {
         })
     }
 
-    /// The cached strike for a note-on, if this exact strike is cached: same sample rate, the
-    /// default felt, and a velocity value a MIDI 1.0 host delivers.
+    /// The cached strike for a note-on, if this exact strike is cached: same sample rate, same
+    /// felt, and a velocity value a MIDI 1.0 host delivers.
     pub(crate) fn index(
         &self,
         midi: u8,
@@ -137,8 +150,7 @@ impl StrikeCache {
         contact_scale: f64,
         sample_rate: f64,
     ) -> Option<usize> {
-        if sample_rate != self.sample_rate
-            || contact_scale != self.contact_scale
+        if !self.matches(sample_rate, contact_scale)
             || !(tables::MIDI_LO..=tables::MIDI_HI).contains(&midi)
         {
             return None;
@@ -162,9 +174,19 @@ impl StrikeCache {
         &self.free[i]
     }
 
+    /// Whether the strikes were recorded at this sample rate and felt.
+    pub(crate) fn matches(&self, sample_rate: f64, contact_scale: f64) -> bool {
+        sample_rate == self.sample_rate && contact_scale == self.contact_scale
+    }
+
     /// The sample rate the strikes were recorded at.
     pub fn sample_rate(&self) -> f64 {
         self.sample_rate
+    }
+
+    /// The felt (hammer-contact scale) the strikes were recorded at.
+    pub fn contact_scale(&self) -> f64 {
+        self.contact_scale
     }
 
     /// Heap memory held, bytes.
@@ -183,9 +205,9 @@ pub struct StrikeCacheJob {
 }
 
 impl StrikeCacheJob {
-    /// Start building `slot`'s cache at `sample_rate` on a new thread. `None` if the slot is already
-    /// filled or the thread cannot start (strikes then integrate live).
-    pub fn spawn(slot: StrikeCacheSlot, sample_rate: f64) -> Option<Self> {
+    /// Start building `slot`'s cache at `sample_rate` and the felt `contact_scale` on a new thread.
+    /// `None` if the slot is already filled or the thread cannot start (strikes then integrate live).
+    pub fn spawn(slot: StrikeCacheSlot, sample_rate: f64, contact_scale: f64) -> Option<Self> {
         if slot.get().is_some() {
             return None;
         }
@@ -194,7 +216,9 @@ impl StrikeCacheJob {
         let handle = std::thread::Builder::new()
             .name(JOB_THREAD_NAME.into())
             .spawn(move || {
-                if let Some(cache) = StrikeCache::build_cancellable(sample_rate, &flag) {
+                if let Some(cache) =
+                    StrikeCache::build_cancellable(sample_rate, contact_scale, &flag)
+                {
                     // Another builder may have filled the slot first; either cache is the same.
                     let _ = slot.set(cache);
                 }
@@ -221,10 +245,54 @@ impl Drop for StrikeCacheJob {
     }
 }
 
+/// One process-wide cache for a sample rate and felt. Weak references: the cache is freed when the
+/// last engine holding it lets go, and its build stops when nothing waits on it any more.
+struct SharedStrikeCache {
+    sample_rate: f64,
+    contact_scale: f64,
+    slot: Weak<OnceLock<StrikeCache>>,
+    job: Weak<StrikeCacheJob>,
+}
+
+/// The process's shared caches (13-15 MB each at 44.1-48 kHz, more at higher rates).
+static SHARED_STRIKE_CACHES: Mutex<Vec<SharedStrikeCache>> = Mutex::new(Vec::new());
+
+/// The shared cache slot for this sample rate and felt, and the build filling it if it is not full
+/// yet (started here only if no build for it is running). Never on the audio thread.
+pub(crate) fn shared(
+    sample_rate: f64,
+    contact_scale: f64,
+) -> (StrikeCacheSlot, Option<Arc<StrikeCacheJob>>) {
+    let mut caches = SHARED_STRIKE_CACHES
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner);
+    caches.retain(|c| c.slot.strong_count() > 0);
+    let is_key =
+        |c: &SharedStrikeCache| c.sample_rate == sample_rate && c.contact_scale == contact_scale;
+    let shared = caches.iter().find(|c| is_key(c));
+    let slot = shared.and_then(|c| c.slot.upgrade()).unwrap_or_default();
+    if slot.get().is_some() {
+        return (slot, None);
+    }
+    if let Some(job) = shared.and_then(|c| c.job.upgrade()) {
+        return (slot, Some(job));
+    }
+    let job = StrikeCacheJob::spawn(StrikeCacheSlot::clone(&slot), sample_rate, contact_scale)
+        .map(Arc::new);
+    caches.retain(|c| !is_key(c));
+    caches.push(SharedStrikeCache {
+        sample_rate,
+        contact_scale,
+        slot: Arc::downgrade(&slot),
+        job: job.as_ref().map_or_else(Weak::new, Arc::downgrade),
+    });
+    (slot, job)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::WurliEngine;
+    use crate::engine::{HAMMER_CONTACT_SCALE_RANGE, WurliEngine};
     use crate::voice::Voice;
 
     /// Keys spanning the grades and both section edges, including the costliest top keys.
@@ -238,10 +306,19 @@ mod tests {
     const SR_44K: f64 = 44_100.0;
     const SR_96K: f64 = 96_000.0;
 
-    fn filled(sample_rate: f64, keys: &[u8]) -> StrikeCacheSlot {
+    /// The shipped felt.
+    fn stock() -> f64 {
+        tables::CalibrationConfig::default().hammer_contact_scale
+    }
+
+    fn filled(sample_rate: f64, contact_scale: f64, keys: &[u8]) -> StrikeCacheSlot {
         let slot = StrikeCacheSlot::default();
-        let cache =
-            StrikeCache::build_keys(sample_rate, keys.iter().copied(), &AtomicBool::new(false));
+        let cache = StrikeCache::build_keys(
+            sample_rate,
+            contact_scale,
+            keys.iter().copied(),
+            &AtomicBool::new(false),
+        );
         assert!(slot.set(cache.unwrap()).is_ok());
         slot
     }
@@ -256,14 +333,25 @@ mod tests {
 
     #[test]
     fn cached_strikes_play_bit_identical_to_live() {
-        let cfg = tables::CalibrationConfig::default();
-        for sr in [SR_44K, SR_96K] {
-            let slot = filled(sr, &KEYS_SAMPLED);
+        // The stock felt at both rates, and the felt knob's two ends.
+        let (hardest, softest) = HAMMER_CONTACT_SCALE_RANGE;
+        let cases = [
+            (SR_44K, stock()),
+            (SR_96K, stock()),
+            (SR_44K, hardest),
+            (SR_44K, softest),
+        ];
+        for (sr, scale) in cases {
+            let cfg = tables::CalibrationConfig {
+                hammer_contact_scale: scale,
+                ..Default::default()
+            };
+            let slot = filled(sr, scale, &KEYS_SAMPLED);
             let cache = slot.get().unwrap();
             for &midi in &KEYS_SAMPLED {
                 for &k in &VELOCITIES_SAMPLED {
                     let v = cache.velocities[k - 1];
-                    let i = cache.index(midi, v, cfg.hammer_contact_scale, sr).unwrap();
+                    let i = cache.index(midi, v, scale, sr).unwrap();
                     let n = cache.contact_samples(i).len() + AFTER_HANDOVER;
                     let mut live = Voice::note_on_with_config(midi, v, sr, false, &cfg);
                     let mut cached = Voice::note_on_with_config(midi, v, sr, false, &cfg);
@@ -272,7 +360,7 @@ mod tests {
                     assert_eq!(
                         render(&mut live, n),
                         render(&mut cached, n),
-                        "MIDI {midi} velocity {k} at {sr} Hz"
+                        "MIDI {midi} velocity {k} at {sr} Hz, felt {scale}"
                     );
                     assert!(!cached.is_strike_cached(), "handed over to the free reed");
                 }
@@ -287,7 +375,8 @@ mod tests {
         let keys = [33u8, 60, 84, 90, 93, 94, 96];
         let mut plain = WurliEngine::new(SR_44K);
         let mut cached = WurliEngine::new(SR_44K);
-        let cache = StrikeCache::build_keys(SR_44K, keys, &AtomicBool::new(false)).unwrap();
+        let cache =
+            StrikeCache::build_keys(SR_44K, stock(), keys, &AtomicBool::new(false)).unwrap();
         assert!(cached.strike_cache_slot().set(cache).is_ok());
         let v = |k: u8| f32::from(k) / MIDI_VELOCITY_FULL_SCALE;
         let events: [(usize, u8, f32); 12] = [
@@ -338,9 +427,9 @@ mod tests {
 
     #[test]
     fn lookups_miss_unless_the_strike_is_exactly_cached() {
-        let slot = filled(SR_44K, &[60]);
+        let slot = filled(SR_44K, stock(), &[60]);
         let cache = slot.get().unwrap();
-        let scale = tables::CalibrationConfig::default().hammer_contact_scale;
+        let scale = stock();
         let on_grid = cache.velocities[99];
         assert!(cache.index(60, on_grid, scale, SR_44K).is_some());
         assert!(
@@ -369,7 +458,7 @@ mod tests {
     #[test]
     fn a_weighted_strike_integrates_live() {
         let cfg = tables::CalibrationConfig::default();
-        let slot = filled(SR_44K, &[60]);
+        let slot = filled(SR_44K, stock(), &[60]);
         let cache = slot.get().unwrap();
         let v = cache.velocities[99];
         let i = cache
@@ -388,15 +477,72 @@ mod tests {
 
     #[test]
     fn a_cancelled_build_stops() {
-        assert!(StrikeCache::build_cancellable(SR_44K, &AtomicBool::new(true)).is_none());
+        assert!(StrikeCache::build_cancellable(SR_44K, stock(), &AtomicBool::new(true)).is_none());
         let slot = StrikeCacheSlot::default();
-        let job = StrikeCacheJob::spawn(StrikeCacheSlot::clone(&slot), SR_44K);
+        let job = StrikeCacheJob::spawn(StrikeCacheSlot::clone(&slot), SR_44K, stock());
         drop(job); // cancels and joins
         assert!(slot.get().is_none_or(|c| c.sample_rate() == SR_44K));
-        let full = filled(SR_44K, &[60]);
+        let full = filled(SR_44K, stock(), &[60]);
         assert!(
-            StrikeCacheJob::spawn(full, SR_44K).is_none(),
+            StrikeCacheJob::spawn(full, SR_44K, stock()).is_none(),
             "already filled"
+        );
+    }
+
+    #[test]
+    fn engines_share_one_cache_and_one_build_per_rate_and_felt() {
+        // Rates no other test uses, so the process-wide registry holds only these entries.
+        const RATE_A: f64 = 44_101.0;
+        const RATE_B: f64 = 48_001.0;
+        let felt = HAMMER_CONTACT_SCALE_RANGE.0;
+        let (a, job_a) = shared(RATE_A, stock());
+        let (b, job_b) = shared(RATE_A, stock());
+        assert!(Arc::ptr_eq(&a, &b), "one slot per rate and felt");
+        let (job_a, job_b) = (
+            job_a.expect("a build started"),
+            job_b.expect("the same build"),
+        );
+        assert!(
+            Arc::ptr_eq(&job_a, &job_b),
+            "the second engine waits on the first's build"
+        );
+        let (c, _job_c) = shared(RATE_B, stock());
+        assert!(!Arc::ptr_eq(&a, &c), "another rate, another cache");
+        let (d, _job_d) = shared(RATE_A, felt);
+        assert!(!Arc::ptr_eq(&a, &d), "another felt, another cache");
+        // Dropping every holder cancels the build; the registry forgets the slot with its last user.
+        drop((job_a, job_b, a, b));
+        let (fresh, _job) = shared(RATE_A, stock());
+        assert!(
+            fresh
+                .get()
+                .is_none_or(|cache| cache.matches(RATE_A, stock()))
+        );
+    }
+
+    #[test]
+    fn an_engine_follows_its_felt_to_the_shared_cache() {
+        // A rate no other test uses.
+        const RATE: f64 = 44_103.0;
+        let felt = HAMMER_CONTACT_SCALE_RANGE.1;
+        let mut one = WurliEngine::new(RATE);
+        let mut two = WurliEngine::new(RATE);
+        let _job_one = one.use_shared_strike_cache();
+        let _job_two = two.use_shared_strike_cache();
+        assert!(Arc::ptr_eq(
+            &one.strike_cache_slot(),
+            &two.strike_cache_slot()
+        ));
+        two.set_hammer_contact_scale(felt);
+        let _job_felt = two.use_shared_strike_cache();
+        assert!(!Arc::ptr_eq(
+            &one.strike_cache_slot(),
+            &two.strike_cache_slot()
+        ));
+        let (slot, _) = shared(RATE, felt);
+        assert!(
+            Arc::ptr_eq(&slot, &two.strike_cache_slot()),
+            "the felt's own cache"
         );
     }
 
@@ -408,7 +554,7 @@ mod tests {
         let cfg = tables::CalibrationConfig::default();
         for sr in [SR_44K, 48_000.0] {
             let t0 = std::time::Instant::now();
-            let cache = StrikeCache::build(sr);
+            let cache = StrikeCache::build(sr, cfg.hammer_contact_scale);
             let built_s = t0.elapsed().as_secs_f64();
             let slot = StrikeCacheSlot::new(OnceLock::from(cache));
             let cache = slot.get().unwrap();

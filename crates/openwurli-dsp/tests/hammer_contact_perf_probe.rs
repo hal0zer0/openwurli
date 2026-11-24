@@ -118,7 +118,10 @@ fn engine_chord_block_probe() {
     // The strike cache (hammer-contact plan §5s, decision 2), built once and shared by every engine.
     let cache = StrikeCacheSlot::default();
     let t0 = Instant::now();
-    let _ = cache.set(StrikeCache::build(SAMPLE_RATE));
+    let _ = cache.set(StrikeCache::build(
+        SAMPLE_RATE,
+        openwurli_dsp::tables::CalibrationConfig::default().hammer_contact_scale,
+    ));
     println!("strike cache built in {:.2} s", t0.elapsed().as_secs_f64());
     for (path, slot) in [("live", None), ("cached", Some(&cache))] {
         for &block in &BLOCKS {

@@ -56,10 +56,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rate). Cached strikes play bit-identical to live ones,
   and the worst block after a ten-key chord falls to about 6 % of a
   64-sample block. Until the cache is ready, and for high-resolution
-  velocities or another felt setting, strikes integrate live as before.
-  Library hosts opt in with `WurliEngine::spawn_strike_cache_build` (or
-  `build_strike_cache`); `set_strike_cache_slot` shares one cache between
-  engines.
+  velocities, strikes integrate live as before. Library hosts opt in with
+  `WurliEngine::use_shared_strike_cache`: every engine in the process at
+  the same sample rate and felt setting shares one cache. A cache holds one
+  felt setting, so a host that changes it calls this again (off the audio
+  thread) to get that setting's cache; strikes integrate live meanwhile.
+  `spawn_strike_cache_build` and `build_strike_cache` build an unshared
+  cache instead.
 - **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
   `render_with_key`). A read-only, tremolo-free copy of the output, for hosts
   that build dynamics around the instrument (a compressor's detector, a

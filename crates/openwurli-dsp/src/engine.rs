@@ -17,10 +17,11 @@ use crate::oversampler::Oversampler;
 use crate::power_amp::PowerAmp;
 use crate::preamp::{self, PreampModel};
 use crate::speaker::Speaker;
-use crate::strike_cache::{StrikeCache, StrikeCacheJob, StrikeCacheSlot};
+use crate::strike_cache::{self, StrikeCache, StrikeCacheJob, StrikeCacheSlot};
 use crate::tables;
 use crate::tremolo::{self, Tremolo};
 use crate::voice::Voice;
+use std::sync::{Arc, OnceLock};
 
 const MAX_VOICES: usize = 64;
 const MAX_BLOCK_SIZE: usize = 8192;
@@ -287,8 +288,9 @@ pub struct WurliEngine {
     /// Per-voice calibration handed to each note-on. Only the hammer-contact and damper
     /// multipliers are host-settable; the rest stays at the shipping defaults.
     voicing: tables::CalibrationConfig,
-    /// Precomputed strikes at this sample rate, once a host has filled the slot
-    /// ([`WurliEngine::spawn_strike_cache_build`]); empty, every strike integrates live.
+    /// Precomputed strikes at this sample rate and felt, once a host has filled the slot
+    /// ([`WurliEngine::use_shared_strike_cache`]); empty or for another felt, every strike
+    /// integrates live.
     strike_cache: StrikeCacheSlot,
 
     // Smoothed audio-rate params (target set by host, ramped per sample)
@@ -450,15 +452,15 @@ impl WurliEngine {
     }
 
     /// The slot the engine reads precomputed strikes from (see [`crate::strike_cache`]). A host may
-    /// fill it from any thread with a [`StrikeCache`] built at [`WurliEngine::sample_rate`]; a
-    /// sample-rate change replaces it with an empty one.
+    /// fill it from any thread with a [`StrikeCache`] built at [`WurliEngine::sample_rate`] and the
+    /// engine's felt; a sample-rate change replaces it with an empty one.
     pub fn strike_cache_slot(&self) -> StrikeCacheSlot {
         StrikeCacheSlot::clone(&self.strike_cache)
     }
 
-    /// Read strikes from `slot` instead: one cache shared by several engines at the same sample rate.
-    /// A slot built at another rate never matches, so strikes then integrate live. Not on the audio
-    /// thread: the engine's previous slot may be freed here.
+    /// Read strikes from `slot` instead: one cache shared by several engines at the same sample rate
+    /// and felt. A slot built at another rate or felt never matches, so strikes then integrate live.
+    /// Not on the audio thread: the engine's previous slot may be freed here.
     pub fn set_strike_cache_slot(&mut self, slot: StrikeCacheSlot) {
         for voice_slot in &mut self.voices {
             for voice in [voice_slot.voice.as_mut(), voice_slot.steal_voice.as_mut()]
@@ -471,18 +473,53 @@ impl WurliEngine {
         self.strike_cache = slot;
     }
 
-    /// Build the strike cache now, on this thread (about 1.3 s of one core at 44.1 kHz; never on
-    /// the audio thread). Does nothing if it is already built.
-    pub fn build_strike_cache(&self) {
-        let sr = self.sample_rate;
-        self.strike_cache.get_or_init(|| StrikeCache::build(sr));
+    /// Read strikes from the process's shared cache for this engine's sample rate and felt, and
+    /// start its build if no other engine has (strikes integrate live, with the same result, until
+    /// it is done). Every engine at the same rate and felt shares one cache, which is freed with the
+    /// last of them. Keep the returned job while the engine runs: dropping the last holder cancels
+    /// the build and joins its thread. `None` if the cache is already built (or no thread could
+    /// start). Call it after [`WurliEngine::set_sample_rate`] and after a
+    /// [`WurliEngine::set_hammer_contact_scale`] change; never on the audio thread, since it may
+    /// start a thread, free a cache and join a cancelled build.
+    pub fn use_shared_strike_cache(&mut self) -> Option<Arc<StrikeCacheJob>> {
+        let (slot, job) = strike_cache::shared(self.sample_rate, self.voicing.hammer_contact_scale);
+        if !Arc::ptr_eq(&slot, &self.strike_cache) {
+            self.set_strike_cache_slot(slot);
+        }
+        job
     }
 
-    /// Build the strike cache on a background thread. Until it is done, strikes integrate live,
-    /// with the same result. Keep the job while the engine runs: dropping it cancels the build and
-    /// joins the thread. `None` if the cache is already built (or no thread could start).
-    pub fn spawn_strike_cache_build(&self) -> Option<StrikeCacheJob> {
-        StrikeCacheJob::spawn(self.strike_cache_slot(), self.sample_rate)
+    /// Whether the engine's cache holds this sample rate's and felt's strikes.
+    fn strike_cache_is_current(&self) -> bool {
+        self.strike_cache
+            .get()
+            .is_some_and(|cache| cache.matches(self.sample_rate, self.voicing.hammer_contact_scale))
+    }
+
+    /// Build an unshared strike cache for this sample rate and felt now, on this thread (about
+    /// 1.3 s of one core at 44.1 kHz; never on the audio thread). Does nothing if the engine's
+    /// cache is already current.
+    pub fn build_strike_cache(&mut self) {
+        if !self.strike_cache_is_current() {
+            let cache = StrikeCache::build(self.sample_rate, self.voicing.hammer_contact_scale);
+            self.set_strike_cache_slot(StrikeCacheSlot::new(OnceLock::from(cache)));
+        }
+    }
+
+    /// Build an unshared strike cache for this sample rate and felt on a background thread, into a
+    /// fresh slot. Until it is done, strikes integrate live, with the same result. Keep the job
+    /// while the engine runs: dropping it cancels the build and joins the thread. `None` if the
+    /// engine's cache is already current (or no thread could start). Never on the audio thread.
+    pub fn spawn_strike_cache_build(&mut self) -> Option<StrikeCacheJob> {
+        if self.strike_cache_is_current() {
+            return None;
+        }
+        self.set_strike_cache_slot(StrikeCacheSlot::default());
+        StrikeCacheJob::spawn(
+            self.strike_cache_slot(),
+            self.sample_rate,
+            self.voicing.hammer_contact_scale,
+        )
     }
 
     /// The host sample rate the engine runs at.
@@ -740,7 +777,9 @@ impl WurliEngine {
     /// (experimental; 1.0 = the shipped felt, clamped to [`HAMMER_CONTACT_SCALE_RANGE`]).
     /// Below 1.0 is a harder felt: a shorter contact, so the upper modes are excited more strongly.
     /// Above 1.0 is a softer felt. The felt's stiffness scales by `scale^-(p+1)` and the strike is
-    /// integrated with it (`hammer::Contact`). Latched at note-on.
+    /// integrated with it (`hammer::Contact`). Latched at note-on. A strike cache holds one felt:
+    /// after a change, strikes integrate live until the host calls
+    /// [`WurliEngine::use_shared_strike_cache`] again (off the audio thread).
     pub fn set_hammer_contact_scale(&mut self, scale: f64) {
         if scale.is_nan() {
             return; // no meaning to latch: keep the current felt

@@ -3473,7 +3473,7 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - the lookup misses and the weighted-mode fallback.
      - **Cost:** 1.4-1.5 s of one core to build. 13.4 MB at 44.1 kHz and 14.5 MB at 48 kHz (1.55 M
        contact samples; the longest contact is 553 samples).
-     - **A cached strike is used only on an exact match:** the sample rate, the default felt, and a
+     - **A cached strike is used only on an exact match:** the sample rate, the cache's felt, and a
        velocity value a MIDI 1.0 host delivers (k / 127 in f32, as the plugin framework gives it).
        High-resolution velocities and another felt integrate live, as before.
      - **Engine API:** `spawn_strike_cache_build` (a background thread; dropping the job cancels and
@@ -3485,6 +3485,14 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        wait on it. The cache is freed with the last instance at its rate, and a build stops when
        no instance waits on it. A cancelled build stops within one strike. Until the build is
        done, strikes integrate live, with the same result.
+     - **Later, at a downstream library host's request:** the registry moved from the plugin into
+       the DSP crate (`WurliEngine::use_shared_strike_cache`), since a host that embeds the engine
+       cannot link the plugin crate, and it is keyed by sample rate and felt. That host exposes
+       the felt knob, which the plugin does not; a cache built at one felt never serves another,
+       so a host that moves the knob calls it again for that felt's cache (off the audio thread).
+       Strikes integrate live until that build is done, so a top-key cluster played while the
+       felt is being moved costs what it did before the cache. Bit-identity is tested at the
+       knob's two ends as well as the stock felt.
      - **Worst engine block after a ten-note chord** (`engine_chord_block_probe`, 44.1 kHz; the
        development machine was running field solves at the time, so the live figures read high):
        | Chord | Live, 64-sample block | Cached, 64-sample block | Cached, 256-sample block |
