@@ -32,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The plugin does not use it.
 
 ### Fixed
+- **Notes outside the 200A's 64 keys are ignored.** The engine used to fold any
+  note below A1 or above C7 (MIDI 33-96) onto the end key: on a 73- or 88-key
+  controller, E1 replayed A1, and letting go of E1 could silence an A1 still
+  held. The 200A has no reeds there, so those notes now make no sound, and
+  their note-offs and chokes no longer touch the end keys. Notes inside the
+  range are unchanged.
 - **Speaker Character now always lands on the value you set.** The speaker
   skipped changes smaller than 0.002 along the 5 ms parameter ramp, so a move
   could stop short of its target: 34 of 198 test moves to 0 or 1 did at

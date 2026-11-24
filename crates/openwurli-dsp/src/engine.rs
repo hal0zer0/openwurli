@@ -443,8 +443,13 @@ impl WurliEngine {
 
     // ── MIDI ────────────────────────────────────────────────────────────
 
+    /// Strike `note`. Notes outside the 200A's 64 keys (MIDI_LO..=MIDI_HI, A1-C7) are ignored, as the
+    /// instrument has no reed for them: folding them onto the end keys played wrong notes, and a later
+    /// note-off could damp an end key still held.
     pub fn note_on(&mut self, note: u8, velocity: f32) {
-        let note = note.clamp(tables::MIDI_LO, tables::MIDI_HI);
+        if !(tables::MIDI_LO..=tables::MIDI_HI).contains(&note) {
+            return;
+        }
 
         // Re-strike of a sustained note: damp the old vibration before
         // the new attack (real 200A has one reed per pitch).
@@ -481,8 +486,11 @@ impl WurliEngine {
         slot.age = self.age_counter;
     }
 
+    /// Release `note`. Out-of-range notes are ignored, like `note_on`.
     pub fn note_off(&mut self, note: u8) {
-        let note = note.clamp(tables::MIDI_LO, tables::MIDI_HI);
+        if !(tables::MIDI_LO..=tables::MIDI_HI).contains(&note) {
+            return;
+        }
         let oldest_idx = self
             .voices
             .iter()
@@ -508,8 +516,7 @@ impl WurliEngine {
     /// Pedal-Sustained voices are left to the pedal.
     ///
     /// `note_off` alone cannot do this: it releases only the oldest Held voice
-    /// of a note, and a key can hold several (re-strikes without a note-off,
-    /// and out-of-range notes clamped onto the keyboard's end keys).
+    /// of a note, and a key can hold several (re-strikes without a note-off).
     pub fn release_all_keys(&mut self) {
         let sustain = self.sustain_held;
         for slot in &mut self.voices {
@@ -547,9 +554,11 @@ impl WurliEngine {
 
     /// Stop every voice on `note` now (a CLAP note choke): each one fades out
     /// over 5 ms instead of ringing through its damper release, whatever its
-    /// state. Out-of-range notes clamp onto the keyboard like note_on/note_off.
+    /// state. Out-of-range notes are ignored, like note_on/note_off.
     pub fn choke(&mut self, note: u8) {
-        let note = note.clamp(tables::MIDI_LO, tables::MIDI_HI);
+        if !(tables::MIDI_LO..=tables::MIDI_HI).contains(&note) {
+            return;
+        }
         let fade = self.quick_fade_samples();
         for slot in &mut self.voices {
             if slot.state != VoiceState::Free && slot.midi_note == note {
@@ -1157,9 +1166,10 @@ mod tests {
 
     #[test]
     fn test_polyphony_up_to_max_voices() {
+        // MAX_VOICES is the keyboard's 64 keys: every key down at once.
         let mut e = engine();
         for n in 0..MAX_VOICES {
-            e.note_on((36 + n) as u8, 0.8);
+            e.note_on(tables::MIDI_LO + n as u8, 0.8);
         }
         assert_eq!(e.held_voice_count(), MAX_VOICES);
     }
@@ -1168,9 +1178,9 @@ mod tests {
     fn test_voice_stealing_when_full() {
         let mut e = engine();
         for n in 0..MAX_VOICES {
-            e.note_on((36 + n) as u8, 0.8);
+            e.note_on(tables::MIDI_LO + n as u8, 0.8);
         }
-        e.note_on(96, 0.8);
+        e.note_on(96, 0.8); // a re-strike of a held key, with every slot taken
         assert_eq!(e.held_voice_count(), MAX_VOICES);
         assert!(e.has_steal_voice_for(96));
     }
@@ -1534,18 +1544,31 @@ mod tests {
         );
     }
 
-    // ── Note clamping ───────────────────────────────────────────────────
+    // ── Keyboard range ──────────────────────────────────────────────────
 
     #[test]
-    fn test_note_clamps_to_valid_range() {
+    fn test_out_of_range_notes_are_ignored() {
         let mut e = engine();
-        e.note_on(0, 0.8); // below MIDI_LO
-        e.note_on(127, 0.8); // above MIDI_HI
-        assert_eq!(
-            e.held_voice_count(),
-            2,
-            "both notes clamped, both allocated"
-        );
+        for n in [0u8, 21, tables::MIDI_LO - 1, tables::MIDI_HI + 1, 108, 127] {
+            e.note_on(n, 0.8);
+        }
+        assert_eq!(e.active_voice_count(), 0, "no reed below A1 or above C7");
+        // The end keys themselves still play.
+        e.note_on(tables::MIDI_LO, 0.8);
+        e.note_on(tables::MIDI_HI, 0.8);
+        assert_eq!(e.held_voice_count(), 2);
+    }
+
+    #[test]
+    fn test_out_of_range_note_off_leaves_the_end_key_held() {
+        // On a larger keyboard E1 (MIDI 28) used to fold onto A1, so releasing E1
+        // could damp an A1 the player was still holding.
+        let mut e = engine();
+        e.note_on(tables::MIDI_LO, 0.8);
+        e.note_on(28, 0.8);
+        e.note_off(28);
+        e.choke(28);
+        assert_eq!(e.held_voice_count(), 1, "A1 must keep sounding");
     }
 
     // ── Sustain pedal ───────────────────────────────────────────────────
@@ -1599,17 +1622,17 @@ mod tests {
         let mut e = engine();
         e.set_sustain(true);
         for n in 0..(MAX_VOICES / 2) {
-            e.note_on((36 + n) as u8, 0.8);
-            e.note_off((36 + n) as u8); // → Sustained
+            e.note_on(tables::MIDI_LO + n as u8, 0.8);
+            e.note_off(tables::MIDI_LO + n as u8); // → Sustained
         }
         for n in (MAX_VOICES / 2)..MAX_VOICES {
-            e.note_on((36 + n) as u8, 0.8); // → Held
+            e.note_on(tables::MIDI_LO + n as u8, 0.8); // → Held
         }
         let sustained_before = e.sustained_voice_count();
         let held_before = e.held_voice_count();
         assert_eq!(sustained_before + held_before, MAX_VOICES);
 
-        e.note_on(127, 0.8); // forces a steal
+        e.note_on(tables::MIDI_HI, 0.8); // re-strikes a held key: forces a steal
         // The new voice replaces a Sustained slot; held count unchanged.
         assert_eq!(e.held_voice_count(), held_before + 1);
         assert_eq!(e.sustained_voice_count(), sustained_before - 1);
@@ -1703,12 +1726,12 @@ mod tests {
     }
 
     #[test]
-    fn test_all_notes_off_releases_clamped_stack() {
-        // Out-of-range notes clamp onto the end keys, so several Held voices
-        // share one note; note_off would release only the oldest of them.
+    fn test_all_notes_off_releases_restruck_stack() {
+        // Re-strikes without a note-off leave several Held voices on one key;
+        // note_off would release only the oldest of them.
         let mut e = engine();
-        for n in [21u8, 24, 28, 30] {
-            e.note_on(n, 0.8); // all clamp onto MIDI_LO
+        for _ in 0..4 {
+            e.note_on(tables::MIDI_LO, 0.8);
         }
         assert_eq!(e.held_voice_count(), 4);
         e.all_notes_off();

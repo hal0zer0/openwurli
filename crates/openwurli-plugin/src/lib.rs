@@ -66,9 +66,9 @@ impl OpenWurli {
     fn handle_event(&mut self, event: &NoteEvent<()>) {
         match event {
             // CLAP's wildcard key -1 ("every key") reaches us as 255: the
-            // framework casts the i16 key to u8. Left alone, the engine would
-            // clamp it onto the top key, so a wildcard note-on would play C7
-            // and a wildcard note-off would release only one C7.
+            // framework casts the i16 key to u8. The engine ignores keys outside
+            // the 64 it has, so a wildcard note-off would release nothing; it
+            // must lift every key instead (and a wildcard choke silences all).
             NoteEvent::NoteOn { note, .. } if *note > 127 => {}
             NoteEvent::NoteOff { note, .. } if *note > 127 => {
                 self.engine.release_all_keys();
@@ -299,7 +299,7 @@ mod tests {
 
     #[test]
     fn test_clap_wildcard_note_on_is_ignored() {
-        // CLAP key -1 arrives as 255; it must not play the clamped top key.
+        // CLAP key -1 arrives as 255; it must not play anything.
         let mut plugin = OpenWurli::default();
         plugin.handle_event(&note_on(255));
         assert_eq!(plugin.engine.active_voice_count(), 0);
