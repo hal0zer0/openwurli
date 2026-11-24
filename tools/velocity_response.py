@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Velocity response of a finished step-3 instrument (hammer-contact plan §6 step 3): every note struck at a
+ladder of hammer speeds, its modal state at separation saved, and its output level measured through the
+full chain without per-note levelling (`render --modal-spec --anchor-only`, the balance that ships).
+
+What it reports, per note and speed: pickup swing, contact time and count, mode-2 re mode 1 at the pickup,
+and the Sensor Array's attack RMS over the first 250 ms. From those: each note's level against its own ff
+level (its dynamic range), and the keyboard's balance against C4 at the same speed.
+
+The saved modal states (per-mode amplitude and phase at separation, swing) are the reference the Rust port
+of the contact integrator is tested against.
+
+Usage:
+    python tools/velocity_response.py CANDIDATE.json OUT.json [--bench BENCH] [--analyze ANALYZE]
+        [--speeds 0.25 0.35 ...] [--notes 33 ... 96]
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hammer_contact import modal_spec_text, strike_batch_w  # noqa: E402
+from hammer_step3 import note_variants, reed  # noqa: E402
+
+# Hammer-speed ladder (m/s), log-spaced: from the let-off floor (the hammer must fly the 1/8" let-off against
+# gravity, ~0.25 m/s; plan §5l) through the ff convention (2.9 m/s) to the instrument's fastest key (v_max).
+LADDER_MS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.9)
+RENDER_VELOCITY = 127      # with --anchor-only the output gain is the level anchor for every note and velocity
+RENDER_S = 1.0             # render length; the level window is the attack
+ATTACK_WINDOW_MS = 250     # attack RMS window, as for the ear-gate measurements
+C4 = 60
+
+
+def load_candidate(path):
+    d = json.load(open(path))
+    entry = next(iter(d.values()))
+    c = entry["candidate"]
+    return {k: (np.asarray(v) if k in ("z_star", "p", "m_h") else v) for k, v in c.items()}
+
+
+def one(a):
+    return np.array([float(a)])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("candidate"), ap.add_argument("out")
+    ap.add_argument("--bench", default="target/release/preamp-bench")
+    ap.add_argument("--analyze", default="")
+    ap.add_argument("--speeds", type=float, nargs="+", default=None)
+    ap.add_argument("--notes", type=int, nargs="+", default=list(range(33, 97)))
+    a = ap.parse_args()
+    cand = load_candidate(a.candidate)
+    speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), 3)})
+    rows = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for midi in a.notes:
+            e = cand["notes"][str(midi)]
+            rd = reed(midi, *[v for v in note_variants(midi) if v[0] == e["variant"]][0][1:])
+            g = e["grade"]
+            out = []
+            for v in speeds:
+                r = strike_batch_w(rd, one(cand["m_h"][g]), one(v), one(cand["z_star"][g]), one(cand["p"][g]),
+                                   one(e["d_s_mm"][0]), tau_d=one(cand["tau_d"]))
+                txt, _, _ = modal_spec_text(rd, r, 0, midi)
+                spec = dict(line.split(None, 1) for line in txt.strip().splitlines())
+                pick = np.abs(r["pick_mm"][0])
+                rec = dict(speed_ms=v, swing_mm=float(pick[0]),
+                           mode2_re_mode1_db=float(20 * np.log10(max(pick[1], 1e-30) / max(pick[0], 1e-30))),
+                           t_contact_T1=float(r["t_contact_T1"][0]), contacts=int(r["n_contacts"][0]),
+                           modal_spec={k: [float(x) for x in s.split()] for k, s in spec.items()})
+                if a.analyze:
+                    sp, wav = os.path.join(tmp, "s.spec"), os.path.join(tmp, "s.wav")
+                    open(sp, "w").write(txt)
+                    subprocess.run([a.bench, "render", "--note", str(midi), "--velocity", str(RENDER_VELOCITY),
+                                    "--duration", str(RENDER_S), "--modal-spec", sp, "--anchor-only", "--output", wav],
+                                   check=True, capture_output=True)
+                    o = subprocess.run([a.analyze, wav, "--window-ms", str(ATTACK_WINDOW_MS), "--json"],
+                                       check=True, capture_output=True, text=True).stdout
+                    rec["attack_rms_dbfs"] = json.loads(o)["capture"]["rms_dbfs"]
+                out.append(rec)
+            rows[str(midi)] = dict(grade=g, d_s_mm=e["d_s_mm"][0], variant=e["variant"], speeds=out)
+            print(f"MIDI {midi} done", flush=True)
+    meta = {k: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else v) for k, v in cand.items() if k != "notes"}
+    json.dump(dict(candidate=a.candidate, params=meta, speeds_ms=speeds, notes=rows), open(a.out, "w"), indent=1)
+    print(f"wrote {a.out}")
+
+
+if __name__ == "__main__":
+    main()

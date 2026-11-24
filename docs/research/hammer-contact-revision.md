@@ -2374,6 +2374,44 @@ stage 7 does not run.**
       heard, are themselves voiced away in a real instrument.
     - Neighbour-by-neighbour voicing would leave a smooth slope alone (a rule of thumb).
 
+**Velocity response of the shipped instrument (2026-11-23; `tools/velocity_response.py`; the report the
+physics review asked for before the velocity map).**
+- **Setup:**
+  - Every note struck at nine hammer speeds: the let-off floor 0.25, then 0.35, 0.5, 0.7, 1.0, 1.4,
+    2.0, the ff convention 2.9, and the instrument's fastest key 3.61 m/s.
+  - Each strike is rendered through the full chain without per-note levelling (anchor-only). Level
+    is the attack RMS over 250 ms.
+  - Each strike's modal state at separation is saved, as the reference for the Rust port:
+    local-docs/pickup-rev/velocity/shipped_velocity.json.
+- **Each note's own range** (ff minus the floor; median [min, max]):
+  - bass (MIDI 33–46): 13.8 dB [13.5, 14.7];
+  - middle (47–72): 21.4 dB [13.0, 55.7];
+  - treble (73–84): 38.9 dB [26.8, 59.7];
+  - top (85–96): 62.8 dB [56.5, 75.7].
+  - The bass is compressed: its large swings saturate the pickup law.
+- **Keyboard balance against C4 at the same speed:**
+  - Bass to G4 stays within about −6 to +8 dB at every speed.
+  - From C5 up the treble falls away as the hammer slows. Notes more than 30 dB under C4:
+    - at 2.0 m/s: 95–96;
+    - at 1.0 m/s: 91–96;
+    - at 0.5 m/s: 87–96;
+    - at the floor: 72–96.
+  - C5 sits at −0.7 dB re C4 at 1.4 m/s and −32.8 dB at the floor. C7: −23 at 2.9, −49 at 2.0,
+    −53 at 1.0 m/s.
+- **Non-monotonic:** the level FALLS by more than 1 dB between adjacent speeds at MIDI 88, 91, 93,
+  94 and 96. These are the pulse-symmetry nulls of long contacts: at v_ff the contact runs 1.06 T1 at
+  C5, 1.23 at E6 and 1.65 at C7, and longer at lower speeds. The instrument's felt loss
+  (τ_d 0.077 ms) does not fill them.
+- **Reading:**
+  - A velocity map (a controller convention) cannot cure this. The cause is one treble felt and
+    hammer against reed periods that shrink up the keyboard, the same cliff as at ff, deeper at
+    soft speeds.
+  - The levers are physical: the unmeasured top felt (the lever curve above; the technician
+    measurement is pending), the felt's loss and law at long contacts, and the top reeds' geometry
+    (§5p).
+  - It also gives new weight to the open operator question: does a real 200A's top octave speak at
+    a light touch?
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
