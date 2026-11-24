@@ -2981,12 +2981,30 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       - A deeper tail is the open side.
         - λ 1.1, about the deepest edge-scaling that keeps C positive at ±12 mm, falls 4.35
           against 4.44: still FAIL, by 0.09 dB.
+        - A tail steeper near the band, a u-stretch with σ < 1, moves toward passing at about
+          +0.04 dB per 0.1: σ 0.8 falls 4.28. Passing needs σ of about 0.4, a tail compressed to
+          well under half its 2D reach.
         - An end term of a different shape is not excluded, and the net depth can go either way.
           Only a 3D solve sizes it.
       - That solve is worth doing for fidelity anyway, since the tails carry about 2 dB of the bass
         ff decay. It needs the real overlap length: about 9 mm for reeds 21-42 per a practitioner,
         against the model's 6 mm.
       - (The earlier "λ = 2" overshot the asymptote and is withdrawn.)
+    - **Found 2026-11-24, open (physics review asked): mutual or total capacitance.**
+      - The field solve's law is the reed-to-finger MUTUAL capacitance (charge induced on the reed,
+        fingers at 1 V). By the circuit, though, the pickup current is V_p dC/dt of the fingers'
+        TOTAL capacitance to every grounded conductor.
+      - When the reed moves it also shades the RF shield and the closure plane from the fingers,
+        which the mutual term leaves out. On one mesh per position, total minus mutual is:
+        - at the shipped plane (-12 mm), 10.4-12.7 pF/m, about 2.7 % of the law's 85 pF/m range;
+        - at the converged plane, 8.2 pF/m with the reed far below, falling to about 3 with the
+          reed above the fingers (shading the shield). There the upper tail is about 4 % deeper in
+          total than in mutual.
+      - Criterion 2 at C2 with the total law (a smooth correction added to the shipped reeds 1-14
+        data, at the shipped plane): 4.22 against 4.20. No effect on the verdict there.
+      - If the physics review confirms the total, every section's table is regenerated from the
+        fingers' charge. It is a small sound change at the shipped plane and a larger one with the
+        far plane.
     - **Sidewall drag, bounded.** The fingers flank the reed only over the overlap and only within
       the band: about 6-8 % of the drag's dissipation at C2 ff. Even Eastman and Kimber's 5x there
       adds at most 25-30 % of the drag, about 0.8 dB/s.
