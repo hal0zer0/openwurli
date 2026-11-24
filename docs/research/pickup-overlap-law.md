@@ -127,6 +127,15 @@ The model targets the most typical setup of one configuration:
   0.8 mm) at h 0.0025 vs 0.00125 passes at −69.5 dB / 0.03 dB. The miss was the h 0.005
   grid's error, not the shipping table's. The shipped treble window checked directly against
   h 0.00125 gives −73.9 dB (smoothed) and −62.9 dB (raw, unsmoothed).
+- **Bass tables to ±12 mm (2026-11-24, hammer-contact revision).** The integrated hammer swings
+  every bass reed past ±4.5 mm at the top of the velocity range: A1's mode 1 reaches 9.1 mm at
+  MIDI 127. Beyond its last knot a law is held flat, which puts a slope step into the output at
+  every crossing. Both bass sections were therefore re-solved whole with the fixed solver to
+  ±12 mm, at the shipped plane, geometry and h: 0.025 mm knots in range and 0.1 mm beyond. The
+  gate over the full window, h 0.005 vs 0.0025, swings to the window's edge: reeds 1–14
+  −85.7 dB / 0.01 dB, reeds 15–20 −82.6 dB / 0.02 dB. A voice test keeps every strike up to the
+  bench's top speed inside its law. Details and the audible change: hammer-contact-revision.md
+  §5s, X.
 - **Resolution limit:** in the middle and treble sections at small swings, H3/H4 below about
   −35 dB re H1 are table-limited (±4 dB). No conclusion — including the reference recordings'
   H3-vs-H2 pattern — may rest on a model harmonic in that range. H2, and anything above −30 dB, is

@@ -465,4 +465,49 @@ mod tests {
             assert!((x * k - y).abs() <= 1e-12 * x.abs().max(1e-9), "{x} {y}");
         }
     }
+
+    #[test]
+    fn test_every_strike_stays_inside_the_solved_law() {
+        // Outside its section's field solve the pickup law is held at the end knot, so a reed that
+        // swings past the table's edge meets a flat law: a numerical step at every crossing, not
+        // physics (docs/research/hammer-contact-revision.md §5s, check E). Every note at the top
+        // hammer speed the bench can ask for (v_max, above the velocity map's v_ff), at both ends
+        // of the felt's contact-time range: the reed's excursion at the pickup during the contact,
+        // and the free reed's bound after it (mode 1's swing times the modes' summed relative
+        // amplitudes; decay and air drag only shrink it), stay inside on both sides of rest.
+        use crate::engine::HAMMER_CONTACT_SCALE_RANGE;
+        use crate::hammer_tables::{TAU_D_S, V_MAX_MS};
+        use crate::pickup::{PICKUP_REST_OFFSET_MM, pickup_law_for};
+        let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
+        let mut outside = Vec::new();
+        for midi in tables::MIDI_LO..=tables::MIDI_HI {
+            let law = pickup_law_for(midi);
+            for scale in [lo, 1.0, hi] {
+                let detune = variation::freq_detune(midi);
+                let mut strike = Contact::new(hammer_note(midi), V_MAX_MS, scale, detune, TAU_D_S);
+                let mut reach = 0.0f64;
+                loop {
+                    let over = strike.step();
+                    let u = strike.pickup_displacement_mm(strike.time_s(), &ALL_MODES);
+                    reach = reach.max(u.abs());
+                    if over {
+                        break;
+                    }
+                }
+                let free = strike.free_modes(0.0);
+                let modes: f64 = free.amplitudes.iter().map(|a| a.abs()).sum();
+                reach = reach.max(free.swing_mm * modes);
+                if reach - PICKUP_REST_OFFSET_MM >= law.u_max()
+                    || -reach - PICKUP_REST_OFFSET_MM <= law.u0
+                {
+                    outside.push(format!(
+                        "MIDI {midi} at contact scale {scale}: reach {reach:.2} mm, law {:.2}..{:.2}",
+                        law.u0,
+                        law.u_max()
+                    ));
+                }
+            }
+        }
+        assert!(outside.is_empty(), "past the solved law: {outside:#?}");
+    }
 }

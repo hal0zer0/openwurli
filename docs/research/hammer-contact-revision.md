@@ -2693,11 +2693,68 @@ of the closure decision).**
     local-docs/pickup-rev/step4/fix_attribution_r01_14.json): PASS.** With the fix disabled, every
     knot reproduces the shipped data to 0.0000 % of range. The fix alone, at the same h (0.0025):
     +0.07 / -0.06 % at u -4 / -2 mm, -0.33 % at +0.5, -0.27 to -0.29 % over +0.8..+1.4, -0.24 % at
-    +1.6, -0.07 % at +4. Reeds 15-20 wait on their h 0.0025 solve.
+    +1.6, -0.07 % at +4.
+  - **Result, reeds 15-20 (2026-11-24; local-docs/pickup-rev/step4/fix_attribution_r15_20.json):
+    PASS.** Every knot reproduces the shipped data to 0.0000 % of range with the fix disabled. The
+    fix alone, at h 0.0025: -0.03 % at u -4 / -2 mm, -0.22 % at +0.5, -0.20 % over +0.8..+1.4,
+    -0.23 % at +1.6, -0.06 % at +4.
 - **h-halving gate, partial (2026-11-23):** reeds 1-14, the in-range window (+-4.5 mm) at h 0.0025
   against the h 0.005 re-solve, like for like: grid -85.7 dB linear, 0.01 dB above -30 dB re H1:
   PASS. The full gate (to +-12 mm, swings to the window's edge) and reeds 15-20 wait on the flank
   solves, which were stopped by the host for low system memory and are not restarted unattended.
+- **X results (2026-11-24): every acceptance clause that stands passes; the extension ships.** The
+  flank solves were re-run with the solver's memory admission (`--mem-reserve-gb`; at h 0.0025 a
+  flank point near +-12 mm takes about 10 GB).
+  - **h-halving gate, full: PASS.** Swings to the window's edge (u -12..+12 mm), h 0.0025 against
+    h 0.005, like for like. Reeds 1-14: grid -85.7 dB linear, 0.01 dB above -30 dB re H1. Reeds
+    15-20: -82.6 dB, 0.02 dB. For reeds 1-14 the worst case is the one the in-range gate found. The
+    shipping smoothing against the converged one is -69.2 / -65.5 dB linear, 0.09 / 0.15 dB
+    (reported). At render level, A1 and C2 at MIDI 127 through the full chain move 0.00 dB on
+    H1-H9 between h 0.005 and h 0.0025 tables.
+  - **Harmonic gate at the v_max swing:** read as the full window above. It runs swings past the
+    largest reach at v_max (A1, 11.53 mm at contact scale 2).
+  - **Continuity of C and C' at +-4.5 mm: PASS, at the measure's floor.** Cubic fits to the raw
+    knots over 0.5 mm on each side, evaluated at +-4.55 mm. Both sections: C steps 2e-7 (low) and
+    2e-6 (high) of range; C' steps 2e-5 and 1.6-1.8e-4 of peak slope. A smooth curve through the
+    same knots gives the same steps to the printed digit, so they are the fit's own floor, not a
+    step in the data. (Quadratic fits give 2-8e-5 of range, and so does the smooth curve.)
+  - **The law has flattened where the hold begins:** |C'| at -12 / +12 mm is 0.007 / 0.025 of peak
+    (reeds 1-14) and 0.005 / 0.020 (reeds 15-20). Before, at +-4.5 mm, it was 0.059 / 0.109 and
+    0.047 / 0.088 (E1).
+  - **Shipped:** both bass sections as whole-section solves at h 0.0025 (the shipped in-range h):
+    0.025 mm knots in range, 0.1 mm to +-12 mm, smoothed once (lambda 1e-4), resampled every
+    0.025 mm (961 knots per section; fit residual rms 1.8e-5 / 2.4e-5 of range). The data is
+    local-docs/pickup-rev/step4/tables/chosen_v5_ext_h0.0025.json. The middle and treble tables
+    are byte-identical in `pickup_tables.rs` and in the SPICE copy.
+  - **Level anchor re-held:** C4 v100 renders bit-identical to the build before the change (C4 is
+    in reeds 21-42).
+  - **Guard (E's concern, kept as a test):** `voice.rs`
+    `test_every_strike_stays_inside_the_solved_law`. At v_max and contact scale 0.5 / 1 / 2, every
+    note's pickup displacement must stay inside its section's law. Its reach counts the contact
+    phase and the free modes' summed bound. Worst reaches:
+    - A1: 11.53 mm against +-12;
+    - the middle section: MIDI 57, 2.87 mm, read at -2.955 mm with the rest offset, against the
+      law's -3.0 mm end;
+    - the treble: <= 1.24 mm.
+
+    It replaces the swing-table test retired with the swing table. It fails on the +-4.5 mm tables
+    and passes on these.
+  - **The audible change (local-docs/pickup-rev/step4/bass_edge_X.json; E2's measure, MIDI 127,
+    0.2-1.2 s), new tables minus before, dB:**
+
+    | | H1 | H2 | H3 | H4 | H6 | H8 | worst of H4-H9 |
+    |---|---|---|---|---|---|---|---|
+    | A1 | -0.92 | +1.10 | +0.39 | -0.79 | -0.32 | +0.91 | 0.91 |
+    | C2 | -0.47 | +0.66 | +0.19 | -0.69 | -0.03 | +1.28 | 1.28 |
+    | C3 | -0.03 | -0.02 | -0.02 | -0.01 | -0.00 | +0.00 | 0.01 |
+    | E3 | -0.03 | -0.01 | -0.01 | -0.00 | +0.00 | +0.01 | 0.02 |
+
+    - A1 and C2 equal E2's (b) - (a) plus (c) - (b) to within 0.01 dB.
+    - Reeds 15-20 swing less: mode 1 at MIDI 127 reaches 5.79 mm at C3 and 4.80 mm at E3, against
+      9.06 mm at A1. They cross the old edge by less, and only early in the note. Over 0-0.45 s
+      (the shortest window the partial tracker accepts at C3), C3 moves H4 -0.27 and H6 +0.51 dB.
+      Over 0-0.9 s, A1 moves H1 -1.69 and H2 +1.73 dB. Both are reported, not registered.
+  - Open after X: the far-field plane (K) goes to step 6's ear gate as before.
 
 ## 6. Steps
 

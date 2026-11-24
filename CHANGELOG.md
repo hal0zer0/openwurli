@@ -24,6 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at the fundamental's rate (provisional) instead of a ratio-squared law that
   removed them within milliseconds; a real 200A's C4 mode 2 lingers for
   seconds.
+- **The bass pickup tables now cover the hammer's full reach.** The
+  integrated strike swings the low reeds up to about 9 mm from rest at
+  velocity 127, past the 4.5 mm the bass capacitance tables used to cover.
+  Both bass sections are now field-solved to 12 mm, so every strike at any
+  felt setting stays on solved data (a test checks it). The in-range bass data
+  picks up the pickup solver's grid fix at the same time (at most 0.33 % of
+  the law's range, about 0.1 dB). The middle and treble tables are unchanged.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
