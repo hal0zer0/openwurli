@@ -2548,6 +2548,80 @@ the first run; local-docs/pickup-rev/velocity/contact_budget.json).
   - After separation, no crown point can touch while the hammer sits below the reed's reach.
     Skipping the force evaluation there leaves only the contact steps' cost.
 
+## 5s. Step 5 registration: the played contact and the bass table edge (2026-11-23; physics review folded in; nothing run)
+
+The engine now plays the contact (§6 step 4 results). Two of its results need checks the plan did not
+have. Both are registered here before any run.
+
+**T. Top-register onset (falsifier; physics review).** The felt's push over a long contact reaches the
+pickup as an onset pulse, at C7 12 / 22 / 25 dB above the note's body at 2.9 / 1.4 / 0.7 m/s.
+- **The push stands physically** (review): in a contact longer than T1 the reed follows the felt
+  quasi-statically, which it must do to reverse the hammer. The omissions (shank compliance, arc,
+  Winkler crown, 7 modes) do not change it to first order. What can overstate the pulse-to-body
+  ratio is the body: the free swing is the shape-sensitive part (τ_d alone moved C7 by 5-8 dB).
+  - One omitted path, unsized: if the treble crown (~9 mm, measured on one hammer) ends within
+    about 1 mm of the pickup region on C7, the felt's dielectric adds a contact-long pulse that
+    raises C while the push lowers it. It can only shrink the net pulse.
+- **Evidence:** Keyboard Waves' top white keys, C6-C7, every velocity layer (a 200A recorded through
+  its own circuit). The metric is the engine's: the Sensor Array's sample peak over the first 2 ms
+  against the sample peak over 20-120 ms, from the sample's own onset (`tools/contact_onset_check.py`
+  definition). It is a ratio within one file, so the set's peak normalisation does not matter.
+- **Preconditions, checked first, reported either way:** the files keep pre-onset signal (not trimmed
+  into the attack), and their tap matches the engine's comparison tap (preamp out). If either fails,
+  T is reported as not scorable.
+- **Clauses:**
+  1. C7's top layer: onset excess >= +6 dB (engine +12 dB at v_ff).
+  2. The excess rises toward softer layers at >= 2/3 of the top-octave keys scored.
+  - If clause 2 fails, the soft-treble collapse is overstated. That bears on the light-touch
+    question without a 200A.
+- **Caveat:** a sample vendor keeps layers that speak; a layer that would not speak is absent, not
+  quiet.
+- The bass and middle keep check 3 (Pfeifle Fig. 5) as their onset falsifier, caveats as registered.
+
+**E. The bass table edge (report; physics review).** Every bass note swings past the shipped tables'
++-4.5 mm at MIDI 127, where the law is held flat. The bass fundamentals sit far below the pickup
+corner, so the output follows C'(u) du/dt. Holding C flat puts a step of C'(4.5) du/dt into the
+output, and a 9.1 mm swing passes 4.5 mm at about 0.87 of its peak speed. The measure is therefore the
+slope jump, not C.
+- **E1:** C'(+-4.5) / max|C'| for each bass section of the shipped tables (their own smoothing).
+- **E2:** A1 and C2 (both in reeds 1-14) at MIDI 127, through the full chain, rendered with:
+  - (a) the shipped tables;
+  - (b) reeds 1-14 re-solved whole with the fixed solver at the shipped plane (-12 mm), cropped to
+    +-4.5 mm (held flat beyond, as shipped): (b) - (a) is the solver fix alone;
+  - (c) the same solve to +-12 mm: (c) - (b) is the table edge alone.
+- **Measure:** the Sensor's partial tracks, 0.2-1.2 s, H1-H9, power mean of the segments (check A's
+  procedure, `tools/decay_corner_check.py`).
+- **Read:** if any of H4-H9 moves by more than 0.5 dB between (b) and (c), the bark rests partly on
+  the table edge, and the maintainer is told.
+- Prior result: for reeds 15-20, the clamp did not move the mode-2 statistic (§5k). That result does
+  not cover the harmonic balance at large swing, which is what E2 measures.
+
+**K. The far-field closure on the bark (report; physics review).** The closure study puts 2.7-3.2 dB
+on static H2-H5 at 8 mm swings (plane -12 against -120 mm), the bass's own regime at MIDI 127.
+Neither plane is evidenced: -12 mm is a numerical choice, and the converged plane means no conductor
+nearby. Under the bass pickup there are mostly hammers, action, wood and felt; the nearest large
+grounded metal is probably well away (review: a guess).
+- **K1:** A1 and C2 at MIDI 127 with E2(c)'s table and with the converged plane (-120 mm), each as a
+  smooth correction from coarse knots solved at both planes (`tools/pickup_bracket.py`'s method,
+  neighbours mirrored and no tilt, as shipped). Same measure as E2, reported beside it.
+- **Read:** if the bark moves by dB, the maintainer hears both ends before step 6's ear gate chooses.
+  A photo of the action under the bass pickup, with a rule in frame, would settle the plane.
+
+**X. The extension itself (registered; the change follows only if E or K says it matters, or as part
+of the closure decision).**
+- One solver generation end to end: each bass section re-solved whole with the fixed solver, at the
+  shipped plane, to cover every swing reachable at v_max both ways (A1 about +-11.3 mm), up to the
+  shield's stop.
+- **Acceptance:**
+  - in range (+-4.5 mm), the law agrees with the shipped data within the documented fix offset
+    (<= 0.2 % of range);
+  - C and C' are continuous at +-4.5 mm (a step in C is an impulse in the output at every crossing);
+  - the h-halving gate passes, and the harmonic gate holds at the v_max swing;
+  - the level anchor is re-held afterwards (the anchor note is not in a bass section, so it should
+    not move; checked anyway).
+- **Caveat:** once |u| nears the finger's length along the reed, a 2D section overstates the tail.
+  The tail is small, and the reed moves slowly there.
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
