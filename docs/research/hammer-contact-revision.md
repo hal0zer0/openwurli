@@ -3100,6 +3100,23 @@ review's real-unit route).**
   - The set carries a fixed 9.4 Hz modulation from its recording chain. The 2.7 s regression
     spans about 25 of its periods.
   - The set's tap is unstated. A linear chain does not change a decay rate.
+- **Result (2026-11-24; `tools/bass_linear_decay.py`;
+  local-docs/pickup-rev/step4/bass_linear_decay.json): not scorable as registered.**
+  - No layer, recorded or modelled, reaches the linear regime: median H2/H1 is -7 to -26 dB in the
+    recordings and -14 to -18 dB in the model, against the -30 dB bar.
+  - Even the lightest bass strike reaches into the band: the model's A1 at MIDI 10 strikes at
+    0.30 m/s and swings about 1 mm, against a band about 1.8 mm deep.
+  - The known answer has no eligible layer. So the estimator is not used, and the floor stays
+    untested.
+  - **Post hoc trend (not a parameter; transduction uncontrolled):** through the same estimator at
+    matched layers, the unit's bass fundamental decays faster than the model's:
+    - +0.3 to +0.7 dB/s at A1-C2 (C2: 3.29 / 2.74 / 2.29 against 2.58 / 2.33 / 2.03 at layers
+      10 / 21 / 31);
+    - +1 to +4 dB/s at A2-E3.
+
+    That is the direction that would pass criterion 2. But the model's own soft A1 reads 2.45
+    against its 3.0 dB/s reed rate, so H1 does not measure the reed here.
+  - The clean measure of the bass swing's decay is study P's pulse timing.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
