@@ -406,25 +406,29 @@ mod tests {
 
     #[test]
     fn test_handover_is_continuous() {
-        // The free reed continues the contact's motion: across the handover sample the
-        // displacement steps by no more than the neighbouring samples move. Checked over the
-        // keyboard at the map's ends and in the middle.
-        let sr = 44100.0;
-        for midi in (33u8..=96).step_by(3) {
-            for x in [1.0 / 127.0, 64.0 / 127.0, 1.0] {
-                let mut probe = Contact::for_note(midi, x, 1.0, variation::freq_detune(midi));
-                probe.run();
-                let k = (probe.time_s() * sr).ceil() as usize; // first free sample
-                let mut v = Voice::note_on(midi, x, sr, false);
-                let out = reed_mm(&mut v, k + 3, 64);
-                let jump = (out[k] - out[k - 1]).abs();
-                let before = (out[k - 1] - out[k - 2]).abs();
-                let after = (out[k + 1] - out[k]).abs();
-                assert!(
-                    jump <= 1.5 * before.max(after),
-                    "MIDI {midi} at {} m/s: step {jump} against {before} / {after}",
-                    hammer_speed(x)
-                );
+        // The free reed's first sample is the contact's own free flow from the stop state, carried
+        // to that sample's time, and the last contact sample is the contact's displacement there.
+        // Checked over the keyboard at the map's ends and in the middle, at two sample rates.
+        for sr in [44100.0, 96000.0] {
+            for midi in (33u8..=96).step_by(3) {
+                for x in [1.0 / 127.0, 64.0 / 127.0, 1.0] {
+                    let mut probe = Contact::for_note(midi, x, 1.0, variation::freq_detune(midi));
+                    probe.run();
+                    let k = (probe.time_s() * sr).ceil() as usize; // first free sample
+                    let free = probe.free_modes(k as f64 / sr - probe.time_s());
+                    let want: f64 = (0..NUM_MODES)
+                        .map(|n| free.amplitudes[n] * free.phases[n].sin())
+                        .sum::<f64>()
+                        * free.swing_mm;
+                    let mut v = Voice::note_on(midi, x, sr, false);
+                    let out = reed_mm(&mut v, k + 1, 64);
+                    assert!(
+                        (out[k] - want).abs() <= 1e-12 * free.swing_mm,
+                        "MIDI {midi} at {} m/s, {sr} Hz: {} vs {want}",
+                        hammer_speed(x),
+                        out[k]
+                    );
+                }
             }
         }
     }

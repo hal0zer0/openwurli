@@ -108,6 +108,17 @@ fn parse_flag_str<'a>(args: &'a [String], flag: &str, default: &'a str) -> &'a s
     default
 }
 
+/// `--hammer-contact X`: the felt's contact-time multiplier (1.0 = the shipped felt). Any finite
+/// positive value is allowed here (the engine's setter clamps to its own range); others refuse.
+fn parse_contact_scale(args: &[String]) -> f64 {
+    let s = parse_flag(args, "--hammer-contact", 1.0);
+    if !(s.is_finite() && s > 0.0) {
+        eprintln!("--hammer-contact must be a positive number (got {s})");
+        std::process::exit(2);
+    }
+    s
+}
+
 fn has_flag(args: &[String], flag: &str) -> bool {
     args.iter().any(|a| a == flag)
 }
@@ -472,7 +483,7 @@ fn cmd_render(args: &[String]) {
     let calib = CalibrationConfig {
         air_drag_scale,
         // The felt's contact-time multiplier: 1.0 = the shipped felt, below = harder.
-        hammer_contact_scale: parse_flag(args, "--hammer-contact", 1.0),
+        hammer_contact_scale: parse_contact_scale(args),
         ..CalibrationConfig::default()
     };
     let default_out = temp_default("preamp_render.wav");
@@ -670,7 +681,7 @@ fn cmd_reed_tap(args: &[String]) {
     let sr = parse_flag(args, "--sample-rate", BASE_SR);
     let cfg = CalibrationConfig {
         air_drag_scale: parse_flag(args, "--air-drag-scale", 1.0),
-        hammer_contact_scale: parse_flag(args, "--hammer-contact", 1.0),
+        hammer_contact_scale: parse_contact_scale(args),
         ..CalibrationConfig::default()
     };
     let swing_override = has_flag(args, "--swing-mm").then(|| parse_flag(args, "--swing-mm", 1.0));
@@ -2167,7 +2178,7 @@ fn cmd_render_midi(args: &[String]) {
     engine.set_tremolo_depth(tremolo_depth);
     engine.set_reed_bar_trim(reed_bar_trim);
     engine.set_mlp_enabled(mlp);
-    engine.set_hammer_contact_scale(parse_flag(args, "--hammer-contact", 1.0));
+    engine.set_hammer_contact_scale(parse_contact_scale(args));
     engine.set_damper_scale(parse_flag(args, "--damper-scale", 1.0));
     let key_path = parse_flag_str(args, "--key", "");
     engine.set_key_tap(!key_path.is_empty());

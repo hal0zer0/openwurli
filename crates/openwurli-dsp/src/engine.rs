@@ -303,7 +303,7 @@ pub struct WurliEngine {
 /// rigid-target contact time. Not a sourced range (felt hardness on a 200A is unmeasured): it is
 /// the span the knob had before the hammer contact was integrated, kept so a host's settings keep
 /// their meaning. Across it every strike on the keyboard separates inside the integration window
-/// (`hammer` tests).
+/// (`hammer` tests, at the velocity ladder's speeds).
 pub const HAMMER_CONTACT_SCALE_RANGE: (f64, f64) = (0.5, 2.0);
 
 /// Safety clamp for [`WurliEngine::set_damper_scale`]: wide enough to hear the trend, no wider. The
@@ -451,6 +451,12 @@ impl WurliEngine {
     /// note-off could damp an end key still held.
     pub fn note_on(&mut self, note: u8, velocity: f32) {
         if !(tables::MIDI_LO..=tables::MIDI_HI).contains(&note) {
+            return;
+        }
+        // A note-on at velocity 0 is a note-off (MIDI 1.0); the hammer never leaves the rail. (The
+        // velocity map would otherwise strike it at the let-off floor.)
+        if velocity.is_nan() || velocity <= 0.0 {
+            self.note_off(note);
             return;
         }
 
@@ -655,6 +661,9 @@ impl WurliEngine {
     /// Above 1.0 is a softer felt. The felt's stiffness scales by `scale^-(p+1)` and the strike is
     /// integrated with it (`hammer::Contact`). Latched at note-on.
     pub fn set_hammer_contact_scale(&mut self, scale: f64) {
+        if scale.is_nan() {
+            return; // no meaning to latch: keep the current felt
+        }
         let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
         self.voicing.hammer_contact_scale = scale.clamp(lo, hi);
     }
@@ -1801,6 +1810,33 @@ mod tests {
             e.render(chunk);
         }
         out
+    }
+
+    #[test]
+    fn test_velocity_zero_is_a_note_off() {
+        // MIDI 1.0: a note-on at velocity 0 releases the note; it never strikes.
+        let mut e = engine();
+        e.ensure_buffer_capacity(512);
+        e.note_on(60, 0.0);
+        assert_eq!(e.active_voice_count(), 0, "velocity 0 strikes nothing");
+        e.note_on(60, 0.8);
+        e.note_on(60, 0.0);
+        assert_eq!(e.held_voice_count(), 0, "velocity 0 releases the held note");
+    }
+
+    #[test]
+    fn test_nan_hammer_contact_keeps_the_felt() {
+        let strike = |scale: Option<f64>| {
+            let mut e = engine();
+            e.ensure_buffer_capacity(512);
+            e.set_hammer_contact_scale(0.7);
+            if let Some(s) = scale {
+                e.set_hammer_contact_scale(s);
+            }
+            e.note_on(48, 0.8);
+            render_samples(&mut e, 4096)
+        };
+        assert_eq!(strike(Some(f64::NAN)), strike(None));
     }
 
     #[test]

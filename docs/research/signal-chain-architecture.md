@@ -195,6 +195,12 @@ A voice is dead and can be freed when:
 
 ## 4. Stage 2: Modal Reed Oscillator (Per-Voice)
 
+> **Superseded excitation (hammer-contact revision, 2026-11).** The dwell filter, onset ramp, velocity
+> scaling, mode-amplitude table and analytic mode ratios described in this section retired. The strike is
+> now integrated from the hammer's speed (felt crown, finite-element reed modes) and played out sample by
+> sample: see [hammer-contact-revision.md](hammer-contact-revision.md) §3 and §6.
+
+
 The reed is modeled as 7 exponentially decaying sinusoids. This is physically justified because a cantilevered beam's vibration decomposes into normal modes, each of which rings independently and decays exponentially due to internal steel damping.
 
 ### Why Modal Synthesis (Not DDSP, Not Waveguide)
@@ -318,6 +324,12 @@ Do NOT add an artificial overshoot envelope. If natural overshoot is insufficien
 ---
 
 ## 5. Stage 3: Hammer Dwell Filter (Per-Voice)
+
+> **Superseded excitation (hammer-contact revision, 2026-11).** The dwell filter, onset ramp, velocity
+> scaling, mode-amplitude table and analytic mode ratios described in this section retired. The strike is
+> now integrated from the hammer's speed (felt crown, finite-element reed modes) and played out sample by
+> sample: see [hammer-contact-revision.md](hammer-contact-revision.md) §3 and §6.
+
 
 The hammer contact time creates a finite-duration force pulse that spectrally shapes the initial mode excitation.
 

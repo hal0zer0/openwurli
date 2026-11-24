@@ -63,7 +63,7 @@ def note_data(midi, e, n_modes, crown_pts, crown_mm):
                 pick=rd["ph_pick"][:n_modes], L=L)
 
 
-def strike(nd, inst, e, v, tau_d, integ):
+def strike(nd, inst, e, v, tau_d, integ, crown_mm):
     """One strike at the port's settings: hammer_contact.strike_batch_w with its module settings patched, as
     contact_budget.strike_state runs its variants."""
     n_modes = integ["modes"]
@@ -77,7 +77,7 @@ def strike(nd, inst, e, v, tau_d, integ):
         g = e["grade"]
         one = lambda a: np.array([float(a)])  # noqa: E731
         r = HC.strike_batch_w(rd, one(inst["m_h_kg"][g]), one(v), one(inst["z_star_m"][g]), one(inst["p"][g]),
-                              one(e["strike_mm"]), tau_d=one(tau_d))
+                              one(e["strike_mm"]), crown_mm=crown_mm, tau_d=one(tau_d))
     finally:
         HC.N_MODES, HC.CROWN_PTS, HC.STEPS_PER_CONTACT, HC.STEPS_PER_T1_MIN = saved
     steps = r["t_end_T1"][0] / nd["f"] / r["dt"]
@@ -203,7 +203,7 @@ def emit_oracle(d, notes, speeds, out):
     worst_energy = -np.inf
     for midi, e, nd in notes:
         for v in speeds:
-            r = strike(nd, d["grades"], e, v, d["felt"]["tau_d_s"], d["integrator"])
+            r = strike(nd, d["grades"], e, v, d["felt"]["tau_d_s"], d["integrator"], d["felt"]["crown_mm"])
             assert r["unfinished"] == 0, (midi, v)
             worst_energy = max(worst_energy, r["energy_err"])
             rows.append((midi, v, r))

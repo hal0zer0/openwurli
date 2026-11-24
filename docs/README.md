@@ -20,7 +20,7 @@ Circuit analysis, physics models, and DSP derivations for the 200A signal chain.
 | [Output Stage](research/output-stage.md) | Power amplifier, tremolo/LDR feedback, speaker cabinet model |
 | [Pickup Overlap Law](research/pickup-overlap-law.md) | The shipping pickup law: through-slot comb geometry, field-solved C(u) tables, numerics and resolution limits |
 | [Pickup System](research/pickup-system.md) | Electrostatic pickup: RC network, capacitive coupling (its 1/(1-y) geometry sections are superseded by the overlap law) |
-| [Reed and Hammer Physics](research/reed-and-hammer-physics.md) | Modal synthesis: Euler-Bernoulli beam theory, tip mass, dwell filter |
+| [Reed and Hammer Physics](research/reed-and-hammer-physics.md) | Modal synthesis: Euler-Bernoulli beam theory, tip mass, dwell filter (the excitation sections are superseded by the hammer-contact revision) |
 | [Reed Pitch: Glide and Clamp](research/reed-clamp-glide.md) | Why the random pitch jitter was removed; the measured (unmodelled) pitch glide |
 
 ## Reference (`reference/`)

@@ -2577,6 +2577,13 @@ pickup as an onset pulse, at C7 12 / 22 / 25 dB above the note's body at 2.9 / 1
 - **Caveat:** a sample vendor keeps layers that speak; a layer that would not speak is absent, not
   quiet.
 - The bass and middle keep check 3 (Pfeifle Fig. 5) as their onset falsifier, caveats as registered.
+- **Result (2026-11-23): not scorable; both preconditions fail.** From the source holder's audit of
+  all 465 files: no file keeps pre-onset signal (every note starts at digital zero or within 5 LSB
+  and rises from its first samples, so sample 0 is the edit point, not a measured onset), and the
+  recording tap is not stated by the vendor ("sampled thru its vintage printed circuit"). The tap
+  matters here: the push pulse sits below C7's fundamental, so the chain's response moves the
+  pulse-to-body ratio. No number was taken. (The set also carries a fixed 9.40 Hz modulation from
+  its recording chain, and it is peak-normalised.)
 
 **E. The bass table edge (report; physics review).** Every bass note swings past the shipped tables'
 +-4.5 mm at MIDI 127, where the law is held flat. The bass fundamentals sit far below the pickup

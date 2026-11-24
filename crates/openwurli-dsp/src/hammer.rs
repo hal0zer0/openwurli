@@ -67,8 +67,9 @@ pub fn hammer_note(midi: u8) -> &'static HammerNote {
 
 /// The registered velocity map (plan §5r): hammer speed at the reed, m/s, from the engine's
 /// normalised velocity `x` = MIDI velocity / 127. Log-linear from [`ht::V_PP_MS`] at MIDI 1 to
-/// [`ht::V_FF_MS`] at MIDI 127; anything outside clamps to the ends (a non-finite input to the
-/// soft end). A controller convention, not tuned.
+/// [`ht::V_FF_MS`] at MIDI 127; anything outside clamps to the ends (NaN to the soft end). A
+/// controller convention, not tuned. A velocity of exactly 0 is a note-off in MIDI, which the
+/// engine handles before this (`WurliEngine::note_on`).
 pub fn hammer_speed(velocity_norm: f64) -> f64 {
     let x = if velocity_norm.is_nan() {
         0.0
@@ -141,6 +142,9 @@ const EXP_BIAS: i64 = 1023;
 /// exp's scaling adds k to the exponent field, valid while the result stays normal: below this
 /// argument the felt force (K delta^p, delta^p < 1e-304) is zero to any precision.
 const EXP_ARG_MIN: f64 = -700.0;
+/// ... and above this one it would overflow (a compression past ~1e100 m, reachable only from a
+/// state that has already blown up): clamped, so the result stays a large finite force.
+const EXP_ARG_MAX: f64 = 700.0;
 
 /// 1.5 x 2^52: adding it to a float of magnitude < 2^51 rounds it to the nearest integer, which
 /// then sits in the low mantissa bits (the standard vector-exp shifter; no float-to-int cast).
@@ -182,7 +186,10 @@ fn felt_log(delta: f64) -> (f64, f64) {
 fn felt_exp(delta: f64, x_hi: f64, x_lo: f64) -> f64 {
     let arg = x_hi + x_lo;
     let live = delta > 0.0 && arg > EXP_ARG_MIN;
-    let (x_hi, arg) = (x_hi.max(EXP_ARG_MIN), arg.max(EXP_ARG_MIN));
+    let (x_hi, arg) = (
+        x_hi.clamp(EXP_ARG_MIN, EXP_ARG_MAX),
+        arg.clamp(EXP_ARG_MIN, EXP_ARG_MAX),
+    );
     let shifted = arg * INV_LN2 + ROUND_SHIFTER;
     let t = shifted - ROUND_SHIFTER;
     let k_bits = shifted.to_bits().wrapping_sub(ROUND_SHIFTER.to_bits());
@@ -292,6 +299,8 @@ pub struct Contact {
     contacts: u32,
     in_contact: bool,
     finished: bool,
+    /// The strike ran to the window's end without meeting the stop rule.
+    timed_out: bool,
     /// Run the step through the AVX2 build of the same code (x86-64 CPUs that have it): four
     /// lanes instead of SSE2's two, the same operations in the same order, so the same result.
     wide: bool,
@@ -314,6 +323,11 @@ impl Contact {
         tau_d_s: f64,
     ) -> Self {
         let grade = &ht::GRADES[note.grade];
+        debug_assert!(
+            contact_scale.is_finite() && contact_scale > 0.0,
+            "contact scale {contact_scale}"
+        );
+        debug_assert!(v_ms.is_finite() && v_ms > 0.0, "hammer speed {v_ms}");
         let p = grade.p;
         let m_h = grade.m_h_kg;
         let z_star = grade.z_star_m * contact_scale.powf((p + 1.0) / p);
@@ -343,7 +357,7 @@ impl Contact {
             mem_decay,
             w_new: 1.0 - hold,
             w_old: hold - mem_decay,
-            max_steps: (ht::WINDOW_PERIODS * t1 / dt) as u32 + 1,
+            max_steps: ((ht::WINDOW_PERIODS * t1 / dt) as u32).saturating_add(1),
             v0: v_ms,
             q: [0.0; NUM_MODES],
             qd: [0.0; NUM_MODES],
@@ -358,6 +372,7 @@ impl Contact {
             contacts: 0,
             in_contact: false,
             finished: false,
+            timed_out: false,
             wide: wide_available(),
         }
     }
@@ -500,8 +515,9 @@ impl Contact {
                 self.finished = true;
             }
         }
-        if self.steps >= self.max_steps {
+        if !self.finished && self.steps >= self.max_steps {
             self.finished = true;
+            self.timed_out = true;
         }
         self.finished
     }
@@ -570,7 +586,7 @@ impl Contact {
 
     /// True if the strike hit the window without meeting the stop rule.
     pub fn window_exhausted(&self) -> bool {
-        self.finished && self.steps >= self.max_steps
+        self.timed_out
     }
 
     /// Time of the last completed step, s after the first touch.
