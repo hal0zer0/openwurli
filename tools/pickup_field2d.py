@@ -45,6 +45,16 @@ RF_ABOVE = 12.7   # RF plate height above the finger top, mm
 FAR_BELOW = -12.0
 
 
+def plane_of(t):
+    """A solved table's grounded far plane (mm): recorded by --refine --far-below, else FAR_BELOW."""
+    return t.get("far_below", FAR_BELOW)
+
+
+def plane_note(t):
+    """The far plane for a table's description, only when it is not the default."""
+    return "" if "far_below" not in t else f", far plane {t['far_below']} mm"
+
+
 def merge_close(g):
     """Sorted unique grid lines with near-duplicates (closer than GRID_MERGE_MM) merged."""
     g = np.unique(g)
@@ -67,8 +77,9 @@ def axis(fine_lo, fine_hi, h_fine, lo, hi, growth=1.15, h_max=0.5):
     return merge_close(np.concatenate([[lo], left[::-1], core, right, [hi]]))
 
 
-def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None):
-    """The solve's grid lines (x, y) for penetrations us (see solve_case)."""
+def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None):
+    """The solve's grid lines (x, y) for penetrations us (see solve_case). far_below: the grounded
+    plane on the reed's far side (mm); None is FAR_BELOW, read at call time."""
     xe = W / 2
     xs = axis(max(0.0, xe - 0.6), xe + g_s + 0.6, h, 0.0, P / 2)
     xs = merge_close(np.concatenate([xs, [xe, xe + g_s]]))
@@ -80,18 +91,19 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None):
     # The uniform fine region always holds the finger (0..t_p) as well as the reed: a per-point
     # solve with u past t_r + 0.6 used to leave the finger's bottom face in the graded cells, whose
     # positions move with u (jitter that halving h does not remove).
-    ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, FAR_BELOW, t_p + RF_ABOVE)
+    plane = FAR_BELOW if far_below is None else far_below
+    ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, plane, t_p + RF_ABOVE)
     return xs, ys
 
 
-def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None):
+def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
     """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u.
 
     neighbour_u: None mirrors at the finger centre (P/2), so the neighbouring reeds move with this
     one. A value holds the neighbours still at that penetration instead: the cell spans [0, P] with
     mirrors at both reed centres, so only every second reed moves (2P away)."""
     xe = W / 2
-    xs, ys = grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u)
+    xs, ys = grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u, far_below)
     nx, ny = len(xs), len(ys)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     idx = np.arange(nx * ny).reshape(nx, ny)
@@ -369,7 +381,7 @@ def emit_rust(path_in, path_out):
         name = sec.upper()
         lines += [
             f"/// {sec}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
-            f" grid h {t['h']} mm.",
+            f" grid h {t['h']} mm{plane_note(t)}.",
             f"/// Smoothing: {prov_sec}.",
             f"pub static {name}: PickupLawTable = PickupLawTable {{",
             f"    u0: {u[0]:.6},",
@@ -427,7 +439,7 @@ def emit_spice(path_in, path_out):
         pairs = [f"{p:.3f},{float(cs(p)):.9e}" for p in us]
         lines += [
             f"* {sec}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
-            f" grid h {t['h']} mm. Smoothing: {prov}.",
+            f" grid h {t['h']} mm{plane_note(t)}. Smoothing: {prov}.",
             f".func pickup_law_{sec}(u) = pwl(u,",
             *[f"+ {', '.join(pairs[i:i + 6])}{',' if i + 6 < len(pairs) else ')'}"
               for i in range(0, len(pairs), 6)],
@@ -439,8 +451,8 @@ def emit_spice(path_in, path_out):
 
 
 def _solve_point(args):
-    W, t_r, t_p, g_s, u, h, neighbour_u = args
-    return float(solve_case(W, t_r, t_p, g_s, np.array([u]), h=h, neighbour_u=neighbour_u)[0])
+    W, t_r, t_p, g_s, u, h, neighbour_u, far_below = args
+    return float(solve_case(W, t_r, t_p, g_s, np.array([u]), h=h, neighbour_u=neighbour_u, far_below=far_below)[0])
 
 
 # Peak resident memory of one point's solve per grid node (the direct solve's fill-in dominates).
@@ -452,8 +464,8 @@ WAIT_NOTICE_S = 60.0    # how often it says it is waiting for memory
 
 
 def _point_bytes(args):
-    W, t_r, t_p, g_s, u, h, neighbour_u = args
-    xs, ys = grid_axes(W, g_s, t_r, t_p, np.array([u]), h, neighbour_u)
+    W, t_r, t_p, g_s, u, h, neighbour_u, far_below = args
+    xs, ys = grid_axes(W, g_s, t_r, t_p, np.array([u]), h, neighbour_u, far_below)
     return BYTES_PER_NODE * len(xs) * len(ys)
 
 
@@ -520,7 +532,7 @@ def map_admitted(tasks, jobs, reserve_bytes):
 
 
 def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=None, neighbour_u=None,
-               mem_reserve_gb=None):
+               mem_reserve_gb=None, far_below=None):
     """Re-solve one shipping section on a sub-range of u at a finer grid, one point per job —
     for a targeted convergence check where a table is resolution-limited. With mem_reserve_gb, each
     point starts only when its memory leaves that much free (map_admitted)."""
@@ -530,7 +542,7 @@ def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=No
         if v is not None:
             s[k] = v
     us = np.round(np.arange(u_lo, u_hi + 1e-9, step), 5)
-    tasks = [(s["W"], s["t_r"], s["t_p"], s["g_s"], u, h, neighbour_u) for u in us]
+    tasks = [(s["W"], s["t_r"], s["t_p"], s["g_s"], u, h, neighbour_u, far_below) for u in us]
     if mem_reserve_gb is None:
         with Pool(jobs) as pool:
             C = pool.map(_solve_point, tasks)
@@ -541,6 +553,8 @@ def run_refine(section, u_lo, u_hi, h, step, out, jobs, t_p=None, W=None, g_s=No
                      "C_pF_per_m": (np.array(C) * 1e12).tolist()}}
     if neighbour_u is not None:
         res[section]["neighbour_u"] = neighbour_u
+    if far_below is not None:
+        res[section]["far_below"] = far_below
     with open(out, "w") as f:
         json.dump(res, f)
     print(f"wrote refined {section} u [{u_lo}, {u_hi}] (h={h}) to {out}")
@@ -556,6 +570,7 @@ def merge_refine(base_path, part_path, out_path):
         b = base[key]
         for f in ("W", "t_r", "t_p", "g_s", "h"):
             assert abs(b[f] - t[f]) < 1e-12, (key, f, b[f], t[f])
+        assert plane_of(b) == plane_of(t), (key, "far plane", plane_of(b), plane_of(t))
         pos = {round(u, 5): i for i, u in enumerate(b["u"])}
         for u, c in zip(t["u"], t["C_pF_per_m"]):
             b["C_pF_per_m"][pos[round(u, 5)]] = c  # KeyError = knot mismatch: refuse
@@ -576,6 +591,7 @@ def merge_extension(base_path, out_path, ext_paths):
             b = base[key]
             for f in ("W", "t_r", "t_p", "g_s", "h"):
                 assert abs(b[f] - t[f]) < 1e-12, (path, key, f, b[f], t[f])
+            assert plane_of(b) == plane_of(t), (path, key, "far plane", plane_of(b), plane_of(t))
             lo, hi = min(b["u"]), max(b["u"])
             new = [(u, c) for u, c in zip(t["u"], t["C_pF_per_m"])]
             assert all(u < lo or u > hi for u, _ in new), f"{path}: knots inside {key}'s range"
@@ -633,6 +649,7 @@ def check_window(path_ship, path_half, rel_above_db=-30.0, rel_tol_db=0.5, abs_t
 
     ok = True
     for key in sorted(set(a) & set(b)):
+        assert plane_of(a[key]) == plane_of(b[key]), (key, "far plane", plane_of(a[key]), plane_of(b[key]))
         ua, Ca = np.array(a[key]["u"]), np.array(a[key]["C_pF_per_m"])
         ub, Cb = np.array(b[key]["u"]), np.array(b[key]["C_pF_per_m"])
         m = (ua >= ub[0] - 1e-9) & (ua <= ub[-1] + 1e-9)
@@ -736,6 +753,9 @@ def main():
     ap.add_argument("--merge-refine", nargs=3, metavar=("BASE.json", "PART.json", "OUT.json"))
     ap.add_argument("--merge-extension", nargs="+", metavar="JSON",
                     help="BASE.json OUT.json EXT.json [EXT.json ...]: add solves outside a section's range")
+    ap.add_argument("--far-below", type=float, default=None,
+                    help="--refine: the grounded plane on the reed's far side, mm (default FAR_BELOW, "
+                         "-12: a numerical closure, not evidenced; -120 is converged)")
     ap.add_argument("--neighbour-u", type=float, default=None,
                     help="--refine: hold the neighbouring reeds at this penetration (mm) instead of "
                          "mirroring them with the solved reed")
@@ -744,7 +764,8 @@ def main():
     a = ap.parse_args()
     if a.refine:
         run_refine(a.refine[0], float(a.refine[1]), float(a.refine[2]), a.h, a.u_step, a.out,
-                   a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb)
+                   a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb,
+                   far_below=a.far_below)
         return
     if a.emit_rust:
         emit_rust(*a.emit_rust)

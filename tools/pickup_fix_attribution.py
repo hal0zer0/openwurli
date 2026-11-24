@@ -46,7 +46,7 @@ def main():
     uf, cf = np.array(fixed["u"]), np.array(fixed["C_pF_per_m"])
     assert abs(fixed["h"] - ship["h"]) < 1e-12, "the fixed solve must be at the shipped h"
     rng = cs.max() - cs.min()
-    tasks = [(ship["W"], ship["t_r"], ship["t_p"], ship["g_s"], u, ship["h"], None) for u in KNOTS_U_MM]
+    tasks = [(ship["W"], ship["t_r"], ship["t_p"], ship["g_s"], u, ship["h"], None, None) for u in KNOTS_U_MM]
     with Pool(a.jobs) as pool:
         pre = np.array(pool.map(solve_prefix, tasks)) * 1e12
     rows, ok = [], True
