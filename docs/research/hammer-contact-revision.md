@@ -3062,6 +3062,18 @@ review's real-unit route).**
     be the middle register at ff (about 1.2-1.3x the shipped drag). Adoption is the maintainer's
     call.
 
+**Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
+- **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the
+  voltage trace a period of 10.21 ms (G2). The paper's text says "first 12 milliseconds" against a
+  0.12 s axis. If the text is right, the trace is B5 (-15 c), not G2, and the data cannot settle
+  it. Any score is therefore reported for both readings, with no verdict.
+- **The model-side measure** (the onset's extrema before the first lobe reaching 0.7x steady:
+  times in periods and levels relative to that lobe) is requested as a Sensor mode, together with
+  study P's pulse timing, rather than hand-rolled.
+- The recording side is already read off the vector paths: a slow dip, hump and dip 0.76 T apart at
+  0.23-0.34x the first sharp lobe. The window opens with the trace already moving, so the strike
+  instant is not in the plot.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
