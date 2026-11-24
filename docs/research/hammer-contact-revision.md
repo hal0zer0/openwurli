@@ -2817,6 +2817,50 @@ scored in this revision. (One C2 fundamental track was looked at before the tool
 4. **The far-field plane:** both planes are heard at step 6, as registered. If the photo arrives
    first, it decides, and the ear gate confirms.
 
+**Checks 2, 5 and 6 on the shipped instrument (2026-11-24; `tools/step5_report_checks.py`;
+local-docs/pickup-rev/step4/step5_report_checks.json), report-only.**
+- Every key at MIDI 1, 32, 64, 100 and 127 through the velocity map.
+- The strikes come from the tracked instrument data at the port's settings, which the engine
+  reproduces exactly.
+- Levels are the §5r attack statistic (Sensor RMS over the first 250 ms, full chain, MLP off),
+  from this build and from a v0.9.0 bench.
+
+- **Check 2, contact time against Miessner's 3/4-1 fundamental cycle.** In T1, min/median/max over
+  each felt grade's keys:
+
+  | Grade | MIDI 1 | MIDI 64 | MIDI 127 |
+  |---|---|---|---|
+  | Bass (A1-A#2) | 0.46 / 0.76 / 1.12 | 0.27 / 0.38 / 0.61 | 0.19 / 0.25 / 0.33 |
+  | Middle (B2-C5) | 0.95 / 1.39 / 2.70 | 0.43 / 0.82 / 1.55 | 0.27 / 0.45 / 1.06 |
+  | Treble (C#5-C7) | 1.52 / 2.88 / 5.57 | 0.97 / 1.60 / 3.05 | 0.51 / 1.12 / 1.65 |
+
+  - Contact time falls steeply with speed. Miessner's band holds 0-27 % of a grade's keys at any
+    one velocity, so it describes no single velocity of this instrument.
+  - No key recontacts at any of these velocities.
+- **Check 6, mode 2 re mode 1 at the pickup** (the free reed's amplitude ratio; the retired model
+  held -46 dB). Median over the grade's keys, MIDI 1 to 127:
+  - bass: -82 to -45 dB;
+  - middle: -87 to -65 dB (loudest -42);
+  - treble: about -60 to -67 dB.
+
+  The bass reaches the old level only at ff.
+- **Check 5, velocity span against v0.9.0.** The attack level at MIDI 127 minus that at MIDI k,
+  median over the grade's keys (min-max), new | v0.9.0, dB:
+
+  | Grade | 127 - 1 | 127 - 32 | 127 - 64 |
+  |---|---|---|---|
+  | Bass | 14.0 (13.8-14.9) / 68.2 | 10.0 / 16.4 | 5.2 / 6.2 |
+  | Middle | 21.5 (13.2-52.2) / 69.6 | 13.0 / 17.6 | 7.1 / 7.2 |
+  | Treble | 48.7 (26.7-56.5) / 72.3 | 34.1 / 19.9 | 18.5 / 8.8 |
+
+  - v0.9.0's spans came from its hand-set velocity curve, which this revision retired. The
+    difference is attribution, not a gate.
+  - The hammer's own speed range is 21.3 dB, and C4 follows it. The middle's median sits at it.
+  - The bass's full-range span is 14 dB: its large swings fold through the band, so a hard strike
+    gains little level over a light one. It is the same mechanism criterion 2 caught at C2, so it
+    goes to the bass-swing study as a second symptom.
+  - The treble's wide span is the soft-treble collapse, which waits on the technician.
+
 **B. The bass-swing study (registered 2026-11-24, before any run; decision 1).**
 - **Question.** Which physical mechanism, absent or mis-set in the model, would make C2's ff output
   fall at least half as fast as its reed (criterion 2)? And is any such mechanism evidenced?

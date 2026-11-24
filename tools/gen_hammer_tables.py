@@ -82,7 +82,8 @@ def strike(nd, inst, e, v, tau_d, integ, crown_mm):
         HC.N_MODES, HC.CROWN_PTS, HC.STEPS_PER_CONTACT, HC.STEPS_PER_T1_MIN = saved
     steps = r["t_end_T1"][0] / nd["f"] / r["dt"]
     return dict(q=r["q"][0], qd=r["qd"][0], dt=float(r["dt"]), steps=int(round(steps)), contacts=int(r["n_contacts"][0]),
-                unfinished=int(r["unfinished"]), energy_err=float(r["energy_err"][0]))
+                unfinished=int(r["unfinished"]), energy_err=float(r["energy_err"][0]),
+                t_contact_T1=float(r["t_contact_T1"][0]))
 
 
 HEADER = '''//! Hammer-contact tables: the shipped instrument, per note and per hammer grade.
