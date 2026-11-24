@@ -2630,6 +2630,20 @@ grounded metal is probably well away (review: a guess).
   neighbours mirrored and no tilt, as shipped). Same measure as E2, reported beside it.
 - **Read:** if the bark moves by dB, the maintainer hears both ends before step 6's ear gate chooses.
   A photo of the action under the bass pickup, with a rule in frame, would settle the plane.
+- **Result (2026-11-23; local-docs/pickup-rev/step4/bass_closure_K.json; corner tables
+  local-docs/pickup-rev/step4/bracket_r01_14/).** Both builds carry E2(c)'s extended law; the converged
+  plane is the -120 mm corner (coarse knots at both planes, 38 each, the bracket tool's correction).
+  Converged minus -12 mm, Sensor partial tracks, 0.2-1.2 s, dB:
+
+  | | H1 | H2 | H3 | H4 | H6 | H8 | worst of H4-H9 |
+  |---|---|---|---|---|---|---|---|
+  | A1 | -1.45 | +0.15 | -0.19 | +0.19 | +0.20 | +0.26 | 0.26 |
+  | C2 | -1.18 | +0.15 | -0.16 | +0.19 | +0.21 | +0.26 | 0.26 |
+
+  - The bark partials move little on their own (<= 0.26 dB), but the fundamental drops 1.2-1.45 dB, so
+    against H1 the upper partials rise about 1.2-1.7 dB: the converged plane is the barkier end.
+  - Read: the balance moves by dB, so the maintainer hears both planes at step 6's ear gate. Nothing
+    evidences either plane; the photo named above would.
 
 **X. The extension itself (registered; the change follows only if E or K says it matters, or as part
 of the closure decision).**
