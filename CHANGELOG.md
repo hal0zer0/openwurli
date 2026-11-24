@@ -37,7 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the hand-set amplitudes it scattered.
 - `WurliEngine::set_hammer_contact_scale` keeps its meaning (a multiplier on
   the felt's contact time; below 1 is harder) and its 0.5-2 range; it now
-  changes the felt's stiffness inside the contact integration.
+  changes the felt's stiffness inside the contact integration. Harder felt is
+  heard as a brighter strike (more of the reed's upper modes), not a louder
+  one: at C2 fortissimo it can even leave the fundamental slightly smaller,
+  since the harder felt loses more energy.
 - **A note-on at velocity 0 is a note-off**, as in MIDI 1.0. It used to start
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
