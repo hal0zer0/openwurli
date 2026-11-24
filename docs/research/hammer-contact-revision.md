@@ -2955,8 +2955,42 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     spread is reported.
 - **Confound, reported beside the result:** the model's H1 decays at the fitted linear law (known
   debt), so the model's H1 change is shown next to the recording's.
+- **Operational detail, fixed before the run** (check 10a found no model line at B2, C3 and D3):
+  - A note is scored only if the shipped law's own onset line is detected. Elsewhere no candidate's
+    change can be read, so the note is reported and not scored.
+  - At a scored note, a candidate whose line vanishes counts as inconsistent, since the recording's
+    line is detected there.
 - **Outcome.** The data only (`high_mode_decay` in tools/data/hammer_instrument.json). Adopting a
   law changes the sound, so it is the maintainer's call.
+- **Result (2026-11-24; `tools/mode2_decay_law_check.py`;
+  local-docs/pickup-rev/step4/mode2_decay_law.json): no candidate is supported, and the shipped law
+  fails at every scored note.**
+  - 12 notes are scored. D5, A5, D6 and E6 are excluded because their files end before the late
+    window. B2, C3 and D3 are not scored, because the model's line is below detection at onset.
+  - Consistent at (of 12):
+    - the fundamental's rate (shipped): 0;
+    - constant Q: 2 (C5, F5);
+    - Rayleigh: 0 (its late line vanishes where the unit's is still detected).
+  - The unit's mode-2 line falls against H1 at every note, by 13-46 dB from the onset window to
+    the late one.
+  - Under the shipped law the model's line holds or rises against H1 (+0.1 to +12.6 dB). The
+    shipped low corner is therefore refuted as a description of the real reed, which was what 10b's
+    one-sided test could not see.
+  - **Post hoc reading (not registered; for the follow-up only):**
+    - *B3 and C4.* Under the shipped law the model's mode-2 line RISES 10-13 dB in absolute level,
+      with H1 flat, as the unit's H1 is. The unit's line falls 14-16 dB.
+      - A rise under any loss law is transduction: at the model's middle swing the reed folds
+        through the thin middle band, and the pickup's mean slope grows as the swing decays.
+      - So at those notes no decay law can be judged until the middle swing is known. It is the
+        middle register's face of the bass-swing question (study B).
+    - *Treble (F#5-C6).* The transduction change is small. Constant Q tracks the unit's absolute
+      line decay within about 9 dB: F5 -30.2 against -28.8, G5 -33.4 against -41.9, B5 -41.8
+      against -33.2.
+    - *Middle (F4-C5).* The unit's line falls faster than constant Q gives and slower than
+      Rayleigh.
+  - **Follow-up, for registration if wanted:** the same observable on the reference set's lower
+    layers (v74 and v95), where the swing is smaller and the transduction flatter. It would separate
+    the decay law from the swing.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
