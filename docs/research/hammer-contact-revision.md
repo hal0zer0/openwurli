@@ -2501,6 +2501,25 @@ physics review asked for before the velocity map).**
   - Read: if a note's soft level spans more than 10 dB across the three τ_d values, the soft
     treble's depth is unresolved by the unmeasured felt loss.
 
+- **Check A result: the bark does not rest on the decay corner** (`tools/decay_corner_check.py`).
+  - With modes 2–7 at 2× and 3× the fundamental's rate, every bark partial (H4, H6, H7, H9) at
+    A1, C2, F2 and A2 moves by at most 0.05 dB. Any partial moves by at most 0.2 dB (H8 at F2).
+  - Mode 2 sits 45–47 dB under mode 1 at the pickup. The bark is mode 1's swing through the
+    overlap law, as §5o said.
+  - So the low corner can ship, labelled provisional, without moving what the ear gate chose.
+- **Check B result: F#6's soft depth is unresolved by the felt loss; C6 and C7 are not**
+  (`tools/velocity_response.py --tau-d`; local-docs/pickup-rev/velocity/tau_d/).
+  - The shipped-τ_d run reproduces the velocity response to 0.0 dB.
+  - Soft level re C4 (power mean over 0.25–0.7 m/s) at τ_d 0.01 / 0.077 / 0.3 ms:
+    - C6: −15.5 / −17.3 / −14.8 dB (span 2.5);
+    - F#6: −45.5 / −41.1 / −34.1 dB (span 11.4, past the 10 dB read);
+    - C7: −54.7 / −53.0 / −49.8 dB (span 4.9).
+  - At ff, C7 is −21.3 / −23.1 / −15.2 dB re C4. More loss shortens C7's contact (1.89 / 1.65 /
+    1.35 T1 at 2.9 m/s) and fills its −80 dB null at 0.5 m/s (−49.4 dB at 0.3 ms).
+  - Reading: across its whole prior, felt loss moves F#6's soft depth by 11 dB and C7's by 5 dB.
+    Neither leaves the top notes near C4 at a light touch. The lever ranked first changes the
+    depth, not the collapse.
+
 **Integrator budget for step 4** (`tools/contact_budget.py`; adequacy stated in the tool before
 the first run; local-docs/pickup-rev/velocity/contact_budget.json).
 - **The prototype** integrates 20 modes over a 41-point crown, with a step of 1/200 of the

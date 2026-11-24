@@ -12,7 +12,7 @@ of the contact integrator is tested against.
 
 Usage:
     python tools/velocity_response.py CANDIDATE.json OUT.json [--bench BENCH] [--analyze ANALYZE]
-        [--speeds 0.25 0.35 ...] [--notes 33 ... 96]
+        [--speeds 0.25 0.35 ...] [--notes 33 ... 96] [--tau-d S]
 """
 
 import argparse
@@ -55,8 +55,11 @@ def main():
     ap.add_argument("--analyze", default="")
     ap.add_argument("--speeds", type=float, nargs="+", default=None)
     ap.add_argument("--notes", type=int, nargs="+", default=list(range(33, 97)))
+    ap.add_argument("--tau-d", type=float, default=None, help="felt loss tau_d (s) in place of the candidate's")
     a = ap.parse_args()
     cand = load_candidate(a.candidate)
+    if a.tau_d is not None:
+        cand["tau_d"] = a.tau_d
     speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), 3)})
     rows = {}
     with tempfile.TemporaryDirectory() as tmp:
