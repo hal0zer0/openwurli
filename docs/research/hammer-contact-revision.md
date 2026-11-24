@@ -2108,6 +2108,32 @@ stage 7 does not run.**
     candidate.
   - **The ear-gate renders drop `output_scale`'s per-note levelling** (bench `--anchor-only`): the
     maintainer hears the balance that ships once the levelling retires (§1).
+- **Step 3 on g8 (2026-11-23):** level-based F4 amendment (§5o), anchor-only renders; outputs in
+  local-docs/pickup-rev/step3_g8/.
+  - **Candidates; each passes every check at both corners:**
+    1. rows [11, 13] and [12, 14] (ESS 324 / 202 and 399 / 264): pair 1472, damper-felt;
+    2. row [13, 16] (513 / 355): pair 5804, damper-felt;
+    3. row [14, 18] (586 / 414): pair 1371, blank-pickup;
+    - no-F3 reference: pair 11323, code split, never shipped.
+  - **Parameters, candidates 1 / 2 / 3:**
+    - z* bass / middle / treble (mm): 1.27 / 1.25 / 0.57; 1.53 / 1.51 / 0.63; 2.23 / 1.41 / 0.71.
+    - m_h bass / middle / treble (g): 3.81 / 2.63 / 1.81; 3.02 / 2.42 / 1.39; 2.18 / 1.87 / 1.19.
+    - k: 1.80 / 2.03 / 1.69. τ_d (ms): 0.045 / 0.042 / 0.077. v_max (m/s): 3.40 / 3.98 / 3.61.
+    - A1 strike and contacts: 0.54 L with 2 contacts; 0.63 L with 2; 0.51 L with 1.
+    - A1 swing: 7.3 / 4.3 / 9.1 mm.
+  - **The shipped top-octave balance** (Δ re C4, best voicing, both corners within 0.2 dB), MIDI 84
+    / 90 / 96:
+    - at ff: +6.0 / −0.8 / −16.9; +5.6 / −0.2 / −17.6; +4.7 / −1.2 / −16.7;
+    - at v/2: about +1 / −10 to −12 / −25 to −32 dB;
+    - at v/4: MIDI 90 and 96 fall below the level tables' floors (more than ~30 dB down).
+    - The treble collapses at soft playing: the velocity map's open problem (§5l), together with the
+      unmeasured top felt.
+  - **F1-middle's dependence on MIDI 69–71:** with them unscored, the full rule keeps 88–95 % of each
+    row's posterior. Every candidate passes F1-middle with and without them.
+  - **Anchor-only listening renders** (+14 dB common gain; 30 ms fade and 0.5 s gap per note).
+    Measured attack RMS at ff puts the bass 6–9 dB under C4 (A1 −42 to −45 against C4 −36 dBFS).
+    The retired levelling had been lifting it, so the shipped balance moves in the bass as well as
+    at the top.
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
