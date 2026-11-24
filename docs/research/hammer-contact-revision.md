@@ -2828,6 +2828,23 @@ of the closure decision).**
      - So the played contact changes what was heard at both ends; the ear gate repeats on it (step 6).
        The top-note pulse also bears on the soft-treble question: a light top-key strike still makes
        an attack even where its tone collapses.
+     - **The velocity response on the engine's own voice** (report-only, no read registered;
+       `tools/velocity_response.py --engine`; local-docs/pickup-rev/step4/velocity_engine.json). The
+       §5r statistic (attack RMS over 250 ms, full chain), re C4 at the same speed, engine against the
+       ear-gate path (dB):
+
+       | MIDI | 0.25 m/s | 0.5 m/s | 1.0 m/s | 2.9 m/s |
+       |---|---|---|---|---|
+       | 84 | -31.6 / -36.3 | -18.2 / -18.5 | -7.5 / -7.6 | +1.6 / +1.6 |
+       | 90 | -38.2 / -53.0 | -37.2 / -43.8 | -25.8 / -26.4 | -5.9 / -6.0 |
+       | 94 | -40.7 / -69.3 | -39.9 / -47.1 | -35.8 / -39.7 | -15.3 / -15.5 |
+       | 96 | -42.4 / -57.8 | -42.7 / -79.5 | -39.7 / -52.7 | -22.7 / -23.1 |
+
+       - At a light touch the push pulse carries the top keys' attack: 10-35 dB above the ear-gate
+         path, and the nulls (C7 at 0.5 m/s) are filled. At ff nothing changes beyond the re-held anchor
+         (C4 itself moves -2.3 dB at every speed, the anchor's own change).
+       - A 1-2 ms pulse is a tick, not a tone: this makes the top keys audible at a light touch without
+         making them speak. The soft-treble question stands on the technician's recording.
    - **The shipped pickup tables' solved range is exceeded in the bass.** Every bass note (MIDI 33-52)
      swings past the tables' +-4.5 mm at MIDI 127 (A1 9.1 mm; 11.2 mm at v_max); the law is held flat
      beyond. The ear-gate renders went through the same tables, so this is what was heard, but the

@@ -32,6 +32,7 @@ from hammer_step3 import note_variants, reed  # noqa: E402
 # Hammer-speed ladder (m/s), log-spaced: from the let-off floor (the hammer must fly the 1/8" let-off against
 # gravity, ~0.25 m/s; plan §5l) through the ff convention (2.9 m/s) to the instrument's fastest key (v_max).
 LADDER_MS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.9)
+V_PP_MS, V_FF_MS = 0.25, 2.9  # the registered velocity map's ends (plan §5r): --engine reaches only these speeds
 RENDER_VELOCITY = 127      # the output gain is the level anchor for every note and velocity
 RENDER_S = 1.0             # render length; the level window is the attack
 ATTACK_WINDOW_MS = 250     # attack RMS window, as for the ear-gate measurements
@@ -57,6 +58,9 @@ def main():
     ap.add_argument("--speeds", type=float, nargs="+", default=None)
     ap.add_argument("--notes", type=int, nargs="+", default=list(range(33, 97)))
     ap.add_argument("--tau-d", type=float, default=None, help="felt loss tau_d (s) in place of the candidate's")
+    ap.add_argument("--engine", action="store_true",
+                    help="measure the engine's own voice (`render --hammer-speed`, the contact played) instead of "
+                         "the modal state at separation; speeds outside the velocity map are skipped")
     a = ap.parse_args()
     cand = load_candidate(a.candidate)
     if a.tau_d is not None:
@@ -85,12 +89,14 @@ def main():
                            energy_err=float(r["energy_err"][0]), rebound=float(r["rebound"][0]),
                            d_peak_mm=float(r["d_peak_mm"][0]),
                            q=[float(x) for x in r["q"][0]], qd=[float(x) for x in r["qd"][0]])
-                if a.analyze:
+                in_map = V_PP_MS <= v <= V_FF_MS
+                if a.analyze and (in_map or not a.engine):
                     sp, wav = os.path.join(tmp, "s.spec"), os.path.join(tmp, "s.wav")
                     open(sp, "w").write(txt)
-                    subprocess.run([a.bench, "render", "--note", str(midi), "--velocity", str(RENDER_VELOCITY),
-                                    "--duration", str(RENDER_S), "--modal-spec", sp, "--output", wav],
-                                   check=True, capture_output=True)
+                    how = (["--hammer-speed", str(v), "--no-mlp"] if a.engine else
+                           ["--velocity", str(RENDER_VELOCITY), "--modal-spec", sp])
+                    subprocess.run([a.bench, "render", "--note", str(midi), "--duration", str(RENDER_S),
+                                    "--output", wav] + how, check=True, capture_output=True)
                     o = subprocess.run([a.analyze, wav, "--window-ms", str(ATTACK_WINDOW_MS), "--json"],
                                        check=True, capture_output=True, text=True).stdout
                     rec["attack_rms_dbfs"] = json.loads(o)["capture"]["rms_dbfs"]
