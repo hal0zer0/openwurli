@@ -2186,6 +2186,33 @@ stage 7 does not run.**
         73–74.
       - Whether the split should be conditioned on that evidence before step 4 is put to the physics
         review.
+  - **Amendment made AFTER the ear gate (2026-11-23; physics review): the shipped instrument's grade
+    boundaries.**
+    - **The evidence, counted once:**
+      - The damper-felt split itself came from the same vendor's damper-felt listing, so its hammer
+        groups are not a second source.
+      - The blank-pickup split has no hammer source: it was borrowed from the reed and pickup
+        sections.
+      - Factory drawing 503135 (Models 140 and 145, 1962; a different model) gives "HAMMER & FELT
+        ASSEMBLY - MIDDLE - #15 THRU #51". It agrees on bass|middle at keys 14|15 (MIDI 46|47) and
+        puts middle|treble at 51|52 (MIDI 83|84), matching neither split.
+      - So the lower boundary has a factory-plus-vendor case for 46|47; the upper one is
+        unsettled.
+    - **Decision rule:** the posterior is NOT conditioned. The reported uncertainty keeps all three
+      splits. The shipped instrument PREFERS the damper-felt boundaries.
+    - **Procedure:**
+      - Pair 1371 is rebuilt under the damper-felt split by step 3's own steps 4–7: p to the
+        median, z* re-solved per grade, strike points and reeds, and the re-check at both corners
+        with the drift guards.
+      - If it passes, it ships with damper-felt boundaries. The maintainer re-listens only to MIDI
+        47–52 (B2–E3) and 73–74 (C#5–D5), against candidate 3 as picked; the A1–C2 character is
+        unchanged.
+      - If it fails, the failing check and note are reported (a physics finding about those keys),
+        and the choice returns to the maintainer.
+    - The 140/145's 83|84 is not added as a fourth split on a cross-model drawing alone.
+    - **Technician ask, added:** with the same calipers, the felt thickness on adjacent hammer pairs
+      14/15, 20/21, 40/41, 42/43 and 51/52 of one 200A. A step between neighbours locates the grade
+      boundaries directly.
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
