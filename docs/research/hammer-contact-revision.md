@@ -3037,6 +3037,30 @@ review's real-unit route).**
   Sidewall-bounded cantilevers damp up to 5x more as the gap narrows (Eastman and Kimber 2014,
   per its abstract; the paper is not held). The fingers cover a short stretch of the reed, and only
   while it is in the band, so the law is a lower bound there.
+- **Result (2026-11-24; `tools/air_drag_egorov.py`; local-docs/pickup-rev/step4/air_drag_egorov.json).**
+  - **Known answer, partial.** At a constant C_d of 4.47 the rebuild gives the shipped table's
+    note-to-note shape exactly but its level at 6/7: 0.857 at all four bass knots, e.g. MIDI 36
+    0.305 against 0.356 dB/s per mm.
+    - The table's generator was not kept, so the constant factor is untraced.
+    - It cancels here, because the study applies C_eff / 4.47 to the shipped table.
+  - **C_eff (vortical) at the ff swing, then at 0.6x and 0.35x of it:**
+    - bass (A1-E3): 4.2-4.8, rising to 5.2-5.8 (κ_tip 2.6 to 0.6). Inside the guess band and near
+      the shipped 4.47. A1 and A#1 sit just under the source's β range (54, 57 against 58).
+    - middle: 5.4-5.9 at ff, falling to 2.8-4.2 as the swing shrinks (the intermediate regime).
+    - treble: 0.1-5, falling to nothing at the top keys, whose sub-millimetre swings sit in the
+      viscous regime. The shipped constant overstates the treble's drag, which is negligible there
+      either way.
+  - **Effect on criterion 2 at C2.** C_eff / 4.47 runs from 0.96 at the ff swing to 1.21 at 0.35x.
+    A constant x1.21 bounds the sourced law's help from above, and it still fails (4.60 against
+    4.69); x1.10 fails at 4.39 against 4.56.
+  - **Read.** The sourced free-air drag lies inside the guessed band and does not flip criterion 2
+    at C2; it narrows the miss to under 0.1 dB at most.
+  - What could still flip it:
+    - the bass linear decay floor (3.0 dB/s, evidence from before the octave correction);
+    - drag near the tip raised by the pickup's fingers (the sidewall effect, not held).
+  - The law itself is offered as the replacement for the guess. Its biggest audible change would
+    be the middle register at ff (about 1.2-1.3x the shipped drag). Adoption is the maintainer's
+    call.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
