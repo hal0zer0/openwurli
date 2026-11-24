@@ -5,6 +5,9 @@
 // Reed/voice synthesis
 pub mod filters;
 pub mod hammer;
+#[cfg(test)]
+mod hammer_oracle;
+pub mod hammer_tables;
 pub mod mlp_correction;
 pub mod pickup;
 pub mod pickup_tables;

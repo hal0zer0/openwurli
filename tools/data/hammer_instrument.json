@@ -47,6 +47,12 @@
   "midi_max": 127,
   "law": "v = v_pp * (v_ff / v_pp) ** ((m - 1) / 126), m = 127 x, clamped to m >= 1"
  },
+ "high_mode_decay": {
+  "law": "fundamental_multiple",
+  "multiple": 1.0,
+  "status": "provisional",
+  "note": "modes 2-7 decay at `multiple` x the fundamental's rate (plan \u00a75r open item 2)"
+ },
  "integrator": {
   "modes": 7,
   "crown_points": 41,
