@@ -2134,6 +2134,31 @@ stage 7 does not run.**
     Measured attack RMS at ff puts the bass 6–9 dB under C4 (A1 −42 to −45 against C4 −36 dBFS).
     The retired levelling had been lifting it, so the shipped balance moves in the bass as well as
     at the top.
+  - **Ear-gate observation (maintainer, 2026-11-23, before reading the listening guide):** the bass
+    sounds weaker than the middle and treble, levelling off about midway up. It is most pronounced in
+    the softer files but present in all.
+    - **Measured, candidate 1, attack RMS re C4 at the same stage** (anchor-only):
+      - at ff: A1 −7.1, C2 −6.5 / −6.6, A2 −3.8 dB;
+      - at v/4: −8.0, −8.2, −4.5 dB.
+      - The whole deficit is present at the pickup output; preamp, power amp and speaker move it by
+        ≤ 0.5 dB. So it is the voice (swing through the pickup law and its network), not the chain.
+    - **At soft levels perception adds to it:** the ear's sensitivity falls faster toward low
+      frequencies at lower SPL (equal-loudness contours), so the soft files sound more bass-weak than
+      their 8 dB.
+    - **Mechanism (model):**
+      - the pickup's input network (the drawn circuit's ~880 Hz corner) suppresses the low
+        fundamentals, so bass notes rely on the harmonics the reed makes passing through the pickup;
+      - and at large swings that output saturates: A1 swings 7.3 mm, far past where C4's level
+        flattens (~3 mm).
+      - The retired levelling had added about 6 dB to the bass.
+    - **Open: whether a real 200A sits this way.**
+      - The manual's uniform-volume goal, and voicing that mainly brings loud notes down, suggest a
+        voiced instrument is levelled by lowering the middle, if at all.
+      - The bass section's large-swing law (the far-field closure) is the biggest modelling
+        uncertainty there.
+      - A real equal-force recording of a bass note, C4 and C7 would settle the keyboard's balance
+        at both ends at once. It is a candidate for the next technician question.
+    - Common to every candidate, so it does not decide the ear gate.
 
 ## 5q. Lateral centring and side gaps (registered 2026-11-23, before any solve; sizing, report-only)
 
