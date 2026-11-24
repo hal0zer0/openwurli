@@ -2465,6 +2465,42 @@ physics review asked for before the velocity map).**
   3. **The level anchor:** C4 at MIDI 100 now strikes at 1.72 m/s. Step 5 re-holds `target_db`
      there.
 
+**Physics review of the map (2026-11-23), and two report-only checks registered before running.**
+- **Q1, the top end:** agreed, v_ff at MIDI 127. It is the one point tied to evidence (10a's top
+  layer). v_max is the model's guarantee margin, not a player's speed.
+- **Q2, the soft treble:** plausible in kind, not yet in depth.
+  - C4's own range (21.8 dB) is the speed range (21.3 dB), so C4 is linear. F#6's 68.9 dB means
+    about 48 dB comes from the contact's shape alone.
+  - For contacts much longer than T1, the residual is set by the force pulse's sharpest feature,
+    not its length. In the Stulov form the onset is smooth (F ~ t^1.85), so the release dominates,
+    and τ_d sets the release. As τ_d → 0 both ends go smooth and the collapse deepens.
+  - The shipped τ_d (0.077 ms) is low in its 0.01–0.3 ms prior; §5m's Stulov-form fits give
+    0.10–0.29 ms.
+  - Lever order: τ_d and the release form; the top felt; p at small compression; m_h (weak); reed
+    geometry. A hard core is an ff lever, because soft strikes reach it last.
+  - The −80 dB null, and the drops with harder playing, belong to a symmetric, deterministic
+    contact. Arc motion and felt inhomogeneity smear real nulls. The maintainer's light-touch
+    answer is the evidence.
+- **Q3, high-mode decay:** ship the low corner, labelled provisional, but first check that the
+  pick does not rest on it.
+  - ω² is Rayleigh damping, a convenience. For steel the textbook terms are thermoelastic (a
+    frequency-flat rate above Zener's f0, about 55–80 Hz here) and constant-Q losses (rate ∝ ω).
+    The measured mode-2 rate should pick the exponent.
+  - At A1, f1 is near Zener's f0, so modes 2–7 would decay at about twice the fundamental's rate.
+- **Check A (decay corner), report-only:**
+  - The shipped instrument's ff strike (2.9 m/s) at A1 and C2, also A2 and F2, rendered anchor-only
+    with modes 2–7 decaying at 1×, 2× and 3× the fundamental's rate.
+  - Sensor partial tracks, 0.2–1.2 s, H1–H9: mean level per partial (power mean of the segments).
+  - Read: if H4, H6, H7 or H9 drops by more than 1 dB at 2× or 3×, the bark rests partly on the
+    decay corner, and the maintainer is told before step 4.
+- **Check B (τ_d), report-only:**
+  - C6, F#6 and C7, with C4 as the reference, struck at the nine speeds with τ_d 0.01, 0.077 and
+    0.3 ms, everything else fixed. Attack RMS as in the velocity response.
+  - The soft level is each note's power mean, re C4 at the same τ_d, over the speeds MIDI 1–64
+    reaches (0.25, 0.35, 0.5, 0.7 m/s).
+  - Read: if a note's soft level spans more than 10 dB across the three τ_d values, the soft
+    treble's depth is unresolved by the unmeasured felt loss.
+
 **Integrator budget for step 4** (`tools/contact_budget.py`; adequacy stated in the tool before
 the first run; local-docs/pickup-rev/velocity/contact_budget.json).
 - **The prototype** integrates 20 modes over a 41-point crown, with a step of 1/200 of the
