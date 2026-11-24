@@ -2191,6 +2191,51 @@ stage 7 does not run.**
 
 **Not done:** no per-note gain and no fitting. The result is a physical range, not a choice.
 
+**Amendment after physics review (2026-11-23, before any solve).**
+- **Part 1 is expected to move Δ at MIDI 84/90/96 by only about −1.1 to +0.9 dB** (law form,
+  derived; the solve settles it).
+  - The top reeds rest 0.085 mm outside the band and swing 0.02–0.05 mm, so their slope barely
+    depends on the gap (0 to +1.9 dB).
+  - C4 swings through the band and gains about the full +1.05 dB.
+  - It will not close C7. It runs for fidelity.
+- **An offset reed is a fault, not a voicing tool, in the manual.** §18: unequal spacing gives an
+  "undesirable loud tone". p. 33: a note "extra loud or harsh" is cured by centring the reed.
+  - Physics agrees: C is even and convex in e, so an offset only adds level. In band the upper bound
+    is −20·log(1 − (e/g)²): +0.24 / 1.0 / 2.4 / 4.9 dB at e 0.025 / 0.05 / 0.075 / 0.1 mm for
+    g 0.152.
+  - So the touch-margin scan is sizing only. Any F4 allowance uses the residual after feeler-gauge
+    centring, about .0005–.001″ (0.013–0.025 mm; a rule of thumb): ≤ 0.24 dB even in band.
+  - H2/H1 is reported beside the level as its cost (the manual pairs "loud" with "harsh").
+  - Premise corrected: even harmonics come from vertical asymmetry about rest, not from left-right.
+    An offset moves H2/H1 because the near gap's sharper edge weighs more.
+- **Which part a technician moves matters more.**
+  - If the reed is centred by bending a pickup finger, one adjustment changes ONE gap (g − x, g).
+    That is first order in x, where a symmetric offset e is second order, and it moves the
+    neighbour's gap too.
+  - The technician's "one or two thousandths" fits a single gap: in band, one gap .001″ narrower is
+    +0.8 dB, against +0.24 dB for a symmetric .001″ offset.
+  - The full cell therefore also runs one-gap cases (g_L = g − x, g_R = g).
+  - **Registered check:** the grounded reed screens its two gaps from each other, so
+    C(u; g_L, g_R) ≈ ½[C_sym(u; g_L) + C_sym(u; g_R)] (a guess). If the full cell confirms it, every
+    case comes from half-cell solves.
+  - Which part is moved is asked of the manual (§18 and Fig. O) first.
+- **Solver caveats:**
+  - e is taken as uniform along the engagement. A reed swung about its screw, or a finger bent near
+    its end, needs a slice average, as for tilt.
+  - Electrostatic pull-over is negligible: ≤ 2e-4 N against about 7e4 N/m of lateral stiffness at
+    C7, a few nm.
+  - The offset couples torsion at first order, but exciting it needs an off-axis strike and it is
+    ultrasonic at the top, so it is left out.
+  - The neighbours stay centred and at rest. One run at the largest e with the neighbour moved
+    ±0.1 mm checks the screening.
+- **Inputs:**
+  - The feeler-gauge gaps are read as ±.0005″ (.001″ blade steps).
+  - The reed width enters weakly: one ±10 % run at MIDI 96 bounds it.
+  - The caliper reading changes t_r. Part 1 is a difference at fixed t_r, so it re-runs only if t_r
+    moves by more than 10 %.
+- **Later technician question** (through the maintainer): do technicians off-centre a reed on
+  purpose to lift a weak treble note, and does it then sound harsh?
+
 ## 6. Steps
 
 0. Done: the source readings, the Fig. 5 digitisation, and the physics review with the FE code.
