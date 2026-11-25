@@ -31,6 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   felt setting stays on solved data (a test checks it). The in-range bass data
   picks up the pickup solver's grid fix at the same time (at most 0.33 % of
   the law's range, about 0.1 dB). The middle and treble tables are unchanged.
+- **The pickup law now follows the fingers' own charge.** The pickup's signal
+  is the charge on its fingers, but the field-solved law so far was only the
+  part induced by the moving reed. The fingers' total also counts the field
+  lines the reed takes from the RF shield and the neighbouring reeds as it
+  moves. Every section is re-solved that way. The change is small: each
+  table's swing grows 1-3 %, and levels and harmonics move by under 0.3 dB.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
@@ -45,7 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
 - **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -31.86 dB).
+  at the same preamp-input level as before (`target_db` -29.55 -> -31.78 dB,
+  including the pickup law's change).
 
 ### Added
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every

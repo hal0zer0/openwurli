@@ -116,8 +116,10 @@ impl Default for CalibrationConfig {
             // Held statistic: C4 at MIDI 100, RMS over 100-400 ms at the bench's preamp tap
             // (tools/pickup_rev_metrics.py `typical_rms`: volume 0.80, speaker 0, MLP off) =
             // -55.644 dBFS. Re-held for the hammer contact (C4 at MIDI 100 now strikes at
-            // 1.72 m/s): -29.55 -> -31.86 dB, measured -55.646 dBFS.
-            target_db: -31.86,
+            // 1.72 m/s): -29.55 -> -31.86 dB, measured -55.646 dBFS. Re-held for the pickup law
+            // from the fingers' total charge (hammer-contact plan §5s R): -31.86 -> -31.78 dB,
+            // measured -55.645 dBFS.
+            target_db: -31.78,
         }
     }
 }

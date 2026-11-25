@@ -63,6 +63,16 @@ itself is the law, compiled in as a per-section table with C²-continuous (cubic
 interpolation. The field solve is 2D: it treats the finger as long compared with g_s and ignores
 the 3D fringe at the finger's end.
 
+**Which charge (revised 2026-11-24; hammer-contact plan §5s R).** The pickup's current is
+V_p dQ_f/dt, where Q_f = C_ff V_p is the fingers' own charge: the self-coefficient C_ff, with every
+other conductor grounded. The law above, as first shipped, was the reed-to-finger mutual term
+alone. That misses the lines the moving reed takes from the RF shield, the far plane and the
+neighbouring reeds. The shipped tables are now solved from the fingers' total charge
+(`--charge total`), with the same geometry, grid and smoothing; the mutual is kept beside it for
+attribution. At the shipped plane (-12 mm) each section's range grows 0.9-2.8 % and no
+registered check changes verdict. With a far plane at -120 mm, the bass tails change asymmetry,
+and A1/C2's fundamental at MIDI 127 drops 6-8 dB (the hammer-contact plan's step-6 ear gate).
+
 In the model, with `disp` the reed's modal displacement (model units, ≈1 at ff):
 
 ```text
