@@ -3199,7 +3199,8 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       serve both. The model's whole-length uniform reed remains the best match to the reference
       set's mode-2 data and stays.
     - What would settle it is a measurement on a 200A: reed 1's free length (bar face to tip) and
-      its tongue width at the bar face, by rule. It is added to the technician list.
+      its tongue width at the bar face, by rule. It is proposed as a follow-up item for the
+      technician, which the maintainer forwards.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
