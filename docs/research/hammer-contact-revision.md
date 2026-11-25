@@ -4033,6 +4033,22 @@ unchanged.**
   - score a vanished line explicitly;
   - take its band from independently measured scatter, or test per register;
   - use an onset window short against the fastest candidate's decay.
+- **Since the decision (2026-11-25): the anchor has a measured analogue.** Read by the
+  source-holder, not scored.
+  - **Baker, Woolam & Young 1967** (Int. J. Mech. Sci. 9:743) measured thin cantilevers in a
+    small rigid vise on a massive base, in vacuum, which leaves the material's loss plus the
+    vise's.
+    - Their beam 4 is a spring-scale alloy, 0.48 mm thick and 1 in wide. Its logarithmic decrement
+      is about the same for modes 1-3: 1.62-2.52e-3, 1.93-2.87e-3 and 1.49-2.33e-3 across the
+      amplitudes tested. That is constant Q with Q_2 ≈ Q_1, about 1100-2100.
+    - Their aluminium beam's mode 2 is about 1.3 times mode 1.
+    - So the anchor Q_2 = Q_1 is no longer without evidence. It holds on a vise-clamped thin
+      cantilever, though not a 200A reed. Those beams ring at 6-110 Hz, not 55-2100 Hz, and their
+      vise is rigid where the 200A's reed sits under one screw on a cast bar.
+  - In air, their decrement grows with amplitude and depends little on the mode at equal
+    amplitude.
+  - **Clamp microslip** (Huang & Saulson 1998) adds a loss that rises with amplitude. Hard,
+    flat bolted clamps cut it about ninefold.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
