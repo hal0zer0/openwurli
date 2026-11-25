@@ -3126,6 +3126,21 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     - If none is consistent with both, the conflict stands, and F's shape is suspect: the clamp's
       compliance or the inboard measurement.
     - Report-only either way; no geometry changes without the maintainer.
+  - **Result (2026-11-25; `tools/reed_clamp_fit.py --lump`): consistent with both: none.**
+    - **The lump raises f2/f1; it does not lower it.** The bands climb with lump length at every
+      base:
+      - whole length: 6.27-7.06 (point) up to 6.28-7.60 (8 mm rigid);
+      - base 11 mm: 7.74-9.65 up to 8.56-10.66.
+      The hypothesis behind F3, that the lump's extent lowers mode 2, is wrong.
+    - **F2** stays at 4 of 5 for the whole length under every lump and 0 of 5 for every base.
+      **F's** profile rms is 0.65-1.03 px for bases 9-13 mm under every lump, against 4.7 px for
+      the whole length.
+    - **Read.** The conflict stands. The reference set's bass mode-2 ratios rule out a free length
+      9-13 mm shorter, under any solder shape tried. So F's shape is the suspect: a compliant
+      clamp, the frame's instrument, or the two small inboard deflections. The model's
+      whole-length geometry stands.
+    - The frame's inboard points are best re-measured at full resolution (with their
+      uncertainty) before F is weighed again.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**

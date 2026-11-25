@@ -16,8 +16,13 @@ against the FE f2/f1 on the whole length and on free lengths with a 9 / 11 / 13 
 the blank bracketed 0.020 / 0.024 / 0.026 in. Consistent at a note if the measured ratio is inside the band;
 supported at 4 of the 5 notes when the whole length is not.
 
+F3 (--lump, registered before running): the solder spread over the last 3 / 5 / 8 mm (soft: added mass only;
+rigid: that stretch's EI x 1000), solved to pitch, on bases 0 / 9 / 11 / 13 mm; a combination is consistent with
+F2 at 4 of the 5 ratio bands (blank bracketed) and with F at a reed-1 profile rms of 1.5 px or less with the clamp
+at the back end minus the base.
+
 Usage:
-    python3 -I tools/reed_clamp_fit.py [--mode2]
+    python3 -I tools/reed_clamp_fit.py [--mode2 | --lump]
 """
 
 import json
@@ -25,12 +30,13 @@ import os
 import sys
 
 import numpy as np
+import scipy.linalg as sl
 from scipy.optimize import brentq, least_squares
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_hammer_tables import DEFAULT_INSTRUMENT  # noqa: E402
 from hammer_contact_eval import fe_modes  # noqa: E402
-from reed_fe import (A4_HZ, A4_MIDI, INCH, N_ELEMENTS, N_ELEMENTS_PITCH, PITCH_TOL, RHO, SOLDER_BRACKET, fe,  # noqa: E402
+from reed_fe import (A4_HZ, A4_MIDI, INCH, N_ELEMENTS, N_ELEMENTS_PITCH, PITCH_TOL, RHO, SOLDER_BRACKET, E, fe,  # noqa: E402
                      reed_len, width)
 
 MIDI = 33                                    # reed 1
@@ -48,6 +54,10 @@ MODE2_BASES_MM = (0.0, 9.0, 11.0, 13.0)          # 0 = the whole tabulated lengt
 MODE2_BLANKS_IN = (0.020, 0.024, 0.026)
 MODE2_SUPPORT = 4                                 # of the 5 notes
 MM = 1e-3
+# F3
+LUMP_LENGTHS_MM = (0.0, 3.0, 5.0, 8.0)            # 0 = a point mass at the tip
+RIGID_EI_FACTOR = 1000.0                          # a bonded blob much thicker than the reed
+F_RMS_CONSISTENT_PX = 1.5                         # registered: about twice F's best fit
 
 
 def mode_shape(L_f):
@@ -103,6 +113,80 @@ def mode2_ratio(midi, L, t):
     return float(om[1] / om[0])
 
 
+def fe_lump(L, W, t, mt, lump, rigid, nm, ne=N_ELEMENTS):
+    """(omega, xe, phi) of a uniform blank t on L with solder mass mt: a tip point mass (lump 0) or spread over
+    the elements centred within the last `lump` m (soft: mass only; rigid: EI x RIGID_EI_FACTOR there)."""
+    xe = np.linspace(0, L, ne + 1); h = L / ne; nd = 2 * (ne + 1)
+    K = np.zeros((nd, nd)); M = np.zeros((nd, nd))
+    in_lump = [(xe[e] + xe[e + 1]) / 2 >= L - lump for e in range(ne)] if lump > 0 else [False] * ne
+    n_lump = max(sum(in_lump), 1)
+    A, I = W * t, W * t ** 3 / 12
+    kb = np.array([[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h],
+                   [6 * h, 2 * h * h, -6 * h, 4 * h * h]]) / h ** 3
+    mb = np.array([[156, 22 * h, 54, -13 * h], [22 * h, 4 * h * h, 13 * h, -3 * h * h], [54, 13 * h, 156, -22 * h],
+                   [-13 * h, -3 * h * h, -22 * h, 4 * h * h]]) * h / 420
+    for e in range(ne):
+        i = 2 * e
+        ei = E * I * (RIGID_EI_FACTOR if (in_lump[e] and rigid) else 1.0)
+        rho_a = RHO * A + (mt / (n_lump * h) if in_lump[e] else 0.0)
+        K[i:i + 4, i:i + 4] += ei * kb
+        M[i:i + 4, i:i + 4] += rho_a * mb
+    if lump <= 0:
+        M[-2, -2] += mt
+    K, M = K[2:, 2:], M[2:, 2:]
+    w2, V = sl.eigh(K, M, subset_by_index=[0, nm - 1])
+    return np.sqrt(w2), xe, np.vstack([np.zeros(nm), V[0::2, :]])
+
+
+def lump_to_pitch(midi, L, t, lump, rigid, nm):
+    W, f = width(midi), A4_HZ * 2 ** ((midi - A4_MIDI) / 12)
+    w1 = lambda mt: fe_lump(L, W, t, mt, lump, rigid, 1)[0][0] / (2 * np.pi)  # noqa: E731
+    mt = brentq(lambda x: w1(x) - f, 0, SOLDER_BRACKET * RHO * W * L * t) if w1(0.0) > f * PITCH_TOL else 0.0
+    return fe_lump(L, W, t, mt, lump, rigid, nm)
+
+
+def lump_profile_rms(base_mm, lump, rigid):
+    """F's reed-1 profile fit with the clamp at the back end minus the base (a and the tip fitted)."""
+    t = json.load(open(DEFAULT_INSTRUMENT))["notes"][str(MIDI)]["t_tip_m"]
+
+    def model(p):
+        a, x_t = p
+        s = reed_len(MIDI) / (BACK_PX - x_t)
+        x_c = BACK_PX - base_mm * MM / s
+        L_f = reed_len(MIDI) - base_mm * MM
+        _, xe, phi = lump_to_pitch(MIDI, L_f, t, lump, rigid, 1)
+        w = phi[:, 0] / phi[-1, 0]
+        return a * np.interp((x_c - X_PX) * s, xe, w) - PP_PX
+    r = least_squares(model, [80.0, 280.0], bounds=([1.0, TIP_BOUNDS_PX[0]], [1e3, TIP_BOUNDS_PX[1]]))
+    return float(np.sqrt(np.mean(r.fun ** 2)))
+
+
+def lump_check():
+    both = []
+    for base in MODE2_BASES_MM:
+        for lump_mm in LUMP_LENGTHS_MM:
+            for rigid in ((False,) if lump_mm == 0 else (False, True)):
+                n = 0
+                bands = []
+                for midi, meas in MODE2_MEASURED.items():
+                    r = [float(o[1] / o[0]) for o in (lump_to_pitch(midi, reed_len(midi) - base * MM, b * INCH,
+                                                                     lump_mm * MM, rigid, 2)[0]
+                                                       for b in MODE2_BLANKS_IN)]
+                    bands.append((min(r), max(r)))
+                    n += min(r) <= meas <= max(r)
+                rms = lump_profile_rms(base, lump_mm * MM, rigid)
+                f2_ok, f_ok = n >= MODE2_SUPPORT, rms <= F_RMS_CONSISTENT_PX
+                kind = "point" if lump_mm == 0 else ("rigid" if rigid else "soft")
+                print(f"base {base:4.1f} mm, lump {lump_mm:3.1f} mm {kind:5s}: F2 {n}/5 "
+                      f"(bands {min(b[0] for b in bands):.2f}-{max(b[1] for b in bands):.2f}) | F rms {rms:.2f} px"
+                      f"{'  <- BOTH' if f2_ok and f_ok else ''}")
+                if f2_ok and f_ok:
+                    both.append((base, lump_mm, kind))
+    print("CONSISTENT WITH BOTH: " + (", ".join(f"base {b:.0f} mm, lump {l:.0f} mm {k}" for b, l, k in both)
+                                      if both else "none"))
+    return 0
+
+
 def mode2_check():
     verdict = {}
     for base in MODE2_BASES_MM:
@@ -127,6 +211,8 @@ def mode2_check():
 def main():
     if "--mode2" in sys.argv[1:]:
         return mode2_check()
+    if "--lump" in sys.argv[1:]:
+        return lump_check()
     rng = np.random.default_rng(KA_SEED)
     s_ka = reed_len(MIDI) / (BACK_PX - KA_TIP_PX)
     xe, w, _ = mode_shape((KA_CLAMP_PX - KA_TIP_PX) * s_ka)
