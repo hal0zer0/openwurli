@@ -3029,6 +3029,25 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     pickup's gain and edge position cancelling. On the technician's held A1 / C2 recording, that
     scores criterion 2 on a real 200A. It is to be registered and proven on an engine render
     through the same tap first, because the chain's phase adds a constant timing bias.
+  - **First measured bass swing (2026-11-25; frame-measured from a third-party slow-motion video,
+    not published).**
+    - **The shot.** One strike of a 200-series reed 1 (A1, identified by position and frequency),
+      side-on, fixed camera, 37 frames. The apparent 6.815 Hz is 54.5 Hz at the title's 240 fps.
+    - **Measured.** Peak-to-peak deflection at six points along the reed, symmetric about rest
+      within 2 px. No decay is measurable over 0.1 s.
+    - **At the finger region**, extrapolated along the first-mode shape: 8.7-10.5 mm
+      peak-to-peak, 4.4-5.2 mm zero-to-peak.
+      - This scale takes 2.95 in as the whole reed, from its back end to the tip. Our length
+        table calls 2.95 in reed 1's vibrating length. If that is right, the scale grows
+        9-19 % and the swing is 4.8-6.2 mm. Which one the forum's lengths are is open; it bears
+        on every reed's modal mass, not just this shot.
+    - **Unknown:** the strike's velocity (one demo press), the model and regulation, and the exact
+      slow-motion factor. A view not quite side-on would overstate the mm by up to about 6 %.
+    - **Against the model (post hoc, a trend check).** The engine's A1 reaches 4.4-5.2 mm at
+      MIDI 90-98 (hammer 1.4-1.7 m/s), or 4.8-6.2 mm at MIDI 94-107. A firm demo press fits
+      both.
+    - **Read.** Nothing contradicts the model's swing scale. A real A1 swings freely to about
+      5 mm with no stop within that range, but the measurement cannot bound ff.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
