@@ -4418,3 +4418,16 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      (14 spline evaluations, once per note).
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.
+   - **Maintainer's note for the gate (2026-11-25):** the 2026-11-23 pick (candidate 3, pair 1371,
+     chosen for its bark) may give too much "beow" against "bowww". The words are the
+     maintainer's; which partials carry them is not established. Inputs from the record:
+     - Candidate 3 against candidate 1, A1 and C2 at ff: H4, H6, H7 and H9 are 3-9 dB higher and
+       H1 and H3 2-7 dB lower. Its A1 swing is the largest of the three (9.1 mm against 7.3 and
+       4.3) (§5o, step 3 on g8).
+     - The far plane moves the same way: H1 falls 6-8 dB at A1 and C2 while H2-H9 move within
+       1 dB (§5s R).
+     - The total-charge pickup law, the sourced air drag and the constant-Q high modes all landed
+       after the pick, and the played contact already sends the gate back (step 5, onset).
+     - So the gate hears candidate 1 against candidate 3 on the current build, level-matched, at
+       both planes. Candidates 1 and 2 passed every check, so a change of pick is a voicing
+       choice, as the pick was.
