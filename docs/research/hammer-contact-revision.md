@@ -3833,6 +3833,37 @@ physics review agrees on the principle).**
   - **Follow-up, for registration if wanted:** the same observable on the reference set's lower
     layers (v74 and v95), where the swing is smaller and the transduction flatter. It would separate
     the decay law from the swing.
+    - **Not run (2026-11-25).** The set's filename layer codes disagree with its key map in 236 of
+      427 files, and every file is peak-normalised, so a layer's strike strength is not known. At
+      v126 only B3 and C4 carry a large swing confound.
+
+**M2. How much of the mode-2 excess the held loss laws explain (registered 2026-11-25, before
+any number).**
+- **Question.** At study M's scored notes, the reference set's mode 2 falls against H1 far faster
+  than modes decaying at the fundamental's rate allow. Two sourced per-mode loss laws are held. How
+  much of that excess do they explain?
+  - **Thermoelastic:** Lifshitz and Roukes 2000, eq. 29. It is exact for a uniform thin beam, and
+    the mode enters only through its frequency.
+  - **Viscous air at small amplitude:** Egorov et al. 2014, eq. 7, a logarithmic decrement
+    δ = 6.14 (ρ_air / (ρ h)) sqrt(2π ν / ω). It is derived for the first mode. Here it is applied to
+    each mode through ω_n, which the paper does not do.
+  - The likely dominant mechanisms (loss into the clamp; viscous damping of higher modes in full)
+    are in sources the maintainer is fetching. This sizes only what is in hand.
+- **Computation, per scored note** (`tools/mode_loss_bound.py`):
+  - each law's extra rate on mode 2 over mode 1, dB/s;
+  - both laws assume a uniform beam, so the reed's FE thickness is bracketed at its root and its
+    tip;
+  - materials at the handbook values of reed-and-hammer-physics §5.5, air at 20 °C.
+- **Excess to explain.** The recording's change minus the model's change under the
+  fundamental's-rate law, which carries the model's transduction and drag at equal rates. It is
+  converted to dB/s over the 1.095 s between the two windows' centres. That conversion is
+  approximate, and so is the subtraction, since it assumes the real transduction is like the
+  model's.
+- **Known answer first.** Eq. 7 at mode 1 must agree with the drag tool's own small-amplitude
+  viscous rate (the same paper's 4.61 / (κ sqrt β) term over the FE mode shape) within a factor of
+  1.5 at every scored note. Otherwise the decrement is misread, and the air column is not used.
+- **Read.** Report-only: the fraction of the excess the held laws explain, per note and as a
+  median. Nothing is adopted.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
