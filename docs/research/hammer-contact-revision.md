@@ -3762,6 +3762,57 @@ physics review agrees on the principle).**
   - the plane's effect on the bass H1 there.
   - The read is one instrument's middle register. So a pass alone does not make a case for a table
     change (judgement made now). Any change is the maintainer's call.
+- **Result (2026-11-25; data in local-docs/pickup-rev/g3d/g2/). At the measured shape C2 does not
+  pass criterion 2. At the shipped plane it misses by 0.10-0.13 dB at every corner. The far
+  plane's effect on the bass H1 grows to 11-13 dB at A1.**
+  - **Known answers.** The scores stayed sealed until all three had passed.
+    1. The extruded known answer is unaffected: the extruded geometry did not change.
+    2. Halving h to 0.05 mm moves the ratio by at most 0.26-0.32 % per corner, always at u = 0. That
+       is under 1 % at every u and every corner, so the h 0.1 ratios are used.
+    3. Peak memory per solve process was 1.7 GB at h 0.1 and 5.6 GB at h 0.05, niced.
+  - **The end term.**
+    - r(rest) is 0.95-1.26, against G's 1.34-1.92. Post hoc: the fingers are longer here
+      (9.6-13.9 mm), and their length past the tip has no reed over it.
+    - Normalised at rest, r(u) / r(rest) still rises away from rest on both sides: 1.35-1.40 at
+      -3 mm, 1.18-1.23 at +3, 1.69-1.81 at -9 and 1.63-1.92 at +9.
+  - **Scores** (the anchor re-held per plane as in G; C4 passes in every build, 7.34 / 7.54 against
+    5.97; the C2 bar is half the reed's 8.81 dB fall, 4.405 dB):
+
+    | Corner: L_o / g (mm) | C2 fall, -12 | C2 fall, -120 | H1, -120 minus -12, A1 / C2 (dB) |
+    |---|---|---|---|
+    | 2D, no correction (shipped) | 4.15 FAIL | 4.21 FAIL | -8.64 / -6.50 |
+    | 7.6 / 2.0 (reeds 44-47) | 4.30 FAIL | 4.40 FAIL (4.4025) | -11.36 / -8.09 |
+    | 8.6 / 3.7 (reeds 41-42) | 4.28 FAIL | 4.37 FAIL | -12.09 / -8.60 |
+    | 8.6 / 5.3 (41-42, band not the spine) | 4.28 FAIL | 4.37 FAIL | -12.91 / -9.18 |
+
+    - Between the planes, H2-H9 move by at most 1.09 dB. Every row therefore crosses K's 0.5 dB
+      read line, as in G and in 2D.
+  - **Read.**
+    - **C2 fails criterion 2 at all six corner-planes.** At -120 the closest corner sits at the bar
+      (0.0025 dB short); the others are 0.03 dB short.
+      - Over the 2D law, the measured shape adds 0.13-0.15 dB to C2's fall at -12 and 0.16-0.19
+        dB at -120. That is more than G's corners without a spine (0.04-0.10 at -12) and less than
+        its spine corners (0.14-0.33), whose guessed 1.0 mm gap sits nearer the tip than the
+        measured 2.0-5.3 mm.
+      - So G's open side does not open at the measured shape: at the shipped plane, the comb's
+        geometry along the reed does not account for C2's miss.
+    - **The plane's effect grows.** It moves A1's H1 by -11.4 to -12.9 dB and C2's by -8.1 to
+      -9.2 dB. That is past both the 2D law (-8.6 / -6.5) and G's range (-7.9 to -11.3 /
+      -5.8 to -8.1). The plane is now an 11-13 dB question for A1's H1 at ff.
+    - **Limits.**
+      - As G: the comb stays mirrored across the cell and the planes infinite.
+      - The shape is one instrument's middle register, assumed for the bass. Only r01_14 is
+        corrected.
+      - The scores were built on the tree just before constant Q (4e32484). Criterion 2 on the
+        shipped table does not move under it (4.15 in both re-scores); K was not re-run under it.
+    - Nothing moves, and the shipped table is unchanged. Whether to ship a 3D end correction is the
+      maintainer's call. It would cover all four sections, not only r01_14.
+  - **Post hoc: h sensitivity.** Every corner was re-scored with the h 0.05 ratios.
+    - C2's falls move by at most 0.01 dB, and the plane's H1 differences by at most 0.07 dB.
+    - One verdict crosses the bar: 7.6 / 2.0 at -120 goes from 4.4025 to 4.4054 against 4.4050.
+      That is read as at the bar, not as a pass.
+  - **Compute.** The h 0.05 corners took 9-12 min at -12 and 84-117 min at -120 (two workers).
+    The last one ran resumably, saving each point.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
