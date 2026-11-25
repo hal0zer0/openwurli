@@ -3657,6 +3657,65 @@ physics review agrees on the principle).**
   - **Correction form.** The corner law is the shipped table times r(u) / r(rest), with r the
     3D-to-2D ratio as a natural cubic spline through the knots. It is normalised at rest, so only
     the law's shape changes.
+- **Result (2026-11-25; `tools/pickup_field3d.py`, corner laws by its `--apply`; data in
+  local-docs/pickup-rev/g3d/). C2 passes criterion 2 only at corners with the spine, by
+  0.05-0.19 dB. The far plane's effect on the bass H1 does not shrink once the fingers end.**
+  - **Known answers.** The scores stayed sealed until all three had passed.
+    1. The extruded solve reproduces the 2D law to 5e-10 % of range at every u, at both planes.
+       That is the CG tolerance.
+    2. Halving h to 0.05 mm moves the ratio by at most 0.33 % (at u = 0, overlap 6, overhang 2,
+       spine). That is under 1 % at every u and every corner, so the h 0.1 ratios are used.
+    3. Peak memory per solve process was 1.6 GB at h 0.1 and 5.0 GB at h 0.05, niced.
+  - **The end term.**
+    - r(rest) is 1.34-1.92: per millimetre, a finite finger carries 34-92 % more total charge
+      than the extruded section. The spine's own charge counts in the fingers' total, since it
+      sits at the plate potential.
+    - Normalised at rest, r(u) / r(rest) rises away from rest on both sides at every corner:
+      1.25-1.38 at -3 mm, 1.13-1.25 at +3, 1.52-1.78 at -9 and 1.47-1.93 at +9.
+    - So the end term deepens the tails. Their sign was the registration's first open question.
+  - **Scores.**
+    - The anchor was re-held per plane: -31.72 at -12 and -31.80 at -120.
+    - C4's anchor is within 0.004 dB in every build. The bar stays 4.41 dB, because the pickup
+      does not move the reed. C4 passes criterion 2 in every build (7.34 / 7.54 against 5.97).
+
+    | Corner: overlap / overhang / spine | C2 fall, -12 | C2 fall, -120 | H1, -120 minus -12, A1 / C2 (dB) |
+    |---|---|---|---|
+    | 2D, no correction | 4.15 FAIL | 4.21 FAIL | -8.64 / -6.50 |
+    | 6 / 2 / none | 4.25 FAIL | 4.36 FAIL | -8.37 / -6.02 |
+    | 6 / 2 / 1.0 mm | 4.48 PASS | 4.60 PASS | -11.31 / -8.08 |
+    | 6 / 0 / none | 4.20 FAIL | 4.31 FAIL | -9.53 / -6.78 |
+    | 6 / 0 / 1.0 mm | 4.35 FAIL | 4.46 PASS | -11.12 / -7.89 |
+    | 9 / 2 / none | 4.22 FAIL | 4.31 FAIL | -7.91 / -5.76 |
+    | 9 / 2 / 1.0 mm | 4.38 FAIL | 4.48 PASS | -10.27 / -7.41 |
+    | 9 / 0 / none | 4.19 FAIL | 4.28 FAIL | -8.74 / -6.32 |
+    | 9 / 0 / 1.0 mm | 4.29 FAIL | 4.38 FAIL | -9.98 / -7.18 |
+
+    - Between the planes, H2-H9 move by at most 0.93 dB at every corner (0.84 in 2D). Every row
+      therefore crosses K's 0.5 dB read line, as the 2D baseline does.
+  - **Read.**
+    - **Criterion 2 at C2 passes at 4 of the 16 corner-planes, all with the spine, by 0.05-0.19
+      dB.**
+      - Without the spine no corner passes; the closest is 4.36 (0.05 short).
+      - The end term adds 0.04-0.39 dB to C2's fall.
+      - The falsification's open side therefore opens only through the spine. Its gap (1.0 mm)
+        is guess-grade, and whether it sits beyond the tip at all depends on the comb's
+        orientation, which is undocumented. The photo along the reed decides whether this route
+        exists.
+    - **The plane's effect does not shrink.** Across the corners it moves A1's H1 by -7.9 to
+      -11.3 dB (2D -8.6) and C2's by -5.8 to -8.1 dB (2D -6.5).
+      - R's caveat was that the extrusion overstates the long-range coupling. At these corners
+        that is not borne out.
+      - Mechanism (post hoc): the end term scales up the tails at both planes, and the -120
+        plane's flipped tail asymmetry with them. C(+8) - C(-8) is -4.2 to -5.2 pF/m at -120
+        (2D -4.3), and +2.4 to +2.7 at -12 (2D +3.0).
+      - So the plane stays a 6-11 dB question for the bass H1 at ff. The photo of what sits
+        under the bass pickup remains its most important input.
+    - **Limits.** The comb stays mirrored across the cell, and the planes stay infinite. The
+      geometry along the reed is bracketed, not measured. Only r01_14 is corrected.
+    - Nothing moves, and the shipped table is unchanged. The corner laws are attribution builds;
+      any table change is the maintainer's call.
+  - **Post hoc: h sensitivity.** Every corner was re-scored with the h 0.05 ratios. Every verdict
+    stands. C2's falls move by at most 0.01 dB, and the plane's H1 differences by at most 0.07 dB.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?

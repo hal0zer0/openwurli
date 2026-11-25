@@ -23,9 +23,15 @@ at 0; mutual = the reed's induced charge, total = the fingers' own (the pickup's
 the grounded conductors' sum. The finite-volume operator is the 2D solver's, with the third axis added; the solve
 is conjugate gradients with a Jacobi preconditioner (plan §5s G, amended).
 
+--apply builds a geometry corner's law (plan §5s G, amended): the shipped table's section times r(u) / r(rest),
+r the corner's 3D-to-2D total-charge ratio as a natural cubic spline through its knots, normalised at the reed's
+rest so that only the law's shape changes. Other sections are copied unchanged; emit the result with
+pickup_field2d.py --emit-rust.
+
 Usage:
     python3 -I tools/pickup_field3d.py SECTION --u U [U ...] --h H [--far-below -12] [--extruded]
         [--overlap 6] [--overhang 2] [--spine-gap G] [--jobs 4] [--out OUT.json]
+    python3 -I tools/pickup_field3d.py --apply CORNER.json SHIPPED_CHOSEN.json OUT_CHOSEN.json
 """
 
 import argparse
@@ -39,6 +45,7 @@ from multiprocessing import Pool
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
+from scipy.interpolate import CubicSpline
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pickup_field2d as F  # noqa: E402
@@ -50,6 +57,7 @@ SPINE_T_MM = 1.0          # the spine's own length along z (a plate; its far sid
 EXTRUDED_LZ_MM = 1.0      # z span of the extruded known answer (any span: the solution is z-invariant)
 CG_RTOL = 1e-10           # relative residual of the iterative solve
 CG_MAXITER = 200000
+REST_U_MM = -0.085        # the reed's rest u: the engine's -PICKUP_REST_OFFSET_MM (crates/openwurli-dsp/src/pickup.rs)
 
 
 def x_axis(W, g_s, h):
@@ -178,11 +186,30 @@ def solve_point(args):
                 seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
 
 
+def apply_corner(corner_path, shipped_path, out_path):
+    """A corner's law: the shipped section times r(u) / r(rest) (plan §5s G, amended). Writes OUT_CHOSEN.json."""
+    c = json.load(open(corner_path))
+    T = json.load(open(shipped_path))
+    sec = c["section"]
+    assert F.plane_of(T[sec]) == c["far_below"], (F.plane_of(T[sec]), c["far_below"])
+    assert F.charge_of(T[sec]) == "total"
+    uk = np.array([r["u"] for r in c["rows"]])
+    rk = np.array([r["total_3d"] / r["total_2d"] for r in c["rows"]])
+    r = CubicSpline(uk, rk, bc_type="natural")
+    u = np.array(T[sec]["u"])
+    assert uk.min() <= u.min() and uk.max() >= u.max(), "the corner's knots must span the table"
+    C = np.array(T[sec]["C_pF_per_m"]) * r(u) / r(REST_U_MM)
+    T[sec] = dict(T[sec], C_pF_per_m=C.tolist(), g3d_corner=corner_path)
+    json.dump(T, open(out_path, "w"))
+    print(f"{corner_path}: r(rest) {float(r(REST_U_MM)):.4f}; r(u)/r(rest) at -9/-5/-3/+3/+5/+9: "
+          + " ".join(f"{float(r(x) / r(REST_U_MM)):.3f}" for x in (-9, -5, -3, 3, 5, 9)))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("section", choices=list(F.CHOSEN))
-    ap.add_argument("--u", type=float, nargs="+", required=True)
-    ap.add_argument("--h", type=float, required=True)
+    ap.add_argument("section", nargs="?", choices=list(F.CHOSEN))
+    ap.add_argument("--u", type=float, nargs="+")
+    ap.add_argument("--h", type=float)
     ap.add_argument("--far-below", type=float, default=F.FAR_BELOW)
     ap.add_argument("--extruded", action="store_true")
     ap.add_argument("--overlap", type=float, default=6.0)
@@ -190,7 +217,12 @@ def main():
     ap.add_argument("--spine-gap", type=float, default=None)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out")
+    ap.add_argument("--apply", nargs=3, metavar=("CORNER", "SHIPPED", "OUT"))
     a = ap.parse_args()
+    if a.apply:
+        return apply_corner(*a.apply)
+    if a.section is None or a.u is None or a.h is None:
+        ap.error("a solve needs SECTION, --u and --h")
     tasks = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap) for u in a.u]
     if a.jobs > 1:
         with Pool(a.jobs) as pool:
