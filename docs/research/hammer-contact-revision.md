@@ -3696,11 +3696,17 @@ physics review agrees on the principle).**
     - **Criterion 2 at C2 passes at 4 of the 16 corner-planes, all with the spine, by 0.05-0.19
       dB.**
       - Without the spine no corner passes; the closest is 4.36 (0.05 short).
+      - At the shipped plane (-12) only one corner passes: overlap 6, overhang 2, spine (4.48).
       - The end term adds 0.04-0.39 dB to C2's fall.
-      - The falsification's open side therefore opens only through the spine. Its gap (1.0 mm)
-        is guess-grade, and whether it sits beyond the tip at all depends on the comb's
-        orientation, which is undocumented. The photo along the reed decides whether this route
-        exists.
+      - The falsification's open side therefore opens only through the spine.
+      - Video reads since the registration, all unmeasured, put the comb's solid edge beyond the
+        tips, with the teeth pointing toward the reed roots:
+        - frames from a technician's video, in which both plates look like combs but their
+          layers cannot be told apart;
+        - two third-party stills, of a Model 200 and a 214.
+      - So the spine corners are the better-supported side of the bracket. The gap (1.0 mm)
+        stays guess-grade and was not varied. The requested scaled comb read would size the gap
+        and the overlap.
     - **The plane's effect does not shrink.** Across the corners it moves A1's H1 by -7.9 to
       -11.3 dB (2D -8.6) and C2's by -5.8 to -8.1 dB (2D -6.5).
       - R's caveat was that the extrusion overstates the long-range coupling. At these corners
