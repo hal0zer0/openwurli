@@ -66,7 +66,11 @@ Measured from a 140B instrument (EP-Forum):
 
 Source: [EP-Forum Thread](https://ep-forum.com/smf/index.php?topic=8418.0)
 
-### 1.3 Reed Lengths (Vibrating Length)
+### 1.3 Reed Lengths (Whole Length)
+
+> **Corrected 2026-11-25:** these are whole reeds, end to end, base included, not vibrating lengths. The
+> source measured loose reeds. The free length past the clamp is not documented (hammer-contact plan §5o,
+> §5p and study F).
 
 From EP-Forum thread "The formula for lengths of Wurly reeds":
 

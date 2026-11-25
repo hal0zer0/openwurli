@@ -9,7 +9,8 @@ from scipy.optimize import brentq
 RHO,E=7850.0,200e9  # spring steel: density kg/m^3 and Young's modulus Pa (handbook values)
 INCH=25.4e-3        # m per inch
 N_REEDS=64; REED_OFFSET=32   # reed n = MIDI - 32 (MIDI 33 = reed 1)
-# Reed free length, tables.rs reed_length_mm (reed-and-hammer-physics.md §1.3), inches:
+# Reed length, inches: the WHOLE reed, end to end, base included (the source measured loose reeds; hammer-
+# contact plan §5o). The FE uses it as the cantilever length; the free length is not documented (§5p, study F).
 # bass n = 1-20: 3.0 - n/20; treble n = 21-64: 2.0 - (n-20)/44.
 LEN_BASS=(3.0,20); LEN_TREBLE=(2.0,20,44); BASS_REEDS=20
 # Reed blank widths by range, inches (reed-and-hammer-physics.md §1, blank table): reeds 1-14 / 15-20 /
