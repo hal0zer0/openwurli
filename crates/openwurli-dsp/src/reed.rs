@@ -230,6 +230,17 @@ impl ModalReed {
             .all(|mode| (mode.amplitude * mode.envelope).abs() <= threshold_linear)
     }
 
+    /// The modes' current amplitudes (initial amplitude x envelope, unsigned), each weighted by
+    /// `gains[n]` and summed: a bound on the output once the modes pass through a linear stage
+    /// with those gains.
+    pub fn level(&self, gains: &[f64; NUM_MODES]) -> f64 {
+        self.modes
+            .iter()
+            .zip(gains)
+            .map(|(mode, g)| g * (mode.amplitude * mode.envelope).abs())
+            .sum()
+    }
+
     /// Check if damper is active.
     pub fn is_damping(&self) -> bool {
         self.damper_active

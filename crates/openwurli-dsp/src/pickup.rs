@@ -291,6 +291,9 @@ pub fn pickup_band_sign(midi: u8) -> f64 {
 /// evidence band.
 pub const PICKUP_REST_OFFSET_MM: f64 = 0.085;
 
+/// Step for the law's slope at rest by central difference, mm (inside the linear regime).
+const REST_SLOPE_STEP_MM: f64 = 1e-4;
+
 pub struct Pickup {
     /// Network state: normalized plate-node voltage perturbation `w = v / SENSITIVITY`.
     w: f64,
@@ -331,6 +334,19 @@ impl Pickup {
     /// Change the swing scale (mm per unit of model displacement).
     pub fn set_amplitude_mm(&mut self, amplitude_mm: f64) {
         self.amplitude_mm = amplitude_mm;
+    }
+
+    /// Small-signal gain: output amplitude (volts) per unit of input amplitude for a sinusoid at
+    /// `freq_hz`, with the reed near rest. The law's slope at rest through the network's one-pole
+    /// high-pass at `PICKUP_FC` (the analog response; the trapezoidal recursion warps it by under
+    /// 0.4 dB at 10 kHz).
+    pub fn small_signal_gain(&self, freq_hz: f64) -> f64 {
+        let e = REST_SLOPE_STEP_MM;
+        let slope = (self.law.eval(-PICKUP_REST_OFFSET_MM + e)
+            - self.law.eval(-PICKUP_REST_OFFSET_MM - e))
+            / (2.0 * e);
+        let high_pass = freq_hz / (freq_hz * freq_hz + PICKUP_FC * PICKUP_FC).sqrt();
+        PICKUP_SENSITIVITY * slope.abs() * self.amplitude_mm.abs() * high_pass
     }
 
     /// Process a buffer of reed displacement samples in-place.
@@ -391,6 +407,23 @@ mod tests {
             .collect();
         pickup.process(&mut buf);
         buf
+    }
+
+    #[test]
+    fn test_small_signal_gain_matches_the_network() {
+        // The voice gate's per-mode gain: a rendered small sine through the pickup against
+        // `small_signal_gain`, within the frequency-response test's 0.6 dB.
+        let amplitude = 0.01; // 12 um at the pickup: linear regime
+        let pickup = Pickup::new_for_note(44100.0, 60, A_C4);
+        for &freq in &[100.0, 880.0, 5000.0] {
+            let buf = render(60, amplitude, freq, 0.1);
+            let measured = buf[buf.len() / 2..]
+                .iter()
+                .fold(0.0f64, |a, x| a.max(x.abs()));
+            let expected = amplitude * pickup.small_signal_gain(freq);
+            let db = 20.0 * (measured / expected).log10();
+            assert!(db.abs() < 0.6, "at {freq} Hz: {db:+.2} dB");
+        }
     }
 
     #[test]

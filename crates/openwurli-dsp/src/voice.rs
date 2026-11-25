@@ -22,6 +22,17 @@ const MLP_MODES: std::ops::Range<usize> = 1..6;
 /// Every mode heard.
 pub(crate) const ALL_MODES: [f64; NUM_MODES] = [1.0; NUM_MODES];
 
+/// The voice gate, absolute at the voice's output (the preamp input, volts): a voice is freed once
+/// its small-signal output bound falls to this. It is v0.9's gate at the level-anchor note (C4,
+/// MIDI 100, MLP off): 1e-4 model units of displacement, v0.9's per-mode threshold, through v0.9's
+/// own small-signal chain at C4's fundamental (swing scale 1.11 mm, law slope at rest 0.7093 /mm,
+/// `PICKUP_SENSITIVITY` 1.8375, high-pass 0.2851 at 261.9 Hz, post-pickup gain 0.03330), computed
+/// from the v0.9 source (hammer-contact plan, step-5 review, finding 3). About -117.2 dB.
+const VOICE_GATE_LEVEL: f64 = 1.373_707_804e-6;
+
+/// A damped voice is freed after this long in release whatever its level (safety timeout).
+const RELEASE_TIMEOUT_S: f64 = 10.0;
+
 /// A prescribed modal state for the free reed (see [`Voice::note_on_modal`]). Amplitudes are
 /// signed and relative to mode 1, as seen at the pickup's finger region; `swing_mm` is mode 1's
 /// swing there.
@@ -59,6 +70,9 @@ pub struct Voice {
     displacement_scale: f64,
     /// Each mode's weight in the output (1 = heard; see [`Voice::set_mode_weights`]).
     mode_weights: [f64; NUM_MODES],
+    /// Each mode's small-signal gain from the reed's units to the voice's output (volts per unit
+    /// of reed amplitude), for the gate; set when the free reed starts.
+    gate_gains: [f64; NUM_MODES],
     /// Samples rendered since the strike, while the contact lasts.
     samples: u64,
     /// A note-off arrived during the contact: damp the free reed as it starts.
@@ -159,6 +173,7 @@ impl Voice {
             swing_mm: 0.0,
             displacement_scale: 1.0,
             mode_weights: ALL_MODES,
+            gate_gains: [0.0; NUM_MODES],
             samples: 0,
             damper_pending: false,
             cached: None,
@@ -190,6 +205,7 @@ impl Voice {
             swing_mm: 0.0,
             displacement_scale: 1.0,
             mode_weights: ALL_MODES,
+            gate_gains: [0.0; NUM_MODES],
             samples: 0,
             damper_pending: false,
             cached: None,
@@ -216,6 +232,7 @@ impl Voice {
             self.sample_rate,
         );
         self.swing_mm = swing_mm * self.displacement_scale;
+        self.update_gate_gains();
         // Amplitude-dependent loss (air drag on mode 1), referred to the swing at the pickup.
         reed.set_air_drag(self.air_drag_db_per_mm, self.swing_mm, self.sample_rate);
         if self.damper_pending {
@@ -267,6 +284,7 @@ impl Voice {
         self.displacement_scale = swing_mm / physical;
         if self.reed.is_some() {
             self.swing_mm = swing_mm;
+            self.update_gate_gains();
             if let Some(reed) = self.reed.as_mut() {
                 reed.set_air_drag(self.air_drag_db_per_mm, swing_mm, self.sample_rate);
             }
@@ -369,16 +387,33 @@ impl Voice {
         }
     }
 
-    /// Check if the voice has decayed to silence.
-    /// Also returns true after 10 seconds of release (safety timeout).
+    /// Check if the voice has decayed to silence: its small-signal output bound is at or below
+    /// [`VOICE_GATE_LEVEL`], an absolute level at the voice's output. Also true after
+    /// [`RELEASE_TIMEOUT_S`] of release (safety timeout).
     pub fn is_silent(&self) -> bool {
         match &self.reed {
             None => false,
             Some(reed) => {
-                (reed.is_damping() && reed.release_seconds(self.sample_rate) > 10.0)
-                    || reed.is_silent(-80.0)
+                (reed.is_damping() && reed.release_seconds(self.sample_rate) > RELEASE_TIMEOUT_S)
+                    || self.output_bound(reed) <= VOICE_GATE_LEVEL
             }
         }
+    }
+
+    /// The free reed's output bound at the voice's output, in the small-signal regime (volts).
+    fn output_bound(&self, reed: &ModalReed) -> f64 {
+        reed.level(&self.gate_gains)
+    }
+
+    /// Each mode's small-signal gain to the voice's output at the current swing scale.
+    fn update_gate_gains(&mut self) {
+        let per_unit = self.output_gain * self.swing_mm;
+        self.gate_gains = std::array::from_fn(|n| {
+            per_unit
+                * self
+                    .pickup
+                    .small_signal_gain(self.fundamental_hz * self.ratios[n])
+        });
     }
 
     /// Render a complete note of given duration to a Vec.
@@ -412,6 +447,97 @@ mod tests {
             voice.render_reed_mm(chunk);
         }
         out
+    }
+
+    /// Render a voice's output in blocks of `block` samples.
+    fn output(voice: &mut Voice, n: usize, block: usize) -> Vec<f64> {
+        let mut out = vec![0.0f64; n];
+        for chunk in out.chunks_mut(block) {
+            voice.render(chunk);
+        }
+        out
+    }
+
+    #[test]
+    fn test_gate_bound_matches_the_small_signal_output() {
+        // Known answer 1 for the absolute gate (step-5 review, finding 3): with the reed's swing
+        // well inside the pickup's linear regime, the voice's output bound matches the peak of
+        // its rendered output within 0.5 dB, at both ends of the keyboard and the middle.
+        const SWING_MM: f64 = 0.002; // 1/40 of the rest offset: small-signal
+        const SETTLE_S: f64 = 0.3; // past the contact and the network's transient
+        const PERIODS: f64 = 4.0;
+        let sr = 44100.0;
+        for &(midi, velocity) in &[(33u8, 64.0 / 127.0), (60, 100.0 / 127.0), (96, 1.0)] {
+            let mut voice = Voice::note_on(midi, velocity, sr, false);
+            voice.set_swing_mm(SWING_MM);
+            output(&mut voice, (SETTLE_S * sr) as usize, 256);
+            let reed = voice.reed.as_ref().expect("the free reed rings by now");
+            let start = voice.output_bound(reed);
+            let n = (PERIODS * sr / voice.fundamental_hz).ceil() as usize;
+            let buf = output(&mut voice, n, 256);
+            let end = voice.output_bound(voice.reed.as_ref().unwrap());
+            let peak = buf.iter().fold(0.0f64, |a, x| a.max(x.abs()));
+            let db = 20.0 * (peak / (0.5 * (start + end))).log10();
+            assert!(db.abs() < 0.5, "MIDI {midi}: peak vs bound {db:+.2} dB");
+        }
+    }
+
+    #[test]
+    fn test_gate_is_absolute_soft_notes_free_sooner() {
+        // The gate is an absolute output level, so a soft note reaches it sooner than a loud one
+        // (a gate relative to each note's own level would free both together).
+        const LIMIT_S: f64 = 120.0;
+        let sr = 44100.0;
+        let lifetime = |velocity: f64| {
+            let mut voice = Voice::note_on(84, velocity, sr, false);
+            let mut buf = vec![0.0f64; 512];
+            let mut n = 0usize;
+            while !voice.is_silent() {
+                voice.render(&mut buf);
+                n += buf.len();
+                assert!((n as f64) < LIMIT_S * sr, "never freed");
+            }
+            n as f64 / sr
+        };
+        let (soft, loud) = (lifetime(1.0 / 127.0), lifetime(1.0));
+        assert!(soft < loud, "soft {soft:.2} s, loud {loud:.2} s");
+    }
+
+    #[test]
+    #[ignore = "probe: voice lifetimes under the absolute gate and v0.9's relative one"]
+    fn gate_lifetime_probe() {
+        // Held notes (no note-off), MLP off: when each gate frees the voice. The old gate is
+        // every mode below -80 dB of its own initial amplitude (`ModalReed::is_silent`).
+        const LIMIT_S: f64 = 300.0;
+        let sr = 44100.0;
+        for &midi in &[33u8, 60, 96] {
+            for &vel in &[1u8, 64, 127] {
+                let mut voice = Voice::note_on(midi, vel as f64 / 127.0, sr, false);
+                let mut buf = vec![0.0f64; 256];
+                let (mut n, mut new_at, mut old_at, mut first) = (0usize, None, None, None);
+                while (new_at.is_none() || old_at.is_none()) && (n as f64) < LIMIT_S * sr {
+                    voice.render(&mut buf);
+                    n += buf.len();
+                    if let Some(reed) = voice.reed.as_ref() {
+                        first.get_or_insert(voice.output_bound(reed));
+                        if new_at.is_none() && voice.is_silent() {
+                            new_at = Some(n as f64 / sr);
+                        }
+                        if old_at.is_none() && reed.is_silent(-80.0) {
+                            old_at = Some(n as f64 / sr);
+                        }
+                    }
+                }
+                let db = |x: f64| 20.0 * x.log10();
+                println!(
+                    "GATE MIDI {midi} v{vel}: absolute gate {:?} s, v0.9-style relative {:?} s; output bound at the free reed's start {:.1} dB, gate {:.1} dB",
+                    new_at.map(|t| (t * 100.0).round() / 100.0),
+                    old_at.map(|t| (t * 100.0).round() / 100.0),
+                    db(first.unwrap_or(0.0)),
+                    db(VOICE_GATE_LEVEL)
+                );
+            }
+        }
     }
 
     #[test]

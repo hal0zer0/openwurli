@@ -3735,6 +3735,34 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
           the output at full volume, against the chain's own noise floor, for A1, C4 and C7 at
           MIDI 1, 64 and 127.
         - **Reported:** each of those notes' voice lifetime with and without the change.
+        - **Amended before running, both on the instrument's own grounds:**
+          - Known answer 1 is taken in the small-signal regime: a swing of 0.002 mm, prescribed
+            with `set_swing_mm`. The bound is compared with the rendered output's peak (a Rust
+            test), since a bass note reaches that regime only after about 20 s of decay. v0.9's
+            side needs no render, because its pickup code is identical to this one, line for line.
+          - The shipping preamp has no noise model (its noise switch is a no-op), so there is no
+            chain noise floor. The cut is reported against the 16- and 24-bit floors instead.
+        - **Result (2026-11-24).** Threshold: 1.3737e-6 V at the voice's output (-117.2 dB), from
+          v0.9's swing scale 1.11 mm, law slope 0.7093 /mm, sensitivity 1.8375, high-pass 0.2851
+          at 261.9 Hz and post-pickup gain 0.03330.
+          - Known answer 1 passes within 0.5 dB at A1 v64, C4 v100 and C7 v127. The pickup's
+            small-signal gain matches a rendered sine within 0.6 dB at 100, 880 and 5000 Hz.
+          - Held-note lifetimes, absolute gate against the relative (-80 dB of its own level), s:
+
+            | | MIDI 1 | MIDI 64 | MIDI 127 |
+            |---|---|---|---|
+            | A1 | 19.95 / 26.49 | 23.18 / 26.07 | 25.75 / 25.01 |
+            | C4 | 12.49 / 17.91 | 15.81 / 17.60 | 17.66 / 16.81 |
+            | C7 | 0.06 / 1.43 | 0.41 / 1.43 | 1.06 / 1.42 |
+
+          - **The level cut (Sensor RMS over the last 200 ms before the gate, or half the note if
+            shorter):** -123.1 to -129.6 dBFS at the preamp tap. At the output at full volume it
+            is -121.5 to -123.7 dBFS. C7 at MIDI 64 and 127 reads -115.7 to -115.9 dBFS, because
+            its window spans about 6 dB of decay. Every case is below the 16-bit floor (-98 dBFS)
+            and 20 dB or more above the 24-bit floor.
+          - **C7 at MIDI 1** starts its free ring only 2.8 dB above the gate (-114.4 dB at the
+            voice's output) and is freed after 60 ms. That is the soft treble's open collapse
+            (waiting on the technician), not the gate. A fix there extends it automatically.
      4. **The bench's `--hammer-contact` took any positive value**, and absurd ones stall the
         integrator. Fixed: it refuses values outside the engine's validated range.
      5. **Public items removed by this revision** (the retired `CalibrationConfig` fields and

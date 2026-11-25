@@ -47,6 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   heard as a brighter strike (more of the reed's upper modes), not a louder
   one: at C2 fortissimo it can even leave the fundamental slightly smaller,
   since the harder felt loses more energy.
+- **A voice ends at an absolute output level**, about 117 dB below a volt at
+  the preamp input: the level v0.9 used for C4 at velocity 100. Soft notes free
+  their voice sooner than loud ones, as before. The cut sits at least 115 dB
+  below full scale at full volume.
 - **A note-on at velocity 0 is a note-off**, as in MIDI 1.0. It used to start
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
