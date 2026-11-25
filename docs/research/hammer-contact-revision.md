@@ -3912,6 +3912,35 @@ any number).**
   - A candidate is supported at >= 2/3 of the scored notes, and only if no other candidate is.
   - Candidate 1 counts as supported only if both of its q ends are.
 - **Outcome.** Data only. Adopting a law changes the sound, so it is the maintainer's call.
+- **Result (2026-11-25; `tools/mode2_decay_law_check.py --set m3`;
+  local-docs/pickup-rev/step4/mode2_m3.json): no candidate is supported.**
+  - The same 12 notes are scored as in study M.
+  - Consistent within ±6 dB:
+    - fundamental's rate 0;
+    - constant Q 2 (C5, F5);
+    - Rayleigh 0;
+    - bar-all 1 at each q end, so the pair does not pass;
+    - bar-rest 0 at the root thickness and 1 at the tip.
+  - Operational detail: mode 1 stays at α_1 in every candidate, as in M. Where the bar-rest remainder
+    clips at 0 (the thin tip, where thermoelastic loss alone exceeds α_1), modes ≥ 2 get the held
+    laws only.
+  - **Post hoc reading (not registered; for the maintainer).**
+    - **The recording scatters more than any smooth law can follow.** Its mode-2 change jumps
+      2-33 dB between adjacent scored notes (F4 -46.4, G4 -14.8). At ±6 dB, the 2/3 rule cannot be
+      met by any law that varies smoothly with the note, so the test cannot pick one. This is a
+      limit of the test's power, found after the run. It is not a re-pick.
+    - **The candidates bracket the data.** Model minus recording, median (IQR), dB:
+      - fundamental +24.6 (+20.5..+31.4);
+      - constant Q +13.8 (+5.4..+18.4), its line vanishing at 1 note;
+      - bar-rest root +10.1 (-1.3..+14.0), vanishing at 5;
+      - bar-all q 0.1 +7.5 where it can be read, but vanishing at 8 of 12;
+      - Rayleigh vanishes everywhere.
+      - The bar laws anchored at α_1 over-damp the treble: they erase lines the recording still
+        shows. Constant Q is the fastest law that leaves the treble's lines readable, and it is
+        still about 14 dB too slow at the median.
+    - **For the maintainer's decision (none is made here).** The shipped law is the worst of the
+      readable ones by about 11 dB at the median. Constant Q is the closest that does not
+      over-damp. A per-reed law cannot be sourced from one sample set.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
