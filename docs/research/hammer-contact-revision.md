@@ -3181,6 +3181,25 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     become the evidence to get: a scaled read of the traced chart and the bass photos.
   - If none is, the conflict stands.
   - Report-only; a geometry change alters the sound and is the maintainer's call.
+- **Result (2026-11-25; `tools/reed_clamp_fit.py --flare`): consistent with both: none.**
+  - **The flare fits the frame.** Reduced chi-squared on the 23-point profile:
+    - 1.4-2.6 for width ratios 2-3 over 10-20 mm, and 1.5 at ratio 3 over 10 mm;
+    - against 13.7 for a uniform reed clamped at the bar's face, and 176.6 for the model's
+      geometry (whole length, clamped at the back end).
+    The frame's reed is much stiffer at its root than a uniform blank.
+  - **The flare fails F2 at 0 of 5** at every base and flare. A flare raises f2/f1, as a shorter
+    length does, because a stiffer reed needs more solder to reach pitch. A post hoc diagnostic at
+    MIDI 45 / 48 / 52 gives 6.74 / 6.60 / 6.49 for the whole-length uniform reed. The flare
+    (ratio 2-3 over 15 mm) adds 0.2-0.5 there, and at an 11 mm base the ratio is 9.0-10.3.
+  - **Read.** The conflict sharpens rather than resolves.
+    - The reference set's bass reeds behave as long, lightly loaded beams. MIDI 45's 6.19 is
+      even below a bare uniform cantilever's 6.27, which no geometry here reaches.
+    - The frame's reed (another instrument, a "200-series" bar) is stiff at the root.
+    - Under this FE family (Euler-Bernoulli, rigid clamp, point solder), one geometry cannot
+      serve both. The model's whole-length uniform reed remains the best match to the reference
+      set's mode-2 data and stays.
+    - What would settle it is a measurement on a 200A: reed 1's free length (bar face to tip) and
+      its tongue width at the bar face, by rule. It is added to the technician list.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
