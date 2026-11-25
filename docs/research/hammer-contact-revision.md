@@ -3141,6 +3141,46 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       whole-length geometry stands.
     - The frame's inboard points are best re-measured at full resolution (with their
       uncertainty) before F is weighed again.
+- **Re-measured (2026-11-25, at full resolution).** F's six-point profile is superseded. It used raw
+  extremes, including a swing two frames after hammer contact, with no drift correction.
+  - **The new profile.** 23 usable free-vibration frames, drift-corrected, inboard values
+    regressed on a reference column. Peak-to-peak px with 1-sigma, plus a common +-2.4 % scale:
+    - x 420 / 460 / 500: 61 +-1.5 / 52 +-2 / 42 +-1;
+    - x 640-830 every 10 px: 12.6, 12.2, 11.0, 10.1, 8.5, 7.75, 6.6, 5.6, 4.7, 4.0, 2.8, 2.6,
+      2.0, 1.4, 1.25, 0.67, 0.50, 0.35, 0.16, 0.10 (sigma 0.06-0.55).
+  - **Geometry.** The reed leaves the bar at the bar's front face, x about 845; the screw head
+    sits at x 897-938, above the reed. Nothing hides x 630-845, and the clamp end is imaged about
+    6 % smaller (the camera looks slightly down). The line at x 850-870 moves under 0.3 px, so
+    there is no base motion.
+  - **Shape.** No single uniform cantilever fits, even clamped at x 845: x 420-500 sit +6 to +10
+    sigma and x 720-800 sit -2.5 to -6.5 sigma. The reed bends more sharply across x 500-640
+    than a uniform beam (x500 / x640 = 3.3, against about 2.5).
+  - **Swing at the finger region:** about 8-10 mm peak-to-peak (4-5 mm zero-to-peak). This
+    replaces 8.7-10.5. Model-free: x 420 swings 6.5-7.2 mm peak-to-peak.
+  - **Read.** F's "clamp at the washer edge" stands down. What the data show is a reed much
+    stiffer near its root than a uniform blank, with the bar's front face as the clamp line.
+
+**F4. A flared root (registered 2026-11-25, before any F4 number).**
+- **Hypothesis.** The tongue widens into its base: "each tongue flares into the base", from the
+  traced reed chart. Over a free length clamped at the bar's front face, a wider root stiffens
+  the inboard reed, as the profile demands. A beam wider at its root also has a lower f2/f1 than a
+  uniform one, as F2's ratios demand.
+- **FE.** Uniform thickness (the blank). The width rises linearly from the tongue's W at a flare
+  length l_fl from the clamp to r x W at the clamp. Solder is solved to pitch as before.
+  - Free length: the whole length minus a base of 9 / 11 / 13 mm.
+  - Width ratio r = 1 / 1.5 / 2 / 3; flare length l_fl = 5 / 10 / 15 / 20 mm.
+  - The model's whole-length uniform reed is reported beside it.
+- **Tests.**
+  1. **Profile.** The re-measured 23 points, with reed 1's clamp at x 845 and the scale from the
+     whole length (a and the tip x_t in 245-315 fitted). Consistent if the reduced chi-squared,
+     on the statistical sigma, is 3 or less.
+  2. **F2's mode-2 ratios at MIDI 45-52**, the blank bracketed 0.020-0.026 in, with the same base
+     and flare for every bass reed. Consistent at 4 or more of 5.
+- **Read.**
+  - A geometry consistent with both makes the flare the lead. The flare's real dimensions then
+    become the evidence to get: a scaled read of the traced chart and the bass photos.
+  - If none is, the conflict stands.
+  - Report-only; a geometry change alters the sound and is the maintainer's call.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
