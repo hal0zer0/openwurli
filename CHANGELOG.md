@@ -112,6 +112,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   such as 0.0017 could never be reached. Every change now recomputes the speaker, so each ramp ends
   exactly on its target. Sessions at fixed settings render byte-identically.
 
+### For porters and library hosts
+This release replaces more of the voice than any since the pickup's overlap
+law. If you port or embed `openwurli-dsp`:
+
+- **The strike is new code, not new numbers.** `hammer.rs` integrates the
+  felt hammer into the reed's first seven modes at every note-on, and the
+  voice plays the contact out sample by sample before the free reed takes
+  over. MIDI velocity is a hammer speed (`hammer::hammer_speed`).
+- **Copy the generated tables again.** `hammer_tables.rs` is new: per-key
+  finite-element modes, pickup coupling, felt and integrator settings
+  (`tools/gen_hammer_tables.py` from `tools/data/hammer_instrument.json`).
+  `pickup_tables.rs` is regenerated: the fingers' total charge, with the
+  bass sections out to ±12 mm. Bass reeds now swing about 9 mm at velocity
+  127, so a port that clamps swing to the old tables' reach will clip the
+  strike.
+- **Removed from `tables`:**
+  - the analytic mode model: `mode_ratios`, `mode_decay_rates`,
+    `note_params`, `BASE_MODE_AMPLITUDES`, `MODE_DECAY_EXPONENT`,
+    `tip_mass_ratio`, `reed_length_mm`, `spatial_coupling_coefficients`;
+  - the velocity curve: `velocity_scurve`, `velocity_exponent`;
+  - the provisional swing: `pickup_swing_mm`,
+    `pickup_swing_mm_with_config`, `provisional_ff_swing_mm`, `SwingPick`;
+  - per-note levels: `output_scale`, `output_scale_with_config`,
+    `register_trim_db`;
+  - diagnostics: `intermod_risk`, `pickup_rms_proxy_law`,
+    `pickup_rms_proxy_numeric`, `perceptual_beat_weight`.
+- **Removed elsewhere:** from `hammer`, `dwell_attenuation`, `dwell_time`
+  and `onset_ramp_time`; `variation::mode_amplitude_offsets`;
+  `Voice::build_reed`; `Voice::render_note_with_scale`;
+  `ModalReed::set_phases`.
+- **`CalibrationConfig`** loses `swing_pick`, `swing_scale`, `voicing_slope`
+  and `zero_trim`.
+  - `hammer_contact_scale` is now the felt's stiffness inside the contact
+    (0.5-2).
+  - `target_db` is -31.78 dB.
+- **Changed signatures.** `ModalReed::new` takes each mode's phase, and no
+  longer takes an onset time or velocity: the reed starts from the state the
+  contact leaves. `Voice::note_on_modal` loses its velocity argument.
+  `Voice::note_on` and `WurliEngine::note_on` are unchanged.
+- **Mode amplitudes are relative to mode 1.** The voice carries mode 1's
+  swing in mm (`Voice::swing_mm`), and the pickup takes displacement in mm.
+  A voice frees itself at an absolute level at the preamp input
+  (1.37e-6 V).
+- **The strike cache is optional** (`strike_cache.rs`,
+  `WurliEngine::use_shared_strike_cache`). A port can integrate every
+  strike live instead, at a CPU cost on the top keys.
+- **`mlp_weights.rs` is retrained** for every release.
+- **To check a port sample for sample against this release,** render with
+  `preamp-bench render ... --no-mlp` (or `--no-preamp --no-poweramp
+  --speaker 0` for the voice alone).
+
 ## [0.9.1] "RestlessHeart" - 2026-11-06
 
 A housekeeping release: the codebase is about 8,300 lines smaller, and the
