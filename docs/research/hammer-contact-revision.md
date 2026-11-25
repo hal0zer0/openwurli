@@ -3037,17 +3037,39 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       within 2 px. No decay is measurable over 0.1 s.
     - **At the finger region**, extrapolated along the first-mode shape: 8.7-10.5 mm
       peak-to-peak, 4.4-5.2 mm zero-to-peak.
-      - This scale takes 2.95 in as the whole reed, from its back end to the tip. Our length
-        table calls 2.95 in reed 1's vibrating length. If that is right, the scale grows
-        9-19 % and the swing is 4.8-6.2 mm. Which one the forum's lengths are is open; it bears
-        on every reed's modal mass, not just this shot.
+      - This scale takes 2.95 in as the whole reed, from its back end to the tip. That is what
+        the table is (§5o, confirmed again from the source posts: loose reeds, measured end to
+        end), so the scale stands.
     - **Unknown:** the strike's velocity (one demo press), the model and regulation, and the exact
       slow-motion factor. A view not quite side-on would overstate the mm by up to about 6 %.
     - **Against the model (post hoc, a trend check).** The engine's A1 reaches 4.4-5.2 mm at
-      MIDI 90-98 (hammer 1.4-1.7 m/s), or 4.8-6.2 mm at MIDI 94-107. A firm demo press fits
-      both.
+      MIDI 90-98 (hammer 1.4-1.7 m/s). A firm demo press fits that.
     - **Read.** Nothing contradicts the model's swing scale. A real A1 swings freely to about
       5 mm with no stop within that range, but the measurement cannot bound ff.
+
+**F. Reed 1's clamp line from its measured mode shape (registered 2026-11-25, before any fit).**
+- **Question.** Where is a bass reed effectively clamped? The FE reeds 1-20 are built on the
+  whole tabulated length, clamped at the back end (§5o; stage 7 left the bass out). The slow-motion
+  frame above shows the washer edge (the clamp line) 60-100 px in from the back end, and it
+  measures deflection near the clamp, where the clamp position shows most.
+- **Data (frame-measured, graded as sent).** Peak-to-peak deflection 63.4 / 55.2 / 45.8 / 17.7 /
+  9.0 / 4.5 px at x = 420 / 460 / 500 / 640 / 700 / 760 px. Back end at x about 950, washer edge
+  850-890, tip hidden at x 245-315. Scale: the whole reed, back end to tip, is 74.9 mm.
+- **Fit.** a phi((x_c - x) s / L_f) to the six points:
+  - phi is the FE mode 1 of reed 1 (the instrument's 0.024 in blank), on the free length
+    L_f = (x_c - x_t) s, with solder solved to pitch as `reed()` does;
+  - s = 74.9 mm / (950 - x_t);
+  - fitted are the amplitude a, the clamp line x_c in [800, 950] and the tip x_t in [245, 315].
+  - Reported beside it: the best fit with the clamp held at the back end (x_c = 950, the
+    model's geometry), and both fits' rms residuals in px.
+- **Known answer first.** A synthetic profile from the FE at x_c 870 and x_t 280, sampled at the
+  same six points with 1 px noise, must return x_c within 15 px; otherwise the fit is not read.
+- **Read.**
+  - A clamp line at the washer edge, with a residual clearly below the back-end fit (under half),
+    means the bass reeds rest on a free length about 9 mm too long. That goes to the maintainer
+    as a finding: the geometry change alters the sound.
+  - Within that, the fit says nothing about other reeds. One frame of one reed of one instrument
+    is a lead, not a population.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
