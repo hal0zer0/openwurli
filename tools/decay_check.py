@@ -14,7 +14,7 @@ Criterion 7 (report-only): at true 38 and 42, v80, Sensor with the fundamental p
     600 ms from 50 ms after onset; model H2/H1 and H3/H1 against the recording's (a floor 6 dB below
     the recording's is the registered reading; chain EQ unbounded, so no verdict).
 
-Usage: python tools/decay_check.py --sensor ANALYZE [--out out.json]
+Usage: python tools/decay_check.py --sensor ANALYZE [--out out.json] [--bench BENCH]
 """
 
 import argparse
@@ -68,9 +68,9 @@ def sensor_ratios(an, path, onset_s, f0):
     return [h[1], h[2]]
 
 
-def model_wav(n, tmp):
+def model_wav(n, tmp, bench=BENCH):
     p = os.path.join(tmp, f"m{n}.wav")
-    subprocess.run(["nice", "-n", "19", BENCH, "render", "--note", str(n), "--velocity", "80",
+    subprocess.run(["nice", "-n", "19", bench, "render", "--note", str(n), "--velocity", "80",
                     "--duration", "2.0", "--volume", "0.80", "--speaker", "0.0", "--no-mlp",
                     "--output", p], check=True, capture_output=True)
     return p
@@ -80,6 +80,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sensor", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--bench", default=BENCH, help="preamp-bench binary to render the model with")
     a = ap.parse_args()
     ref = SW.obm_reference()
     tmp = tempfile.mkdtemp(prefix="decay_")
@@ -90,7 +91,7 @@ def main():
         x, sr = SW.read_wav(ref[n]["source_file"])
         onset = int(np.argmax(np.abs(x) > 0.1 * np.abs(x).max()))
         rr, dropped = decay_rate(x, sr, onset, f0)
-        mp = model_wav(n, tmp)
+        mp = model_wav(n, tmp, a.bench)
         y, msr = SW.read_wav(mp)
         mr, _ = decay_rate(y, msr, 0, f0)
         tol = max(0.3 * abs(rr), 1.5)
@@ -107,7 +108,7 @@ def main():
         x, sr = SW.read_wav(ref[n]["source_file"])
         onset = int(np.argmax(np.abs(x) > 0.1 * np.abs(x).max())) / sr
         r = sensor_ratios(a.sensor, ref[n]["source_file"], onset, f0)
-        m = sensor_ratios(a.sensor, model_wav(n, tmp), 0.0, f0)
+        m = sensor_ratios(a.sensor, model_wav(n, tmp, a.bench), 0.0, f0)
         if r is None or m is None:
             print(f"                            {n}   fundamental not confirmed by the Sensor"
                   f" ({'recording' if r is None else 'model'}): not reported")
