@@ -23,7 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mode ratios ran up to 1.6 semitones sharp in the bass. Modes 2-7 now decay
   at the fundamental's rate (provisional) instead of a ratio-squared law that
   removed them within milliseconds; a real 200A's C4 mode 2 lingers for
-  seconds.
+  seconds. The new rate is too slow, though. On a reference sample set, mode 2
+  fades against the fundamental by 13-46 dB within three seconds, while here it
+  holds or rises. A measured law is still open.
 - **The bass pickup tables now cover the hammer's full reach.** The
   integrated strike swings the low reeds up to about 9 mm from rest at
   velocity 127, past the 4.5 mm the bass capacitance tables used to cover.
@@ -71,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   felt on a background thread when it starts (about 1.5 s of one core,
   13-15 MB at 44.1-48 kHz, shared by every instance at the same sample
   rate). Cached strikes play bit-identical to live ones,
-  and the worst block after a ten-key chord falls to about 6 % of a
+  and the worst block after a ten-key chord falls to about 5 % of a
   64-sample block. Until the cache is ready, and for high-resolution
   velocities, strikes integrate live as before. Library hosts opt in with
   `WurliEngine::use_shared_strike_cache`: every engine in the process at
