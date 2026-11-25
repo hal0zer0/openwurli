@@ -3212,6 +3212,77 @@ physics review agrees on the principle).**
   and C-2. `C_REED0` is only the law's gain convention, which the anchor re-hold absorbs.
 - **Shipping** the regenerated law changes the sound (small at -12 mm). It is the maintainer's
   call; the far plane stays a step-6 ear-gate choice.
+- **Result (2026-11-24; local-docs/pickup-rev/total/).** Every section was re-solved from the
+  fingers' charge at both planes, with the shipped geometry, h, knots, smoothing and range.
+  - **h-halving gate at -12 mm: PASS** in all four sections (h 0.005 against 0.0025, same lambda;
+    the linear difference is -86 to -80 dB of range, and the part above -30 dB agrees within
+    0.01-0.03 dB).
+  - **Size at -12 mm.** The range grows 0.9-2.8 % over the mutual (r01_14 85.29 to 86.09 pF/m;
+    r43_64 101.67 to 104.50).
+  - **Shape at -120 mm.** The bass tails change sign of asymmetry. For r01_14, C(+8) - C(-8) is
+    +3.0 pF/m under the mutual and under the total at -12 mm, but -4.3 under the total at -120 mm.
+    With no plane below, the fingers' downward lines end on the reed when it swings down and on
+    nothing near when it swings up.
+  - **Anchor re-held.** `target_db` is -31.78 at -12 mm and -31.86 at -120 mm (the shipped value).
+    C4 MIDI 100 at the preamp tap holds -55.644 dBFS within 0.003 dB.
+  - **Corner known answers.**
+    - The main corner (-12 mm, neighbours mirrored, no tilt) is byte-identical to the -12 mm
+      candidate.
+    - The coarse-knot correction to -120 mm matches the full -120 mm solve within 0.10 % of range
+      (rms 0.012 %).
+    - Neighbours at rest add about +72 pF/m of static charge, because they sit in the band. The
+      engine uses law(u) - law(rest), so only the 1.4-2.1 pF/m variation of that charge counts.
+
+  The registered checks, re-scored without re-fitting:
+
+  | Check | Shipped (mutual, -12) | Total, -12 | Total, -120 |
+  |---|---|---|---|
+  | Criterion 2, C2 fall (bar 4.44 dB) | 4.20 FAIL | 4.22 FAIL | 4.28 FAIL |
+  | Criterion 2, C2 at the verdict corners (-12 / converged; at rest, tilt) | 4.18 / 4.19 FAIL | 4.21 / 4.25 FAIL | (the same corners) |
+  | Criterion 2, C4 (bar 5.82) | 7.02 PASS | 7.03 PASS | 7.24 PASS |
+  | Criterion 1 (v80) | 8 of 13 | 8 of 13, same notes | **7 of 13: F#2 flips** |
+  | Criterion 1, D2 / F#2 model rate, dB/s (recording 1.03 / 2.36) | 4.36 / 3.50 | 4.25 / 3.41 | 5.24 / 4.14 |
+  | Criterion 6, H1 rise, C2 / C3 (read 6 dB) | +10.40 / +13.76 | +10.45 / +13.49 | +12.56 / +16.86 |
+  | Criterion 3, H1 rise, C4 | +5.68 | +5.52 | +6.85 |
+  | Criterion 7, D2 H2/H1, H3/H1 (recording +9.3, +6.9) | +6.9, +8.5 | +6.7, +8.3 | +8.7, +9.8 |
+  | Criterion 7, F#2 (recording +3.9, +6.4) | +3.8, +6.6 | +3.7, +6.4 | +5.3, +7.6 |
+  | 10a, notes over the bar | 72, 74, 86 | 72, 74, 86 | 48, 72, 74, 86 (grade 1: 2 of 10; passes) |
+  | 10b, C4 mode 2 re H1 | -54.3 PASS | -54.3 PASS | -54.3 PASS |
+  | Step-5 checks 2 and 6 (strike properties) | | identical | identical |
+  | Check 5, span 127 - 1, median change, bass / middle / treble | | +0.04 / +0.01 / 0.00 | +0.36 / +0.19 / -0.01 |
+  | E1, bass table edges, slope / peak slope | <= 0.025 | <= 0.014 | <= 0.014 |
+
+  K (Sensor partial tracks, 0.2-1.2 s, MIDI 127), H1 at the converged plane minus at -12 mm,
+  A1 / C2, dB:
+
+  | Neighbours | Mutual | Total |
+  |---|---|---|
+  | Mirrored, no tilt (registered) | -1.45 / -1.18 | -8.15 / -6.18 |
+  | At rest, tilt (post hoc) | -2.97 / -2.41 | -7.12 / -5.64 |
+
+  - H2-H9 move within 1 dB in every row. So against H1 the upper partials rise about 5-9 dB under
+    the total law, against 1-3 dB under the mutual.
+  - The drop falls with the swing (total, -120 against shipped, MIDI 127, post hoc): A1 -7.7, C2
+    -5.8, E2 -3.7, G#2 -2.3, B2 -1.4, C3 -1.2, D3 -0.9 dB.
+  - The bass's attack level at MIDI 127 rises 0.44 dB, because the upper partials carry it.
+  - **Mechanism of the mode-2 line (probe, post hoc).** The tail asymmetry dominates the law over
+    large swings. For r15_20, the mean of C' over a mode-1 cycle at 4-8 mm swing is 2-5 times the
+    -12 mm laws' value. That is the mode-2 line's linear transduction, and it brings MIDI 47 and
+    48's line above detection (-32 and -34 dB re H1, where -12 mm has no line).
+- **Read.**
+  - At -12 mm nothing flips. Every change is within 0.3 dB, or within 0.11 dB/s for decay rates.
+  - At -120 mm, criterion 1 flips at F#2 (PASS to FAIL). The bass fundamental decays faster at
+    v80, away from the recordings at D2 and F#2, which were both already too fast.
+  - By the registration this goes to the maintainer as a finding, not a re-pick. Criterion 2 holds
+    (FAIL) at both planes and both verdict corners.
+  - **Under the total law, the plane choice is no longer a 1-3 dB question for the bass at ff.**
+    It moves H1 by 5-8 dB. The step-6 ear gate's two planes are therefore further apart, and the
+    photo of the action under the bass pickup matters more.
+  - **Caveat (judgment, not measured).** The far-plane dependence is the 2D model's weakest
+    point. The lines that change are the fingers' long-range ones: down to the plane, or to the
+    reed 6-12 mm below. A 2D section extrudes the fingers without end, which overstates long-range
+    coupling against finite fingers. The 3D end-fringing item (criterion 2's sensitivity results)
+    now covers this too.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
