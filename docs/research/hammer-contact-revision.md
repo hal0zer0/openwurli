@@ -3157,6 +3157,36 @@ review's real-unit route).**
   - **Read.** Report-only. Shipping follows the report, by decision 3. No input moves to pass a
     check. Notes outside Egorov's validated range (A1 and A#1 at beta 54 and 57, against 58) use
     the formula as is, flagged.
+  - **Result (2026-11-24; local-docs/pickup-rev/drag/; the engine change is held as
+    `adoption_engine.patch` there until the maintainer's go).**
+    - **Known answers: all four pass.**
+      1. The September-variant rebuild is within 0.27 % at all 24 knots.
+      2. The emitted check pairs match to 1e-12. The table is written at full double precision,
+         and its linear interpolation is within 0.26 % of the exact law above 10 % of each grid
+         (65 points).
+      3. Held constant, the law's path matches the constant-rate path to 1e-12.
+      4. The decay rate follows coefficient x C_eff(A) x A within 1 % at three swings.
+    - **Anchor re-held.** `target_db` -31.78 becomes (a) -31.76 and (b) -31.72.
+
+    | Check | Shipped (retired table) | (a) instrument reeds, C_d 4.47 | (b) sourced C_eff(A) |
+    |---|---|---|---|
+    | Criterion 2, C2 fall / bar | 4.22 / 4.44 FAIL | 3.95 / 4.25 FAIL | 4.15 / 4.41 FAIL |
+    | Criterion 2, C4 | 7.03 / 5.82 PASS | 7.18 / 5.91 PASS | 7.34 / 5.97 PASS |
+    | Criterion 1 (v80) | 8 of 13 | 8 of 13, same notes | 8 of 13, same notes |
+    | Criterion 1, model rate from true 58 to 78, change | | within 0.06 dB/s | 0.25-0.7 dB/s slower |
+    | Criterion 6, C2 / C3 | +10.45 / +13.49 | +9.94 / +13.37 | +10.30 / +13.51 |
+    | Criterion 3, C4 | +5.52 | +5.51 | +5.43 |
+    | Criterion 7, D2 / F#2 H2/H1, H3/H1 | +6.7, +8.3 / +3.7, +6.4 | +6.9, +8.4 / +3.9, +6.6 | +6.7, +8.3 / +3.5, +6.4 |
+    | 10a, notes over the bar | 72, 74, 86 | 72, 74, 86 | 72, 74, 86 |
+    | 10b, C4 | -54.3 PASS | -54.3 PASS | -53.8 PASS |
+    | Check 5, span 127 - 1, median change, bass / middle / treble | | +0.01 / 0.00 / 0.00 | 0.00 / -0.05 / +0.08 |
+
+    - **Read.** No verdict changes at either step. The rebuild alone deepens C2's miss (0.22 to
+      0.30 dB), and the sourced law gives back most of it (0.26). The audible change is the
+      treble: at v80 it decays 0.25-0.7 dB/s slower from true 58 up. That is away from the
+      recordings, which already decay faster there. The sourced law puts the treble's
+      sub-millimetre swings in the viscous regime, where the vortical drag nearly vanishes.
+    - Shipping is the maintainer's call (decision 3).
 
 **Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
 - **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the
@@ -3684,6 +3714,27 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
         voice longer than on v0.9: a CPU and voice-stealing matter, not a sound change below the
         64-voice limit. An absolute, output-referenced gate is the fix, but it decides which notes
         are stolen, so it waits for a decision.
+        **Decided 2026-11-24 (§5s decision 5); registered before any run:**
+        - **Statistic.** The voice's output amplitude bound in the small-signal regime, at the
+          voice's output (the preamp input):
+          G = output_gain x sum over modes of |a_n env_n| x swing_mm x k(f_n), where k(f) is the
+          pickup's small-signal gain per mm (the law's slope at rest x `PICKUP_SENSITIVITY` x the
+          network's one-pole high-pass at f). Envelopes only fall, so once G is below the
+          threshold it stays there.
+        - **Threshold, absolute.** v0.9's gate output at the anchor note, C4 at MIDI 100 with
+          the MLP off: v0.9 freed a voice when every mode fell below 1e-4 model units. The
+          threshold is that displacement through v0.9's own small-signal chain at C4's
+          fundamental (its swing scale, law slope, sensitivity, high-pass and post-pickup gain).
+          It is computed from the v0.9 source.
+        - **Known answers.**
+          1. The small-signal prediction matches the Sensor's H1 level late in a note, in the
+             linear regime, within 0.5 dB, for v0.9 at C4 v100 (with v0.9's mode-1 amplitude)
+             and for this engine at C4 v100.
+          2. The release safety timeout (10 s) stays.
+        - **Inaudibility (Sensor).** The level cut at the gate is reported at the preamp tap and at
+          the output at full volume, against the chain's own noise floor, for A1, C4 and C7 at
+          MIDI 1, 64 and 127.
+        - **Reported:** each of those notes' voice lifetime with and without the change.
      4. **The bench's `--hammer-contact` took any positive value**, and absurd ones stall the
         integrator. Fixed: it refuses values outside the engine's validated range.
      5. **Public items removed by this revision** (the retired `CalibrationConfig` fields and
