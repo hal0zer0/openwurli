@@ -3103,6 +3103,16 @@ review's real-unit route).**
     0.305 against 0.356 dB/s per mm.
     - The table's generator was not kept, so the constant factor is untraced.
     - It cancels here, because the study applies C_eff / 4.47 to the shipped table.
+    - **Traced (2026-11-24, after the maintainer's decision 3).** The shipped table is the same
+      integral over the September swing prior's reed variants
+      (`tools/data/reed_swing_inputs.json`), as a geometric mean: bass blanks 0.020" and 0.026",
+      and tips of 0.51, 0.585 and 0.66 mm from reed 21 up. That rebuild matches all 24 knots
+      within 0.3 %.
+      - The shipped instrument's reeds are one definite profile per key: a 0.024" bass blank, and
+        tips of 0.51-0.66 mm per note. On them the same integral gives 0.86-0.88x the table in the
+        bass, and 0.90-1.11x above, note by note.
+      - So the factor is the retired reed prior, not physics. By decision 3 the table is rebuilt
+        end to end on the instrument's reeds.
   - **C_eff (vortical) at the ff swing, then at 0.6x and 0.35x of it:**
     - bass (A1-E3): 4.2-4.8, rising to 5.2-5.8 (κ_tip 2.6 to 0.6). Inside the guess band and near
       the shipped 4.47. A1 and A#1 sit just under the source's β range (54, 57 against 58).
@@ -3121,6 +3131,32 @@ review's real-unit route).**
   - The law itself is offered as the replacement for the guess. Its biggest audible change would
     be the middle register at ff (about 1.2-1.3x the shipped drag). Adoption is the maintainer's
     call.
+- **Adoption (maintainer's decision 3; registered 2026-11-24, before any run).**
+  - **Table.** `tools/air_drag_egorov.py --emit-rust` writes a generated per-note table from the
+    shipped instrument's own reeds (the FE reeds the strike uses, `tools/data/hammer_instrument.json`),
+    for all 64 keys:
+    - the Morrison coefficient per unit C_d, in dB/s per mm of finger-region swing;
+    - C_eff(A), the vortical Egorov coefficient, on a uniform grid of finger-region swing from 0
+      to 1.25x the note's swing at MIDI 127 (held at the grid's end beyond it). The viscous term
+      stays out, as in the study.
+  - **Engine.** Mode 1's drag rate becomes coefficient x C_eff(A) x A at the current swing A,
+    looked up per sample (linear interpolation on the uniform grid; no transcendental per sample).
+    `air_drag_scale` still multiplies the whole; 1.0 becomes the sourced law. The constant-rate
+    `ModalReed::set_air_drag` stays for callers that pass their own rate.
+  - **Known answers, before any score.**
+    1. The tool's integral over the September reed variants, at constant C_d 4.47, rebuilds the
+       shipped table within 0.5 % at all 24 knots (found above: 0.3 %).
+    2. The emitted file's off-grid check pairs match the tool's own interpolation (a Rust test).
+    3. With C_eff held constant, the new engine path decays exactly as the constant-rate path at
+       the same rate (a Rust test, to 1e-12 relative).
+    4. On a free reed, the measured decay rate at swing A matches coefficient x C_eff(A) x A within
+       1 % (a Rust test at three swings).
+  - **Attribution, two builds, each with the anchor re-held and the same checks re-scored:**
+    (a) the instrument's reeds at constant C_d 4.47 (the rebuild alone), then (b) the sourced
+    C_eff(A). The checks: criteria 1, 2 (C2, C4), 3, 6 and 7; 10a/b; step-5 check 5.
+  - **Read.** Report-only. Shipping follows the report, by decision 3. No input moves to pass a
+    check. Notes outside Egorov's validated range (A1 and A#1 at beta 54 and 57, against 58) use
+    the formula as is, flagged.
 
 **Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
 - **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the
