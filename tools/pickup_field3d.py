@@ -28,6 +28,11 @@ r the corner's 3D-to-2D total-charge ratio as a natural cubic spline through its
 rest so that only the law's shape changes. Other sections are copied unchanged; emit the result with
 pickup_field2d.py --emit-rust.
 
+Resuming: with --out, each finished point is appended to OUT.partial (a header line with the geometry, then one
+row per line, flushed to disk). A rerun with the same arguments solves only the points not yet there, so a stopped
+run loses only the points in flight. The final file is written whole and the partial removed. A partial from other
+arguments is refused, not mixed, and so is a second run on the same output while the first holds its lock.
+
 Usage:
     python3 -I tools/pickup_field3d.py SECTION --u U [U ...] --h H [--far-below -12] [--extruded]
         [--overlap 6] [--overhang 2] [--spine-gap G] [--jobs 4] [--out OUT.json]
@@ -35,6 +40,7 @@ Usage:
 """
 
 import argparse
+import fcntl
 import json
 import os
 import resource
@@ -58,6 +64,8 @@ EXTRUDED_LZ_MM = 1.0      # z span of the extruded known answer (any span: the s
 CG_RTOL = 1e-10           # relative residual of the iterative solve
 CG_MAXITER = 200000
 REST_U_MM = -0.085        # the reed's rest u: the engine's -PICKUP_REST_OFFSET_MM (crates/openwurli-dsp/src/pickup.rs)
+PARTIAL_SUFFIX = ".partial"  # finished points of an unfinished run (see Resuming)
+TMP_SUFFIX = ".tmp"          # the final file before its atomic rename
 
 
 def x_axis(W, g_s, h):
@@ -205,6 +213,41 @@ def apply_corner(corner_path, shipped_path, out_path):
           + " ".join(f"{float(r(x) / r(REST_U_MM)):.3f}" for x in (-9, -5, -3, 3, 5, 9)))
 
 
+def open_partial(path, config):
+    """The partial file, locked for this run and open for appending, and the rows it already holds by u.
+
+    Another run on the same output is refused. A line cut short when a run was stopped (always the last one, since
+    every line is flushed before the next is written) is cut off. A partial from other arguments is refused."""
+    log = open(path, "a+")
+    try:
+        fcntl.flock(log, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"another run is writing {path}")
+    log.seek(0)
+    text = log.read()                       # ASCII (json.dumps escapes the rest), so characters are bytes
+    lines = text.split("\n")
+    complete, torn = lines[:-1], lines[-1]  # every complete line ends in a newline
+    if torn:
+        log.truncate(len(text) - len(torn))
+    if not complete:                        # new, or only a torn header
+        append_row(log, config)
+        return log, {}
+    header = json.loads(complete[0])
+    if header != config:
+        sys.exit(f"{path} was written with other arguments ({header}); remove it or rerun with those")
+    rows = [json.loads(line) for line in complete[1:]]
+    return log, {r["u"]: r for r in rows}
+
+
+def append_row(log, row):
+    """One JSON line, flushed to disk before the next point is taken."""
+    if log is None:
+        return
+    log.write(json.dumps(row) + "\n")
+    log.flush()
+    os.fsync(log.fileno())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("section", nargs="?", choices=list(F.CHOSEN))
@@ -223,12 +266,25 @@ def main():
         return apply_corner(*a.apply)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
-    tasks = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap) for u in a.u]
+    config = dict(section=a.section, h=a.h, far_below=a.far_below, extruded=a.extruded, overlap=a.overlap,
+                  overhang=a.overhang, spine_gap=a.spine_gap)
+    partial = a.out + PARTIAL_SUFFIX if a.out else None
+    log, done = open_partial(partial, config) if partial else (None, {})
+    todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap)
+            for u in dict.fromkeys(a.u) if u not in done]
+    if done:
+        print(f"resuming {partial}: {len(done)} points done, {len(todo)} to solve")
     if a.jobs > 1:
         with Pool(a.jobs) as pool:
-            rows = pool.map(solve_point, tasks, chunksize=1)
+            for r in pool.imap_unordered(solve_point, todo, chunksize=1):
+                done[r["u"]] = r
+                append_row(log, r)
     else:
-        rows = [solve_point(t) for t in tasks]
+        for t in todo:
+            r = solve_point(t)
+            done[r["u"]] = r
+            append_row(log, r)
+    rows = [done[u] for u in a.u]
     geo = "extruded" if a.extruded else f"overlap {a.overlap} overhang {a.overhang} spine {a.spine_gap}"
     print(f"{a.section} h {a.h} plane {a.far_below} {geo}")
     for r in rows:
@@ -236,8 +292,12 @@ def main():
               f" | mutual 2D {r['mutual_2d']:9.4f} 3D {r['mutual_3d']:9.4f} pF/m | grid {r['grid']} {r['seconds']:.1f} s"
               f" {r['peak_rss_gb']:.2f} GB")
     if a.out:
-        json.dump(dict(section=a.section, h=a.h, far_below=a.far_below, extruded=a.extruded, overlap=a.overlap,
-                       overhang=a.overhang, spine_gap=a.spine_gap, rows=rows), open(a.out, "w"), indent=1)
+        tmp = a.out + TMP_SUFFIX
+        with open(tmp, "w") as f:
+            json.dump(dict(config, rows=rows), f, indent=1)
+        os.replace(tmp, a.out)
+        os.remove(partial)
+        log.close()
         print(f"wrote {a.out}")
 
 
