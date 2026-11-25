@@ -3070,6 +3070,19 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     as a finding: the geometry change alters the sound.
   - Within that, the fit says nothing about other reeds. One frame of one reed of one instrument
     is a lead, not a population.
+- **F2, an independent check (registered 2026-11-25, after F's fit, before any F2 number).** The
+  reference set's mode-2 lines in the bass give f2/f1 at MIDI 45, 47, 48, 50 and 52 (the mode-2
+  survey, onset lines: 6.193, 6.505, 6.535, 6.518, 6.433).
+  - Candidates, each with solder solved to pitch:
+    - the whole tabulated length (the model);
+    - the free length = whole minus a base of 9, 11 or 13 mm (F's bracket), the same base for
+      every bass reed.
+  - The blank is bracketed at 0.020 / 0.024 / 0.026 in, so each candidate gives an FE ratio band
+    per note.
+  - A candidate is consistent at a note if the measured ratio lies inside its band. It is
+    supported if it is consistent at 4 or more of the 5 notes and the whole length is not.
+  - This uses a different instrument (the reference set) from F's frame, so agreement is
+    evidence across units, and disagreement leaves F a single-unit lead.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
