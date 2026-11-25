@@ -3083,6 +3083,31 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     supported if it is consistent at 4 or more of the 5 notes and the whole length is not.
   - This uses a different instrument (the reference set) from F's frame, so agreement is
     evidence across units, and disagreement leaves F a single-unit lead.
+- **Results (2026-11-25; `tools/reed_clamp_fit.py`, `--mode2`).**
+  - **F's known answer passes.** A synthetic clamp at 870 px fits at 873.6 px.
+  - **F, measured.** The clamp line fits at 849.5 px, at the washer edge as seen (850-890 px):
+    - free length 63.6 mm (base 11.3 mm), solder 0.97x the reed's mass;
+    - rms 0.66 px, against 4.71 px with the clamp at the back end (the model's geometry). The
+      model's reed bends too much near the clamp: it predicts 16.2 / 9.7 px at the two inboard
+      points, where the frame measured 9.0 / 4.5.
+    - Post hoc sensitivity: back end at 930-970 px and blank 0.020-0.026 in move the clamp line
+      by only 848-852 px and the free length by 62-66 mm. The back-end fit stays 6-8x worse.
+  - **F2 contradicts it.** The bass mode-2 ratios lie inside the whole length's FE band at 4 of 5
+    notes (MIDI 45 just under it). They lie outside every free-length band at all 5: the bands are
+    7.3-9.0 at a 9 mm base and higher beyond. SUPPORTED: none. This is the same pattern as C4's
+    mode-2 check in §5p.
+  - **Read.**
+    - The evidence conflicts, so the bass free length is not established and the model's
+      geometry stands.
+    - Candidate reconciliations, none tested:
+      - The FE's solder is a point mass. A real lump has length and rotary inertia, which lower
+        mode 2 relative to mode 1. A shorter reed with a real lump could then sit near the
+        measured 6.2-6.5.
+      - The clamp may be compliant, not rigid.
+      - The two small inboard deflections, which carry most of F's discrimination, may be biased
+        low.
+    - Next, if wanted: register an FE with a distributed solder lump, sized from the photos.
+      Then it is tested against both F's shape and F2's ratios at once.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
