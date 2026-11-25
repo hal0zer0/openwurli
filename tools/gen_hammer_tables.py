@@ -45,10 +45,14 @@ def arr(xs):
     return "[" + ", ".join(fmt(x) for x in xs) + "]"
 
 
-def decay_multiples(law, n_modes):
-    """Per-mode decay rate as a multiple of the fundamental's own rate (mode 1 is always 1)."""
+def decay_multiples(law, om):
+    """Per-mode decay rate as a multiple of the fundamental's own rate (mode 1 is always 1), for one note's modes om.
+    fundamental_multiple: modes 2-7 at a fixed multiple. constant_q: each mode's rate in proportion to its frequency,
+    so every mode shares the fundamental's Q (plan §5s, the high-mode law adopted 2026-11-25)."""
     if law["law"] == "fundamental_multiple":
-        return [1.0] + [float(law["multiple"])] * (n_modes - 1)
+        return [1.0] + [float(law["multiple"])] * (len(om) - 1)
+    if law["law"] == "constant_q":
+        return [float(w / om[0]) for w in om]
     raise SystemExit(f"unknown high-mode decay law {law['law']!r}")
 
 
@@ -143,9 +147,10 @@ pub const VEL_MIDI_MAX: f64 = {fmt(vm['midi_max'])};
 /// velocity map (a margin above MIDI 127).
 pub const V_MAX_MS: f64 = {fmt(d['speeds']['v_max_ms'])};
 
-/// High-mode decay law: `{d['high_mode_decay']['law']}`, multiple {d['high_mode_decay']['multiple']} \
-({d['high_mode_decay']['status']}). Folded into each note's `decay_multiple`.
-pub const HIGH_MODE_DECAY_MULTIPLE: f64 = {fmt(d['high_mode_decay']['multiple'])};
+/// High-mode decay law `{d['high_mode_decay']['law']}` ({d['high_mode_decay']['status']}):
+/// {d['high_mode_decay']['note']}.
+/// Folded into each note's `decay_multiple`.
+pub const HIGH_MODE_DECAY_LAW: &str = "{d['high_mode_decay']['law']}";
 
 /// Hammer grades (bass, middle, treble): felt z* (m) at `F_REF_N`, exponent p, effective mass (kg).
 pub static GRADES: [HammerGrade; 3] = [""")
@@ -154,8 +159,8 @@ pub static GRADES: [HammerGrade; 3] = [""")
     lines.append("];\n")
     lines.append("/// Per-note reed and strike data, MIDI 33 (index 0) to MIDI 96.")
     lines.append(f"pub static NOTES: [HammerNote; {len(notes)}] = [")
-    mult = decay_multiples(d["high_mode_decay"], n_modes)
     for midi, e, nd in notes:
+        mult = decay_multiples(d["high_mode_decay"], nd["om"])
         lines.append(f"    // MIDI {midi}: {e['variant']}, L {nd['L'] * 1e3:.3f} mm, strike {e['strike_mm']:.3f} mm "
                      f"(offset {e['offset_mm']:+.1f} mm)")
         lines.append("    HammerNote {")

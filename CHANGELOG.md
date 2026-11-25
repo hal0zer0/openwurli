@@ -21,11 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   log-linear from 0.25 m/s at velocity 1 to 2.9 m/s at 127.
 - **Higher reed modes now follow the finite-element beam.** The old analytic
   mode ratios ran up to 1.6 semitones sharp in the bass. Modes 2-7 now decay
-  at the fundamental's rate (provisional) instead of a ratio-squared law that
-  removed them within milliseconds; a real 200A's C4 mode 2 lingers for
-  seconds. The new rate is too slow, though. On a reference sample set, mode 2
-  fades against the fundamental by 13-46 dB within three seconds, while here it
-  holds or rises. A measured law is still open.
+  at the fundamental's Q, so each mode's decay rate grows in proportion to its
+  frequency. This replaces a ratio-squared law that removed them within
+  milliseconds; a real 200A's C4 mode 2 lingers for seconds. Against a
+  reference sample set, the new law follows how fast mode 2 fades against the
+  fundamental in the treble, but is still too slow in the middle register. How
+  much faster a 200A reed's higher modes decay than its fundamental has not
+  been measured.
 - **The bass pickup tables now cover the hammer's full reach.** The
   integrated strike swings the low reeds up to about 9 mm from rest at
   velocity 127, past the 4.5 mm the bass capacitance tables used to cover.

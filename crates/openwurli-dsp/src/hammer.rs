@@ -712,6 +712,27 @@ mod tests {
     }
 
     #[test]
+    fn high_modes_share_the_fundamentals_q() {
+        // The high-mode decay law is constant Q (plan §5s, studies M-M3): each mode's rate is the
+        // fundamental's times its frequency ratio, and mode 1 keeps the fundamental's own rate.
+        const REL_TOL: f64 = 1e-12;
+        assert_eq!(ht::HIGH_MODE_DECAY_LAW, "constant_q");
+        for note in ht::NOTES.iter() {
+            assert_eq!(note.decay_multiple[0], 1.0, "MIDI {}", note.midi);
+            for n in 1..NUM_MODES {
+                let ratio = note.omega[n] / note.omega[0];
+                assert!(
+                    (note.decay_multiple[n] / ratio - 1.0).abs() <= REL_TOL,
+                    "MIDI {} mode {}: multiple {} vs frequency ratio {ratio}",
+                    note.midi,
+                    n + 1,
+                    note.decay_multiple[n]
+                );
+            }
+        }
+    }
+
+    #[test]
     fn lossless_felt_conserves_energy() {
         for note in ht::NOTES.iter() {
             for &v in &LADDER_MS {

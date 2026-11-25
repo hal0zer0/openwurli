@@ -3959,6 +3959,81 @@ any number).**
     Bindemann 1992) treats pinned or bolted beams at mode 1, or theory for one mode. Nothing in it
     sizes clamp loss for modes ≥ 2 of a screwed cantilever root.
 
+**Decision (2026-11-25): constant Q becomes the physics default for modes 2-7; mode 1 is
+unchanged.**
+- **How it was decided.** The maintainer asked the project's independent methods reviewer for a
+  ruling.
+  - Under the standing policy, model defaults are ruled on the evidence, and when a change ships is
+    the maintainer's call.
+  - So the law goes through the step-6 ear gate like any change. If the old law is kept by ear, the
+    record will say a refuted law was shipped by preference. It is not a tie.
+- **1. The registered results, as they stand.** Study M: no candidate supported; constant Q
+  consistent at 2 of 12 notes (C5, F5). Study M3: no candidate supported; constant Q consistent at
+  2 of 12 (C5, F5).
+- **2. The basis, each part with its status:**
+  - **Refuted (registered data):** the rate at the fundamental's (the old law). Consistent at 0 of
+    12, and its line moves the wrong way at all 12: it holds or rises by +0.1 to +12.6 dB, where
+    the recording falls by 13-46 dB.
+  - **The test's power (post hoc finding):** the registered ±6 dB test could support no smooth law,
+    since the recording jumps by up to 33 dB between adjacent notes.
+  - **Closer everywhere (post hoc):** constant Q is closer to the recording than the old law at all
+    11 notes where its line can be read. That is by under 1 dB at F4 and G4, and by 4-28 dB
+    elsewhere.
+  - **Sourced:** the shape among modes 2-7.
+    - Loss into the bar (Photiadis & Judge eq. 7) has p_n flat within about 5 % for n ≥ 2 at both
+      q ends. So within that model, modes 2-7 share one Q.
+    - Internal friction is constant Q.
+    - Free-hung steel strips also have the rate rising with mode.
+  - **Unsourced:** the anchor Q_2 = Q_1, which ties mode 2 to mode 1. The old law's anchor
+    (α_2 = α_1) had the same status.
+- **3. The known error by register** (model change minus recording, dB, study M3's renders):
+
+  | Notes | Constant Q | Old law |
+  |---|---|---|
+  | B3, C4 | +15.9, +13.8 | +24.6, +20.7 |
+  | F4, G4, A4, B4 | +46.3, +13.9, +20.8, +25.4 | +47.1, +14.8, +24.5, +34.5 |
+  | C5 | +3.4 | +14.9 |
+  | E5, F5, G5, B5 | +7.3, -5.8, +7.8, -8.4 | +30.3, +19.9, +35.7, +23.4 |
+  | C6 | line vanishes late | +29.6 |
+
+  - In the treble the law is centred on the recording. Through the middle it is still 14-46 dB
+    too slow.
+  - At C6 its late line falls below detection. That is a bound near the recording's -28.6 dB, not
+    evidence of over-damping.
+- **4. Open confounds.**
+  - The α_1 anchor is the engine's fitted fundamental law, a known debt. The model's H1 falls less
+    than the recording's at every scored note (+0.2 to +5.1 dB).
+  - The thin-finger section's transduction: t_p is a guess, and it is load-bearing in the middle.
+  - Everything rests on one instrument.
+  - The middle's shortfall is not attributed among these, or to a clamp loss above Q_2 = Q_1.
+- **5. What would replace it.** A technician's ring-down of modes 1-3 on a few clamped reeds across
+  the registers, at two clamp-screw torques, analysed with the Sensor Array. That sizes clamp loss
+  per mode directly. Re-anchoring (Q_2 ≠ Q_1) needs that kind of source, never a fit to the
+  reference set.
+- **6. The output change.**
+  - Every note's modes 2-7 decay faster.
+  - The level anchor is unmoved: C4 at MIDI 100 reads -55.647592 against -55.647591 dBFS.
+  - Checks 10a and 10b were re-run under the law (local-docs/pickup-rev/step4/
+    mode2_engine_constq.json), not carried over:
+    - 10a passes. Grade 1 has 0 of 10 notes over its bar; grade 2 has 1 of 9 (D5).
+    - 10b passes. C4's late mode 2 is -76.9 dB re H1, against a bar of -88.6.
+    - C4's onset level moves from -60.6 to -76.9 dB, from the same strike.
+    - C4's line reads -76.9 dB in both windows, and it is mode 2: with mode 2 removed from the
+      render, there is no line. Its faster decay is offset by the middle register's transduction
+      rise and by the long windows, which weight each level toward the window's start.
+  - Implementation:
+    - `high_mode_decay` in tools/data/hammer_instrument.json is `constant_q`. The exporter re-run
+      is byte-identical to it.
+    - The generator's `decay_multiples` takes each note's own frequency ratios.
+    - hammer_tables.rs is regenerated; only its decay multiples and header change.
+    - A test pins the law (`high_modes_share_the_fundamentals_q`).
+- **No fresh central-tendency test on these data.** The medians are already printed, so any bound
+  chosen now would be chosen knowing which law it admits. Such a test is registered only for a new
+  data set: another instrument's set, or the technician's ring-down. Its design should:
+  - score a vanished line explicitly;
+  - take its band from independently measured scatter, or test per register;
+  - use an onset window short against the fastest candidate's decay.
+
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
 prescribed separation states. This re-scores the shipped instrument on the engine's own strike,

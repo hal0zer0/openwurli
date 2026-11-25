@@ -30,12 +30,14 @@ MIDI_VEL_MIN, MIDI_VEL_MAX = 1, 127
 PORT_MODES = HC.N_RENDER_MODES
 PORT_STEPS_PER_CONTACT = 50.0
 PORT_STEPS_PER_T1_MIN = 500.0
-# High-mode decay law (plan §5r open item 2; maintainer decision 2026-11-23): modes 2-7 decay at this multiple of the
-# fundamental's own rate. PROVISIONAL: the ear gate heard this low corner, check A found the bass partials move
-# <= 0.05 dB at 2x and 3x, and the shipping ratio^2 law fails check 10b. A sourced law (check 10: omega^2 anchored at
-# the measured mode-2 rate) replaces it as data; the table generator turns the law into per-note, per-mode multiples.
-HIGH_MODE_DECAY_LAW = "fundamental_multiple"
-HIGH_MODE_DECAY_MULTIPLE = 1.0
+# High-mode decay law (plan §5s, studies M-M3 and the ruling of 2026-11-25): constant Q, each mode's rate in proportion
+# to its frequency, anchored at the fundamental's. The shape among modes 2-7 is sourced (loss into the bar, Photiadis &
+# Judge 2004 eq. 7, is constant Q there; so is internal friction); the anchor Q_n = Q_1 is not. It replaces the rate
+# at the fundamental's (fundamental_multiple 1.0), which study M refuted. The table generator turns the law into
+# per-note, per-mode multiples.
+HIGH_MODE_DECAY_LAW = "constant_q"
+HIGH_MODE_DECAY_STATUS = "physics default, 2026-11-25; anchor unsourced"
+HIGH_MODE_DECAY_NOTE = "each mode decays at the fundamental's Q: rate in proportion to its frequency (plan §5s M-M3)"
 
 
 def main():
@@ -65,8 +67,7 @@ def main():
                     bass_blank_in=float(c["t_bass_in"])),
         velocity_map=dict(v_pp_ms=V_PP_MS, v_ff_ms=V_FF_MS, midi_min=MIDI_VEL_MIN, midi_max=MIDI_VEL_MAX,
                           law="v = v_pp * (v_ff / v_pp) ** ((m - 1) / 126), m = 127 x, clamped to m >= 1"),
-        high_mode_decay=dict(law=HIGH_MODE_DECAY_LAW, multiple=HIGH_MODE_DECAY_MULTIPLE, status="provisional",
-                             note="modes 2-7 decay at `multiple` x the fundamental's rate (plan §5r open item 2)"),
+        high_mode_decay=dict(law=HIGH_MODE_DECAY_LAW, status=HIGH_MODE_DECAY_STATUS, note=HIGH_MODE_DECAY_NOTE),
         integrator=dict(modes=PORT_MODES, crown_points=HC.CROWN_PTS, steps_per_contact=PORT_STEPS_PER_CONTACT,
                         steps_per_t1_min=PORT_STEPS_PER_T1_MIN, t_max_periods=HC.T_MAX_PERIODS,
                         finger_region_mm=list(HC.FINGER_REGION_MM), finger_region_points=HC.FINGER_REGION_PTS),
