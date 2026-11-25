@@ -4148,14 +4148,16 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      3. **Test gaps:** drag at scale 0, a reed starting beyond the drag grid's top, the grid's end
         points, the swing's sign (drag and gate), and the registry freeing a slot with its last
         user. Each now has a test.
-   - **Open, for the maintainer (design, CPU only).** A host that moves the felt while playing has
-     no real-time-safe way to adopt that felt's cache. `use_shared_strike_cache` needs the engine
-     off the audio thread, and `set_strike_cache_slot` may free the old cache where it is called.
+   - **Design, CPU only; decided 2026-11-25 by the maintainer: not pursued.** A host that moves
+     the felt while playing has no real-time-safe way to adopt that felt's cache.
+     `use_shared_strike_cache` needs the engine off the audio thread, and `set_strike_cache_slot`
+     may free the old cache where it is called.
      - A downstream host already documents the limit: its cache follows the felt only at
-       activation, and later strikes integrate live.
-     - The fix would be API: a public lookup that runs on a worker thread, and a slot swap that
+       activation, and later strikes integrate live, with the same result.
+     - The fix would be new API: a public lookup that runs on a worker thread, and a slot swap that
        hands the old slot back to be dropped off the audio thread.
-     - It belongs with that host's held feature review.
+     - Decision: adjusting the felt on the fly is a nice-to-have that players rarely want. The live
+       fallback stands, and no API is added for it.
    - Nit, not changed: the gate recomputes the law's slope at rest for each mode at the handover
      (14 spline evaluations, once per note).
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
