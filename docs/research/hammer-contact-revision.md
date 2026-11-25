@@ -3403,6 +3403,19 @@ physics review agrees on the principle).**
   - whether C2 passes criterion 2 at any corner (the falsification's open side);
   - how far the plane's effect on H1 shrinks once the fingers end.
   - Nothing moves to pass a check. A table change from it is the maintainer's call.
+- **Amended before any corner run (2026-11-24, after known answer 1 and a one-point probe):**
+  - **Solver.** Conjugate gradients with a Jacobi preconditioner, to a relative residual of 1e-10.
+    The direct factorisation took over 10 minutes and 8.5 GB on one coarse point, where CG takes
+    4 s and 0.36 GB. CG reproduces the extruded known answer to the direct solve's four decimals.
+  - **Grid.** Each point gets its own y lines: uniform h over two cores, the reed (+-0.6 mm) and the
+    fingers (+-0.6 mm), graded between and beyond. The 2D comparison is solved on the identical x
+    and y lines, so the ratio is like for like. Coarse h is 0.1 mm, and the check is at 0.05 mm.
+  - **Knots.** Added inside the band, where 2-3 mm spacing cannot follow the law: u = -1, -0.5,
+    +0.5, +1, +1.5 and +2.
+  - **Spine gap beyond the tip:** 1.0 mm (guess-grade; nothing documents it).
+  - **Correction form.** The corner law is the shipped table times r(u) / r(rest), with r the
+    3D-to-2D ratio as a natural cubic spline through the knots. It is normalised at rest, so only
+    the law's shape changes.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?

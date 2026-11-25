@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Coarse 3D electrostatic solve of the 200A pickup (hammer-contact plan §5s G, registered before any run).
+
+The 2D solver (tools/pickup_field2d.py) extrudes the cross-section: fingers, reed and planes all run without
+end along the reed. Here z runs along the reed, and the fingers have a finite length.
+
+Geometry (mm; the 2D section's x and y, and z along the reed):
+    x, y      as pickup_field2d: reed centre at x = 0, finger centre at x = P/2 (mirror planes: zero flux);
+              fingers y in [0, t_p] at 1 V; the RF plate at y = t_p + 12.7 and the far plane, both grounded.
+    fingers   z in [0, overlap]                       (the overlap along the reed)
+    reed      z from the domain's root end to overlap + overhang (its tip; grounded)
+    spine     optional: the comb's common root at the plate potential, a plate across the whole cell in the
+              finger layer, z in [tip + spine_gap, tip + spine_gap + SPINE_T_MM]
+    z faces   zero flux (the reed runs on toward its root; open space beyond the tip)
+"extruded" puts fingers and reed across the whole z span: the 2D section in 3D (known answer 1).
+
+Each point is solved twice on identical x and y grid lines: in 2D (per metre) and in 3D (per metre of finger,
+the charge over the overlap length), so their ratio is like for like. The y lines are per point: uniform h over
+two cores (the reed and the fingers, each with a 0.6 mm margin), graded between and beyond.
+
+Charges as pickup_field2d.solve_charges: one solve with the fingers (and spine) at 1 V and every other conductor
+at 0; mutual = the reed's induced charge, total = the fingers' own (the pickup's signal quantity), checked against
+the grounded conductors' sum. The finite-volume operator is the 2D solver's, with the third axis added; the solve
+is conjugate gradients with a Jacobi preconditioner (plan §5s G, amended).
+
+Usage:
+    python3 -I tools/pickup_field3d.py SECTION --u U [U ...] --h H [--far-below -12] [--extruded]
+        [--overlap 6] [--overhang 2] [--spine-gap G] [--jobs 4] [--out OUT.json]
+"""
+
+import argparse
+import json
+import os
+import resource
+import sys
+import time
+from multiprocessing import Pool
+
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pickup_field2d as F  # noqa: E402
+
+CORE_MARGIN_MM = 0.6      # uniform-h margin around each conductor (pickup_field2d's 0.6 mm)
+Z_ROOT_MM = 12.0          # reed run inboard of the overlap before the zero-flux root face
+Z_BEYOND_MM = 12.0        # open space past the tip (or the spine) before the zero-flux far face
+SPINE_T_MM = 1.0          # the spine's own length along z (a plate; its far side barely matters)
+EXTRUDED_LZ_MM = 1.0      # z span of the extruded known answer (any span: the solution is z-invariant)
+CG_RTOL = 1e-10           # relative residual of the iterative solve
+CG_MAXITER = 200000
+
+
+def x_axis(W, g_s, h):
+    """pickup_field2d.grid_axes' x lines (mirrored neighbours)."""
+    xe = W / 2
+    xs = F.axis(max(0.0, xe - CORE_MARGIN_MM), xe + g_s + CORE_MARGIN_MM, h, 0.0, F.P / 2)
+    return F.merge_close(np.concatenate([xs, [xe, xe + g_s]]))
+
+
+def graded(a, b, h, growth=1.15, h_max=0.5):
+    """Interior lines between two fine cores ending at a < b: cells grow from h at both ends to the middle."""
+    left, right, ha, hb, x, y = [], [], h, h, a, b
+    while True:
+        ha, hb = min(ha * growth, h_max), min(hb * growth, h_max)
+        if x + ha >= y - hb:
+            break
+        x, y = x + ha, y - hb
+        left.append(x)
+        right.append(y)
+    return np.array(left + right[::-1])
+
+
+def y_axis(u, t_r, t_p, h, plane):
+    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond."""
+    top = t_p + F.RF_ABOVE
+    cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
+    if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
+        lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
+        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top), [0.0, t_p, u - t_r, u]]))
+    (a0, a1), (b0, b1) = cores
+    lower = F.axis(a0, a1, h, min(plane, a0), a1)
+    upper = F.axis(b0, b1, h, b0, top)
+    ys = np.concatenate([lower, graded(a1, b0, h), upper, [0.0, t_p, u - t_r, u]])
+    return F.merge_close(ys)
+
+
+def z_axis(h, overlap, overhang, spine_gap):
+    """z lines: uniform h over every conductor end (with margins), graded out to the faces."""
+    tip = overlap + overhang
+    far = tip if spine_gap is None else tip + spine_gap + SPINE_T_MM
+    edges = [0.0, overlap, tip] + ([] if spine_gap is None else [tip + spine_gap, far])
+    zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM)
+    return F.merge_close(np.concatenate([zs, edges]))
+
+
+def operator(axes):
+    """The finite-volume Laplacian on a tensor grid (rows sum to zero; zero flux on every domain face)."""
+    n = [len(a) for a in axes]
+    dual = []
+    for a in axes:
+        d = np.gradient(a) if len(a) > 1 else np.ones(1)
+        d[0] /= 2
+        d[-1] /= 2
+        dual.append(d)
+    idx = np.arange(int(np.prod(n))).reshape(n)
+    rows, cols, vals = [], [], []
+    for ax in range(len(axes)):
+        lo = [slice(None)] * len(axes)
+        hi = [slice(None)] * len(axes)
+        lo[ax], hi[ax] = slice(None, -1), slice(1, None)
+        ia, ib = idx[tuple(lo)].ravel(), idx[tuple(hi)].ravel()
+        g = np.ones([n[k] - 1 if k == ax else n[k] for k in range(len(axes))])
+        for k in range(len(axes)):   # face area / spacing: the other axes' dual widths over this axis' step
+            shape = [1] * len(axes)
+            shape[k] = n[k] - 1 if k == ax else n[k]
+            g = g / np.diff(axes[k]).reshape(shape) if k == ax else g * dual[k].reshape(shape)
+        g = g.ravel()
+        rows += [ia, ib, ia, ib]
+        cols += [ib, ia, ia, ib]
+        vals += [g, g, -g, -g]
+    N = int(np.prod(n))
+    return sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(N, N))
+
+
+def charges(axes, finger, reed, grounded):
+    """(mutual, total) charge per volt in eps0 x (the axes' length unit)^(dims - 2), with the fingers at 1 V."""
+    L = operator(axes)
+    fixed = (finger | reed | grounded).ravel()
+    phi = np.where(finger.ravel(), 1.0, 0.0)
+    free = ~fixed
+    A = (-L[free][:, free]).tocsr()
+    b = L[free][:, fixed] @ phi[fixed]
+    x, info = spla.cg(A, b, tol=CG_RTOL, atol=0.0, M=sp.diags(1.0 / A.diagonal()), maxiter=CG_MAXITER)
+    assert info == 0, f"cg did not converge ({info})"
+    phi[free] = x
+    flux = L @ phi
+    q_m = -flux[reed.ravel()].sum()
+    q_f = flux[finger.ravel()].sum()
+    q_g = -flux[(reed | grounded).ravel()].sum()
+    assert abs(q_f - q_g) <= F.TOTAL_CHARGE_CHECK * abs(q_f), (q_f, q_g)
+    return abs(q_m), abs(q_f), int(free.sum())
+
+
+def solve_point(args):
+    """One u: the 2D section per metre and the 3D cell per metre of finger, on the same x and y lines (pF/m)."""
+    section, u, h, plane, extruded, overlap, overhang, spine_gap = args
+    s = F.CHOSEN[section]
+    W, t_r, t_p, g_s = s["W"], s["t_r"], s["t_p"], s["g_s"]
+    xe, tol, t0 = W / 2, 1e-9, time.time()
+    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane)
+    # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
+    X2, Y2 = np.meshgrid(xs, ys, indexing="ij")
+    f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
+    r2 = (X2 <= xe + tol) & (Y2 >= u - t_r - tol) & (Y2 <= u + tol)
+    g2 = np.isclose(Y2, ys[0]) | np.isclose(Y2, ys[-1])
+    m2, t2, _ = charges([xs, ys], f2, r2, g2)
+    # 3D
+    tip = overlap + overhang
+    zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else z_axis(h, overlap, overhang, spine_gap)
+    X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
+    finger = (X >= xe + g_s - tol) & (Y >= -tol) & (Y <= t_p + tol)
+    reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
+    if not extruded:
+        finger &= (Z >= -tol) & (Z <= overlap + tol)
+        reed &= Z <= tip + tol
+        if spine_gap is not None:
+            finger |= (Y >= -tol) & (Y <= t_p + tol) & (Z >= tip + spine_gap - tol) & \
+                      (Z <= tip + spine_gap + SPINE_T_MM + tol)
+    assert not (reed & finger).any(), f"reed and fingers overlap at u {u}"
+    grounded = np.isclose(Y, ys[0]) | np.isclose(Y, ys[-1])
+    m3, t3, free3 = charges([xs, ys, zs], finger, reed, grounded)
+    span = EXTRUDED_LZ_MM if extruded else overlap
+    per_m = 2 * F.EPS0 * 1e12   # both x halves, F -> pF; 2D is already per metre (mm / mm)
+    return dict(u=u, mutual_2d=m2 * per_m, total_2d=t2 * per_m, mutual_3d=m3 / span * per_m,
+                total_3d=t3 / span * per_m, grid=[len(xs), len(ys), len(zs)], free=free3,
+                seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("section", choices=list(F.CHOSEN))
+    ap.add_argument("--u", type=float, nargs="+", required=True)
+    ap.add_argument("--h", type=float, required=True)
+    ap.add_argument("--far-below", type=float, default=F.FAR_BELOW)
+    ap.add_argument("--extruded", action="store_true")
+    ap.add_argument("--overlap", type=float, default=6.0)
+    ap.add_argument("--overhang", type=float, default=2.0)
+    ap.add_argument("--spine-gap", type=float, default=None)
+    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    tasks = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap) for u in a.u]
+    if a.jobs > 1:
+        with Pool(a.jobs) as pool:
+            rows = pool.map(solve_point, tasks, chunksize=1)
+    else:
+        rows = [solve_point(t) for t in tasks]
+    geo = "extruded" if a.extruded else f"overlap {a.overlap} overhang {a.overhang} spine {a.spine_gap}"
+    print(f"{a.section} h {a.h} plane {a.far_below} {geo}")
+    for r in rows:
+        print(f"  u {r['u']:+7.3f}: total 2D {r['total_2d']:9.4f} 3D {r['total_3d']:9.4f} (ratio {r['total_3d'] / r['total_2d']:.4f})"
+              f" | mutual 2D {r['mutual_2d']:9.4f} 3D {r['mutual_3d']:9.4f} pF/m | grid {r['grid']} {r['seconds']:.1f} s"
+              f" {r['peak_rss_gb']:.2f} GB")
+    if a.out:
+        json.dump(dict(section=a.section, h=a.h, far_below=a.far_below, extruded=a.extruded, overlap=a.overlap,
+                       overhang=a.overhang, spine_gap=a.spine_gap, rows=rows), open(a.out, "w"), indent=1)
+        print(f"wrote {a.out}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
