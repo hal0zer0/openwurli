@@ -4003,14 +4003,19 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        Strikes integrate live until that build is done, so a top-key cluster played while the
        felt is being moved costs what it did before the cache. Bit-identity is tested at the
        knob's two ends as well as the stock felt.
-     - **Worst engine block after a ten-note chord** (`engine_chord_block_probe`, 44.1 kHz; the
-       development machine was running field solves at the time, so the live figures read high):
+     - **Worst engine block after a ten-note chord** (`engine_chord_block_probe`, 44.1 kHz, MIDI 1 /
+       64 / 127; re-run 2026-11-25 on an idle machine, on the head with the sourced drag and the
+       absolute gate):
        | Chord | Live, 64-sample block | Cached, 64-sample block | Cached, 256-sample block |
        |---|---|---|---|
-       | Top ten keys | 149-204 % | 5-6 % | 5 % |
-       | Spread chord | 49 % | 5 % | 5 % |
+       | Top ten keys | 139-190 % | 5 % | 5 % |
+       | Spread chord | 46-48 % | 5 % | 4-5 % |
 
-       The empty chain alone costs 3.5 % of a block.
+       - The empty chain alone costs 3.2 % of a block.
+       - The first run, made while field solves were running, read 149-204 % and 49 % live. The
+         load inflated it by under a tenth, so the conclusion stands.
+       - Live, the top ten keys at MIDI 1 nearly fill even a 256-sample block (97 %). The cache
+         is what makes the contact playable at small blocks.
    - **Onset, contact played against the ear gate's path** (`tools/contact_onset_check.py`; the ear
      gate's notes at 0.7 / 1.4 / 2.9 m/s; Sensor Array, sample peak over the first 2 ms against the
      note's own 20-120 ms body):
