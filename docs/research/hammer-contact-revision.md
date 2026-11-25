@@ -3864,6 +3864,20 @@ any number).**
   1.5 at every scored note. Otherwise the decrement is misread, and the air column is not used.
 - **Read.** Report-only: the fraction of the excess the held laws explain, per note and as a
   median. Nothing is adopted.
+- **Result (2026-11-25; local-docs/pickup-rev/step4/mode_loss_bound.json): together the held laws
+  explain 4-15 % of the excess (median 5 % at the root thickness, 9 % at the tip).**
+  - **Known answer: passes at all 12 notes.** The drag tool's own viscous rate at mode 1
+    (0.45-1.78 dB/s) lies inside eq. 7's root-to-tip bracket, so δ is read correctly as a
+    logarithmic decrement.
+  - **The excess to explain** is 13.5-43.5 dB/s of extra decay on mode 2.
+  - **Thermoelastic:** +0.07 to +0.77 dB/s extra on mode 2, a median 0.4-1.3 % of the excess. It
+    is flat above the Zener frequency, as §5.5 of the physics doc found.
+  - **Viscous air, per mode:** +0.8 to +2.5 dB/s extra.
+  - **So at least about 85 % of the mode-2 excess comes from mechanisms not yet sourced.** Loss
+    into the clamp is the first candidate, and its sources are being fetched. Flow in the narrow
+    finger slots and the solder joint are others. None of them is sized here.
+  - **Caveat.** The excess assumes that the real transduction is like the model's. At B3 and C4
+    the model's own swing-only change is about 10 dB.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
