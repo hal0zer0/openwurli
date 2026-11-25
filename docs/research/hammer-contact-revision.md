@@ -3190,6 +3190,39 @@ review's real-unit route).**
       (2026-11-24)**, as the held patch with `target_db` -31.72. Applied on top of the voice
       gate, the C2 MIDI 127 render is byte-identical to the scored bench (b).
 
+**S. Sidewall drag from the fingers (registered 2026-11-24, before the source's numbers are read;
+the maintainer's decision 4).**
+- **Question.** Near the tip, the pickup's fingers flank the reed's edges at the side gap g_s.
+  How much do they raise the reed's mode-1 air drag, and does that flip criterion 2 at C2? Study
+  D's bound puts the sidewall effect at up to about 0.8 dB/s at C2 ff, the size that could flip
+  it.
+- **Source.** Eastman, A. and Kimber, M., "Aerodynamic damping of sidewall bounded oscillating
+  cantilevers", J. Fluids Struct. (2014), doi 10.1016/j.jfluidstructs.2014.07.016 (corrected
+  proof, 13 pp., sha256 16d2382c…; supplied by the maintainer). Its numbers are read off the page
+  with a verification grade for every numeral before this study uses them.
+- **Needed from it.** The damping (or drag coefficient) with sidewalls against unbounded, as a
+  function of its gap parameter, with:
+  - the range of gap, amplitude and frequency parameters it covers;
+  - whether the effect is local (per unit flanked length) or whole-beam;
+  - its own unbounded (free-air) damping, for the cross-check below.
+- **Application.** The enhancement F applies only where the reed is flanked: along the reed over
+  the finger overlap, and in each cycle only while the reed's edge is within the fingers'
+  thickness band.
+  - Weighting is by the Morrison integrand (|v|^3 along the mode shape and over the cycle), so the
+    added drag is C_eff(A) x [1 + f(A) (F - 1)], where f(A) is the flanked fraction of the
+    dissipation at swing A.
+  - Emitted as an attribution table (`tools/air_drag_egorov.py`), then criteria 2 (C2, C4) and 1
+    are re-scored with the anchor re-held.
+  - The gap and overlap used are r01_14's g_s 0.267 mm and the 6 / 9 mm overlap bracket, as in
+    study G.
+- **Known answer / cross-check.** The paper's unbounded damping, at its own geometry, against
+  Egorov's law at the same parameters. A disagreement over a factor of 2 is reported, and the
+  paper's ratio F (not its absolute level) is what enters.
+- **Out of range.** If our gap or amplitude ratio lies outside the paper's range, F is not
+  extrapolated: the study reports the bound at the range's edge instead.
+- **Read.** Report-only. A flip goes to the maintainer as a finding; adoption is the maintainer's
+  call.
+
 **Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
 - **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the
   voltage trace a period of 10.21 ms (G2). The paper's text says "first 12 milliseconds" against a
