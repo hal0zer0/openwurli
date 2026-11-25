@@ -3108,6 +3108,24 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
         low.
     - Next, if wanted: register an FE with a distributed solder lump, sized from the photos.
       Then it is tested against both F's shape and F2's ratios at once.
+- **F3, the solder lump (registered 2026-11-25, before any F3 number).**
+  - **Question.** Does a solder lump with length reconcile F and F2: a free length near F's
+    (base 9-13 mm) that also gives the bass f2/f1 of 6.2-6.5?
+  - **The FE lump.** The solder's mass, solved to pitch, is spread uniformly over the reed's last
+    3, 5 or 8 mm. Two variants: soft (added mass only) and rigid (that stretch's EI x 1000, a
+    bonded blob much thicker than the reed). The point mass of F and F2 is the 0 mm case.
+  - **Grid.** Base 0 / 9 / 11 / 13 mm x lump 0 / 3 / 5 / 8 mm x soft / rigid, with the blank
+    bracketed 0.020 / 0.024 / 0.026 in as in F2.
+  - **A combination is consistent with:**
+    - F2, if the measured ratio lies inside its band at 4 or more of the 5 notes;
+    - F, if reed 1's profile fit, with the clamp at the back end minus the base, reaches rms
+      1.5 px or less (about twice F's best, a third of the model's 4.7).
+  - **Read.**
+    - A combination consistent with both reconciles the two, and points to the lump length to
+      confirm from the photos.
+    - If none is consistent with both, the conflict stands, and F's shape is suspect: the clamp's
+      compliance or the inboard measurement.
+    - Report-only either way; no geometry changes without the maintainer.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
