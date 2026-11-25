@@ -481,7 +481,7 @@ fn cmd_render(args: &[String]) {
     } else {
         None
     };
-    // Air drag on mode 1: 1.0 = C_d 4.47 (shipping), 0.447 / 2.236 = C_d 2 / 10 corners, 0 = off.
+    // Air drag on mode 1: a multiplier on the sourced law (1.0 = shipping), 0 = off.
     let air_drag_scale = parse_flag(args, "--air-drag-scale", 1.0);
     let calib = CalibrationConfig {
         air_drag_scale,
@@ -647,7 +647,7 @@ fn cmd_render(args: &[String]) {
         };
         println!("  Swing:     {swing:.3} mm at the pickup, mode 1 ({how})");
     }
-    println!("  Air drag:  x{air_drag_scale:.3} (1.0 = C_d 4.47)");
+    println!("  Air drag:  x{air_drag_scale:.3} (1.0 = the sourced law)");
     if no_preamp {
         println!("  Preamp:    BYPASSED");
     }
@@ -2315,8 +2315,9 @@ fn cmd_bench_reed(args: &[String]) {
             &decays,
             sr,
         );
-        reed.set_air_drag(
-            tables::air_drag_db_per_mm_with_config(note, &CalibrationConfig::default()),
+        reed.set_air_drag_law(
+            tables::air_drag_law(note),
+            CalibrationConfig::default().air_drag_scale,
             free.swing_mm,
             sr,
         );

@@ -4,6 +4,10 @@
 //! The strike (the felt hammer's contact, the reed's modes and their coupling to the pickup) has
 //! its own generated tables (`hammer_tables`, docs/research/hammer-contact-revision.md).
 //! Range: MIDI 33 (A1) to MIDI 96 (C7) -- 64 reeds.
+
+use crate::air_drag_tables;
+use crate::reed::AirDragLaw;
+
 pub const NUM_MODES: usize = 7;
 pub const MIDI_LO: u8 = 33;
 pub const MIDI_HI: u8 = 96;
@@ -13,85 +17,27 @@ pub fn midi_to_freq(midi: u8) -> f64 {
     440.0 * f64::powf(2.0, (midi as f64 - 69.0) / 12.0)
 }
 
-/// Last bass reed (reed 20). Interpolation never crosses 52 -> 53.
-const BASS_TOP_MIDI: u8 = 52;
-
-/// Linear-in-log interpolation of per-note knots `(midi, value)` (sorted by MIDI), within one side
-/// of the reed-20|21 break: never interpolates across MIDI 52 -> 53, clamps at the ends of a side.
-/// No allocation (called at note-on on the audio thread).
-fn log_interp_by_side(midi: u8, knots: impl Iterator<Item = (u8, f64)> + Clone) -> f64 {
-    let bass = midi <= BASS_TOP_MIDI;
-    let side = knots.filter(move |k| (k.0 <= BASS_TOP_MIDI) == bass);
-    let mut prev: Option<(u8, f64)> = None;
-    for k in side {
-        if k.0 >= midi {
-            return match prev {
-                Some(p) if k.0 > midi => {
-                    let t = (midi - p.0) as f64 / (k.0 - p.0) as f64;
-                    (p.1.ln() * (1.0 - t) + k.1.ln() * t).exp()
-                }
-                _ => k.1,
-            };
-        }
-        prev = Some(k);
-    }
-    prev.expect("empty knot side").1
-}
-
-/// **PROVISIONAL** amplitude-dependent reed loss (quadratic air drag on mode 1): extra decay in
-/// dB/s per mm of swing at the pickup's finger region, `(midi, beta)`.
+/// Mode-1 air drag for this note: quadratic drag on the moving reed, from the sourced strip law
+/// (Egorov et al. 2014, the vortical drag coefficient against swing) integrated over the key's own
+/// finite-element reed with the Morrison integral (generated: `air_drag_tables`; hammer-contact
+/// plan §5s, study D). The voice applies it scaled by `CalibrationConfig::air_drag_scale`.
 ///
-/// Textbook quadratic drag on an oscillating plate (force per unit length `0.5 rho C_d W |v| v`)
-/// integrated over the mode shape, per note, with the same finite-element reeds and conventions as
-/// the retired provisional swing table (`tools/swing_prior.py`: tip-normalised mode, solder solved
-/// to pitch, referred to the finger region): `beta_tip = (4/3) rho_air C_d W L I3 f / M1`, `I3 = (1/L) int |phi|^3 dx ~ 0.16-0.18`,
-/// `beta_p = beta_tip / phi_p`. Drag coefficient C_d 2-10 for a sharp-edged plate at
-/// Keulegan-Carpenter number ~0.7-6 (guess-grade); the table is at the geometric centre, 4.47. The
-/// band corners are x0.447 and x2.236 (`CalibrationConfig::air_drag_scale`).
-///
-/// Mode 1 only: higher modes are 36-48 dB down. Clamp micro-slip, another amplitude-dependent loss,
-/// cannot be bounded from any source and is left out. The linear decay rates are unchanged: the old
-/// expansive pickup law made the output decay faster than the reed, so their fit (at mf)
-/// under-estimates the reed's true decay rather than containing this term.
-const PROVISIONAL_AIR_DRAG_DB_PER_MM: [(u8, f64); 24] = [
-    (33, 0.259),
-    (36, 0.356),
-    (39, 0.485),
-    (42, 0.651),
-    (45, 0.863),
-    (48, 1.125),
-    (51, 1.417),
-    (52, 1.519),
-    (53, 0.664),
-    (54, 0.756),
-    (57, 1.114),
-    (60, 1.633),
-    (63, 2.381),
-    (66, 3.446),
-    (69, 4.863),
-    (72, 5.921),
-    (75, 7.116),
-    (78, 8.562),
-    (81, 10.32),
-    (84, 12.45),
-    (87, 15.05),
-    (90, 18.24),
-    (93, 22.16),
-    (96, 27.02),
-];
-
-/// Mode-1 air-drag coefficient for this note, dB/s per mm of finger-region swing, scaled by
-/// `cfg.air_drag_scale` (1.0 = C_d 4.47; 0 = off).
-pub fn air_drag_db_per_mm_with_config(midi: u8, cfg: &CalibrationConfig) -> f64 {
-    log_interp_by_side(midi, PROVISIONAL_AIR_DRAG_DB_PER_MM.iter().copied()) * cfg.air_drag_scale
+/// Free air: near the tip the pickup's fingers flank the reed and raise the drag there (the
+/// sidewall effect), so the law is a lower bound over the finger region. Mode 1 only: higher modes
+/// are 36-48 dB down. Clamp micro-slip, another amplitude-dependent loss, cannot be bounded from
+/// any source and is left out. The linear decay rates are unchanged: the old expansive pickup law
+/// made the output decay faster than the reed, so their fit (at mf) under-estimates the reed's
+/// true decay rather than containing this term.
+pub fn air_drag_law(midi: u8) -> &'static AirDragLaw {
+    &air_drag_tables::AIR_DRAG[(midi.clamp(MIDI_LO, MIDI_HI) - MIDI_LO) as usize]
 }
 
 /// Runtime-overridable calibration parameters.
 /// All fields default to the shipping values.
 #[derive(Debug, Clone)]
 pub struct CalibrationConfig {
-    /// Multiplier on the air-drag coefficient: 1.0 = C_d 4.47 (shipping), 0.447 / 2.236 = the
-    /// C_d 2 / 10 band corners, 0 = off.
+    /// Multiplier on the mode-1 air drag ([`air_drag_law`]): 1.0 = the sourced law (shipping),
+    /// 0 = off.
     pub air_drag_scale: f64,
     /// Multiplier on the hammer felt's rigid-target contact time: 1.0 = the shipped felt. Below
     /// 1.0 is a harder felt, above it a softer one (K scales by `scale^-(p+1)`, see
@@ -118,8 +64,9 @@ impl Default for CalibrationConfig {
             // -55.644 dBFS. Re-held for the hammer contact (C4 at MIDI 100 now strikes at
             // 1.72 m/s): -29.55 -> -31.86 dB, measured -55.646 dBFS. Re-held for the pickup law
             // from the fingers' total charge (hammer-contact plan §5s R): -31.86 -> -31.78 dB,
-            // measured -55.645 dBFS.
-            target_db: -31.78,
+            // measured -55.645 dBFS. Re-held for the sourced air drag (plan §5s, study D):
+            // -31.78 -> -31.72 dB, measured -55.648 dBFS.
+            target_db: -31.72,
         }
     }
 }
@@ -358,19 +305,36 @@ mod tests {
     }
 
     #[test]
-    fn test_air_drag_knots_break_and_scale() {
-        let cfg = CalibrationConfig::default();
-        for &(m, v) in PROVISIONAL_AIR_DRAG_DB_PER_MM.iter() {
-            let got = air_drag_db_per_mm_with_config(m, &cfg);
-            assert!((got - v).abs() < 1e-12, "MIDI {m}: {got} vs {v}");
+    fn test_air_drag_laws_cover_the_keyboard() {
+        // Row k is MIDI 33 + k; outside the keyboard the end keys' laws hold.
+        assert!(std::ptr::eq(
+            air_drag_law(MIDI_LO),
+            &air_drag_tables::AIR_DRAG[0]
+        ));
+        assert!(std::ptr::eq(
+            air_drag_law(MIDI_HI),
+            &air_drag_tables::AIR_DRAG[63]
+        ));
+        assert!(std::ptr::eq(air_drag_law(0), air_drag_law(MIDI_LO)));
+        assert!(std::ptr::eq(air_drag_law(127), air_drag_law(MIDI_HI)));
+        for (k, law) in air_drag_tables::AIR_DRAG.iter().enumerate() {
+            assert!(
+                law.db_s_per_mm_per_cd > 0.0 && law.step_mm > 0.0,
+                "MIDI {}",
+                k + 33
+            );
+            assert!(law.c_eff.iter().all(|c| c.is_finite() && *c >= 0.0));
         }
-        // The 52 -> 53 step is kept (it follows the reed-mass step), not interpolated across.
-        assert_eq!(air_drag_db_per_mm_with_config(52, &cfg), 1.519);
-        assert_eq!(air_drag_db_per_mm_with_config(53, &cfg), 0.664);
-        let off = CalibrationConfig {
-            air_drag_scale: 0.0,
-            ..CalibrationConfig::default()
-        };
-        assert_eq!(air_drag_db_per_mm_with_config(60, &off), 0.0);
+    }
+
+    #[test]
+    fn test_air_drag_matches_the_generator() {
+        for &(midi, swing_mm, want) in air_drag_tables::AIR_DRAG_CHECK.iter() {
+            let got = air_drag_law(midi).c_eff_at(swing_mm);
+            assert!(
+                (got - want).abs() <= 1e-12 * want.abs().max(1.0),
+                "MIDI {midi} at {swing_mm} mm: {got} vs {want}"
+            );
+        }
     }
 }

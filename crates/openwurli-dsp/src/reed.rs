@@ -22,6 +22,45 @@ use crate::tables::NUM_MODES;
 /// Cost: 7 sqrt + 7 div per 1024 samples = 0.014 transcendentals/sample.
 const RENORM_INTERVAL: u64 = 1024;
 
+/// dB per neper (20 / ln 10).
+const DB_PER_NEPER: f64 = 8.686;
+
+/// Points on each key's air-drag swing grid (`air_drag_tables.rs`; the generator's `GRID_POINTS`).
+pub const AIR_DRAG_GRID_POINTS: usize = 65;
+
+/// One key's mode-1 air drag, generated from its finite-element reed (`air_drag_tables.rs`,
+/// `tools/air_drag_egorov.py`): quadratic drag whose coefficient depends on the swing.
+#[derive(Debug)]
+pub struct AirDragLaw {
+    /// The Morrison coefficient per unit drag coefficient: extra decay in dB/s per mm of swing
+    /// at the pickup's finger region, per unit C_d.
+    pub db_s_per_mm_per_cd: f64,
+    /// Swing step of the `c_eff` grid, mm at the finger region.
+    pub step_mm: f64,
+    /// The drag coefficient at swing `i * step_mm`; held at the last point beyond the grid.
+    pub c_eff: [f64; AIR_DRAG_GRID_POINTS],
+}
+
+impl AirDragLaw {
+    /// The drag coefficient at a finger-region swing (mm): linear between grid points.
+    pub fn c_eff_at(&self, swing_mm: f64) -> f64 {
+        self.c_eff_at_index(swing_mm / self.step_mm)
+    }
+
+    /// The drag coefficient at a fractional grid index (swing / `step_mm`, >= 0).
+    #[inline]
+    fn c_eff_at_index(&self, x: f64) -> f64 {
+        let last = AIR_DRAG_GRID_POINTS - 1;
+        // `as usize` saturates: a negative or NaN index reads the first point.
+        let i = x as usize;
+        if i >= last {
+            return self.c_eff[last];
+        }
+        let f = x - i as f64;
+        self.c_eff[i] + f * (self.c_eff[i + 1] - self.c_eff[i])
+    }
+}
+
 /// Per-mode oscillator state — array-of-structs for sequential access.
 ///
 /// 88 bytes/mode × 7 = 616 bytes. Fits in L1 cache.
@@ -55,8 +94,14 @@ pub struct ModalReed {
     damper_release_count: f64,
     damper_ramp_done: bool,
     /// Amplitude-dependent loss on mode 1 (air drag), per sample, per unit of mode-1 envelope:
-    /// `envelope *= 1 - drag_k * envelope`. Zero = off. See [`ModalReed::set_air_drag`].
+    /// `envelope *= 1 - drag_k * c * envelope`, with `c` = 1 for a constant rate
+    /// ([`ModalReed::set_air_drag`]) or the drag coefficient at the current swing
+    /// ([`ModalReed::set_air_drag_law`]). Zero = off.
     drag_k: f64,
+    /// The swing-dependent drag coefficient, if any.
+    drag_law: Option<&'static AirDragLaw>,
+    /// Mode-1 envelope to the law's grid index (swing per unit envelope / grid step).
+    drag_index_per_env: f64,
 }
 
 impl ModalReed {
@@ -84,7 +129,7 @@ impl ModalReed {
         let modes = std::array::from_fn(|i| {
             let freq = fundamental_hz * mode_ratios[i];
             let phase_inc = TAU * freq / sample_rate;
-            let alpha_nepers = decay_rates_db[i] / 8.686;
+            let alpha_nepers = decay_rates_db[i] / DB_PER_NEPER;
             let decay_per_sample = alpha_nepers / sample_rate;
 
             Mode {
@@ -108,6 +153,8 @@ impl ModalReed {
             damper_release_count: 0.0,
             damper_ramp_done: false,
             drag_k: 0.0,
+            drag_law: None,
+            drag_index_per_env: 0.0,
         }
     }
 
@@ -117,8 +164,26 @@ impl ModalReed {
     /// displacement stands for there. The mode's current amplitude (initial amplitude x envelope)
     /// sets the loss, so a loud note loses energy faster early and slower once it has decayed.
     pub fn set_air_drag(&mut self, beta_db_per_mm: f64, swing_mm: f64, sample_rate: f64) {
-        let beta_nepers = beta_db_per_mm / 8.686;
+        let beta_nepers = beta_db_per_mm / DB_PER_NEPER;
         self.drag_k = beta_nepers * self.modes[0].amplitude.abs() * swing_mm / sample_rate;
+        self.drag_law = None;
+    }
+
+    /// Mode-1 air drag from a key's generated law: as [`ModalReed::set_air_drag`], with the rate
+    /// `law.db_s_per_mm_per_cd * scale * C_eff(A)` dB/s per mm, where `C_eff` is read at the
+    /// mode's current finger-region swing A on every sample. `scale` multiplies the whole
+    /// (`CalibrationConfig::air_drag_scale`; 0 = off).
+    pub fn set_air_drag_law(
+        &mut self,
+        law: &'static AirDragLaw,
+        scale: f64,
+        swing_mm: f64,
+        sample_rate: f64,
+    ) {
+        let swing_per_env = self.modes[0].amplitude.abs() * swing_mm;
+        self.drag_k = law.db_s_per_mm_per_cd * scale / DB_PER_NEPER * swing_per_env / sample_rate;
+        self.drag_index_per_env = swing_per_env / law.step_mm;
+        self.drag_law = Some(law);
     }
 
     /// Start the damper (called on note_off).
@@ -204,7 +269,11 @@ impl ModalReed {
             // exact to well below audibility.
             if self.drag_k > 0.0 {
                 let env = self.modes[0].envelope;
-                self.modes[0].envelope = env * (1.0 - self.drag_k * env);
+                let k = match self.drag_law {
+                    Some(law) => self.drag_k * law.c_eff_at_index(env * self.drag_index_per_env),
+                    None => self.drag_k,
+                };
+                self.modes[0].envelope = env * (1.0 - k * env);
             }
 
             // Renormalize quadrature radius every 1024 samples
@@ -290,6 +359,72 @@ mod tests {
             loud - loud_off
         );
         assert!(soft - soft_off < 0.25, "soft extra {}", soft - soft_off);
+    }
+
+    /// A free reed of mode 1 alone, with no natural decay.
+    fn lone_mode1(amp: f64, sr: f64) -> ModalReed {
+        let ratios = [1.0, 6.27, 17.55, 34.39, 56.84, 84.91, 118.6];
+        let amps = [amp, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        ModalReed::new(
+            65.41,
+            &ratios,
+            &amps,
+            &[0.0; NUM_MODES],
+            &[0.0; NUM_MODES],
+            sr,
+        )
+    }
+
+    #[test]
+    fn test_air_drag_law_at_constant_coefficient_is_the_constant_rate() {
+        // Known answer 3 (plan §5s, study D adoption): with C_eff held constant, the law's path
+        // decays as the constant-rate path at the same rate.
+        const C: f64 = 4.47;
+        static LAW: AirDragLaw = AirDragLaw {
+            db_s_per_mm_per_cd: 0.08,
+            step_mm: 0.25,
+            c_eff: [C; AIR_DRAG_GRID_POINTS],
+        };
+        let sr = 48_000.0;
+        let (swing_mm, n) = (6.0, 48_000);
+        let mut by_law = lone_mode1(1.0, sr);
+        by_law.set_air_drag_law(&LAW, 1.0, swing_mm, sr);
+        let mut by_rate = lone_mode1(1.0, sr);
+        by_rate.set_air_drag(LAW.db_s_per_mm_per_cd * C, swing_mm, sr);
+        let (mut a, mut b) = (vec![0.0f64; n], vec![0.0f64; n]);
+        by_law.render(&mut a);
+        by_rate.render(&mut b);
+        let worst = a
+            .iter()
+            .zip(&b)
+            .fold(0.0f64, |w, (x, y)| w.max((x - y).abs()));
+        assert!(worst <= 1e-12, "largest sample difference {worst:e}");
+        assert!(by_law.modes[0].envelope < 0.9, "the drag must act");
+    }
+
+    #[test]
+    fn test_air_drag_law_rate_follows_the_coefficient_at_the_swing() {
+        // Known answer 4: on a free reed the decay rate at swing A is the law's
+        // db_s_per_mm_per_cd x C_eff(A) x A dB/s, at three swings, within 1 %.
+        let law = crate::tables::air_drag_law(36);
+        let top = law.step_mm * (AIR_DRAG_GRID_POINTS - 1) as f64;
+        let sr = 48_000.0;
+        let window = 480; // 10 ms: the swing moves by well under 1 % in the bass
+        for frac in [0.2, 0.5, 0.9] {
+            let swing_mm = frac * top;
+            let mut reed = lone_mode1(1.0, sr);
+            reed.set_air_drag_law(law, 1.0, swing_mm, sr);
+            let mut buf = vec![0.0f64; window];
+            reed.render(&mut buf);
+            let env = reed.modes[0].envelope;
+            let got = -20.0 * env.log10() / (window as f64 / sr);
+            let mid = swing_mm * (1.0 + env) / 2.0;
+            let want = law.db_s_per_mm_per_cd * law.c_eff_at(mid) * mid;
+            assert!(
+                (got / want - 1.0).abs() < 0.01,
+                "swing {swing_mm:.2} mm: {got:.4} dB/s vs {want:.4}"
+            );
+        }
     }
 
     #[test]

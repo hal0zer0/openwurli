@@ -47,6 +47,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   heard as a brighter strike (more of the reed's upper modes), not a louder
   one: at C2 fortissimo it can even leave the fundamental slightly smaller,
   since the harder felt loses more energy.
+- **The reed's air drag follows a published law.** The drag on the moving
+  reed used a guessed constant coefficient. It now follows Egorov et al.
+  (2014) for a strip oscillating in air, computed over each key's own reed,
+  so it depends on how far the reed swings. The bass barely changes. Above C4
+  at a moderate touch, notes ring a little longer, decaying 0.25-0.7 dB/s
+  more slowly.
 - **A voice ends at an absolute output level**, about 117 dB below a volt at
   the preamp input: the level v0.9 used for C4 at velocity 100. Soft notes free
   their voice sooner than loud ones, as before. The cut sits at least 115 dB
@@ -55,8 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
 - **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -31.78 dB,
-  including the pickup law's change).
+  at the same preamp-input level as before (`target_db` -29.55 -> -31.72 dB,
+  including the pickup law's and the air drag's changes).
 
 ### Added
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every
@@ -126,7 +132,8 @@ law. If you port or embed `openwurli-dsp`:
   `pickup_tables.rs` is regenerated: the fingers' total charge, with the
   bass sections out to ±12 mm. Bass reeds now swing about 9 mm at velocity
   127, so a port that clamps swing to the old tables' reach will clip the
-  strike.
+  strike. `air_drag_tables.rs` is new too: each key's drag coefficient
+  against swing (`tools/air_drag_egorov.py --emit-rust`).
 - **Removed from `tables`:**
   - the analytic mode model: `mode_ratios`, `mode_decay_rates`,
     `note_params`, `BASE_MODE_AMPLITUDES`, `MODE_DECAY_EXPONENT`,
@@ -137,7 +144,11 @@ law. If you port or embed `openwurli-dsp`:
   - per-note levels: `output_scale`, `output_scale_with_config`,
     `register_trim_db`;
   - diagnostics: `intermod_risk`, `pickup_rms_proxy_law`,
-    `pickup_rms_proxy_numeric`, `perceptual_beat_weight`.
+    `pickup_rms_proxy_numeric`, `perceptual_beat_weight`;
+  - the drag lookup `air_drag_db_per_mm_with_config`, replaced by
+    `tables::air_drag_law` and `ModalReed::set_air_drag_law`. The drag rate
+    is now read from the law at the reed's current swing on every sample;
+    `ModalReed::set_air_drag` keeps the constant rate.
 - **Removed elsewhere:** from `hammer`, `dwell_attenuation`, `dwell_time`
   and `onset_ramp_time`; `variation::mode_amplitude_offsets`;
   `Voice::build_reed`; `Voice::render_note_with_scale`;
@@ -146,7 +157,8 @@ law. If you port or embed `openwurli-dsp`:
   and `zero_trim`.
   - `hammer_contact_scale` is now the felt's stiffness inside the contact
     (0.5-2).
-  - `target_db` is -31.78 dB.
+  - `air_drag_scale` multiplies the sourced drag law (1.0 = shipping).
+  - `target_db` is -31.72 dB.
 - **Changed signatures.** `ModalReed::new` takes each mode's phase, and no
   longer takes an onset time or velocity: the reed starts from the state the
   contact leaves. `Voice::note_on_modal` loses its velocity argument.

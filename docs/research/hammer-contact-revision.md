@@ -3157,7 +3157,7 @@ review's real-unit route).**
   - **Read.** Report-only. Shipping follows the report, by decision 3. No input moves to pass a
     check. Notes outside Egorov's validated range (A1 and A#1 at beta 54 and 57, against 58) use
     the formula as is, flagged.
-  - **Result (2026-11-24; local-docs/pickup-rev/drag/; the engine change is held as
+  - **Result (2026-11-24; local-docs/pickup-rev/drag/; the engine change was held as
     `adoption_engine.patch` there until the maintainer's go).**
     - **Known answers: all four pass.**
       1. The September-variant rebuild is within 0.27 % at all 24 knots.
@@ -3186,7 +3186,9 @@ review's real-unit route).**
       treble: at v80 it decays 0.25-0.7 dB/s slower from true 58 up. That is away from the
       recordings, which already decay faster there. The sourced law puts the treble's
       sub-millimetre swings in the viscous regime, where the vortical drag nearly vanishes.
-    - Shipping is the maintainer's call (decision 3).
+    - Shipping is the maintainer's call (decision 3). **Shipped on the maintainer's go
+      (2026-11-24)**, as the held patch with `target_db` -31.72. Applied on top of the voice
+      gate, the C2 MIDI 127 render is byte-identical to the scored bench (b).
 
 **Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
 - **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the

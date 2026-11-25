@@ -10,7 +10,7 @@
 use crate::hammer::{Contact, FreeModes, hammer_note};
 use crate::mlp_correction::MlpCorrections;
 use crate::pickup::Pickup;
-use crate::reed::ModalReed;
+use crate::reed::{AirDragLaw, ModalReed};
 use crate::strike_cache::StrikeCacheSlot;
 use crate::tables::{self, NUM_MODES};
 use crate::variation;
@@ -59,8 +59,9 @@ pub struct Voice {
     output_gain: f64,
     sample_rate: f64,
     midi_note: u8,
-    /// Mode-1 air-drag coefficient, dB/s per mm of finger-region swing (0 = off).
-    air_drag_db_per_mm: f64,
+    /// Mode-1 air drag: the key's law and its multiplier (`CalibrationConfig::air_drag_scale`).
+    air_drag_law: &'static AirDragLaw,
+    air_drag_scale: f64,
     /// Damper-rate multiplier used at note-off (1.0 = shipping).
     damper_scale: f64,
     /// Mode 1's swing at the pickup, mm, once the contact has ended (0 before).
@@ -168,7 +169,8 @@ impl Voice {
             output_gain: tables::anchor_gain(cfg),
             sample_rate,
             midi_note,
-            air_drag_db_per_mm: tables::air_drag_db_per_mm_with_config(midi_note, cfg),
+            air_drag_law: tables::air_drag_law(midi_note),
+            air_drag_scale: cfg.air_drag_scale,
             damper_scale: cfg.damper_scale,
             swing_mm: 0.0,
             displacement_scale: 1.0,
@@ -200,7 +202,8 @@ impl Voice {
             output_gain: tables::anchor_gain(cfg),
             sample_rate,
             midi_note,
-            air_drag_db_per_mm: tables::air_drag_db_per_mm_with_config(midi_note, cfg),
+            air_drag_law: tables::air_drag_law(midi_note),
+            air_drag_scale: cfg.air_drag_scale,
             damper_scale: cfg.damper_scale,
             swing_mm: 0.0,
             displacement_scale: 1.0,
@@ -234,7 +237,12 @@ impl Voice {
         self.swing_mm = swing_mm * self.displacement_scale;
         self.update_gate_gains();
         // Amplitude-dependent loss (air drag on mode 1), referred to the swing at the pickup.
-        reed.set_air_drag(self.air_drag_db_per_mm, self.swing_mm, self.sample_rate);
+        reed.set_air_drag_law(
+            self.air_drag_law,
+            self.air_drag_scale,
+            self.swing_mm,
+            self.sample_rate,
+        );
         if self.damper_pending {
             reed.start_damper(self.midi_note, self.sample_rate, self.damper_scale);
         }
@@ -286,7 +294,12 @@ impl Voice {
             self.swing_mm = swing_mm;
             self.update_gate_gains();
             if let Some(reed) = self.reed.as_mut() {
-                reed.set_air_drag(self.air_drag_db_per_mm, swing_mm, self.sample_rate);
+                reed.set_air_drag_law(
+                    self.air_drag_law,
+                    self.air_drag_scale,
+                    swing_mm,
+                    self.sample_rate,
+                );
             }
         }
     }

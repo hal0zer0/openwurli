@@ -3,6 +3,7 @@
 //! Pure DSP math with no audio framework dependencies.
 
 // Reed/voice synthesis
+pub mod air_drag_tables;
 pub mod filters;
 pub mod hammer;
 #[cfg(test)]
