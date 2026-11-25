@@ -3879,6 +3879,40 @@ any number).**
   - **Caveat.** The excess assumes that the real transduction is like the model's. At B3 and C4
     the model's own swing-only change is about 10 dB.
 
+**M3. Loss into the bar as the high-mode decay law (registered 2026-11-25, before any run).**
+- **Source.** Photiadis and Judge 2004, eq. 7: a cantilever radiating flexural waves into a thin
+  elastic plate at its edge, read by the source-holder. It is stated per mode, through
+  β_n = (sinh k_n l − sin k_n l) / (cosh k_n l + cos k_n l): 0.734, 1.019, 0.999, then 1.000.
+  - Q_n^-1 = 4 (w/l)(h/h_b)^2 [ρE(1−ν_b^2)/(ρ_b E_b)]^(1/2) p_n,
+    with p_n = α11 β_n^2 − 2 α12 β_n q + α22 q^2.
+  - α11 = 0.462, α12 = 0.291, α22 = 0.216, the plate's edge admittances at ν = 0.3.
+  - The printed symbol ν_n in the cross term is taken as β_n. The source-holder's derivation from
+    the paper's own eqs. 4-6 reproduces eq. 7's prefactor exactly with β_n there. Judge et al.
+    2007's force-moment form (eqs. 11-16) carries β_n in the same place.
+  - q = k_b / k_n = (h/h_b)^(1/2) [ρ_b E (1−ν_b^2)/(ρ E_b)]^(1/4) is the same at every mode.
+  - So, within the law, the rate α_n = ω_n Q_n^-1 / 2 scales with the mode as f_n p_n.
+- **Inputs not held:** the bar's thickness and alloy. A reed root 0.5-0.86 mm on a bar 10-25 mm
+  thick, of gray iron, zinc or aluminium, gives q of about 0.14-0.33. The bracket used is q = 0.1
+  and 0.5.
+- **What carries over, and what does not.** The paper's plate is semi-infinite and loaded at its
+  edge. The bar is a finite, narrow beam, loaded on its top near the edge. So the law's absolute
+  size is not used; only its mode dependence is.
+- **Candidates**, each fixed by physics with nothing fitted. α_1 is the engine's fundamental linear
+  rate, as in study M.
+  1. **Bar loss carries the whole fundamental rate:** α_n = α_1 (f_n/f_1)(p_n/p_1), at q = 0.1 and
+     at q = 0.5.
+  2. **Bar loss carries what the held laws leave:** α_n = TED_n + air_n + max(0, α_1 − TED_1 −
+     air_1)(f_n/f_1)(p_n/p_1).
+     - TED and air are M2's thermoelastic and small-amplitude viscous laws.
+     - q = 0.3. The thickness is bracketed at the reed's root and its tip, giving two variants.
+  3. Study M's three candidates, re-scored on the current head (the air drag has changed since M),
+     for comparison.
+- **Observable, scoring and read:** exactly study M's.
+  - The same notes and windows, chain-identical renders and the ±6 dB consistency.
+  - A candidate is supported at >= 2/3 of the scored notes, and only if no other candidate is.
+  - Candidate 1 counts as supported only if both of its q ends are.
+- **Outcome.** Data only. Adopting a law changes the sound, so it is the maintainer's call.
+
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
 prescribed separation states. This re-scores the shipped instrument on the engine's own strike,
