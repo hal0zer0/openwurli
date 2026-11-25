@@ -4131,5 +4131,32 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      5. **Public items removed by this revision** (the retired `CalibrationConfig` fields and
         `tables` functions, and changed `ModalReed::new` and `Voice::note_on_modal` signatures).
         Downstream library hosts are told.
+
+   **Second independent review (2026-11-25; a fresh reviewer, read-only).** It covered the
+   hand-written Rust since the first review's fixes: the strike-cache registry's move into the
+   DSP crate, the total-law tables' emitter, the absolute gate and the per-sample drag. No high- or
+   medium-severity defect. The cache, gate and drag are clean in shipping, the registry has no
+   race, cycle or real-time violation, and the stable API is untouched.
+   - Low findings, all fixed, with shipping output bit-identical (21 renders across the keyboard,
+     MIDI 1 / 64 / 127, full chain):
+     1. **A negative swing**, which only the public test and bench entry points can give, switched
+        the drag off and made the gate free a ringing voice at once. The drag and the gate now take
+        the swing's size. The drag grid also read below its first point for a negative index
+        (NaN for NaN), against its own comment; it now reads the first point.
+     2. **Dropping a cache job cancels the build**, so a bare `engine.use_shared_strike_cache();`
+        silently built nothing. The three job-returning calls are now `#[must_use]`.
+     3. **Test gaps:** drag at scale 0, a reed starting beyond the drag grid's top, the grid's end
+        points, the swing's sign (drag and gate), and the registry freeing a slot with its last
+        user. Each now has a test.
+   - **Open, for the maintainer (design, CPU only).** A host that moves the felt while playing has
+     no real-time-safe way to adopt that felt's cache. `use_shared_strike_cache` needs the engine
+     off the audio thread, and `set_strike_cache_slot` may free the old cache where it is called.
+     - A downstream host already documents the limit: its cache follows the felt only at
+       activation, and later strikes integrate live.
+     - The fix would be API: a public lookup that runs on a worker thread, and a slot swap that
+       hands the old slot back to be dropped off the audio thread.
+     - It belongs with that host's held feature review.
+   - Nit, not changed: the gate recomputes the law's slope at rest for each mode at the handover
+     (14 spline evaluations, once per note).
 6. Ear gate. MLP retrain (the reference recordings were recovered on 2026-11-05). Release as a
    minor version.

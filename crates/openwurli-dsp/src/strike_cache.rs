@@ -207,6 +207,7 @@ pub struct StrikeCacheJob {
 impl StrikeCacheJob {
     /// Start building `slot`'s cache at `sample_rate` and the felt `contact_scale` on a new thread.
     /// `None` if the slot is already filled or the thread cannot start (strikes then integrate live).
+    #[must_use = "dropping the job cancels the build"]
     pub fn spawn(slot: StrikeCacheSlot, sample_rate: f64, contact_scale: f64) -> Option<Self> {
         if slot.get().is_some() {
             return None;
@@ -511,7 +512,12 @@ mod tests {
         let (d, _job_d) = shared(RATE_A, felt);
         assert!(!Arc::ptr_eq(&a, &d), "another felt, another cache");
         // Dropping every holder cancels the build; the registry forgets the slot with its last user.
+        let gone = Arc::downgrade(&a);
         drop((job_a, job_b, a, b));
+        assert!(
+            gone.upgrade().is_none(),
+            "the slot is freed with its last user"
+        );
         let (fresh, _job) = shared(RATE_A, stock());
         assert!(
             fresh

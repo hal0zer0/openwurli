@@ -418,9 +418,10 @@ impl Voice {
         reed.level(&self.gate_gains)
     }
 
-    /// Each mode's small-signal gain to the voice's output at the current swing scale.
+    /// Each mode's small-signal gain to the voice's output at the current swing scale (its size:
+    /// an inverted swing is as loud).
     fn update_gate_gains(&mut self) {
-        let per_unit = self.output_gain * self.swing_mm;
+        let per_unit = self.output_gain * self.swing_mm.abs();
         self.gate_gains = std::array::from_fn(|n| {
             per_unit
                 * self
@@ -493,6 +494,26 @@ mod tests {
             let db = 20.0 * (peak / (0.5 * (start + end))).log10();
             assert!(db.abs() < 0.5, "MIDI {midi}: peak vs bound {db:+.2} dB");
         }
+    }
+
+    #[test]
+    fn test_gate_bound_ignores_the_swing_sign() {
+        // An inverted swing is as loud: the bound is the same size, and the voice still rings.
+        const SETTLE_S: f64 = 0.3;
+        let sr = 44100.0;
+        let bound = |swing_mm: f64| {
+            let mut voice = Voice::note_on(60, 100.0 / 127.0, sr, false);
+            output(&mut voice, (SETTLE_S * sr) as usize, 256);
+            voice.set_swing_mm(swing_mm);
+            assert!(
+                !voice.is_silent(),
+                "swing {swing_mm} mm freed a ringing voice"
+            );
+            voice.output_bound(voice.reed.as_ref().expect("the free reed rings by now"))
+        };
+        let (up, down) = (bound(1.0), bound(-1.0));
+        assert!(up > VOICE_GATE_LEVEL);
+        assert_eq!(up, down);
     }
 
     #[test]

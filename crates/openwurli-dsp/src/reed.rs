@@ -47,11 +47,13 @@ impl AirDragLaw {
         self.c_eff_at_index(swing_mm / self.step_mm)
     }
 
-    /// The drag coefficient at a fractional grid index (swing / `step_mm`, >= 0).
+    /// The drag coefficient at a fractional grid index (swing / `step_mm`): a negative or NaN
+    /// index reads the first point, one past the grid the last.
     #[inline]
     fn c_eff_at_index(&self, x: f64) -> f64 {
         let last = AIR_DRAG_GRID_POINTS - 1;
-        // `as usize` saturates: a negative or NaN index reads the first point.
+        // `f64::max` returns 0 for NaN; the clamp leaves every index >= 0 unchanged.
+        let x = x.max(0.0);
         let i = x as usize;
         if i >= last {
             return self.c_eff[last];
@@ -163,16 +165,17 @@ impl ModalReed {
     /// mm of swing at the pickup's finger region; `swing_mm` is the swing that one unit of model
     /// displacement stands for there. The mode's current amplitude (initial amplitude x envelope)
     /// sets the loss, so a loud note loses energy faster early and slower once it has decayed.
+    /// The swing's sign is ignored: an inverted reed drags the same.
     pub fn set_air_drag(&mut self, beta_db_per_mm: f64, swing_mm: f64, sample_rate: f64) {
         let beta_nepers = beta_db_per_mm / DB_PER_NEPER;
-        self.drag_k = beta_nepers * self.modes[0].amplitude.abs() * swing_mm / sample_rate;
+        self.drag_k = beta_nepers * self.modes[0].amplitude.abs() * swing_mm.abs() / sample_rate;
         self.drag_law = None;
     }
 
     /// Mode-1 air drag from a key's generated law: as [`ModalReed::set_air_drag`], with the rate
     /// `law.db_s_per_mm_per_cd * scale * C_eff(A)` dB/s per mm, where `C_eff` is read at the
     /// mode's current finger-region swing A on every sample. `scale` multiplies the whole
-    /// (`CalibrationConfig::air_drag_scale`; 0 = off).
+    /// (`CalibrationConfig::air_drag_scale`; 0 = off). The swing's sign is ignored.
     pub fn set_air_drag_law(
         &mut self,
         law: &'static AirDragLaw,
@@ -180,7 +183,7 @@ impl ModalReed {
         swing_mm: f64,
         sample_rate: f64,
     ) {
-        let swing_per_env = self.modes[0].amplitude.abs() * swing_mm;
+        let swing_per_env = self.modes[0].amplitude.abs() * swing_mm.abs();
         self.drag_k = law.db_s_per_mm_per_cd * scale / DB_PER_NEPER * swing_per_env / sample_rate;
         self.drag_index_per_env = swing_per_env / law.step_mm;
         self.drag_law = Some(law);
@@ -400,6 +403,69 @@ mod tests {
             .fold(0.0f64, |w, (x, y)| w.max((x - y).abs()));
         assert!(worst <= 1e-12, "largest sample difference {worst:e}");
         assert!(by_law.modes[0].envelope < 0.9, "the drag must act");
+    }
+
+    #[test]
+    fn test_air_drag_law_reads_its_end_points_off_the_grid() {
+        let law = crate::tables::air_drag_law(60);
+        let last = AIR_DRAG_GRID_POINTS - 1;
+        assert_eq!(law.c_eff_at(-1.0), law.c_eff[0], "below the grid");
+        assert_eq!(law.c_eff_at(f64::NAN), law.c_eff[0], "NaN");
+        assert_eq!(law.c_eff_at(1e9), law.c_eff[last], "far beyond the grid");
+    }
+
+    #[test]
+    fn test_air_drag_ignores_the_swing_sign_and_is_off_at_scale_zero() {
+        let law = crate::tables::air_drag_law(36);
+        let sr = 48_000.0;
+        let n = 4_800;
+        let render = |scale: f64, swing_mm: f64| {
+            let mut reed = lone_mode1(1.0, sr);
+            reed.set_air_drag_law(law, scale, swing_mm, sr);
+            let mut buf = vec![0.0f64; n];
+            reed.render(&mut buf);
+            (buf, reed.modes[0].envelope)
+        };
+        let (up, env_up) = render(1.0, 6.0);
+        let (down, env_down) = render(1.0, -6.0);
+        assert_eq!(up, down, "an inverted swing drags the same");
+        assert_eq!(env_up, env_down);
+        assert!(env_up < 1.0 - 1e-4, "the drag must act: {env_up}");
+        let (off, env_off) = render(0.0, 6.0);
+        let mut free = lone_mode1(1.0, sr);
+        let mut want = vec![0.0f64; n];
+        free.render(&mut want);
+        assert_eq!(off, want, "scale 0 leaves the reed undragged");
+        assert_eq!(env_off, 1.0);
+    }
+
+    #[test]
+    fn test_air_drag_law_beyond_the_grid_holds_the_last_point() {
+        // A reed that starts past the grid's top drags at the last point's coefficient, as the
+        // constant-rate path at that coefficient, until it decays back onto the grid.
+        let law = crate::tables::air_drag_law(36);
+        let last = AIR_DRAG_GRID_POINTS - 1;
+        let top = law.step_mm * last as f64;
+        let sr = 48_000.0;
+        let (swing_mm, n) = (2.0 * top, 480);
+        let mut by_law = lone_mode1(1.0, sr);
+        by_law.set_air_drag_law(law, 1.0, swing_mm, sr);
+        let mut by_rate = lone_mode1(1.0, sr);
+        by_rate.set_air_drag(law.db_s_per_mm_per_cd * law.c_eff[last], swing_mm, sr);
+        let (mut a, mut b) = (vec![0.0f64; n], vec![0.0f64; n]);
+        by_law.render(&mut a);
+        by_rate.render(&mut b);
+        assert!(
+            by_law.modes[0].envelope > 0.5,
+            "still beyond the grid's top"
+        );
+        assert!(by_law.modes[0].envelope < 1.0, "the drag must act");
+        assert!(a.iter().all(|x| x.is_finite()));
+        let worst = a
+            .iter()
+            .zip(&b)
+            .fold(0.0f64, |w, (x, y)| w.max((x - y).abs()));
+        assert!(worst <= 1e-12, "largest sample difference {worst:e}");
     }
 
     #[test]

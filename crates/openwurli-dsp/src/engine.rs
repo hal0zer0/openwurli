@@ -481,6 +481,7 @@ impl WurliEngine {
     /// start). Call it after [`WurliEngine::set_sample_rate`] and after a
     /// [`WurliEngine::set_hammer_contact_scale`] change; never on the audio thread, since it may
     /// start a thread, free a cache and join a cancelled build.
+    #[must_use = "dropping the job cancels the build"]
     pub fn use_shared_strike_cache(&mut self) -> Option<Arc<StrikeCacheJob>> {
         let (slot, job) = strike_cache::shared(self.sample_rate, self.voicing.hammer_contact_scale);
         if !Arc::ptr_eq(&slot, &self.strike_cache) {
@@ -510,6 +511,7 @@ impl WurliEngine {
     /// fresh slot. Until it is done, strikes integrate live, with the same result. Keep the job
     /// while the engine runs: dropping it cancels the build and joins the thread. `None` if the
     /// engine's cache is already current (or no thread could start). Never on the audio thread.
+    #[must_use = "dropping the job cancels the build"]
     pub fn spawn_strike_cache_build(&mut self) -> Option<StrikeCacheJob> {
         if self.strike_cache_is_current() {
             return None;
