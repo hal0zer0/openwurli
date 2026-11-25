@@ -4021,6 +4021,11 @@ unchanged.**
     - C4's line reads -76.9 dB in both windows, and it is mode 2: with mode 2 removed from the
       render, there is no line. Its faster decay is offset by the middle register's transduction
       rise and by the long windows, which weight each level toward the window's start.
+  - **The other registered checks, re-scored afterwards (2026-11-25; local-docs/pickup-rev/
+    constq/rescore.log).** At adoption only 10a and 10b were run. Every other registered check
+    was then re-run on the adopted build, against the air-drag adoption's re-score. Criteria 1, 2
+    and 7 and the step-5 report checks are unchanged to the printed digit; criteria 3 and 6 move by
+    at most 0.01 dB. No verdict changes.
   - Implementation:
     - `high_mode_decay` in tools/data/hammer_instrument.json is `constant_q`. The exporter re-run
       is byte-identical to it.
