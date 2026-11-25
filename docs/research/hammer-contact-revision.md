@@ -3941,6 +3941,23 @@ any number).**
     - **For the maintainer's decision (none is made here).** The shipped law is the worst of the
       readable ones by about 11 dB at the median. Constant Q is the closest that does not
       over-damp. A per-reed law cannot be sourced from one sample set.
+- **Sources since M3 (2026-11-25, read by the source-holder; not scored).**
+  - **No measured per-mode decay for modes ≥ 2 exists** for any reed, tine, comb or fork, in the
+    held literature or in a sci-bot search.
+  - **Steel strips hung free-free** (no clamp; Kawamura et al. 2016, Table 2) damp mode 2 LESS than
+    mode 1 in damping ratio. In decay rate, mode 2 runs 1.2-2.1 times mode 1 (frequency ratio 2.8).
+    So without a clamp the higher modes barely decay faster. That points the real reed's fast
+    mode-2 decay at its clamp, as M2 did.
+  - **Steel's internal loss factor:**
+    - mild steel 0.6e-4, flat to 20 kHz (Johnston 1966);
+    - a spring steel 0.45-3.4e-4 across tempers, the spring temper not identified (Yamane & Ueda
+      1963).
+    - As a rate that is 7-55 % of the engine's α_1 at B3-C6.
+    - So constant Q, anchored by scaling the whole α_1 with frequency, has only a partial physical
+      basis. Internal friction is a constant-Q mechanism, but probably not the one that sets α_1.
+  - **The clamp-friction literature** (Tang & Dowell 1986; Dowell 1986; Asadi et al. 2012; Ferri &
+    Bindemann 1992) treats pinned or bolted beams at mode 1, or theory for one mode. Nothing in it
+    sizes clamp loss for modes ≥ 2 of a screwed cantilever root.
 
 **Check 10 on the engine (2026-11-24; `tools/mode2_engine_check.py`;
 local-docs/pickup-rev/step4/mode2_engine.json).** The prototype was scored through calibrate's
