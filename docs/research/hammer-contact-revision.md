@@ -3222,6 +3222,40 @@ the maintainer's decision 4).**
   extrapolated: the study reports the bound at the range's edge instead.
 - **Read.** Report-only. A flip goes to the maintainer as a finding; adoption is the maintainer's
   call.
+- **Result (2026-11-24; local-docs/pickup-rev/sidewall/).**
+  - **What the source gives** (read off the page with verification grades; the corrected proof is
+    J. Fluids Struct. 51:148-160):
+    - Eq. 11: Q/Q_iso = 1 - 0.51 exp(-4.78 delta/D), with delta the one-side gap to the wall
+      and D the beam width; maximum absolute error 6.1 %. No amplitude, beta or KC term.
+    - Q is the total (structural plus aerodynamic) damping, never split. So the ratio bounds the
+      aerodynamic enhancement from below. The abstract's "as much as 5 times" for the
+      aerodynamic share has no number behind it in the body.
+    - The text's "approximately 35 % of the isolated values" is an error: its own Fig. 6 and 7
+      read about 65 % (a 35 % drop).
+    - Tested ranges: delta/D 0.079-1.58, beta 600-650, KC 0.7-2.4, walls along the whole beam.
+  - **Our case is out of range** on beta (51-60), KC (up to 16) and coverage (8-12 % of the
+    reed's length, only while in the band). Our gap ratio (0.070 bass, 0.075 middle) is just
+    under the tested minimum.
+    - By the registration nothing is extrapolated. The edge value, eq. 11 at delta/D 0.079, is
+      F = 1.54 on total damping.
+    - The flanked fraction f(A) (any overlap counts, an upper bound) is 4-7 % of C2's drag at
+      its ff swing, rising to 12-18 % at 3 mm (6 / 9 mm overlap). For C4 it is 16-26 %.
+  - **Scores** (anchor re-held each time; C4 passes criterion 2 in every build):
+
+    | Build | C2 fall / bar | Criterion 2 at C2 | Criterion 1 |
+    |---|---|---|---|
+    | Shipped (sourced drag, no sidewall) | 4.15 / 4.41 | FAIL by 0.26 | 8 of 13 |
+    | F 1.54 (the edge value), overlap 6 mm | 4.23 / 4.46 | FAIL by 0.23 | same notes; rates within 0.12 dB/s |
+    | F 1.54, overlap 9 mm | 4.27 / 4.49 | FAIL by 0.22 | same notes; within 0.15 dB/s |
+    | F 5 (post hoc: the abstract's unsupported figure), 6 mm | 4.78 / 4.82 | FAIL by 0.04 | same notes |
+    | F 5 (post hoc), 9 mm | 5.15 / 5.04 | PASS | same notes |
+
+  - **Read.** What the source supports (the edge value, applied as an upper-bound flanked
+    fraction) narrows C2's miss by 0.03-0.04 dB and flips nothing.
+    - Only the abstract's 5x, which the paper's body does not support, at the longer overlap,
+      reaches a pass. The bar rises with it, because the reed's own fall grows with the drag.
+    - The sidewall effect is not a supported route to passing criterion 2. It stays out of the
+      shipped law; the attribution builds are `tools/air_drag_egorov.py --sidewall F OVERLAP_MM`.
 
 **Check 3 (Pfeifle Fig. 5), status 2026-11-24: not run; two blockers, both reported.**
 - **The note is ambiguous.** The traces are digitised in printed-axis seconds, which give the

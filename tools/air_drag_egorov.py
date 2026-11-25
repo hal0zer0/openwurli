@@ -42,6 +42,7 @@ from gen_hammer_tables import DEFAULT_INSTRUMENT, note_data, strike  # noqa: E40
 from hammer_contact import FINGER_REGION_MM, FINGER_REGION_PTS, MM  # noqa: E402
 from hammer_contact_eval import reed  # noqa: E402
 from reed_fe import width  # noqa: E402
+import pickup_field2d as F  # noqa: E402
 
 RHO_AIR = 1.2              # kg/m^3, 20 C
 NU_AIR = 1.5e-5            # m^2/s, 20 C
@@ -67,6 +68,12 @@ GRID_POINTS = 65               # must equal reed.rs AIR_DRAG_GRID_POINTS (the ge
 GRID_TOP_OVER_FF = 1.25        # the grid reaches 1.25x the swing at MIDI 127; held beyond
 INTERP_REPORT_FLOOR = 0.1      # interpolation error is reported over swings above this fraction of the grid top
 CHECK_FRACTION = 0.37          # off-knot check points sit this far into a grid step (the pickup tables' convention)
+
+# Study S (plan §5s, registered): sidewall drag where the pickup's fingers flank the reed's edges. Attribution only.
+REST_OFFSET_MM = 0.085         # the reed's rest just outside the finger band (engine PICKUP_REST_OFFSET_MM)
+SIDEWALL_CYCLE_POINTS = 720    # phase samples over one cycle for the in-band weighting
+SECTION_TOP_REED = ((14, "r01_14"), (20, "r15_20"), (42, "r21_42"), (64, "r43_64"))   # pickup sections by reed
+REED_OFFSET_MIDI = 32          # reed number = MIDI - 32
 
 
 def egorov_cd(kappa, beta, delta):
@@ -153,8 +160,31 @@ def study(out):
     return 0
 
 
-def emit_rust(path_out, constant_cd=None):
-    """The engine's table: per key, the Morrison coefficient per unit C_d and C_eff on a uniform swing grid."""
+def section_of(midi):
+    reed = midi - REED_OFFSET_MIDI
+    return next(name for top, name in SECTION_TOP_REED if reed <= top)
+
+
+def flanked_fraction(g, swing_mm, t_p, t_r, overlap_mm):
+    """Study S: the share of mode-1 Morrison dissipation (vortical C_D |W|^3 along the reed, |cos|^3 over the cycle)
+    that occurs where the fingers flank the reed: along the overlap, which ends at the finger region's tip end, and
+    while any of the reed's edge overlaps the finger's thickness band (0 < u < t_p + t_r; an upper bound)."""
+    x_mm = g["x"] / MM
+    tip_end = x_mm[-1] - FINGER_REGION_MM[1]
+    along = (x_mm >= tip_end - overlap_mm) & (x_mm <= tip_end)
+    kappa = np.maximum(swing_mm / g["phi_p"] * MM * np.abs(g["W"]) / g["b"], KAPPA_FLOOR)
+    w_x = egorov_cd(kappa, g["beta"], g["delta"])[1] * g["w3"]
+    th = (np.arange(SIDEWALL_CYCLE_POINTS) + 0.5) / SIDEWALL_CYCLE_POINTS * 2 * np.pi
+    u = (swing_mm * g["W"] / g["phi_p"])[:, None] * np.sin(th)[None, :] - REST_OFFSET_MM
+    in_band = (u > 0) & (u < t_p + t_r)
+    w = w_x[:, None] * (np.abs(np.cos(th)) ** 3)[None, :]
+    den = w.sum()
+    return float((w * (along[:, None] & in_band)).sum() / den) if den > 0 else 0.0
+
+
+def emit_rust(path_out, constant_cd=None, sidewall=None):
+    """The engine's table: per key, the Morrison coefficient per unit C_d and C_eff on a uniform swing grid.
+    sidewall = (F, overlap_mm): an attribution build of study S, C_eff x [1 + f(A) (F - 1)]."""
     d = json.load(open(DEFAULT_INSTRUMENT))
     keys = list(range(FIRST_MIDI, FIRST_MIDI + N_KEYS))
     assert all(str(m) in d["notes"] for m in keys), "the instrument must cover every key"
@@ -175,6 +205,10 @@ def emit_rust(path_out, constant_cd=None):
             worst = max(worst, float(np.max(np.abs(np.interp(mids[sel], grid, c) / exact[sel] - 1))))
         else:
             c = np.full(GRID_POINTS, float(constant_cd))
+        if sidewall is not None:
+            sec = F.CHOSEN[section_of(midi)]
+            f = np.array([flanked_fraction(g, a, sec["t_p"], sec["t_r"], sidewall[1]) for a in grid])
+            c = c * (1 + f * (sidewall[0] - 1))
         rows.append((midi, g, step, c))
         probe = (np.arange(0, GRID_POINTS - 1, 4) + CHECK_FRACTION) * step
         checks += [(midi, float(p), float(np.interp(p, grid, c))) for p in probe]
@@ -183,6 +217,9 @@ def emit_rust(path_out, constant_cd=None):
            if constant_cd is not None else
            ["//! Drag coefficient: the vortical C_eff of Egorov et al. 2014 (Mech. Compos. Mater. 50:267,",
             "//! eqs. 9-11)."])
+    if sidewall is not None:
+        law += [f"//! With sidewall drag (study S, an attribution build, not the shipped law): factor {sidewall[0]} on",
+                f"//! the flanked fraction, finger overlap {sidewall[1]} mm."]
     fmt = lambda arr: "\n".join("            " + " ".join(f"{v:.16e}," for v in arr[i:i + 3])
                                 for i in range(0, len(arr), 3))
     lines = [
@@ -239,11 +276,13 @@ def main():
     ap.add_argument("--known-answer", action="store_true")
     ap.add_argument("--emit-rust", metavar="OUT.rs")
     ap.add_argument("--constant-cd", type=float, default=None)
+    ap.add_argument("--sidewall", type=float, nargs=2, metavar=("F", "OVERLAP_MM"), default=None,
+                    help="study S attribution: drag factor F where the fingers flank the reed, over this overlap")
     a = ap.parse_args()
     if a.known_answer:
         return known_answer()
     if a.emit_rust:
-        return emit_rust(a.emit_rust, a.constant_cd)
+        return emit_rust(a.emit_rust, a.constant_cd, a.sidewall)
     if not a.out:
         ap.error("give OUT.json, --known-answer or --emit-rust")
     return study(a.out)
