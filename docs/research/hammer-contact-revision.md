@@ -3284,6 +3284,21 @@ physics review agrees on the principle).**
     coupling against finite fingers. The 3D end-fringing item (criterion 2's sensitivity results)
     now covers this too.
 
+**Decisions, by the maintainer (2026-11-24, evening), on R and the open items:**
+1. **The total-charge law ships at -12 mm** (the regenerated tables, `target_db` -31.78). Step 6's
+   ear gate compares it with the total law at -120 mm; the criterion-1 flip there is known going
+   in.
+2. **A coarse 3D pickup solve: register, then build.** Before any run, the registration fixes the
+   question (the tail's end term and the far plane's long-range coupling), the acceptance, and a
+   known answer: long fingers in 3D reproduce the 2D law. Memory is probed on one point first.
+3. **Air drag: adopt the sourced law (study D), after tracing the shipped table's untraced 7/6.**
+   If the factor is justified it stays; if not, the table is rebuilt end to end. What changes is
+   reported before it ships.
+4. **The sidewall paper (Eastman and Kimber 2014) is held by the maintainer.** The sidewall study is
+   registered before its numbers are read.
+5. **The voice silence gate becomes absolute and output-referenced.** The threshold is registered
+   first: it matches v0.9's at the level-anchor note, and a Sensor check shows the cut is inaudible.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
