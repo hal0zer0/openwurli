@@ -3365,6 +3365,45 @@ physics review agrees on the principle).**
 5. **The voice silence gate becomes absolute and output-referenced.** The threshold is registered
    first: it matches v0.9's at the level-anchor note, and a Sensor check shows the cut is inaudible.
 
+**G. A coarse 3D pickup solve (maintainer's decision 2; registered 2026-11-24, before any run).**
+- **Question.** What does the fingers' finite length do to the law that the 2D section extrudes?
+  - Through the tails beyond the band: about 2 dB of C2's ff decay rests there, and an end term
+    may deepen or trim them.
+  - Through the far plane: under the total charge, R found the bass's ff H1 moving 6-8 dB between
+    the planes, carried by long-range lines that a 2D section overstates.
+- **Solver.** `tools/pickup_field3d.py`: the 2D solver's finite-volume operator in three
+  dimensions (7-point, graded tensor grid, Dirichlet conductors, mirror planes as zero-flux
+  faces). It uses the same charges (mutual and total), the same conductors in the section, and
+  the same planes. z runs along the reed.
+- **Geometry along the reed.** Nothing documented dimensions it, so each input is bracketed and
+  reported at both ends:
+  - Finger overlap length: 6 mm (the model's finger region) and 9 mm (a practitioner's figure
+    for reeds 21-42).
+  - The reed runs from beyond the inboard end of the overlap (toward the root, long) to its tip,
+    and the fingers end where the solder starts (video read). The tip's overhang past the
+    fingers is 2 mm (the model's finger region), and 0 at the other end.
+  - The comb's spine (the fingers' common root, at the plate potential) is either absent (the
+    fingers as free-ended plates) or a plate across the cell beyond the tip. Which way the comb's
+    teeth point is not documented. A photo along the reed would settle it, and the technician
+    request can carry it.
+- **Observable.** The 3D-to-2D ratio of the total charge per unit finger length, at u = -12, -9,
+  -7, -5, -3, 0, +3, +5, +7, +9 and +12 mm. It is taken for r01_14 (C2's section) at both planes
+  (-12 and -120 mm), with the neighbours mirrored.
+  - The ratio's shape against u is what enters the law: it multiplies the 2D table as a smooth
+    correction, by the bracket tool's method.
+  - Then criterion 2 at C2 and K's H1 at A1/C2 are re-scored at each geometry corner.
+- **Known answers, before any score.**
+  1. Fingers, reed and planes all spanning z, with zero-flux z faces: the 3D solve reproduces the
+     2D law at the same h within 0.5 % of range at every u.
+  2. Halving the coarse 3D h (in all three axes) moves the ratio by under 1 % at every u, or the
+     ratio is not used.
+  3. Memory: one point is probed first, and the set runs within the headroom rule (memory-admitted,
+     niced).
+- **Read.** Report-only, at every corner:
+  - whether C2 passes criterion 2 at any corner (the falsification's open side);
+  - how far the plane's effect on H1 shrinks once the fingers end.
+  - Nothing moves to pass a check. A table change from it is the maintainer's call.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
