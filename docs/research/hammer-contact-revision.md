@@ -3723,6 +3723,46 @@ physics review agrees on the principle).**
   - **Post hoc: h sensitivity.** Every corner was re-scored with the h 0.05 ratios. Every verdict
     stands. C2's falls move by at most 0.01 dB, and the plane's H1 differences by at most 0.07 dB.
 
+**G2. Study G at the measured comb shape (registered 2026-11-25, before any run).**
+- **The read.** A scaled photo read of one instrument (a 207VA, near top-down at a pickup-plate
+  joint, reeds 40-48). Scale comes from the reed widths (±2 %), and the foreshortening along the reed
+  is 0.93 (0.88-0.98).
+  - The pickup comb's fingers are its teeth. They run from a free end on the root side, past the
+    reed tip, into the spine, which closes each slot beyond the tip. They also run past the whole
+    solder lump.
+  - Overlap, finger free end to reed tip: 8.6 mm at reeds 41-42 (8.1-9.1) and 7.6 mm at reeds
+    44-47 (7.2-8.0).
+  - Gap, reed tip to spine: at least 3.5-3.9 mm (41-42) and 1.7-2.5 mm (44-47), read as the gap if
+    a dim band is the spine's face. Otherwise at least 5.3 / 2.4 mm.
+  - A Model 200's stock comb (unscaled) has its treble-side fingers ending near the solder's near
+    end, so its overlap may be shorter.
+- **Why a new set.** G's spine corners ended the fingers at or before the tip, with a detached
+  spine 1.0 mm beyond it. That is not this shape. G's scores stand for its own bracket; this set
+  adds the measured shape.
+- **Geometry in `tools/pickup_field3d.py`.**
+  - The fingers span z in [0, L_o + g], free end at 0. The reed's tip is at L_o, and the spine plate
+    starts at L_o + g, joined to the fingers.
+  - Arguments: `--overlap` L_o + g, `--overhang` -g, `--spine-gap` g. The tool's "overlap" is then
+    the fingers' length.
+- **Corners (L_o, g in mm), r01_14 at both planes:**
+  - (7.6, 2.0): reeds 44-47, the dim band taken as the spine;
+  - (8.6, 3.7): reeds 41-42, the same;
+  - (8.6, 5.3): reeds 41-42, the band not the spine.
+- **The bass is unmeasured.** Its comb is assumed to have the middle's shape. That is an assumption,
+  labelled as such.
+- **Known answers, before any score.**
+  - The extruded known answer is unaffected.
+  - Halving h to 0.05 moves each new corner's ratio by under 1 % at every u, or that corner is not
+    used.
+  - Memory is probed on one point first. Workers are set to keep >= 40 % of RAM free.
+- **Scores**, sealed until the known answers pass: criterion 2 at C2 and C4, and K's H1 at A1 and
+  C2, exactly as G (the corner law by `--apply`, the anchor re-held per plane).
+- **Read.** Report-only:
+  - whether C2 passes criterion 2 at the measured shape;
+  - the plane's effect on the bass H1 there.
+  - The read is one instrument's middle register. So a pass alone does not make a case for a table
+    change (judgement made now). Any change is the maintainer's call.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
