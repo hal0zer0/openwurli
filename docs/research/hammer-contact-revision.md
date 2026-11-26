@@ -3984,6 +3984,21 @@ registered before any new solve).**
     - One instrument per register.
     - Normalised at rest, so the sections' 3D-to-2D ratios at rest (1.07-1.24) are not carried.
     - The -120 mm plane is not corrected.
+- **The -120 plane, for the ear gate (maintainer's decision 2026-11-25; registered before any
+  -120 solve).** The plane's comparison is heard like for like: both planes are corrected.
+  - **Same method as the shipped plane:** the same corners and 51 knots, the h 0.1 ratios, and the
+    shipped -120 table (`chosen_total_p120_h0025`).
+  - **Known answers:**
+    1. The extruded solve at -120 for the three new sections (r01_14's is G's), within 0.5 %.
+    2. h 0.05 at the 17 registered knots only, under 1 %. Each -120 point at h 0.05 takes about
+       12 min and 5.6 GB. Known answer 2 has passed at every corner, knot and plane so far (at
+       most 0.39 %).
+    3. Knot convergence at the same off-knot test points as -12 (h 0.1), within 0.03 %.
+  - **Then:**
+    - The -120 build's anchor is re-held.
+    - The registered checks are re-scored on it (report: the plane is the ear gate's choice).
+    - K is re-run: H1 and H2-H9, -120 minus -12, at A1 and C2, both planes corrected.
+  - Nothing ships from this unless the ear gate picks -120.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
