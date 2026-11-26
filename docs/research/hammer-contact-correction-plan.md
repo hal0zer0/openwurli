@@ -761,6 +761,64 @@ review).**
         - *Its known answers must include:* renders cut and faded (linear and raised-cosine,
           0.5 to 10 ms), folded and unfolded notes, both ends of the strength range, a chain
           high-pass, and a lossy codec's pre-echo if the files' history allows one.
+      - **The check, registered 2026-11-26 before any file's opening is read**
+        (`tools/onset_from_rest_check.py`; so far run on the engine's own strikes only).
+        - *Statistic.* The later free waveform is a harmonic series fitted to eight periods
+          that begin 10 ms plus one period after the stretch's start, with its pitch refined
+          on the 32 periods from there. It is carried back to the start. In each one-period
+          window of the stretch that stands 20 dB over the floor, the energy of the samples
+          whose sign disagrees with the carried-back waveform is taken, less the floor's
+          allowance. The figure is the largest share of a window's energy left with the wrong
+          sign.
+          - This is the physics review's gain test with the gain free at every sample: where
+            the signs agree a non-negative gain fits exactly, and where they disagree nothing
+            does.
+          - The set's 9.4 Hz modulation is itself a non-negative gain, so the figure does not
+            see it.
+        - *Verdict.* A file shows a forced stretch if its opening's figure is at least 0.007
+          and at least ten times the largest figure among nineteen later stretches of the same
+          file.
+          - 0.007 is ten times the largest figure (0.00071) among the simulated files cut 4 ms
+            or more after the strike.
+          - The second condition lets a real note that is less steady than the model's set its
+            own scale.
+          - A file that does not pass is unresolved. It is not called a cut.
+        - *What a pass bounds.* On the shipped instrument's contacts the lead is under 4 ms:
+          no simulated file cut that late comes within a factor of ten of the bar, and the
+          longest cut that passes is 2 ms. A softer felt holds the reed longer. So the bound
+          at a note is 4 ms plus the amount by which the longest contact among the admitted
+          instruments exceeds the shipped instrument's, at that note and at v_ref's lower
+          edge. That amount is computed and registered before the bound is used.
+        - *The first form failed its known answers and is not used.* It asked only that the
+          opening's figure exceed every later stretch's. It passed 66 of 756 simulated cut
+          files where chance would pass 38, in clusters by note and cut time: a stretch soon
+          after the strike is less steady than later ones even when the reed is free.
+        - *Known answers:* the engine's played strikes made into files like the set's (16-bit,
+          peak-normalised, a floor of 0.6 LSB, the 9.4 Hz modulation, half rate below
+          MIDI 60), each cut at known times from 0 to 100 ms.
+          - The calibration set: six notes, three strengths, fifteen cut times, bare and two
+            fades, plain and through a 300 Hz high-pass (1620 files). The bar was set on it,
+            so it cannot test the bar.
+          - **The held-out set, on which nothing was set:** MIDI 48, 65, 77 and 86 at 2.0 and
+            0.8 m/s, twelve cut times to 70 ms, bare, a 0.5 ms linear fade and a 10 ms
+            raised-cosine one, plain and through a 1 kHz high-pass (576 files). None of the
+            336 cut 4 ms or later passes. Their largest figure is 0.00041, a seventeenth of
+            the bar. The longest cut that passes is 0.5 ms.
+          - Not simulated: a lossy codec's pre-echo. The files' history is not known.
+        - **Its power is small. That is recorded here, before any file is read.** Starts from
+          rest that pass, counted over the bare file, its two faded forms, and the same three
+          high-passed:
+          - calibration set: none at MIDI 47 and 50; at C4 one of six at v_ff and none softer;
+            at MIDI 72, two of six at v_ff, four at 1.4 m/s and all at 0.46 m/s; at MIDI 84,
+            one of six at v_ff and all softer; all at MIDI 88;
+          - held-out set: none at MIDI 48; two of six at MIDI 65 at 2.0 m/s and none at
+            0.8 m/s; one of twelve at MIDI 77; all at MIDI 86.
+          - So a hard strike's file is likely to come out unresolved below the top treble,
+            and a start the vendor faded in is less likely to pass than a bare one.
+        - *The files read:* the nineteen scored notes' top-zone takes (the file coded 7e; at
+          MIDI 60 the file coded 69, with the 7e beside it), at the set's tuning of A = 439 Hz.
+          It reads their opening waveforms and no line's level.
+        - It is read only after the methods reviewer has seen this registration.
     - **The 9.40 Hz modulation, in the seal's terms.** Its depth and phase on a file are
       measurements of the recording chain and not of the sealed statistic, so reading them is
       outside the seal.
