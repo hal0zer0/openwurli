@@ -5094,10 +5094,48 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          instruments pass on all three floors, at swings from 4.31 to 7.72 mm. Criterion 2
          therefore blocks under step 3's rule 7, the studies aimed at it close, and this table
          enters the next step 3.
-         - Open for the methods reviewer when step 3 next runs: whether a candidate that is
-           inside the inputs is blocked.
+         - **Methods ruling (2026-11-26): a candidate inside the inputs is blocked at rule 7.**
+           So candidate 3 is blocked when step 3 next runs. The registration was silent on
+           this use of the band, and the ruling fills that gap. Its grounds:
+           - Rule 7 already requires a pass at both verdict corners, because an instrument that
+             survives one corner alone is unresolved (§5k). Inside the floor band is the same
+             state on a second unsourced input.
+           - A reading that excused it could block nothing once the drag band is treated like
+             the floor. On the 2026-11-24 build the drag band alone moved the shipped margin
+             from -0.24 dB to -0.52 and +0.99 dB at its two ends, and no instrument here misses
+             by more than 0.84 dB. That step is the reviewer's inference from one instrument's
+             sensitivity, not a measurement.
+           - What the block is: seven of the seventeen admissible instruments pass with margin
+             to spare. It is not a finding that the shipped instrument is audibly wrong. The
+             miss is 0.11 dB on a judgement bar (half the reed's fall), at an unsourced floor
+             that a value 10-27 % faster would flip.
+         - **To register before step 3 next runs (the same ruling):**
+           - The band's width. ±25 % has no source and was set with the shipped instrument's
+             flip point in view. Either the physics review gives it a stated basis, as a
+             judgement of the floor's plausible range, or rule 7 is scored at the registered
+             floor alone. This decides only the six governing instruments that pass at the
+             registered floor and fail at 0.75 times it. Candidate 3 is blocked either way.
+           - The three-floor class goes beside each candidate in the step-3 table.
+           - The numerical band at rule 7: a margin inside 0.01 dB is re-scored on the finer
+             grid, and its sign there decides.
+           - The branch is re-read on stage 8's posterior when C1 repeats there. Until then
+             branch 1 stands, for stage 6.
+         - **Correction to the counts above: the report's classes did not apply the 0.01 dB
+           numerical band.** Three readings sit inside it:
+           - one governing instrument at the registered floor (+0.007 dB, at 7.85 mm), tabulated
+             as passing there;
+           - one governing instrument at the 0.75 floor (+0.009 dB, at 7.72 mm), tabulated as
+             passing on all three floors;
+           - one instrument outside the governing set at the 0.75 floor (-0.0002 dB).
+           So of the seven governing instruments that pass on all three floors, six clear every
+           floor by 0.11 dB or more and one is within repeatability at the low floor. At the
+           registered floor, 12 of the governing 17 pass clear of the band and one is within it.
+           Branch 1 rests on the six.
          - Open for the maintainer: whether the 2026-11-24 decision that criterion 2 does not
-           block still covers the choice of a candidate.
+           block still covers the choice of a candidate. If it does, the ruling asks that the
+           record say so in these words: a candidate that fails a registered falsifier at the
+           registered inputs was chosen over ones that pass, with the 0.11 dB and the floor
+           sensitivity beside it.
        - **The other statistics against C2's swing.**
          - **The fundamental's swell is not the pick's.** Criterion 6's rise at C2 is over its
            6 dB read on 39 of 40 (+5.4 to +10.8 dB), and at C3 on 39 of 40 (+3.9 to +14.4 dB).

@@ -486,6 +486,12 @@ review).**
      velocity span;
    - the same under p 2.2 and 3.5 in place of the prior median (§4's rule: an ear-test conclusion
      counts only if it holds at both corners), and under both top-reed geometries (E1).
+- **Added by the methods ruling of 2026-11-26, after study C1** (recorded with C1's result in the
+  plan's §6 step 6). A candidate that is inside criterion 2's input band is blocked at rule 7, as
+  one that passes a single verdict corner is. Before step 3 next runs, three things are
+  registered: the band's width (a stated basis from the physics review, or the registered floor
+  alone); the three-floor class beside each candidate in rule 8's table; and the numerical band
+  (a margin inside 0.01 dB is re-scored on the finer grid, and its sign there decides).
 - The ear gate then chooses only among candidates that pass everything, on engine builds with the
   contact played, blind and level-matched as on 2026-11-25. A row is still never cited as a
   clearance read.
