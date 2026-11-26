@@ -151,6 +151,45 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None):
     return xs, ys
 
 
+LINEAR_SOLVER = "direct"   # "direct": SuperLU, the solver every shipped table was made with. "amg": conjugate
+                           # gradients with an algebraic-multigrid preconditioner (needs pyamg): the same linear
+                           # system to AMG_RTOL, about three times faster per knot at h 0.0025 and half the memory.
+AMG_RTOL = 1e-12           # relative residual of the multigrid solve (the direct solve agrees to ~1e-11 in charge)
+AMG_MAXITER = 2000
+
+
+def set_linear_solver(name):
+    """Choose the linear solver for this process and the workers it forks."""
+    global LINEAR_SOLVER
+    if name != "direct":
+        import multiprocessing
+        assert multiprocessing.get_start_method() == "fork", "a non-default solver reaches workers only by fork"
+    LINEAR_SOLVER = name
+
+
+def cg_solve(A, b, M, rtol, maxiter):
+    """Conjugate gradients to a relative residual, across SciPy versions (`tol` became `rtol` in 1.12)."""
+    try:
+        x, info = spla.cg(A, b, rtol=rtol, atol=0.0, M=M, maxiter=maxiter)
+    except TypeError:
+        x, info = spla.cg(A, b, tol=rtol, atol=0.0, M=M, maxiter=maxiter)
+    assert info == 0, f"cg did not converge ({info})"
+    return x
+
+
+def amg_preconditioner(A):
+    """A Ruge-Stuben V-cycle for a symmetric positive definite finite-volume operator."""
+    import pyamg
+    return pyamg.ruge_stuben_solver(A.tocsr()).aspreconditioner(cycle="V")
+
+
+def solve_free(A, b):
+    """The free nodes' potentials: A x = b, A the (negative definite) operator on the free nodes."""
+    if LINEAR_SOLVER == "direct":
+        return spla.spsolve(A.tocsc(), b)
+    return cg_solve(-A, -b, amg_preconditioner(-A), AMG_RTOL, AMG_MAXITER)
+
+
 def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
     """Mutual capacitance (F/m, full reed = 2 x half-domain) at each penetration u: the charge induced on
     the reed (see solve_charges)."""
@@ -218,7 +257,7 @@ def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=Non
         A = L[free][:, free]
         b = -L[free][:, fixed] @ phi_fixed[fixed]
         phi = phi_fixed.copy()
-        phi[free] = spla.spsolve(A.tocsc(), b)
+        phi[free] = solve_free(A, b)
         # induced charge on the reed = -eps0 * (L phi) summed over reed nodes (per mm -> per m)
         flux = L @ phi
         q = -flux[reed.ravel()].sum()
@@ -835,6 +874,9 @@ def main():
                          "much available (GiB); --jobs stays the most at once")
     ap.add_argument("--chosen", action="store_true",
                     help="solve only the shipping configuration (CHOSEN), one table per section")
+    ap.add_argument("--solver", choices=("direct", "amg"), default="direct",
+                    help="linear solver: direct (the shipped tables') or amg (multigrid CG, needs pyamg; the same "
+                         "system to 1e-12, about 3x faster and half the memory)")
     ap.add_argument("--emit-spice", nargs=2, metavar=("CHOSEN.json", "OUT.inc"),
                     help="write the per-section laws as ngspice .func pwl() tables")
     ap.add_argument("--emit-rust", nargs=2, metavar=("CHOSEN.json", "OUT.rs"),
@@ -856,6 +898,7 @@ def main():
     ap.add_argument("--refine", nargs=3, metavar=("SECTION", "U_LO", "U_HI"),
                     help="re-solve one shipping section on a u sub-range (finer --h)")
     a = ap.parse_args()
+    set_linear_solver(a.solver)
     if a.refine:
         run_refine(a.refine[0], float(a.refine[1]), float(a.refine[2]), a.h, a.u_step, a.out,
                    a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb,

@@ -23,6 +23,16 @@ at 0; mutual = the reed's induced charge, total = the fingers' own (the pickup's
 the grounded conductors' sum. The finite-volume operator is the 2D solver's, with the third axis added; the solve
 is conjugate gradients with a Jacobi preconditioner (plan §5s G, amended).
 
+Faster options, off by default so that a default run is unchanged:
+    --precond amg     an algebraic-multigrid preconditioner (needs pyamg). The same linear system to the same
+                      residual: a -120 mm point at h 0.1 takes 35 iterations where Jacobi takes 2334, and agrees
+                      with it to 1e-13.
+    --far-h-max MM    the largest cell far from the conductors (0.5 mm as shipped). 4 mm cuts a -120 mm point's
+                      unknowns 3.5 times and moves the 3D-to-2D ratio by 0.01 to 0.03 %: a different
+                      discretisation, for sizing work.
+The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
+1.4 times one, and four or eight give no more. Keep --jobs at 2.
+
 --apply builds a geometry corner's law (plan §5s G, amended): the shipped table's section times r(u) / r(rest),
 r the corner's 3D-to-2D total-charge ratio as a natural cubic spline through its knots, normalised at the reed's
 rest so that only the law's shape changes. Other sections are copied unchanged, so a set is built one section at a
@@ -66,13 +76,29 @@ CG_RTOL = 1e-10           # relative residual of the iterative solve
 CG_MAXITER = 200000
 REST_U_MM = -0.085        # the reed's rest u: the engine's -PICKUP_REST_OFFSET_MM (crates/openwurli-dsp/src/pickup.rs)
 PARTIAL_SUFFIX = ".partial"  # finished points of an unfinished run (see Resuming)
+PRECONDITIONER = "jacobi"    # "jacobi" (every stored solve) or "amg" (see the module docstring)
+FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
+
+
+def configure(precond, far_h_max):
+    """Set the solve options for this process and the workers it forks."""
+    global PRECONDITIONER, FAR_H_MAX_MM
+    if precond != "jacobi" or far_h_max is not None:
+        import multiprocessing
+        assert multiprocessing.get_start_method() == "fork", "non-default options reach workers only by fork"
+    PRECONDITIONER, FAR_H_MAX_MM = precond, far_h_max
+
+
+def far_cap():
+    """Keyword for the grid builders: empty at the shipped cap."""
+    return {} if FAR_H_MAX_MM is None else {"h_max": FAR_H_MAX_MM}
 TMP_SUFFIX = ".tmp"          # the final file before its atomic rename
 
 
 def x_axis(W, g_s, h):
     """pickup_field2d.grid_axes' x lines (mirrored neighbours)."""
     xe = W / 2
-    xs = F.axis(max(0.0, xe - CORE_MARGIN_MM), xe + g_s + CORE_MARGIN_MM, h, 0.0, F.P / 2)
+    xs = F.axis(max(0.0, xe - CORE_MARGIN_MM), xe + g_s + CORE_MARGIN_MM, h, 0.0, F.P / 2, **far_cap())
     return F.merge_close(np.concatenate([xs, [xe, xe + g_s]]))
 
 
@@ -95,11 +121,12 @@ def y_axis(u, t_r, t_p, h, plane):
     cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
     if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
         lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
-        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top), [0.0, t_p, u - t_r, u]]))
+        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top, **far_cap()),
+                                             [0.0, t_p, u - t_r, u]]))
     (a0, a1), (b0, b1) = cores
-    lower = F.axis(a0, a1, h, min(plane, a0), a1)
-    upper = F.axis(b0, b1, h, b0, top)
-    ys = np.concatenate([lower, graded(a1, b0, h), upper, [0.0, t_p, u - t_r, u]])
+    lower = F.axis(a0, a1, h, min(plane, a0), a1, **far_cap())
+    upper = F.axis(b0, b1, h, b0, top, **far_cap())
+    ys = np.concatenate([lower, graded(a1, b0, h, **far_cap()), upper, [0.0, t_p, u - t_r, u]])
     return F.merge_close(ys)
 
 
@@ -108,7 +135,7 @@ def z_axis(h, overlap, overhang, spine_gap):
     tip = overlap + overhang
     far = tip if spine_gap is None else tip + spine_gap + SPINE_T_MM
     edges = [0.0, overlap, tip] + ([] if spine_gap is None else [tip + spine_gap, far])
-    zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM)
+    zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
     return F.merge_close(np.concatenate([zs, edges]))
 
 
@@ -149,9 +176,8 @@ def charges(axes, finger, reed, grounded):
     free = ~fixed
     A = (-L[free][:, free]).tocsr()
     b = L[free][:, fixed] @ phi[fixed]
-    x, info = spla.cg(A, b, tol=CG_RTOL, atol=0.0, M=sp.diags(1.0 / A.diagonal()), maxiter=CG_MAXITER)
-    assert info == 0, f"cg did not converge ({info})"
-    phi[free] = x
+    M = F.amg_preconditioner(A) if PRECONDITIONER == "amg" else sp.diags(1.0 / A.diagonal())
+    phi[free] = F.cg_solve(A, b, M, CG_RTOL, CG_MAXITER)
     flux = L @ phi
     q_m = -flux[reed.ravel()].sum()
     q_f = flux[finger.ravel()].sum()
@@ -267,7 +293,12 @@ def main():
     ap.add_argument("--spine-gap", type=float, default=None)
     ap.add_argument("--g-s", type=float, default=None,
                     help="override the section's side clearance, mm (plan §5q part 1); the default output is unchanged")
-    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="points at once; the solves are bound by memory bandwidth, so more than 2 gains nothing")
+    ap.add_argument("--precond", choices=("jacobi", "amg"), default="jacobi",
+                    help="CG preconditioner: jacobi (every stored solve) or amg (needs pyamg; same system, same residual)")
+    ap.add_argument("--far-h-max", type=float, default=None,
+                    help="largest cell far from the conductors, mm (shipped: 0.5); a different discretisation")
     ap.add_argument("--out")
     ap.add_argument("--apply", nargs=3, metavar=("CORNER", "SHIPPED", "OUT"))
     a = ap.parse_args()
@@ -279,6 +310,11 @@ def main():
                   overhang=a.overhang, spine_gap=a.spine_gap)
     if a.g_s is not None:  # recorded only when given, so a default run's file is byte-identical
         config["g_s"] = a.g_s
+    if a.precond != "jacobi":
+        config["precond"] = a.precond
+    if a.far_h_max is not None:
+        config["far_h_max"] = a.far_h_max
+    configure(a.precond, a.far_h_max)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s)

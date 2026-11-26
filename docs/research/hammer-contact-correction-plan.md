@@ -859,6 +859,33 @@ point and the mode shape set the swing and the contact.
    admitted range sound wrong, the range is re-examined instead of re-picked.
 6. **"No input moves to pass a check" does not shield a pick.** A pick that several registered
    checks point at is reviewed as a pick. Reviewing it is not tuning.
+7. **Compute is budgeted, and the field solves are run efficiently (2026-11-26, on the
+   maintainer's ask).** The pickup field solves had become the plan's main cost: 62.6 core-hours
+   for the 3D solves on disk from two nights. Measured causes and fixes:
+   - **The solves do not scale past two at once.** They are bound by memory bandwidth. One
+     -120 mm point at h 0.1 takes 44 s alone and 31, 30 and 32 s per point at two, four and
+     eight at once. Eight at once also slowed the 2D solves beside them about tenfold. **Rule:
+     at most two field solves at a time, and no other heavy job beside them.**
+   - **The 3D solve used the weakest preconditioner.** `pickup_field3d.py --precond amg`
+     (algebraic multigrid, an optional dependency) solves the same system to the same residual
+     in 35 iterations instead of 2334. Stored points are reproduced to 2e-13. Per point at
+     -120 mm: 6.6 s at h 0.1 (two at once), 32 s at h 0.05 (alone), where the stored runs took
+     255 and 636 s. The default path is unchanged and reproduces stored points bit for bit.
+   - **The far field was gridded far finer than it needs.** `--far-h-max 4` lets cells far
+     from the conductors grow to 4 mm instead of 0.5: 3.5 times fewer unknowns at -120 mm, and
+     1.9 s per point with the multigrid solve. It moves the 3D-to-2D ratio by 0.01 to 0.03 %,
+     so it is a different discretisation, proposed for sizing work only.
+   - **The 2D solve is cheap when it runs alone** (3 to 5 s per knot at h 0.0025).
+     `pickup_field2d.py --solver amg` agrees with the direct solve to 4e-11 and halves the
+     memory; the time gain is small.
+   - **Put to the methods reviewer, not yet in force:** (a) whether shipping tables may be
+     solved with the multigrid options, with stored points re-solved as a standing known
+     answer; (b) reduced settings for sizing studies that ship nothing: h 0.1 in 3D with the
+     4 mm far cap and no h 0.05 re-run, h 0.005 in 2D.
+   - **Not run:** the bass side-gap bracket's solves. In the two sections that were solved the
+     level followed the gap ratio within about 0.2 dB, which sizes the bracket's narrow end at
+     about 1.0 dB of the 1.2 dB step. That estimate stands in for a solve until the technician
+     answers.
 
 ## 10. Order and rough cost
 
