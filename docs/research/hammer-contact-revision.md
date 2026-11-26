@@ -9,7 +9,7 @@ block first. Nothing is released. Sound change: ships as a minor version.
 
 This file is the record: every study is registered here before it runs and its result is written
 below its registration. The latest are at the end of §6 step 6 (studies A2 to C3e, then step 3's
-amended rules and check T2) and in §5q (side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
+amended rules, check T2 and study A4a) and in §5q (side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
 
 ## 1. Goal
 
@@ -6255,3 +6255,96 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - The proposal's run stays in the record as a flawed proposal.
        - **Open:** the physics review's pair separation and bar, and its read of the nulls.
          T2b stays report-only until the rule is registered anew.
+   - **Study A4a, the tap's tilt (hammer-contact-correction-plan.md, A4; registered 2026-11-26,
+     before any run at a scored note; report-only; model only; no recording is read).** The
+     reference set's tap is unstated (§5s T), and the mode-2 rule compares a line near f2 with
+     H1. A tap after the power amplifier or after the speaker would tilt that comparison. This
+     sizes the tilt in the model, for the correction plan's bias budget.
+     - **Seen before this registration:**
+       - The output stage's code and constants. From them the answer's rough size is known by
+         hand: near zero in the bass and the middle, and about -5 dB at the top scored note,
+         from the speaker's 5.5 kHz low-pass alone. MIDI 88 may sit at the 5 dB bar, so the
+         rule for a note at the bar is fixed below, before any figure.
+       - A dry run of the tool on MIDI 55, which is not scored. Every line was found at every
+         tap, and the levels were printed: the amplifier's output peaks 73 dB under its rail at
+         the small swing and 39 dB under it at a 1.0 mm swing. No tilt was formed.
+     - **Statistic.** T(n) = G(f2) - G(f1), in dB. G is the gain from the preamp's output to a
+       tap; f1 is the note's fundamental and f2 its mode-2 frequency, both the engine's own
+       (`hammer_tables.rs`).
+       - Two taps: the power amplifier's output, and the full chain with the speaker at
+         character 1.
+       - The same is read at f2 + k·f1 for k = -3 to 3, the lines a cluster statistic sums.
+       - At the nineteen scored notes, at a 44.1 kHz host rate.
+     - **Measured** (`tools/tap_tilt.py`), through the amplifier and speaker code the engine
+       runs.
+       - The signal is study A3a's property-2 signal: mode 1 at a 0.02 mm swing (the pickup's
+         linear regime) and one more line at -40 dB re mode 1, both decaying at the
+         fundamental's rate. The line is placed at each f2 + k·f1 in turn. Air drag off, MLP
+         off, volume 1.0.
+       - The reader is the Sensor's decay-mode band level in the window that read this line at
+         every scored note in study A3a (skip 5 ms, 460 ms, ±40 Hz): the line re H1.
+       - A tap's tilt is the line re H1 at that tap minus the same at the preamp tap. The
+         reed, the pickup, the preamp and the reader cancel.
+       - Four taps: the preamp's output, the amplifier alone, the speaker alone, and both.
+     - **The C-9 pole is added in closed form.** The engine has a pole at the amplifier's
+       input (C-9 against the volume network: 33 kHz at full volume and the default trim,
+       higher at lower settings). `preamp-bench render` does not model it. The term is
+       computed from the engine's constants, as the engine codes the pole, at full volume,
+       where it is largest: -0.04 dB at 4.2 kHz and -0.24 dB at 10 kHz.
+       - **So the bench's single-note path is not the engine's chain above the preamp.** Every
+         stored full-chain figure from `render` lacks this pole. A fundamental moves by at most
+         0.04 dB, so no stored tone level changes at its printed digit. The bench is not
+         changed here.
+     - **The figure of record,** per note and tap: the measured tilt plus the C-9 term.
+     - **Level.** The amplifier model is not linear at small signal: its crossover lowers the
+       gain near zero. The size is bounded from the code.
+       - Amplifier: the loop gain is 275 outside the crossover and 27 inside it. So the gain
+         any line sees lies between 66.8 and 69.0 times at every level short of the rails, a
+         span of 0.3 dB. The shelf is in the feedback path and is linear.
+       - Speaker: its waveshaper lifts a small line over a carrier of peak A (re the rail) by
+         about 3.2·A² dB. That is under 0.2 dB up to A = 0.23, the level the engine's source
+         gives for a six-note ff chord at full volume.
+       - **Prediction: at any playing level the tilt is within 0.5 dB of the small-swing
+         figure.**
+       - *The test.* The f2 line is read again at swings of 0.05, 0.1, 0.2, 0.5 and 1.0 mm. A
+         reading counts where the line at the preamp tap stays within 3 dB of its small-swing
+         level re H1. Past that the pickup's fold is cancelling the line, and a cancelled line
+         takes intermodulation from its stronger neighbours. The largest change among the
+         counted readings is reported, with the amplifier output level they reach.
+       - If a counted reading moves by more than 0.5 dB, the prediction has failed. That is
+         reported, and the labels are read with the larger figure.
+     - **Labels.** The bar is the correction plan's 5 dB. It is read on a range and not on a
+       point.
+       - A note's range: the full chain's measured tilt, with the C-9 term anywhere between
+         nothing and its full-volume size (the set's volume setting is unknown), widened by the
+         level bound each way.
+       - *Tap-conditional:* the whole range lies beyond 5 dB. *At the bar:* the range
+         straddles 5 dB. Otherwise the note carries no label.
+       - A second label per note, for a cluster statistic. If all seven lines carry the same
+         label, that label. Otherwise "depends on the weights": a power sum's tilt lies between
+         its lines' tilts, and the weights belong to a statistic not yet registered.
+     - **Known answers, in order. The run stops at the first failure and prints no tilt.**
+       1. The closed form (the amplifier's shelf, the speaker's filters, the C-9 pole; its
+          constants are read from the engine's source at run time) reproduces what the source
+          states: the amplifier's in-band gain of 69, the shelf at -3 dB at its knee and
+          -1.3 dB at 55 Hz, each speaker filter at its corner, and the C-9 corner near 35 kHz
+          at mid trim. Passed before this registration; it needs no render.
+       2. The same tap rendered twice reads a tilt of exactly zero.
+       3. At the preamp tap the prescribed line reads -40 dB plus the pickup's and preamp's
+          tilt (`hammer_contact.preamp_tilt_db`) within 1 dB, at every note and line. This is
+          study A3a's property 2 at this study's settings.
+       4. Each element alone equals its closed form: the amplifier within 0.3 dB (the
+          crossover's whole span, since the small swing sits inside the crossover), the
+          speaker within 0.2 dB. The two together equal the sum of the two within 0.1 dB.
+     - **Reported:** per note, f1, f2, the tilt at the amplifier's output and at the full
+       chain, the range, both labels and the seven lines' tilts; the level test's table.
+     - **Read.** The labels, and the size of the bias budget's tap row. No statistic, bar or
+       instrument changes. The preamp tap stays the scored one: the vendor's wording points at
+       a line tap.
+     - **Limits, stated before the run.**
+       - It sizes the modelled chain only. The model's speaker is two filters. Its 5.5 kHz
+         corner is marked unverified in the source, and its bass corner is subsonic by design:
+         the cabinet's own roll-off, a microphone and a room are left to a downstream host. A
+         real speaker tap would tilt by more than this figure at both ends of the keyboard.
+       - One host rate. The pot's taper and the trim's setting enter through the C-9 term
+         alone.

@@ -32,7 +32,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
-| A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt, model only and report-only, is not registered or run. |
+| A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is registered (the plan's study A4a) and not yet run. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
 | C1 repeated on the new posterior | A7. |
@@ -456,6 +456,15 @@ review).**
   from the preamp tap to the full chain with the speaker. The vendor's wording ("sampled thru its
   vintage printed circuit") points at a line tap, so the preamp tap stays the scored one. A note
   whose full-chain tilt exceeds 5 dB is reported as tap-conditional.
+  - **Registered 2026-11-26, before any run at a scored note** (the plan's §6 step 6, study A4a;
+    `tools/tap_tilt.py`).
+    - The tilt is measured through the amplifier and speaker code on a small two-line signal, and
+      checked element by element against a closed form read from the engine's constants.
+    - It is read at f2 and at the six neighbouring lines f2 + k·f1 that a cluster statistic sums.
+    - The 5 dB bar is read on a range (any volume setting, a 0.5 dB level bound), so a note can be
+      tap-conditional, at the bar, or neither.
+    - It sizes the modelled chain only: the model's speaker is two filters, and a real cabinet,
+      microphone and room are not in it.
 
 **A5. Calibration rebuilt** (`tools/hammer_contact.py calibrate`, 90 strikes per note).
 - On the current pickup law (total charge, 3D end correction), at the two verdict corners (planes
