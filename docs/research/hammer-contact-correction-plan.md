@@ -539,6 +539,12 @@ review).**
   scored apart. Reporting the mismatch is not enough (physics review).
 - **Scored as registered:** criterion 2 at C2; criteria 3 and 6 at C2 and C3; criterion 1's
   fundamental rate at D2; criterion 7's ratios at D2; and the bass velocity span.
+- **Added 2026-11-25, after the maintainer's note that the swing "makes most things sound like an
+  ff strike"** (plan §6 step 6, study A2b): per instrument, at A1, C2, C3 and C4, the velocity at
+  which the fundamental peaks, its level at velocity 127 re that peak, and the velocity at which a
+  harmonic first exceeds it. On the shipped instrument these are 32 / 32 / 48 / 80, 16-17 dB down
+  in the bass, and 48 / 48 / 80 / 112. C1 then says how they move with the swing the posterior
+  admits. The note is a symptom, not a target.
 - **Known answer.** Candidate 3 through this path reproduces the engine's registered scores:
   criterion 2's fall at C2 within 0.05 dB, criterion 6 within 0.2 dB. If not, each instrument is
   built as an engine bench instead, as the blind gate's candidate 1 was.

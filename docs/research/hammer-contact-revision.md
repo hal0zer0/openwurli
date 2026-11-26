@@ -4848,3 +4848,32 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        thresholds and no parameter moves), beside this instrument's same-window trend. It waits on
        the set's paths from the source holder. The set is one hot unit, and its zones are vendor
        labels, not hammer speeds.
+     - **Result (2026-11-25; local-docs/pickup-rev/ladder/fold_onset.json).**
+
+       | Note | H1 peaks at velocity | H1 at 127 re its peak | A harmonic first exceeds H1 at | H2-H1 at 64 / 127 | H3-H1 at 64 / 127 |
+       |---|---|---|---|---|---|
+       | A1 | 32 | -17.1 dB | 48 | +4.5 / +19.4 | +6.5 / +11.6 |
+       | C2 | 32 | -16.1 dB | 48 | +3.0 / +18.6 | +5.6 / +11.4 |
+       | C3 | 48 | -11.8 dB | 80 | -11.9 / +14.0 | -2.0 / +10.0 |
+       | C4 | 80 | -4.2 dB | 112 | -15.3 / +4.2 | -20.4 / +4.5 |
+       | C5 | 127 | 0 | never | -22.7 / -17.4 | -48.4 / -9.0 |
+       | C6 | 127 | 0 | never | -31.3 / -16.5 | -77.0 / -34.4 |
+
+       - **In the bass the fundamental stops growing at velocity 32 (0.46 m/s) and is 16-17 dB
+         under that peak at 127.** From velocity 48 a harmonic exceeds it, and at 127 H2 and H4
+         stand 19-20 dB over it at A1: the reed crosses the band twice per cycle, nearly evenly
+         spaced, so the output is close to frequency-doubled.
+       - The fold starts later up the keyboard: at velocity 48 at C3 and 80 at C4. C5 and C6 never
+         fold.
+       - This is the measured form of the maintainer's note for this instrument: below C5 the
+         "ff" spectrum arrives at moderate velocities, and playing harder then adds harmonics
+         while taking the fundamental away.
+       - **Not shown: that a real 200A differs.** The two things the record holds do not decide it:
+         - the one bass comparison with a real unit (criterion 7 at D2 and F#2, at about velocity
+           80) has the unit as harmonic-dominated as the model there (H2/H1 +9.3 against +6.5 dB
+           at D2), with the recording chain's own H2 and its unknown strike strength as caveats;
+         - the one measured bass swing (4-5 mm at a firm press) is itself two to three times the
+           band's depth, so a real bass reed folds too. How early in the velocity range is the
+           open quantity.
+       - So the evidence that would decide it is on the strike-strength axis: the technician's
+         light and firm DI takes, and the reference set's within-note trend by mapped zone.
