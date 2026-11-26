@@ -4819,3 +4819,32 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
            contact time steps down from about 0.8 to 0.5 T1 at the fastest speeds.
        - Whether the corrected mode-2 rule admits felt this hard is what the correction plan's A6
          and A7 test. Nothing here chooses a felt.
+   - **Maintainer's note (2026-11-25, on the observation above that C4's fundamental peaks near
+     1 m/s):** "yes swing too large is consistent, it makes most things sound like an ff strike".
+     - The words are the maintainer's. It is a symptom, recorded like the "beow" note; it is not a
+       target, and no input moves to answer it.
+     - What the record already holds on the same side: the bass's 14 dB velocity span (step 5,
+       check 5), criterion 6's swell and criterion 2 at C2, C4 at ff with H2 and H3 6-7 dB over H1
+       (§5o), and C4's fundamental falling above 1 m/s (study A2).
+   - **Study A2b, where each note's fundamental stops growing (registered 2026-11-25, before any
+     run; report-only).**
+     - **Question.** At which MIDI velocity, through the registered map, does each note's
+       fundamental stop growing, and at which does a harmonic first exceed it? It turns the note
+       above into a measurement on the shipped instrument.
+     - **Runs** (`tools/fold_onset.py`). The engine's own voice at the preamp tap (volume 0.80,
+       speaker 0, no power amp, MLP off: the level anchor's tap). Notes MIDI 33, 36, 48, 60, 72 and
+       84, at MIDI velocities 16, 32, 48, 64, 80, 96, 112 and 127.
+     - **Statistic.** The Sensor's partial tracks H1 to H4 (20 ms segments), power mean over
+       20-250 ms after the onset: study A2's tone-level reader, extended to four partials.
+     - **Reported per note:** H1 against velocity, and H2, H3 and H4 re H1; the lowest velocity at
+       which H1 is within 0.5 dB of its own maximum (it "has peaked"); H1 at velocity 127 re that
+       maximum; and the lowest velocity at which any of H2 to H4 exceeds H1.
+     - **Known answer, passed before this registration was committed:** a steady two-tone with H2
+       at -10 dB reads -10.0 dB. H1's reader is study A2's, checked there on decaying sines.
+     - **Read.** Descriptive. It says where the fold begins in this instrument. It does not say
+       where a real 200A's begins.
+     - **What would say that** (not run): the reference set's within-note spectral shape against
+       its mapped velocity zones, the report-only use its standing terms allow (a picture, with no
+       thresholds and no parameter moves), beside this instrument's same-window trend. It waits on
+       the set's paths from the source holder. The set is one hot unit, and its zones are vendor
+       labels, not hammer speeds.
