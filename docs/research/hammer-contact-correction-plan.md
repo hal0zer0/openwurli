@@ -674,7 +674,12 @@ review).**
       8 of 13 as registered and 3 of 6 over the straight references; the -120 build 7 of 13
       and 2 of 6.
     - The four model-wide misses become two decay misses (MIDI 70 and 82) and two bent
-      references (58 and 62). The loss study is scored only on straight references.
+      references (58 and 62).
+    - **The loss study's note set (the methods reviewer's correction, same day):** a reference
+      must be straight and must also fall over the span. MIDI 38 and 42 are straight but
+      rising, which is the fold unwinding and not a loss. That leaves MIDI 70, 74, 82 and 86 on
+      this set: 2 of 4 on the shipped build. Criterion 1 at 38 and 42 keeps its two existing
+      uses (the swing, the plane) so long as neither is cited as decay evidence.
     - **To register before the runs they touch:** on any new reference set criterion 1 grades
       only notes whose reference passes the bend condition; a statistic defined on a bent fall
       is graded only on a set with known strike strength; where criterion 1's count gates or

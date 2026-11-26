@@ -5824,6 +5824,19 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
 
        - Both uses the ruling named rest on straight references: criterion 1 at MIDI 38, which
          study C1 reads against the swing, and its flip at MIDI 42 on the -120 plane.
+       - **A correction by the methods reviewer after this read (2026-11-26).** The bend
+         condition is necessary for a decay or loss use, not sufficient. MIDI 38 and 42 are
+         straight but rising (+1.03 and +2.36 dB/s over the whole span). A rising fundamental
+         is the fold unwinding, not a loss, and study L already found that no bass layer
+         reaches the linear regime.
+         - For a decay or loss use the reference must also fall over the span. On this set
+           that leaves MIDI 70, 74, 82 and 86: 2 of 4 on the shipped build, and 2 of 4 on the
+           -120 build.
+         - The loss study's note set is those four. Where the fundamental tracks the reed is
+           the physics review's to say.
+         - The two existing uses stand so long as neither is cited as decay evidence: study C1
+           reads criterion 1 at MIDI 38 as tracking that note's swing, and the flip at
+           MIDI 42 on the -120 plane is a transduction effect.
        - In the recording the fundamental rises over the first 0.6 s at every note from MIDI 38
          to 54 and at 66. In the model at MIDI velocity 80 it rises over the whole span only
          up to MIDI 50. What that difference is belongs to the physics review (study C3e).
