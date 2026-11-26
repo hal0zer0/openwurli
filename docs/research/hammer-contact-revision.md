@@ -9,7 +9,7 @@ block first. Nothing is released. Sound change: ships as a minor version.
 
 This file is the record: every study is registered here before it runs and its result is written
 below its registration. The latest are at the end of §6 step 6 (studies A2 to C3e, then step 3's
-amended rules) and in §5q (side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
+amended rules and check T2) and in §5q (side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
 
 ## 1. Goal
 
@@ -6031,3 +6031,102 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        criterion 2 does not block, covers the choice of a candidate. If it does, the methods
        ruling's wording goes in the record (study C1). The branch rule is re-read when C1
        repeats on stage 8's posterior.
+   - **Check T2, the soft treble as a falsifier (hammer-contact-correction-plan.md, B1 and B2;
+     registered 2026-11-26, before the model-side run; no recording is in hand and none is
+     read).** At soft strikes the shipped instrument's top notes fall far under its middle: at
+     MIDI 64 the keys 88 to 96 sit more than 20 dB under C4 (§5r), and study A2 sized it by
+     hammer speed. Check T (§5s) could not be scored. T2 is a gross test of the same thing
+     that needs no careful tap.
+     - **Seen before this registration:** the model side only. Study A2's table (the shipped
+       instrument's tone level re C4 at eight hammer speeds, MIDI 72 to 96), §5r's spans and
+       step 3's top-octave balance. No recording of a soft top note has been measured by this
+       work under any statistic.
+     - **Statistic, both sides: the tone level.** Study A2's reader, unchanged: the Sensor's H1
+       partial track (20 ms segments), power mean over 20 to 250 ms after the onset. The push
+       pulse of a long contact is not in it.
+     - **Model side** (`tools/soft_treble_check.py`). The engine's own voice with the contact
+       played, struck by MIDI velocity through the registered map (§5r), MLP off.
+       - Notes: C4, and the top notes C6, F#6, G6 and C7 (MIDI 84, 90, 91 and 96). C5 and F#5
+         are read for step 3's table and are not scored.
+       - Every MIDI velocity from 1 to 127, so no scan below is interpolated.
+       - Scored at the preamp output (volume 0.80, speaker 0, no power amp): the level
+         anchor's tap, and the tap asked of the technician. The full chain at the bench's
+         defaults is read at MIDI 1, 32, 64, 100 and 127 and reported beside it.
+       - M(n, V) is top note n's tone level minus C4's, both at MIDI velocity V.
+       - A velocity at which either level cannot be read is left out of a scan and counted.
+     - **T2's clause** (the correction plan's B1 with the physics review's addition; its sizes
+       were set on 2026-11-25, as judgements).
+       - Recording side: R(n), the top note's tone level minus C4's, both at the player's
+         soft touch, in one session at one gain. Each level is the median over that note's
+         soft strikes.
+       - **An instrument fails at note n if M(n, V) lies more than 20 dB below R(n) at every
+         MIDI velocity from 32 to 100.** The recording's touch is unknown, so the model fails
+         only if no velocity in that range comes within 20 dB.
+       - It fails T2 if it fails at any scored top note, as F4 reads its notes. Each note's
+         result is reported.
+       - What the 20 dB holds: an uneven touch between the two notes (about 6 dB); a
+         recording device's tilt between 262 Hz and 2 kHz (about 10 dB); and the window,
+         since C7's fundamental falls about 56 dB/s on the engine's law and its power mean
+         moves by -3.9 or +2.7 dB if the unit's rate is twice or half that. The bar is the
+         same for every recording; a DI at a stated tap does not tighten it.
+       - MIDI 32 to 100 is 0.46 to 1.72 m/s: a judgement of what a player's soft touch can
+         be.
+     - **T2b, a double difference from the same takes.** The statistic is the physics
+       review's. **Its pair rule and its bar are this registration's proposal. They are not
+       confirmed, and T2b is report-only until they are.**
+       - D(n) is [the top note, soft minus firm] minus [C4, soft minus firm], in tone level:
+         how much more the top note loses than C4 does from a firm touch to a soft one. A
+         recording device's tilt and position cancel in it. So does the window, to first
+         order: each note's rate is the same at both touches.
+       - Model: D(n; Vs, Vf) over velocity pairs. Vs runs over T2's soft range, 32 to 100, and
+         Vf up to 127.
+       - *Proposed pair rule:* the hammer is at least twice as fast at Vf as at Vs, which is
+         36 MIDI steps on the map. A judgement: a player asked for a light and a firm strike
+         differs by at least that, and the map spans 11.6 times.
+       - *Proposed clause:* an instrument fails at note n if D(n; Vs, Vf) lies more than
+         12 dB below the recording's D(n) at every such pair. The 12 dB is the 6 dB uneven
+         touch, once at each of the two touches.
+       - Both go to the physics review and the methods reviewer. They are fixed before any
+         recording is read under T2b. The run stores every level, so an amended rule needs
+         no new run, and ratios of 1.5 and 3 are printed beside 2.
+     - **What can score it.**
+       1. The technician's DI recording, already asked for: C6, F#6 and C7, light and firm.
+          As asked it has C4 at the firm touch only. **T2 and T2b need C4 at the light touch
+          too** (three strikes). That addition goes to the technician through the
+          maintainer; without it neither is scorable from that recording.
+       2. A minimal take any owner can make: C4, C5, C6 and C7, each three times softly and
+          three times firmly, unprocessed, on any device, with the device and its position
+          stated.
+       3. The second reference set (single strikes at one touch) and the restoration videos:
+          report-only, with the correction plan's caveats, and never scored.
+       - The layered reference set cannot serve: it is peak-normalised per file.
+       - When a recording is in hand, and before it is read: its onset rule is checked on a
+         synthetic file in that recording's format, and which strikes are soft and which firm
+         is taken from the player's own labels.
+     - **Known answers for the tool, passed before this registration was committed.**
+       1. The reader is study A2's, and that study's known answers are re-run: a decaying
+          sine reads 0.00 and 0.10 dB from its analytic level at C4 (4.5 dB/s) and C7
+          (56 dB/s), against 1 dB.
+       2. The path. At MIDI velocity 1 and 127 a render by velocity reads the same tone level
+          as a render by hammer speed at the map's ends (0.25 and 2.9 m/s, study A2's path),
+          at all seven notes and both taps: no difference at the printed digit, against
+          0.01 dB. On the full chain those are study A2's stored scale-1.0 figures, and all
+          twelve are reproduced the same way.
+       3. The scans. On a synthetic level table (C4 at 20 dB per decade of hammer speed; a
+          top note at 60 dB per decade, 10 dB under C4 at 1 m/s) T2's scan returns the
+          analytic maximum at MIDI 100, and T2b's the analytic value at the smallest
+          admitted separation, both within 1e-9 dB.
+     - **Reported for the shipped instrument (the correction plan's B2), for the record:**
+       - M(n, V) at MIDI 32, 48, 64, 80, 100 and 127, per note;
+       - per scored top note, the largest M over MIDI 32 to 100 and the velocity it falls at.
+         The instrument fails T2 at that note against any recording whose R(n) lies more
+         than 20 dB above it;
+       - the same for T2b under the proposed rule;
+       - each note's own span, MIDI 127 minus MIDI 32 and minus MIDI 1;
+       - the full chain's M minus the preamp tap's, at the five velocities.
+     - **Read.** None: nothing is scored without a recording. No expectation is registered,
+       since most of the model's side has been seen. T2 is a falsifier and never a target: no
+       input moves to pass it. If a later instrument fails it, the correction plan's B3
+       lists what is then examined, each on its own evidence.
+     - Step 3's table (rule 8) takes its soft-treble rows from this tool: M at MIDI 32, 64,
+       100 and 127 for C5 to C7, and each note's span.
