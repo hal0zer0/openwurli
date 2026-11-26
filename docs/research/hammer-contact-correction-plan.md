@@ -664,6 +664,21 @@ review).**
       tolerance (at MIDI 66 it rises at 2.4 dB/s, then falls at 15.2). Three of the five are
       passing notes. **Put to the methods reviewer:** what criterion 1's verdicts are worth at
       MIDI 54, 58, 62, 66 and 78, where one straight line is fitted through a bent fall.
+  - **The methods ruling on C3d (2026-11-26), recorded in full with the study.**
+    - Criterion 1's registered verdicts stay in the record. At a note whose reference is bent
+      (its early and late rates differ by more than criterion 1's own tolerance, two-sided) the
+      verdict is not evidence about the decay rate, in either direction.
+    - Nothing is re-graded on this set. The count is reported two ways from now on.
+    - With the bass notes read (the ruling's condition): six references are straight (MIDI 38,
+      42, 70, 74, 82, 86) and seven are bent (46 to 66, and 78). The shipped build passes
+      8 of 13 as registered and 3 of 6 over the straight references; the -120 build 7 of 13
+      and 2 of 6.
+    - The four model-wide misses become two decay misses (MIDI 70 and 82) and two bent
+      references (58 and 62). The loss study is scored only on straight references.
+    - **To register before the runs they touch:** on any new reference set criterion 1 grades
+      only notes whose reference passes the bend condition; a statistic defined on a bent fall
+      is graded only on a set with known strike strength; where criterion 1's count gates or
+      ranks candidates (step 3), the bent notes leave that use.
   - **The physics review on C3d (2026-11-26): it changes the bar study's target, twice.**
     - Score each note's decay shape, and split the bends by where they arise. The bar can
       explain only a bend of the reed's own motion (two coupled modes beating, fast then

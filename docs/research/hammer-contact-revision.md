@@ -5801,6 +5801,32 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          a straight reference before they count as decay evidence. Known answer: the fit
          equals the stored recorded rate at the four notes. The second count is made only
          after this read.
+       - **The extension's result (2026-11-26; local-docs/pickup-rev/c3d/run_bass.log).** The
+         known answer passes at the four notes, and the tool's change reproduces the first
+         read exactly.
+
+         | MIDI | Criterion 1 | Fitted rate | Early rate | Late rate | Reference |
+         |---|---|---|---|---|---|
+         | 38 | miss | +1.03 | +1.08 | +0.98 | straight |
+         | 42 | pass | +2.36 | +3.12 | +1.68 | straight (1.44 against 1.50) |
+         | 46 | pass | +1.49 | +3.39 | -0.02 | bent |
+         | 50 | pass | +0.58 | +3.70 | -1.80 | bent |
+
+       - **Over all thirteen notes:** six references are straight (MIDI 38, 42, 70, 74, 82 and
+         86) and seven are bent (46, 50, 54, 58, 62, 66 and 78). Two of the six only just
+         pass the condition: 42 (1.44 against 1.50) and 86 (7.63 against 8.08).
+       - **Criterion 1's count, both ways, as the ruling requires:**
+
+         | Build | As registered | Over the straight references (post hoc) |
+         |---|---|---|
+         | Shipped (-12 mm plane) | 8 of 13 | 3 of 6: passes at 42, 74 and 86; misses at 38, 70 and 82 |
+         | -120 mm plane | 7 of 13 | 2 of 6: 42 misses there as well |
+
+       - Both uses the ruling named rest on straight references: criterion 1 at MIDI 38, which
+         study C1 reads against the swing, and its flip at MIDI 42 on the -120 plane.
+       - In the recording the fundamental rises over the first 0.6 s at every note from MIDI 38
+         to 54 and at 66. In the model at MIDI velocity 80 it rises over the whole span only
+         up to MIDI 50. What that difference is belongs to the physics review (study C3e).
    - **Study C3e, what bends a fundamental's fall: the motion or the fold (hammer-contact-correction-plan.md,
      C3; registered 2026-11-26, before any run; model only; report-only).** The physics review,
      having seen C3d, splits the bends by where they arise.
