@@ -4774,3 +4774,48 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - The 6 dB and the three quarters are judgements made now.
      - **Read.** Descriptive beyond that. Reported beside it: which of MIDI 72-96 sit more than
        20 dB under C4 in tone level at 0.5 m/s, per rung.
+     - **Result (2026-11-25; local-docs/pickup-rev/ladder/felt_ladder.json).** Tone level re C4 at
+       the same speed and rung, dB, at 0.25 / 0.5 / 1.0 m/s:
+
+       | MIDI | scale 1.0 | scale 0.7 | scale 0.5 |
+       |---|---|---|---|
+       | 72 | -32.7 / -12.7 / -3.7 | -12.1 / -4.5 / +0.1 | -4.8 / -1.0 / +1.6 |
+       | 78 | -12.6 / -6.0 / -1.8 | -5.9 / -2.9 / -0.0 | -3.2 / -1.4 / +0.6 |
+       | 84 | -36.5 / -18.8 / -7.7 | -18.0 / -8.6 / -3.1 | -8.9 / -4.5 / -1.1 |
+       | 90 | -53.6 / -44.3 / -26.9 | -42.5 / -26.7 / -12.9 | -26.9 / -14.4 / -8.2 |
+       | 96 | -58.7 / -77.5 / -53.7 | -62.8 / -50.6 / -44.9 | -50.5 / -45.6 / -21.2 |
+
+       - **The registered expectation FAILS: 28 of the 40 pairs agree within 6 dB (70 %), against
+         the bar of three quarters.**
+         - Post hoc: all 24 pairs whose scale-1.0 reference is at or under 1.4 m/s agree, within
+           3.4 dB. Of the 16 with the reference at 2.0 or 2.9 m/s, 4 do; there the harder rung
+           reads 5-14 dB lower.
+         - The cause is in the statistic. C4's own fundamental at scale 1.0 falls from -55.6 dBFS
+           at 1.0 m/s to -58.7 at 2.9 m/s as its swing grows from 0.70 to 2.23 mm and folds
+           through the band. "Re C4 at the same speed" therefore lifts every note at the loud end.
+         - So the failure is the statistic's reference. It is not evidence about the felt's loss
+           time, the registered suspect, and that inference is not drawn. It stays recorded as a
+           failure, and the statistic is not re-scored.
+       - **What the ladder shows (descriptive).** Scale 0.5 halves the contact time. It is z* 0.28
+         mm in the treble grade and 0.56 mm in the middle, against the shipped 0.71 and 1.44 (the
+         grade priors' medians were 0.22 and 0.71).
+         - C5 to C6 come within 9 dB of C4 at every speed, from 33-37 dB under at the 0.25 m/s
+           floor.
+         - F#6 comes within 14 dB at 0.5 m/s (from 44) and 27 dB at the floor (from 54).
+         - C7 stays collapsed below about 1 m/s (-45.6 dB at 0.5 m/s). At ff it moves from -15.3
+           to -1.9 dB.
+         - More than 20 dB under C4 at 0.5 m/s: MIDI 90 and 96 at scale 1.0 and 0.7; MIDI 96 alone
+           at 0.5.
+         - Each note's own span from 0.25 to 2.9 m/s, scale 1.0 against 0.5: C5 55.0 / 20.9 dB,
+           F#5 37.6 / 22.7, C6 59.7 / 27.7, F#6 69.2 / 40.7, C7 56.5 / 55.9.
+       - **Observations, not registered.**
+         - C5 collapses more than F#5 at scale 1.0. C5 is the top of the middle grade (contact
+           1.06 T1 at ff) and F#5 sits in the treble grade (0.87 T1): the note at the top of a
+           grade suffers most under one felt per grade.
+         - C4's fundamental is not monotonic in strike speed on the shipped instrument: it peaks
+           near 1 m/s and is 3 dB lower at ff. This is the middle register's face of the swing
+           question (the correction plan's §1 A fold and its finding C).
+         - At scale 0.5 one strike recontacts (MIDI 72 at 2.0 m/s), and at MIDI 72 and 78 the
+           contact time steps down from about 0.8 to 0.5 T1 at the fastest speeds.
+       - Whether the corrected mode-2 rule admits felt this hard is what the correction plan's A6
+         and A7 test. Nothing here chooses a felt.

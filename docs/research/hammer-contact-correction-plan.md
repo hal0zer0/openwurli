@@ -274,6 +274,11 @@ review).**
   rows and check 5's spans) to the printed digit.
 - **Read.** Descriptive. A sensitivity of one instrument, not a candidate. Nothing ships from it,
   and the maintainer may hear it as information.
+- **Run 2026-11-25** (registered and reported in the plan's §6 step 6, study A2; the soft-treble
+  part only, the mode-2 part waits for A3's cluster reader). Halving the contact time brings C5 to
+  C6 within 9 dB of C4 at every speed and leaves C7 collapsed below about 1 m/s. The registered
+  contact-time-equivalence expectation failed (70 % against 75 %), on a statistic whose C4
+  reference folds at the loud end.
 
 **A3. The corrected statistic (registered before any instrument is scored under it).**
 - **Required properties, each a known answer:**
