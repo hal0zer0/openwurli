@@ -14,6 +14,10 @@ by a plain spectrum, never by the at-strike reading this truth is to test:
 The thirteen validation notes are not rendered by default: their truth is made only after the reading under test is
 built, and the run then records that build (`--validation --reading-build HASH`).
 
+The reserve (`--reserve --reading-build HASH`) is the same nineteen notes struck at RESERVE_SPEED_MS, left unrendered.
+If the reading is changed after the thirteen are run, the thirteen become development notes and the reserve validates
+the changed reading. One reserve buys one change.
+
 Known answers (`--selftest`, also run before any note): a synthetic file of H1, seven members at prescribed levels
 and a louder mirror 9.9 Hz from one of them reads every member and both sums within SELFTEST_DB; and C4's sum
 reproduces the figure recorded in the plan within C4_PIN_DB.
@@ -21,6 +25,7 @@ reproduces the figure recorded in the plan within C4_PIN_DB.
 Usage:
     python3 -I tools/mode2_still_truth.py OUT.json [--bench BENCH] [--notes 60 ...]
     python3 -I tools/mode2_still_truth.py OUT.json --validation --reading-build HASH
+    python3 -I tools/mode2_still_truth.py OUT.json --reserve --reading-build HASH
     python3 -I tools/mode2_still_truth.py --selftest
 """
 
@@ -41,6 +46,7 @@ from pickup_rev_metrics import read_wav  # noqa: E402
 
 DEVELOPMENT = (47, 50, 59, 60, 72, 84)                              # seen while the reading was developed
 VALIDATION = (48, 65, 67, 69, 71, 74, 76, 77, 79, 81, 83, 86, 88)   # property 8's claim rests on these
+RESERVE_SPEED_MS = 1.4            # the reserve's strike: v_ref's registered lower edge (a different fold depth)
 K_SETS = {"k3": 3, "k2": 2}       # the registered member set and its registered alternative
 RENDER_S, START_S, SPAN_S = 5.0, 0.5, 4.0
 BH4 = (0.35875, 0.48829, 0.14128, 0.01168)   # the 4-term Blackman-Harris window (Harris 1978)
@@ -115,11 +121,13 @@ def selftest():
     return ok
 
 
-def render_truth(bench, instrument, midi, tmp):
+def render_truth(bench, instrument, midi, tmp, speed_ms=None):
+    """The held-still truth of one note, struck at speed_ms (default: the instrument's v_ff)."""
     d = json.load(open(instrument))
     integ, felt, e = d["integrator"], d["felt"], d["notes"][str(midi)]
     nd = note_data(midi, e, integ["modes"], integ["crown_points"], felt["crown_mm"])
-    r = strike(nd, d["grades"], e, d["velocity_map"]["v_ff_ms"], felt["tau_d_s"], integ, felt["crown_mm"])
+    speed = d["velocity_map"]["v_ff_ms"] if speed_ms is None else speed_ms
+    r = strike(nd, d["grades"], e, speed, felt["tau_d_s"], integ, felt["crown_mm"])
     txt, ratio2 = spec_text(nd, r, midi, LAWS[SHIPPED_LAW], e)
 
     def edit(text, key, fn):
@@ -136,7 +144,7 @@ def render_truth(bench, instrument, midi, tmp):
                         "--modal-spec", spec, "--output", wav], check=True, capture_output=True)
         sig[tag] = read_wav(wav)
     out = truth(sig["with"], sig["without"], float(nd["om"][0]) / (2 * np.pi), ratio2)
-    out.update(midi=midi, ratio2=ratio2, swing_mm=float(txt.rsplit("swing_mm ", 1)[1]))
+    out.update(midi=midi, ratio2=ratio2, swing_mm=float(txt.rsplit("swing_mm ", 1)[1]), speed_ms=speed)
     return out
 
 
@@ -147,6 +155,8 @@ def main():
     ap.add_argument("--instrument", default=DEFAULT_INSTRUMENT)
     ap.add_argument("--notes", type=int, nargs="+", help="default: the development notes")
     ap.add_argument("--validation", action="store_true", help="the thirteen validation notes (needs --reading-build)")
+    ap.add_argument("--reserve", action="store_true",
+                    help="the reserve: all nineteen notes at the reserve's strike speed (needs --reading-build)")
     ap.add_argument("--reading-build", help="the commit of the at-strike reading under test, recorded with the truth")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
@@ -156,20 +166,24 @@ def main():
         return
     if not a.out:
         ap.error("OUT.json is needed for a run")
-    if a.validation and not a.reading_build:
-        ap.error("--validation needs --reading-build: the truth of those notes is made after the reading is built")
-    notes = list(VALIDATION if a.validation else (a.notes or DEVELOPMENT))
+    if (a.validation or a.reserve) and not a.reading_build:
+        ap.error("--validation and --reserve need --reading-build: that truth is made after the reading is built")
+    if a.validation and a.reserve:
+        ap.error("--validation and --reserve are separate runs")
+    notes = (sorted(DEVELOPMENT + VALIDATION) if a.reserve else
+             list(VALIDATION if a.validation else (a.notes or DEVELOPMENT)))
     held = sorted(set(notes) & set(VALIDATION))
-    if held and not a.validation:
+    if held and not (a.validation or a.reserve):
         ap.error(f"MIDI {held} are validation notes: use --validation --reading-build HASH")
+    speed = RESERVE_SPEED_MS if a.reserve else None
     rows, ok = [], True
     with tempfile.TemporaryDirectory() as tmp:
         for midi in notes:
-            r = render_truth(os.path.abspath(a.bench), a.instrument, midi, tmp)
+            r = render_truth(os.path.abspath(a.bench), a.instrument, midi, tmp, speed)
             rows.append(r)
             ok &= r["halves_ok"]
             pin = ""
-            if midi == 60:
+            if midi == 60 and not a.reserve:
                 good = abs(r["sums_db"]["k3"] - C4_SUM_DB) <= C4_PIN_DB
                 ok &= good
                 pin = f"  known answer (the plan's {C4_SUM_DB}) {'pass' if good else 'FAIL'}"
@@ -178,6 +192,7 @@ def main():
                   + f" | k=-3..3 {r['sums_db']['k3']:.3f}, k=-2..2 {r['sums_db']['k2']:.3f} dB re H1; halves apart "
                   f"{max(r['halves_apart_db'].values()):.3f} dB {'ok' if r['halves_ok'] else 'FAIL'}{pin}", flush=True)
     json.dump(dict(bench=os.path.abspath(a.bench), instrument=a.instrument, reading_build=a.reading_build,
+                   run="reserve" if a.reserve else ("validation" if a.validation else "development"),
                    window=dict(render_s=RENDER_S, start_s=START_S, span_s=SPAN_S, member_hz=MEMBER_HZ),
                    halves_db=HALVES_DB, notes=rows), open(a.out, "w"), indent=1)
     print(f"wrote {a.out}")

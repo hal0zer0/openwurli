@@ -586,8 +586,8 @@ review).**
         halves within 0.004 dB.
       - The thirteen validation notes' truth is not made until the reading is built. The tool
         refuses to render them without that build's commit, which it records.
-    - If the reading changes after the thirteen are run, they no longer validate it unseen,
-      and the methods reviewer is asked what then does.
+    - If the reading changes after the thirteen are run, they no longer validate it unseen.
+      The reserve of item 8 then does.
   - **Facts about the layered set that the reading must cope with** (passed to the Sensor's
     maintainers 2026-11-26 from the plan's own record; no file was opened for it).
     - **No file keeps anything before the strike.** The source holder's audit of all 465 files
@@ -610,6 +610,68 @@ review).**
       cluster's range, any hum series, and whether it is dithered are not known.
     - Fixed lines at 1296 and 1719 Hz, and the undamped top reeds' sympathetic lines near
       1665, 1764 and 1868 Hz.
+    - **The floor's shape: a read registered 2026-11-26, before any file is opened for it**
+      (`tools/reference_floor_shape.py`; asked by the Sensor's maintainers for their coverage
+      fixtures, which sweep the level and need the shape).
+      - *What is read.* Each file's spectrum over its last second (0.25 s Hann segments, half
+        overlapped, averaged), divided by that file's own floor level: the 10th percentile of
+        that spectrum over frequency, from 200 Hz to nine tenths of its Nyquist frequency.
+      - *What is reported.* At each frequency the 10th percentile across the files of one
+        sample rate, with the 25th percentile and the median beside it; the spread of the
+        files' own floor levels; and any narrow peak. A note's lines fall at a given frequency
+        in few files and drop out of a low percentile; a hum series or a bump common to the
+        files stays.
+      - A peak's height is read in the median's curve. The lowest percentile of a noisy floor
+        sits under its mean while a steady line does not, so a height read there is too large
+        (1.5 dB in the known answer).
+      - *What is not read.* No file's own spectrum is printed or stored, and no note's level.
+        The seal on the recording-side levels is untouched.
+      - *Known answer, passed before any file:* sixty synthetic notes, each a decaying
+        harmonic comb at its own gain, over a floor tilted 3 dB per octave with a 6 dB bump at
+        3 kHz and a hum line 15 dB up. The tilt and bump come back within 0.3 dB (bar 1 dB),
+        the hum line at its frequency and within 0.2 dB of its height, and no comb line.
+  - **8. The methods reviewer on items 6 and 7 (2026-11-26): they stand, with three points.**
+    - **The onset must be bounded before the recording is read.** As registered, the mode-2
+      rule could not fail on this set. A fail counts only if the corner kindest to the model
+      still fails, and that corner has the recording at the top of its bound with the one-sided
+      onset term added. With sample 0 an edit point that term has no bound, so it rescues every
+      note. Registered now: the recording is not read under the second candidate until a bound
+      on the time from the strike to sample 0 is registered with its basis. In order of
+      preference:
+      1. *A check on each file that can refuse a file cut into the note.* It asks whether the
+         first milliseconds look like a strike from rest: an envelope that rises over the
+         contact, against a first cycle already at the level the later envelope extrapolates
+         to. It reads the attack, which the fundamental dominates, and not the sealed levels.
+         - What a start from rest looks like on a real unit is asked of the physics review.
+         - It is designed and registered with model known answers (renders cut at known
+           times) before any file's attack is read.
+         - Its resolution becomes the bound for the files that pass. A file that fails is
+           unresolved.
+      2. *The threshold-trim figure* (0.07 ms at v_ff, 0.14 ms at 1.4 m/s), labelled as an
+         assumption about the vendor's editing, since it covers a threshold trim and nothing
+         else.
+      3. *If neither can be registered,* the record says plainly that the rule cannot fail on
+         this set, and no pass is reported.
+    - **The 9.40 Hz modulation, in the seal's terms.** Its depth and phase on a file are
+      measurements of the recording chain and not of the sealed statistic, so reading them is
+      outside the seal.
+      - The reviewer's computation: at the short windows the reading picks, a harmonic's
+        modulation lines leak into a member 44 to 88 Hz away, by up to 10 dB over the member
+        where the harmonic stands 70 dB above it. The renders carry no modulation, so
+        property 8 cannot see this. The Sensor's maintainers are asked to divide the
+        modulation out before the fit, to refuse where it is not common to the whole file,
+        and to put it in their fixtures.
+    - **A reserve, registered now and left unrendered.** The held-still strikes at the
+      nineteen notes at 1.4 m/s, v_ref's lower edge: unseen truth at another fold depth.
+      - If the reading changes after the thirteen are run, the thirteen become development
+        notes and the reserve validates the changed reading. If the change was prompted by the
+        thirteen's own errors, the record says so.
+      - One reserve buys one change. A second change needs a second reserve, registered before
+        the first is opened.
+      - Seen at that strength: nothing held still. Only the first samples of played strikes,
+        for the onset figure above.
+      - `tools/mode2_still_truth.py` refuses the reserve without the commit of the reading it
+        is to validate.
   - **Carried from the physics review, for the recording side.**
     - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
       first order. Three things break it: another mode inside a band, the contact, and
