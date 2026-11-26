@@ -201,8 +201,8 @@ instrument tests nothing about the identification.
      repeatability; the technician's repeated firm takes would size it). v_ref is never fitted to
      the set's spectra.
    - **Methods reviewer, on that upper edge:** two-sided answers the lenient-direction point, but
-     3.61 m/s is the shipped pick's own v_max, so it does not stand as stated (A4). The physics
-     review picks between each instrument's own v_max and a labelled judgement.
+     3.61 m/s is the shipped pick's own v_max, so it does not stand as stated. The physics review
+     then picked 3.3 m/s as a labelled judgement (A4), so the range is 1.4-3.3 m/s.
 3. **The far plane: neither option as framed.**
    - "The shipped plane stays" was incumbency. The plan records -12 mm as a numerical choice, and
      the only physical judgement on record (grounded metal is probably well away) leans to the
@@ -368,9 +368,11 @@ review).**
 - **v_ref,** per ruling 2: per note, around a shared log-mean with ±15 % scatter (a labelled
   guess). The lower edge is 1.4 m/s. The upper edge is open: 3.61 m/s is the shipped pick's own
   v_max, so it would set the nuisance from the instrument under review, and §5r calls v_max a
-  guarantee margin, not a player's speed. Either each instrument's own v_max is used (which couples
-  the nuisance to a sampled coordinate, stated), or an edge labelled a judgement with its reason.
-  The physics review picks.
+  guarantee margin, not a player's speed. **The physics review's pick: 3.3 m/s, a judgement.** A
+  vendor's top layer is a hard strike repeated across the keyboard, forte and not the action's
+  limit: the forte convention (2.9 m/s) plus one width of the ±15 % hard-strike scatter. It is tied
+  to no sampled instrument, and the technician's repeated firm takes would settle it if they carry
+  a hammer or key speed.
   The first precondition (which file is the key map's top-zone take at each scored note) is a
   listing, asked of the source holder.
 - **The tap** (report-only). For each scored note, the model's small-signal tilt between f2 and f1
@@ -636,8 +638,8 @@ Costs are estimates from the plan's own run times.
 
 1. **Now:** the in-flight -120 solve's report; the listing of ruling 2's first precondition (asked
    of the source holder); and the request to the Sensor's maintainers for the at-strike cluster
-   level. D1's solves are registered and queued behind the -120 solve: a long job, started on the
-   maintainer's go.
+   level. D1's solves are registered in the plan's §5q and run overnight on the maintainer's go
+   (2026-11-25), not before the -120 solve finishes or 01:00, whichever comes first.
 2. **Once the methods reviewer confirms the revised A3 and A6:** A2 and C1 (hours each, each
    registered first) and B2 on the shipped instrument (minutes); then A3 (hours, the survey re-run
    included), A5 on the law D1 leaves (hours) and A6 (under an hour).

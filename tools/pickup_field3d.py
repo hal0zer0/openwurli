@@ -162,9 +162,11 @@ def charges(axes, finger, reed, grounded):
 
 def solve_point(args):
     """One u: the 2D section per metre and the 3D cell per metre of finger, on the same x and y lines (pF/m)."""
-    section, u, h, plane, extruded, overlap, overhang, spine_gap = args
+    section, u, h, plane, extruded, overlap, overhang, spine_gap, g_s_override = args
     s = F.CHOSEN[section]
     W, t_r, t_p, g_s = s["W"], s["t_r"], s["t_p"], s["g_s"]
+    if g_s_override is not None:  # another side clearance for the section (plan §5q part 1)
+        g_s = g_s_override
     xe, tol, t0 = W / 2, 1e-9, time.time()
     xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane)
     # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
@@ -263,6 +265,8 @@ def main():
     ap.add_argument("--overlap", type=float, default=6.0)
     ap.add_argument("--overhang", type=float, default=2.0)
     ap.add_argument("--spine-gap", type=float, default=None)
+    ap.add_argument("--g-s", type=float, default=None,
+                    help="override the section's side clearance, mm (plan §5q part 1); the default output is unchanged")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out")
     ap.add_argument("--apply", nargs=3, metavar=("CORNER", "SHIPPED", "OUT"))
@@ -273,9 +277,11 @@ def main():
         ap.error("a solve needs SECTION, --u and --h")
     config = dict(section=a.section, h=a.h, far_below=a.far_below, extruded=a.extruded, overlap=a.overlap,
                   overhang=a.overhang, spine_gap=a.spine_gap)
+    if a.g_s is not None:  # recorded only when given, so a default run's file is byte-identical
+        config["g_s"] = a.g_s
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
-    todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap)
+    todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s)
             for u in dict.fromkeys(a.u) if u not in done]
     if done:
         print(f"resuming {partial}: {len(done)} points done, {len(todo)} to solve")

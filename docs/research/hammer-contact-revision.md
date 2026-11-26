@@ -2374,6 +2374,43 @@ stage 7 does not run.**
       heard, are themselves voiced away in a real instrument.
     - Neighbour-by-neighbour voicing would leave a smooth slope alone (a rule of thumb).
 
+**Part 1 re-registered on the current law (2026-11-25, before any new-gap solve; an overnight
+run on the maintainer's go).** The physics review of hammer-contact-correction-plan.md asks for
+it before the F1 calibration is rebuilt: both F1 grades read through the pickup's transduction,
+and the gaps set its field scale.
+- **Solves.** Reeds 43-64 at g_s 0.152 mm and reeds 21-42 at 0.203 mm, the technician's
+  feeler-gauge values. Whole sections from the fingers' total charge, at the shipped settings
+  (h 0.0025, knots every 0.025 mm over ±3 mm, neighbours mirrored), at planes -12 and -120 mm.
+  The bass sections keep the 140B comb's gaps, labelled: no 200A figure covers them.
+- **Known answers, before any score.**
+  1. *The override path.* With the SHIPPED gap passed as an override, the 2D solver reproduces the
+     shipped total-charge tables at test knots, at both planes. **Passed before this registration
+     was committed:** reeds 43-64 at u -0.025, 0 and +0.025 mm (-12 mm) and at 0 (-120 mm), and
+     reeds 21-42 at +0.5 mm (-12 mm). Every value is identical (relative difference 0).
+  2. *The h-halving gate* at -12 mm on each new table (h 0.005 against 0.0025), by the shipped
+     gate's own pass rule.
+  3. *The 3D end correction.* `tools/pickup_field3d.py` gains a side-gap override. With it absent,
+     and with it set to the shipped gap, a stored point is reproduced exactly, and a default run's
+     file keeps its keys (**passed before this registration was committed:** reeds 43-64 at u 0,
+     h 0.1, -12 mm). The ratio is then re-solved at u = -3, -1, 0, +1 and +3 mm per section at the
+     new gap (h 0.1, the shipped corners, both planes). Normalised at rest, a ratio within 1 % of
+     the shipped-gap one at every knot means the shipped ratios are reused. Otherwise that
+     section's 51 knots are re-solved, with their own h-halving answer.
+  4. Memory-admitted, niced, and resumable: the 2D solver writes a table only when it finishes, so
+     each table is solved as eight chunks.
+- **Then, without re-fitting,** as the drag adoption did: tables with the end correction applied,
+  the level anchor re-held, and the registered checks re-scored against the shipped build's latest
+  re-score: criteria 1, 2, 3, 6 and 7, 10a and 10b, and the step-5 report checks.
+- **Reported.**
+  - The change in Δ at MIDI 84 / 90 / 96 for the shipped instrument and the stage-6 generation-8
+    posterior, each difference within one build. The registered expectation is the amendment's:
+    -1.1 to +0.9 dB.
+  - The mode-2 ratios at the surveyed notes, which should not move (a consistency check).
+  - The model's carrier-minus-cluster level at the twelve notes of the correction plan's table, at
+    both gap sets (model side only): a narrower gap folds at a smaller swing.
+- **Read.** Report-only. A verdict that flips goes to the maintainer as a finding. Whether the
+  shipping tables move to the technician's gaps is the maintainer's call, made on this report.
+
 ## 5r. Velocity map (§6 step 3; 2026-11-23)
 
 **Velocity response of the shipped instrument (2026-11-23; `tools/velocity_response.py`; the report the
