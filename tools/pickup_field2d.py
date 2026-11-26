@@ -153,7 +153,8 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None):
 
 LINEAR_SOLVER = "direct"   # "direct": SuperLU, the solver every shipped table was made with. "amg": conjugate
                            # gradients with an algebraic-multigrid preconditioner (needs pyamg): the same linear
-                           # system to AMG_RTOL, about three times faster per knot at h 0.0025 and half the memory.
+                           # system to AMG_RTOL, half the memory, a little faster. Not used for shipping tables:
+                           # its outputs do not yet record the residual and versions the methods ruling asks for.
 AMG_RTOL = 1e-12           # relative residual of the multigrid solve (the direct solve agrees to ~1e-11 in charge)
 AMG_MAXITER = 2000
 
@@ -173,8 +174,21 @@ def cg_solve(A, b, M, rtol, maxiter):
         x, info = spla.cg(A, b, rtol=rtol, atol=0.0, M=M, maxiter=maxiter)
     except TypeError:
         x, info = spla.cg(A, b, tol=rtol, atol=0.0, M=M, maxiter=maxiter)
-    assert info == 0, f"cg did not converge ({info})"
+    if info != 0:   # a raise, not an assert: it must survive `python -O`
+        raise RuntimeError(f"cg did not converge ({info})")
     return x
+
+
+def true_residual(A, x, b):
+    """||b - A x|| / ||b||, computed afresh: CG's own residual is updated recursively and can drift from it."""
+    return float(np.linalg.norm(b - A @ x) / np.linalg.norm(b))
+
+
+def solver_versions():
+    """The libraries a multigrid solve ran on, for the output's record."""
+    import pyamg
+    import scipy
+    return dict(pyamg=pyamg.__version__, scipy=scipy.__version__)
 
 
 def amg_preconditioner(A):
@@ -187,7 +201,11 @@ def solve_free(A, b):
     """The free nodes' potentials: A x = b, A the (negative definite) operator on the free nodes."""
     if LINEAR_SOLVER == "direct":
         return spla.spsolve(A.tocsc(), b)
-    return cg_solve(-A, -b, amg_preconditioner(-A), AMG_RTOL, AMG_MAXITER)
+    x = cg_solve(-A, -b, amg_preconditioner(-A), AMG_RTOL, AMG_MAXITER)
+    res = true_residual(A, x, b)
+    if res > AMG_RTOL:   # every multigrid solve is certified by its true residual; one above the bar is void
+        raise RuntimeError(f"true residual {res:.2e} above {AMG_RTOL:.0e}")
+    return x
 
 
 def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):

@@ -26,7 +26,13 @@ is conjugate gradients with a Jacobi preconditioner (plan §5s G, amended).
 Faster options, off by default so that a default run is unchanged:
     --precond amg     an algebraic-multigrid preconditioner (needs pyamg). The same linear system to the same
                       residual: a -120 mm point at h 0.1 takes 35 iterations where Jacobi takes 2334, and agrees
-                      with it to 1e-13.
+                      with it to 1e-13. Conditions of use for tables that ship (methods ruling, 2026-11-26):
+                      every solve's TRUE residual is computed and recorded, and a point above the bar voids the
+                      run; the pyamg and SciPy versions are recorded; and --verify passes on stored points of
+                      the same section and plane.
+    --verify STORED   the standing known answer: re-solve three stored points (first, middle, last) with this
+                      run's solver options and the stored file's own geometry; all four charges must agree
+                      within 1e-9, or the exit status is 1.
     --far-h-max MM    the largest cell far from the conductors (0.5 mm as shipped). 4 mm cuts a -120 mm point's
                       unknowns 3.5 times and moves the 3D-to-2D ratio by 0.01 to 0.03 %: a different
                       discretisation, for sizing work.
@@ -77,6 +83,9 @@ CG_MAXITER = 200000
 REST_U_MM = -0.085        # the reed's rest u: the engine's -PICKUP_REST_OFFSET_MM (crates/openwurli-dsp/src/pickup.rs)
 PARTIAL_SUFFIX = ".partial"  # finished points of an unfinished run (see Resuming)
 PRECONDITIONER = "jacobi"    # "jacobi" (every stored solve) or "amg" (see the module docstring)
+VERIFY_TOL = 1e-9            # --verify: the largest relative difference from a stored point
+AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG_RTOL, so that its TRUE residual
+                             # (which CG's recursive one can undershoot) clears CG_RTOL itself
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
 
 
@@ -177,13 +186,19 @@ def charges(axes, finger, reed, grounded):
     A = (-L[free][:, free]).tocsr()
     b = L[free][:, fixed] @ phi[fixed]
     M = F.amg_preconditioner(A) if PRECONDITIONER == "amg" else sp.diags(1.0 / A.diagonal())
-    phi[free] = F.cg_solve(A, b, M, CG_RTOL, CG_MAXITER)
+    x = F.cg_solve(A, b, M, CG_RTOL * (AMG_TARGET_FRACTION if PRECONDITIONER == "amg" else 1.0), CG_MAXITER)
+    residual = None
+    if PRECONDITIONER == "amg":   # certified point by point; the Jacobi path is left exactly as it was
+        residual = F.true_residual(A, x, b)
+        if residual > CG_RTOL:
+            raise RuntimeError(f"true residual {residual:.2e} above {CG_RTOL:.0e}")
+    phi[free] = x
     flux = L @ phi
     q_m = -flux[reed.ravel()].sum()
     q_f = flux[finger.ravel()].sum()
     q_g = -flux[(reed | grounded).ravel()].sum()
     assert abs(q_f - q_g) <= F.TOTAL_CHARGE_CHECK * abs(q_f), (q_f, q_g)
-    return abs(q_m), abs(q_f), int(free.sum())
+    return abs(q_m), abs(q_f), int(free.sum()), residual
 
 
 def solve_point(args):
@@ -200,7 +215,7 @@ def solve_point(args):
     f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
     r2 = (X2 <= xe + tol) & (Y2 >= u - t_r - tol) & (Y2 <= u + tol)
     g2 = np.isclose(Y2, ys[0]) | np.isclose(Y2, ys[-1])
-    m2, t2, _ = charges([xs, ys], f2, r2, g2)
+    m2, t2, _, res2 = charges([xs, ys], f2, r2, g2)
     # 3D
     tip = overlap + overhang
     zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else z_axis(h, overlap, overhang, spine_gap)
@@ -215,12 +230,44 @@ def solve_point(args):
                       (Z <= tip + spine_gap + SPINE_T_MM + tol)
     assert not (reed & finger).any(), f"reed and fingers overlap at u {u}"
     grounded = np.isclose(Y, ys[0]) | np.isclose(Y, ys[-1])
-    m3, t3, free3 = charges([xs, ys, zs], finger, reed, grounded)
+    m3, t3, free3, res3 = charges([xs, ys, zs], finger, reed, grounded)
     span = EXTRUDED_LZ_MM if extruded else overlap
     per_m = 2 * F.EPS0 * 1e12   # both x halves, F -> pF; 2D is already per metre (mm / mm)
-    return dict(u=u, mutual_2d=m2 * per_m, total_2d=t2 * per_m, mutual_3d=m3 / span * per_m,
-                total_3d=t3 / span * per_m, grid=[len(xs), len(ys), len(zs)], free=free3,
-                seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
+    row = dict(u=u, mutual_2d=m2 * per_m, total_2d=t2 * per_m, mutual_3d=m3 / span * per_m,
+               total_3d=t3 / span * per_m, grid=[len(xs), len(ys), len(zs)], free=free3,
+               seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
+    if res3 is not None:   # recorded only for a multigrid solve, so a default run's rows are unchanged
+        row.update(true_residual_2d=res2, true_residual_3d=res3)
+    return row
+
+
+def verify(stored_path, jobs):
+    """The standing known answer: three stored points re-solved with this run's solver options."""
+    stored = json.load(open(stored_path))
+    assert stored.get("far_h_max") == FAR_H_MAX_MM, "--verify compares like for like: the far cap must match the stored run's"
+    rows = stored["rows"]
+    assert len(rows) >= 3, "a stored file with at least three points is needed"
+    picks = [rows[0], rows[len(rows) // 2], rows[-1]]
+    tasks = [(stored["section"], r["u"], stored["h"], stored["far_below"], stored["extruded"], stored["overlap"],
+              stored["overhang"], stored["spine_gap"], stored.get("g_s")) for r in picks]
+    if jobs > 1:
+        with Pool(jobs) as pool:
+            new = pool.map(solve_point, tasks)
+    else:
+        new = [solve_point(t) for t in tasks]
+    # The totals are the fingers' own charge, an energy-like quantity whose error is second order in the solve's;
+    # the mutuals are a linear functional of the solution and carry the solve's error at first order. Both are
+    # shown; the exit status is the ruling's condition as given: all four within the bar.
+    worst = {"total": 0.0, "mutual": 0.0}
+    for old, r in zip(picks, new):
+        rel = {kind: max(abs(r[f"{kind}_{d}"] / old[f"{kind}_{d}"] - 1) for d in ("2d", "3d")) for kind in worst}
+        worst = {kind: max(worst[kind], rel[kind]) for kind in worst}
+        print(f"  u {old['u']:+7.3f}: relative difference from the stored point: totals {rel['total']:.1e}, "
+              f"mutuals {rel['mutual']:.1e}")
+    ok = max(worst.values()) <= VERIFY_TOL
+    print(f"verify {os.path.basename(stored_path)} ({PRECONDITIONER}): {'PASS' if ok else 'FAIL'} "
+          f"(totals {worst['total']:.1e}, mutuals {worst['mutual']:.1e}, bar {VERIFY_TOL:.0e})")
+    return 0 if ok else 1
 
 
 def apply_corner(corner_path, shipped_path, out_path):
@@ -300,10 +347,15 @@ def main():
     ap.add_argument("--far-h-max", type=float, default=None,
                     help="largest cell far from the conductors, mm (shipped: 0.5); a different discretisation")
     ap.add_argument("--out")
+    ap.add_argument("--verify", metavar="STORED",
+                    help="re-solve three points of a stored run with these solver options; exit 1 unless within 1e-9")
     ap.add_argument("--apply", nargs=3, metavar=("CORNER", "SHIPPED", "OUT"))
     a = ap.parse_args()
     if a.apply:
         return apply_corner(*a.apply)
+    if a.verify:
+        configure(a.precond, a.far_h_max)
+        return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
     config = dict(section=a.section, h=a.h, far_below=a.far_below, extruded=a.extruded, overlap=a.overlap,
@@ -312,6 +364,7 @@ def main():
         config["g_s"] = a.g_s
     if a.precond != "jacobi":
         config["precond"] = a.precond
+        config.update(F.solver_versions())
     if a.far_h_max is not None:
         config["far_h_max"] = a.far_h_max
     configure(a.precond, a.far_h_max)

@@ -878,10 +878,36 @@ point and the mode shape set the swing and the contact.
    - **The 2D solve is cheap when it runs alone** (3 to 5 s per knot at h 0.0025).
      `pickup_field2d.py --solver amg` agrees with the direct solve to 4e-11 and halves the
      memory; the time gain is small.
-   - **Put to the methods reviewer, not yet in force:** (a) whether shipping tables may be
-     solved with the multigrid options, with stored points re-solved as a standing known
-     answer; (b) reduced settings for sizing studies that ship nothing: h 0.1 in 3D with the
-     4 mm far cap and no h 0.05 re-run, h 0.005 in 2D.
+   - **The methods ruling (2026-11-26): yes to both, under conditions.**
+     - *Shipping tables may use the multigrid solve.* The residual certifies the answer and
+       the preconditioner only changes how fast it is reached. Conditions: every solve records
+       its true residual, computed afresh, and a point above the bar voids the run; the
+       library versions are recorded; and a standing known answer re-solves at least three
+       stored points of the same section and plane, within 1e-9. The 3D tool does all three
+       (`--verify`). The 2D multigrid option does not record these yet and is not used for
+       shipping tables; the 2D direct solve is cheap when it runs alone.
+     - *Sizing studies that ship nothing may use reduced settings* (3D at h 0.1 with the 4 mm
+       far cap and no h 0.05 re-run; 2D at h 0.005; knots unchanged), under four rules:
+       1. Like for like: every arm of a comparison is solved at the same settings, and a
+          reduced-settings table is never compared with a stored shipped-settings one.
+       2. A known answer first, at each plane: one completed shipped-settings sizing result is
+          re-run at the reduced settings and must reproduce within a band registered before
+          the run. Its measured error becomes the reduced settings' stated error.
+       3. A sizing result nearer its registered bar than that stated error is re-solved at
+          the shipped settings before it is read.
+       4. Adoption reads the shipped re-solve: the registered reads are re-scored on it before
+          the maintainer decides, and if it differs from the sizing read both are reported.
+       - Each such study says at the top of its registration that it uses the reduced
+         settings and ships nothing.
+   - **The standing known answer as ruled fails on the mutual charges, and that is put back
+     to the methods reviewer.** On four stored files the two total charges agree with the
+     multigrid re-solve to 1e-13 to 2e-12; the two mutual charges differ by 2e-9 to 7e-9,
+     over the 1e-9 bar. Against a solve a thousand times tighter, the stored (Jacobi) mutual
+     charges are off by 1e-9 to 4e-9 and the multigrid ones by 1e-10 to 4e-10. The total is
+     the fingers' own charge, whose error is second order in the solve's; the mutual carries
+     it at first order. Every shipped table is built from the totals. The claim first sent to
+     the reviewer ("stored points reproduced to 2e-13") was measured on the totals only, at
+     four mid-range points. No shipping run uses the option until this is ruled.
    - **Not run:** the bass side-gap bracket's solves. In the two sections that were solved the
      level followed the gap ratio within about 0.2 dB, which sizes the bracket's narrow end at
      about 1.0 dB of the 1.2 dB step. That estimate stands in for a solve until the technician
