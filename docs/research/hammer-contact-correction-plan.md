@@ -677,6 +677,36 @@ F to F4 move to E2.
     in the tables' unit, which moves 0.90 dB with the gap.
   - **Open, the maintainer's call:** whether the shipping tables take the technician's gaps.
     A5 is built on whichever law that leaves.
+- **The bass gaps (physics review, 2026-11-26, after the run): ask the technician, and carry a
+  bracket until the answer comes.**
+  - The 1.2 dB step at the 20|21 boundary marks which sections were re-measured. It is not a
+    feature of a 200A.
+  - Both measured sections are narrower on the 200A than on the 140B comb (reeds 21-42 by 11 %,
+    reeds 43-64 by 20 %), and the 200A's treble reeds differ in width from the 140B's, so the
+    combs are different parts. Holding the bass at the 140B values assumes the change spared
+    exactly the sections nobody measured. The likelier bias is that the 200A bass is narrower
+    too (judgement).
+  - The review withdraws the amendment's first step: at a rest offset of about half a gap the
+    reed sits in the finger edge's near field, so its slope follows 1/g in full.
+  - Scale: the gauge's resolution of 0.0005 in on 0.008 in is 6 %, about 0.6 dB per section.
+    A fully measured set still leaves that much.
+  - What the bass gap touches. Reeds 1-14: level across keys only. Reeds 15-20 (MIDI 47-52):
+    also three of the mode-2 rule's nineteen scored notes (47, 48 and 50), which read through
+    that section's field scale. So the before-A5 reason applies to reeds 15-20.
+  - **Asked of the technician, through the maintainer:**
+    1. the feeler-gauge side gap at reeds 1-14 (A1 to A#2) and at reeds 15-20 (B2 to E3);
+    2. which reeds the 0.008 in "middle range" figure covered. That alone may settle 15-20.
+  - **Until then, a bracket (to register in the plan's §5q before any solve):**
+    - wide end: the 140B values, 0.267 mm (reeds 1-14) and 0.229 mm (reeds 15-20);
+    - narrow end: those scaled by the middle's measured ratio 0.203 / 0.229, giving 0.237 and
+      0.203 mm. This end keeps the 140B's rule that reeds 15-20 share reeds 21-42's clearance.
+    - Reported at both ends: the keyboard balance, and the mode-2 rule's rows at MIDI 47, 48
+      and 50. Whether the narrow end closes the step is read, not assumed.
+    - No point inside the bracket is picked: that would be voicing by inference.
+    - Cost: the bass sections' 2D solves took about 6.5 hours for both planes when last run,
+      and the end-correction check comes on top. A long job, on the maintainer's go.
+  - A5 can be built on the technician's gaps for reeds 21-64, with reeds 15-20 carried at both
+    ends of the bracket. Whether the shipping tables move stays the maintainer's call.
 
 **D2. The far closure.**
 - **Evidence first:** every conductor within the bass tips' reach (±11.3 mm at A1) plus a few gap

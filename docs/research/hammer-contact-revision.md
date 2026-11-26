@@ -2563,6 +2563,12 @@ and the gaps set its field scale.
 - **Both planes, in one line.** The technician's gaps change no registered verdict. They raise
   the top notes against C4 by about 1 dB at best voicing, leave C7's deficit at -16 dB, and
   lower every bass key against C4 by 1.2 dB.
+- **Next, from the physics review of this result (2026-11-26; to register here before any
+  solve).** The bass step marks which sections were re-measured, not a 200A feature. The
+  technician is asked for the bass gaps and for which reeds the 0.008 in figure covered. Until
+  the answer, the bass gaps are carried as a bracket: the 140B values (0.267 / 0.229 mm) and
+  those scaled by the middle's measured ratio (0.237 / 0.203 mm). The correction plan's item
+  D1 holds the reasoning.
 
 ## 5r. Velocity map (§6 step 3; 2026-11-23)
 
