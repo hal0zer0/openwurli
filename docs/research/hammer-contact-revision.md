@@ -3882,6 +3882,45 @@ registered before any new solve).**
     - A report-only sensitivity build puts r21_42 at (8.6, 5.3) and r43_64 at (7.6, 2.4), with the
       bass as above. It uses h 0.1 ratios only and the same re-score.
   - Known answers 1 and 2 apply to the two new bass corners as to the others.
+- **Result (2026-11-25; data in local-docs/pickup-rev/g3d/ship/). One verdict flips: criterion 1
+  at MIDI 66 fails by 0.06 dB/s. As registered, the change is held.**
+  - **Known answers.** All passed before any score.
+    0. Passed before the registration.
+    1. The extruded solve reproduces the 2D law to 1.5e-10-2.0e-9 % of range in the three new
+       sections (r01_14's is G's own).
+    2. Halving h to 0.05 mm moves the ratio by 0.25-0.39 %, always at u = 0. The h 0.1 ratios are
+       used.
+    3. Peak memory was 1.9-2.2 GB per process at h 0.05. The solves ran as resumable user services
+       (about 50 min, 4 workers, niced).
+  - **The end term.** r(rest) is 1.07-1.24. Normalised at rest, r(u) / r(rest) is 1.33-1.42 at -3
+    mm, 1.16-1.25 at +3, 1.66-1.79 at -9 and 1.57-1.67 at +9. The smoothing residual's maximum is
+    0.8-2.8e-4 of range, against the shipped 0.6-2.3e-4.
+  - **Anchor.** Re-held from -31.72 to -31.49 dB; it measures -55.646 dBFS.
+  - **Re-score**, against the constant-Q re-score:
+    - **Criterion 1: 7 of 13, against 8 of 13.** MIDI 66 decays at -6.39 dB/s against the band's
+      edge of -6.45 (recording -9.21). It was -6.50, inside by 0.05.
+      - Every middle and treble note decays more slowly, by 0.01-0.11 dB/s. That is the same side
+        as the existing misses at 58, 62, 70 and 82.
+      - In the bass, the model's rise drops by 0.12-0.30 dB/s, toward the recording. MIDI 38 still
+        fails (+3.95 against the edge's +2.5).
+      - **Post hoc attribution.** The anchor change alone (2D tables at -31.49) leaves every rate
+        unchanged to the printed digit. The corrected tables at -31.72 reproduce the re-score's
+        rates. So the flip comes from the law's shape.
+    - **Criterion 2:** C2 4.29, FAIL (it was 4.15); C4 7.37, PASS (7.34).
+    - **Criterion 3 (report):** the H1 rise at MIDI 36 / 48 / 60 is +9.79 / +12.65 / +5.11 dB,
+      against +10.30 / +13.52 / +5.43.
+    - **Criterion 7 (report):** the model's H2/H1 and H3/H1 are +6.5 / +7.8 dB at 38 (it was +6.7 /
+      +8.3), and +3.4 / +6.0 at 42 (+3.5 / +6.4).
+    - **10a and 10b:** the verdicts are unchanged (0 of 10 and 1 of 9; C4 -76.8 against a bar of
+      -88.6).
+    - **Step-5 report checks:** checks 2 and 6 are unchanged to the printed digit; check 5's spans
+      move by at most 0.2 dB.
+  - **Sensitivity (report-only, the dim band's second branch).** Every verdict is as in the
+    registered build, and MIDI 66 reads -6.38. The dim band does not matter here.
+  - **Held.** The tables, the SPICE law and the anchor are kept as a patch (local-docs/pickup-rev/
+    g3d/ship/g3_held.patch, which applies to 2531feb). The generator changes are committed: they
+    are tooling only, and an uncorrected emit is byte-identical.
+  - **For the maintainer:** keep the hold, or ship over the flip as a recorded decision.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?

@@ -25,8 +25,9 @@ is conjugate gradients with a Jacobi preconditioner (plan §5s G, amended).
 
 --apply builds a geometry corner's law (plan §5s G, amended): the shipped table's section times r(u) / r(rest),
 r the corner's 3D-to-2D total-charge ratio as a natural cubic spline through its knots, normalised at the reed's
-rest so that only the law's shape changes. Other sections are copied unchanged; emit the result with
-pickup_field2d.py --emit-rust.
+rest so that only the law's shape changes. Other sections are copied unchanged, so a set is built one section at a
+time; a section is corrected at most once. The corner's geometry is recorded with the section, and the emitted
+tables name it (pickup_field2d.py --emit-rust / --emit-spice).
 
 Resuming: with --out, each finished point is appended to OUT.partial (a header line with the geometry, then one
 row per line, flushed to disk). A rerun with the same arguments solves only the points not yet there, so a stopped
@@ -201,13 +202,17 @@ def apply_corner(corner_path, shipped_path, out_path):
     sec = c["section"]
     assert F.plane_of(T[sec]) == c["far_below"], (F.plane_of(T[sec]), c["far_below"])
     assert F.charge_of(T[sec]) == "total"
+    assert not c["extruded"], "an extruded solve is a known answer, not a corner"
+    assert F.END_CORRECTION not in T[sec], f"{sec} already carries an end correction"
     uk = np.array([r["u"] for r in c["rows"]])
     rk = np.array([r["total_3d"] / r["total_2d"] for r in c["rows"]])
     r = CubicSpline(uk, rk, bc_type="natural")
     u = np.array(T[sec]["u"])
     assert uk.min() <= u.min() and uk.max() >= u.max(), "the corner's knots must span the table"
     C = np.array(T[sec]["C_pF_per_m"]) * r(u) / r(REST_U_MM)
-    T[sec] = dict(T[sec], C_pF_per_m=C.tolist(), g3d_corner=corner_path)
+    geometry = dict(fingers_mm=c["overlap"], tip_mm=round(c["overlap"] + c["overhang"], 6), spine_gap_mm=c["spine_gap"],
+                    h=c["h"], r_rest=float(r(REST_U_MM)))
+    T[sec] = dict(T[sec], C_pF_per_m=C.tolist(), g3d_corner=corner_path, **{F.END_CORRECTION: geometry})
     json.dump(T, open(out_path, "w"))
     print(f"{corner_path}: r(rest) {float(r(REST_U_MM)):.4f}; r(u)/r(rest) at -9/-5/-3/+3/+5/+9: "
           + " ".join(f"{float(r(x) / r(REST_U_MM)):.3f}" for x in (-9, -5, -3, 3, 5, 9)))

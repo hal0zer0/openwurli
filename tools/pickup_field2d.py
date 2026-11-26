@@ -82,6 +82,28 @@ def law_charge(T):
     return charges.pop()
 
 
+END_CORRECTION = "end_correction"   # a section's key for its 3D end correction (pickup_field3d.py --apply)
+END_CORRECTION_HEADER = ("Sections marked below carry a 3D end correction for the fingers' finite length",
+                         "(tools/pickup_field3d.py --apply; hammer-contact plan §5s G3).")
+
+
+def end_note(t):
+    """A corrected section's geometry for its description, or None for a 2D-only section."""
+    e = t.get(END_CORRECTION)
+    if e is None:
+        return None
+    spine = "no spine" if e["spine_gap_mm"] is None else f"the spine {e['spine_gap_mm']} mm past the tip"
+    return (f"3D end correction: fingers {e['fingers_mm']} mm, reed tip {e['tip_mm']} mm along them, {spine};"
+            f" ratio at h {e['h']} mm, normalised at rest")
+
+
+def end_header(T, prefix):
+    """The header lines naming the end correction, only when some section carries one."""
+    if not any(END_CORRECTION in T[sec] for sec in SECTIONS):
+        return []
+    return [prefix] + [f"{prefix} {line}" for line in END_CORRECTION_HEADER]
+
+
 def plane_note(t):
     """The far plane (and a non-default charge) for a table's description, only when not the default."""
     note = "" if "far_below" not in t else f", far plane {t['far_below']} mm"
@@ -411,6 +433,7 @@ def emit_rust(path_in, path_out):
         "//! cross-section (see docs/research/pickup-overlap-law.md). Do not edit by hand.",
         "//!",
         *LAW_QUANTITY_RUST[law_charge(T)],
+        *end_header(T, "//!"),
         "",
         "#![allow(clippy::unreadable_literal, clippy::excessive_precision)]",
         "",
@@ -433,6 +456,7 @@ def emit_rust(path_in, path_out):
             f"/// {sec}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
             f" grid h {t['h']} mm{plane_note(t)}.",
             f"/// Smoothing: {prov_sec}.",
+            *([] if end_note(t) is None else [f"/// {end_note(t)}."]),
             f"pub static {name}: PickupLawTable = PickupLawTable {{",
             f"    u0: {u[0]:.6},",
             f"    du: {du:.6},",
@@ -479,6 +503,7 @@ def emit_spice(path_in, path_out):
         "* Same laws as crates/openwurli-dsp/src/pickup_tables.rs: the plugin's natural cubic spline,",
         f"* sampled every {SPICE_PWL_STEP} mm. u = penetration past the near finger face (mm); values",
         *LAW_QUANTITY_SPICE[law_charge(T)],
+        *end_header(T, "*"),
         "",
     ]
     for sec in SECTIONS:
@@ -490,6 +515,7 @@ def emit_spice(path_in, path_out):
         lines += [
             f"* {sec}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
             f" grid h {t['h']} mm{plane_note(t)}. Smoothing: {prov}.",
+            *([] if end_note(t) is None else [f"* {sec}: {end_note(t)}."]),
             f".func pickup_law_{sec}(u) = pwl(u,",
             *[f"+ {', '.join(pairs[i:i + 6])}{',' if i + 6 < len(pairs) else ')'}"
               for i in range(0, len(pairs), 6)],
