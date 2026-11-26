@@ -1,9 +1,11 @@
 # Hammer-contact revision: review findings and correction plan
 
 Status: plan only, drafted 2026-11-25. Nothing here has been run, and nothing is registered yet.
+The independent methods reviewer's ruling of 2026-11-25 is folded in (§1 A, §2, A3, A4, A6); the
+physics review is pending.
 It follows a review of the modelling work since v0.9.1, whose record is
 `hammer-contact-revision.md` ("the plan" below; section numbers refer to it). Before any step runs
-it needs the maintainer's decisions (§2) and a physics review, and each step is then registered in
+it needs the decisions of §2 and a physics review, and each step is then registered in
 the plan in the usual way: statistic, known answers and read fixed before the first number.
 
 ## 1. What the review found
@@ -18,12 +20,15 @@ F1 (§5d; check 10a) rejects an instrument whose mode-2 line exceeds the referen
 more than 10 dB. It is the term that binds the felt: dropping it moves the middle felt from z* 1.50
 to 0.42 mm (§5m), and F1-middle binds at MIDI 65-71 (§5o).
 
-- **The statistic was substituted.** 10a was registered on onset intercepts, which do not depend
-  on decay (§5, check 10). The Sensor refused most intercept fits, so the survey used the level in
-  a 5-905 ms window (§5c). That level does depend on decay.
+- **The statistic was substituted, and its decoupling clause was not re-checked.** 10a was
+  registered on onset intercepts, with the clause "render mode 2 at the recording's fitted rate, or
+  with no extra loss ... then the test is about the hammer alone" (§5, check 10). The Sensor
+  refused most intercept fits. §5d's amendments (2026-10-29, before any keyboard run) then
+  registered the survey's level in a 5-905 ms window on both sides. The clause held for intercepts
+  and fails for a windowed level, which depends on decay.
 - **The model side decayed slowly.** The calibration renders gave modes 2-7 the fundamental's rate
   (`tools/hammer_contact.py`, `modal_spec_text`), chosen as the strict end "so heavy model damping
-  can't hide a loud contact" (§5d).
+  can't hide a loud contact" (§5d). That is falsifier reasoning carried into a likelihood.
 - **The real line decays fast.** Study M found it falls 13-46 dB against H1 from the onset window
   to the late one (§5s M). A fast line reads low in a 900 ms window and a slow one does not, so the
   bar was too strict by the difference.
@@ -46,28 +51,47 @@ to 0.42 mm (§5m), and F1-middle binds at MIDI 65-71 (§5o).
   | 83 | -71.3 | -61.3 | -67.8 | -77.0 | -9.2 |
   | 84 | -67.0 | -57.0 | -67.6 | -77.3 | -9.7 |
 
-  - Middle grade: the shift is 10.7-18.8 dB (median 16.2). It exceeds the 10 dB allowance at all
-    seven notes, so there the bar sat below the real instrument's own at-strike level even if the
-    real line decays only as fast as constant Q. Study M3 has it decaying faster.
+  - Middle grade: the shift is 10.7-18.8 dB (median 16.2). It exceeds the 10 dB allowance clearly
+    at six of the seven notes; C5's 10.7 dB is marginal. The bias is at least the shift wherever
+    the unit's line decays at least as fast as constant Q. Study M3 shows that cleanly at G4-C5;
+    B3 and C4 carry the swing confound, so there it is conditional.
   - Treble grade: 6.1-9.7 dB (median 7.5), most of the allowance.
+  - **An opposing, lenient term, unsized.** From the onset window to the late one the recording's
+    H1 falls more than the model's: C5 -7.4 against -2.4 dB and F5 -10.2 against -5.7; the other
+    scored notes differ by at most 2.4 dB. That reads the recording's mode 2 re H1 high, which
+    loosens the bar. C5's shift is the one it could pull under 10 dB.
   - Under the adopted law the shipped instrument now reads a median 19 dB below the recording in
     the middle and 6 dB below in the treble.
 - **The posterior was not redone.** When constant Q was adopted, 10a and 10b were re-run as
   pass/fail. The stage-6 posterior and pair 1371 were identified under the old statistic and stand
   unchanged.
 - **Direction.** A bar that is too strict selects felt that is too soft and contacts that are too
-  long. In a sampling likelihood a strict one-sided rule is a bias, not a safety margin.
-- **Three more inputs to F1 lean the same way and are unsized:**
-  - the set's tap is unstated (check T was ruled not scorable on that ground, §5s T);
+  long. In a sampling likelihood a strict one-sided rule is a bias, not a safety margin. The record
+  already shows the direction: in §5n, felt loss loosened F1-middle and F1 re-identified stiffer
+  felt (z* middle 1.44 to 1.25 mm).
+- **Three more inputs to F1 are unsized, and their direction is unknown until they are:**
+  - the set's tap is unstated (check T was ruled not scorable on that ground, §5s T), and the sign
+    of its tilt between f1 and f2 is not known;
   - its top layer is equated with v_ff 2.9 m/s, though the layer codes disagree with the key map in
-    236 of 427 files (§5s M);
-  - it is one unit, described by its vendor as hot (pickup-overlap-law.md).
-- **Standing rule.** §5 says recordings are trend checks only. F1 is a hard likelihood term from
-  one recording. The maintainer declined the same set's bass swell as a check on 2026-10-30.
+    236 of 427 files (§5s M). This leans strict only if the take was softer than v_ff;
+  - it is one unit, described by its vendor as hot (pickup-overlap-law.md). Whether a hot unit's
+    mode-2 ratio sits high or low is not known.
+- **What kind of term F1 is.** §5 says recordings are trend checks only, yet the same section
+  registered check 10a as a falsifier, and F1 is the term that identifies the felt. The maintainer
+  has endorsed a standard for a recording constraining a constant (an upper bound, a pre-registered
+  tolerance, unit-to-unit variation carried as a band), and declined this set's bass swell as a
+  check on 2026-10-30. The September ruling on this set (pickup-overlap-law.md) reads "no
+  thresholds, no parameter moves". §5's sentence is reconciled with these when F1 is re-registered,
+  and the maintainer sees that wording.
 
-**What rests on it:** the felt in every grade, the treble contacts (median 1.12 T1 at ff, up to
-1.65), C7 at -17 dB re C4, the soft-treble collapse, the level-based F4's verdicts, the top-felt
-questions to the technician, both ear gates' candidates and the strike cache's contents.
+**Stated precisely:** the felt was identified under a statistic with an unsized strict bias of
+10.7-18.8 dB in the middle grade. Whether that moved the felt is untested; A6 and A7 test it.
+
+**Identified or chosen under it:** the felt in every grade, the treble contacts (median 1.12 T1 at
+ff, up to 1.65), C7 at -17 dB re C4, the level-based F4's verdicts, the top-felt questions to the
+technician, both ear gates' candidates and the strike cache's contents. The soft-treble collapse
+is a hypothesis that A2 tests, not an established consequence: §5m attributes most of it to
+contact growth with speed.
 
 ### B. The soft-treble collapse is carried as an open question
 
@@ -76,8 +100,8 @@ questions to the technician, both ear gates' candidates and the strike cache's c
   pulse with almost no tone (§6 step 4).
 - It "waits on the technician" (§6 step 4, decision 4) while the port, the cache, two ear gates and
   the release preparation were built on the same instrument.
-- The review's judgement, not a measurement: no 200A behaves this way, and finding A is a concrete
-  internal cause. It may not be the only one:
+- The review's judgement, not a measurement: no 200A behaves this way. Finding A is a candidate
+  internal cause, which A2 tests. Two others are on record:
   - a power-law felt lengthens the contact about 3.2 times from MIDI 127 to MIDI 1 at p 2.85;
   - from MIDI 69 up the FE reeds cannot reach pitch (§5o), so 28 keys carry placeholder masses and
     mode shapes.
@@ -119,46 +143,71 @@ contents and the generated hammer tables would change with a new instrument.
 
 ## 2. Decisions
 
-Each has the review's recommendation first.
-
 **Status (2026-11-25, the maintainer).**
 - **Decision 6 is settled in part:** the MLP retrain waits. A retrain precedes every release, so
   the release waits with it.
 - **The others go to informed deciders,** and their answers are folded in here before anything is
   registered:
-  - decisions 1 to 4 to the project's independent methods reviewer, for a ruling;
-  - decisions 2 and 5, and the designs of A2, A3, B1, C1, D2 and E2, to the physics review.
+  - decisions 1 to 4 to the project's independent methods reviewer, whose ruling follows;
+  - decisions 2, 3 and 5, and the designs of A2, A3, B1, C1, D2 and E2, to the physics review.
 
-1. **Does F1 stay a likelihood term?**
-   - (a) Recommended: yes, corrected as in A3, recorded as a stated exception to "recordings are
-     trend checks only", with its bias budget written down.
-   - (b) Report-only. The felt is then constrained by F2, F3, F4 and the priors alone, and its
-     posterior is wide. This is the stricter reading of the standing rule.
-2. **The reference layer's strike speed.**
-   - (a) Recommended: a nuisance in the new stage. F1 is struck at v_ref, log-uniform 1.4-2.9 m/s
-     (ASSUMED: the old ff prior's lower edge to the convention). The MIDI 127 convention stays
-     2.9 m/s.
-   - (b) Keep v_ref = v_ff and report one sensitivity at 2.0 m/s on the final candidates.
-3. **The far plane.**
-   - (a) Recommended: it is an unknown, not a voicing choice. The shipped plane (-12 mm) stays,
-     labelled unsourced with its measured sensitivity. The -120 build is heard as a report and
-     selects nothing. Geometry evidence decides (D2 below).
-   - (b) As decided on 2026-11-24: both planes are heard at the ear gate, which may choose.
-4. **Criterion 2 in step 3.**
-   - (a) Recommended: every registered falsifier, criterion 2 included, is scored on each step-3
-     candidate before any listening, under step 3's existing rule 7.
-   - (b) Criterion 2 stays an open, non-blocking falsification.
-5. **Side gaps.** Recommended: run §5q part 1 now on the current law (D1 below). Adoption stays a
-   separate decision after its attribution table.
-6. **Release order.** Recommended: the MLP retrain and 0.10 wait for workstream A. The alternative
-   is to ship the current instrument with its changelog stating that the felt is under
-   re-identification.
+**Methods ruling (2026-11-25, the independent methods reviewer; the review's claim accepted in
+substance, with the corrections now made in §1 A).** The reviewer also recorded its own miss: when
+constant Q was adopted it asked only for 10a and 10b to be re-run, and a pass/fail re-score of one
+instrument tests nothing about the identification.
+
+1. **F1's status: it stays a likelihood term, per grade, where its bias budget closes.**
+   - A grade's F1 is a hard term only if every strict-direction item is either modelled (the decay
+     by A3, v_ref by ruling 2) or sized under the margin. Otherwise that grade is report-only. The
+     budget is registered per grade before any score (A3).
+   - Report-only everywhere is not the stricter option in effect: the middle felt would rest on
+     priors, and the ear gate would end up choosing a physical input.
+   - Unit-to-unit variation cannot be sized from one unit, and the fixed 10 dB cannot absorb it. It
+     is carried as a named condition on every F1 verdict, not as a resolved item.
+2. **The reference layer's strike speed: a nuisance v_ref in the new stage, on three
+   preconditions.** One sensitivity on the final candidates cannot show what the identification
+   would have been.
+   - *The file.* `tools/mode2_survey.py` picks the take by its filename code. Before any re-survey,
+     each scored note is listed with whether that file is the key map's top-zone take. Where it is
+     not, the top-zone take is scored, or the reason is stated.
+   - *The range.* Each edge needs a stated basis. A range that extends only below the convention
+     can only loosen a one-sided rule, so it is a lenient-direction item in the budget unless
+     physics says a vendor's top take cannot exceed 2.9 m/s (v_max is 3.61).
+   - *Shared or per note* is stated: the vendor re-slotted takes note by note.
+   - The edges and the shared-or-per-note choice go to the physics review (pending). v_ref is
+     never fitted to the set's spectra.
+3. **The far plane: neither option as framed.**
+   - "The shipped plane stays" was incumbency. The plan records -12 mm as a numerical choice, and
+     the only physical judgement on record (grounded metal is probably well away) leans to the
+     converged plane.
+   - The physics default goes to the physics review (pending): a reasoned choice, labelled a
+     judgement, superseded by the photo or by D2.
+   - If physics cannot separate the planes, the choice is the maintainer's. The ear is then a
+     legitimate way to make it, recorded as voicing and never cited as geometry, with every
+     plane-dependent check still scored at both planes.
+   - Either way there is no plane choice, by ear or otherwise, before C1 and A8. An 11-13 dB lever
+     chosen on an instrument whose swing and felt are under review would absorb the swing error.
+   - The -120 build is finished and reported.
+4. **Criterion 2: scoring every registered falsifier before any listening is required, not an
+   option.** A branch rule is registered before C1 is read:
+   - if some admitted instruments pass, criterion 2 blocks under step 3's rule 7;
+   - if none passes, it is a falsification of the model, recorded, and it never ranks candidates
+     (picking the one closest to a judgement bar is tuning);
+   - how a result "at the bar" counts is registered now (study G2's was settled post hoc).
+   - Whether the 2026-11-24 "non-blocking" decision was meant to cover selection too is the
+     maintainer's to say. It would be recorded as choosing a falsified candidate over unfalsified
+     ones.
+5. **Side gaps:** with the physics review (pending). The review's recommendation is to run §5q
+   part 1 now on the current law (D1), with adoption a separate decision after its attribution
+   table.
+6. **Release order:** settled above. The MLP retrain and the release wait.
 
 ## 3. Holds while this runs
 
 - The MLP retrain, and the release.
-- The blind plane gate as a selection (decision 3). The -120 solve in flight finishes; its known
-  answers, build, re-score and check K are completed and reported as registered.
+- Any plane choice, by ear or otherwise, until C1 and A8 are read (ruling 3). The -120 solve in
+  flight finishes; its known answers, build, re-score and check K are completed and reported as
+  registered.
 - Any new study whose stated purpose is to move criterion 2 at C2 at the shipped swing, until C1
   is read.
 - The branch stays unpushed.
@@ -170,7 +219,8 @@ recordings are evidence under any outcome here.
 
 **A1. The bias, sized.** Done from stored renders: the table in §1 A. No new run.
 
-**A2. Felt-hardness ladder on the shipped instrument (report-only; needs no decision).**
+**A2. Felt-hardness ladder on the shipped instrument (report-only; waits only on the physics
+review).**
 - **Why.** Before any sampler run, it shows what harder felt buys in the soft treble and whether
   the mode-2 line would then exceed the recording.
 - **Runs.** The shipped instrument at hammer-contact scale 1.0, 0.7 and 0.5 (the engine's validated
@@ -189,13 +239,15 @@ recordings are evidence under any outcome here.
 - **Required properties, each a known answer:**
   1. *Decay-insensitive.* On identical strikes the reading moves at most 2 dB between the
      fundamental's-rate law and constant Q, and at most 3 dB between constant Q and three times
-     it, at every scored note.
+     it, at every scored note. The three-times corner is a judgement: nobody has sized how much
+     faster than constant Q the unit decays in the middle.
   2. *It reads a prescribed line.* At a small mode-1 swing (0.02 mm, the pickup's linear regime), a
      render with mode 2 prescribed at -40 dB re mode 1 reads that level plus the network's tilt
      between f2 and f1, within 1 dB.
   3. *Usable on the recording.* Under the survey's own identity rules (own-line test, fixed-line
      exclusion, prominence at least 12 dB) it finds a line at two thirds or more of the notes
-     scored today in a grade. A grade below that is not scorable under this statistic.
+     scored today in a grade. A grade below that is not scorable under this statistic. Only
+     detection counts are reported at this stage.
   4. *Path.* For the shipped instrument, the `--modal-spec` reading agrees with the engine's
      played-contact reading within 1 dB at the scored notes.
 - **Candidates, taken in this order; the first that meets all four is used:**
@@ -204,15 +256,33 @@ recordings are evidence under any outcome here.
   2. An at-strike line level with its own validity test, requested from the Sensor's maintainers
      (as study P's pulse timing was). Nothing is hand-rolled.
   3. Fallback: the registered 5-905 ms window with the model's high modes at the shipped law. Its
-     remaining bias is the unit's decay excess over constant Q, in the strict direction (median
-     about 14 dB in the middle, about centred in the treble, study M3). Under this fallback the
-     middle grade's F1 is report-only and only the treble grade's stays a hard term.
+     remaining bias is the unit's decay excess over constant Q, in the strict direction. The size
+     of that bias on the onset-window level is not known: study M3's 14 dB median is the error in
+     the onset-to-late change, a different quantity. Under this fallback the middle grade's F1 is
+     report-only and only the treble grade's stays a hard term. It is knowingly a decay-dependent
+     use of the set, so if it is the one selected, the maintainer is asked before it is used.
+- **Sealed.** The recording-side levels stay unread until a statistic is selected, as study G2's
+  scores were sealed until its known answers passed. No known answer compares model with recording.
+- **One window per note,** the same on both sides.
 - **Unchanged:** the 10 dB allowance, the quarter rule, the scored notes and the identity rules. No
   bar is retuned. The recording side is re-surveyed with the selected window
   (`tools/mode2_survey.py`, a window set added; its default output stays byte-identical).
+- **The bias budget, per grade, registered with the statistic and before any score** (ruling 1):
+
+  | Item | Direction | Handling |
+  |---|---|---|
+  | The unit's mode 2 decaying faster than the model's | strict | modelled (property 1) |
+  | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized |
+  | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
+  | A v_ref range reaching only below the convention | lenient | carried, unless physics bounds it |
+  | The recording's H1 falling more than the model's | lenient | sized on the selected window |
+  | The tap's tilt between f1 and f2 | unknown | sized by A4 |
+  | A hot unit's mode-2 ratio | unknown | carried |
+  | Unit-to-unit variation | unresolvable from one unit | a named condition on every verdict |
 
 **A4. Two nuisances.**
-- **v_ref,** per decision 2.
+- **v_ref,** per ruling 2, after its three preconditions. The first (which file is the key map's
+  top-zone take at each scored note) is a listing and can be made before anything else.
 - **The tap** (report-only). For each scored note, the model's small-signal tilt between f2 and f1
   from the preamp tap to the full chain with the speaker. The vendor's wording ("sampled thru its
   vintage printed circuit") points at a line tap, so the preamp tap stays the scored one. A note
@@ -233,28 +303,38 @@ recordings are evidence under any outcome here.
 **A6. Stage-6 generations 4-8 re-weighed (scores only; `tools/hammer_contact_smc.py weigh`).**
 - **Three weighings per corner:** as stored; the old statistic on the current law; the corrected
   statistic on the current law.
+- **Estimator (ruling 5).** The own-weight pool of g4-g8: every row under its own generation's
+  weight, prior / q_g times P(pass), on one common scale. Generation 8 alone is reported beside it.
+  The corrected rule is a new target with nothing seen under it, so the pool may be registered as
+  the estimator here. Each generation's q carries the 20 % prior share, so every weight is bounded
+  at 5.
+- **Known answer.** The stage-4 bookkeeping check re-run on g4-g8: with an always-pass likelihood
+  the weighted proposals reproduce the prior means, and E[prior / q] is about 1.
+- **The prior draws cannot be read off the stored files.** `propose` permutes its rows after
+  stacking the prior draws, and the meta file keeps only their count. An unweighted read of prior
+  draws therefore needs the mask recovered: `propose` replayed from each generation's input
+  particles and seed, with the known answer that the stored x and log_q are reproduced exactly
+  (0 rows differ). New generations store the mask.
 - **Reported, per row and corner:**
-  - among each generation's fresh prior draws (a fifth of its proposals, unweighted samples of the
-    prior; they are each generation's first `fresh` rows): the pass share of F1 alone and of all
-    checks, old against corrected. This needs no importance weights, so it is the clean read of
-    how far the correction opens the rule;
-  - the ESS under the corrected rule. A collapse is expected if the posterior moves, and is itself
-    the signal;
+  - the ESS under the corrected rule;
   - weighted p10 / 50 / 90 of z* and m_h per grade, k, tau_d, the ff contact time per grade and
-    C7's level re C4; the own-weight pool of g4-g8 beside them, report-only as ruled in §5o.
-- **This review's expectations, registered with failure clauses:**
-  1. F1's pass share among prior draws rises at least 1.5 times.
-  2. The weighted median z* falls by at least 25 % in the middle grade and 15 % in the treble.
-  3. The treble grade's median ff contact time, in T1, shortens by at least 10 %.
-  - **Failure clause:** the pass share rises less than 1.2 times, or both medians in 2 fall by less
-    than 10 %. Then the bias did not shape the felt. Finding A stays a method error, its
-    consequence is withdrawn, the shipped instrument stands on this count, and workstream A ends
-    here.
-  - Between the two, the result is unresolved at this ESS and A7 runs.
+    C7's level re C4;
+  - F1's pass share, old against corrected: weighted to the prior, and unweighted on the prior
+    draws if the mask is recovered.
+- **This review's expectations, registered before any number:**
+  1. The weighted median z* falls by at least 25 % in the middle grade and 15 % in the treble.
+  2. The treble grade's median ff contact time, in T1, shortens by at least 10 %.
+  3. Reported, not a trigger: F1's pass share under the prior rises at least 1.5 times. A
+     prior-wide share is dominated by the prior's bulk and can barely move while the boundary near
+     the posterior moves a lot.
+- **Withdrawal clause.** The consequence of finding A is withdrawn only if both medians in 1 move by
+  less than 10 % AND the corrected-rule ESS is at least 300 for every registered row at both
+  corners. Then the bias did not shape the felt, the shipped instrument stands on this count, and
+  workstream A ends here. A no-move median read at a collapsed ESS is not a null: in every other
+  case the result is unresolved and A7 runs.
 - **Limits.**
-  - The stored proposals sit on the old posterior. Mass the corrected rule admits elsewhere is
-    carried only by the prior draws, so this weighing decides whether a new stage is needed, not
-    what ships.
+  - The stored proposals sit on the old posterior, so this weighing decides whether a new stage is
+    needed, not what ships.
   - The stored strikes are at v_ff, so v_ref is not varied here.
 
 **A7. A new sampling stage (stage 8).**
@@ -263,7 +343,7 @@ recordings are evidence under any outcome here.
   kernel rule as hardened), with three changes:
   - F1 under the corrected statistic and A5's calibrations;
   - the level-based F4 on the current law;
-  - v_ref per decision 2.
+  - v_ref per ruling 2.
 - Generation 0 is the re-weighed generation 8 together with the prior draws that pass. It seeds the
   proposal only.
 - The contact does not depend on the pickup law or on the decay law, so the stored generations can
@@ -273,7 +353,7 @@ recordings are evidence under any outcome here.
 
 **A8. Step 3 on the new posterior, with two amendments to its rules (§5o).**
 1. **Rule 7, the re-check, runs every registered falsifier before any listening:** the corrected
-   10a and 10b; criterion 2 at C2 and C4 (decision 4); check T2 (B1) once it is scorable. Criteria
+   10a and 10b; criterion 2 at C2 and C4 (ruling 4); check T2 (B1) once it is scorable. Criteria
    1, 3, 6 and 7 are reported.
 2. **Rule 8, the difference table, adds per candidate:**
    - the soft-treble table: tone level re C4 at MIDI 32, 64, 100 and 127 for MIDI 72-96, and each
@@ -329,7 +409,8 @@ evidence and registration; T2 is a falsifier, never a target:
 
 ## 6. Workstream C: the bass
 
-**C1. The swing sensitivity that study B registered and did not run (needs no decision).**
+**C1. The swing sensitivity that study B registered and did not run (waits only on the physics
+review).**
 - **Instruments.** Forty drawn by weight from stage-6 generation 8 (twenty per verdict corner), and
   candidates 1, 2 and 3. Repeated on stage 8's posterior when it exists.
 - **Renders.** A1, C2, D2 and C3 at MIDI 127 and MIDI 80, through `--modal-spec` on the current
@@ -342,12 +423,16 @@ evidence and registration; T2 is a falsifier, never a target:
   built as an engine bench instead, as the blind gate's candidate 1 was.
 - **Reported:** each statistic against the instrument's mode-1 swing at the pickup, the swing at
   which each crosses its line, the posterior share on each side, and the three candidates' rows.
-- **Read (report-only; no input is chosen to pass).**
-  - If a stated share of the posterior passes criterion 2 with criterion 6 under its line, the C2
-    falsification belongs to the pick, not to the model's physics. The studies aimed at it close,
-    and the result enters A8's table.
-  - If no admitted instrument passes, the falsification stands against the model, and the open
-    studies keep their priority.
+- **Read (no input is chosen to pass). The branch rule of ruling 4, registered before C1 is
+  read:**
+  - If some admitted instruments pass criterion 2, the C2 falsification belongs to the pick, not
+    to the model's physics. Criterion 2 then blocks under step 3's rule 7, the studies aimed at it
+    close, and the result enters A8's table.
+  - If no admitted instrument passes, it is a falsification of the model, recorded. The open
+    studies keep their priority, and criterion 2 never ranks candidates.
+  - "At the bar" (proposed; fixed at C1's registration, before any score): the fall's distance
+    from the bar is set against the measure's own repeatability (the h 0.1 against h 0.05
+    difference of study G2, 0.01 dB). Inside it, the result is neither a pass nor a fail.
 
 **C2. Studies.** Closed as recorded: D (adopted), S, G, G2, G3, L. Kept: P (pulse timing; it
 measures a real unit's swing decay and waits on the Sensor mode and the technician's recording).
@@ -373,8 +458,9 @@ F to F4 move to E2.
   goes to the source holder.
 - **Then** a 3D solve with those conductors at their read positions, bracketed, in place of the
   infinite plane, registered with study G's known answers.
-- **Until then** the shipped plane is labelled an unsourced closure, with its sensitivity stated
-  wherever the bass ff balance is quoted.
+- **Until then** the default plane is the physics review's reasoned choice, labelled a judgement
+  (ruling 3), with the sensitivity between the planes stated wherever the bass ff balance is
+  quoted.
 
 ## 8. Workstream E: reed geometry debts
 
@@ -398,7 +484,8 @@ point and the mode shape set the swing and the contact.
 
 1. **A bias budget per likelihood term.** Before a term enters a sampler, what could make its bar
    too strict or too lenient is listed and sized, and the margin must exceed it. One-sided does
-   not mean conservative.
+   not mean conservative. When a model part the term reads through changes, the identification is
+   revisited; a pass/fail re-score of one instrument tests nothing about it.
 2. **A substituted statistic is an amendment.** When the registered statistic cannot be measured,
    the replacement gets its own registration, and the assumptions the original relied on are
    re-checked against it.
@@ -417,11 +504,11 @@ point and the mode shape set the swing and the contact.
 
 Costs are estimates from the plan's own run times.
 
-1. **Now, with no decision needed:** A2 and C1 (hours each), B2 on the shipped instrument
-   (minutes), and the in-flight -120 solve's report.
-2. **After decisions 1 and 2:** A3 (hours, the survey re-run included), A5 (hours) and A6 (under
-   an hour).
-3. **Unless A6's failure clause fires:** A7 (about 70 minutes per generation, four to eight
+1. **Now:** the in-flight -120 solve's report, and the listing of ruling 2's first precondition
+   (which file is the key map's top-zone take at each scored note).
+2. **After the physics review:** A2 and C1 (hours each) and B2 on the shipped instrument
+   (minutes); then A3 (hours, the survey re-run included), A5 (hours) and A6 (under an hour).
+3. **Unless A6's withdrawal clause applies:** A7 (about 70 minutes per generation, four to eight
    generations, as a resumable service), then A8 and A9.
 4. **Beside them:** D1's solves (hours to a day) and the E2 registration.
 5. **Last:** the MLP retrain and the release.
