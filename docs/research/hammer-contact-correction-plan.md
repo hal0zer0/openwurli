@@ -868,7 +868,8 @@ point and the mode shape set the swing and the contact.
      at most two field solves at a time, and no other heavy job beside them.**
    - **The 3D solve used the weakest preconditioner.** `pickup_field3d.py --precond amg`
      (algebraic multigrid, an optional dependency) solves the same system to the same residual
-     in 35 iterations instead of 2334. Stored points are reproduced to 2e-13. Per point at
+     in 35 iterations instead of 2334. The stored total charges are reproduced to 1e-13 to
+     2e-12; the stored mutual charges to 2.4e-9 to 7.3e-9 (see the ruling below). Per point at
      -120 mm: 6.6 s at h 0.1 (two at once), 32 s at h 0.05 (alone), where the stored runs took
      255 and 636 s. The default path is unchanged and reproduces stored points bit for bit.
    - **The far field was gridded far finer than it needs.** `--far-h-max 4` lets cells far
@@ -912,6 +913,15 @@ point and the mode shape set the swing and the contact.
        three times the far cap's largest measured move on a ratio.
      - The largest difference found becomes the reduced settings' stated error for a ratio of
        this kind.
+     - **Result (2026-11-26; local-docs/pickup-rev/reduced_ka/): it passes.** All eight
+       figures reproduce within 0.001 percentage points, and reeds 21-42 stay under the 1 % bar
+       at both planes (0.87 and 0.93 % at -12 mm, 0.83 and 0.89 % at -120 mm, as at the shipped
+       settings). **The reduced settings' stated error for a rest-normalised ratio between two
+       arms is 0.001 percentage points.**
+     - Cost: the eight runs (408 points) took 12 minutes, two at a time, and 0.40 core-hours.
+       The four new-gap arms alone took 9.5 core-hours as first run.
+     - The standing known answer, with the ruled bars, passes on four stored files (two
+       sections, both planes, h 0.1 and h 0.05): totals within 2e-12, mutuals within 7.3e-9.
    - **The standing known answer as ruled fails on the mutual charges, and that is put back
      to the methods reviewer.** On four stored files the two total charges agree with the
      multigrid re-solve to 1e-13 to 2e-12; the two mutual charges differ by 2e-9 to 7e-9,
@@ -921,6 +931,19 @@ point and the mode shape set the swing and the contact.
      it at first order. Every shipped table is built from the totals. The claim first sent to
      the reviewer ("stored points reproduced to 2e-13") was measured on the totals only, at
      four mid-range points. No shipping run uses the option until this is ruled.
+   - **Ruled the same day.** The reviewer checked the reason in the code (the fingers' flux is
+     the very vector the solve runs against, so its error is second order; the reed's is not)
+     and withdrew the bar as first given, which tested the stored file and not the run.
+     - Totals, 2D and 3D: within 1e-9 of the stored point, or the run is void.
+     - Mutuals: reported every run, under a bar of 1e-6. That bar is set by what the guard must
+       catch, a changed grid or system, which moves field quantities by 1e-4 or more. It sits
+       two orders over the stored solve's own error and two under the tightest registered bar
+       that reads these quantities.
+     - A tight re-solve on the run's own grid is not a standing check: it shares any change
+       of grid and cannot see one.
+     - The stored mutual charges carry up to about 1e-8 relative error from the 1e-10
+       residual. No registered use reads them at that level, and no tool reads the 3D ones.
+     - With this in place shipping runs may use the multigrid option.
    - **Not run:** the bass side-gap bracket's solves. In the two sections that were solved the
      level followed the gap ratio within about 0.2 dB, which sizes the bracket's narrow end at
      about 1.0 dB of the 1.2 dB step. That estimate stands in for a solve until the technician

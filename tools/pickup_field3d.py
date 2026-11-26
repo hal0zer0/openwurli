@@ -31,8 +31,12 @@ Faster options, off by default so that a default run is unchanged:
                       run; the pyamg and SciPy versions are recorded; and --verify passes on stored points of
                       the same section and plane.
     --verify STORED   the standing known answer: re-solve three stored points (first, middle, last) with this
-                      run's solver options and the stored file's own geometry; all four charges must agree
-                      within 1e-9, or the exit status is 1.
+                      run's solver options and the stored file's own geometry. The two total charges, which
+                      every shipped table is built from, must agree within 1e-9; the two mutual charges within
+                      1e-6. Otherwise the exit status is 1. (The total is the fingers' own charge, second order
+                      in the solve's error; a mutual is first order, and the stored Jacobi mutuals carry up to
+                      about 1e-8 of it. The mutual bar is there to catch a changed grid or system, which moves
+                      field quantities by 1e-4 or more.)
     --far-h-max MM    the largest cell far from the conductors (0.5 mm as shipped). 4 mm cuts a -120 mm point's
                       unknowns 3.5 times and moves the 3D-to-2D ratio by 0.01 to 0.03 %: a different
                       discretisation, for sizing work.
@@ -83,7 +87,8 @@ CG_MAXITER = 200000
 REST_U_MM = -0.085        # the reed's rest u: the engine's -PICKUP_REST_OFFSET_MM (crates/openwurli-dsp/src/pickup.rs)
 PARTIAL_SUFFIX = ".partial"  # finished points of an unfinished run (see Resuming)
 PRECONDITIONER = "jacobi"    # "jacobi" (every stored solve) or "amg" (see the module docstring)
-VERIFY_TOL = 1e-9            # --verify: the largest relative difference from a stored point
+VERIFY_TOL = {"total": 1e-9, "mutual": 1e-6}   # --verify: the largest relative difference from a stored point
+                                               # (methods ruling, 2026-11-26; see the module docstring)
 AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG_RTOL, so that its TRUE residual
                              # (which CG's recursive one can undershoot) clears CG_RTOL itself
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
@@ -256,17 +261,17 @@ def verify(stored_path, jobs):
     else:
         new = [solve_point(t) for t in tasks]
     # The totals are the fingers' own charge, an energy-like quantity whose error is second order in the solve's;
-    # the mutuals are a linear functional of the solution and carry the solve's error at first order. Both are
-    # shown; the exit status is the ruling's condition as given: all four within the bar.
+    # the mutuals are a linear functional of the solution and carry the solve's error at first order.
     worst = {"total": 0.0, "mutual": 0.0}
     for old, r in zip(picks, new):
         rel = {kind: max(abs(r[f"{kind}_{d}"] / old[f"{kind}_{d}"] - 1) for d in ("2d", "3d")) for kind in worst}
         worst = {kind: max(worst[kind], rel[kind]) for kind in worst}
         print(f"  u {old['u']:+7.3f}: relative difference from the stored point: totals {rel['total']:.1e}, "
               f"mutuals {rel['mutual']:.1e}")
-    ok = max(worst.values()) <= VERIFY_TOL
+    ok = all(worst[kind] <= VERIFY_TOL[kind] for kind in worst)
     print(f"verify {os.path.basename(stored_path)} ({PRECONDITIONER}): {'PASS' if ok else 'FAIL'} "
-          f"(totals {worst['total']:.1e}, mutuals {worst['mutual']:.1e}, bar {VERIFY_TOL:.0e})")
+          f"(totals {worst['total']:.1e} against {VERIFY_TOL['total']:.0e}, mutuals {worst['mutual']:.1e} against "
+          f"{VERIFY_TOL['mutual']:.0e})")
     return 0 if ok else 1
 
 
@@ -348,7 +353,8 @@ def main():
                     help="largest cell far from the conductors, mm (shipped: 0.5); a different discretisation")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
-                    help="re-solve three points of a stored run with these solver options; exit 1 unless within 1e-9")
+                    help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
+                         "agree within 1e-9 and the mutuals within 1e-6")
     ap.add_argument("--apply", nargs=3, metavar=("CORNER", "SHIPPED", "OUT"))
     a = ap.parse_args()
     if a.apply:
