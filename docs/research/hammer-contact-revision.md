@@ -5522,3 +5522,17 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      - **The physics review's guess, recorded with the test:** reed loss at 70 and 82, about
        60 %.
      - Nothing is tuned from any of this.
+     - **Amendment to the reader (2026-11-26, after its known answers and before any model
+       case was read).** Known answer 2 failed at three of the eight notes: the reader's H1
+       rate was 0.19, 0.17 and 0.15 dB/s off criterion 1's at MIDI 74, 82 and 86, against
+       0.1 dB/s. The tool stopped there, as built. Known answer 1 passed at every note.
+       - Cause, checked on the shipped build: the tracker's 20 ms segments do not line up with
+         the 100 ms windows. The mean time of a window's five points sits up to 10 ms off the
+         window's centre, by a different amount in each window, and the fit against window
+         start takes that as level.
+       - Fitted against the points' mean time, the reader's rate is within 0.010 dB/s of
+         criterion 1's at all eight notes.
+       - **The reader's rate is now the slope of level against the mean time of each window's
+         points.** Nothing else changes. Both known answers are re-run first.
+       - R_n is a ratio of two slopes on the same times, so the fault cancelled in it. It
+         would have entered the matched cases, which are set by H1's rate.
