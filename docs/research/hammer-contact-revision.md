@@ -3921,6 +3921,31 @@ registered before any new solve).**
     g3d/ship/g3_held.patch, which applies to 2531feb). The generator changes are committed: they
     are tooling only, and an uncorrected emit is byte-identical.
   - **For the maintainer:** keep the hold, or ship over the flip as a recorded decision.
+- **Decision (2026-11-25): the maintainer ships over the MIDI 66 flip.** Any other verdict change
+  goes back to the maintainer.
+- **Amended before shipping (2026-11-25; post hoc, from a unit-test failure).**
+  - **What failed.** `test_law_centred_rest_is_the_fault_state` (service manual §18): with the
+    reed at rest centred in the band, H2 must exceed 10 times H1. On the corrected tables H2/H1 is
+    4.1 / 3.0 / 39.5 / 9.3 by section (2D: 24 / 25.5 / 77 / 38).
+  - **Diagnosis.** Direct 3D solves were run at each band centre and at the test's swing either
+    side of it (h 0.1 and 0.05).
+    - Their ratio's odd part there is 0.00-0.01 % in the bass and treble, and 0.02-0.05 % in the
+      middle.
+    - The spline through the registered knots (0.5 mm apart in the band) gives 0.08-0.11 %. It
+      misses the direct solves by up to 0.19 %.
+    - So the knots under-resolve the correction's shape in the band. The near-zero centred H1
+      exposes it.
+  - **Amendment.** Knots every 0.125 mm over -1 to +2.5 mm and every 1 mm outside (-12 to -2,
+    -1.5, and 3 to 12): 51 per section, the registered 17 among them.
+    - Same corners, the h 0.1 ratios, and known answer 2 at h 0.05 at every new knot. The
+      sensitivity build is redone at h 0.1.
+  - **New known answer (knot convergence), before any score.**
+    - The spline through the new knots matches direct h 0.1 solves within 0.03 % at off-knot
+      test points: the band-centre points above, and -6.5, -2.5, +3.5 and +6.5 mm. That is ten
+      times under the h-halving shift.
+    - The centred-rest unit test passes on the emitted tables, unchanged.
+  - Everything after the known answers runs as registered: the anchor re-hold, the re-score, the
+    sensitivity build.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
