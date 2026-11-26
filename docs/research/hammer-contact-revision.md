@@ -5011,3 +5011,40 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        here. Selection also needs the recording-side detection counts. Whether the 460 ms window
        may stand in where the candidate's finds too few lines is a methods question, asked with
        this table.
+     - **Result (2026-11-26; `local-docs/pickup-rev/a3a/properties_ship.json`).** The reader's
+       known answer passes after the change. **The first candidate meets the decay property at
+       no scored note, under either window and either component set.**
+
+       | Property | Candidate's window (200 ms, ±100 Hz) | Comparison (460 ms, ±40 Hz) |
+       |---|---|---|
+       | 7, lines found of 7 | none at MIDI 47, 48, 50 and 59; 3 at C4, 5 at F4, 6 at G4, 7 from A4 up | 5 to 7 at every note |
+       | 1, slow corner (bar 2 dB) | 1.98 dB at C4, then 2.1 to 5.7 dB | 2.9 to 12.6 dB |
+       | 1, fast corner (bar 3 dB) | 3.0 to 13.2 dB | 4.1 to 25.0 dB |
+       | 2, prescribed line (bar 1 dB) | within 0.2 dB wherever a line is read; not read at MIDI 47-50 | within 0.1 dB at every note |
+       | 4, path (bar 1 dB) | within 0.2 dB wherever read | within 0.2 dB at every note |
+       | 5, transduction (6 dB) | over at C4, F4 and G4 (6.9 to 8.1 dB); met from A4 up | over from MIDI 47 to G4 (6.5 to 15.5 dB); unread at F4 and A4; met from B4 up |
+       | 5 at the 3 dB alternative | met from MIDI 74 up only | met from MIDI 74 up only |
+
+       - The nearest miss is C4 in the candidate's window: 1.98 dB on the slow corner and 3.14 dB
+         on the fast, on three lines of seven.
+       - The component set changes one verdict: G4's transduction in the comparison window
+         (5.9 dB under k = -2..2, 6.5 dB under -3..3).
+       - The contact ends 0.9 to 2.3 ms after it starts at v_ff at every scored note, so the 5 ms
+         skip clears it on the shipped instrument, B3 and C4 included.
+       - The prescribed line was first rendered at constant Q, on two notes, and read low by
+         exactly property 1's shift. It is rendered at the fundamental's rate, so that property 2
+         tests the reading and property 1 the decay.
+       - In the treble the shift is the plain decay bias: a lone line shifts by the same amount.
+         In the folded middle the cluster moves more than a lone line, and unequally by component
+         (at C4 the components shift 1.6 to 3.3 dB between the first two laws where a lone line
+         shifts 0.9 dB). Modes 3-7 are not the cause: with them removed every reading is
+         unchanged. The cause is not established.
+     - **Read.** By the correction plan's rule a note that fails the decay property under the
+       first candidate is not scored until the second exists. That is now every scored note, not
+       only the top treble. So the corrected statistic waits for the Sensor's at-strike feature,
+       or falls to the third candidate (the registered window, with the middle grade report-only),
+       which the maintainer is asked about before it is used. The methods question about the
+       460 ms window is moot: it fails the decay property by more at every note.
+       - Carried to the second candidate: in the folded middle the cluster's components do not
+         move together between decay laws, so an extrapolation of each component at one fitted
+         rate must itself pass property 1 there before it is used.

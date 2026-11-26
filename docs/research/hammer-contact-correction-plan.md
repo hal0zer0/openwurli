@@ -349,6 +349,13 @@ review).**
      reproduction check, hashes first, never as input.
   4. The physics review gives no further advice on choosing among the registered candidates or
      their parameters.
+- **Model-side properties run 2026-11-26** (registered and reported in the plan's §6 step 6, study
+  A3a: properties 1, 2, 4, 5 and 7 on the shipped instrument at the nineteen scored notes). The
+  first candidate meets property 1 at no scored note: the slow corner reads 1.98 to 5.7 dB against
+  2 dB and the fast corner 3.0 to 13.2 dB against 3 dB. It also finds no cluster line at MIDI 47-50
+  and at B3. So no note is scored until the second candidate exists, and that candidate must pass
+  property 1 in the folded middle, where the cluster's components do not move together between
+  decay laws.
 - **A minimum per grade.** A grade's F1 is a hard term only with at least four scored notes: under
   the quarter rule, a grade with fewer fails on any single note.
 - **One window per note,** the same on both sides.

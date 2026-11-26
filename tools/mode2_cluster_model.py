@@ -53,23 +53,35 @@ KNOWN = {59: (-85.98, -52.69, 7), 60: (None, -50.05, 6), 65: (-79.43, -54.42, 7)
 KNOWN_LAW = "constant-Q"
 
 
-def carrier_and_cluster(analyze, wav, f1, f2):
-    """(carrier, cluster, lines found), dB re H1; None where nothing is detected."""
-    bands = sensor_bands(analyze, wav, SKIP_MS, WINDOW_MS, BAND_HZ, max(RANGE_LO_HZ, RANGE_LO_F1 * f1),
+def components(analyze, wav, f1, f2, skip_ms=SKIP_MS, window_ms=WINDOW_MS, band_hz=BAND_HZ, line_tol=LINE_TOL,
+               k_max=CLUSTER_K):
+    """(H1's level, dBFS; {k: the band at f2 + k f1, dB re H1}) for one window; (None, {}) where H1 is not detected."""
+    bands = sensor_bands(analyze, wav, skip_ms, window_ms, band_hz, max(RANGE_LO_HZ, RANGE_LO_F1 * f1),
                          f2 + RANGE_HI_F1 * f1)
     h1 = h1_of(bands, f1) if bands else None
     if h1 is None:
-        return None, None, 0
+        return None, {}
     found = {}
-    for k in range(-CLUSTER_K, CLUSTER_K + 1):
+    for k in range(-k_max, k_max + 1):
         f = f2 + k * f1
         if f <= LOWEST_COMPONENT_F1 * f1:
             continue
-        near = [b for b in bands if abs(b["centre_hz"] - f) < max(LINE_TOL[0], LINE_TOL[1] * f)]
+        near = [b for b in bands if abs(b["centre_hz"] - f) < max(line_tol[0], line_tol[1] * f)]
         if near:
             found[k] = max(b["candidate_dbfs"] for b in near) - h1["candidate_dbfs"]
-    cluster = 10 * math.log10(sum(10 ** (x / 10) for x in found.values())) if found else None
-    return found.get(0), cluster, len(found)
+    return h1["candidate_dbfs"], found
+
+
+def power_sum(levels_db):
+    """The power sum of levels in dB; None for none."""
+    levels_db = list(levels_db)
+    return 10 * math.log10(sum(10 ** (x / 10) for x in levels_db)) if levels_db else None
+
+
+def carrier_and_cluster(analyze, wav, f1, f2):
+    """(carrier, cluster, lines found), dB re H1; None where nothing is detected."""
+    _, found = components(analyze, wav, f1, f2)
+    return found.get(0), power_sum(found.values()), len(found)
 
 
 def main():
