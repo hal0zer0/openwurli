@@ -41,6 +41,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lines the reed takes from the RF shield and the neighbouring reeds as it
   moves. Every section is re-solved that way. The change is small: each
   table's swing grows 1-3 %, and levels and harmonics move by under 0.3 dB.
+- **The pickup law now accounts for the fingers' finite length.** The field
+  solve treated the pickup's fingers as endlessly long. A 3D solve of the
+  comb's measured shape corrects each section's law: the fingers run a few
+  millimetres past the reed's tip into the comb's solid spine. The law's value
+  at the reed's rest point is unchanged, but the farther the reed swings, the
+  more the law departs from the 2D solve: its capacitance is 16-41 % higher 3 mm from rest and 57-78 %
+  higher 9 mm away. The bass comb's shape comes from a scaled photo of a
+  200A, the middle and treble from a 207VA. The effect is mostly where the
+  reed swings farthest. After a hard strike, the fundamental of notes up to
+  C4 swells 0.3-0.9 dB less. At a medium touch, the low notes' third
+  harmonic sits about 0.5 dB lower against the fundamental. Middle and
+  treble notes decay at most 0.07 dB/s faster.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
@@ -65,8 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
 - **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -31.72 dB,
-  including the pickup law's and the air drag's changes).
+  at the same preamp-input level as before (`target_db` -29.55 -> -31.47 dB,
+  including the changes to the pickup law and the air drag).
 
 ### Added
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every
@@ -133,8 +145,8 @@ law. If you port or embed `openwurli-dsp`:
 - **Copy the generated tables again.** `hammer_tables.rs` is new: per-key
   finite-element modes, pickup coupling, felt and integrator settings
   (`tools/gen_hammer_tables.py` from `tools/data/hammer_instrument.json`).
-  `pickup_tables.rs` is regenerated: the fingers' total charge, with the
-  bass sections out to ±12 mm. Bass reeds now swing about 9 mm at velocity
+  `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
+  correction for their finite length, and the bass sections out to ±12 mm. Bass reeds now swing about 9 mm at velocity
   127, so a port that clamps swing to the old tables' reach will clip the
   strike. `air_drag_tables.rs` is new too: each key's drag coefficient
   against swing (`tools/air_drag_egorov.py --emit-rust`).

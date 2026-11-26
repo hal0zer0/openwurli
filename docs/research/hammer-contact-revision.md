@@ -3905,7 +3905,8 @@ registered before any new solve).**
         fails (+3.95 against the edge's +2.5).
       - **Post hoc attribution.** The anchor change alone (2D tables at -31.49) leaves every rate
         unchanged to the printed digit. The corrected tables at -31.72 reproduce the re-score's
-        rates. So the flip comes from the law's shape.
+        rates. So the flip comes from the law's shape (corrected below: from the under-resolved
+        knots).
     - **Criterion 2:** C2 4.29, FAIL (it was 4.15); C4 7.37, PASS (7.34).
     - **Criterion 3 (report):** the H1 rise at MIDI 36 / 48 / 60 is +9.79 / +12.65 / +5.11 dB,
       against +10.30 / +13.52 / +5.43.
@@ -3946,6 +3947,43 @@ registered before any new solve).**
     - The centred-rest unit test passes on the emitted tables, unchanged.
   - Everything after the known answers runs as registered: the anchor re-hold, the re-score, the
     sensitivity build.
+- **Result after the knot amendment (2026-11-25; local-docs/pickup-rev/g3d/ship/k51/). No
+  registered verdict changes. The MIDI 66 flip came from the under-resolved knots, not the end
+  correction. Shipped.**
+  - **Known answers.**
+    - Known answer 2 at every new knot: 0.25-0.39 %.
+    - Knot convergence: the spline is within 0.019-0.025 % of the direct off-knot solves, against a
+      bar of 0.03 %.
+    - The centre odd part now follows the direct solves: spline -0.00009 / -0.00008 / -0.00040 /
+      +0.00006, direct -0.00006 / -0.00004 / -0.00055 / -0.00001.
+    - The centred-rest unit test passes on the emitted tables, and so does every other test in the
+      two crates.
+  - **End term.** r(rest) is 1.07-1.24. r(u) / r(rest) is 1.33-1.41 at -3 mm, 1.16-1.25 at +3,
+    1.66-1.78 at -9 and 1.57-1.67 at +9.
+  - **Anchor.** Re-held from -31.72 to -31.47 dB; it measures -55.644 dBFS.
+  - **Re-score**, against the constant-Q re-score:
+    - **Criterion 1: 8 of 13, unchanged.** MIDI 66 decays at -6.55 dB/s, inside its band.
+      - Middle and treble notes decay 0.01-0.07 dB/s faster, toward the recordings.
+      - The bass's rise drops by 0.16-0.30 dB/s at 38-46, toward the recording. At 50 it drops by
+        0.09, away from it.
+      - So the 17-knot spline's in-band error had moved the middle the other way.
+    - **Criterion 2:** C2 4.29, FAIL (was 4.15); C4 7.42, PASS (7.34).
+    - **Criterion 3 (report):** the H1 rise at MIDI 36 / 48 / 60 is +9.79 / +12.65 / +5.12 dB,
+      against +10.30 / +13.52 / +5.43.
+    - **Criterion 7 (report):** H2/H1 and H3/H1 are +6.5 / +7.8 dB at 38 (+6.7 / +8.3), and
+      +3.4 / +5.9 at 42 (+3.5 / +6.4).
+    - **10a and 10b:** the verdicts are unchanged.
+    - **Step-5 report checks:** checks 2 and 6 are unchanged; check 5's spans move by at most
+      0.3 dB.
+  - **Sensitivity (the dim band's second branch, report-only):** every verdict as shipped, and
+    MIDI 66 reads -6.56.
+  - **Shipped:** pickup_tables.rs and the SPICE law regenerated from the 51-knot corners;
+    `target_db` -31.47. The maintainer's decision to ship over the flip was not needed.
+  - **Limits.**
+    - The comb stays mirrored across the cell, and the planes stay infinite.
+    - One instrument per register.
+    - Normalised at rest, so the sections' 3D-to-2D ratios at rest (1.07-1.24) are not carried.
+    - The -120 mm plane is not corrected.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?

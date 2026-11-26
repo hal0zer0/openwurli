@@ -73,6 +73,30 @@ attribution. At the shipped plane (-12 mm) each section's range grows 0.9-2.8 % 
 registered check changes verdict. With a far plane at -120 mm, the bass tails change asymmetry,
 and A1/C2's fundamental at MIDI 127 drops 6-8 dB (the hammer-contact plan's step-6 ear gate).
 
+**The fingers' finite length (revised 2026-11-25; hammer-contact plan §5s G2-G3).** The 2D solve
+extrudes the cross-section, so fingers, reed and planes run without end along the reed. In the
+instrument the fingers are the comb's teeth.
+- Each finger starts at a free end on the reed's root side, runs past the reed's tip, and joins the
+  comb's spine, which closes the slot beyond the tip.
+- A 3D solve of that shape (`tools/pickup_field3d.py`) gives each section a ratio r(u): the
+  fingers' total charge in 3D over the 2D value, per unit finger length. It is taken on 51 knots,
+  every 0.125 mm across the band and every 1 mm outside.
+- The shipped law is the 2D table times r(u) / r(rest) (`--apply`). It is normalised at rest, so
+  the law's value at rest is unchanged and only its shape moves.
+- The ratio rises away from rest on both sides: by 16-41 % at 3 mm and 57-78 % at 9 mm. So the
+  finite fingers deepen the law's tails.
+- Geometry, as L_o (the finger's free end to the reed tip) / g (the tip to the spine):
+
+  | Reeds | L_o / g (mm) | Source |
+  |---|---|---|
+  | 1-14 | 8.9 / 2.0 | scaled photo read of a 200A, median of the readable reeds |
+  | 15-20 | 8.5 / 3.5 | the same |
+  | 21-42 | 8.6 / 3.7 | a 207VA |
+  | 43-64 | 7.6 / 2.0 | a 207VA |
+
+- Limits: the comb stays mirrored across the cell, the planes stay infinite, and there is one
+  instrument per register. At the shipped plane no registered check changes verdict.
+
 In the model, with `disp` the reed's modal displacement (model units, ≈1 at ff):
 
 ```text
