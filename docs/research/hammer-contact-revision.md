@@ -5596,3 +5596,49 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          fundamental vanishes.
        - The physics review's guess (reed loss at 70 and 82) is not tested against a recording
          by this study.
+   - **Study C3c, the rest position scanned outward (hammer-contact-correction-plan.md, C3;
+     registered 2026-11-26, before any run; report-only; model only).** The physics review has
+     seen study C3b. It confirms the first-order argument (at a distance d from the symmetric
+     point the fundamental is d times a function of the swing, plus terms in d cubed) and
+     withdraws its second known answer. The transduction case it should have posed is the other
+     direction. A reed resting farther outside the band sits in the fringe tail, where the
+     output comes mostly from the excursions toward the finger's edge, so the fundamental falls
+     faster than the swing.
+     - **Seen before this registration:** all of C3b, including that the rate at MIDI 58 and 62
+       is fastest at the outermost position it scanned.
+     - **Range (the physics review's).** Rest positions from the shipped 0.085 mm outside the
+       band out to 1.6 mm outside it.
+       - Near end: the technician's "piece of paper", 0.07 to 0.10 mm.
+       - Far end: the service manual's p. 34 bends the pickup ends 1/32 to 1/16 in (0.8 to
+         1.6 mm) on a note still too loud after centring. How much of that bend reaches the
+         rest offset is a judgement, so 1.6 mm is a generous edge and not a typical value.
+       - Anything past about 0.2 mm is voicing done on purpose, not drift (judgement).
+     - **Scan.** C3b's reader, known answers (re-run first) and builds. Steps of 0.05 mm
+       outward from the shipped position. The first step whose ends bracket the recording's
+       rate is bisected to 0.05 dB/s or 0.001 mm; otherwise "not reached", with the fastest
+       rate found. A position is scored only where the strike's mode-1 swing stays inside the
+       solved table.
+     - **Reported at each miss:** the position reached, or not reached. At a reached position,
+       against the shipped one (the anchor not re-held):
+       - the change in the render's level (RMS from 100 to 400 ms, the anchor's window) and in
+         H1's level in the first window;
+       - H2 minus H1 in the first window, at both positions;
+       - R_2 there, beside the shipped, doubled-loss and matched-loss values, on common windows.
+     - **R_2 is read at MIDI 70 and 82 only.** C3b set the limits: R_2 holds under a loss change
+       only from about MIDI 70 up, and R_3 moves with loss at 70 and is at the floor above.
+       The yardstick is the passing notes' spread over MIDI 74, 78 and 86 (0.08 on C3b's
+       values); MIDI 66 is left out because the reed still folds there.
+     - **Read (the physics review's), at each of MIDI 70 and 82:**
+       - not reached in range: the transduction case is out at that note;
+       - reached, and R_2 differs from the doubled-loss R_2 by more than the yardstick: reading
+         the recording's R_2 at that note becomes admissible. Its scoring is registered first,
+         blind to the recording;
+       - reached, and R_2 does not differ by that much: the statistic cannot tell the two
+         cases apart at that note. That is reported.
+       - Out at both notes: the loss study follows.
+     - **MIDI 58 and 62 go to the loss study whatever the scan finds.** A power law in
+       frequency can pass them together with MIDI 66; they are the smooth part.
+     - **The physics review's guess, recorded with the test:** reached at both 70 and 82 inside
+       1.6 mm, at a level cost of several dB at MIDI velocity 80, about 70 %. Whether R_2 then
+       separates from a loss it does not call.
+     - Nothing is tuned from any of this.
