@@ -4673,3 +4673,15 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      - So the gate hears candidate 1 against candidate 3 on the current build, level-matched, at
        both planes. Candidates 1 and 2 passed every check, so a change of pick is a voicing
        choice, as the pick was.
+   - **Ear gate, candidates (2026-11-25; blind; the maintainer, in a DAW).** The build was e575b5b
+     at -12 mm, as two plugins, "Gate X" and "Gate Y". Each was level-matched at C4 (the anchor
+     re-held per build); the key was sealed until the pick.
+     - **Pick: Y, candidate 3 (pair 1371), the shipped instrument.** It stays, now chosen blind.
+     - In the maintainer's words: X (candidate 1) "sounds overall inferior, it sounds like there's a
+       high and/or low pass, it's thin and tinny". Y "sounds overall much better, but still needs
+       work": "still more beow than I'd like".
+     - The chain is identical in both builds. Only the hammer tables and the anchor differ, so the
+       filtered quality is the strike's.
+     - **The "beow" note stands, open.** The pick is better than the alternative, not a cure.
+       Which physics carries it is not established. The words stay the maintainer's.
+     - The plane half of the gate waits for the -120 corrected build of candidate 3.
