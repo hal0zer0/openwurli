@@ -4036,6 +4036,42 @@ registered before any new solve).**
     - The registered checks are re-scored on it (report: the plane is the ear gate's choice).
     - K is re-run: H1 and H2-H9, -120 minus -12, at A1 and C2, both planes corrected.
   - Nothing ships from this unless the ear gate picks -120.
+  - **Result (2026-11-26; local-docs/pickup-rev/g3d/ship/p120/). Report only: nothing ships and
+    no plane is chosen here.** Since this was registered, the methods ruling of 2026-11-25 took
+    the plane away from the ear gate, and it is not chosen before study C1 and step A8.
+    - **Known answers, all passed.**
+      1. The extruded solves equal the 2D total within 1e-9 % of range, against 0.5 %.
+      2. h 0.05 at the 17 knots: at most 0.23 / 0.31 / 0.24 / 0.40 % by section, against 1 %.
+      3. Knot convergence: 0.019 / 0.024 / 0.022 / 0.019 %, against 0.03 %.
+    - **End term at -120.** r(rest) is 1.04-1.21. r(u) / r(rest) is 1.31-1.39 at -3 mm, 1.20-1.31
+      at +3, 1.62-1.74 at -9 and 1.78-1.93 at +9.
+    - **Anchor.** At the shipped `target_db` C4 reads 0.14 dB hotter than at -12. Re-held at
+      -31.61 dB; it measures -55.645 dBFS.
+    - **K, -120 minus -12, both planes corrected, MIDI 127.**
+      - The fundamental falls 11.1 dB at A1 and 8.0 dB at C2. The physics review's figure for the
+        converged plane (11-13 dB at A1) holds at its lower edge.
+      - H2 to H9 move by -0.66 to +0.66 dB. H6 and H8 pass K's 0.5 dB read, by at most 0.16 dB.
+    - **Re-score on the -120 build, against the shipped build's:**
+      - **Criterion 1: 7 of 13 (shipped 8).** MIDI 42 flips to FAIL: the model's rise is
+        3.93 dB/s against a band top of 3.9 (shipped 3.14). The bass rises more at -120: +5.03 at
+        38 (shipped +3.95), +2.05 at 46 (+1.56), +0.61 at 50 (+0.29). From MIDI 54 up the rates
+        move by at most 0.07 dB/s.
+      - **Criterion 2:** C2 falls 4.39 dB against a bar of 4.41, FAIL by 0.02 dB (shipped 4.29).
+        C4 7.62, PASS (7.42).
+      - **Criteria 3 and 6 (report):** the H1 rise at MIDI 36 / 48 / 60 is +11.35 / +17.00 /
+        +6.54 dB (shipped +9.79 / +12.65 / +5.12).
+      - **Criterion 7 (report):** H2/H1 and H3/H1 are +8.6 / +9.5 dB at 38 (shipped +6.5 / +7.8;
+        the recording +9.3 / +6.9) and +5.1 / +7.2 at 42 (+3.4 / +5.9; the recording
+        +3.9 / +6.4).
+      - **10a: both grades pass, as shipped.** One more note is over its bar in the middle grade:
+        MIDI 48 reads -43.7 dB against a bar of -46.3, where at -12 the line is not detected. B3
+        and C4 read 4.8 and 2.7 dB higher; from F4 up every row is within 0.8 dB of shipped.
+        **10b passes** (-77.5 dB; shipped -76.8).
+      - **Step-5 report checks:** checks 2 and 6 are the strike's and are identical. Check 5's
+        spans widen by up to 0.4 dB in the bass and move by at most 0.3 dB elsewhere.
+    - **What the plane changes, in one line.** It lowers the bass fundamental at ff by 8-11 dB
+      and leaves the harmonics within 0.7 dB. Every bass figure read re H1 rises with it, and so
+      do the bass fundamental's swell and its rate of rise.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
