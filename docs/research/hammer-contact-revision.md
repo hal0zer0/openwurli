@@ -1,7 +1,15 @@
 # Hammer–reed contact revision (plan, reviewed DRAFT)
 
-Status: plan only. Nothing here is implemented. Sound change: ships as a minor version. Physics
-review 2026-10-29; its answers are folded in below.
+**Status, 2026-11-26.** Steps 0 to 4 of §6 are done on the `hammer-contact` branch: the contact
+model is implemented in the engine and played. Step 5 has run: the level anchor is re-held and the
+registered checks are scored, with criterion 2 failing at C2 at ff. Step 6 (ear gate, retrain,
+release) is on hold behind a review of the modelling since v0.9.1. That review, its findings, what
+is open and what each item waits on are in `hammer-contact-correction-plan.md`; read its status
+block first. Nothing is released. Sound change: ships as a minor version.
+
+This file is the record: every study is registered here before it runs and its result is written
+below its registration. The latest are at the end of §6 step 6 (studies A2 to C3e) and in §5q
+(side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
 
 ## 1. Goal
 
