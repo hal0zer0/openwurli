@@ -595,7 +595,13 @@ fn cmd_render(args: &[String]) {
         * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
     let mut final_output = vec![0.0f64; n_samples];
     for i in 0..n_samples {
-        let attenuated = preamp_output[i] * drive_gain; // the drawn volume network, as the engine
+        // The drawn volume network's resistive gain, as the engine's. The engine's C-9 pole
+        // (tables::volume_pot_pole_hz) is NOT applied: its corner (33 kHz at full volume) is above
+        // this base-rate stage's Nyquist frequency, where the engine's one-pole is a bypass. So
+        // above the preamp this is not the engine's chain, by up to 0.24 dB at 10 kHz at full
+        // volume (docs/research/hammer-contact-revision.md, study A4a). `calibrate` and
+        // `render-poly` share this.
+        let attenuated = preamp_output[i] * drive_gain;
         let amplified = if no_poweramp {
             attenuated
         } else {
@@ -1610,7 +1616,7 @@ fn run_calibrate(
                 * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
             let mut t5_buf = vec![0.0f64; n_samples];
             for i in 0..n_samples {
-                let attenuated = t4_buf[i] * drive_gain; // the drawn volume network, as the engine
+                let attenuated = t4_buf[i] * drive_gain; // resistive only: no C-9 pole (see cmd_render)
                 let amplified = power_amp.process(attenuated);
                 t5_buf[i] = speaker.process(amplified) * tables::POST_SPEAKER_GAIN;
             }
@@ -1827,7 +1833,7 @@ fn cmd_render_poly(args: &[String]) {
         * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
     let mut final_output = vec![0.0f64; n_samples];
     for i in 0..n_samples {
-        let attenuated = preamp_output[i] * drive_gain; // the drawn volume network, as the engine
+        let attenuated = preamp_output[i] * drive_gain; // resistive only: no C-9 pole (see cmd_render)
         let amplified = if no_poweramp {
             attenuated
         } else {

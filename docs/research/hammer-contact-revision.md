@@ -6049,6 +6049,9 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        criterion 2 does not block, covers the choice of a candidate. If it does, the methods
        ruling's wording goes in the record (study C1). The branch rule is re-read when C1
        repeats on stage 8's posterior.
+       - **Settled by the maintainer, 2026-11-26: it does not** (the correction plan's §2,
+         the last block). Rule 7 blocks a candidate that fails criterion 2 where some admitted
+         instrument passes. The branch keeps its working instrument until step 3 next runs.
    - **Check T2, the soft treble as a falsifier (hammer-contact-correction-plan.md, B1 and B2;
      registered 2026-11-26, before the model-side run; no recording is in hand and none is
      read).** At soft strikes the shipped instrument's top notes fall far under its middle: at

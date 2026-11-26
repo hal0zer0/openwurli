@@ -35,24 +35,27 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 
 | Item | Waits on |
 |---|---|
-| A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
+| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers have not started: they hold it for the maintainer's priority call, given to them directly. A5 is built on the technician's gaps for reeds 21-64. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
 | C1 repeated on the new posterior | A7. |
-| What bends the recorded falls | The technician's light and firm takes. Two cheaper candidate reads are recorded under C3, unregistered. |
+| What bends the recorded falls | The technician's light and firm takes. The layered set's read is not pursued (the maintainer, 2026-11-26); the sign test stays recorded under C3, unregistered. |
 | The reed-bar loss study | The reed bars as built (photos or the technician), and two reference texts. |
-| D1, adoption of the side gaps | The maintainer, and the technician's answer on the bass gaps (two questions, to be forwarded). |
+| D1, adoption of the side gaps | Decided 2026-11-26: adopted. The engine's tables change once, after the technician's answer on the bass gaps (two questions, to be forwarded). |
 | D2, E1, E2 | Photos of the far closure; the caliper profile; bass reed 1. |
 | The default plane | Not before C1 on the new posterior and A8. The physics review's default is the converged plane. |
 
-*For the maintainer to decide (none urgent):*
-1. whether the shipping tables take the technician's side gaps, and when;
-2. the corrected mode-2 statistic: wait for the Sensor's at-strike level, or use the fallback;
-3. whether the 2026-11-24 call that criterion 2 does not block covers the choice of a candidate;
-4. the September wording "no thresholds, no parameter moves" against the mode-2 rule;
-5. whether the layered reference set's velocity layers are put to the reviewers as a two-strength
-   read (C3).
+*Decided by the maintainer, 2026-11-26 (§2, the last block):*
+1. the technician's side gaps are adopted; the engine's tables change once, after the bass answer;
+2. the corrected mode-2 statistic waits for the Sensor's at-strike level; no fallback;
+3. the 2026-11-24 call that criterion 2 does not block does not cover the choice of a candidate;
+4. the mode-2 rule is a bounded exception to the September ruling on the layered set;
+5. the layered set's velocity layers are not read for decay shape.
+
+*For the maintainer, outside this repo:* the priority call the Sensor's maintainers are holding
+the at-strike level for, and the technician asks to forward (the two bass-gap questions, and
+three light strikes of C4 in the DI recording).
 
 The methods reviewer's ruling and the physics review, both of 2026-11-25, are folded in below,
 with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut finding
@@ -152,6 +155,8 @@ to 0.42 mm (§5m), and F1-middle binds at MIDI 65-71 (§5o).
   check on 2026-10-30. The September ruling on this set (pickup-overlap-law.md) reads "no
   thresholds, no parameter moves". §5's sentence is reconciled with these when F1 is re-registered,
   and the maintainer sees that wording.
+  - **Decided 2026-11-26 (§2): a bounded exception.** The mode-2 rule may bind as a one-sided
+    upper bound, on the methods ruling's terms. Every other use of the set stays a picture.
 
 **Stated precisely:** the felt was identified under a statistic that carries a strict decay bias
 of 6-10 dB in the treble grade, and that in the middle grade compares carriers whose level depends
@@ -282,10 +287,38 @@ instrument tests nothing about the identification.
    - Whether the 2026-11-24 "non-blocking" decision was meant to cover selection too is the
      maintainer's to say. It would be recorded as choosing a falsified candidate over unfalsified
      ones.
+   - **It was not (the maintainer, 2026-11-26; the last block of this section).**
 5. **Side gaps (physics review): run D1 now, before A5.** Both F1 grades read through the pickup's
    transduction and the gaps set its field scale, so the calibration is then built once. Adoption
    stays a separate decision after its attribution table.
 6. **Release order:** settled above. The MLP retrain and the release wait.
+
+**The maintainer's decisions of 2026-11-26.** Each was put as a question with this work's
+recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
+
+1. **Side gaps: adopted.** The technician's figures for reeds 21-64 replace the 140B's. The
+   calibration and the re-identification use them now. The engine's tables change once, after the
+   technician's answer on the bass gaps (D1).
+2. **The corrected statistic: wait for the at-strike level.** The fallback is not taken. The
+   maintainer gives the Sensor's maintainers their priority call directly (A3).
+3. **The 2026-11-24 call does not cover the choice of a candidate.** The maintainer's answer: that
+   call followed the recommendation made at the time, and the goal is always "as close as we can
+   reasonably get to a 1:1 model".
+   - Read here as: the call carried no separate intent about selection, and the goal is served by
+     letting a registered check stand. So ruling 4's branch rule applies as written: where some
+     admitted instrument passes criterion 2, a candidate that fails it is blocked. The maintainer
+     has this reading and can correct it.
+   - Nothing moves now. The branch keeps its working instrument until step 3 next runs, and the
+     candidates are drawn again after the re-identification.
+4. **The mode-2 rule is a bounded exception to the September ruling on the layered set.** A
+   one-sided upper bound with a registered tolerance, a hard term only in a grade whose bias
+   budget closes (ruling 1), with unit-to-unit variation named on every verdict. Every other use
+   of that set stays a picture.
+   - It is a bound and never a target: no input moves to meet it. A bench measurement of the felt
+     outranks it when one arrives.
+5. **The layered set's velocity layers are not read for decay shape.** The maintainer's rule,
+   restated: the reference recordings are guidelines, with amplifiers, drive and possibly room
+   reverb in them, and physics, research, modelling and provable mathematics come first (C3).
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
@@ -381,6 +414,19 @@ review).**
      the onset-to-late change, a different quantity. Under this fallback the middle grade's F1 is
      report-only and only the treble grade's stays a hard term. It is knowingly a decay-dependent
      use of the set, so if it is the one selected, the maintainer is asked before it is used.
+     - **Not taken (the maintainer, 2026-11-26).** The work waits for the second candidate.
+  - **The second candidate's state (the Sensor's maintainers, 2026-11-26).** Not started; it is
+    held for a priority call that is the maintainer's to give them.
+    - Size: two to four working days for the request as written, after a half-day check of the
+      folded case on this plan's C4 pair of decay laws.
+    - The band constraint fits: a decay fit at ±40 Hz needs about 460 ms. Each extrapolation
+      then reaches back by the skip plus the filter's delay, so the bounds will be wider in the
+      low half than at ±100 Hz.
+    - The folded case is open. If the folded components are not single exponentials over that
+      window, the drift test refuses them, and the feature returns refusals at the folded
+      hard-strike notes. Property 1 would then fail there, and what replaces the extrapolation
+      (an earliest-time level with its bound, or a model of the fold) is this plan's to specify,
+      with their numbers in hand.
 - **Sealed.** The recording-side levels stay unread until a statistic is selected, as study G2's
   scores were sealed until its known answers passed. No known answer compares model with recording.
 - **Selection after a non-blind adviser (methods ruling): valid, on four conditions.**
@@ -842,6 +888,17 @@ review).**
       instrument, its layers are a vendor's and their strike strengths are nominal, so it
       would be report-only, and its reading would be registered with both reviewers first.
     - The technician's light and firm takes remain the decisive route.
+    - **The layered set's read is not pursued (the maintainer, 2026-11-26).** Asked whether the
+      set might be read this way, the maintainer restated the standing rule: "NONE of our
+      reference recordings are perfect. They are known/suspected to have alterations like amps
+      and drive and possibly room reverb. It's always been a rule that the existing samples are
+      guidelines not golden captures. Physics, research, modeling, and provable math beat
+      reference recording tweaks every time".
+      - That names a cause this section had not listed. A recording chain with drive bends a
+        fall more at a louder layer, and a room adds a slow tail to a fast fall. Either would
+        read as the signatures this idea looks for.
+      - So a bent fall on a reference recording may be the chain's and not the instrument's.
+        The technician's takes are direct, at a stated tap, and are the evidence that can tell.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
@@ -890,8 +947,12 @@ F to F4 move to E2.
     3.8 dB at -12 and 1.4 dB at -120.
   - An error of the first write-up is corrected there: gains read from the level tables are
     in the tables' unit, which moves 0.90 dB with the gap.
-  - **Open, the maintainer's call:** whether the shipping tables take the technician's gaps.
-    A5 is built on whichever law that leaves.
+  - **Decided by the maintainer, 2026-11-26: the technician's gaps are adopted.**
+    - A5 and the re-identification use them for reeds 21-64 now, with reeds 15-20 carried at
+      both ends of the bracket below.
+    - The engine's tables change once, after the technician's answer on the bass gaps, with one
+      attribution table. The 1.2 dB step at the 20|21 boundary is not put into the tables in the
+      meantime.
 - **The bass gaps (physics review, 2026-11-26, after the run): ask the technician, and carry a
   bracket until the answer comes.**
   - The 1.2 dB step at the 20|21 boundary marks which sections were re-measured. It is not a
