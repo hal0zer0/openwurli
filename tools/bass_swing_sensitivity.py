@@ -42,6 +42,19 @@ SHIPPED_INSTRUMENT = os.path.join(HERE, "data", "hammer_instrument.json")
 SHIPPED_CANDIDATE = "cand3"     # the candidate the export known answer is run on
 C2, C3, C4, D2 = 36, 48, 60, 38
 FLOOR_SCALES = (0.75, 1.25)     # criterion 2's input band: the 3.0 dB/s bass decay floor at these multiples
+A1 = 33
+EXPECT_RHO = -0.8               # registered expectation: criterion 2's margin against C2's swing, rank correlation
+EXPECT_CROSS_MM = (6.0, 6.8)    # registered expectation: the swing at which that margin crosses zero
+BASS_SPAN_KEYS = range(33, 46)  # the keys in the bass grade under every split (the lowest boundary is MIDI 46)
+SPAN_FROM = (1, 64)             # check 5's span: the attack level at MIDI 127 minus the level at these velocities
+FOLD_NOTES = (A1, C2, C3, C4)   # study A2b's notes
+D2_KEY = str(D2)
+# The statistics tabulated against C2's swing: name -> (line, which side of the line is the passing one), or None
+# where the registered tool reads no line. Lines are the registered tools' own.
+LINES = {"criterion 2 margin, dB": (0.0, "above"),            # fall minus the bar (half the reed's mode-1 fall)
+         "criterion 2 largest rise, dB": (0.5, "below"),       # ff_criteria_check.RISE_MAX_DB
+         "criterion 6 rise at C2, dB": (6.0, "below"),         # ff_criteria_check.SWELL_READ_DB
+         "criterion 6 rise at C3, dB": (6.0, "below")}
 
 
 def export(cand_path, inst_path):
@@ -169,16 +182,59 @@ def load_scores(d, name):
     return out
 
 
+def statistics(sc):
+    """One instrument's tabulated statistics from its scores (name -> value; None where a reading is missing)."""
+    out = {"criterion 2 margin, dB": sc["crit2_fall_db"] - sc["crit2_bar_db"],
+           "criterion 2 largest rise, dB": sc["crit2_rise_db"],
+           "criterion 6 rise at C2, dB": sc["crit6_rise_db"][str(C2)],
+           "criterion 6 rise at C3, dB": sc["crit6_rise_db"][str(C3)],
+           "criterion 3 rise at C2, dB": sc["crit3_rise_db"][str(C2)],
+           "criterion 3 rise at C4, dB": sc["crit3_rise_db"][str(C4)]}
+    d2 = sc["decay"].get(D2_KEY)
+    out["criterion 1 at D2, model minus recording, dB/s"] = None if d2 is None else d2["model"] - d2["rec"]
+    c7 = sc["decay"].get(f"c7_{D2_KEY}")
+    for k, name in enumerate(("H2/H1", "H3/H1")):
+        out[f"criterion 7 at D2, {name} model minus recording, dB"] = (
+            None if c7 is None or c7["model"][k] is None or c7["rec"][k] is None else c7["model"][k] - c7["rec"][k])
+    if "step5" in sc:
+        rows = sc["step5"]["rows"]
+        for v in SPAN_FROM:
+            out[f"bass span, MIDI 127 minus {v}, dB (median, MIDI {BASS_SPAN_KEYS[0]}-{BASS_SPAN_KEYS[-1]})"] = float(
+                np.median([rows[str(m)]["new_db"]["127"] - rows[str(m)]["new_db"][str(v)] for m in BASS_SPAN_KEYS]))
+    fold = sc["fold"]
+    for m in FOLD_NOTES:
+        h1 = [fold["rows"][f"{m}/{v}"][0] for v in fold["velocities"]]
+        if any(x is None for x in h1):
+            out[f"fold at MIDI {m}: H1 at 127 minus its peak, dB"] = out[f"fold at MIDI {m}: velocity of H1's peak"] = None
+            continue
+        out[f"fold at MIDI {m}: H1 at 127 minus its peak, dB"] = h1[-1] - max(h1)
+        out[f"fold at MIDI {m}: velocity of H1's peak"] = fold["velocities"][int(np.argmax(h1))]
+    return out
+
+
+def verdict(sc):
+    """Criterion 2 over the input band: pass on all three floors, fail on all three, or inside the inputs."""
+    p = [sc["crit2_pass"]] + [sc[f"crit2_floor{x:g}"]["passed"] for x in FLOOR_SCALES]
+    return "pass" if all(p) else "fail" if not any(p) else "inside"
+
+
+def bracket(x, good):
+    """(largest swing on the passing side, smallest swing on the failing side); None where a side is empty."""
+    return (max((a for a, g in zip(x, good) if g), default=None), min((a for a, g in zip(x, good) if not g), default=None))
+
+
 def cmd_report(a):
+    from scipy.stats import spearmanr
     man = json.load(open(os.path.join(a.dir, "draw.json")))
     rows = {}
     for name in man["instruments"]:
         s = load_scores(a.dir, name)
         if s is not None:
             rows[name] = s
-    json.dump(dict(manifest=man, scores=rows), open(os.path.join(a.dir, "report.json"), "w"), indent=1)
     print(f"{len(rows)} of {len(man['instruments'])} instruments scored")
     key = lambda n: rows[n]["swings_mm"]["127"][str(C2)]  # noqa: E731
+    stats = {n: statistics(rows[n]) for n in rows}
+    verdicts = {n: verdict(rows[n]) for n in rows}
     print("instrument | C2 swing at 127, mm | criterion 2: fall / bar, margin | floor x0.75 / x1.25 | "
           "criterion 6 rise C2 / C3 | step 7")
     for name in sorted(rows, key=key):
@@ -188,6 +244,69 @@ def cmd_report(a):
               f"{s['crit2_fall_db'] - s['crit2_bar_db']:+5.2f} {'pass' if s['crit2_pass'] else 'FAIL'} | {fl} | "
               f"{s['crit6_rise_db'][str(C2)]:+5.1f} / {s['crit6_rise_db'][str(C3)]:+5.1f} | "
               f"{m.get('step7_passes', 'candidate')}")
+    drawn = [n for n in rows if man["instruments"][n]["kind"] == "draw"]
+    governing = [n for n in drawn if all(man["instruments"][n]["step7_passes"])]
+    x = [key(n) for n in drawn]
+    table = {}
+    print(f"\nEach statistic against C2's swing at MIDI 127, over the {len(drawn)} drawn instruments "
+          "(rank correlation; range; where it has a line: largest swing passing, smallest swing failing)")
+    for name in next(iter(stats.values())) if stats else ():
+        pts = [(xi, stats[n][name]) for xi, n in zip(x, drawn) if stats[n].get(name) is not None]
+        if len(pts) < 3:
+            continue
+        xs, ys = zip(*pts)
+        rho = float(spearmanr(xs, ys)[0]) if len(set(ys)) > 1 else None
+        row = dict(n=len(pts), rank_correlation=rho, lowest=min(ys), highest=max(ys))
+        text = f"  {name}: n {len(pts)}, rho {'n/a' if rho is None else f'{rho:+.2f}'}, {min(ys):+.2f} to {max(ys):+.2f}"
+        if name in LINES:
+            line, side = LINES[name]
+            good = [(y >= line) if side == "above" else (y <= line) for y in ys]
+            row.update(line=line, passing=sum(good), largest_swing_passing_mm=bracket(xs, good)[0],
+                       smallest_swing_failing_mm=bracket(xs, good)[1])
+            text += (f"; line {line:g}: {sum(good)} of {len(good)} on the passing side, bracket "
+                     f"{bracket(xs, good)[0]} / {bracket(xs, good)[1]} mm")
+        table[name] = row
+        print(text)
+    expectation = None
+    if drawn:
+        margin = [stats[n]["criterion 2 margin, dB"] for n in drawn]
+        rho = float(spearmanr(x, margin)[0])
+        lo, hi = EXPECT_CROSS_MM
+        under = [n for n, xi, mi in zip(drawn, x, margin) if xi < lo and mi <= 0]   # should have passed the bar
+        over = [n for n, xi, mi in zip(drawn, x, margin) if xi > hi and mi >= 0]    # should have failed it
+        holds = rho <= EXPECT_RHO and not under and not over
+        expectation = dict(rank_correlation=rho, registered_rho=EXPECT_RHO, registered_crossing_mm=EXPECT_CROSS_MM,
+                           below_the_band_not_over_the_bar=under, above_the_band_over_the_bar=over, holds=holds,
+                           n_below_band=sum(xi < lo for xi in x), n_above_band=sum(xi > hi for xi in x))
+        print(f"\nRegistered expectation: rank correlation {rho:+.3f} (registered {EXPECT_RHO} or stronger); "
+              f"under {lo} mm with no margin: {len(under)} of {expectation['n_below_band']}; over {hi} mm with a "
+              f"margin: {len(over)} of {expectation['n_above_band']}: {'HOLDS' if holds else 'FAILS'}")
+    cells = {}
+    print("\nPer shield row and verdict corner: built, rejected (by step), then criterion 2 pass / inside / fail, "
+          "all built | governing")
+    for cell, c in man["cells"].items():
+        names = [t["built"] for t in c["tried"] if "built" in t and t["built"] in rows]
+        rej = {}
+        for t in c["tried"]:
+            if "rejected" in t:
+                step = t["rejected"].split(":")[0]
+                rej[step] = rej.get(step, 0) + 1
+        count = lambda ns: {v: sum(verdicts[n] == v for n in ns) for v in ("pass", "inside", "fail")}  # noqa: E731
+        gov = [n for n in names if n in governing]
+        cells[cell] = dict(scored=len(names), rejected=rej, all=count(names), governing=count(gov))
+        show = lambda k: "/".join(str(k[v]) for v in ("pass", "inside", "fail"))  # noqa: E731
+        print(f"  {cell}: {len(names)} scored, rejected {rej or 'none'}; {show(count(names))} | "
+              f"{show(count(gov))} of {len(gov)}")
+    count = lambda ns: {v: sum(verdicts[n] == v for n in ns) for v in ("pass", "inside", "fail")}  # noqa: E731
+    g = count(governing)
+    read = ("some instrument passes" if g["pass"] else "every instrument fails" if g["fail"] == len(governing) and governing
+            else "neither: the verdict rests on the unsourced inputs")
+    print(f"\nGoverning set ({len(governing)} drawn instruments passing step 7 at both corners): {g}; all drawn "
+          f"{count(drawn)}; the registered read: {read}")
+    print("Candidates: " + "; ".join(f"{n} {verdicts[n]}" for n in rows if man["instruments"][n]["kind"] == "candidate"))
+    json.dump(dict(manifest=man, scores=rows, statistics=stats, verdicts=verdicts, against_swing=table,
+                   expectation=expectation, cells=cells, governing=governing, governing_counts=g, read=read),
+              open(os.path.join(a.dir, "report.json"), "w"), indent=1)
     print(f"wrote {os.path.join(a.dir, 'report.json')}")
 
 

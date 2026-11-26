@@ -4941,6 +4941,13 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - at the registered floor, criterion 2's margin (fall minus bar) falls as C2's swing at MIDI
          127 rises, with a rank correlation of -0.8 or stronger over the built instruments;
        - it crosses zero between 6.0 and 6.8 mm, which is 2-3 dB under the shipped 8.52 mm.
+       - *How it is read, fixed after the draw and before any score was read (the runs were under
+         way).* The correlation is Spearman's, over the forty drawn instruments, against the
+         engine's own C2 swing at MIDI 127. The crossing is read strictly: no drawn instrument
+         under 6.0 mm at or below the bar, and none over 6.8 mm at or above it. The largest swing
+         that clears the bar and the smallest that does not are reported beside it. The three
+         candidates are tabulated and stay out of the correlation. The bass velocity span is the
+         median over MIDI 33-45, the keys in the bass grade under every grade split.
      - **Reported.** Each statistic against the instrument's C2 swing; the swing at which each
        crosses its line; the count on each side per row and corner; rejections per cell; the three
        candidates' rows. Forty instruments resolve a share to about ±15 points, and a count of
