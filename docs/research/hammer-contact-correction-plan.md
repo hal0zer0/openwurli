@@ -6,6 +6,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 
 *Run and recorded:*
 - A1, A2 and its fold-onset companion; A3's model-side properties; A6's two known answers.
+- A8's registrations; B1's registration and B2 on the shipped instrument.
 - C1, and the studies it led to: C3a (the bass swell), C3b and C3c (the pickup's rest position),
   C3d (criterion 1's reference files, with a methods ruling), C3e (motion or fold).
 - D1 at both planes, and the -120 mm plane's report.
@@ -22,6 +23,8 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
   is open (C3e).
 - The technician's side gaps change no verdict, but leave every bass key 1.2 dB lower against
   C4, because the bass gaps are still another instrument's (D1).
+- The soft-treble falsifier can fail the shipped instrument at C7 only, and the recording asked
+  of the technician cannot score it without a light C4 (B2).
 
 *Open, and what each waits on:*
 
@@ -30,7 +33,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
 | A4, the reference-velocity nuisance | The source holder's list of top-zone takes (asked). |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6). One reading in them, that rule 7 scores criterion 2 at both planes, is put to the methods reviewer. |
-| B1 and B2, the soft treble as a falsifier | Registration. B2 on the shipped instrument is minutes of work and has not been run. |
+| B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule and bar wait on both reviewers. |
 | C1 repeated on the new posterior | A7. |
 | What bends the recorded falls | The technician's light and firm takes. Two cheaper candidate reads are recorded under C3, unregistered. |
 | The reed-bar loss study | The reed bars as built (photos or the technician), and two reference texts. |
@@ -589,6 +592,21 @@ porters' section, and an independent review of the diff. Then the MLP retrain an
 **B2. Model side.** `tools/velocity_response.py --engine` with the tone-level statistic added. The
 shipped instrument is scored now for the record, then each candidate in A8.
 
+**Registered and run 2026-11-26** (the plan's §6 step 6, "Check T2"; the model side is a tool of its
+own, `tools/soft_treble_check.py`, struck by MIDI velocity through the map).
+- **T2 can fail the shipped instrument at C7 only:** it fails if a 200A's C7 at a soft touch reads
+  less than 18.6 dB under its C4. At C6, F#6 and G6 the recorded top note would have to read 6 to
+  20 dB over C4.
+- The clause lets the model take its best velocity from MIDI 32 to 100, and from C6 to G6 that is
+  MIDI 100 (1.72 m/s), where the collapse is nearly over. At MIDI 32 those notes read 21 to 54 dB
+  under C4. So T2 does not test the steep part of the collapse; T2b is the check that could.
+- **T2b's pair rule and bar are proposals, not confirmed** (the hammer at least twice as fast at
+  the firm touch; 12 dB). Run report-only, the proposed scan cannot fail the instrument at C7:
+  the model's C7 has nulls in velocity, and the most favourable pair lands on one. That flaw goes
+  to both reviewers with the rule.
+- **The technician's recording as asked cannot score either:** it has C4 at the firm touch only.
+  A light C4 (three strikes) is to be added to that ask, through the maintainer.
+
 **B3. If the corrected stage's candidates still fail T2.** The levers, each needing its own
 evidence and registration; T2 is a falsifier, never a target:
 1. the felt law at small compression. A pure power law has no stiffness at zero compression, so
@@ -1009,9 +1027,9 @@ Costs are estimates from the plan's own run times.
    studies, A3's model-side properties and A6's known answers. Asked and outstanding: ruling
    2's first precondition (the source holder) and the at-strike cluster level (the Sensor's
    maintainers).
-2. **Next, in this order as each is unblocked:** B2 on the shipped instrument (minutes; A8's
-   registrations are written); then, once the at-strike level exists, A3 (hours, the survey
-   re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour).
+2. **Next, in this order as each is unblocked:** once the at-strike level exists, A3 (hours, the
+   survey re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour). A8's
+   registrations are written and B2 has run on the shipped instrument.
 3. **Unless A6's withdrawal clause applies:** A7 (about 70 minutes per generation, four to eight
    generations, as a resumable service), then A8 and A9.
 4. **Beside them:** the E2 registration and D2's evidence.

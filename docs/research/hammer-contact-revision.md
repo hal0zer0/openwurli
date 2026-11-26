@@ -6130,3 +6130,71 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        lists what is then examined, each on its own evidence.
      - Step 3's table (rule 8) takes its soft-treble rows from this tool: M at MIDI 32, 64,
        100 and 127 for C5 to C7, and each note's span.
+     - **Result (2026-11-26; local-docs/pickup-rev/b2/). The shipped instrument, for the
+       record. Nothing is scored: there is no recording.**
+       - **Known answers:** all pass, as before the registration.
+       - **M, the tone level re C4 at the same MIDI velocity, dB (preamp tap):**
+
+         | Note | MIDI 32 | 48 | 64 | 80 | 100 | 127 |
+         |---|---|---|---|---|---|---|
+         | C5 | -14.3 | -9.3 | -5.5 | -2.2 | +2.7 | +9.2 |
+         | F#5 | -6.7 | -4.7 | -2.9 | -0.7 | +3.5 | +11.9 |
+         | C6 | -20.9 | -14.5 | -9.9 | -5.8 | +0.1 | +10.1 |
+         | F#6 | -50.1 | -38.1 | -32.2 | -22.0 | -11.2 | +2.5 |
+         | G6 | -53.7 | -41.5 | -36.6 | -26.9 | -14.3 | +0.4 |
+         | C7 | -58.6 | -49.9 | -54.1 | -43.4 | -40.5 | -15.2 |
+
+         - C4's own tone level reads -62.6 / -59.1 / -56.3 / -54.4 / -54.3 / -58.3 dBFS at
+           those velocities. It peaks at MIDI 90 and is 4.3 dB lower at 127 (the fold, study
+           A2b), which lifts every note's M at the loud end.
+       - **T2: the largest M over MIDI 32 to 100, and the recording that would fail the
+         shipped instrument.**
+
+         | Note | Largest M, dB | At MIDI | Fails against a soft-touch figure above |
+         |---|---|---|---|
+         | C6 | +0.1 | 100 | +20.1 dB |
+         | F#6 | -11.2 | 100 | +8.8 dB |
+         | G6 | -14.3 | 100 | +5.7 dB |
+         | C7 | -38.6 | 93 | -18.6 dB |
+
+         - **T2 can fail this instrument at C7 only.** It fails if a 200A's C7 at a soft touch
+           reads less than 18.6 dB under its C4. At C6, F#6 and G6 the recorded top note
+           would have to read 6 to 20 dB over C4.
+         - From C6 to G6 the largest M falls at the top of the soft range, 1.72 m/s. So T2
+           tests those notes where the collapse is nearly over, not at a soft strike: at
+           MIDI 32 they read 21 to 54 dB under C4. That is the clause's own construction (the
+           touch is unknown, so the model takes its best velocity in the range). It is not
+           changed here.
+       - **T2b under the proposed rule (report-only): the largest D over the pairs, dB.**
+
+         | Note | Ratio 2 (proposed) | At soft / firm MIDI | Fails above (12 dB bar) | Ratio 1.5 | Ratio 3 |
+         |---|---|---|---|---|---|
+         | C6 | -9.5 | 54 / 90 | +2.5 | -5.3 | -16.3 |
+         | F#6 | -17.0 | 40 / 76 | -5.0 | -7.4 | -28.7 |
+         | G6 | -17.2 | 46 / 82 | -5.2 | -7.2 | -30.1 |
+         | C7 | +9.7 | 32 / 68 | +21.7 | +17.8 | +5.6 |
+
+         - **The proposed scan cannot fail the instrument at C7, where the collapse is
+           deepest. That is a flaw in the pair rule as proposed.**
+           - The model's C7 has nulls in velocity. Its tone level reads -124 dBFS at MIDI 68
+             (0.92 m/s), between -107 at MIDI 60 and -102 at MIDI 76; and -110 at MIDI 106
+             (1.93 m/s), between -93 at MIDI 96 and -90 at MIDI 112. Two more lie below
+             MIDI 40. F#6 has one, at MIDI 28.
+           - A scan that takes the most favourable pair puts the firm velocity on a null,
+             where the top note reads lower than at the soft one.
+           - It goes to both reviewers with the rule. Nothing is re-scored here.
+         - At F#6 and G6 the proposed rule would fail the instrument against a recording
+           whose top note loses less than 5 dB more than C4 does from firm to soft.
+         - The figure depends strongly on the ratio: from 1.5 to 3 it moves 21 dB at F#6.
+       - **Each note's own span,** MIDI 127 minus MIDI 1, then minus MIDI 32, dB: C4 13.1 /
+         4.4; C5 54.7 / 27.9; F#5 37.5 / 22.9; C6 59.4 / 35.3; F#6 68.9 / 57.0; G6 70.4 /
+         58.5; C7 56.3 / 47.7. On the full chain the MIDI 1 spans are study A2's to the
+         printed digit.
+       - **The full chain against the preamp tap:** M moves by at most 0.3 dB (C7).
+       - **The reader's floor, checked after the run.** On a 24-bit file a lone decaying
+         tone at C7 or F#6 reads within 0.2 dB of its analytic level down to -136 dBFS, and
+         1 to 5 dB high below -138. Five of the 889 readings lie under -136: C7 at MIDI 12,
+         13, 14 and 37, and G6 at MIDI 4. No figure above rests on them.
+       - **Limits.** One instrument, the one whose felt workstream A has under review. The
+         tone level is the fundamental alone. The model's C4 folds from about MIDI 90, so M
+         above that is partly C4's own loss.
