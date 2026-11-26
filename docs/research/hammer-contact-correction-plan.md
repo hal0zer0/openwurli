@@ -424,6 +424,16 @@ review).**
   draws therefore needs the mask recovered: `propose` replayed from each generation's input
   particles and seed, with the known answer that the stored x and log_q are reproduced exactly
   (0 rows differ). New generations store the mask.
+- **Both known answers run 2026-11-26, ahead of the weighing** (`tools/hammer_contact_smc.py`,
+  commands `replay` and `bookkeeping`; `propose` is now a function that returns the mask, and new
+  generations store it).
+  - Replay: generations 4 to 8, each from the mixed particles of the generation before and its
+    stored seed, reproduce the stored rows and proposal densities exactly (0 of 12000 rows differ,
+    five times). The masks hold 2378, 2430, 2479, 2359 and 2432 prior draws.
+  - Bookkeeping: E[prior / q] is 0.988 to 1.027 per generation (standard error 0.016) and 1.008
+    pooled (0.007). The weighted proposals reproduce the prior means within 0.6 to 1.4 % of each
+    range. The largest deviation is 3.2 standard errors (the middle hammer mass in generation 5),
+    among 65 comparisons; pooled it is 2.5. No weight exceeds 5.
 - **Reported, per row and corner:**
   - the ESS under the corrected rule;
   - weighted p10 / 50 / 90 of z* and m_h per grade, k, tau_d, the ff contact time per grade and

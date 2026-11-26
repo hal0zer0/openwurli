@@ -37,6 +37,11 @@ Commands:
     mix     PARTICLES.json ... --out PARTICLES.json     one generation weighed under several calibrations (the bracket's
                                                       verdict corners): mean of the normalised weights, so the next
                                                       proposal covers every corner's posterior
+    bookkeeping META.json ...                          stored generations under an always-pass likelihood: E[prior / q]
+                                                      and the weighted proposals' means against the prior's
+    replay  PARTICLES.json META.json --out MASK.json    a stored generation's prior-draw mask: propose replayed from the
+                                                      particles and seed it was made from; fails unless the stored
+                                                      rows and densities are reproduced exactly
 """
 
 import argparse
@@ -350,34 +355,95 @@ def report_row(name, W, inst, a1_frac, c4_tc, c4_first, w_split, expect, scored_
     return share, (sh_lo, sh_hi)
 
 
-def cmd_propose(args):
-    particles = json.load(open(args.particles))
+def propose(particles, n, seed):
+    """One generation's proposals from the weighted particles of the one before: the rows x, their proposal log
+    density, and which rows are the fresh prior draws (the rows are permuted after stacking, so the mask is the
+    only record of that)."""
     lay = layout_of(particles)
-    rng = np.random.default_rng(args.seed)
+    rng = np.random.default_rng(seed)
     w_kernel, alpha = tempered(particles["W"])
     x, W, L = kernel(dict(particles, W=w_kernel.tolist()))
     z = np.mean(lay.in_support(kernel_draw(rng, x, W, L, Z_MC)))
-    n_fresh = rng.binomial(args.n, FRESH_SHARE)
+    n_fresh = rng.binomial(n, FRESH_SHARE)
     got, tried = [], 0
-    while sum(len(g) for g in got) < args.n - n_fresh:
+    while sum(len(g) for g in got) < n - n_fresh:
         y = kernel_draw(rng, x, W, L, DRAW_BATCH)
         tried += DRAW_BATCH
         got.append(y[lay.in_support(y)])
-    prop = np.vstack([lay.prior_draw(rng, n_fresh)] + got)[:args.n]
-    prop = prop[rng.permutation(len(prop))]
+    prop = np.vstack([lay.prior_draw(rng, n_fresh)] + got)[:n]
+    order = rng.permutation(len(prop))
+    prop = prop[order]
     log_q = np.logaddexp(np.log1p(-FRESH_SHARE) + log_kernel_density(prop, x, W, L) - np.log(z),
                          np.log(FRESH_SHARE) - lay.log_vol)
+    return dict(lay=lay, x=prop, log_q=log_q, z=float(z), z_mc_accept=float(len(np.vstack(got))) / tried,
+                fresh=int(n_fresh), kernel_alpha=alpha, is_fresh=order < n_fresh, ess_in=ess(particles["W"]),
+                ess_kernel=ess(w_kernel))
+
+
+def cmd_propose(args):
+    particles = json.load(open(args.particles))
+    g = propose(particles, args.n, args.seed)
+    lay, prop = g["lay"], g["x"]
     chunks = np.array_split(np.arange(args.n), args.chunks)
     for i, idx in enumerate(chunks):
         inst = {k: v.tolist() for k, v in lay.to_inst(prop[idx]).items()}
         json.dump(dict(instruments=inst), open(f"{args.prefix}_c{i}.inst.json", "w"))
     json.dump(dict(gen=particles["gen"] + 1, stage=lay.stage, n=args.n, chunks=args.chunks, seed=args.seed,
                    x=prop.tolist(),
-                   log_q=log_q.tolist(), z=float(z), z_mc_accept=float(len(np.vstack(got))) / tried,
-                   fresh=int(n_fresh), kernel_alpha=alpha), open(f"{args.prefix}.meta.json", "w"))
-    print(f"generation {particles['gen'] + 1}: {args.n} proposals ({n_fresh} fresh) in {args.chunks} chunks; "
-          f"kernel in-support mass Z {z:.3f}; kernel weights alpha {alpha:.3f} (ESS {ess(particles['W']):.0f} -> "
-          f"{ess(w_kernel):.0f})")
+                   log_q=g["log_q"].tolist(), z=g["z"], z_mc_accept=g["z_mc_accept"],
+                   fresh=g["fresh"], kernel_alpha=g["kernel_alpha"], is_fresh=g["is_fresh"].tolist()),
+              open(f"{args.prefix}.meta.json", "w"))
+    print(f"generation {particles['gen'] + 1}: {args.n} proposals ({g['fresh']} fresh) in {args.chunks} chunks; "
+          f"kernel in-support mass Z {g['z']:.3f}; kernel weights alpha {g['kernel_alpha']:.3f} (ESS "
+          f"{g['ess_in']:.0f} -> {g['ess_kernel']:.0f})")
+
+
+def cmd_replay(args):
+    """Recover a stored generation's prior-draw mask: `propose` replayed from the particles and seed it was made
+    from. Known answer: the stored rows and their proposal densities are reproduced exactly."""
+    particles, meta = json.load(open(args.particles)), json.load(open(args.meta))
+    g = propose(particles, meta["n"], meta["seed"])
+    x, log_q = np.asarray(meta["x"]), np.asarray(meta["log_q"])
+    rows_x = int(np.sum(np.any(g["x"] != x, axis=1))) if g["x"].shape == x.shape else len(x)
+    rows_q = int(np.sum(g["log_q"] != log_q)) if g["log_q"].shape == log_q.shape else len(log_q)
+    same = rows_x == 0 and rows_q == 0 and g["fresh"] == meta["fresh"] and g["z"] == meta["z"]
+    print(f"generation {meta['gen']} (seed {meta['seed']}) replayed from {args.particles}: {rows_x} rows of x and "
+          f"{rows_q} of log_q differ of {len(x)}; fresh {g['fresh']} (stored {meta['fresh']}); "
+          f"{'reproduced exactly' if same else 'NOT reproduced'}")
+    if not same:
+        if g["x"].shape == x.shape:
+            print(f"  largest |x| difference {np.max(np.abs(g['x'] - x)):.3g}, |log_q| {np.max(np.abs(g['log_q'] - log_q)):.3g}")
+        sys.exit(1)
+    assert int(g["is_fresh"].sum()) == meta["fresh"]
+    json.dump(dict(gen=meta["gen"], seed=meta["seed"], particles=args.particles, fresh=meta["fresh"],
+                   is_fresh=g["is_fresh"].tolist()), open(args.out, "w"))
+    print(f"wrote {args.out}")
+
+
+def cmd_bookkeeping(args):
+    """The sampler's bookkeeping check on stored generations: with an always-pass likelihood a proposal's weight is
+    prior / q, so its mean is 1 and the weighted proposals reproduce the prior means. Per generation, and for the
+    generations pooled under their own weights."""
+    ordered_mean = (0.75, 0.5, 0.25)   # means of three sorted uniforms, largest first, as fractions of the range
+    xs, ws = [], []
+    for path in args.meta:
+        meta = json.load(open(path))
+        lay = layout_of(meta)
+        xs.append(np.asarray(meta["x"]))
+        ws.append(np.exp(-lay.log_vol - np.asarray(meta["log_q"])))
+    span = lay.box[:, 1] - lay.box[:, 0]
+    prior_mean = lay.box.mean(axis=1)
+    for g in lay.ordered:
+        prior_mean[list(g)] = lay.box[list(g), 0] + np.array(ordered_mean) * span[list(g)]
+    for name, x, w in [(os.path.basename(p), x, w) for p, x, w in zip(args.meta, xs, ws)] + [
+            ("pooled", np.vstack(xs), np.concatenate(ws))]:
+        mean = w @ x / w.sum()
+        se = np.sqrt(np.sum((w[:, None] * (x - mean)) ** 2, axis=0)) / w.sum()
+        dev = (mean - prior_mean) / span
+        worst = int(np.argmax(np.abs(dev)))
+        print(f"{name}: n {len(w)}; E[prior / q] {w.mean():.4f} (standard error {w.std(ddof=1) / np.sqrt(len(w)):.4f}); "
+              f"largest weight {w.max():.2f}; prior means reproduced within {100 * np.abs(dev).max():.2f} % of the range "
+              f"({lay.names[worst]}; largest deviation {np.abs(dev / (se / span)).max():.1f} standard errors)")
 
 
 def report_f4_level(base, ok_old, needs_all, f4d):
@@ -721,6 +787,10 @@ def main():
     pc.add_argument("--particles", nargs="+", required=True, help="the weighed files the next kernel is mixed from")
     pc.add_argument("--share", type=float, default=0.5)
     pc.add_argument("--seed", type=int, default=0)
+    bk = sub.add_parser("bookkeeping")
+    bk.add_argument("meta", nargs="+")
+    rp = sub.add_parser("replay")
+    rp.add_argument("particles"), rp.add_argument("meta"), rp.add_argument("--out", required=True)
     x = sub.add_parser("mix")
     x.add_argument("particles", nargs="+"), x.add_argument("--out", required=True)
     x.add_argument("--toward-binding-row", action="store_true",
@@ -728,7 +798,8 @@ def main():
     x.add_argument("--toward-share", type=float, default=0.5, help="kernel weight share given to that row (registered 0.5)")
     a = ap.parse_args()
     {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "pool": cmd_pool,
-     "precheck": cmd_precheck, "mix": cmd_mix}[a.cmd](a)
+     "precheck": cmd_precheck, "mix": cmd_mix, "replay": cmd_replay,
+     "bookkeeping": cmd_bookkeeping}[a.cmd](a)
 
 
 if __name__ == "__main__":
