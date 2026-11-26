@@ -5955,9 +5955,12 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          build the corners are the two planes: the shipped tables (-12 mm) and the -120 mm
          tables of §5s G3's report, each with its end correction and its own anchor. A
          candidate is blocked if it fails at either.
-         - **This is this registration's reading** of rule 7 and of the ruling's "every check
-           is scored at both". Study C1 scored the -12 mm plane only. It is put to the
-           methods reviewer, and step 3 does not run before the answer.
+         - This was this registration's own reading of rule 7; study C1 scored the -12 mm
+           plane only. **Confirmed by the methods reviewer (2026-11-26), with a condition.**
+           When C1 repeats on stage 8's posterior, its branch predicate ("some admitted
+           instrument passes") is read at the same two planes, and that goes into the
+           repeat's registration before it runs. Otherwise the block would rest on
+           alternatives that passed a weaker standard than the block applies.
        - *The numerical band.* The margin is part (b)'s: the output's fall minus its bar. A
          margin within 0.01 dB of zero (study G2's repeatability between h 0.1 and h 0.05) is
          not read. The candidate is re-scored on the finer grid, and the sign there decides.
@@ -5985,7 +5988,8 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - It blocks nothing at rule 7. In rule 8's table its count is given three ways per
          candidate: as registered (of 13); over the straight references (of 6, labelled post
          hoc); and over the straight references that also fall, MIDI 70, 74, 82 and 86 (of 4).
-         Only the last is evidence about decay.
+         Only the last is evidence about decay. (The three-way count is confirmed by the
+         methods reviewer, 2026-11-26.)
        - Each bent note (MIDI 46, 50, 54, 58, 62, 66 and 78 on the present set) is listed as
          "bent reference" beside its registered verdict.
        - No rule of step 3 gates, ranks or breaks a tie on criterion 1 at a bent note, or on a
@@ -6006,10 +6010,15 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          whichever is larger.
        - A note whose reference passes is graded. A note whose reference fails is reported
          as "bent reference" and is not graded.
-       - *For any use as decay or loss evidence the reference must also fall:* its six-window
-         fitted rate is negative. A straight but rising reference is graded and never cited
-         for decay. The sign of the fitted rate is this registration's operational form of
-         the reviewer's "must also fall over the span".
+       - *For any use as decay or loss evidence the reference must also fall throughout:* its
+         early rate and its late rate are both negative. A straight but rising reference is
+         graded and never cited for decay.
+         - **Amended by the methods reviewer (2026-11-26).** This registration first read
+           "falls" as a negative six-window fit. A reference can pass the bend condition
+           while rising in its first half and falling in its second (+0.5 then -0.9 dB/s
+           fits about -0.2), and that is not a decay. On the present set both forms give the
+           same four notes.
+         - Whether the rates must clear zero by a margin is the physics review's to say.
        - The admission read is made and committed before the model is scored against the
          set.
        - A statistic defined on a bent fall is graded only on a set whose strike strength is
@@ -6024,9 +6033,18 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
           0.018 dB, outside the numerical band, and passes at C4 by 1.65.
        3. The bend condition as worded here, applied to study C3d's table, gives that
           study's classes: straight at MIDI 38, 42, 70, 74, 82 and 86, bent at the other
-          seven; and of the straight six, the four from MIDI 70 up fall.
+          seven; and of the straight six, the four from MIDI 70 up fall in both halves.
      - **Not known, and not read here:** candidates 1 and 2 on the -120 mm build, and any
        candidate at the 0.79 floor.
+     - **Table-adoption re-scores (registered 2026-11-26 on the methods reviewer's ruling,
+       before the next one runs).** A re-score made to adopt a table holds the change when a
+       registered verdict flips (§5s G3's rule).
+       - A flip of criterion 1 at a bent reference is reported and does not hold the change.
+         A verdict that is not decay evidence in either direction cannot hold a change in
+         either direction.
+       - The model's own rate change at that note is real, and its size is reported beside
+         the flip, so the change stays attributed.
+       - G3's flip at MIDI 66 stays recorded as it was.
      - **What this does not settle.** Whether the maintainer's decision of 2026-11-24, that
        criterion 2 does not block, covers the choice of a candidate. If it does, the methods
        ruling's wording goes in the record (study C1). The branch rule is re-read when C1
@@ -6063,7 +6081,7 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          MIDI velocity from 32 to 100.** The recording's touch is unknown, so the model fails
          only if no velocity in that range comes within 20 dB.
        - It fails T2 if it fails at any scored top note, as F4 reads its notes. Each note's
-         result is reported.
+         result is reported. (Confirmed by the methods reviewer, 2026-11-26.)
        - What the 20 dB holds: an uneven touch between the two notes (about 6 dB); a
          recording device's tilt between 262 Hz and 2 kHz (about 10 dB); and the window,
          since C7's fundamental falls about 56 dB/s on the engine's law and its power mean
@@ -6198,3 +6216,42 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - **Limits.** One instrument, the one whose felt workstream A has under review. The
          tone level is the fundamental alone. The model's C4 folds from about MIDI 90, so M
          above that is partly C4's own loss.
+     - **The methods ruling on this result (2026-11-26).**
+       - **T2 stays as registered,** and the table above is its declared power per note,
+         fixed before any recording.
+         - The range MIDI 32 to 100 is not narrowed. It holds the uncertainty about the
+           recording's touch, and narrowing it without a basis outside the model's levels
+           would set each note's power with the model's answers in view. A measured soft
+           touch (a hammer speed, or labelled takes with a stated touch) would be such a
+           basis.
+         - A pass at C6, F#6 or G6 is reported as "no power", not as a pass, unless the
+           physics review says a soft top note reading 6 to 20 dB over C4 is a recording one
+           could plausibly get.
+         - T2b, with the firm touch as its own reference, is the designed remedy.
+       - **T2b's pair rule may be registered anew, with the model side seen and the recording
+         blind, on five conditions:**
+         1. the recording stays sealed until the rule is registered;
+         2. every free choice has a basis outside the stored levels: the pair separation and
+            the bar from the physics review, and any smoothing width from the velocity map's
+            stated uncertainty in log hammer speed, labelled. Never from where the nulls
+            fall;
+         3. it passes a known answer for nulls on the stored levels: with each
+            single-velocity null filled from its neighbours (or a one-velocity notch put
+            into the synthetic table), the "fails above" figure moves by less than a bound
+            registered before that is run;
+         4. before registering, the "fails above" figure is reported per note for every rule
+            considered (the proposal, a median over pairs, the smoothed form), and the
+            choice is made by the stated property and never by those figures;
+         5. each note's power is declared in advance, as for T2.
+       - **The reviewer's preference: smoothing over velocity, not a median over pairs.**
+         Smoothing keeps T2b's question (does some admissible pair fit?) and removes only
+         what is narrower than the velocity map can resolve. A median asks whether the
+         typical pair fits, which drops the benefit of the doubt the unknown touch was meant
+         to give.
+         - Power is smoothed, not dB: a null dominates an average of dB.
+         - C4 and the top note are smoothed alike, before M and D are formed.
+       - A valid rule must not depend on whether the nulls are physical. That question is
+         the physics review's.
+       - The proposal's run stays in the record as a flawed proposal.
+       - **Open:** the physics review's pair separation and bar, and its read of the nulls.
+         T2b stays report-only until the rule is registered anew.

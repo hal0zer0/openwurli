@@ -32,8 +32,8 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
 | A4, the reference-velocity nuisance | The source holder's list of top-zone takes (asked). |
-| A8's registrations | Written 2026-11-26 (the plan's §6 step 6). One reading in them, that rule 7 scores criterion 2 at both planes, is put to the methods reviewer. |
-| B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule and bar wait on both reviewers. |
+| A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
+| B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
 | C1 repeated on the new posterior | A7. |
 | What bends the recorded falls | The technician's light and firm takes. Two cheaper candidate reads are recorded under C3, unregistered. |
 | The reed-bar loss study | The reed bars as built (photos or the technician), and two reference texts. |
@@ -546,10 +546,15 @@ review).**
     there decides.
 - **Registered 2026-11-26** (the plan's §6 step 6, "Step 3's rules, amended for its next run"):
   the items above from the two methods rulings, and criterion 1's condition on its references
-  (the ruling on study C3d). Two operational points are fixed there and put to the methods
-  reviewer: rule 7 scores criterion 2 at both planes, and a reference "falls" when its fitted
-  rate is negative. The present candidates' standing is unchanged: candidates 1 and 2 pass at
-  the -12 mm plane, candidate 3 is blocked.
+  (the ruling on study C3d). The methods reviewer confirmed them the same day:
+  - rule 7 scores criterion 2 at both planes. C1's repeat on stage 8 reads its branch predicate
+    at the same two planes, and its registration says so before it runs;
+  - a reference "falls" only when its early and late rates are both negative (amended from the
+    sign of the whole fit);
+  - in a table-adoption re-score, a flip of criterion 1 at a bent reference is reported and does
+    not hold the change.
+  The present candidates' standing is unchanged: candidates 1 and 2 pass at the -12 mm plane
+  (their -120 mm scores are not known), candidate 3 is blocked.
 - The ear gate then chooses only among candidates that pass everything, on engine builds with the
   contact played, blind and level-matched as on 2026-11-25. A row is still never cited as a
   clearance read.
@@ -602,8 +607,12 @@ own, `tools/soft_treble_check.py`, struck by MIDI velocity through the map).
   under C4. So T2 does not test the steep part of the collapse; T2b is the check that could.
 - **T2b's pair rule and bar are proposals, not confirmed** (the hammer at least twice as fast at
   the firm touch; 12 dB). Run report-only, the proposed scan cannot fail the instrument at C7:
-  the model's C7 has nulls in velocity, and the most favourable pair lands on one. That flaw goes
-  to both reviewers with the rule.
+  the model's C7 has nulls in velocity, and the most favourable pair lands on one.
+- **The methods reviewer's ruling (2026-11-26, recorded with the check):** T2 stays as registered,
+  and a pass at C6, F#6 or G6 is reported as "no power". T2b's pair rule may be registered anew
+  on five conditions, with levels smoothed over velocity (in power, C4 and the top note alike)
+  preferred to a median over pairs. The pair separation and the bar are asked of the physics
+  review.
 - **The technician's recording as asked cannot score either:** it has C4 at the firm touch only.
   A light C4 (three strikes) is to be added to that ask, through the maintainer.
 
