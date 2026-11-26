@@ -7,6 +7,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 *Run and recorded:*
 - A1, A2 and its fold-onset companion; A3's model-side properties; A6's two known answers.
 - A8's registrations; B1's registration and B2 on the shipped instrument.
+- A4's tap tilt (the plan's study A4a).
 - C1, and the studies it led to: C3a (the bass swell), C3b and C3c (the pickup's rest position),
   C3d (criterion 1's reference files, with a methods ruling), C3e (motion or fold).
 - D1 at both planes, and the -120 mm plane's report.
@@ -26,13 +27,16 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
   C4, because the bass gaps are still another instrument's (D1).
 - The soft-treble falsifier can fail the shipped instrument at C7 only, and the recording asked
   of the technician cannot score it without a light C4 (B2).
+- A tap after the model's amplifier tilts the mode-2 comparison by 0.3 dB at most. A tap after
+  its speaker tilts it by under 0.3 dB up to MIDI 72 and by up to 5.5 dB at MIDI 88, and a
+  cluster's upper lines by more (A4).
 
 *Open, and what each waits on:*
 
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
-| A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is registered (the plan's study A4a) and not yet run. |
+| A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
 | C1 repeated on the new posterior | A7. |
@@ -420,7 +424,7 @@ review).**
   | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized |
   | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
   | The recording's H1 falling more than the model's | lenient | sized on the selected window |
-  | The tap's tilt between f1 and f2 | unknown | sized by A4 |
+  | The tap's tilt between f1 and f2 | none at a line or amplifier tap; strict in the treble at a speaker tap | sized by A4 for the modelled chain: 0.5 to 5.5 dB at MIDI 74 to 88, a floor |
   | A hot unit's mode-2 ratio | unknown | carried |
   | The model's own transduction at its swing | depends on the statistic | property 5 |
   | The unit's transduction at its strike (its swing is unknown) | unknown | read on the cluster |
@@ -465,6 +469,20 @@ review).**
       tap-conditional, at the bar, or neither.
     - It sizes the modelled chain only: the model's speaker is two filters, and a real cabinet,
       microphone and room are not in it.
+  - **Run 2026-11-26.** The known answers pass. No scored note is tap-conditional at f2.
+    - At the amplifier's output the tilt is within 0.3 dB at every scored note.
+    - After the model's speaker it is within 0.3 dB up to MIDI 72, then -0.5 dB at MIDI 74,
+      -1.2 at 79, -2.7 at 84, -4.0 at 86 and -5.5 at 88. MIDI 88 is at the bar.
+    - A speaker tap lowers the recording's line, so in the treble it makes the rule stricter. The
+      figure is a floor for a real speaker tap there, not an estimate.
+    - The tilt does not depend on level: it moves by 0.03 dB at most.
+    - **A cluster statistic is more exposed than the single line.** From MIDI 79 up its upper lines
+      pass 5 dB (f2 + 3·f1 reads -5.1 dB at MIDI 79 and -14.9 dB at 88) while its lower lines do
+      not, so its label depends on its weights. Its tap term is computed from the stored per-line
+      tilts when it is registered.
+    - **Found on the way: `preamp-bench render` has no C-9 pole,** so its full chain is not the
+      engine's above the preamp. The difference is at most 0.04 dB at a fundamental and 0.24 dB at
+      10 kHz, at full volume. The bench is not changed.
 
 **A5. Calibration rebuilt** (`tools/hammer_contact.py calibrate`, 90 strikes per note).
 - On the current pickup law (total charge, 3D end correction), at the two verdict corners (planes
@@ -1098,8 +1116,8 @@ Costs are estimates from the plan's own run times.
 
 1. **Done (2026-11-25 and 26):** the -120 solve's report, D1 at both planes, A2, C1 and the C3
    studies, A3's model-side properties and A6's known answers. Ruling 2's first precondition
-   is answered (A4). Asked and outstanding: the at-strike cluster level (the Sensor's
-   maintainers).
+   is answered and the tap's tilt is run (A4). Asked and outstanding: the at-strike cluster
+   level (the Sensor's maintainers).
 2. **Next, in this order as each is unblocked:** once the at-strike level exists, A3 (hours, the
    survey re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour). A8's
    registrations are written and B2 has run on the shipped instrument.

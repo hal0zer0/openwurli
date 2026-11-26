@@ -6348,3 +6348,81 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          real speaker tap would tilt by more than this figure at both ends of the keyboard.
        - One host rate. The pot's taper and the trim's setting enter through the C-9 term
          alone.
+     - **Result (2026-11-26; `local-docs/pickup-rev/a4a/tap_tilt.json`).** All four known
+       answers pass and the level prediction holds. No scored note is tap-conditional at f2;
+       MIDI 88 is at the bar.
+       - **Known answers.**
+         - The same tap twice: exactly zero.
+         - The prescribed line at the preamp tap: within 0.09 dB at all 133 readings (bar 1 dB).
+         - The amplifier alone against its shelf: within 0.03 dB (bar 0.3 dB).
+         - The speaker alone against its filters: within 0.04 dB (bar 0.2 dB).
+         - Both together against their sum: within 0.02 dB (bar 0.1 dB).
+       - **The tilt, dB.** Negative means the line reads lower against H1 at that tap than at
+         the preamp's output. The last two columns are the full chain's tilt at the cluster's
+         outer lines.
+
+         | MIDI | f1, Hz | f2, Hz | Amplifier output | Full chain | Range | Label | At f2 - 3·f1 | At f2 + 3·f1 |
+         |---|---|---|---|---|---|---|---|---|
+         | 47 | 123 | 820 | +0.31 | +0.26 | -0.2 to +0.8 | none | +0.26 | +0.26 |
+         | 48 | 131 | 863 | +0.27 | +0.23 | -0.3 to +0.7 | none | +0.23 | +0.23 |
+         | 50 | 147 | 959 | +0.23 | +0.19 | -0.3 to +0.7 | none | +0.18 | +0.18 |
+         | 59 | 247 | 1393 | +0.08 | +0.06 | -0.4 to +0.6 | none | +0.07 | -0.01 |
+         | 60 | 262 | 1447 | +0.08 | +0.05 | -0.4 to +0.6 | none | +0.06 | -0.04 |
+         | 65 | 349 | 1893 | +0.05 | -0.01 | -0.5 to +0.5 | none | +0.04 | -0.27 |
+         | 67 | 392 | 2201 | +0.03 | -0.07 | -0.6 to +0.4 | none | +0.03 | -0.51 |
+         | 69 | 440 | 2469 | +0.02 | -0.13 | -0.6 to +0.4 | none | +0.02 | -0.80 |
+         | 71 | 494 | 2771 | +0.01 | -0.22 | -0.7 to +0.3 | none | +0.01 | -1.25 |
+         | 72 | 523 | 2801 | +0.01 | -0.23 | -0.7 to +0.3 | none | +0.01 | -1.38 |
+         | 74 | 587 | 3296 | -0.01 | -0.47 | -1.0 to +0.1 | none | -0.01 | -2.31 |
+         | 76 | 659 | 3529 | -0.01 | -0.62 | -1.1 to -0.1 | none | -0.01 | -3.09 |
+         | 77 | 698 | 3919 | -0.02 | -0.92 | -1.4 to -0.4 | none | -0.04 | -4.04 |
+         | 79 | 784 | 4197 | -0.03 | -1.20 | -1.7 to -0.7 | none | -0.04 | -5.14 |
+         | 81 | 880 | 4711 | -0.04 | -1.83 | -2.3 to -1.3 | none | -0.07 | -6.96 |
+         | 83 | 988 | 5023 | -0.04 | -2.27 | -2.8 to -1.7 | none | -0.06 | -8.42 |
+         | 84 | 1047 | 5321 | -0.06 | -2.74 | -3.2 to -2.2 | none | -0.09 | -9.52 |
+         | 86 | 1175 | 5973 | -0.08 | -3.98 | -4.5 to -3.4 | none | -0.14 | -12.07 |
+         | 88 | 1319 | 6704 | -0.09 | -5.48 | -6.0 to -4.9 | at the bar | -0.22 | -14.86 |
+
+       - **At the amplifier's output the tilt is within 0.3 dB at every scored note.** In the
+         bass it is the feedback shelf acting on the fundamental (+0.31 dB at MIDI 47). From
+         MIDI 59 up it is under 0.1 dB.
+       - **With the model's speaker it is within 0.3 dB up to MIDI 72 and grows through the
+         treble,** to -5.5 dB at MIDI 88. All of the growth is the 5.5 kHz low-pass.
+       - **MIDI 88's label.** Its range, -6.0 to -4.9 dB, straddles the bar, so the registered
+         rule reads "at the bar".
+         - The range's width is the registered 0.5 dB level bound, which turned out generous:
+           the level test below found 0.03 dB.
+         - The measured figure is past 5 dB at every volume setting: -5.37 dB with no C-9
+           term and -5.48 dB with all of it.
+       - **For a cluster the label depends on the weights from MIDI 79 up.** Below MIDI 79 no
+         line is labelled.
+         - The lines above f2 reach the bar first. f2 + 3·f1 is at the bar at MIDI 79 and past
+           it from 81; f2 + 2·f1 is at the bar at 81 and past it from 83; f2 + f1 is at the
+           bar at 84 and past it from 86.
+         - The lines below f2 stay within 2.9 dB at every note.
+         - So a cluster statistic is more exposed to a speaker tap than the single line is: the
+           tap removes its upper lines first.
+       - **The level test.** The tilt at f2 moves by at most 0.03 dB.
+         - Counted readings: all nineteen notes at swings up to 0.5 mm, and twelve at 1.0 mm.
+           MIDI 59 to 72 drop out at 1.0 mm, where the fold cancels the line.
+         - The counted readings reach an amplifier output 26 dB under the rail.
+         - The small swing itself spans the crossover: the amplifier's output peaks 77 to
+           59 dB under the rail there, and the crossover's knee is about 65 dB under it. The
+           amplifier alone reads within 0.03 dB of its shelf at every line, so the crossover
+           adds no more than that to the tilt.
+       - **The C-9 term** at f2 runs from -0.002 dB at MIDI 47 to -0.11 dB at MIDI 88.
+     - **Read.**
+       - **The bias budget's tap row is sized, for the modelled chain.**
+         - A line tap is the scored tap: no term.
+         - A tap at the amplifier's output: lenient by 0.3 dB at most (MIDI 47), and under
+           0.1 dB from MIDI 59 up.
+         - A tap after the model's speaker, on the single line: lenient by 0.2 to 0.3 dB at
+           MIDI 47 to 50; within 0.25 dB at MIDI 59 to 72; strict by 0.5 to 5.5 dB at MIDI 74
+           to 88. Strict, because the rule fails a note whose model line stands more than the
+           allowance above the recording's, and this tap lowers the recording's line.
+       - **In the treble that figure is a floor for a real speaker tap, not an estimate.** The
+         limits registered above hold: the model's speaker is two filters, its corner is
+         unverified, and no cabinet, microphone or room is in it.
+       - The preamp tap stays the scored one, and nothing is re-scored.
+       - A cluster statistic takes its own tap term from the per-line tilts stored with this
+         result, under its own weights, when it is registered.
