@@ -4962,3 +4962,52 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - neither (none passes, and some are inside the inputs): the verdict rests on the bass
          decay floor and the drag band, both unsourced. That is recorded as the result, and the
          evidence that would settle it is a source for either magnitude, not another run.
+   - **Study A3a, the corrected statistic's model-side properties (hammer-contact-correction-plan.md,
+     A3; registered 2026-11-26; report-only; no recording is opened).** The correction plan's A3
+     lists seven properties the corrected mode-2 statistic must have. Five can be checked on the
+     model alone. This runs those five on the first candidate, before anything is selected.
+     - **Seen before this registration (a tool probe, disclosed).** The shipped instrument's v_ff
+       strikes at seven notes under constant Q, read with the candidate's window.
+       - The Sensor's decay mode accepts a 200 ms window at a ±100 Hz band and refuses it at ±80
+         and ±40 Hz, as the correction plan says.
+       - With that window it finds 0 of the 7 cluster components at B3, 3 at C4, 5 at F4, and all
+         7 from C5 up. The 460 ms window at ±40 Hz finds 6 or 7 at every one of the seven notes.
+       - So the first candidate is already known to be short of lines at the bottom of the middle
+         grade. Nothing reported below was seen.
+     - **Readings** (`tools/mode2_statistic_checks.py`; the reader is
+       `tools/mode2_cluster_model.py`'s, with its window and tolerance made arguments and its
+       known answer re-run). The power sum of the Sensor's band levels at f2 + k·f1, dB re H1, on
+       the shipped instrument at the nineteen scored notes, at the preamp tap, MLP off.
+       - Two windows: the candidate's (skip 5 ms, 200 ms, ±100 Hz) and the physics review's (skip
+         5 ms, 460 ms, ±40 Hz). The second is not a registered candidate; it is read as the
+         comparison.
+       - Two component sets, the registered pair: k = -3..3 and k = -2..2.
+       - Line tolerance: the calibration's, max(4 Hz, 0.4 % of the component's frequency).
+     - **Properties, each at the correction plan's bar:**
+       1. *Decay.* The same v_ff strike with modes 2-7 at the fundamental's rate, at constant Q,
+          and at three times constant Q. Bars: 2 dB between the first two, 3 dB between the last
+          two.
+       2. *Prescribed line.* A 0.02 mm swing with mode 2 alone at -40 dB re mode 1. The reading
+          equals -40 dB plus the model chain's tilt between f2 and f1
+          (`hammer_contact.preamp_tilt_db`) within 1 dB.
+       4. *Path.* The `--modal-spec` reading of the v_ff strike against the engine's played strike
+          at MIDI 127, within 1 dB. The contact's end at v_ff is reported beside the 5 ms skip.
+       5. *Transduction.* The v_ff strike's modal state held fixed and the swing alone varied:
+          0.02, 0.05, 0.1, 0.2, 0.5 and 1.0 mm, then 0.4, 0.5, 0.7, 1.0, 1.25 and 1.5 times the
+          note's own v_ff swing. The reading's change from its 0.02 mm value is tabulated. A note
+          is over budget if the change passes 6 dB (the registered alternative: 3 dB) anywhere
+          from 0.4 to 1.5 times its v_ff swing. That range is a stand-in, a judgement: 0.4 covers
+          v_ref's lower edge (1.4 against 2.9 m/s) and 1.5 the harder instruments study C1 drew.
+          The stored particles carry swings at four notes only.
+       7. *Identity.* The components found, of those sought, per window, and the distance from
+          the cluster to the nearest harmonic of f1 against the band's half-width.
+     - **Not run here:** property 3 (detection on the recording) and property 6 (the recording's
+       onset), which need the recording, and the second candidate, which needs the Sensor's
+       at-strike feature.
+     - **Known answers.** The reader's own (the physics review's model-side table, within 0.2 dB
+       on the shipped build), re-run after the change to its arguments. Property 2 is itself a
+       known answer of the reading.
+     - **Read.** Per note and window: every property met, or which one fails. Nothing is selected
+       here. Selection also needs the recording-side detection counts. Whether the 460 ms window
+       may stand in where the candidate's finds too few lines is a methods question, asked with
+       this table.
