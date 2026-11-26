@@ -4734,3 +4734,43 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      - **The "beow" note stands, open.** The pick is better than the alternative, not a cure.
        Which physics carries it is not established. The words stay the maintainer's.
      - The plane half of the gate waits for the -120 corrected build of candidate 3.
+   - **Study A2, the felt-hardness ladder (hammer-contact-correction-plan.md, A2; registered
+     2026-11-25, before any ladder run; report-only).**
+     - **Question.** What does harder felt buy in the soft treble, on the shipped instrument? The
+       correction plan leaves a real strict bias in the treble grade's mode-2 rule. This sizes what
+       stiffer felt could do before any sampler run. A sensitivity of one instrument, not a
+       candidate; nothing ships from it.
+     - **Runs** (`tools/felt_ladder.py`). The engine's own voice with the contact played
+       (`render --hammer-speed`, MLP off), at hammer-contact scale 1.0, 0.7 and 0.5. The scale
+       multiplies the felt's rigid-target contact time, and 0.5 is the engine's validated hard end.
+       Notes MIDI 60, 72, 78, 84, 90 and 96, at the eight speeds of the velocity map's ladder
+       (0.25 to 2.9 m/s).
+     - **Reported, per rung, note and speed:**
+       - the strike's mode-1 swing and contact time (the prototype, with the rung applied as the
+         engine applies it: z* times scale^((p+1)/p));
+       - the attack level, the §5r statistic (Sensor RMS over the first 250 ms);
+       - the tone level: the Sensor's H1 partial track, power mean over 20-250 ms after the onset.
+         The push pulse of a long contact is in the attack level and not in this one;
+       - both levels re C4 at the same speed and rung.
+     - **Known answers, passed before this registration was committed:** scale 1.0 renders the same
+       file as no flag at all; the tone level reads a decaying sine within 0.1 dB of its analytic
+       value at C4 (4.5 dB/s) and at C7 (56 dB/s), against a bar of 1 dB.
+     - **Not in this run:** the mode-2 carrier and cluster at each rung. They need the cluster
+       reader that the correction plan's A3 builds, and follow with it.
+     - **The correction review's expectation, registered before any ladder number: contact-time
+       equivalence.** The rigid-target contact time goes as scale x v^-((p-1)/(p+1)). So a rung
+       should do nothing but shift the response along the speed axis, by scale^-((p+1)/(p-1)):
+       4.2 times at scale 0.5 and 2.1 times at 0.7 (p 2.85).
+       - Statistic: the tone level re C4 at (scale, v) against the scale-1.0 value at the ladder
+         speed nearest the equivalent one. Pairs: scale 0.5 at 0.25 / 0.35 / 0.5 / 0.7 m/s against
+         1.0 / 1.4 / 2.0 / 2.9; scale 0.7 at 0.25 / 0.35 / 0.5 / 0.7 / 1.0 / 1.4 against 0.5 / 0.7 /
+         1.0 / 1.4 / 2.0 / 2.9. Notes MIDI 72, 78, 84 and 90; MIDI 96 is reported, since its nulls
+         make single speeds erratic.
+       - **Holds** if at least three quarters of those 40 pairs agree within 6 dB. Then harder felt
+         moves the soft-treble collapse down the speed axis and does not remove it: at scale 0.5,
+         from below about 2 m/s to below about 0.5 m/s.
+       - **Fails** below three quarters. Then something besides contact time shapes the collapse
+         (the felt's loss time, which the rung does not scale, is the first suspect).
+       - The 6 dB and the three quarters are judgements made now.
+     - **Read.** Descriptive beyond that. Reported beside it: which of MIDI 72-96 sit more than
+       20 dB under C4 in tone level at 0.5 m/s, per rung.
