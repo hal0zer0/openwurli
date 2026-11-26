@@ -639,6 +639,15 @@ review).**
       0.13 to 1.16.
     - Not scanned: a rest position farther outside the band. The scan's trend at MIDI 58 and
       62 points that way.
+  - **The outward scan, run 2026-11-26 on the physics review's ask (study C3c).** The review
+    withdrew its second known answer and posed the transduction case outward, over 0.085 to
+    1.6 mm outside the band (the service manual's bend of the pickup ends as the far edge).
+    - Not reached at any miss. The fundamental's rate gains at most 2.05, 1.67, 0.60 and
+      0.08 dB/s at MIDI 58, 62, 70 and 82, where the recording needs 6.0, 3.0, 14.7 and 15.0.
+    - By the registered read the transduction case is out at MIDI 70 and 82, and the loss study
+      follows. The review's guess (reached at both, about 70 %) fails.
+    - **Next: the clamp-loss study, once its sources are held.** A loss of 1.6 to 2.6 times the
+      shipped rate at these reeds is what it has to explain from physics.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A

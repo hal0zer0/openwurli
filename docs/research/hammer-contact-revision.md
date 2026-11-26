@@ -5642,3 +5642,35 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        1.6 mm, at a level cost of several dB at MIDI velocity 80, about 70 %. Whether R_2 then
        separates from a loss it does not call.
      - Nothing is tuned from any of this.
+     - **Result (2026-11-26; local-docs/pickup-rev/c3c/; 31 scratch builds). Not reached at any
+       of the four misses. By the registered read the transduction case is out at MIDI 70 and
+       82, and the loss study follows. The physics review's guess fails.**
+       - Both known answers pass at all eight notes, as in C3b. The tool's change for this
+         study reproduces C3b's output exactly.
+       - Every position out to 1.6 mm was scored: the strike's swing stays inside the table.
+
+         | | MIDI 58 | MIDI 62 | MIDI 70 | MIDI 82 |
+         |---|---|---|---|---|
+         | Strike swing at MIDI velocity 80, mm | 0.84 | 0.74 | 0.42 | 0.15 |
+         | The recording's rate, dB/s | -9.01 | -7.59 | -23.64 | -36.05 |
+         | Shipped H1 rate | -3.05 | -4.56 | -8.94 | -21.05 |
+         | Fastest H1 rate in range | -5.10 | -6.23 | -9.54 | -21.13 |
+         | at a rest position of | 0.65 mm outside | 0.55 mm outside | 0.35 mm outside | 1.6 mm outside |
+         | H1 rate at 1.6 mm outside | -4.51 | -5.68 | -9.31 | -21.13 |
+
+       - The outward direction does speed the fundamental, as the review derived, but by far
+         too little: 2.05 and 1.67 dB/s at MIDI 58 and 62, 0.60 dB/s at 70 and 0.08 dB/s at
+         82. The recording needs 6.0, 3.0, 14.7 and 15.0 dB/s more.
+       - The effect peaks at a rest position near the strike's swing and then falls back. It is
+         largest where the swing is largest, and at MIDI 82 (0.15 mm) there is almost none.
+       - With no position reached, the level cost, H2 re H1 and R_2 at a reached position do
+         not exist, and nothing about a recording becomes admissible.
+     - **Read, C3b and C3c together.** In the model no rest position from the symmetric point
+       out to 1.6 mm outside the band makes the fundamental at MIDI 70 or 82 decay at the
+       recorded rate, or at MIDI 58 or 62. Of the two causes the physics review named, the
+       transduction one is out as a rest position. What remains is a loss at those reeds of 1.6
+       to 2.6 times the shipped rate, which the loss study has to source from physics.
+     - **Limits.** Model only: this is a statement about the solved pickup law, and it carries
+       that law's open inputs (the side gaps, the far closure). The recorded rates come from
+       one instrument's recordings. A transduction cause that is not a rest position (a tilted
+       or off-centre reed, a bent finger end changing the local geometry) is not scanned.
