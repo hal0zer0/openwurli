@@ -5459,3 +5459,66 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        swing over the field's reach, and it moves with whatever moves either: the pick, the
        plane, the gaps. Whether a real 200A swells this much at ff is not known; the technician's
        firm takes decide that.
+   - **Study C3b, criterion 1's four model-wide misses: loss or transduction (hammer-contact-correction-plan.md,
+     C3; registered 2026-11-26, before any run; report-only; model only).** At MIDI 58, 62, 70
+     and 82 the model's fundamental decays too slowly on every instrument study C1 drew. The
+     physics review's test reads, within one file, R_n = rate(H_n) / rate(H1) for n = 2 and 3. A
+     loss specific to a reed moves all its partials together and should leave R; a rest offset
+     near the field's symmetric point slows the fundamental's growth with swing and should
+     lower R. This study asks the model whether the statistic tells the two apart, before any
+     recording is read.
+     - **Seen before this registration.** One probe of the shipped build at MIDI 66, made to
+       learn the tracker's output fields: H1 falls at 6.55 dB/s, and H2 and H3 fall 19.1 and
+       43.4 dB over 1.92 s. That is R_2 about 1.5 and R_3 about 3.4, not 2 and 3.
+     - **Reader** (`tools/criterion1_attribution.py`). Criterion 1's own render (MIDI velocity
+       80, full chain, volume 0.80, the speaker bypassed, MLP off, 2 s) and its six 100 ms
+       windows (from 0.1, 0.3, 0.5, 0.8, 1.0 and 1.5 s).
+       - The Sensor's partial tracks for H1 to H3, the fundamental pinned at the note's nominal
+         pitch, 20 ms segments. A partial's level in a window is the power mean of its points.
+       - A window is usable for H_n when every point of H1 and of H_n in it stands 20 dB over
+         the band noise the Sensor reports. The 20 dB is a judgement made now.
+       - For one note and one n, every case is fitted on the same windows: the leading windows
+         usable in all of that note's cases. Fewer than three: R_n is not readable there.
+       - A rate is the slope of the straight-line fit of level against window start, dB/s.
+         R_n is rate(H_n) / rate(H1), both on those windows. Where H1's rate is under 1 dB/s in
+         size, R_n is reported as unstable and not scored.
+     - **Known answers for the reader, before the model is read.**
+       1. Three steady-pitch sines at f0, 2 f0 and 3 f0 falling at r, 2 r and 3 r, r the note's
+          stored criterion-1 model rate, 24-bit, at each of the eight notes: R_2 reads 2 and
+          R_3 reads 3, each within 1 %.
+       2. On the shipped build the reader's H1 rate over the six windows equals criterion 1's
+          stored model rate within 0.1 dB/s, at each of the eight notes.
+     - **Cases at each miss,** each a scratch build at HEAD with one constant changed and
+       nothing else. The level anchor is not re-held: the hypothesis is one reed, not the unit.
+       - *Shipped.*
+       - *Loss, doubled:* `fundamental_decay_rate` times 2. The engine ties modes 2 to 7 to that
+         rate, so they double with it; the air drag law is untouched.
+       - *Loss, matched:* the same factor moved until the reader's H1 rate equals the
+         recording's criterion-1 rate (-9.01, -7.59, -23.64 and -36.05 dB/s at MIDI 58, 62, 70
+         and 82) within 0.05 dB/s.
+       - *Transduction, matched:* the rest offset moved from its shipped 0.085 mm outside the
+         band toward the symmetric point of the note's section law (the penetration where the
+         shipped table peaks), in steps of 0.05 mm. The first step whose ends bracket the
+         recording's rate is bisected to 0.05 dB/s or 0.001 mm. If no position reaches the
+         rate, that is recorded with the fastest rate found, and the note is not counted as
+         separated.
+       - The matched cases set a constant from a recorded rate. They are predictions under a
+         hypothesis, made to be compared; nothing is adopted from them.
+     - **Yardstick.** S_n is the passing notes' model spread: the largest minus the smallest
+       shipped R_n over MIDI 66, 74, 78 and 86.
+     - **Registered expectations (the physics review's; each can fail).** At each miss, for
+       n = 2 and n = 3:
+       1. the doubled loss leaves R_n within S_n of the shipped value. (The review said
+          "within repeatability"; S_n is this study's reading of that, and the change is also
+          reported as a fraction of R_n.)
+       2. the matched transduction case lowers R_n by more than S_n.
+     - **Read: whether a recording is read at all.** A miss separates on R_n when the matched
+       loss and matched transduction cases differ by more than S_n. For each n on its own, the
+       reference recordings are read only if that n separates at three or more of the four
+       misses.
+     - **Not registered here, on purpose:** how the recordings would be scored. That is
+       registered with the physics review after these model results and before any recording
+       is opened, so it is fixed blind to the recordings.
+     - **The physics review's guess, recorded with the test:** reed loss at 70 and 82, about
+       60 %.
+     - Nothing is tuned from any of this.
