@@ -10,7 +10,8 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 - C1, and the studies it led to: C3a (the bass swell), C3b and C3c (the pickup's rest position),
   C3d (criterion 1's reference files, with a methods ruling), C3e (motion or fold).
 - D1 at both planes, and the -120 mm plane's report.
-- The compute rule and the faster field solves (§9 item 7).
+- The compute rule and the faster field solves, with the reduced settings' known answers in
+  3D and in 2D (§9 item 7).
 
 *What they found, in short:*
 - The first corrected mode-2 statistic fails its decay property at every scored note (A3).
@@ -1044,6 +1045,17 @@ point and the mode shape set the swing and the contact.
        sizing result. The bass tables run to ±12 mm. Their h-halving gates at -12 mm read
        0.01 and 0.02 dB on single tables, and a bass study at these settings says that its
        known answer was made on the other sections.
+     - **Result (2026-11-26; local-docs/pickup-rev/reduced_ka2d/): it passes at both planes.**
+       - The largest difference is 0.0043 dB, in a harmonic's change (reeds 21-42 at a 1.0 mm
+         swing, -12 mm). The fundamental's change reproduces within 0.002 dB everywhere.
+       - By plane and section the largest difference is 0.0043 and 0.0023 dB at -12 mm (reeds
+         21-42, reeds 43-64), and 0.0028 and 0.0023 dB at -120 mm.
+       - **The reduced settings' stated error for a change between two 2D arms is 0.005 dB.**
+       - For scale, the changes themselves: the fundamental gains 1.11 to 1.14 dB at a small
+         swing in reeds 21-42 and 1.77 to 1.81 dB in reeds 43-64, falling to 0.41 to 0.57 and
+         1.04 to 1.18 dB at a 2.9 mm swing.
+       - Cost: the four new tables took 16 minutes, one at a time on two workers (0.55
+         core-hours). The -12 mm half needed no solve.
    - **The standing known answer as ruled fails on the mutual charges, and that is put back
      to the methods reviewer.** On four stored files the two total charges agree with the
      multigrid re-solve to 1e-13 to 2e-12; the two mutual charges differ by 2e-9 to 7e-9,
