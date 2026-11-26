@@ -1,10 +1,54 @@
 # Hammer-contact revision: review findings and correction plan
 
-Status: plan only, drafted 2026-11-25. Nothing here has been run, and nothing is registered yet.
-The independent methods reviewer's ruling and the physics review, both of 2026-11-25, are folded
-in, with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut
-finding A down: its method error stands, but the size first claimed for the middle grade does not
-(§1 A).
+**Status, 2026-11-26.** Drafted 2026-11-25 as a plan. Since then the steps that needed no outside
+input have been registered in the plan and run; each carries its run record below and its full
+result in the plan. The rest waits on someone, as listed. The branch is unpushed.
+
+*Run and recorded:*
+- A1, A2 and its fold-onset companion; A3's model-side properties; A6's two known answers.
+- C1, and the studies it led to: C3a (the bass swell), C3b and C3c (the pickup's rest position),
+  C3d (criterion 1's reference files, with a methods ruling), C3e (motion or fold).
+- D1 at both planes, and the -120 mm plane's report.
+- The compute rule and the faster field solves (§9 item 7).
+
+*What they found, in short:*
+- The first corrected mode-2 statistic fails its decay property at every scored note (A3).
+- The C2 criterion-2 failure belongs to the pick. The shipped instrument fails rule 7 at the
+  registered floor by 0.11 dB; two other candidates pass (C1, A8).
+- Seven of criterion 1's thirteen reference notes have a bent fall, where its verdict is not
+  evidence about decay. As decay evidence only MIDI 70, 74, 82 and 86 count, and the model
+  passes two of the four. The registered 8 of 13 stays in the record beside it (C3d).
+- No pickup rest position makes the two decay misses (C3b, C3c). What bends the recorded falls
+  is open (C3e).
+- The technician's side gaps change no verdict, but leave every bass key 1.2 dB lower against
+  C4, because the bass gaps are still another instrument's (D1).
+
+*Open, and what each waits on:*
+
+| Item | Waits on |
+|---|---|
+| A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
+| A4, the reference-velocity nuisance | The source holder's list of top-zone takes (asked). |
+| A8's registrations | Nothing: to be written before step 3 next runs (rule 7 at the registered floor, the floor band as information, the numerical band, the bent notes out of gating). |
+| B1 and B2, the soft treble as a falsifier | Registration. B2 on the shipped instrument is minutes of work and has not been run. |
+| C1 repeated on the new posterior | A7. |
+| What bends the recorded falls | The technician's light and firm takes. Two cheaper candidate reads are recorded under C3, unregistered. |
+| The reed-bar loss study | The reed bars as built (photos or the technician), and two reference texts. |
+| D1, adoption of the side gaps | The maintainer, and the technician's answer on the bass gaps (two questions, to be forwarded). |
+| D2, E1, E2 | Photos of the far closure; the caliper profile; bass reed 1. |
+| The default plane | Not before C1 on the new posterior and A8. The physics review's default is the converged plane. |
+
+*For the maintainer to decide (none urgent):*
+1. whether the shipping tables take the technician's side gaps, and when;
+2. the corrected mode-2 statistic: wait for the Sensor's at-strike level, or use the fallback;
+3. whether the 2026-11-24 call that criterion 2 does not block covers the choice of a candidate;
+4. the September wording "no thresholds, no parameter moves" against the mode-2 rule;
+5. whether the layered reference set's velocity layers are put to the reviewers as a two-strength
+   read (C3).
+
+The methods reviewer's ruling and the physics review, both of 2026-11-25, are folded in below,
+with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut finding
+A down: its method error stands, but the size first claimed for the middle grade does not (§1 A).
 It follows a review of the modelling work since v0.9.1, whose record is
 `hammer-contact-revision.md` ("the plan" below; section numbers refer to it). Before any step runs
 it needs the decisions of §2 and a physics review, and each step is then registered in
@@ -244,9 +288,11 @@ model's fold) stands without them.
 ## 3. Holds while this runs
 
 - The MLP retrain, and the release.
-- Any plane choice, by ear or otherwise, until C1 and A8 are read (ruling 3). The -120 solve in
-  flight finishes; its known answers, build, re-score and check K are completed and reported as
-  registered.
+- Any plane choice, by ear or otherwise, until C1 on the new posterior and A8 are read (ruling
+  3). The -120 solve finished and is reported as registered.
+- Any field solve longer than about an hour, without the maintainer's go. Field solves run two
+  at a time with nothing heavy beside them (§9 item 7).
+- Any re-grading of criterion 1 on the present reference set (the methods ruling on C3d).
 - Any new study whose stated purpose is to move criterion 2 at C2 at the shipped swing, until C1
   is read.
 - The branch stays unpushed.
@@ -953,13 +999,13 @@ point and the mode shape set the swing and the contact.
 
 Costs are estimates from the plan's own run times.
 
-1. **Now:** the in-flight -120 solve's report; the listing of ruling 2's first precondition (asked
-   of the source holder); and the request to the Sensor's maintainers for the at-strike cluster
-   level. D1's solves are registered in the plan's §5q and run overnight on the maintainer's go
-   (2026-11-25), not before the -120 solve finishes or 01:00, whichever comes first.
-2. **Once the methods reviewer confirms the revised A3 and A6:** A2 and C1 (hours each, each
-   registered first) and B2 on the shipped instrument (minutes); then A3 (hours, the survey re-run
-   included), A5 on the law D1 leaves (hours) and A6 (under an hour).
+1. **Done (2026-11-25 and 26):** the -120 solve's report, D1 at both planes, A2, C1 and the C3
+   studies, A3's model-side properties and A6's known answers. Asked and outstanding: ruling
+   2's first precondition (the source holder) and the at-strike cluster level (the Sensor's
+   maintainers).
+2. **Next, in this order as each is unblocked:** A8's registrations (nothing blocks them); B2
+   on the shipped instrument (minutes); then, once the at-strike level exists, A3 (hours, the
+   survey re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour).
 3. **Unless A6's withdrawal clause applies:** A7 (about 70 minutes per generation, four to eight
    generations, as a resumable service), then A8 and A9.
 4. **Beside them:** the E2 registration and D2's evidence.
