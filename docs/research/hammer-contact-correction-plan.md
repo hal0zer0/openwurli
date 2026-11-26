@@ -601,6 +601,43 @@ review).**
     read with the 3.0 dB/s floor at 0.75 and 1.25 times, and a result that flips inside that
     range is reported as inside the inputs, neither a pass nor a fail.
 
+**C3. After C1: what the physics review asks next (2026-11-26; to register).**
+- **Criterion 1's misses are attributed before any decay-law study.** MIDI 58, 62, 70 and 82 fail
+  on every instrument C1 drew, so they are the model's.
+  - On the recorded rates and criterion 1's own tolerance, no power law in frequency passes MIDI
+    66, 70 and 78 together (66 to 70 needs an exponent of at least 1.40; 70 to 78 allows at most
+    0.72), nor 62, 82 and 86. So 70 and 82 at least are specific to their notes.
+  - The cause is either a loss specific to a reed (clamp, damper) or a transduction specific to
+    it (a rest offset near the field's symmetric point). Those need different studies.
+  - **Test, within one file, nothing fitted.** R_n = rate(H_n) / rate(H1) for n = 2 and 3, in the
+    same window, on the Sensor's partial tracks. A reed loss moves all of one reed's partials
+    together, so R stays at the passing notes' value (2 and 3 at a small swing). A transduction
+    anomaly on H1 lowers R. The misses' R is scored against MIDI 66, 74, 78 and 86.
+  - **Known answers first, on the model only, at each miss:** the fundamental's rate doubled
+    leaves R within repeatability; the rest offset moved toward the symmetric point, until H1's
+    rate rises by the miss's excess, lowers R.
+  - The recording is read only if the two cases separate by more than the passing notes' model
+    spread at three or more of the four misses.
+  - Caveat: the chain's own H2 goes as H1 squared, so its share of R_2 is 2 under either case. It
+    dilutes and does not fake. H3 is the cleaner read where the floor allows.
+  - **Read.** Reed loss: a clamp-loss study follows once its sources are held, scored on
+    criterion 1's smooth part and study M's mode 2 together; its form from the source, its size
+    bounded by physics, no point chosen by score, and mode 1 at or above the two held linear laws
+    at every note. Transduction: the misses are the unit's voicing, a question about the bar and
+    not about reed physics.
+  - The physics review's guess, registered with the test: reed loss at 70 and 82, about 60 %.
+- **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
+  folded reed should swell by about its static H1-against-swing curve, read across the swing's
+  fall in the window (derived, unchecked); C1's weak correlation with the swing fits that. The
+  one measured bass swing (4-5 mm at a firm press) folds too, so the real ff swell is unknown,
+  not known to be small.
+  - One known answer is worth a run: the model's C2 swell against its own static curve over that
+    fall. The technician's firm takes decide the swell itself.
+- **The default plane:** unchanged by the -120 report (the converged plane, a judgement from
+  geometry; recorded with that report).
+- **The bass decay floor:** physics gives a lower edge only (0.66 to 0.93 of it at C2). From MIDI
+  44 to 52 the two held laws alone reach or pass the floor.
+
 **C2. Studies.** Closed as recorded: D (adopted), S, G, G2, G3, L. Kept: P (pulse timing; it
 measures a real unit's swing decay and waits on the Sensor mode and the technician's recording).
 F to F4 move to E2.

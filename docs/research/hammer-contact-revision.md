@@ -4132,6 +4132,19 @@ registered before any new solve).**
     - **What the plane changes, in one line.** It lowers the bass fundamental at ff by 8-11 dB
       and leaves the harmonics within 0.7 dB. Every bass figure read re H1 rises with it, and so
       do the bass fundamental's swell and its rate of rise.
+    - **The physics review's default-plane judgement is unchanged by this report (2026-11-26):
+      the converged plane.**
+      - It rests on geometry. A grounded plane at -12 mm puts metal across the bass section
+        about 0.1 mm under A1's ff swing, which a factory avoids. The re-score shows what the
+        plane does to the scores, not where the metal is.
+      - The readings the plane moves (the bass rise at MIDI 80, the ff swell, H1 at ff) all read
+        fold depth, which is swing over field reach. Plane and swing trade along that one axis,
+        and study C1 has criterion 1 at D2 tracking D2's swing. Choosing the plane on those
+        readings would absorb the swing error.
+      - MIDI 42 flips by under 0.1 dB/s on a band of ±1.5 dB/s. Criterion 7 sits closer to the
+        recording at -12 mm on three of its four ratios, inside the chain's own H2.
+      - The far-closure study (the conductors read from photos) supersedes the judgement, as
+        registered.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
@@ -5120,6 +5133,20 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
              grid, and its sign there decides.
            - The branch is re-read on stage 8's posterior when C1 repeats there. Until then
              branch 1 stands, for stage 6.
+         - **The physics review's basis for the floor band (2026-11-26): a lower edge only.**
+           - The two held linear loss laws (thermoelastic and viscous air,
+             `tools/mode_loss_bound.py`) on the model's 0.61 mm bass blank give mode 1 at C2
+             2.38 dB/s. That is 0.79 times the 3.0 dB/s floor, and 0.66 to 0.93 times over
+             steel's handbook constants. Re-computed here from the tracked tool: the same.
+           - Clamp loss only adds to that, and nothing held sizes it. So there is no physical
+             top edge to give.
+           - So the width question returns to the methods reviewer: a one-sided band, or the
+             registered floor alone.
+           - **Side finding.** From MIDI 44 to 52, the top of the bass blank, those two laws
+             alone give 3.07 to 3.56 dB/s at the central constants (2.4 to 4.5 over the
+             bracket). The engine's fundamental decays at the 3.0 dB/s floor there, so it sits
+             at or under the physical minimum by up to 19 %. A sourced bass decay law has a
+             known answer waiting: mode 1 at or above those two laws at every note.
          - **Correction to the counts above: the report's classes did not apply the 0.01 dB
            numerical band.** Three readings sit inside it:
            - one governing instrument at the registered floor (+0.007 dB, at 7.85 mm), tabulated
