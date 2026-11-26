@@ -657,6 +657,46 @@ review).**
           is an upper bound on the floor.
         - The first run's output is kept beside the second's
           (`local-docs/pickup-rev/a3p8/first_form_*`). No figure from it goes to the fixtures.
+      - **The second run (2026-11-26; `local-docs/pickup-rev/a3p8/floor_shape*`).** 428 files
+        read. All 465 are 16-bit mono; the 37 left out are the files coded 7f, each under a
+        second long.
+        - **The amendment changed little: the rise toward low frequencies is not window
+          leakage.** From 250 Hz up the two runs agree within about 1 dB. This work's
+          diagnosis of the first run was mostly wrong; the check was still owed, since the
+          first read could not rule leakage out. Below 250 Hz the runs differ by up to 4 dB.
+        - **Level.** A file's own floor is set by its quietest bins, which lie above 4 kHz.
+          As a white floor it is about 0.5 LSB rms in the quietest files and 0.6 to 0.7 at
+          the median: the level of dithered 16-bit rounding. Whether dither was added, or the
+          recorded noise is simply that large, cannot be told from this.
+        - **Shape: the 10th percentile across files, dB re the file's own floor** (22.05 kHz
+          files, then 44.1 kHz files):
+
+          | Third-octave | 22.05 kHz files | 44.1 kHz files |
+          |---|---|---|
+          | 8 kHz | -1.0 | +0.1 |
+          | 4 kHz | +0.1 | +1.3 |
+          | 2 kHz | +1.6 | +2.9 |
+          | 1 to 1.6 kHz | +3.2 to +3.9 | +4.7 to +4.9 |
+          | 630 to 800 Hz | +4.6 to +4.7 | +5.7 |
+          | 500 Hz | +6.1 | +6.0 |
+          | 400 Hz | +7.5 | +7.8 |
+          | 250 Hz | +9.0 | +10.1 |
+          | 125 to 200 Hz | +12 to +16 | +12 to +14 |
+
+          - About 2 dB per octave from 4 kHz down, with a step of 1.7 dB between 1.6 and
+            2 kHz in both groups. The 1 dB between the groups above 630 Hz comes from where
+            each group's own floor is taken, and is not a difference of shape.
+          - It is the level between a note's lines in the quietest tenth of the files.
+            Whether that is the chain's noise or something every note leaves behind is not
+            established. The reading meets it either way.
+        - **A mains series at 50 Hz** (an inference from the lines' places). In the bass files:
+          50 and 100 Hz, 12 and 20 dB over the local floor, and 450, 650 and 850 Hz at 6 to
+          8 dB. In the 44.1 kHz files: 350 and 650 Hz at 15 to 16 dB, and 450 Hz at 5 dB. The
+          heights are for a 1 Hz bin through a window of 2.2 Hz noise bandwidth.
+        - Other fixed narrow lines, 5 to 8 dB up: near 770 to 786 Hz and 1405 to 1408 Hz in
+          both groups; 339 and 1063 Hz in the bass files; 2476 Hz in the 44.1 kHz files.
+        - The leak flag fires only in third-octaves that hold a mains line (63 to 200 Hz). From
+          250 Hz up the percentiles keep a clean floor's spacing.
   - **8. The methods reviewer on items 6 and 7 (2026-11-26): they stand, with three points.**
     - **The onset must be bounded before the recording is read.** As registered, the mode-2
       rule could not fail on this set. A fail counts only if the corner kindest to the model
