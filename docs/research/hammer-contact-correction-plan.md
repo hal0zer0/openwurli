@@ -35,7 +35,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 
 | Item | Waits on |
 |---|---|
-| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers have not started: they hold it for the maintainer's priority call, given to them directly. A5 is built on the technician's gaps for reeds 21-64. |
+| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day; their first findings may amend A3 (a mirror comb beside the cluster, and an accuracy known answer), with both reviewers asked. A5 is built on the technician's gaps for reeds 21-64. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -53,9 +53,8 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 4. the mode-2 rule is a bounded exception to the September ruling on the layered set;
 5. the layered set's velocity layers are not read for decay shape.
 
-*For the maintainer, outside this repo:* the priority call the Sensor's maintainers are holding
-the at-strike level for, and the technician asks to forward (the two bass-gap questions, and
-three light strikes of C4 in the DI recording).
+*For the maintainer, outside this repo:* the technician asks to forward (the two bass-gap
+questions, and three light strikes of C4 in the DI recording).
 
 The methods reviewer's ruling and the physics review, both of 2026-11-25, are folded in below,
 with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut finding
@@ -300,7 +299,7 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
    calibration and the re-identification use them now. The engine's tables change once, after the
    technician's answer on the bass gaps (D1).
 2. **The corrected statistic: wait for the at-strike level.** The fallback is not taken. The
-   maintainer gives the Sensor's maintainers their priority call directly (A3).
+   maintainer gave the Sensor's maintainers their priority call the same day (A3).
 3. **The 2026-11-24 call does not cover the choice of a candidate.** The maintainer's answer: that
    call followed the recommendation made at the time, and the goal is always "as close as we can
    reasonably get to a 1:1 model".
@@ -415,8 +414,8 @@ review).**
      report-only and only the treble grade's stays a hard term. It is knowingly a decay-dependent
      use of the set, so if it is the one selected, the maintainer is asked before it is used.
      - **Not taken (the maintainer, 2026-11-26).** The work waits for the second candidate.
-  - **The second candidate's state (the Sensor's maintainers, 2026-11-26).** Not started; it is
-    held for a priority call that is the maintainer's to give them.
+  - **The second candidate's state (the Sensor's maintainers, 2026-11-26, before they started).**
+    It was held for a priority call that was the maintainer's to give them.
     - Size: two to four working days for the request as written, after a half-day check of the
       folded case on this plan's C4 pair of decay laws.
     - The band constraint fits: a decay fit at ±40 Hz needs about 460 ms. Each extrapolation
@@ -427,6 +426,35 @@ review).**
       hard-strike notes. Property 1 would then fail there, and what replaces the extrapolation
       (an earliest-time level with its bound, or a model of the fold) is this plan's to specify,
       with their numbers in hand.
+  - **Started 2026-11-26 on the maintainer's go. The Sensor's maintainers' first findings,
+    preliminary, on this plan's C4 strike through this repo's tools:**
+    - *Why study A3a's components moved unequally.* A change of mode 2's decay law multiplies
+      every mode-2 line by one common factor at every instant. The unequal moves came from the
+      segment-peak level, which reads each line at its own peak time. The fold's factor on a
+      line changes as the swing decays, so a line's own envelope is not one exponential, and the
+      drift test is right to refuse it.
+    - *A mirror comb.* Mode 2 also puts lines at m·f1 - f2, each f1·|1 - 2·frac(f2/f1)| away
+      from a cluster line. **Checked here, model only** (`local-docs/pickup-rev/a3a/mirror_check.py`):
+      - The offsets at the scored notes: 34.8, 26.3 and 9.9 Hz at MIDI 47, 48 and 50; 69.1 Hz
+        at 59; 16.6 Hz at C4; 56 to 257 Hz from MIDI 65 to 81; 820 Hz and more from 83 up.
+      - C4 held still (every decay zero, air drag off): the cluster's seven lines read -59.1,
+        -54.7, -51.7, -78.6, -50.0, -53.3 and -54.8 dB re H1. The mirror 16.6 Hz under the
+        carrier reads -67.0 dB, 12 dB above the carrier. All sixteen lines agree with their
+        figures within 1 dB.
+    - **What this changes in the record.** Study A3a's bands held two lines wherever the offset
+      lies inside the band: at MIDI 47, 48, 50 and 60 in the ±40 Hz window, and from MIDI 59 to
+      69 as well at ±100 Hz. Its verdict stands (the first candidate fails the decay property
+      at every note), and the unequal moves now have a cause. The physics review's model-side
+      table read the same bands.
+    - **What it may change in A3. Not decided.**
+      - The reading becomes a joint fit of the known line grid, not a fit per band. Their
+        prototype reads the C4 cluster's summed power within 0.06 dB of the held-still figure.
+      - Property 1 cannot accept or reject an intercept, because a common factor cancels out of
+        any intercept. An accuracy known answer on the held-still strike is asked of the
+        methods reviewer. If it is added, A3 is amended before the feature is accepted, and
+        what has been seen is disclosed with it: this check's C4 levels, model only.
+      - Whether the mirrors count as the cluster, and whether a real reed has them, is asked
+        of the physics review.
 - **Sealed.** The recording-side levels stay unread until a statistic is selected, as study G2's
   scores were sealed until its known answers passed. No known answer compares model with recording.
 - **Selection after a non-blind adviser (methods ruling): valid, on four conditions.**

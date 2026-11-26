@@ -5407,6 +5407,12 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          (at C4 the components shift 1.6 to 3.3 dB between the first two laws where a lone line
          shifts 0.9 dB). Modes 3-7 are not the cause: with them removed every reading is
          unchanged. The cause is not established.
+         - **Addendum, 2026-11-26.** The Sensor's maintainers give the cause: the law change is
+           one common factor on every line, and the band level reads each line at its own
+           peak time. They also found a mirror comb at m·f1 - f2, which puts a second line
+           inside this study's bands at MIDI 47, 48, 50 and 60 (±40 Hz), and from MIDI 59 to
+           69 as well at ±100 Hz. The comb is confirmed here on C4 held still. The verdict
+           above stands. Detail: the correction plan's A3.
      - **Read.** By the correction plan's rule a note that fails the decay property under the
        first candidate is not scored until the second exists. That is now every scored note, not
        only the top treble. So the corrected statistic waits for the Sensor's at-strike feature,
