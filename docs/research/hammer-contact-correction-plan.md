@@ -992,6 +992,34 @@ point and the mode shape set the swing and the contact.
        The four new-gap arms alone took 9.5 core-hours as first run.
      - The standing known answer, with the ruled bars, passes on four stored files (two
        sections, both planes, h 0.1 and h 0.05): totals within 2e-12, mutuals within 7.3e-9.
+   - **The reduced settings' known answer in 2D (registered 2026-11-26, before the run;
+     rule 2).** The one above covers the 3D ratio only. A sizing study that solves a 2D table
+     at h 0.005 needs its own.
+     - The completed result: the plan's §5q side-gap study, read on the 2D tables. For reeds
+       21-42 (0.229 to 0.203 mm) and reeds 43-64 (0.190 to 0.152 mm), at both planes: the
+       change between the gap sets, new minus shipped, in the static law's output, in dB.
+       - The output is the total-charge law at the engine's rest offset (0.085 mm) under a
+         sine swing of 0.05, 0.1, 0.2, 0.5, 1.0, 2.0 and 2.9 mm, smoothed as the shipped
+         tables are.
+       - Read: its fundamental in pF/m, and each of H2 to H8 that stands above -30 dB re the
+         fundamental in either arm.
+     - Shipped settings are h 0.0025, and all eight tables are held. Reduced settings are
+       h 0.005, the direct solve, the same 241 knots. At -12 mm the four h 0.005 tables are
+       held, from the h-halving gates. At -120 mm they are four new solves, minutes each.
+     - **Seen before this registration:** the gates' own figures at -12 mm (single tables,
+       harmonics re the fundamental: h 0.005 within 0.02 to 0.03 dB of h 0.0025 above
+       -30 dB). Not seen: the fundamental's level in any h 0.005 table, any change between
+       the gap sets at h 0.005, and anything at h 0.005 at -120 mm.
+     - **Band, set now: every change reproduces within 0.05 dB,** at every swing, in both
+       sections and at both planes. A judgement: two tables' errors at the gates' 0.02 to
+       0.03 dB should do no worse than their sum, and 0.05 dB is about a twentieth of the
+       1.0 to 1.2 dB step the bass-gap bracket would read.
+     - The largest difference found becomes the reduced settings' stated error for a change
+       of this kind between two 2D arms.
+     - **Its limit, stated now.** It covers reeds 21-64 over ±3 mm, the only completed 2D
+       sizing result. The bass tables run to ±12 mm. Their h-halving gates at -12 mm read
+       0.01 and 0.02 dB on single tables, and a bass study at these settings says that its
+       known answer was made on the other sections.
    - **The standing known answer as ruled fails on the mutual charges, and that is put back
      to the methods reviewer.** On four stored files the two total charges agree with the
      multigrid re-solve to 1e-13 to 2e-12; the two mutual charges differ by 2e-9 to 7e-9,
