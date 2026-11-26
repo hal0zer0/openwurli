@@ -5867,3 +5867,43 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        the model's does not, which is a question about swing or rest position and not about
        loss. MIDI 70, 82 and 86 (fast, then slower) are motion bends.
      - Nothing is tuned from any of this.
+     - **Result (2026-11-26; local-docs/pickup-rev/c3e/). The registered expectation fails on
+       both sides and the statistic does not separate the two cases in the model. No recording
+       is read with it.**
+       - **Known answers: both pass.** The reader's early and late H1 rates are within
+         0.006 dB/s of criterion 1's code at the four notes. The prescribed-state render with
+         no second mode is not bent at either note.
+       - **A fault in the first run of the tool, fixed before any case was read:** its guard
+         refused a render whenever H2 missed the 20 dB bar, so the reader's known answer could
+         not be made at MIDI 86. H1 is now read where H1 is readable, and Q only where H2 is
+         too. The statistic is unchanged.
+       - **Fold renders (MIDI velocity 127):**
+
+         | | H1 early / late, dB/s | H2 early / late, dB/s | Bent | Q |
+         |---|---|---|---|---|
+         | C2 | +6.91 / +5.60 | +0.85 / -0.70 | no | |
+         | C3 | +9.66 / +6.47 | -0.75 / -11.35 | yes | +3.33 |
+         | C4 | +7.86 / -1.67 | -16.45 / +7.28 | yes | -2.49 |
+
+       - **Motion renders:** at MIDI 66 all six are bent, with Q from -1.19 to +10.68. At
+         MIDI 78 one is bent and readable: 0.3 Hz at a ratio of 0.6 reads Q = +2.36. Four are
+         not bent, and in the last H2 is not readable.
+       - **Expectation.** Every bent fold render below 1: fails (C3 reads +3.33). Every bent
+         motion render above 1: fails (-1.19 at MIDI 66). The two ranges overlap, so the
+         statistic does not separate.
+     - **Why, as far as this run shows.**
+       - Under the fold the second harmonic has its own curve against swing. At C3 it bends the
+         same way as the fundamental and harder; at C4 the other way.
+       - In the model's middle register the second harmonic is not a square-law follower of
+         the swing even with one mode and no bend. At MIDI 66 its rate goes from 1.14 to 1.71
+         times the fundamental's inside the span.
+       - **A flaw in the motion case as registered, mine.** The second mode was added on top
+         of mode 1 at the strike's swing, so the peak swing grew by up to twice. At MIDI 66
+         that pushes the reed into the fold, in the very renders meant to be pure motion. The
+         one clean motion bend, at MIDI 78, reads Q = 2.36, as the review expected.
+       - The case is not re-run with the sum held at the strike's swing: the fold side alone
+         already spans Q from -2.5 to +3.3, which covers a clean motion bend's 2.
+     - **Read.** The second harmonic does not tell a motion bend from a fold bend in this
+       model. What bends the recorded falls stays open. The physics review's other route
+       needs no model: the same note at two strike strengths, where a fold bend moves with
+       the strike and a linear motion bend does not.

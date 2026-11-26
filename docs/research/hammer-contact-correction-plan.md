@@ -694,6 +694,13 @@ review).**
     - Linear against amplitude-dependent motion bends (bar against slip or drag) needs two
       strike strengths on one bending note: the technician's light and firm takes, on whichever
       notes bend on that unit.
+  - **Study C3e, run 2026-11-26, model only: the second harmonic does not tell the two bends
+    apart.** The review's expectation fails on both sides (a fold render reads Q = +3.3, a
+    motion render -1.2), and the ranges overlap, so no recording is read with it. Under the
+    fold the second harmonic has its own curve against swing, and in the model's middle
+    register it is not a square-law follower of the swing. The motion case as registered also
+    raised the peak swing into the fold at MIDI 66, a flaw recorded with the study. What bends
+    the recorded falls stays open; two strike strengths on one note is the route left.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
