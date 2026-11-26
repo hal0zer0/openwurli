@@ -574,6 +574,13 @@ review).**
   - the governing set is the instruments that pass step 7 at both corners;
   - criterion 2 reads three ways per instrument (pass, fail, inside the inputs), and the branch
     rule gains the matching third outcome.
+- **Run 2026-11-26** (reported in the plan's §6 step 6, study C1). Seven of the seventeen
+  governing instruments pass criterion 2 on all three decay floors, so the first branch below
+  applies: the C2 falsification belongs to the pick. The margin follows C2's swing (rank
+  correlation -0.96) and crosses zero at 8.16-8.35 mm, just under the shipped 8.52 mm; the
+  registered 6.0-6.8 mm crossing failed. The shipped instrument and eight governing ones are
+  inside the inputs. Criterion 1 at D2 follows D2's own swing and passes on 15 of 40. The
+  fundamental's swell (criterion 6) is over its read on 39 of 40, so that one is not the pick's.
 - **Read (no input is chosen to pass). The branch rule of ruling 4, registered before C1 is
   read:**
   - If some admitted instruments pass criterion 2, the C2 falsification belongs to the pick, not

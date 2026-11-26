@@ -4998,6 +4998,78 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - neither (none passes, and some are inside the inputs): the verdict rests on the bass
          decay floor and the drag band, both unsourced. That is recorded as the result, and the
          evidence that would settle it is a source for either magnitude, not another run.
+     - **Result (2026-11-26; local-docs/pickup-rev/c1/, `report.txt` and `report.json`). All 43
+       instruments built and scored.**
+       - **The draw.** 64 pairs were tried for the 40 built. Step 5 rejected 22, 19 of them at A1
+         with no voiced offset under the tip limit; step 4 rejected 2. By row, at corner -12 /
+         converged: 3 / 1, 4 / 2, 2 / 0 and 2 / 10. Two particles were drawn twice, under another
+         split or row, so 38 are distinct. Seventeen pass step 7 at both corners: the governing
+         set.
+       - C2's swing at MIDI 127 runs from 3.42 to 10.73 mm (median 7.64). The engine's swing
+         equals the builder's within 0.02 mm.
+       - **The registered expectation fails on its second clause.**
+         - The rank correlation is -0.96, against -0.8 or stronger. Met.
+         - The margin crosses zero between 8.16 and 8.35 mm, not between 6.0 and 6.8 mm. Of the 28
+           instruments over 6.8 mm, 15 clear the bar. All 9 under 6.0 mm clear it.
+         - So the swing governs criterion 2, but the shipped instrument (8.52 mm) sits 0.2 to
+           0.4 mm past the crossing, not 2-3 dB past it.
+         - The crossing is shallow. From 7.5 to 9.2 mm the margin stays between -0.26 and
+           +0.55 dB. It clears by 0.6 dB or more only under 7.2 mm and misses by 0.5 dB or more
+           only above 9.8 mm.
+       - **Criterion 2 over the input band:**
+
+         | Set | Pass on all three floors | Inside the inputs | Fail on all three |
+         |---|---|---|---|
+         | All 40 drawn | 17 | 18 | 5 |
+         | Governing 17 | 7 | 8 | 2 |
+
+         - At the registered floor alone, 27 of 40 pass, and 13 of the governing 17.
+         - Candidate 1 passes (5.92 mm, margin +1.25 dB). Candidate 2 passes (4.94 mm, +1.69).
+           Candidate 3, the shipped instrument, is inside the inputs (8.52 mm, -0.11).
+         - Governing instruments by row, pass / inside / fail, corner -12 then converged: none
+           and 1 / 1 / 0; 0 / 2 / 0 and 4 / 0 / 0; 1 / 0 / 1 and 0 / 1 / 1; 1 / 1 / 0 and
+           0 / 3 / 0.
+       - **Read, by the registered rule: some governing instrument passes, so the C2
+         falsification belongs to the pick, not to the model's physics.** Seven governing
+         instruments pass on all three floors, at swings from 4.31 to 7.72 mm. Criterion 2
+         therefore blocks under step 3's rule 7, the studies aimed at it close, and this table
+         enters the next step 3.
+         - Open for the methods reviewer when step 3 next runs: whether a candidate that is
+           inside the inputs is blocked.
+         - Open for the maintainer: whether the 2026-11-24 decision that criterion 2 does not
+           block still covers the choice of a candidate.
+       - **The other statistics against C2's swing.**
+         - **The fundamental's swell is not the pick's.** Criterion 6's rise at C2 is over its
+           6 dB read on 39 of 40 (+5.4 to +10.8 dB), and at C3 on 39 of 40 (+3.9 to +14.4 dB).
+         - **Criterion 1 at D2 follows D2's own swing at MIDI 80** (rank correlation +0.99). It
+           passes on 15 of 40 and on 5 of the governing 17, where that swing is 1.96 to 2.60 mm.
+           From 2.9 mm up the fundamental rises too fast (shipped: 3.27 mm, 2.92 dB/s over the
+           recording). Under 1.6 mm it falls where the recording rises (3 instruments).
+         - Criterion 7 at D2 (report): H2/H1 runs from 31 dB under the recording at the smallest
+           swings to 0.6 dB over it at the largest, and H3/H1 from 11.8 dB under to 2.3 dB over.
+           The shipped instrument reads 2.8 dB under and 0.9 dB over.
+         - Bass velocity span, MIDI 127 minus 64: 4.3 to 8.6 dB, rank correlation -0.68. Shipped
+           5.3 dB.
+         - Fold onset (study A2b's readings; the maintainer's symptom, which ranks nothing). At C2
+           the fundamental at MIDI 127 sits 6.1 to 18.8 dB under its peak, rank correlation -1.00
+           (shipped 16.1 dB). Its peak is at velocity 16 or 32 from about 7.7 mm up, at 48 from
+           about 5 to 7.6 mm, and at 80 or 96 under 4.4 mm (shipped: 32). A1 moves the same way.
+           C4's reading does not follow C2's swing.
+         - Criterion 2 at C4 passes on 37 of 40.
+       - **Eleven of the forty pass criterion 2 on all three floors and criterion 1 at D2
+         together. Three are governing** (C2 swings 5.81, 6.00 and 6.24 mm; D2 at MIDI 80, 2.2 to
+         2.5 mm). Candidate 1 is of this kind. These eleven read 7.4 to 13.9 dB under the
+         recording's H2/H1 at D2.
+       - **Outside the registered list, from the same score files.** Over all thirteen notes
+         criterion 1 passes 3 to 9 per instrument (median 6; candidates 6, 7 and 8), with no
+         clear trend against the swing (-0.3). MIDI 58, 62, 70 and 82 fail on all forty, so those
+         four failures are the model's. MIDI 74, 78 and 86 pass on all forty.
+       - **Limits.**
+         - The posterior is the one workstream A is correcting. C1 is repeated on stage 8's.
+         - The instruments differ in every parameter at once. That the swing governs criterion 2
+           and D2's rate is a rank correlation, not an isolated cause.
+         - The input band varied the decay floor only. The drag band was not varied.
+         - Nothing is picked here.
    - **Study A3a, the corrected statistic's model-side properties (hammer-contact-correction-plan.md,
      A3; registered 2026-11-26; report-only; no recording is opened).** The correction plan's A3
      lists seven properties the corrected mode-2 statistic must have. Five can be checked on the
