@@ -15,7 +15,7 @@ draw: per shield row and verdict corner, PER_CELL instruments in the order of a 
     read from their step-3 files, not rebuilt.
 
 Known answer (run by `draw`, which stops if it fails): the shipped candidate's stored step-3 entry exports to
-tools/data/hammer_instrument.json byte for byte.
+tools/data/hammer_instrument.json, equal in every field but the `source` record (which names the file it came from).
 
 Usage:
     python3 -I tools/bass_swing_sensitivity.py draw SURVEY CAL_A CAL_B --prefix PREFIX --out-dir DIR
@@ -24,7 +24,6 @@ Usage:
 """
 
 import argparse
-import filecmp
 import json
 import os
 import subprocess
@@ -80,9 +79,11 @@ def cmd_draw(a):
             built_swing_mm={str(m): c["notes"][str(m)]["swing_mm"][0] for m in REPORT_NOTES},
             built_tip_mm={str(m): c["notes"][str(m)]["tip_mm"][0] for m in REPORT_NOTES})
     shipped = os.path.join(a.out_dir, f"{SHIPPED_CANDIDATE}.instrument.json")
-    if not (os.path.exists(shipped) and filecmp.cmp(shipped, SHIPPED_INSTRUMENT, shallow=False)):
-        sys.exit(f"known answer failed: {shipped} is not the tracked instrument byte for byte")
-    print(f"known answer: {SHIPPED_CANDIDATE} exports to the tracked instrument byte for byte", flush=True)
+    got, want = (json.load(open(p)) for p in (shipped, SHIPPED_INSTRUMENT))
+    got.pop("source"), want.pop("source")   # the record of which file the instrument was exported from
+    if got != want:
+        sys.exit(f"known answer failed: {shipped} differs from the tracked instrument beyond its source record")
+    print(f"known answer: {SHIPPED_CANDIDATE} exports to the tracked instrument (every field but `source`)", flush=True)
 
     tabs_list = [f4_level.load(*a.f4_level[0:3]), f4_level.load(*a.f4_level[3:6])]
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
