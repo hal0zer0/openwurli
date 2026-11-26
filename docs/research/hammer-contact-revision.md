@@ -8,8 +8,8 @@ is open and what each item waits on are in `hammer-contact-correction-plan.md`; 
 block first. Nothing is released. Sound change: ships as a minor version.
 
 This file is the record: every study is registered here before it runs and its result is written
-below its registration. The latest are at the end of §6 step 6 (studies A2 to C3e) and in §5q
-(side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
+below its registration. The latest are at the end of §6 step 6 (studies A2 to C3e, then step 3's
+amended rules) and in §5q (side gaps) and §5s (the far plane). Physics review 2026-10-29; its answers are folded in below.
 
 ## 1. Goal
 
@@ -1409,6 +1409,10 @@ folded in below.
    open problem. The user picks.
    - The pick is recorded as a voicing choice. The A1 strike stays "conditional on an unsourced
      clearance and unmeasured felt loss". The chosen row is never cited as a clearance read.
+
+**Amended for the next run (2026-11-26).** Rule 7 gains criterion 2, rule 8 the decay floor's band
+as information, and criterion 1 a condition on its references. The amendments are registered in
+§6 step 6, under "Step 3's rules, amended for its next run".
 
 **Results (2026-11-02, `tools/hammer_step3.py` on stage-6 generation 3).**
 - **The four rows give two instruments.**
@@ -5928,3 +5932,102 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        model. What bends the recorded falls stays open. The physics review's other route
        needs no model: the same note at two strike strengths, where a fold bend moves with
        the strike and a linear motion bend does not.
+   - **Step 3's rules, amended for its next run (hammer-contact-correction-plan.md, A8; registered
+     2026-11-26, before step 3 next runs; nothing is run or read here).** The two methods
+     rulings of 2026-11-26, recorded with studies C1 and C3d above, each left items to register
+     before step 3 runs again. They are fixed here. §5o's rules stand wherever nothing below
+     changes them.
+     - **Seen before this registration:** study C1's scores for the forty drawn instruments and
+       for candidates 1 to 3, and criterion 1's rates and verdicts on the present reference
+       set, with every early and late rate (study C3d). So how the present candidates stand
+       under these rules is already known. It is given below as a known answer, not a result.
+     - **Rule 7 scores criterion 2 before anyone listens.**
+       - *What is scored.* Criterion 2 at C2 and at C4, by its registered tool
+         (`tools/ff_criteria_check.py`: MIDI 127, the full chain at the bench's defaults, MLP
+         off). The candidate is built as an engine bench the way study C1 built its
+         instruments: its step-3 entry exported, its hammer and air-drag tables generated from
+         that file, and the level anchor re-held.
+       - *At the registered floor alone.* The bass decay floor is the engine's own 3.0 dB/s
+         (`MIN_DECAY_RATE`). A candidate that fails criterion 2 there, at either note, is
+         blocked, and the next pool pair is taken as for any failed check. A pass or a fail
+         at any other floor neither excuses nor blocks.
+       - *At both planes.* Rule 7 scores every check at both verdict corners. For an engine
+         build the corners are the two planes: the shipped tables (-12 mm) and the -120 mm
+         tables of §5s G3's report, each with its end correction and its own anchor. A
+         candidate is blocked if it fails at either.
+         - **This is this registration's reading** of rule 7 and of the ruling's "every check
+           is scored at both". Study C1 scored the -12 mm plane only. It is put to the
+           methods reviewer, and step 3 does not run before the answer.
+       - *The numerical band.* The margin is part (b)'s: the output's fall minus its bar. A
+         margin within 0.01 dB of zero (study G2's repeatability between h 0.1 and h 0.05) is
+         not read. The candidate is re-scored on the finer grid, and the sign there decides.
+         - The finer grid is the same build with the end correction's ratios taken from the
+           h 0.05 solves at the shipped 51 knots, the anchor re-held.
+         - At -12 mm those solves are held for all four sections. At -120 mm they are held at
+           17 of the 51 knots. The other 34 per section are about 1.2 hours of solving with
+           the multigrid option, so they need the maintainer's go (the correction plan's §9
+           item 7).
+       - *Joining rule 7 when their statistics are registered:* the mode-2 rule under the
+         statistic the correction plan's A3 selects, and check T2 once a recording makes it
+         scorable. Criteria 1, 3, 6 and 7 are reported and block nothing.
+     - **Rule 8's table carries the floor band as information.**
+       - Per candidate and plane, criterion 2 at C2 is also read with the floor at 0.79 and
+         at 1.25 times, the anchor unchanged, as study C1 read 0.75 and 1.25. The three-floor
+         class goes beside the candidate: passes on all three, fails on all three, or inside
+         the inputs.
+       - The 0.79 is the sourced lower edge. The two held linear loss laws at C2, on the
+         shipped instrument's 0.61 mm bass blank, give 2.38 dB/s (`tools/mode_loss_bound.py`):
+         0.79 times the floor, and 0.66 to 0.93 times over steel's handbook constants. That
+         bracket is printed with the class.
+       - The 1.25 point has no basis, and the table says so.
+       - The class never gates, ranks or breaks a tie.
+     - **Criterion 1 in step 3.**
+       - It blocks nothing at rule 7. In rule 8's table its count is given three ways per
+         candidate: as registered (of 13); over the straight references (of 6, labelled post
+         hoc); and over the straight references that also fall, MIDI 70, 74, 82 and 86 (of 4).
+         Only the last is evidence about decay.
+       - Each bent note (MIDI 46, 50, 54, 58, 62, 66 and 78 on the present set) is listed as
+         "bent reference" beside its registered verdict.
+       - No rule of step 3 gates, ranks or breaks a tie on criterion 1 at a bent note, or on a
+         count that includes one. That covers the pinned vector (rule 3), the re-check
+         (rule 7), the table (rule 8) and what is put before the ear gate (rule 9).
+       - Criterion 1 at MIDI 38 keeps the use study C1 gave it, a read of that note's swing,
+         and its flip at MIDI 42 between the planes stays a transduction effect. Neither is
+         cited as decay evidence.
+     - **Criterion 1's admission rule on any new reference set** (the ruling on study C3d,
+       items 5 and 6, and its correction).
+       - Before criterion 1 grades a set, each note's reference is read alone, by the read of
+         `tools/criterion1_reference_check.py`: the six-window fitted rate, the early rate (the
+         first three windows) and the late rate (the last three). That tool's known answers
+         run first: the fit equals criterion 1's own, a steady tone shows no bend, and a
+         kneed one shows one.
+       - *The bend condition, two-sided:* the early and late rates differ by no more than
+         criterion 1's own tolerance, which is 30 % of the early rate's size or 1.5 dB/s,
+         whichever is larger.
+       - A note whose reference passes is graded. A note whose reference fails is reported
+         as "bent reference" and is not graded.
+       - *For any use as decay or loss evidence the reference must also fall:* its six-window
+         fitted rate is negative. A straight but rising reference is graded and never cited
+         for decay. The sign of the fitted rate is this registration's operational form of
+         the reviewer's "must also fall over the span".
+       - The admission read is made and committed before the model is scored against the
+         set.
+       - A statistic defined on a bent fall is graded only on a set whose strike strength is
+         known, registered before that set is read. On the present set any such statistic is
+         report-only.
+     - **Known answers, from stored files; no new run.**
+       1. The present candidates at the -12 mm plane and the registered floor, from study
+          C1's score files. Candidate 1 passes criterion 2 at C2 by 1.25 dB and at C4 by 0.64;
+          candidate 2 by 1.69 and 0.73. Candidate 3, the shipped instrument, fails at C2 by
+          0.11 dB (C4 passes by 1.45) and is blocked. No margin is inside the numerical band.
+       2. Candidate 3 on the -120 mm build, from that plane's report: it fails at C2 by
+          0.018 dB, outside the numerical band, and passes at C4 by 1.65.
+       3. The bend condition as worded here, applied to study C3d's table, gives that
+          study's classes: straight at MIDI 38, 42, 70, 74, 82 and 86, bent at the other
+          seven; and of the straight six, the four from MIDI 70 up fall.
+     - **Not known, and not read here:** candidates 1 and 2 on the -120 mm build, and any
+       candidate at the 0.79 floor.
+     - **What this does not settle.** Whether the maintainer's decision of 2026-11-24, that
+       criterion 2 does not block, covers the choice of a candidate. If it does, the methods
+       ruling's wording goes in the record (study C1). The branch rule is re-read when C1
+       repeats on stage 8's posterior.

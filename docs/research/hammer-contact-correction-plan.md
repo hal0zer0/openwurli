@@ -29,7 +29,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
 | A4, the reference-velocity nuisance | The source holder's list of top-zone takes (asked). |
-| A8's registrations | Nothing: to be written before step 3 next runs (rule 7 at the registered floor, the floor band as information, the numerical band, the bent notes out of gating). |
+| A8's registrations | Written 2026-11-26 (the plan's §6 step 6). One reading in them, that rule 7 scores criterion 2 at both planes, is put to the methods reviewer. |
 | B1 and B2, the soft treble as a falsifier | Registration. B2 on the shipped instrument is minutes of work and has not been run. |
 | C1 repeated on the new posterior | A7. |
 | What bends the recorded falls | The technician's light and firm takes. Two cheaper candidate reads are recorded under C3, unregistered. |
@@ -541,6 +541,12 @@ review).**
     with the low probe at the sourced 0.79 and the 1.25 point marked as having no basis.
   - A margin inside the 0.01 dB numerical band is re-scored on the finer grid, and its sign
     there decides.
+- **Registered 2026-11-26** (the plan's §6 step 6, "Step 3's rules, amended for its next run"):
+  the items above from the two methods rulings, and criterion 1's condition on its references
+  (the ruling on study C3d). Two operational points are fixed there and put to the methods
+  reviewer: rule 7 scores criterion 2 at both planes, and a reference "falls" when its fitted
+  rate is negative. The present candidates' standing is unchanged: candidates 1 and 2 pass at
+  the -12 mm plane, candidate 3 is blocked.
 - The ear gate then chooses only among candidates that pass everything, on engine builds with the
   contact played, blind and level-matched as on 2026-11-25. A row is still never cited as a
   clearance read.
@@ -1003,9 +1009,9 @@ Costs are estimates from the plan's own run times.
    studies, A3's model-side properties and A6's known answers. Asked and outstanding: ruling
    2's first precondition (the source holder) and the at-strike cluster level (the Sensor's
    maintainers).
-2. **Next, in this order as each is unblocked:** A8's registrations (nothing blocks them); B2
-   on the shipped instrument (minutes); then, once the at-strike level exists, A3 (hours, the
-   survey re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour).
+2. **Next, in this order as each is unblocked:** B2 on the shipped instrument (minutes; A8's
+   registrations are written); then, once the at-strike level exists, A3 (hours, the survey
+   re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour).
 3. **Unless A6's withdrawal clause applies:** A7 (about 70 minutes per generation, four to eight
    generations, as a resumable service), then A8 and A9.
 4. **Beside them:** the E2 registration and D2's evidence.
