@@ -663,6 +663,20 @@ F to F4 move to E2.
   the gaps set its field scale, so the calibration is built once on the adopted law. A narrower
   gap folds at a smaller swing, so the swing share of the §1 A shift moves with the gaps: the
   carrier-minus-cluster table is reported at both gap sets.
+- **Run 2026-11-26, both planes (the plan's §5q, the two result blocks).** Report only.
+  - No registered verdict changes at either plane.
+  - The registered expectation for the change in F4's level difference (-1.1 to +0.9 dB) fails
+    by 0.1 to 0.5 dB: +0.99 to +1.18 dB on the shipped instrument. The top notes gain slightly
+    more than the inverse-gap figure when raised to the band.
+  - With the anchor re-held, every bass key (reeds 1-20, whose gaps do not change) sits
+    1.18 dB (-12) or 1.22 dB (-120) lower against C4, and the top section 0.3 to 0.8 dB
+    higher. No registered check reads level across keys.
+  - The model's cluster moves by at most 0.3 dB between the gap sets; the carrier by up to
+    3.8 dB at -12 and 1.4 dB at -120.
+  - An error of the first write-up is corrected there: gains read from the level tables are
+    in the tables' unit, which moves 0.90 dB with the gap.
+  - **Open, the maintainer's call:** whether the shipping tables take the technician's gaps.
+    A5 is built on whichever law that leaves.
 
 **D2. The far closure.**
 - **Evidence first:** every conductor within the bass tips' reach (±11.3 mm at A1) plus a few gap

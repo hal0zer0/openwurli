@@ -2412,7 +2412,8 @@ and the gaps set its field scale.
   shipping tables move to the technician's gaps is the maintainer's call, made on this report.
 - **Result at the -12 mm plane (2026-11-26; local-docs/pickup-rev/sidegap/, `report/`). No
   registered verdict changes. The registered expectation fails narrowly on the F4 statistic.
-  The -120 mm half is still solving and is added below when it lands.**
+  The -120 mm half follows this block. Corrected the same day: the reason first given for the
+  failed expectation was wrong, and the change in keyboard balance was missing.**
   - **Known answers.**
     1. The override path: passed before registration, as recorded above.
     2. The h-halving gate passes on both new tables. Harmonics above -30 dB agree within 0.02 dB
@@ -2436,6 +2437,9 @@ and the gaps set its field scale.
        inputs, and the shipped table emits the tracked `pickup_tables.rs` byte for byte.
   - **Anchor.** At the shipped `target_db` C4 at MIDI 100 reads 0.28 dB hotter with the new gaps.
     Re-held at -31.75 dB (shipped -31.47); it measures -55.641 dBFS.
+    - That 0.28 dB is in the tables' unit, and the unit moves with the gap. Every section's
+      table is divided by the reeds-21-42 section's full swing, which grows 0.90 dB at the
+      narrower gap (50.03 to 55.47 pF/m). In pF/m, C4 at MIDI 100 is 1.18 dB hotter.
   - **The change in Δ, new gaps minus shipped, each within one build:**
 
     | | MIDI 84 | MIDI 90 | MIDI 96 |
@@ -2447,29 +2451,118 @@ and the gaps set its field scale.
     | Posterior weight inside, the engine's rest gap | 35 % | 56 % | 89 % |
 
     - **The registered expectation (-1.1 to +0.9 dB) fails for F4's Δ,** by 0.1 to 0.4 dB at the
-      top of its range. Its second step was wrong: C4 at v_ff gains 0.14 dB from the narrower
-      gap, not the full 1.05 dB, because its 2.2 mm swing folds through the band. The top notes
-      gain 0.9 to 1.2 dB, inside the derived 0 to +1.9 dB.
+      top of its range. At the engine's rest gap the shipped instrument is inside it.
+    - **Why it fails, corrected.** This entry first said the amendment's second step was wrong:
+      that C4 at v_ff gains 0.14 dB and not 1.05 dB, because it folds, and that the top notes
+      gain 0.9 to 1.2 dB. **That was an error.** Those gains were read from the level tables,
+      which are in the tables' unit, so each is 0.90 dB short of the gain in pF/m. In pF/m:
+      - C4 at v_ff gains 1.04 dB. The amendment's second step (about the full 1.05 dB) holds.
+      - The top notes gain 1.79 to 1.93 dB at the engine's rest gap. That is the top of the
+        derived 0 to +1.9 dB: their slope follows the gap in full.
+      - Raised to the band (rest gap 0, F4's statistic) they gain 2.03 to 2.19 dB, over the
+        inverse-gap figure of 1.94 dB. That excess is the failure.
+      - Checked on the solved tables alone, with no engine in the path: the slope of reeds
+        43-64 gains 1.78 dB at rest and 2.19 dB at u = 0, and of reeds 21-42 1.09 and 1.30 dB
+        (inverse-gap 1.05).
+      - Every Δ, and every figure read re H1 or as a rise or fall within a note, is a
+        difference within one build. The unit cancels in them and none of them changes.
     - It does not close C7, as the amendment said: F4's Δ at MIDI 96 goes from -17.1 to -16.0 dB
       on the shipped instrument.
+  - **Keyboard balance, missing from the first version of this entry.** The attack level of
+    every key at MIDI velocities 1, 32, 64, 100 and 127, new gaps minus shipped, each build's
+    anchor re-held (the step-5 report check's stored levels):
+    - Reeds 1-20 (MIDI 33-52): -1.18 dB at every key and velocity. Their sections are
+      unchanged; the anchor note's section gained.
+    - Reeds 21-42 (MIDI 53-74): -0.11 to +0.06 dB.
+    - Reeds 43-64 (MIDI 75-96): +0.30 to +0.79 dB (medians by velocity +0.58 to +0.71).
+    - So the level step across the 20|21 boundary moves by 1.1 to 1.2 dB and the one across
+      42|43 by about 0.7 dB, both toward the treble. No registered check reads level across
+      keys, so no verdict sees it.
+    - It follows from changing two sections of four. The bass keeps the 140B comb's gaps for
+      want of a 200A figure. Whether a 200A's bass gaps differ from that comb's is not known;
+      a narrower bass gap would give part of this back.
   - **Re-score against the shipped build's:**
     - **Criterion 1: 8 of 13, unchanged.** From MIDI 58 to 82 the model decays 0.01 to 0.04 dB/s
-      faster, toward the recordings. The bass rows are identical (its sections are unchanged).
+      faster, toward the recordings. The bass rows agree within 0.0001 dB/s (its sections are
+      unchanged).
     - **Criterion 2:** C2 4.29, FAIL, unchanged. C4 7.30, PASS (shipped 7.42).
     - **Criteria 3 and 6 (report):** C2 +9.79 and C3 +12.65, unchanged. C4 +5.64 (shipped +5.12).
     - **Criterion 7 (report):** unchanged.
     - **10a: verdicts unchanged.** The middle rows read 0.4 to 1.1 dB lower (B3 -82.4 against
       -81.3); the treble rows are within 0.1 dB. **10b passes** (-77.4; shipped -76.8).
     - **Step-5 report checks:** checks 2 and 6 are identical. Check 5's spans move by at most
-      0.3 dB, and not at all in the bass.
+      0.3 dB, and by under 0.01 dB in the bass.
   - **Mode-2 ratios.** The model's mode-2 line sits at the same frequency in both builds, within
     the 0.1 Hz the tool prints. The consistency check holds.
   - **Carrier and cluster at the two gap sets** (model side, the twelve notes, v_ff, constant Q).
     - The cluster moves by at most 0.3 dB at every note.
     - The carrier moves by -3.0 to +3.8 dB from B3 to C5 (B3 +3.8, F4 -3.0) and by at most
-      0.1 dB above. So cluster minus carrier changes by up to 3.7 dB in the middle.
+      0.1 dB above. So cluster minus carrier changes by up to 3.7 dB in the middle. C4's
+      carrier is not detected in either build.
     - The narrower gap moves where the carrier cancels, as the physics review said, and the
       cluster does not feel it.
+- **Result at the -120 mm plane (2026-11-26; `report/*_p120*`, `report/rescore_p120/`), against
+  the shipped gaps at the same plane. No registered verdict changes. The registered expectation
+  fails on the F4 statistic, as at -12.**
+  - **Known answers.**
+    1. The override path: passed before registration (reeds 43-64 at u 0).
+    2. The h-halving gate on the 2D tables is registered at -12 mm only. It was not run here.
+    3. The 3D end correction. Both sections' 51 knots were re-solved, with the same excess as
+       at -12:
+       - Normalised at rest, reeds 43-64 move 1.66 % at the five knots (1.75 % over all 51),
+         over the 1 % bar. Reeds 21-42 move 0.83 % (0.89 %), under it, and could have kept the
+         shipped ratios. Their own re-solved ratios are used.
+       - The five knots are reproduced exactly within the 51.
+       - Knot convergence: 0.018 % and 0.017 %, against 0.03 %.
+       - h-halving at the 17 knots the -120 report registered, not all 51: at most 0.33 % and
+         0.40 %, against 1 %.
+    4. The table chain reproduces the shipped-gap -120 end-corrected table exactly from its
+       inputs. No -120 table is tracked, so there is no byte-for-byte emit answer here.
+  - **Anchor.** At one `target_db` C4 at MIDI 100 reads 0.28 dB hotter with the new gaps than
+    with the shipped ones. Re-held at -31.89 dB (shipped gaps at -120: -31.61); it measures
+    -55.642 dBFS. The tables' unit grows 0.94 dB (48.69 to 54.27 pF/m), so in pF/m C4 at
+    MIDI 100 is 1.22 dB hotter.
+  - **The change in Δ, new gaps minus shipped, each within one build:**
+
+    | | MIDI 84 | MIDI 90 | MIDI 96 |
+    |---|---|---|---|
+    | Shipped instrument at v_ff, F4's Δ (rest gap 0) | +1.03 | +1.08 | +1.18 |
+    | Shipped instrument at v_ff, the engine's rest gap | +0.93 | +0.86 | +0.78 |
+    | Generation-8 posterior, F4's Δ, p05 / median / p95 | +0.89 / +1.09 / +1.20 | +0.94 / +1.15 / +1.31 | +1.04 / +1.25 / +1.35 |
+    | Posterior weight inside -1.1 to +0.9 dB, F4's Δ | 6 % | 1 % | 0 % |
+    | Posterior weight inside, the engine's rest gap | 24 % | 39 % | 62 % |
+
+    - The posterior is the converged-plane verdict corner's.
+    - **The registered expectation fails for F4's Δ,** by 0.1 to 0.5 dB at the top of its
+      range.
+    - In pF/m: C4 at v_ff gains 1.05 dB. The top notes gain 1.83 to 1.98 dB at the engine's
+      rest gap and 2.08 to 2.24 dB raised to the band. On the solved tables alone, the slope
+      of reeds 43-64 gains 1.83 dB at rest and 2.24 dB at u = 0, and of reeds 21-42 1.13 and
+      1.34 dB.
+    - F4's Δ at MIDI 96 goes from -17.3 to -16.1 dB on the shipped instrument.
+  - **Keyboard balance** (as above: attack levels, new gaps minus shipped, anchors re-held).
+    - Reeds 1-20: -1.22 dB at every key and velocity.
+    - Reeds 21-42: -0.12 to +0.06 dB.
+    - Reeds 43-64: +0.30 to +0.80 dB (medians by velocity +0.59 to +0.72).
+  - **Re-score against the shipped-gap -120 build's:**
+    - **Criterion 1: 7 of 13, unchanged.** From MIDI 58 to 82 the model decays 0.01 to
+      0.04 dB/s faster. The bass rows agree within 0.0001 dB/s.
+    - **Criterion 2:** C2 4.39 against 4.41, FAIL by 0.02 dB, unchanged. C4 7.47, PASS (7.62).
+    - **Criteria 3 and 6 (report):** C2 +11.35 and C3 +17.01, unchanged. C4 +7.03 (+6.54).
+    - **Criterion 7 (report):** unchanged.
+    - **10a: verdicts unchanged,** with the same two rows over their bars (MIDI 48 and 74). B3
+      and C4 read 0.4 dB higher and F4 to C5 0.3 to 0.5 dB lower; the treble rows are within
+      0.1 dB. **10b passes** (-78.2; shipped gaps -77.5).
+    - **Step-5 report checks:** checks 2 and 6 are identical. Check 5's spans move by at most
+      0.3 dB, and by under 0.01 dB in the bass.
+  - **Mode-2 ratios.** The line sits at the same frequency in both builds, within 0.1 Hz.
+  - **Carrier and cluster at the two gap sets.**
+    - The cluster moves by at most 0.3 dB at every note.
+    - The carrier moves by -1.2 to +1.4 dB from B3 to C5 (F4 +1.4, G4 -1.2) and by at most
+      0.1 dB above. The moves are smaller than at -12.
+- **Both planes, in one line.** The technician's gaps change no registered verdict. They raise
+  the top notes against C4 by about 1 dB at best voicing, leave C7's deficit at -16 dB, and
+  lower every bass key against C4 by 1.2 dB.
 
 ## 5r. Velocity map (§6 step 3; 2026-11-23)
 
@@ -4106,7 +4199,10 @@ registered before any new solve).**
     - **End term at -120.** r(rest) is 1.04-1.21. r(u) / r(rest) is 1.31-1.39 at -3 mm, 1.20-1.31
       at +3, 1.62-1.74 at -9 and 1.78-1.93 at +9.
     - **Anchor.** At the shipped `target_db` C4 reads 0.14 dB hotter than at -12. Re-held at
-      -31.61 dB; it measures -55.645 dBFS.
+      -31.61 dB; it measures -55.645 dBFS. (Added 2026-11-26: that is in the tables' unit, the
+      reeds-21-42 section's full swing, which is 0.23 dB smaller at -120. In pF/m C4 at
+      MIDI 100 is about 0.1 dB lower at -120. K and the re-score compare anchored builds, where the
+      unit cancels.)
     - **K, -120 minus -12, both planes corrected, MIDI 127.**
       - The fundamental falls 11.1 dB at A1 and 8.0 dB at C2. The physics review's figure for the
         converged plane (11-13 dB at A1) holds at its lower edge.
