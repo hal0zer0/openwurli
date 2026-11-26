@@ -5716,3 +5716,51 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
      - **The physics review's guess, recorded with the check:** about 35 % that this explains
        70 and 82.
      - Nothing is tuned from any of this, and no criterion is changed by it.
+     - **Result (2026-11-26; local-docs/pickup-rev/c3d/). At MIDI 70 and 82 there is no knee and
+       the files run well past the scored span: the files do not explain those misses by a
+       release or a damper. The same read shows that five of the nine recorded notes do not
+       fall at one rate over the scored span, three of them notes that pass.**
+       - **Known answers: all three pass.** The fit equals the stored recorded rate at all nine
+         notes. The steady tone shows no knee and the kneed one does. The model shows none at
+         any of the nine notes; its early and late rates differ by at most 1.1 dB/s.
+       - **The recordings** (rates in dB/s; a knee is the late rate faster than the early one by
+         more than criterion 1's tolerance):
+
+         | MIDI | Criterion 1 | Fitted rate | Early rate | Late rate | Knee | Largest residual, dB | Length after onset, s |
+         |---|---|---|---|---|---|---|---|
+         | 54 | pass | -2.96 | +0.74 | -5.75 | yes | 1.00 | 9.43 |
+         | 58 | miss | -9.01 | -3.40 | -11.16 | yes | 1.33 | 7.11 |
+         | 62 | miss | -7.59 | -5.87 | -8.41 | yes | 0.42 | 9.65 |
+         | 66 | pass | -9.21 | +2.38 | -15.20 | yes | 2.80 | 8.44 |
+         | 70 | miss | -23.64 | -24.69 | -21.05 | no | 0.87 | 4.82 |
+         | 74 | pass | -16.52 | -15.20 | -16.60 | no | 0.30 | 6.94 |
+         | 78 | pass | -17.74 | -12.28 | -19.20 | yes | 1.23 | 7.05 |
+         | 82 | miss | -36.05 | -38.91 | -31.29 | no | 1.60 | 7.91 |
+         | 86 | pass | -22.28 | -26.94 | -19.31 | no | 1.18 | 6.34 |
+
+       - **Read, as registered.** MIDI 70 and 82: no knee, full-length files. The files do not
+         explain the misses by a release or a damper, and the physics review's guess does not
+         come up. Knees do appear at passing notes (54, 66 and 78), so the statistic does not
+         single out the misses.
+       - Nothing in the lengths, sample rates or onsets sets the three A#s apart. The octave
+         pattern stays a post hoc observation.
+     - **What the same output shows about criterion 1** (in the registered outputs, but not a
+       read that was registered; for the methods reviewer).
+       - At five of the nine notes the recorded fundamental's rate changes within the scored
+         span by more than criterion 1's own tolerance. Criterion 1 fits one straight line
+         through that and compares its slope with the model's.
+       - MIDI 66 is the clearest. The recorded fundamental rises at 2.4 dB/s for the first
+         0.6 s and then falls at 15.2 dB/s. The fit calls that -9.21 dB/s, and the model's
+         steady -6.55 dB/s passes against it.
+       - From MIDI 54 to 66 and at 78 the recorded fall speeds up with time; the model's does
+         not, beyond 1.1 dB/s. At MIDI 70, 82 and 86 the recorded fall slows with time (by 3.6
+         to 7.6 dB/s), inside the tolerance.
+       - So a pass at MIDI 54, 66 or 78 and a miss at 58 or 62 each compare a bent fall with a
+         straight one. What those five verdicts are worth is a methods question, put to the
+         methods reviewer. The verdicts at MIDI 70, 74, 82 and 86 do not have this problem.
+       - What bends the recorded fall is not established here. A fundamental that rises and
+         then falls is what a folding reed does; two close partials beating would also do it,
+         and criterion 1's tool already notes that the Sensor finds two poles about 0.1 Hz
+         apart in these fundamentals. The recordings' strike strength is not known.
+     - **Limits.** Six windows give coarse early and late rates (three points each). One
+       instrument's recordings. No criterion is changed here.

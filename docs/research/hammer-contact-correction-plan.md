@@ -648,6 +648,22 @@ review).**
       follows. The review's guess (reached at both, about 70 %) fails.
     - **Next: the clamp-loss study, once its sources are held.** A loss of 1.6 to 2.6 times the
       shipped rate at these reeds is what it has to explain from physics.
+  - **The physics review after the outward scan (2026-11-26).**
+    - The loss study is retargeted from the clamp to loss into the finite reed bar. The misses
+      are specific to notes, which a semi-infinite support cannot make and a bar's own modes
+      can; the maker documented "dead reeds" from bar resonance. The formalism is held. It
+      waits on the reed bars as built (section, alloy, length, split, mounts, screw positions:
+      scaled photos or the technician), a bracket for the bar's damping, and two reference
+      texts on beam mobility for its known answers (to ask of the source holder).
+    - First, a free check of the reference, because MIDI 58, 70 and 82 are all A#.
+  - **That check, run 2026-11-26 (study C3d).**
+    - At MIDI 70 and 82 the files show no release or damper inside the scored span and run
+      4.8 and 7.9 s past the onset. The files do not explain those misses that way.
+    - Found in the same output: at five of the nine notes from MIDI 54 to 86 the recorded
+      fundamental's rate changes within the scored span by more than criterion 1's own
+      tolerance (at MIDI 66 it rises at 2.4 dB/s, then falls at 15.2). Three of the five are
+      passing notes. **Put to the methods reviewer:** what criterion 1's verdicts are worth at
+      MIDI 54, 58, 62, 66 and 78, where one straight line is fitted through a bent fall.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
