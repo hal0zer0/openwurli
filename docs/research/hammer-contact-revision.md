@@ -4269,6 +4269,18 @@ unchanged.**
     - The generator's `decay_multiples` takes each note's own frequency ratios.
     - hammer_tables.rs is regenerated; only its decay multiples and header change.
     - A test pins the law (`high_modes_share_the_fundamentals_q`).
+- **Corrections to this record (2026-11-25, methods reviewer, after the physics review of
+  hammer-contact-correction-plan.md).** The Sensor's level is its loudest segment (8/B seconds), not
+  a mean over the window: about 0.105 s in for the onset window and about 0.5 s in for the late
+  one.
+  - Study M's change therefore spans about 0.4 s, not the 1.095 s study M2 used. M2's dB/s excess
+    is understated by about 2.8 times. The direction is unchanged: the held laws explain even less.
+  - Constant Q's error in the middle (+13.9 to +46.3 dB in the table above) is confounded at every
+    middle note by the model's own transduction: at its swing the mode-2 line cancels in the fold.
+    The middle's row should read "unknown (model transduction)".
+  - The old law's refutation rests on the five treble notes, where transduction is at most 0.7 dB
+    and the model's line holds or rises while the unit's falls 18-34 dB. It does not rest on 12 of
+    12. The decision stands on the treble and on the sourced shape among modes 2-7.
 - **No fresh central-tendency test on these data.** The medians are already printed, so any bound
   chosen now would be chosen knowing which law it admits. Such a test is registered only for a new
   data set: another instrument's set, or the technician's ring-down. Its design should:

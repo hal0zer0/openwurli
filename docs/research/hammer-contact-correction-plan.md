@@ -2,8 +2,9 @@
 
 Status: plan only, drafted 2026-11-25. Nothing here has been run, and nothing is registered yet.
 The independent methods reviewer's ruling and the physics review, both of 2026-11-25, are folded
-in. The physics review cut finding A down: its method error stands, but the size first claimed for
-the middle grade does not (§1 A).
+in, with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut
+finding A down: its method error stands, but the size first claimed for the middle grade does not
+(§1 A).
 It follows a review of the modelling work since v0.9.1, whose record is
 `hammer-contact-revision.md` ("the plan" below; section numbers refer to it). Before any step runs
 it needs the decisions of §2 and a physics review, and each step is then registered in
@@ -199,6 +200,9 @@ instrument tests nothing about the identification.
      per note around a shared log-mean with ±15 % scatter (a guess at a player's hard-strike
      repeatability; the technician's repeated firm takes would size it). v_ref is never fitted to
      the set's spectra.
+   - **Methods reviewer, on that upper edge:** two-sided answers the lenient-direction point, but
+     3.61 m/s is the shipped pick's own v_max, so it does not stand as stated (A4). The physics
+     review picks between each instrument's own v_max and a labelled judgement.
 3. **The far plane: neither option as framed.**
    - "The shipped plane stays" was incumbency. The plan records -12 mm as a numerical choice, and
      the only physical judgement on record (grounded metal is probably well away) leans to the
@@ -320,6 +324,28 @@ review).**
      use of the set, so if it is the one selected, the maintainer is asked before it is used.
 - **Sealed.** The recording-side levels stay unread until a statistic is selected, as study G2's
   scores were sealed until its known answers passed. No known answer compares model with recording.
+- **Selection after a non-blind adviser (methods ruling): valid, on four conditions.**
+  1. Each item that came from the physics review's advice carries its model-only reason:
+     - *the cluster, not the carrier:* the model's carrier cancels in its own fold (§1 A);
+     - *k = -3..3:* in the model's swing sweep that sum holds within 1 dB of the unfolded level up
+       to a 1.0 mm swing;
+     - *the early read at a 100 Hz band:* a tool fact. Decay mode refuses a 200 ms window at 40
+       and 80 Hz, and the read time (skip + 4/B) is then 0.045 s against 0.105 s, which halves
+       the decay bias;
+     - *property 5's 6 dB:* a judgement, set inside the 4-8 dB by which the model's cluster rises
+       above a 1.0 mm swing;
+     - *property 7's tolerance:* the calibration's own line tolerance, max(4 Hz, 0.4 % of f2)
+       (`CAL_LINE_TOL`), and the survey's 12 Hz clearance and 12 dB prominence. All three predate
+       the advice.
+  2. Each free choice has one alternative registered now: k = -2..2 beside -3..3, and 3 dB beside
+     6 dB. At unseal the recording-side bars are reported under both. A grade whose F1 verdict on
+     the shipped instrument differs between them is unresolved.
+  3. After selection the recording is read here. The adviser's sealed files are opened only as a
+     reproduction check, hashes first, never as input.
+  4. The physics review gives no further advice on choosing among the registered candidates or
+     their parameters.
+- **A minimum per grade.** A grade's F1 is a hard term only with at least four scored notes: under
+  the quarter rule, a grade with fewer fails on any single note.
 - **One window per note,** the same on both sides.
 - **Unchanged:** the 10 dB allowance, the quarter rule, the scored notes and the identity rules. No
   bar is retuned. The recording side is re-surveyed with the selected window
@@ -331,7 +357,6 @@ review).**
   | The unit's mode 2 decaying faster than the model's | strict | modelled (property 1) |
   | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized |
   | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
-  | A v_ref range reaching only below the convention | lenient | carried, unless physics bounds it |
   | The recording's H1 falling more than the model's | lenient | sized on the selected window |
   | The tap's tilt between f1 and f2 | unknown | sized by A4 |
   | A hot unit's mode-2 ratio | unknown | carried |
@@ -340,7 +365,12 @@ review).**
   | Unit-to-unit variation | unresolvable from one unit | a named condition on every verdict |
 
 **A4. Two nuisances.**
-- **v_ref,** per ruling 2: per note, around a shared log-mean on 1.4-3.61 m/s with ±15 % scatter.
+- **v_ref,** per ruling 2: per note, around a shared log-mean with ±15 % scatter (a labelled
+  guess). The lower edge is 1.4 m/s. The upper edge is open: 3.61 m/s is the shipped pick's own
+  v_max, so it would set the nuisance from the instrument under review, and §5r calls v_max a
+  guarantee margin, not a player's speed. Either each instrument's own v_max is used (which couples
+  the nuisance to a sampled coordinate, stated), or an edge labelled a judgement with its reason.
+  The physics review picks.
   The first precondition (which file is the key map's top-zone take at each scored note) is a
   listing, asked of the source holder.
 - **The tap** (report-only). For each scored note, the model's small-signal tilt between f2 and f1
@@ -361,8 +391,13 @@ review).**
     65-88; 3.3-6.5 dB at MIDI 47-60).
 
 **A6. Stage-6 generations 4-8 re-weighed (scores only; `tools/hammer_contact_smc.py weigh`).**
-- **Three weighings per corner:** as stored; the old statistic on the current law; the corrected
-  statistic on the current law.
+- **Four weighings per corner:** as stored; the old statistic on the current law; the corrected
+  statistic on the current law; and the old statistic on exactly the note set the corrected one
+  scores. Notes can drop out under the corrected statistic (properties 1 and 5), and fewer notes
+  loosen a quarter rule by thinning, not by correction. So the finding-A read is corrected against
+  old-on-the-same-notes.
+- **A grade whose F1 drops out entirely reads as "term dropped".** §5m's 1.50 to 0.42 mm is that
+  kind of move. It can neither meet nor fail an expectation, and it is not a null.
 - **Estimator (ruling 5).** The own-weight pool of g4-g8: every row under its own generation's
   weight, prior / q_g times P(pass), on one common scale. Generation 8 alone is reported beside it.
   The corrected rule is a new target with nothing seen under it, so the pool may be registered as
@@ -390,7 +425,7 @@ review).**
   3. Reported, not a trigger: F1's pass share under the prior rises at least 1.5 times. A
      prior-wide share is dominated by the prior's bulk and can barely move while the boundary near
      the posterior moves a lot.
-- **Withdrawal clause (to be confirmed by the methods reviewer in this per-grade form).** The
+- **Withdrawal clause (confirmed by the methods reviewer; read on the same-notes comparison).** The
   treble consequence of finding A is withdrawn only if the treble median in 1 moves by less than
   10 % AND the corrected-rule ESS is at least 300 for every registered row at both corners. If the
   middle median also moves by less than 10 % at that ESS, the bias did not shape the felt, the
