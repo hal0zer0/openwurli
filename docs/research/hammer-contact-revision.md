@@ -3857,6 +3857,31 @@ registered before any new solve).**
     maintainer as a finding.
 - **Generator.** `--apply` records the corner's geometry, and the emitted tables name the
   correction. An uncorrected emit must stay byte-identical to the shipped files.
+- **Amended before any G3 score (2026-11-25): the bass is measured.** G2's scores were already
+  known; no G3 table had been built or scored.
+  - **The read.** A scaled photo read of a 200A: a technician's video, near top-down, disassembled.
+    - The spine's surface and each slot's end are seen directly through the shield's notches.
+    - Reed 1 is fixed by the bar's end, and the 14 | 15 boundary by the change in the reeds' base
+      flare.
+    - The scale across comes from the reed pitch (14.06 mm, measured on the 207VA; ±2 %), and the
+      scale along from round washers (0.97 ± 0.05).
+    - Per reed (L_o / g, mm): reed 1, 8.9 / 2.0; reed 2, 9.8 / 1.5; reed 14, 8.8 / 3.9 (a weak tip
+      read); reeds 15-19, 8.8 / 2.6, 8.5 / 3.2, 8.5 / 3.5, 8.4 / 4.3, 8.3 / 4.5.
+    - Reeds 3-13 and 20 are not readable. At 17-19, reading g to a band's far edge would add
+      0.6-0.9 mm.
+  - **Corner per bass section: the median of its read reeds, with no choice among values.**
+    - r01_14: (8.9, 2.0), from reeds 1, 2 and 14.
+    - r15_20: (8.5, 3.5), from reeds 15-19.
+    - These replace the middle's assumed shape. The (8.6, 3.7) solves of r15_20 are kept as data
+      but are not used.
+  - **The middle's dim band, still open.** The reader's hypothesis is that the band is the front
+    face of a thicker middle plate. It changes width at the 42 | 43 plate joint, and the video says
+    the pickup's thickness changes by range. If so, g is at least 5.3 at reeds 41-42 and at least
+    2.4 at 44-47, the read's second branch. This is not settled, so the shipped corners stay as
+    registered.
+    - A report-only sensitivity build puts r21_42 at (8.6, 5.3) and r43_64 at (7.6, 2.4), with the
+      bass as above. It uses h 0.1 ratios only and the same re-score.
+  - Known answers 1 and 2 apply to the two new bass corners as to the others.
 
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
