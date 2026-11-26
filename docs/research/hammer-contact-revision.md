@@ -5281,3 +5281,28 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        - Carried to the second candidate: in the folded middle the cluster's components do not
          move together between decay laws, so an extrapolation of each component at one fitted
          rate must itself pass property 1 there before it is used.
+   - **Study C3a, the fundamental's swell against the static curve (hammer-contact-correction-plan.md,
+     C3; registered 2026-11-26, before any run; report-only; model only).** The physics review
+     reads the bass fundamental's swell at ff as the fold's static consequence: a folded reed's
+     fundamental should follow its static level-against-swing curve as the swing falls. That was
+     derived and not checked. This is the one known answer it asked for.
+     - **Static curve** (`tools/swell_static_check.py`). C2 and C3 through `render --modal-spec`
+       with mode 1 alone at a constant amplitude, full chain at the bench's defaults, MLP off:
+       criterion 6's own render. The fundamental is criterion 6's reader (the Sensor's H1
+       partial track), power mean over 0.5 to 0.9 s. Swings from 0.25 to 12 mm in steps of
+       0.25 mm.
+     - **The engine's swing.** The reed tap's mode-1 displacement at the pickup at MIDI 127: the
+       Sensor's RMS in each 100 ms window from the onset to 2 s, as an amplitude.
+     - **Prediction.** Window by window, the static curve read at that window's swing. Its rise
+       above the first window is set beside criterion 6's stored windows on the shipped build
+       (the registered tool's own output), and beside the rise above the second window, since
+       the first holds the contact and the tracker's onset.
+     - **Known answer.** In the linear regime the static fundamental doubles with the swing:
+       0.02 to 0.04 mm reads +6.02 dB within 0.1 dB, at both notes.
+     - **Registered expectation (the physics review's reading; it can fail).** At C2 and at C3
+       the predicted rise is within 2 dB of the measured one, above the first window and above
+       the second. The 2 dB is a judgement made now.
+     - **Read.** If it holds, the swell follows from the swing and the pickup law alone, and
+       criterion 6's read is a statement about the swing. If it fails, something dynamic
+       contributes (the contact, modes 2-7, the chain's envelope), and its size is reported.
+       Nothing is tuned either way.
