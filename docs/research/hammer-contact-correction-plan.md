@@ -544,7 +544,8 @@ review).**
     the bound touches a verdict it decides nothing.
     - A note's verdict is read at the two corners that are hardest each way: the model's
       reading at the top of its bound against the recording's at the bottom of its bound and
-      of its bracket, and the reverse.
+      of its bracket, and the reverse. The reading's one-sided onset term joins the bound
+      on its side (item 7).
     - The verdict counts only if it is the same at both corners. Otherwise the note is
       unresolved, as under item 4: its verdict does not count, and the grade's minimum of four
       scored notes is read without it.
@@ -553,6 +554,40 @@ review).**
       can differ between instruments.
     - Property 8 is what makes the bound fit for this: it requires the reading's error to lie
       inside the printed bound on every validation note.
+  - **7. The settings property 8 is run at** (registered 2026-11-26, when the Sensor's
+    maintainers froze their rules and before their tool is built). The reading is their
+    `--mode strike`, version 1.
+    - *The skip:* 5 ms from the measured onset, which study A3a found clear of the contact at
+      v_ff at every scored note. If a longer skip is registered for the recording at a note,
+      property 8 is run again there at that skip.
+    - *The mode families given to the reading.* Told a further mode's frequency, the reading
+      fits that mode's lines too, and the same families must be given on both sides. Which of
+      them the recording can place is not known while it is sealed.
+      - So property 8 is run in two forms: mode 2 alone, and mode 2 with the model's mode 3.
+      - A note is scored only in a form in which it met property 8. The comparison uses the
+        form the recording allows: mode 3 on both sides if the reading can place it on the
+        recording, and on neither if it cannot.
+      - Why mode 3 and no further: the maintainers found its lines 25 to 42 Hz from mode 2's
+        at C4, about 35 dB under them. Anything else near a member is found by the reading's
+        scan of its residual, which refuses that member.
+    - *A member the reading refuses* leaves the truth's sum as well. Property 8 compares the
+      two over the members the reading keeps.
+    - *The onset term.* Beside its bound the reading prints a one-sided term: at the measured
+      onset it may read low by at most that. So the reading may lie below the truth by the
+      bound plus this term, and above it by the bound alone. The same holds in item 6's
+      corners.
+    - *The truth* is `tools/mode2_still_truth.py`, the reader registered under property 8. Its
+      spectrum is evaluated on a grid eight times finer, which the first form lacked: a peak
+      read at the plain grid was up to 0.015 dB off.
+      - Its known answer: a synthetic cluster with a mirror 9.9 Hz from its carrier and 13 dB
+        above it is read within 0.01 dB.
+      - Read at the six development notes, and so seen: the k = -3..3 truth is -11.9, -16.0,
+        -48.5, -45.6, -63.9 and -67.7 dB re H1 at MIDI 47, 50, 59, 60, 72 and 84, with the
+        halves within 0.004 dB.
+      - The thirteen validation notes' truth is not made until the reading is built. The tool
+        refuses to render them without that build's commit, which it records.
+    - If the reading changes after the thirteen are run, they no longer validate it unseen,
+      and the methods reviewer is asked what then does.
   - **Carried from the physics review, for the recording side.**
     - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
       first order. Three things break it: another mode inside a band, the contact, and
