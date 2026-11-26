@@ -538,6 +538,21 @@ review).**
     - The truth reader of property 8 was confirmed as written.
   - **5. The budget's rows on decay are reworded** (below: the unit's mode 2, the three-times
     corner, and the recording's H1), and a row is added for the onset.
+  - **6. The reading's bound enters the verdict** (added 2026-11-26 at the methods reviewer's
+    prompt, before the thirteen validation notes are run). The Sensor prints a bound on every
+    at-strike reading and refuses a reading whose bound is too wide (3 dB in its draft). Until
+    the bound touches a verdict it decides nothing.
+    - A note's verdict is read at the two corners that are hardest each way: the model's
+      reading at the top of its bound against the recording's at the bottom of its bound and
+      of its bracket, and the reverse.
+    - The verdict counts only if it is the same at both corners. Otherwise the note is
+      unresolved, as under item 4: its verdict does not count, and the grade's minimum of four
+      scored notes is read without it.
+    - So a note fails only when the bounds cannot rescue it, and passes only when they cannot
+      sink it. In a sampled set this is read instrument by instrument, so the notes that count
+      can differ between instruments.
+    - Property 8 is what makes the bound fit for this: it requires the reading's error to lie
+      inside the printed bound on every validation note.
   - **Carried from the physics review, for the recording side.**
     - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
       first order. Three things break it: another mode inside a band, the contact, and
@@ -593,6 +608,7 @@ review).**
   | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
   | The recording's H1 falling more than the model's | none at a constant rate, since H1 is taken at the strike too; unknown for a rate that changes | the changing part is carried by H1's printed bound |
   | The onset taken for the reed's separation | unknown | 0.75 dB at most (150 dB/s over 5 ms), less in the treble; carried |
+  | The reading's own error | either | inside its printed bound (property 8); a note counts only if the bound cannot change its verdict |
   | The tap's tilt between f1 and f2 | none at a line or amplifier tap; strict in the treble at a speaker tap | sized by A4 for the modelled chain: 0.5 to 5.5 dB at MIDI 74 to 88, a floor |
   | A hot unit's mode-2 ratio | unknown | carried |
   | The model's own transduction at its swing | depends on the statistic | property 5 |
