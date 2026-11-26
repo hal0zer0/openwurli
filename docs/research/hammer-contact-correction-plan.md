@@ -899,6 +899,19 @@ point and the mode shape set the swing and the contact.
           the maintainer decides, and if it differs from the sizing read both are reported.
        - Each such study says at the top of its registration that it uses the reduced
          settings and ships nothing.
+   - **The reduced settings' known answer (registered 2026-11-26, before the run; rule 2).**
+     - The completed result: the plan's §5q change in the 3D end correction between the
+       shipped side gaps and the technician's, normalised at rest. At the shipped settings it
+       read, at the five knots and over all 51: reeds 43-64 1.72 % and 1.78 % (-12 mm), 1.66 %
+       and 1.75 % (-120 mm); reeds 21-42 0.87 % and 0.93 % (-12 mm), 0.83 % and 0.89 %
+       (-120 mm).
+     - Re-run at the reduced settings (h 0.1, the 4 mm far cap, multigrid), both arms at those
+       settings: 51 knots per section, gap and plane, eight runs.
+     - **Band, set now:** each of the eight figures reproduces within 0.05 percentage points,
+       and reeds 21-42 stay under the 1 % bar at both planes. The 0.05 is a judgement: about
+       three times the far cap's largest measured move on a ratio.
+     - The largest difference found becomes the reduced settings' stated error for a ratio of
+       this kind.
    - **The standing known answer as ruled fails on the mutual charges, and that is put back
      to the methods reviewer.** On four stored files the two total charges agree with the
      multigrid re-solve to 1e-13 to 2e-12; the two mutual charges differ by 2e-9 to 7e-9,
