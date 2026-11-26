@@ -18,8 +18,13 @@ Known answers (run first; nothing is read if any fails):
 2. a tone falling at one rate shows no knee; the same tone falling five times faster from 0.9 s shows one;
 3. the model's renders show no knee from MIDI 66 up.
 
+The methods ruling on the first read made the condition two-sided (a beat or a fold can bend either way): a
+reference is BENT when its early and late rates differ by more than criterion 1's tolerance. `--recording-only`
+with `--notes` is the ruling's extension to the bass notes: the recordings alone, no registered read.
+
 Usage:
     python3 -I tools/criterion1_reference_check.py OUT.json --criterion1 DECAY_CHECK.json [--bench BENCH]
+        [--notes N ...] [--recording-only]
 """
 
 import argparse
@@ -72,6 +77,7 @@ def read(x, sr, onset, f_nom):
     return dict(levels_db=[float(v) for v in lv], rate=float(slope),
                 residuals_db=[float(v - (slope * t + icpt)) for v, t in zip(lv, TIMES)],
                 early_rate=early, late_rate=late, knee_tolerance=float(tol), knee=bool(late - early < -tol),
+                bent=bool(abs(late - early) > tol),
                 length_after_onset_s=float(length), short=bool(length < SCORED_END_S))
 
 
@@ -85,7 +91,8 @@ def tone(knee):
 
 
 def line(midi, name, r):
-    flag = ("KNEE" if r["knee"] else "no knee") + (", SHORT FILE" if r["short"] else "")
+    flag = ("KNEE" if r["knee"] else "no knee") + (", BENT" if r["bent"] else ", straight") \
+        + (", SHORT FILE" if r["short"] else "")
     return (f"MIDI {midi} {name}: rate {r['rate']:+7.2f}; early {r['early_rate']:+7.2f}, late {r['late_rate']:+7.2f} dB/s "
             f"(tolerance {r['knee_tolerance']:.2f}): {flag}; residuals "
             + " ".join(f"{v:+.2f}" for v in r["residuals_db"]) + f" dB; length after onset {r['length_after_onset_s']:.2f} s")
@@ -96,6 +103,9 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--criterion1", required=True, help="tools/decay_check.py's output on the shipped build")
     ap.add_argument("--bench", default=DC.BENCH)
+    ap.add_argument("--notes", type=int, nargs="+", default=list(NOTES))
+    ap.add_argument("--recording-only", action="store_true",
+                    help="the recordings alone: no model render, no registered read (the bass extension)")
     a = ap.parse_args()
     stored = json.load(open(a.criterion1))
     ref = SW.obm_reference()
@@ -114,34 +124,41 @@ def main():
     # is printed about the recordings.
     rec, model, ok1, ok3 = {}, {}, True, True
     with tempfile.TemporaryDirectory() as tmp:
-        for midi in NOTES:
+        for midi in a.notes:
             f0 = 440 * 2 ** ((midi - 69) / 12)
             x, sr = SW.read_wav(ref[midi]["source_file"])
             onset = int(np.argmax(np.abs(x) > ONSET_FRACTION * np.abs(x).max()))
             rec[midi] = dict(read(x, sr, onset, f0), sample_rate=sr, onset_s=onset / sr, file_length_s=len(x) / sr)
             ok1 &= abs(rec[midi]["rate"] - stored[str(midi)]["rec"]) <= KA_RATE_TOL_DB_S
+            if a.recording_only:
+                continue
             y, msr = SW.read_wav(DC.model_wav(midi, tmp, a.bench))
             model[midi] = read(y, msr, 0, f0)
             if midi >= MODEL_NO_KNEE_FROM:
                 ok3 &= not model[midi]["knee"]
     ok &= ok1 and ok3
     report["known_answers"].update(recorded_rates=bool(ok1), model_no_knee=bool(ok3))
-    print(f"known answer 1: the six-window fit equals criterion 1's stored recorded rate at all nine notes: "
+    print(f"known answer 1: the six-window fit equals criterion 1's stored recorded rate at all {len(a.notes)} notes: "
           f"{'pass' if ok1 else 'FAIL'}")
-    for midi in NOTES:
+    for midi in model:
         print("known answer 3, " + line(midi, "model", model[midi]))
-    print(f"known answer 3: no knee in the model from MIDI {MODEL_NO_KNEE_FROM} up: {'pass' if ok3 else 'FAIL'}")
+    if not a.recording_only:
+        print(f"known answer 3: no knee in the model from MIDI {MODEL_NO_KNEE_FROM} up: {'pass' if ok3 else 'FAIL'}")
     report["model"] = model
     if not ok:
         json.dump(report, open(a.out, "w"), indent=1)
         print("a known answer FAILED: the recordings are not read")
         sys.exit(1)
 
-    for midi in NOTES:
-        kind = "miss" if midi in MISSES else "passing"
+    for midi in a.notes:
+        kind = "miss" if stored[str(midi)]["verdict"] == "FAIL" else "passing"
         report["notes"][midi] = dict(rec[midi], kind=kind, verdict=stored[str(midi)]["verdict"])
         print(line(midi, f"recording ({kind})", rec[midi])
               + f"; file {rec[midi]['file_length_s']:.2f} s at {rec[midi]['sample_rate']} Hz, onset {rec[midi]['onset_s']:.3f} s")
+    if a.recording_only:
+        json.dump(report, open(a.out, "w"), indent=1)
+        print(f"wrote {a.out}")
+        return
     flagged = lambda m: rec[m]["knee"] or rec[m]["short"]   # noqa: E731
     passing_flagged = [m for m in PASSING if flagged(m)]
     read_out = {}

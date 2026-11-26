@@ -5764,6 +5764,43 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          apart in these fundamentals. The recordings' strike strength is not known.
      - **Limits.** Six windows give coarse early and late rates (three points each). One
        instrument's recordings. No criterion is changed here.
+     - **The methods ruling on this result (2026-11-26), and an extension registered before
+       its read.**
+       - The premise holds. The registration of criterion 1 set no condition that the fall be
+         straight over its span, though its tool already noted these fundamentals are not one
+         exponential. That gap is the registration's.
+       - The reviewer's own check: graded on each part of the span by criterion 1's tolerance,
+         the verdict flips at MIDI 54, 58 and 66. Those part rates are three-point fits, so
+         the condition below is set on the reference alone.
+       - **Ruling.**
+         1. The registered verdicts stay in the record as registered. Nothing is re-graded on
+            this set: every part rate is now seen, so any new statistic would be chosen on
+            seen data.
+         2. At the five bent notes the verdict is not evidence about the decay rate, in either
+            direction. The passes at 54 and 66 lean on the fit as much as the misses at 58 and
+            62 do.
+         3. Wherever criterion 1's count appears it is reported two ways: as registered (8 of
+            13), and over the references that pass the bend condition, labelled post hoc. A
+            bent note is listed as "bent reference" beside its registered verdict.
+         4. The bend condition, two-sided since a beat or a fold can bend either way: the
+            reference's early and late rates agree within criterion 1's own tolerance.
+         5. For any new reference set this is registered before reading: criterion 1 grades a
+            note only where its reference passes the bend condition; otherwise the note is
+            reported, not graded.
+         6. A statistic defined on a bent fall is report-only on this set. It can be graded
+            only on a new set with known strike strength, registered before reading.
+         7. Downstream. The loss study is scored only on notes that pass the bend condition.
+            The four model-wide misses become two decay misses (MIDI 70 and 82) and two bent
+            references (58 and 62). Study C1's reading that those misses do not depend on the
+            pick still holds, as a statement about invariance across instruments. Where
+            criterion 1's count gates or ranks candidates, the bent notes leave that use from
+            the next run on, registered before it.
+       - **Extension, registered now, before its read (the ruling's condition).** The same read,
+         recording only, at MIDI 38, 42, 46 and 50, with the two-sided bend condition. Study C1
+         uses criterion 1 at MIDI 38, and the -120 report has it flipping at MIDI 42; both need
+         a straight reference before they count as decay evidence. Known answer: the fit
+         equals the stored recorded rate at the four notes. The second count is made only
+         after this read.
    - **Study C3e, what bends a fundamental's fall: the motion or the fold (hammer-contact-correction-plan.md,
      C3; registered 2026-11-26, before any run; model only; report-only).** The physics review,
      having seen C3d, splits the bends by where they arise.
