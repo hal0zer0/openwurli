@@ -3814,6 +3814,50 @@ physics review agrees on the principle).**
   - **Compute.** The h 0.05 corners took 9-12 min at -12 and 84-117 min at -120 (two workers).
     The last one ran resumably, saving each point.
 
+**G3. The 3D end correction, shipped at the shipped plane (maintainer's decision 2026-11-25;
+registered before any new solve).**
+- **Decision.** The maintainer chose to ship the end correction at -12 mm, through the step-6 ear
+  gate. The 2D law treats the fingers as endless, which is known to be wrong; one instrument's
+  measured shape is better than that.
+  - The -120 plane is corrected only if the ear gate picks that plane. It is about 5-6 h of
+    solving, and the maintainer is asked first.
+  - C2 is expected to keep failing criterion 2 (G2: 4.28 against 4.405). The change is not made
+    to pass a check.
+- **Corner per section** (L_o, g in mm, from G2's read):
+  - r43_64: (7.6, 2.0), measured at reeds 44-47, with the dim band read as the spine's face.
+  - r21_42: (8.6, 3.7), measured at reeds 41-42, with the same reading.
+  - r01_14 and r15_20: (8.6, 3.7), the middle's shape. **Assumed**: the bass comb is unmeasured,
+    as in G2.
+  - Why 3.7 and not 5.3: one reading at both plates, the dim band as the spine's face, as at reeds
+    44-47. The 5.3 corner stays G2's bracket.
+- **Method, as G2.**
+  - The same 17 knots (-12 to +12 mm) and the h 0.1 ratios. r(u) is a natural cubic spline,
+    normalised at rest (u = -0.085), applied by `--apply` to the shipped table
+    (`chosen_total_p12_h0025`).
+  - Then the shipped smoothing and normalisation (the r21_42 swing as the unit) by `--emit-rust`,
+    and the SPICE law by `--emit-spice` from the same data.
+  - r01_14's ratios are G2's own (8.6 / 3.7, -12 mm), whose known answers have passed. New solves
+    are only r15_20, r21_42 and r43_64.
+- **Known answers, before any score.**
+  0. The shipped table regenerates `pickup_tables.rs` byte for byte (after rustfmt). It does
+     (checked 2026-11-25, before this registration).
+  1. Extruded: for each new section, the 3D solve reproduces the 2D law within 0.5 % of range at
+     every u (h 0.1).
+  2. Halving h to 0.05 moves each new section's ratio by under 1 % at every u. A section that fails
+     is not corrected; it ships 2D and is reported.
+  3. Memory: at most 4 workers, keeping >= 40 % of RAM free, niced. The run is a resumable user
+     service.
+  - Reported, not gated: each section's smoothing residual at emit, beside the shipped value.
+- **Then, without re-fitting:**
+  - The level anchor is re-held: C4 at MIDI 100, the held -55.644 dBFS statistic.
+  - The registered checks are re-scored against the constant-Q re-score
+    (local-docs/pickup-rev/constq): criteria 1, 2, 3, 6 and 7, 10a and 10b, and the step-5 report
+    checks. K is not re-run, since only one plane is corrected.
+  - **A verdict that flips holds the change.** The tables stay as shipped, and the flip goes to the
+    maintainer as a finding.
+- **Generator.** `--apply` records the corner's geometry, and the emitted tables name the
+  correction. An uncorrected emit must stay byte-identical to the shipped files.
+
 **M. The high-mode decay law, measured (registered 2026-11-24, before any run).**
 - **Question.** Which physically motivated decay law do the real reed's higher modes follow?
   - Modes 2-7 ship decaying at the fundamental's rate, a provisional low corner.
