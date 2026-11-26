@@ -5536,3 +5536,63 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          points.** Nothing else changes. Both known answers are re-run first.
        - R_n is a ratio of two slopes on the same times, so the fault cancelled in it. It
          would have entered the matched cases, which are set by H1's rate.
+     - **Result (2026-11-26; local-docs/pickup-rev/c3b/; 31 scratch builds). No recording is
+       read. In the model the transduction case cannot make the misses at all: no rest position
+       between the shipped one and the symmetric point brings the fundamental's rate to the
+       recording's, at any of the four notes.**
+       - **Known answers, after the amendment: both pass at all eight notes.** The tones read
+         R_2 = 2.0000 and R_3 = 3.0000 to 3.0001. The reader's H1 rate is within 0.010 dB/s of
+         criterion 1's.
+       - **The passing notes, shipped.** R_2 is 1.51, 1.91, 1.96 and 1.99 at MIDI 66, 74, 78
+         and 86: S_2 = 0.49. R_3 is 3.39 and 2.59 at 66 and 74, not readable at 78, and 0.22
+         at 86: S_3 = 3.17. The value at 86 is a floor, not a harmonic (see the limits).
+       - **The four misses:**
+
+         | | MIDI 58 | MIDI 62 | MIDI 70 | MIDI 82 |
+         |---|---|---|---|---|
+         | The recording's rate, dB/s | -9.01 | -7.59 | -23.64 | -36.05 |
+         | Shipped H1 rate | -3.05 | -4.56 | -8.94 | -21.05 |
+         | Loss factor that matches the recording | 2.59 | 1.61 | 2.63 | 1.71 |
+         | H1 rate at the last rest position before the symmetric point | -0.68 | -2.35 | -7.87 | -21.32 |
+         | Fastest H1 rate at any scanned rest position | -3.05 (shipped) | -4.56 (shipped) | -8.94 (shipped) | -21.41 |
+         | R_2: shipped / loss doubled / loss matched | 0.13 / 1.16 / 1.40 | 1.12 / 1.56 / 1.43 | 1.78 / 1.91 / 1.94 | 1.96 / 1.99 / 1.98 |
+         | R_3: shipped / loss doubled / loss matched | 4.13 / 3.55 / 3.47 | 3.50 / 3.40 / 3.43 | 3.32 / 2.14 / 1.63 | floor |
+
+       - **The transduction case.** Moving the rest toward the symmetric point slows the
+         fundamental's decay at MIDI 58, 62 and 70, step by step, and moves it by under
+         0.4 dB/s at 82. The recording needs it 1.6 to 3 times faster. So the matched
+         transduction case does not exist at any miss, and by the registered rule no miss
+         counts as separated.
+       - **Registered expectation 1 (a doubled loss leaves R):**
+         - R_2: fails at MIDI 58 (0.13 to 1.16, a change of 1.03 against S_2 = 0.49). Holds at
+           62 (0.43), 70 (0.13) and 82 (0.02).
+         - R_3: holds at all four by the registered S_3, which the floor reading at 86
+           inflates. The changes are 0.58, 0.10 and 1.19 at MIDI 58, 62 and 70.
+       - **Registered expectation 2 (the transduction case lowers R): not testable.** There is
+         no matched transduction case to read.
+       - **Read, as registered.** R_2 and R_3 each separate at 0 of 4 misses. The recordings
+         are not read.
+     - **What it means.**
+       - The premise fails in the model. A rest position near the symmetric point does not
+         make the fundamental fall faster as the swing decays.
+       - Why, to first order (derived here, not reviewed): at a small distance d from the
+         symmetric point the fundamental is d times a function of the swing alone. The
+         distance sets the fundamental's level, not how it follows the swing.
+       - Of the two causes named, that leaves a loss specific to the reed: 1.6 to 2.6 times
+         the fundamental's shipped rate at these four notes. A transduction difference of
+         another kind is not ruled out. One was not scanned: a rest position farther outside
+         the band. At MIDI 58 and 62 the rate is fastest at the outermost position scanned.
+       - R is not a clean test where the reed folds. At MIDI 58 the shipped second harmonic
+         falls at 0.4 dB/s while the fundamental falls at 3.05, and a doubled loss moves R_2
+         from 0.13 to 1.16. In the model R_2 sits near 2 and holds under a loss change only
+         from about MIDI 70 up.
+     - **Limits.**
+       - Model only. Nothing here reads a recording, and the loss factors are what the model
+         would need, not a measured loss.
+       - From MIDI 78 up the render's third harmonic sits at about -125 to -133 dBFS and barely
+         moves: the 24-bit render's floor. The registered 20 dB rule let it through at MIDI 82
+         and 86. R_3 is not readable there, and S_3 carries that reading.
+       - The scan stops one step (0.025 to 0.05 mm) short of the symmetric point, where the
+         fundamental vanishes.
+       - The physics review's guess (reed loss at 70 and 82) is not tested against a recording
+         by this study.

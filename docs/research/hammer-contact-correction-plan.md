@@ -629,6 +629,18 @@ review).**
     at every note. Transduction: the misses are the unit's voicing, a question about the bar and
     not about reed physics.
   - The physics review's guess, registered with the test: reed loss at 70 and 82, about 60 %.
+  - **Run 2026-11-26, model side (the plan's §6 step 6, study C3b).** No recording is read.
+    - In the model no rest position between the shipped one and the symmetric point brings the
+      fundamental's rate to the recording's at any of the four misses. Toward the symmetric
+      point the fundamental decays more slowly at MIDI 58, 62 and 70 and moves by under
+      0.4 dB/s at 82. The transduction case, as posed, cannot make the misses.
+    - A loss would have to be 1.6 to 2.6 times the fundamental's shipped rate at these notes.
+    - R is not loss-invariant where the reed folds: at MIDI 58 a doubled loss moves R_2 from
+      0.13 to 1.16.
+    - Not scanned: a rest position farther outside the band. The scan's trend at MIDI 58 and
+      62 points that way.
+    - The reader's second known answer failed on the first run, before any case was read, and
+      the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
   folded reed should swell by about its static H1-against-swing curve, read across the swing's
   fall in the window (derived, unchecked); C1's weak correlation with the swing fits that. The
