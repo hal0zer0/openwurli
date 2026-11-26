@@ -5142,6 +5142,27 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
              top edge to give.
            - So the width question returns to the methods reviewer: a one-sided band, or the
              registered floor alone.
+           - **Methods ruling, second part (2026-11-26): rule 7 scores criterion 2 at the
+             registered floor alone.** Candidate 3 stays blocked: it fails there.
+             - The ruling corrects its own first point. A fail at the registered inputs is not
+               excused by one end of a band. But the verdict corners are a model-wide treatment
+               of the plane: every stage is weighed at both and every check is scored at both.
+               A band on one input at one check is not that. Excusing by it would give criterion
+               2 a leniency no other check has; blocking by it, a strictness no other check has.
+             - With no top edge, a one-sided band is a single strict probe on a check whose bar
+               is a judgement. The same treatment of the drag band's low end would compound
+               toward blocking everything.
+             - So the six governing instruments that pass at the registered floor and fail at
+               0.75 times it are not blocked by the probe. At rule 7, on this posterior, 13 of
+               the governing 17 pass (one of them inside the numerical band, to be re-scored on
+               the finer grid) and 4 fail.
+             - The floor's uncertainty belongs in the floor itself: carried model-wide as the
+               plane is, which would be a design proposal for the physics review, or re-derived
+               in the clamp-loss study.
+             - Reporting: the three-floor class stays beside each candidate as information. A
+               low probe from now on uses the sourced edge, 0.79 times the floor with its 0.66
+               to 0.93 bracket stated, not 0.75. The 1.25 point has no basis, and the table
+               says so.
            - **Side finding.** From MIDI 44 to 52, the top of the bass blank, those two laws
              alone give 3.07 to 3.56 dB/s at the central constants (2.4 to 4.5 over the
              bracket). The engine's fundamental decays at the 3.0 dB/s floor there, so it sits
@@ -5306,3 +5327,33 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        criterion 6's read is a statement about the swing. If it fails, something dynamic
        contributes (the contact, modes 2-7, the chain's envelope), and its size is reported.
        Nothing is tuned either way.
+     - **Result (2026-11-26; local-docs/pickup-rev/c3a/). The expectation holds at both notes: the
+       ff swell is the fold's static consequence at the model's swing.**
+       - **A tool error first, found before any result was recorded.** The first run's static
+         renders still had the air drag on. A prescribed-state render applies the note's drag
+         law, so mode 1 decayed during the render and the curve was read at a smaller swing than
+         the one named. That run read 4.0 dB short at C3. A follow-up at three taps showed the
+         same shortfall at the pickup's output, which ruled out the chain and led to the cause.
+         The static renders now turn the drag off, and a second known answer checks that they
+         are static.
+       - **Known answers.** 0.02 to 0.04 mm reads +6.06 dB at both notes. At 12 mm the two halves
+         of the steady stretch agree within 0.004 dB.
+
+         | | C2 | C3 |
+         |---|---|---|
+         | Mode-1 swing, first window to last | 8.27 to 2.96 mm | 5.52 to 1.45 mm |
+         | Rise above the first window, predicted / measured | +11.39 / +9.79 dB | +12.85 / +12.65 dB |
+         | Rise above the second window, predicted / measured | +10.66 / +10.59 dB | +11.77 / +11.90 dB |
+         | Engine minus static curve, windows 2 to 20 | -0.04 to +0.03 dB | -0.12 to +0.07 dB |
+         | Engine minus static curve, first window | +1.56 dB | +0.24 dB |
+
+       - The static fundamental peaks at a swing of 1.50 mm (C2) and 1.25 mm (C3), and lies 21 to
+         22 dB lower at 12 mm.
+       - Only the first window departs from the curve. It holds the contact and the tracker's
+         onset.
+     - **Read.** After the first 100 ms the engine's bass fundamental at ff is the static curve
+       read along the swing's fall, within about 0.1 dB in absolute level. The contact, modes 2-7
+       and the chain add nothing measurable. So criterion 6's rise is a statement about the
+       swing over the field's reach, and it moves with whatever moves either: the pick, the
+       plane, the gaps. Whether a real 200A swells this much at ff is not known; the technician's
+       firm takes decide that.
