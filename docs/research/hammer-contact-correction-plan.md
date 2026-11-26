@@ -588,6 +588,28 @@ review).**
         refuses to render them without that build's commit, which it records.
     - If the reading changes after the thirteen are run, they no longer validate it unseen,
       and the methods reviewer is asked what then does.
+  - **Facts about the layered set that the reading must cope with** (passed to the Sensor's
+    maintainers 2026-11-26 from the plan's own record; no file was opened for it).
+    - **No file keeps anything before the strike.** The source holder's audit of all 465 files
+      (the plan's §5s T): each starts at digital zero or within 5 LSB and rises from its first
+      samples, so sample 0 is an edit point and not a measured onset. The reading's onset is
+      then "by sample 0, earlier unknown", and its one-sided onset term has no bound of its
+      own on this set. The rule for that is open, with the maintainers and the reviewers.
+      - A model-side figure offered toward it: on the engine's played strikes at the nineteen
+        scored notes, the output passes 5 LSB of a peak-normalised 16-bit file within 0.07 ms
+        of its first non-zero sample at v_ff, and within 0.14 ms at 1.4 m/s. If the files were
+        trimmed at a small threshold, the strike began no earlier than that before sample 0.
+        It does not cover a file cut at a later zero crossing, and whether a real unit starts
+        as abruptly is the physics review's to say.
+    - A fixed amplitude modulation near 9.40 Hz, 0.2 to 0.4 dB deep, sits on every file. It
+      puts a pair of lines 9.4 Hz either side of every harmonic and every member.
+    - Format: 16-bit mono, each file peak-normalised; MIDI 47 to 59 at 22.05 kHz and MIDI 60 up
+      at 44.1 kHz; eight treble files end between 1.17 and 2.77 s.
+    - The floor is live, with no digital silence. At C4 its third-octave bands from 6.3 to
+      16 kHz are flat and steady at -97 to -103 dBFS (the plan's §5e). Its shape inside the
+      cluster's range, any hum series, and whether it is dithered are not known.
+    - Fixed lines at 1296 and 1719 Hz, and the undamped top reeds' sympathetic lines near
+      1665, 1764 and 1868 Hz.
   - **Carried from the physics review, for the recording side.**
     - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
       first order. Three things break it: another mode inside a band, the contact, and
