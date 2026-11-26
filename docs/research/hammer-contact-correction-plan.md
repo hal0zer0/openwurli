@@ -630,6 +630,33 @@ review).**
         harmonic comb at its own gain, over a floor tilted 3 dB per octave with a 6 dB bump at
         3 kHz and a hum line 15 dB up. The tilt and bump come back within 0.3 dB (bar 1 dB),
         the hum line at its frequency and within 0.2 dB of its height, and no comb line.
+      - **The read's first run, and why it is amended before any figure is used.**
+        - It read 429 of the 465 files (36 were skipped as not 16-bit mono, or too short).
+        - It found each file's own floor near -138 dBFS per Hz (22.05 kHz files) and
+          -140.5 (44.1 kHz files). As a white floor that is about half an LSB, the rounding
+          floor of a 16-bit file. A note's lines stand 100 to 130 dB above it in the same
+          file's tail.
+        - A Hann window's sidelobes do not lie that low. Within about 140 Hz of a line that
+          strong its leakage is over the floor, and at the bass files' line spacing that is
+          the whole spectrum below about 1 kHz. So the first run's rise toward low frequencies
+          (15 dB at 200 Hz) is not established as the floor's.
+        - The known answer could not show this: its notes stood 30 dB over its floor. The
+          floor's level was on record (the plan's §5e) and was not used to set that. An error
+          of this work.
+        - *Amended read:* one Kaiser window over the last second, with sidelobes about 140 dB
+          down (1 Hz bins). Everything else as registered.
+        - *Amended known answer, passed before the second run:* the synthetic notes are 16-bit
+          files up to 130 dB over a floor at -138 dBFS per Hz, with the set's 9.4 Hz
+          modulation on them; the truth includes the file's own rounding noise. From 300 Hz
+          up the shape comes back within 0.93 dB (bar 1 dB), and the hum line within 0.2 dB.
+          The first form fails it (1.3 dB).
+        - The synthetic notes are spread over the keyboard, while the 22.05 kHz files are all
+          bass notes. So each third-octave is also flagged where the 25th percentile stands
+          more than 1.5 dB further above the 10th than a clean floor puts it (4.4 dB for one
+          window): there notes' lines sit in a quarter of the files or more, and the figure
+          is an upper bound on the floor.
+        - The first run's output is kept beside the second's
+          (`local-docs/pickup-rev/a3p8/first_form_*`). No figure from it goes to the fixtures.
   - **8. The methods reviewer on items 6 and 7 (2026-11-26): they stand, with three points.**
     - **The onset must be bounded before the recording is read.** As registered, the mode-2
       rule could not fail on this set. A fail counts only if the corner kindest to the model
