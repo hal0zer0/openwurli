@@ -664,6 +664,21 @@ review).**
       tolerance (at MIDI 66 it rises at 2.4 dB/s, then falls at 15.2). Three of the five are
       passing notes. **Put to the methods reviewer:** what criterion 1's verdicts are worth at
       MIDI 54, 58, 62, 66 and 78, where one straight line is fitted through a bent fall.
+  - **The physics review on C3d (2026-11-26): it changes the bar study's target, twice.**
+    - Score each note's decay shape, and split the bends by where they arise. The bar can
+      explain only a bend of the reed's own motion (two coupled modes beating, fast then
+      slow). A fold bends the output while the swing falls smoothly. The second harmonic in
+      the same windows tells them apart without a fit; model known answers first (study C3e).
+    - Its expectation: MIDI 54 to 66 and 78 are fold bends (the real reed folds where the
+      model's does not: a swing or rest-position question); 70, 82 and 86 are motion bends.
+    - Do not target this recording's particular notes. Dead spots depend on how a unit's bar
+      is mounted, so they vary by unit, and a model of "a 200A" should not copy them note for
+      note. The bar study's target is a distribution: from the bar's geometry and a bracketed
+      mount damping, how many notes per keyboard sit near a bar mode and how much faster they
+      decay, against the reference's count (two or three of nine here).
+    - Linear against amplitude-dependent motion bends (bar against slip or drag) needs two
+      strike strengths on one bending note: the technician's light and firm takes, on whichever
+      notes bend on that unit.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A

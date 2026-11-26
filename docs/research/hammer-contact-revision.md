@@ -5764,3 +5764,43 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
          apart in these fundamentals. The recordings' strike strength is not known.
      - **Limits.** Six windows give coarse early and late rates (three points each). One
        instrument's recordings. No criterion is changed here.
+   - **Study C3e, what bends a fundamental's fall: the motion or the fold (hammer-contact-correction-plan.md,
+     C3; registered 2026-11-26, before any run; model only; report-only).** The physics review,
+     having seen C3d, splits the bends by where they arise.
+     - *A motion bend:* the reed's own amplitude bends. Two close modes beating do it (a reed
+       coupled to a lossy bar mode), and so does a loss that depends on amplitude. The second
+       harmonic goes as the amplitude squared, so it bends the same way, harder.
+     - *A transduction bend:* the swing falls smoothly and the output bends. The fold is the
+       case: the fundamental sits flat or rises while the swing falls, and the second harmonic
+       does not follow it.
+     - **Statistic, fixed now.** On criterion 1's six windows, with study C3b's amended reader
+       (the Sensor's partial tracks): for H1 and H2 an early rate (windows 1 to 3), a late rate
+       (windows 4 to 6) and a bend, late minus early. A render is bent when H1's bend exceeds
+       criterion 1's tolerance in either direction. For a bent render Q is H2's bend over
+       H1's. A motion bend should give Q near the note's R_2 (about 2); a fold should give
+       much less, or a negative Q.
+     - **Seen before this registration:** C3b to C3d. In particular the model's R_2 is 1.5 to
+       2.0 from MIDI 66 up, and at MIDI 58 the shipped second harmonic barely falls.
+     - **Known answer for the reader.** On the shipped criterion-1 renders at MIDI 66, 74, 78
+       and 86, the reader's early and late H1 rates equal study C3d's (criterion 1's own code)
+       within 0.1 dB/s.
+     - **The two cases, model only (the physics review's):**
+       1. *Fold:* criterion 6's own renders, C2 and C3 at MIDI 127. Added here: C4 at MIDI 127,
+          criterion 3's note, nearer the notes in question.
+       2. *Motion:* at MIDI 66 and 78, criterion 1's render settings from a prescribed state:
+          mode 1 at the strike's swing, plus a second mode close above it and decaying at the
+          same rate, in phase at the start, so the motion beats. The review named 0.1 Hz
+          above. Added here: 0.3 Hz, since at 0.1 Hz the bend inside 1.6 s may not pass the
+          tolerance. Amplitude ratios 0.3, 0.6 and 1.0.
+     - **Registered expectation (the physics review's; it can fail).** Every bent motion
+       render has Q above 1, and every bent fold render has Q below 1.
+     - **Read: whether the statistic separates.** It separates if every bent fold render's Q
+       lies below every bent motion render's Q by at least 0.5 (a judgement made now).
+     - **No recording is read here.** If the statistic separates, reading the recorded bent
+       notes is registered next, with its scoring, after the methods reviewer has ruled on
+       criterion 1 at those notes.
+     - **The physics review's expectation for the recording, recorded now:** MIDI 54 to 66 and
+       78 (flat or rising, then fast) are fold bends, so the real reed folds at a strike where
+       the model's does not, which is a question about swing or rest position and not about
+       loss. MIDI 70, 82 and 86 (fast, then slower) are motion bends.
+     - Nothing is tuned from any of this.
