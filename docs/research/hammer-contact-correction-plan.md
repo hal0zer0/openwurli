@@ -35,7 +35,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 
 | Item | Waits on |
 |---|---|
-| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day; their first findings may amend A3 (a mirror comb beside the cluster, and an accuracy known answer), with both reviewers asked. A5 is built on the technician's gaps for reeds 21-64. |
+| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). A5 is built on the technician's gaps for reeds 21-64. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -403,7 +403,8 @@ review).**
      The only post-processing is that sum.
   2. An at-strike cluster level, requested from the Sensor's maintainers: each component's level
      at the fit's start, extrapolated to the strike at its own fitted rate and gated by the fit's
-     drift test, then summed. Nothing is hand-rolled.
+     drift test, then summed. Nothing is hand-rolled. (Restated in the amendment of 2026-11-26
+     below: a joint fit of the line grid, read sum-first.)
   - A carrier-only level is not used in the middle grade: an at-strike carrier would open the
     middle by about the §1 A shift because the model's carrier cancels, not because the felt is
     free.
@@ -437,24 +438,100 @@ review).**
       from a cluster line. **Checked here, model only** (`local-docs/pickup-rev/a3a/mirror_check.py`):
       - The offsets at the scored notes: 34.8, 26.3 and 9.9 Hz at MIDI 47, 48 and 50; 69.1 Hz
         at 59; 16.6 Hz at C4; 56 to 257 Hz from MIDI 65 to 81; 820 Hz and more from 83 up.
-      - C4 held still (every decay zero, air drag off): the cluster's seven lines read -59.1,
-        -54.7, -51.7, -78.6, -50.0, -53.3 and -54.8 dB re H1. The mirror 16.6 Hz under the
-        carrier reads -67.0 dB, 12 dB above the carrier. All sixteen lines agree with their
-        figures within 1 dB.
+      - C4 held still (every decay zero, air drag off): the cluster's seven lines read -59.4,
+        -55.6, -51.3, -79.4, -50.5, -53.6 and -55.7 dB re H1. The mirror 16.6 Hz under the
+        carrier reads -66.7 dB, 13 dB above the carrier. All sixteen lines agree with their
+        figures within 0.2 dB.
+      - This check's first read took each spectral peak at its bin and was up to 0.9 dB off
+        for it. The figures above are from the corrected read, which refines each peak.
     - **What this changes in the record.** Study A3a's bands held two lines wherever the offset
       lies inside the band: at MIDI 47, 48, 50 and 60 in the ±40 Hz window, and from MIDI 59 to
       69 as well at ±100 Hz. Its verdict stands (the first candidate fails the decay property
       at every note), and the unequal moves now have a cause. The physics review's model-side
       table read the same bands.
-    - **What it may change in A3. Not decided.**
-      - The reading becomes a joint fit of the known line grid, not a fit per band. Their
-        prototype reads the C4 cluster's summed power within 0.06 dB of the held-still figure.
-      - Property 1 cannot accept or reject an intercept, because a common factor cancels out of
-        any intercept. An accuracy known answer on the held-still strike is asked of the
-        methods reviewer. If it is added, A3 is amended before the feature is accepted, and
-        what has been seen is disclosed with it: this check's C4 levels, model only.
-      - Whether the mirrors count as the cluster, and whether a real reed has them, is asked
-        of the physics review.
+    - Both reviewers answered the same day, and A3 is amended below.
+- **A3 amended, 2026-11-26 (the methods reviewer's ruling on the at-strike reading, with the
+  physics review's answers; registered before any note is scored under the second candidate).**
+  The ruling requires the first four items and leaves their text to this plan. The reviewer
+  recorded its own miss: it had passed A3 with no known answer that tests accuracy where a
+  line's envelope curves.
+  - **Seen before this amendment, model only; the recording stays sealed.**
+    - This plan's check of C4 held still (above).
+    - The Sensor's maintainers' development results on a prototype, which is not the tool. At
+      C4 each line within 0.4 dB of the held-still figure (the carrier within 1.6), and the
+      cluster's summed power within 0.06 dB. On MIDI 47, 50, 59, 60, 72 and 84 the summed power
+      within 0.2 dB at every law, with two exceptions under three times constant Q: +0.46 dB
+      at MIDI 72 and -5.6 dB at C6, where mode 2 falls at 368 dB/s and reaches the skirt of
+      H2 within about 60 ms.
+    - Nothing at the other thirteen scored notes.
+  - **1. The second candidate, restated.**
+    - The Sensor builds the line grid itself from f1 and f2: every f2 + k·f1 and every harmonic
+      inside the fitted range, the mirrors among them. It fits them jointly in short windows,
+      from the file's measured onset, on data that starts after the contact.
+    - **The reading is sum-first:** the cluster's summed power is fitted, then extrapolated to
+      the onset, and printed with its bound. Each line's own intercept is printed beside it,
+      as a diagnostic and for properties 3 and 7.
+    - *Why sum-first (the physics review's mechanism, model-only).* To first order in mode 2
+      the output's mode-2 part is the pickup's slope along the mode-1 path times mode 2. Summed
+      over every k its power is mode 2's amplitude squared times the cycle mean of that slope
+      squared, which is smooth in the swing and has no nulls. A null in one line is power
+      moving to its neighbours.
+    - **The member set stands: k = -3..3, with -2..2 as its registered alternative. The
+      mirrors are fitted and not summed.** They are the same series, the terms that wrap
+      through zero frequency (from k = -6 down at C4). Summing them while nearer terms stay out
+      would truncate nothing, and the far terms read the pickup law's fine structure, which a
+      real unit smooths. No new free choice is made, so no new alternative is registered.
+    - A finite set's share of the whole moves with the swing. That is property 5's term,
+      already in the budget.
+    - The estimator, its bound and its refusal rules are the Sensor's maintainers', under the
+      ruling given to them: one window per note, set by a rule that uses the grid alone, and
+      the same on both sides.
+  - **2. Property 1 stays, and is not an accuracy test.** A law change at a constant rate is
+    one common factor on every line and cancels in any intercept, so a biased reading passes
+    it. It still catches a weight that depends on the law, a changed refusal set, content that
+    is not mode 2, what a window averages of the decay inside it, and a span that runs into a
+    floor (the C6 case above).
+  - **3. Property 8, accuracy on the held-still strike (new).**
+    - *The truth.* The same v_ff strike with every decay at zero and air drag off, rendered
+      for 5 s with mode 2 and without it. Their difference holds mode 2's lines alone.
+      - It is read by a plain spectrum and never by the reading under test: one 4 s
+        Blackman-Harris window starting 0.5 s in, H1's frequency taken from the file, each
+        member the peak within 3 Hz of its place, refined by a parabola.
+      - The cluster's truth is the members' power sum, dB re H1. The two halves of the window
+        must give it within 0.05 dB of each other, which shows no settling and no residual
+        decay.
+      - On C4 this reader reproduces the maintainers' sixteen figures within 0.2 dB, and its
+        halves agree within 0.01 dB.
+    - *The test.* On the same strike under each of the three decay laws, the reading's
+      at-strike cluster level re H1 is within 1 dB of the truth, **and** the error lies inside
+      the reading's own printed bound. Both member sets.
+      - The 1 dB is the bar already registered for the other two accuracy known answers
+        (property 2 and the synthetic cluster). It predates every at-strike figure.
+      - All nineteen scored notes. MIDI 47, 50, 59, 60, 72 and 84 are development notes: they
+        are reported and carry no part of the claim. The claim rests on the other thirteen,
+        run only after the maintainers have fixed the window rule, the span, the degree and
+        the stop rules, each with its basis.
+      - A note where the reading refuses is not scored under this candidate. A refusal is
+        never a pass.
+  - **4. One member set on both sides.** The model and the recording are compared over the
+    members that pass on both. A member refused on either side leaves both sums.
+    - Property 5 is read on the set actually compared, and the note is scored only if it
+      meets property 5 there.
+    - A sum with a refused member is never reported as the cluster. Where the Sensor prints a
+      one-sided bound for a refused member, the bounded sum is reported beside the common-set
+      figure and decides nothing.
+  - **5. The budget's first row is reworded** (below), and a row is added for the onset.
+  - **Carried from the physics review, for the recording side.**
+    - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
+      first order. Three things break it: another mode inside a band, the contact, and
+      harmonic or sympathetic lines.
+    - The first of those is real at C4: a reed off-centre in its slot has a lateral mode near
+      2.7·f1 (a uniform-beam estimate), whose line would sit 45 to 60 Hz from the carrier.
+      The model has no lateral mode, so no model-side known answer tests it. It rests on the
+      Sensor's per-line identity and beat tests, and it is a named condition on C4's reading.
+    - The strike is the measured onset on both sides. Physics would prefer separation, which
+      a recording cannot place. What is left is the difference in slope over the contact time:
+      0.75 dB at most (150 dB/s over 5 ms), less in the treble.
 - **Sealed.** The recording-side levels stay unread until a statistic is selected, as study G2's
   scores were sealed until its known answers passed. No known answer compares model with recording.
 - **Selection after a non-blind adviser (methods ruling): valid, on four conditions.**
@@ -494,10 +571,11 @@ review).**
 
   | Item | Direction | Handling |
   |---|---|---|
-  | The unit's mode 2 decaying faster than the model's | strict | modelled (property 1) |
+  | The unit's mode 2 decaying faster than the model's | none at a constant rate, which cancels in an at-strike reading; unknown for a rate that changes | the changing part is carried by the reading's printed bound, as far as its coverage fixtures reach (property 8) |
   | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized |
   | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
   | The recording's H1 falling more than the model's | lenient | sized on the selected window |
+  | The onset taken for the reed's separation | unknown | 0.75 dB at most (150 dB/s over 5 ms), less in the treble; carried |
   | The tap's tilt between f1 and f2 | none at a line or amplifier tap; strict in the treble at a speaker tap | sized by A4 for the modelled chain: 0.5 to 5.5 dB at MIDI 74 to 88, a floor |
   | A hot unit's mode-2 ratio | unknown | carried |
   | The model's own transduction at its swing | depends on the statistic | property 5 |
