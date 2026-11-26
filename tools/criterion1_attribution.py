@@ -12,9 +12,12 @@ apart, before any recording is read.
   offset), in a scratch copy of the tree. The tool never edits the working tree: `--tree` must be an exported copy.
 - Known answers first; the model is not read if either fails.
 
+`--study c3c` is the follow-up (study C3c): the rest position scanned OUTWARD, away from the band, over the physics
+review's range, with the level cost and R_2 at the position reached.
+
 Usage:
     python3 -I tools/criterion1_attribution.py OUT.json --analyze ANALYZE --tree SCRATCH_TREE --cache DIR \\
-        --criterion1 DECAY_CHECK.json
+        --criterion1 DECAY_CHECK.json [--study c3b|c3c]
 """
 
 import argparse
@@ -51,6 +54,11 @@ LOSS_SCALE_RANGE = (0.25, 16.0)     # search bounds for the matched loss factor
 LOSS_MAX_STEPS = 10
 OFFSET_STEP_MM = 0.05               # registered: the transduction scan's step toward the symmetric point
 OFFSET_TOL_MM = 0.001               # registered: the bisection stops at this width
+OUTWARD_LIMIT_MM = -1.6             # study C3c: the farthest rest position (the service manual's 1/16 in bend)
+C3C_READ_NOTES = (70, 82)           # study C3c: R_2 is read at these misses only
+C3C_YARDSTICK_NOTES = (74, 78, 86)  # study C3c: the passing notes whose R_2 spread is the yardstick
+CRIT1_VELOCITY = 80                 # criterion 1's MIDI velocity (tools/decay_check.py, model_wav)
+ANCHOR_WINDOW_MS = (100, 300)       # the level anchor's window: skip and length, ms
 SHIPPED_REST_OFFSET_MM = 0.085      # asserted against the tree's source
 REST_LINE = "pub const PICKUP_REST_OFFSET_MM: f64 = {};"
 DECAY_LINE = "    (0.005 * f.powf(1.22)).max(MIN_DECAY_RATE)\n"
@@ -86,14 +94,19 @@ class Builds:
         os.makedirs(self.cache, exist_ok=True)
         self.count = 0
 
-    def symmetric_point(self, section):
-        """The penetration (mm) at which the shipped section table peaks: the reed centred in the finger band."""
+    def table(self, section):
+        """(u0, du, y): the shipped section table's first knot, knot spacing (mm) and values."""
         src = open(os.path.join(self.tree, "crates/openwurli-dsp/src/pickup_tables.rs")).read()
         head = re.search(rf"pub static {section}: PickupLawTable = PickupLawTable \{{\s*u0: ([-0-9.]+),\s*du: ([-0-9.]+),",
                          src)
         body = re.search(rf"static {section}_Y: \[f64; \d+\] = \[(.*?)\];", src, re.S)
         y = np.array([float(v) for v in body.group(1).replace("\n", " ").split(",") if v.strip()])
-        return float(head.group(1)) + float(head.group(2)) * int(np.argmax(y))
+        return float(head.group(1)), float(head.group(2)), y
+
+    def symmetric_point(self, section):
+        """The penetration (mm) at which the shipped section table peaks: the reed centred in the finger band."""
+        u0, du, y = self.table(section)
+        return u0 + du * int(np.argmax(y))
 
     def bench(self, u_rest_mm, decay_scale):
         """The bench with the reed resting at penetration u_rest_mm and the decay law times decay_scale."""
@@ -192,7 +205,7 @@ def known_answer_reader(analyze, sr, stored, tmp):
 
 class Reader:
     def __init__(self, analyze, builds, tmp):
-        self.analyze, self.builds, self.tmp, self.memo = analyze, builds, tmp, {}
+        self.analyze, self.builds, self.tmp, self.memo, self.rms = analyze, builds, tmp, {}, {}
 
     def windows(self, midi, u_rest_mm, decay_scale):
         key = (midi, round(u_rest_mm, 4), round(decay_scale, 4))
@@ -200,8 +213,16 @@ class Reader:
             bench = self.builds.bench(u_rest_mm, decay_scale)
             d = os.path.join(self.tmp, os.path.basename(bench))
             os.makedirs(d, exist_ok=True)
-            self.memo[key] = read_windows(self.analyze, DC.model_wav(midi, d, bench), f0_of(midi))
+            wav = DC.model_wav(midi, d, bench)
+            self.memo[key] = read_windows(self.analyze, wav, f0_of(midi))
+            self.rms[key] = sensor(self.analyze, wav, "--skip-ms", str(ANCHOR_WINDOW_MS[0]), "--window-ms",
+                                   str(ANCHOR_WINDOW_MS[1]))["capture"]["rms_dbfs"]
         return self.memo[key]
+
+    def level(self, midi, u_rest_mm, decay_scale):
+        """The render's RMS over the level anchor's window, dBFS."""
+        self.windows(midi, u_rest_mm, decay_scale)
+        return self.rms[(midi, round(u_rest_mm, 4), round(decay_scale, 4))]
 
     def h1_rate(self, midi, u_rest_mm, decay_scale):
         """Criterion 1's quantity on this reader: H1's slope over all six windows; None where H1 is not usable."""
@@ -230,17 +251,15 @@ def match_loss(reader, midi, target, shipped_rate):
     return None, trail
 
 
-def match_offset(reader, midi, target, shipped_rate, u_sym):
-    """The rest position, moving from the shipped one toward the symmetric point, at which H1's rate equals
-    `target`: the first OFFSET_STEP_MM step that brackets it, bisected. (position|None, the scan's trail)."""
-    grid = [-SHIPPED_REST_OFFSET_MM] + [round(k * OFFSET_STEP_MM, 4)
-                                        for k in range(int(np.floor((u_sym - 1e-9) / OFFSET_STEP_MM)) + 1)]
+def scan_position(reader, midi, target, shipped_rate, grid):
+    """The rest position along `grid` (its first entry the shipped one) at which H1's rate equals `target`: the
+    first step that brackets it, bisected. (position|None, the scan's trail)."""
     trail, prev = [(grid[0], shipped_rate)], (grid[0], shipped_rate)
     for u in grid[1:]:
         r = reader.h1_rate(midi, u, 1.0)
         trail.append((u, r))
         if r is not None and prev[1] is not None and (prev[1] - target) * (r - target) <= 0:
-            lo, hi = prev, (u, r)
+            lo, hi = sorted((prev, (u, r)))
             while True:
                 best = min((lo, hi), key=lambda p: abs(p[1] - target))
                 if abs(best[1] - target) <= MATCH_TOL_DB_S or hi[0] - lo[0] <= OFFSET_TOL_MM:
@@ -255,6 +274,81 @@ def match_offset(reader, midi, target, shipped_rate, u_sym):
     return None, trail
 
 
+def match_offset(reader, midi, target, shipped_rate, u_sym):
+    """Study C3b's scan: from the shipped rest position toward the symmetric point, in OFFSET_STEP_MM steps."""
+    grid = [-SHIPPED_REST_OFFSET_MM] + [round(k * OFFSET_STEP_MM, 4)
+                                        for k in range(int(np.floor((u_sym - 1e-9) / OFFSET_STEP_MM)) + 1)]
+    return scan_position(reader, midi, target, shipped_rate, grid)
+
+
+def strike_swing_mm(bench, midi, tmp):
+    """The strike's mode-1 swing at the pickup at criterion 1's velocity, mm (the bench's own report)."""
+    out = subprocess.run([bench, "render", "--note", str(midi), "--velocity", str(CRIT1_VELOCITY), "--duration", "0.1",
+                          "--no-mlp", "--output", os.path.join(tmp, "swing.wav")], check=True, capture_output=True,
+                         text=True).stdout
+    return float(re.search(r"Swing:\s+([0-9.]+) mm", out).group(1))
+
+
+def outward_grid(swing_mm, table_u0):
+    """Study C3c's scan: from the shipped rest position outward in OFFSET_STEP_MM steps to OUTWARD_LIMIT_MM, kept
+    to positions where the strike's swing stays inside the solved table."""
+    first = int(np.ceil((SHIPPED_REST_OFFSET_MM + 1e-9) / OFFSET_STEP_MM))
+    last = int(np.floor((-OUTWARD_LIMIT_MM + 1e-9) / OFFSET_STEP_MM))
+    steps = [round(-k * OFFSET_STEP_MM, 4) for k in range(first, last + 1)]
+    return [-SHIPPED_REST_OFFSET_MM] + [u for u in steps if u - swing_mm >= table_u0]
+
+
+def study_c3c(a, builds, reader, stored, shipped_rate, report, tmp):
+    """The outward scan: position reached, its level cost, H2 re H1, and R_2 beside the loss cases."""
+    u_ship = -SHIPPED_REST_OFFSET_MM
+    yard_vals = [ratios({"shipped": reader.windows(m, u_ship, 1.0)})[2]["R"]["shipped"] for m in C3C_YARDSTICK_NOTES]
+    yard = max(yard_vals) - min(yard_vals)
+    report["yardstick"] = dict(notes=C3C_YARDSTICK_NOTES, R_2=yard_vals, spread=yard)
+    print("yardstick, shipped R_2: " + ", ".join(f"MIDI {m} {v:.3f}" for m, v in zip(C3C_YARDSTICK_NOTES, yard_vals))
+          + f"; spread {yard:.3f}", flush=True)
+    first = lambda w, k: w[k]["level_dbfs"][0]   # noqa: E731
+    for midi in MISSES:
+        target = stored[str(midi)]["rec"]
+        swing = strike_swing_mm(builds.bench(u_ship, 1.0), midi, tmp)
+        u0, du, y = builds.table(section_of(midi))
+        grid = outward_grid(swing, u0)
+        u_match, trail = scan_position(reader, midi, target, shipped_rate[midi], grid)
+        scale, _ = match_loss(reader, midi, target, shipped_rate[midi])
+        cases = {"shipped": reader.windows(midi, u_ship, 1.0), "loss doubled": reader.windows(midi, u_ship, LOSS_DOUBLED)}
+        if scale is not None:
+            cases["loss matched"] = reader.windows(midi, u_ship, scale)
+        row = dict(kind="miss", target_rate=target, shipped_rate=shipped_rate[midi], strike_swing_mm=swing,
+                   scan_limit_mm=grid[-1], loss_scale=scale, rest_position_mm=u_match, trail=trail)
+        fastest = min((p for p in trail if p[1] is not None), key=lambda p: p[1])
+        row["fastest_rate"] = fastest
+        ws = cases["shipped"]
+        if u_match is not None:
+            wt = cases["transduction outward"] = reader.windows(midi, u_match, 1.0)
+            row["level_change_db"] = reader.level(midi, u_match, 1.0) - reader.level(midi, u_ship, 1.0)
+            row["h1_first_window_change_db"] = first(wt, 1) - first(ws, 1)
+            row["h2_re_h1_first_window_db"] = dict(shipped=first(ws, 2) - first(ws, 1), outward=first(wt, 2) - first(wt, 1))
+        row["ratios"] = ratios(cases)
+        R = row["ratios"][2]["R"]
+        sep = None
+        if midi in C3C_READ_NOTES and u_match is not None and None not in (R.get("transduction outward"),
+                                                                            R.get("loss doubled")):
+            sep = bool(abs(R["transduction outward"] - R["loss doubled"]) > yard)
+        row["read"] = dict(read_note=midi in C3C_READ_NOTES, reached=u_match is not None, separates_from_doubled_loss=sep)
+        report["notes"][midi] = row
+        print(f"MIDI {midi}: recording {target:+.2f} dB/s, shipped {shipped_rate[midi]:+.2f}; strike swing {swing:.3f} mm; "
+              f"scanned out to {grid[-1]:+.3f} mm; "
+              + (f"NOT reached (fastest {fastest[1]:+.2f} dB/s at {fastest[0]:+.3f} mm)" if u_match is None else
+                 f"reached at {u_match:+.3f} mm: level {row['level_change_db']:+.2f} dB, H1 first window "
+                 f"{row['h1_first_window_change_db']:+.2f} dB, H2 re H1 {row['h2_re_h1_first_window_db']['shipped']:+.1f} -> "
+                 f"{row['h2_re_h1_first_window_db']['outward']:+.1f} dB"), flush=True)
+        print(f"  R_2 on {row['ratios'][2]['windows']} windows: "
+              + "; ".join(f"{k} {'none' if v is None else f'{v:.3f}'}" for k, v in R.items())
+              + (f" | separates from the doubled loss by more than {yard:.3f}: {sep}" if midi in C3C_READ_NOTES else
+                 " | not a read note"), flush=True)
+        print("  trail (mm, dB/s): " + " ".join(f"{u:+.3f}:{'none' if r is None else f'{r:+.2f}'}" for u, r in trail),
+              flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out")
@@ -262,6 +356,7 @@ def main():
     ap.add_argument("--tree", required=True, help="an exported scratch copy of the repository (git archive)")
     ap.add_argument("--cache", required=True, help="directory for the built benches")
     ap.add_argument("--criterion1", required=True, help="tools/decay_check.py's output on the shipped build")
+    ap.add_argument("--study", choices=("c3b", "c3c"), default="c3b")
     a = ap.parse_args()
     stored = json.load(open(a.criterion1))
     builds = Builds(a.tree, a.cache)
@@ -288,6 +383,13 @@ def main():
             json.dump(report, open(a.out, "w"), indent=1)
             print("a known answer FAILED: the model is not read")
             sys.exit(1)
+
+        if a.study == "c3c":
+            study_c3c(a, builds, reader, stored, shipped_rate, report, tmp)
+            report["builds_made"] = builds.count
+            json.dump(report, open(a.out, "w"), indent=1)
+            print(f"wrote {a.out} ({builds.count} builds)")
+            return
 
         # The passing notes' model spread, per n.
         spread = {}
