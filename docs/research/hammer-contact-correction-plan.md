@@ -706,6 +706,20 @@ review).**
     register it is not a square-law follower of the swing. The motion case as registered also
     raised the peak swing into the fold at MIDI 66, a flaw recorded with the study. What bends
     the recorded falls stays open; two strike strengths on one note is the route left.
+  - **Two candidate reads for what bends the recorded falls. Neither is registered or run.**
+    - *A sign test (the physics review, after C3e; offered, not asked).* Test the sign of the
+      rates and not the ratio of the bends. One common envelope gives H2's rate the sign of
+      H1's in every window; a shallow fold gives opposite signs, as both fold renders of C3e
+      do. It is one-sided: opposite signs mean a fold, the same signs leave it open, since a
+      deep fold also gives the same signs. It would need a motion render with the summed
+      swing held at the strike's, and a deep-fold render. It cannot size anything on this
+      set, whose strike strength is unknown.
+    - *Two strike strengths on a set already held (an idea of this work, not reviewed).* The
+      layered reference set has every white key at several velocity layers. A fold bend
+      should grow with the layer and a linear motion bend should not. It is another
+      instrument, its layers are a vendor's and their strike strengths are nominal, so it
+      would be report-only, and its reading would be registered with both reviewers first.
+    - The technician's light and firm takes remain the decisive route.
     - The reader's second known answer failed on the first run, before any case was read, and
       the reader was amended (recorded with the study).
 - **The fundamental's swell: no study.** Its 6 dB read is a judgement taken from the mf swell. A
