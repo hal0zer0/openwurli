@@ -2410,6 +2410,66 @@ and the gaps set its field scale.
     both gap sets (model side only): a narrower gap folds at a smaller swing.
 - **Read.** Report-only. A verdict that flips goes to the maintainer as a finding. Whether the
   shipping tables move to the technician's gaps is the maintainer's call, made on this report.
+- **Result at the -12 mm plane (2026-11-26; local-docs/pickup-rev/sidegap/, `report/`). No
+  registered verdict changes. The registered expectation fails narrowly on the F4 statistic.
+  The -120 mm half is still solving and is added below when it lands.**
+  - **Known answers.**
+    1. The override path: passed before registration, as recorded above.
+    2. The h-halving gate passes on both new tables. Harmonics above -30 dB agree within 0.02 dB
+       (reeds 21-42) and 0.03 dB (reeds 43-64) against 0.5 dB; the weaker ones leave -81.1 and
+       -77.5 dB against -45 dB. The same invocation on the shipped tables reproduces the shipped
+       gate's figures.
+    3. The 3D end correction moves with the gap. Both sections' 51 knots were re-solved, **one
+       of them beyond what the registered rule required:**
+       - Rest is not one of the five knots, so the five-knot comparison was made normalised at
+         u = 0. It read up to 1.10 % (reeds 21-42) and 1.82 % (reeds 43-64), over the 1 % bar,
+         and both sections went to the re-solve.
+       - With 51 knots at both gaps the comparison can be normalised at rest, as registered.
+         Reeds 43-64 are over the bar: 1.72 % at the five knots, 1.78 % over all 51. Reeds 21-42
+         are under it: 0.87 % at the five knots, 0.93 % over all 51.
+       - So by the registered rule reeds 21-42 could have kept the shipped ratios. Their own
+         re-solved ratios are used here; they differ from the shipped ones by under 1 %.
+       - The five knots are reproduced exactly within the 51.
+       - Knot convergence: 0.018 % and 0.017 %, against 0.03 %.
+       - h-halving at all 51 knots: at most 0.45 % and 0.40 %, against 1 %.
+    4. The table chain reproduces the shipped end-corrected table exactly from the shipped
+       inputs, and the shipped table emits the tracked `pickup_tables.rs` byte for byte.
+  - **Anchor.** At the shipped `target_db` C4 at MIDI 100 reads 0.28 dB hotter with the new gaps.
+    Re-held at -31.75 dB (shipped -31.47); it measures -55.641 dBFS.
+  - **The change in Δ, new gaps minus shipped, each within one build:**
+
+    | | MIDI 84 | MIDI 90 | MIDI 96 |
+    |---|---|---|---|
+    | Shipped instrument at v_ff, F4's Δ (rest gap 0) | +0.99 | +1.05 | +1.15 |
+    | Shipped instrument at v_ff, the engine's rest gap | +0.89 | +0.83 | +0.75 |
+    | Generation-8 posterior, F4's Δ, p05 / median / p95 | +0.86 / +1.02 / +1.14 | +0.91 / +1.09 / +1.27 | +1.02 / +1.19 / +1.31 |
+    | Posterior weight inside -1.1 to +0.9 dB, F4's Δ | 14 % | 2 % | 0 % |
+    | Posterior weight inside, the engine's rest gap | 35 % | 56 % | 89 % |
+
+    - **The registered expectation (-1.1 to +0.9 dB) fails for F4's Δ,** by 0.1 to 0.4 dB at the
+      top of its range. Its second step was wrong: C4 at v_ff gains 0.14 dB from the narrower
+      gap, not the full 1.05 dB, because its 2.2 mm swing folds through the band. The top notes
+      gain 0.9 to 1.2 dB, inside the derived 0 to +1.9 dB.
+    - It does not close C7, as the amendment said: F4's Δ at MIDI 96 goes from -17.1 to -16.0 dB
+      on the shipped instrument.
+  - **Re-score against the shipped build's:**
+    - **Criterion 1: 8 of 13, unchanged.** From MIDI 58 to 82 the model decays 0.01 to 0.04 dB/s
+      faster, toward the recordings. The bass rows are identical (its sections are unchanged).
+    - **Criterion 2:** C2 4.29, FAIL, unchanged. C4 7.30, PASS (shipped 7.42).
+    - **Criteria 3 and 6 (report):** C2 +9.79 and C3 +12.65, unchanged. C4 +5.64 (shipped +5.12).
+    - **Criterion 7 (report):** unchanged.
+    - **10a: verdicts unchanged.** The middle rows read 0.4 to 1.1 dB lower (B3 -82.4 against
+      -81.3); the treble rows are within 0.1 dB. **10b passes** (-77.4; shipped -76.8).
+    - **Step-5 report checks:** checks 2 and 6 are identical. Check 5's spans move by at most
+      0.3 dB, and not at all in the bass.
+  - **Mode-2 ratios.** The model's mode-2 line sits at the same frequency in both builds, within
+    the 0.1 Hz the tool prints. The consistency check holds.
+  - **Carrier and cluster at the two gap sets** (model side, the twelve notes, v_ff, constant Q).
+    - The cluster moves by at most 0.3 dB at every note.
+    - The carrier moves by -3.0 to +3.8 dB from B3 to C5 (B3 +3.8, F4 -3.0) and by at most
+      0.1 dB above. So cluster minus carrier changes by up to 3.7 dB in the middle.
+    - The narrower gap moves where the carrier cancels, as the physics review said, and the
+      cluster does not feel it.
 
 ## 5r. Velocity map (§6 step 3; 2026-11-23)
 
