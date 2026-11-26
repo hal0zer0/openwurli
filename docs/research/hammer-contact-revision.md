@@ -4877,3 +4877,81 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
            open quantity.
        - So the evidence that would decide it is on the strike-strength axis: the technician's
          light and firm DI takes, and the reference set's within-note trend by mapped zone.
+   - **Study C1, the bass swing sensitivity (hammer-contact-correction-plan.md, C1; registered
+     2026-11-26, before any draw or score; report-only).** It is the sizing run study B's first
+     candidate registered and never ran, widened from the bass hammer mass to everything the
+     posterior varies.
+     - **Question.** How do the registered bass checks move with the mode-1 swing the stage-6
+       posterior admits? Is criterion 2's failure at C2 a property of the instrument that was
+       picked, or of every instrument the posterior admits?
+     - **Instruments** (`tools/bass_swing_sensitivity.py draw`, seed 20261126).
+       - Forty from stage-6 generation 8: five per shield row (11-13, 12-14, 13-16, 14-18 mm) at
+         each verdict corner, taken in the order of a weighted draw without replacement from that
+         row's posterior at that corner. The weights are step 3's own pool weights (prior over
+         proposal density, times the row's likelihood, shared among the grade splits), on step 3's
+         own inputs: the survey, the two corner calibrations and the level tables.
+       - Each is built by step 3's steps 4 to 6 (`hammer_step3.build`, the row's lower edge as
+         step 5's tip limit). A pair those steps reject is recorded with its reason and the next
+         in the order is taken, up to 25 per cell. Rejections are counted per cell: step 5 rejects
+         on the bass tip, so they are part of the answer.
+       - Step 7's re-check is recorded beside each instrument and filters nothing. **The governing
+         set is the instruments that pass step 7 at both corners,** since only those could be
+         picked; every built instrument is reported.
+       - Candidates 1, 2 and 3 are read from their step-3 files, not rebuilt.
+       - The posterior is the one that stands, weighted under the mode-2 rule the correction plan
+         is correcting. C1 is repeated on stage 8's posterior when it exists.
+     - **Path: each instrument as an engine bench** (the correction plan's fallback, taken
+       directly). The air-drag table depends on the bass blank, so a build per instrument is needed
+       either way, and the reed tap has no prescribed-state input. On an engine bench the contact
+       is played and every registered tool runs unchanged.
+       - Per instrument: its step-3 entry exported as the shipped instrument was
+         (`tools/export_hammer_instrument.py`), its hammer tables and its air-drag table generated
+         from that file (`tools/gen_hammer_tables.py`; `tools/air_drag_egorov.py --emit-rust
+         --instrument`, a new option whose default output is unchanged), and the level anchor
+         re-held (C4 at MIDI 100 to -55.644 dBFS).
+       - Everything else is the shipped engine at commit 2301f38: the shipped pickup tables with
+         the end correction, the plane at -12 mm, the sourced drag law, constant Q.
+     - **Scored per instrument, each by its registered tool:**
+       - criterion 2 at C2, criterion 6 at C2 and C3, and criterion 3 at C2 and C4
+         (`tools/ff_criteria_check.py`);
+       - criterion 1 at D2 and criterion 7's ratios at D2 (`tools/decay_check.py`, about MIDI 80);
+       - the bass velocity span (`tools/step5_report_checks.py`, check 5);
+       - the fold-onset readings of study A2b at A1, C2, C3 and C4 (`tools/fold_onset.py`);
+       - the engine's own mode-1 swing at the pickup at MIDI 127 and MIDI 80, at A1, C2, D2, C3
+         and C4 (the bench's reed tap), beside the particle's stored swing.
+     - **Criterion 2's two bands** (the correction plan's "at the bar", fixed here).
+       - Numerical: 0.01 dB, the measure's repeatability (study G2's h 0.1 against h 0.05).
+       - Inputs: each instrument is also built with the 3.0 dB/s bass decay floor at 0.75 and 1.25
+         times, the anchor unchanged, and criterion 2 is read on all three. An instrument
+         **passes** if it passes on all three, **fails** if it fails on all three, and is
+         **inside the inputs** otherwise.
+     - **Known answers, passed before this registration was committed.**
+       1. Candidate 3's stored step-3 entry exports to `tools/data/hammer_instrument.json` byte for
+          byte, and that file regenerates the shipped `hammer_tables.rs` and `air_drag_tables.rs`
+          byte for byte, with the new option and without it.
+       2. The shipped instrument through the whole run script re-holds the anchor at the shipped
+          -31.47 dB, and its criteria, decay and step-5 report files are byte-identical to the
+          shipped build's latest re-score. Its fold-onset rows equal study A2b's.
+       3. On the shipped instrument the three floors read: 0.75 times, fall 3.47 dB against a bar of
+          3.80 (fail); 1.0, 4.29 against 4.41 (fail); 1.25 times, 5.27 against 5.02 (pass). So the
+          shipped instrument is itself **inside the inputs**, as the correction plan's 10-27 %
+          figure said it would be. This is known before the run; it is not a result of it.
+     - **Registered expectation** (the physics review's reading of criterion 2 as a regime marker
+       that "any change that moves C2's swing window 2-3 dB down passes"; it can fail):
+       - at the registered floor, criterion 2's margin (fall minus bar) falls as C2's swing at MIDI
+         127 rises, with a rank correlation of -0.8 or stronger over the built instruments;
+       - it crosses zero between 6.0 and 6.8 mm, which is 2-3 dB under the shipped 8.52 mm.
+     - **Reported.** Each statistic against the instrument's C2 swing; the swing at which each
+       crosses its line; the count on each side per row and corner; rejections per cell; the three
+       candidates' rows. Forty instruments resolve a share to about ±15 points, and a count of
+       zero in forty bounds a share under about 7 % (95 %).
+     - **Read (no input is chosen to pass; the branch rule of the methods ruling, on the governing
+       set):**
+       - some instrument passes: the C2 falsification belongs to the pick, not to the model's
+         physics. Criterion 2 then blocks under step 3's rule 7, the studies aimed at it close,
+         and the result enters the next step-3 table;
+       - every instrument fails: a falsification of the model, recorded. The open studies keep
+         their priority, and criterion 2 never ranks candidates;
+       - neither (none passes, and some are inside the inputs): the verdict rests on the bass
+         decay floor and the drag band, both unsourced. That is recorded as the result, and the
+         evidence that would settle it is a source for either magnitude, not another run.

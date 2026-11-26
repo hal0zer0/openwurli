@@ -550,6 +550,13 @@ review).**
   built as an engine bench instead, as the blind gate's candidate 1 was.
 - **Reported:** each statistic against the instrument's mode-1 swing at the pickup, the swing at
   which each crosses its line, the posterior share on each side, and the three candidates' rows.
+- **Registered 2026-11-26 in the plan's §6 step 6 (study C1), with three things fixed there:**
+  - each instrument is built as an engine bench directly (the fallback above), since the drag
+    table needs a build per instrument anyway and the reed tap takes no prescribed state. The
+    known answer passed exactly: the shipped instrument's score files are byte-identical;
+  - the governing set is the instruments that pass step 7 at both corners;
+  - criterion 2 reads three ways per instrument (pass, fail, inside the inputs), and the branch
+    rule gains the matching third outcome.
 - **Read (no input is chosen to pass). The branch rule of ruling 4, registered before C1 is
   read:**
   - If some admitted instruments pass criterion 2, the C2 falsification belongs to the pick, not

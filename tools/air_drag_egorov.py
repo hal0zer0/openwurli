@@ -182,10 +182,11 @@ def flanked_fraction(g, swing_mm, t_p, t_r, overlap_mm):
     return float((w * (along[:, None] & in_band)).sum() / den) if den > 0 else 0.0
 
 
-def emit_rust(path_out, constant_cd=None, sidewall=None):
+def emit_rust(path_out, constant_cd=None, sidewall=None, instrument=DEFAULT_INSTRUMENT):
     """The engine's table: per key, the Morrison coefficient per unit C_d and C_eff on a uniform swing grid.
-    sidewall = (F, overlap_mm): an attribution build of study S, C_eff x [1 + f(A) (F - 1)]."""
-    d = json.load(open(DEFAULT_INSTRUMENT))
+    sidewall = (F, overlap_mm): an attribution build of study S, C_eff x [1 + f(A) (F - 1)].
+    instrument: another instrument's reeds and ff swings (a sensitivity build; the shipped table is the default's)."""
+    d = json.load(open(instrument))
     keys = list(range(FIRST_MIDI, FIRST_MIDI + N_KEYS))
     assert all(str(m) in d["notes"] for m in keys), "the instrument must cover every key"
     rows, checks, worst = [], [], 0.0
@@ -278,11 +279,13 @@ def main():
     ap.add_argument("--constant-cd", type=float, default=None)
     ap.add_argument("--sidewall", type=float, nargs=2, metavar=("F", "OVERLAP_MM"), default=None,
                     help="study S attribution: drag factor F where the fingers flank the reed, over this overlap")
+    ap.add_argument("--instrument", default=DEFAULT_INSTRUMENT,
+                    help="--emit-rust: the instrument whose reeds and ff swings the table is built on")
     a = ap.parse_args()
     if a.known_answer:
         return known_answer()
     if a.emit_rust:
-        return emit_rust(a.emit_rust, a.constant_cd, a.sidewall)
+        return emit_rust(a.emit_rust, a.constant_cd, a.sidewall, a.instrument)
     if not a.out:
         ap.error("give OUT.json, --known-answer or --emit-rust")
     return study(a.out)
