@@ -5674,3 +5674,45 @@ Scored against the reference set's top layer (v126), at the shipped grades (46|4
        that law's open inputs (the side gaps, the far closure). The recorded rates come from
        one instrument's recordings. A transduction cause that is not a rest position (a tilted
        or off-centre reed, a bent finger end changing the local geometry) is not scanned.
+   - **Study C3d, criterion 1's reference files at the misses (hammer-contact-correction-plan.md,
+     C3; registered 2026-11-26, before any read; report-only).** After C3c the physics review
+     points at the reference before any loss study. MIDI 58, 70 and 82 are A#3, A#4 and A#5:
+     every A# that criterion 1 scores from MIDI 54 up misses, and no F# does. A reed bar's modes
+     have no octave logic and the reeds sit at different places on the bar, so an octave
+     pattern points at the files: a shared take, a key hold, or processing.
+     - **This is a post hoc observation, and it is weak by itself.** All three A#s falling among
+       four misses of nine notes has a chance of 6 in 126 (about 5 %), or about 14 % for any of
+       the three pitch classes. Seen before this registration: criterion 1's rates and
+       verdicts, nothing else of the files.
+     - **Read** (`tools/criterion1_reference_check.py`), at the nine notes from MIDI 54 to 86,
+       on the recording and on the shipped model's criterion-1 render alike:
+       - criterion 1's six window levels of the fundamental, by its own code, and each one's
+         residual from its straight-line fit;
+       - the early rate (the fit over the first three windows, from 0.1 to 0.6 s) and the late
+         rate (the last three, from 0.8 to 1.6 s);
+       - the file's length after the onset.
+     - **A late knee, defined now.** The late rate is faster than the early rate by more than
+       criterion 1's own tolerance: 30 % of the early rate's size or 1.5 dB/s, whichever is
+       larger. A damper landing or an early release inside the scored span shows as one. So
+       does a file that ends before the last window does (1.6 s).
+     - **Known answers first.**
+       1. The tool's six-window fit equals criterion 1's stored recorded rate at each of the
+          nine notes (the same code path), within 1e-6 dB/s.
+       2. A tone falling at one rate throughout shows no knee; the same tone falling five times
+          faster from 0.9 s shows one.
+       3. The model's renders, where the key is held throughout, show no knee from MIDI 66 up
+          (below that the model's reed folds, which bends the fundamental's fall by itself).
+     - **Read, at each of MIDI 70 and 82:**
+       - a knee or a short file there, and none at the passing notes 66, 74, 78 and 86: the
+         recorded rate at that note is not a free decay over the scored span, and criterion 1's
+         miss there belongs to the reference. A re-read on the span before the knee would be
+         registered separately; none is made here.
+       - no knee and a file as long as the others: the files do not explain the miss by a
+         release or a damper. The octave pattern stays a post hoc observation and the loss
+         question stands.
+       - a knee at passing notes too: the statistic does not single out the misses; reported.
+     - MIDI 58 and 62 are read the same way and reported, without a registered consequence:
+       the model's reed folds there.
+     - **The physics review's guess, recorded with the check:** about 35 % that this explains
+       70 and 82.
+     - Nothing is tuned from any of this, and no criterion is changed by it.
