@@ -719,6 +719,48 @@ review).**
          else.
       3. *If neither can be registered,* the record says plainly that the rule cannot fail on
          this set, and no pass is reported.
+      - **The physics review's answer (2026-11-26; derived and evaluated on this plan's reed
+        model, no recording read).**
+        - *The discriminator is not the envelope.* At a folded note the fundamental swells as
+          the swing falls, so a file cut into the note can also show it rising. What no edit
+          can fake is that during the contact the reed is forced, not free.
+          - Through the push the reed's displacement keeps one sign. Its first zero crossing
+            comes half a period plus half the contact time after the contact starts, and later
+            still for a long contact (in periods: 0.58 at C2, 0.70 at C4, 1.13 at C6, 1.62 at
+            C7).
+          - A free decay cut and faded in by any gain that is never negative keeps the running
+            note's crossings. It crosses within half a period of sample 0, and its first
+            cycles are that gain times the later waveform.
+          - **So the test is a gain test:** does the opening stretch fit a non-negative gain
+            times the later free waveform carried back to sample 0, with the pitch and the
+            waveform's shape taken from the file itself? A start from rest fails to fit over
+            about the contact. A cut fits. Because the later waveform has passed through the
+            same fold and chain, the test survives both.
+          - The push's sign at the output is fixed within a note and not across notes. The
+            fundamental's phase at sample 0 carries the same information, but a fold can flip
+            its sign, so the gain test is preferred.
+        - *The bound it gives.* A file that shows a forced stretch was cut before the reed left
+          the hammer. So the lead is under the contact time at that note and strength: the
+          admitted instruments' range of it plus a margin, since the real contact time is as
+          unknown as the felt. At 150 dB/s over 2.3 ms that is 0.35 dB at most. Anything
+          tighter is an assumption: a vendor could cut into the push and fade in, and the
+          check cannot see what was removed.
+        - *This plan's threshold figure is too small for a real unit.* The 0.07 and 0.14 ms
+          were timed from the render's first non-zero 24-bit sample. They rest on the engine's
+          felt law, whose rate term puts force on early, and on the fold lowering the file's
+          peak. With a lossless onset the reed reaches the same level in 0.04 ms at C7, 0.11
+          to 0.12 at C6, 0.28 to 0.41 at C4 and 0.52 to 0.89 at C2, for contacts of 2.3 to
+          7 ms. A real unit can start later than this plan's figure, by up to about 1 ms in
+          the bass on a long contact. Nothing held pins the felt near zero compression. The
+          fallback above, if used, takes the larger figures.
+        - *Where the check is weakest:* a contact much shorter than the period, which is the
+          bass at a hard strike. The forced stretch there is a lag of half a contact time on
+          the first lobe, about 0.6 ms or 15 degrees at C2, and the later waveform must be
+          carried back to better than that through noise and a changing fold. The soft treble
+          is the easy case.
+        - *Its known answers must include:* renders cut and faded (linear and raised-cosine,
+          0.5 to 10 ms), folded and unfolded notes, both ends of the strength range, a chain
+          high-pass, and a lossy codec's pre-echo if the files' history allows one.
     - **The 9.40 Hz modulation, in the seal's terms.** Its depth and phase on a file are
       measurements of the recording chain and not of the sealed statistic, so reading them is
       outside the seal.
