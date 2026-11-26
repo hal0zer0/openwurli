@@ -471,6 +471,7 @@ review).**
     - **The reading is sum-first:** the cluster's summed power is fitted, then extrapolated to
       the onset, and printed with its bound. Each line's own intercept is printed beside it,
       as a diagnostic and for properties 3 and 7.
+    - It is given re H1, and H1 is taken at the strike by the same extrapolation.
     - *Why sum-first (the physics review's mechanism, model-only).* To first order in mode 2
       the output's mode-2 part is the pickup's slope along the mode-1 path times mode 2. Summed
       over every k its power is mode 2's amplitude squared times the cycle mean of that slope
@@ -514,13 +515,29 @@ review).**
       - A note where the reading refuses is not scored under this candidate. A refusal is
         never a pass.
   - **4. One member set on both sides.** The model and the recording are compared over the
-    members that pass on both. A member refused on either side leaves both sums.
+    same members.
+    - *A member refused for a reason that does not depend on its own level* leaves both sums,
+      whichever side refused it. Those reasons are the fit's conditioning, the line's
+      frequency identity, a beat or an unmodelled line, and the validated domain.
+    - *A member that is only weak on the recording is not refused:* not detected, under the
+      12 dB prominence, or under a signal-to-noise bar.
+      - The sum-first fit includes it. The recording's sum is then read as a bracket. At the
+        low end, the noise-subtracted figure with each weak member at zero power. At the
+        high end, each weak member at the upper bound its floor allows.
+      - The note's verdict counts only if it is the same at both ends of the bracket.
+        Otherwise the note is unresolved: its verdict does not count, and the grade's minimum
+        of four scored notes is read without it.
+      - **Amended by the methods reviewer (2026-11-26).** This amendment first dropped a weak
+        member from both sides and let a bounded sum decide nothing. That would choose the
+        compared set by the recording's own levels and keep the members where the unit is
+        strongest, which is lenient, and worst where the survey found two components of
+        seven.
     - Property 5 is read on the set actually compared, and the note is scored only if it
-      meets property 5 there.
-    - A sum with a refused member is never reported as the cluster. Where the Sensor prints a
-      one-sided bound for a refused member, the bounded sum is reported beside the common-set
-      figure and decides nothing.
-  - **5. The budget's first row is reworded** (below), and a row is added for the onset.
+      meets property 5 there. The carrier-only exclusion in the middle grade stands.
+    - A sum with a refused member is never reported as the cluster.
+    - The truth reader of property 8 was confirmed as written.
+  - **5. The budget's rows on decay are reworded** (below: the unit's mode 2, the three-times
+    corner, and the recording's H1), and a row is added for the onset.
   - **Carried from the physics review, for the recording side.**
     - The form (mode 2's amplitude times a factor set by the swing) holds on a real reed to
       first order. Three things break it: another mode inside a band, the contact, and
@@ -572,9 +589,9 @@ review).**
   | Item | Direction | Handling |
   |---|---|---|
   | The unit's mode 2 decaying faster than the model's | none at a constant rate, which cancels in an at-strike reading; unknown for a rate that changes | the changing part is carried by the reading's printed bound, as far as its coverage fixtures reach (property 8) |
-  | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized |
+  | Unit decay beyond the tested three-times corner, middle grade | strict | carried, unsized. Conservative under an at-strike reading: a constant-rate excess cancels beyond the corner too, and a span that reaches the floor refuses |
   | The reference take softer than v_ff | strict | modelled by v_ref (ruling 2) |
-  | The recording's H1 falling more than the model's | lenient | sized on the selected window |
+  | The recording's H1 falling more than the model's | none at a constant rate, since H1 is taken at the strike too; unknown for a rate that changes | the changing part is carried by H1's printed bound |
   | The onset taken for the reed's separation | unknown | 0.75 dB at most (150 dB/s over 5 ms), less in the treble; carried |
   | The tap's tilt between f1 and f2 | none at a line or amplifier tap; strict in the treble at a speaker tap | sized by A4 for the modelled chain: 0.5 to 5.5 dB at MIDI 74 to 88, a floor |
   | A hot unit's mode-2 ratio | unknown | carried |
