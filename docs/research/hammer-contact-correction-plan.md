@@ -31,7 +31,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The Sensor's maintainers, for the at-strike cluster level (asked). The fallback statistic needs the maintainer's say first. A5 also waits on the side-gap decision. |
-| A4, the reference-velocity nuisance | The source holder's list of top-zone takes (asked). |
+| A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt, model only and report-only, is not registered or run. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
 | C1 repeated on the new posterior | A7. |
@@ -436,6 +436,21 @@ review).**
   a hammer or key speed.
   The first precondition (which file is the key map's top-zone take at each scored note) is a
   listing, asked of the source holder.
+  - **The listing (the source holder, 2026-11-26; parsed from the set's own key map and checked
+    against its zone table on all 465 zones).** At eighteen of the nineteen scored notes the
+    file the survey picks, velocity code 7e, is the key map's top-zone take. At MIDI 60 it is
+    not: the top zone (122 to 127) plays the file coded 69, and the 7e file plays at 94 to 121.
+    - **So at MIDI 60 a re-survey scores the top-zone take,** as ruling 2 requires. The 7e file
+      is reported beside it, since the survey on record scored that one. This is fixed here,
+      before either file is read under a corrected statistic.
+    - `tools/mode2_survey.py` picks by the filename code. It takes the zone table as an input
+      before the re-survey, with its default output unchanged.
+    - The top zones are not all the same width: 123 to 127 at fifteen notes, and from 118,
+      122, 116 and 119 at MIDI 47, 60, 76 and 83.
+    - MIDI 47 to 59 are 22.05 kHz files; MIDI 60 and up are 44.1 kHz.
+    - The key map's root keys equal the true MIDI numbers, so the survey's octave conversion
+      stands.
+    - Ruling 2's first precondition is met. Its other two were answered above.
 - **The tap** (report-only). For each scored note, the model's small-signal tilt between f2 and f1
   from the preamp tap to the full chain with the speaker. The vendor's wording ("sampled thru its
   vintage printed circuit") points at a line tap, so the preamp tap stays the scored one. A note
@@ -1061,8 +1076,8 @@ point and the mode shape set the swing and the contact.
 Costs are estimates from the plan's own run times.
 
 1. **Done (2026-11-25 and 26):** the -120 solve's report, D1 at both planes, A2, C1 and the C3
-   studies, A3's model-side properties and A6's known answers. Asked and outstanding: ruling
-   2's first precondition (the source holder) and the at-strike cluster level (the Sensor's
+   studies, A3's model-side properties and A6's known answers. Ruling 2's first precondition
+   is answered (A4). Asked and outstanding: the at-strike cluster level (the Sensor's
    maintainers).
 2. **Next, in this order as each is unblocked:** once the at-strike level exists, A3 (hours, the
    survey re-run included), A5 on the law D1 leaves (hours) and A6 (under an hour). A8's
