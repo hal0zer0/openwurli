@@ -403,8 +403,8 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
         the period of small swings on the pin. It separates the hammer's mass from the felt's
         stiffness, which the present terms cannot.
      3. **The contact time in the instrument.** The same foil on the C4 and C7 hammers, with the
-        instrument unplugged (the reed bar carries a polarising voltage), recorded beside the
-        direct signal on the light and firm takes. With 2 it gives z* for a given p. With 1's p
+        instrument unplugged (the pickup carries the polarising voltage; the reeds are
+        grounded), recorded beside the direct signal on the light and firm takes. With 2 it gives z* for a given p. With 1's p
         it gives each take's hammer speed, which check T2b's pair rule lacks.
      4. *The at-strike mode-2 read on direct takes with silence before each strike.* One-sided,
         through the fold and the chain, on one unit. It needs several firm takes per note, and
@@ -424,7 +424,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        statistic, with medians of 2.2, 0.71 and 0.22 mm for bass, middle and treble. The shipped
        bass sits on its median. **With the term dropped, the middle and treble slide toward those
        medians unless the level term holds them, and that lean comes from the sort and not from
-       any evidence:** 0.22 mm is stiffer than a piano's felt.
+       any evidence.**
+       - *Corrected by the physics review the same day:* it had added that 0.22 mm is stiffer
+         than a piano's felt. That is a bad argument and is withdrawn. The same felt compresses
+         less under a given force when it is thinner or loaded over a wider patch, and the
+         200A's crown felt of about 3 mm under a flat reed is both, so a piano's figure is no
+         lower bound. The case against the sort is only that it is unsourced.
      - *The hammer mass* is sorted the same way (medians 3.6, 2.2 and 1.4 g). Its order rests on
        piano practice alone; measurement 2 tests it.
      - *p* was never identified. Its 2.85 is the prior's median by choice.
@@ -464,8 +469,10 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          on one common range, found from the prior's construction and from no posterior, and
          nothing has been seen under the new target.
        - What the registration sourced is the order of the grades (US 2,942,512). The centre
-         was never sourced. Shipping a treble felt stiffer than a piano's because of a sort is
-         worse than replacing an unsourced centre with a stated one.
+         was never sourced. Shipping a felt whose centre comes from a sort is worse than
+         replacing an unsourced centre with a stated one. (The reviewer's wording leaned on the
+         piano comparison the physics review has since withdrawn; the ruling does not rest on
+         it.)
        - The physics review sets a range per grade, sourced where it can be and labelled a
          judgement where not, with the order kept as a constraint. The same for the hammer
          mass. The range of p covers used and unused hammers, 1.5 to 3.5, unless the tips'
@@ -480,6 +487,41 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - Where the new target still leaves a grade near its prior, the record says "not
          identified", the felt ships at a stated centre with its band, and the drop test is
          what would identify it. Whether to wait for that test is the maintainer's call.
+   - **The physics review's priors for the new target (2026-11-26; set from sources and physics,
+     with no posterior read). Its ranges are labelled guesses where they are guesses.**
+     - *z\*, re-parametrised:* each grade's z* is a shared strain times that grade's felt
+       thickness times a per-grade material factor.
+       - The strain of the felt at 10 N is shared by the grades and log-uniform from 0.03 to
+         0.5 (a guess: the upper edge is half the thickness, the lower is felt as dense as a
+         piano's).
+       - The crown thickness is what the sources order (US 2,942,512 thickens the felt toward
+         the bass; a practitioner calls the treble harder "since their felt is thinner"):
+         treble 2 to 3.5 mm (the one profile read gives 3.0 to 3.3, its grade unattributed),
+         middle 2.5 to 5, bass 3 to 8 (guesses).
+       - The material factor is within a factor of 1.15 per grade (a guess; it covers the
+         narrower treble reed).
+       - Medians, with the 10th to 90th percentile: bass 0.66 mm (0.21 to 2.1), middle 0.43
+         (0.14 to 1.3), treble 0.31 (0.10 to 0.96). The order of z* itself breaks in 12 % of
+         draws, which is intended: thickness is what is ordered. With thickness a coordinate,
+         the felt-compression cap applies per grade and a caliper reading plugs straight in.
+       - Plain per-grade boxes still lean (medians 1.62, 0.47 and 0.14 mm), because the felt's
+         material uncertainty is common to the grades. They are a fallback and not faithful.
+     - *The hammer mass:* no 200A mass is held and no document orders it. A shared mass,
+       log-uniform from 1 to 5 g, times a per-grade factor within 1.25, with no order. An order
+       on identical ranges is the sort over again.
+     - *p:* 1.5 to 3.5, drawn per grade, independently, with no order (the published static set
+       shows "no definite trend"). Original tips would narrow it to 2.2 to 3.5, re-tipped to 1.5
+       to 2.8.
+     - *Standing as registered:* the felt loss (0.01 to 0.3 ms), k (0 to 2.5; its edge is the
+       comb's ceiling at A1), v_max, and the bass blank.
+     - *One input to name in the record:* reeds 21 and up are conditioned on recorded mode-2
+       frequencies. That is not the dropped level term, and an unknown lead moves no frequency.
+     - **What it means for the plan.** The new prior's support is not inside the old one: p
+       below 2.2, masses out of order, z* out of order or under 0.1 mm. So the stored draws
+       cannot be re-weighted to it, and the new target needs a new sampling stage, with a new
+       coordinate layout and the compression cap tied to each grade's thickness. That is hours
+       of computing and waits for the maintainer's go. With no measurement of the felt it would
+       mostly return these priors, labelled "not identified".
    - **Ready for A6, 2026-11-26; nothing weighed under any new target.** The sampler can drop
      the mode-2 term (its default weighing is unchanged, byte for byte), and the level-based
      F4's tables are built on the current law with the technician's gaps at both planes
