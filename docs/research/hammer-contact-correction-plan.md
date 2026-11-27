@@ -55,8 +55,8 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 6. the layered set is read as a report: no onset check is built, and the mode-2 rule does not
    bind on it. What then identifies the felt is asked of the reviewers.
 
-*For the maintainer, outside this repo:* the technician asks to forward (the two bass-gap
-questions, and three light strikes of C4 in the DI recording).
+*Held:* every ask of the technician, new and pending, until he has answered the request already
+with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
 
 The methods reviewer's ruling and the physics review, both of 2026-11-25, are folded in below,
 with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut finding
@@ -550,6 +550,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - *Timing, the maintainer's call:* a stage run after the calipers and the drop test turns
          the thickness and the strain into measurements. A run before them mostly returns these
          priors.
+   - **Held, by the maintainer (2026-11-26): nothing more is asked of the technician until he
+     has answered the request already with him.** The measurements below and the asks still
+     pending elsewhere in this plan (the bass side gaps, which reeds the 0.008 in figure
+     covered, three light strikes of C4, silence before each strike) are kept as one list and
+     are not sent. Waiting for a measurement is therefore an open-ended wait, and the work
+     that follows is planned without new data from him.
    - **The measurements, as the physics review would ask them of a technician (2026-11-26). All
      optional, in order of worth. If only one is done: B and C on one middle hammer (key 30),
      since nothing else constrains that grade.**
