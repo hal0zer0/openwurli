@@ -4186,6 +4186,89 @@ reviewers have read the design; their additions are in it.**
 - **Cost.** About 100 minutes for the draws, then one to two hours for the instruments and
   their engine scores, as user units that can be paused and resumed.
 
+**Stage 10: amended before any weighing (2026-11-27, while the first block is being struck). The
+physics review corrects its ceiling: the prior on v_max is log-uniform on 3.3 to 3.8 m/s.** No
+draw has been weighed and no strike output read.
+- **What the source says** (read by the source holder at the physics review's request). The
+  1 m/s key speed is one observation, the fastest key descent seen in the experiments, with no
+  dynamic and no hammer speed attached. The largest final hammer speed anywhere in the paper
+  is its typical forte, 5 m/s. That hammer speed and the forte key speed of 0.6 m/s are
+  different strokes; the only pairs from one stroke give a ratio of hammer speed to peak key
+  speed of 4.4 and 5.1, about the lever ratio.
+  - *The physics review's own error, as it states it:* its figure of 4.86 m/s combined a key
+    speed and a ratio from different strokes (a ratio of 8.3), and it took the result for a
+    fastest-key figure. With the same-stroke 5.1 the fastest key observed maps to 3.0 m/s on
+    a 200A, and the forte hammer to 2.9. A second source's rig blows labelled forte to
+    fortissimo scale to 0.9 to 1.7 m/s. **No held source puts a 200A hammer above about
+    3.0 m/s.**
+- **The corrected prior.**
+  - *Floor: 3.3 m/s, unchanged* (a judgement, from check A4 as before).
+  - *Ceiling: 3.8 m/s* (a judgement): two widths of A4's hard-strike scatter above the forte
+    convention, 2.9 times 1.15 squared. So v_max is the upper tail of hard strikes about a
+    forte that the sources put at or under 2.9 m/s, and not a limit of the action. A lighter
+    action could allow a faster key, but nothing sizes that, so the prior may sit low.
+  - *Its consequences, stated before any weighing:* the cut prior's median is 3.54 m/s (10th
+    percentile 3.35, 90th 3.75), and the guard admits about 3.44 to 3.64 m/s. The pin is 9 %
+    above stage 9's candidate, which is still outside by the floor, and 7 % below the old
+    prior's median.
+- **The draws.** The first block, being struck now under the present prior, is cut to 3.3 to
+  3.8 m/s at the weighing, an exact re-weighting that keeps 0.26 of it.
+  - *A top-up, if the stopping rule asks for one, is drawn from the cut prior directly* (the
+    physics review; this replaces the registered top-up under the present prior). Those
+    draws and the first block's kept draws sample the same prior, so they pool at equal base
+    weight. The blocks stay 12,000 draws with the registered seeds (10002 and 10003; strike
+    seeds 10201 to 10203 and 10301 to 10303), to 36,000 at most.
+  - *Known answers for the draw tool's new option, run before this amendment was committed:*
+    without the option, seed 9001 still reproduces stage 9's draw files byte for byte; with
+    it, every v_max lies in 3.3 to 3.8 m/s (median 3.54), and every other coordinate is the
+    one the uncut draw gives under the same seed.
+  - The known answer for the new draws (stage 9's primary target, uncut, against stage 9's
+    pool) is unchanged and still comes first, on the first block alone.
+- **The physics review's first expectation, amended before any figure:** if a candidate
+  builds, its margin on criterion 2 at C2 at the -12 mm plane is at least +0.45 dB (its
+  central estimate about +0.6; first registered as at least +0.6 under the wider prior). Its
+  second is unchanged. This work's are unchanged.
+- **A note on the ff speed, for the maintainer; nothing is changed by it.** The earlier
+  record says two routes to the conventional ff speed of 2.9 m/s agree (the revision record,
+  §5l and §5r). That does not survive this read of the source: at forte the key route gives
+  1.7 m/s, or 2.2 m/s from the same-stroke pair, against 2.9 by the hammer route. So the ff
+  speed rests on the paper's typical forte hammer alone, at the top of the held range. It
+  stays the velocity map's convention.
+- Everything else in the registration stands: the targets, the read, step 3 with its pin and
+  its guard, what follows if no candidate stands, and the listening set.
+- **The methods reviewer's read of this amendment (2026-11-27, before any weighing): no
+  objection.** The corrected ceiling is the contingency the registration provided for, and it
+  rests on a documented error. Two widths of A4's scatter is this record's convention for
+  "nearly every case", so its construction does not need the range of what stage 9 built. The
+  pooling of a top-up is exact: a log-uniform prior cut to a range is log-uniform, so the
+  first block's kept draws and the direct draws sample the same prior. It checked the cut
+  prior's percentiles, the guard's window and the kept share (0.259).
+- **Two additions by the methods reviewer, registered now, before any weighing.**
+  1. *A window of consistent speeds for every instrument built, report-only.* The new ceiling
+     (3.8 m/s) lands at the top of the range stage 9 built at (3.78), and it was set with that
+     range in view. Its construction aside, the candidate's consistency at 11 mm may now rest
+     on that judgement.
+     - For each instrument, at its built voicing: the slowest hammer speed at which the
+       let-off's reach is met at the primary point (the crown's end reaching 3.2 mm on each
+       of the ten lowest reeds), and the fastest at which every note's tip stays inside
+       11 mm and the compression cap holds. The window is reported beside the prior's 3.3 to
+       3.8 m/s and the earlier ceiling of 5.0 (`tools/speed_window.py`).
+     - The same for stage 9's candidate, the second reference in the listening set. It lies
+       outside the new prior by the floor, and its label says so.
+     - *The labels.* If an instrument's window ends under 4.37 m/s (one further width of the
+       scatter above the ceiling; this work's reading of "close above 3.8"), its label says
+       that its consistency at 11 mm rests on the ceiling's judgement. If the window runs
+       past that, the judgement does not matter for that instrument.
+     - *Known answer for the tool:* at the instrument's own v_max it returns the tips and
+       crown reaches that the build stored, within 1 % (the build strikes a note's voicing
+       offsets in one batch, whose integration step is set by its stiffest member).
+  2. *An entry in the dependency table (§9, method change 3).* The floor and the ceiling of
+     the prior on v_max (2.9 times 1.15, and times 1.15 squared) and the speed at which
+     criterion 2 is read all pass through the ff speed of 2.9 m/s, which now rests on the
+     hammer route alone. **So the velocity map's top is not only a product convention: moving
+     it moves the identification's binding checks with it. If the maintainer ever changes
+     it, the stage is run again with its checks, and never the map alone.**
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -4667,6 +4750,11 @@ point and the mode shape set the swing and the contact.
 3. **A dependency table.** Each likelihood term lists the model parts it reads through (decay law,
    pickup law, tap, window). A change to any of them puts re-identification on the checklist, not
    only a pass/fail re-score.
+   - *Entry, 2026-11-27 (the methods ruling under stage 10's amendment):* the conventional ff
+     speed of 2.9 m/s, the velocity map's top. The prior on the fastest-key speed (its floor at
+     2.9 times 1.15 and its ceiling at 2.9 times 1.15 squared), the let-off and shield terms
+     applied at that speed, and the speed at which criterion 2 and the C4 swing ceiling are read
+     all pass through it. Changing the map's top re-runs the stage with its checks.
 4. **Falsifiers before ears.** Every registered falsifier is scored on a candidate before anyone
    listens to it.
 5. **What an ear gate may decide.** It chooses among candidates the evidence cannot separate. It
