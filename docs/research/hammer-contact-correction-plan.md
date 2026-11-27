@@ -54,6 +54,10 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 5. the layered set's velocity layers are not read for decay shape;
 6. the layered set is read as a report: no onset check is built, and the mode-2 rule does not
    bind on it. What then identifies the felt is asked of the reviewers.
+7. the new sampling stage (stage 8, the physics review's prior) runs: registered and reviewed
+   before any draw;
+8. an ear response counts only when the maintainer says he is certain one is better or worse;
+   nothing is picked by ear.
 
 *Held:* every ask of the technician, new and pending, until he has answered the request already
 with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
@@ -819,6 +823,74 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          instrument the report reads, the candidate and its corners, the last ff contact must
          end before the skip at each scored note. Where it does not, that note's reading is
          refused. A printed rescue lead says "at least 5 ms" and no more than that.
+
+7. **The new sampling stage runs (decided later the same day).** The maintainer gave the go for
+   stage 8 under the physics review's prior. It is registered, sent to the methods reviewer and
+   its tooling built before anything is drawn (A7).
+8. **The ear gate: a response counts only when the maintainer says he is certain.** His words:
+   "I'll listen if it helps but we should only consider my ear responses as important if I say
+   I'm certain one is better or worse."
+   - Read here as the answer to the methods reviewer's flag (the veto in place of the pick).
+     Nothing is picked by ear. Listening is optional. A stated-certain "worse" on the one
+     registered candidate, or on either of its corners, is the reject the ruling describes: a
+     finding, which sends the range and the priors back for re-examination and never leads to
+     another candidate chosen by ear. Any other response is kept as a note and decides nothing.
+   - An accept is not needed for the candidate to stand. The methods ruling's condition 3 (an
+     accept counts only if it holds at both corners) applies to a stated-certain "better".
+   - The maintainer has this reading and can correct it.
+
+**The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
+before stage 8 is registered; `tools/contact_bound_window.py`,
+`local-docs/pickup-rev/stage8/contact_bound_window.json`).**
+- **Why it was computed.** The physics review gave the bound's two edges separately on the
+  shipped instrument and said both are taken or neither. Before registering both, the room they
+  leave together was computed, on the shipped instrument alone. No recording and no posterior
+  is read, and nothing is drawn under the new prior.
+- **The statistic.** For each grade under each registered pair of grade boundaries, with the
+  felt exponent p and the grade's hammer mass set as stated and z* alone varied on a grid of
+  5 % steps: the floor's stiffest passing z* (contact of at least three quarters of a period
+  at the softest strike, 0.25 m/s, at every note of the grade), the ceiling's softest passing
+  z* (contact of at most one period at ff, 2.9 m/s, at every note), and the window between.
+  The grade's lowest note sets the floor and its top note the ceiling.
+- **Known answer, passed:** the tool reproduces the physics review's own floor at eight notes
+  (1.21, 0.94, 1.04, 0.81, 0.57, 0.35, 0.14 and 0.23 mm at MIDI 47, 50, 53, 56, 60, 65, 72 and
+  73, against its 1.19, 0.94, 1.03, 0.79, 0.56, 0.34, 0.13 and 0.23) and the shipped top note's
+  ff contact of 1.65 periods.
+- **Result: taken at every note of a grade, the two edges leave almost no felt.** z* window in
+  mm, floor / ceiling, at the shipped hammer mass (1.87 g middle, 1.19 g treble):
+
+  | p | Middle, 47-72 | Middle, 53-72 | Middle, 53-74 | Treble, 73-96 | Treble, 75-96 |
+  |---|---|---|---|---|---|
+  | 1.5 | 4.45 / 1.48, empty | 2.98 / 1.48, empty | 2.98 / 1.21, empty | 0.57 / 0.15, empty | 0.47 / 0.15, empty |
+  | 2.2 | 1.90 / 1.27, empty | 1.48 / 1.27, empty | 1.48 / 1.15, empty | 0.31 / 0.17, empty | 0.26 / 0.17, empty |
+  | 2.85 (shipped) | 1.21 / 1.21, one value | 1.04 to 1.21 | 1.04 / 1.04, one value | 0.23 / 0.19, empty | 0.18 to 0.19 |
+  | 3.5 | 0.90 to 1.15 | 0.85 to 1.15 | 0.85 to 1.04 | 0.18 to 0.21 | 0.14 to 0.21 |
+
+  - With the hammer mass halved or doubled the windows move and stay narrow. At p 1.5 every
+    cell is empty. At p 2.2 one cell of the five is open at each mass (2.10 to 2.21 mm halved,
+    0.40 to 0.52 mm doubled). At p 2.85 two are open halved and three doubled. At p 3.5 all are
+    open but one, and none is wider than a factor of 2.2.
+- **Why.** At one note the contact at the softest strike is longer than at ff by about
+  (2.9 / 0.25) to the power (p - 1) / (p + 1): 1.6, 2.5, 3.2 and 3.9 times at p 1.5, 2.2, 2.85
+  and 3.5. The statement's own band is 1.33 wide. So one note admits periods over a range of
+  2.2, 3.3, 4.3 and 5.2 times. One felt grade serves notes whose periods span 4.2 times (47 to
+  72), 3.0 (53 to 72), 3.4 (53 to 74), 3.8 (73 to 96) and 3.4 (75 to 96).
+- **What it means.** With three felt grades the bound holds at every note only near the top of
+  p's range. Where its sliver lies is set by the two ends of the velocity map, which are
+  conventions, by the number of grades and by the grade boundaries, and not by the felt.
+  - Registered as written, the stage's "with the bound" target would be that sliver: p at its
+    upper edge in the middle and treble, and through the shared strain and the shared mass a
+    narrow set for the bass as well.
+  - At the shipped masses and p 3.5 the middle's window starts at 0.85 to 0.90 mm and the
+    treble's ends at 0.21 mm, a ratio of 4.0 to 4.3. The new prior allows a ratio of z* between
+    those grades of at most 3.3 (thicknesses of 5 and 2 mm, material factors of 1.15 each way).
+    So at those masses the two grades cannot both meet it under the prior at all; heavier
+    hammers open some room.
+- **Put to the physics review:** whether the two-sided form at every note is the form it
+  intends, given this, or another form with a basis, or none. The stage is not registered until
+  it answers. This work's view, for the reviewers: a constraint whose support is located by
+  conventions and by the grade count should not select the felt; reported per note beside the
+  posterior, it is information.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
