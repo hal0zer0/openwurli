@@ -598,11 +598,73 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        from the restitution. A bent line tests the power law itself. At ten drops a height: p to
        about ±0.15 and z* to about 5 %. Drag and tube friction take a few percent of the speed
        at 46 cm, and the felt is this unit's as it is now.
-   - **Ready for A6, 2026-11-26; nothing weighed under any new target.** The sampler can drop
-     the mode-2 term (its default weighing is unchanged, byte for byte), and the level-based
-     F4's tables are built on the current law with the technician's gaps at both planes
-     (`local-docs/pickup-rev/a6/`; their held-out points agree with direct renders within
-     0.08 dB). The registration waits for the physics review's ranges.
+   - **A6 as it runs under decision 6, with the new target beside it (registered 2026-11-26,
+     before anything is weighed under either; `tools/a6_reweigh.py`).**
+     - **Seen before this registration:** the stored posterior and stage 6's own reports, which
+       are the first weighing's content. Nothing under the second or third weighing, and nothing
+       under the new prior.
+     - **Two targets, both registered here before either is read.**
+       - *The old prior with the mode-2 term dropped.* Stage 6's target without that term. It
+         is read now from the stored draws, as the measure of what the term and the sort were
+         doing. It ships nothing and selects nothing.
+       - *The new target:* the physics review's prior exactly as written above, the compression
+         cap at half each grade's thickness, and the remaining terms (the level-based F4 on the
+         current law, the let-off and shield terms, validity). Its support is not inside the
+         old one, so it is not read from the stored draws. It needs a new sampling stage, which
+         runs on the maintainer's go. The physics review's expectations for it are registered
+         as written above.
+     - **Three weighings per verdict corner,** each on the own-weight pool of generations 4 to
+       8 (every proposal under its own generation's weight, on one common scale):
+       1. as stored: the mode-2 term in, the level-based F4 on the stored tables;
+       2. the term dropped in every grade, the same F4;
+       3. the term dropped, the level-based F4 on the current law with the technician's gaps.
+       - The first difference is the mode-2 term's leverage, its bias included. The second is
+         F4's change of law.
+       - The corners are the -12 mm plane and the far plane. The first two weighings use the
+         stored corner files (the far one is the stored converged-plane corner); the third uses
+         the current tables at -12 and -120 mm.
+     - **The rows are pooled under a uniform prior on the four rows:** a proposal's likelihood
+       is its mean over the rows, so each row counts by its evidence. Each row's share of the
+       evidence is reported, and every row's own figures beside the pooled ones.
+     - **Reported,** per weighing and corner, for each row and for the pool, with generation 8
+       alone beside it: the effective sample size; the weighted 10th, 50th and 90th percentile
+       of z*, p and the hammer mass per grade, the felt loss, k, each grade's ff contact time
+       (the median over the run's notes in the grade, in periods) and the worst F4 note's level
+       against C4.
+     - **Expectations.**
+       - The physics review's, registered as a direction and labelled a guess: with the term
+         dropped, the pooled median z* of the middle grade and of the treble grade falls, toward
+         the sort's medians (0.71 and 0.22 mm), unless F4 holds them. Read between weighings 1
+         and 2.
+       - No expectation is registered for F4's change of law (2 against 3).
+       - A6's earlier expectations (the treble z* down 15 %, its contact time down 10 %) and its
+         withdrawal clause were written for a corrected statistic. They go untested, and the
+         movement here is not read against them.
+     - **The stopping rule.** The effective sample sizes are reported against stage 6's rule
+       (300 for every row at both corners). They do not decide whether a new stage runs: the
+       new target needs new draws whatever they read.
+     - **Step 3's rules for a posterior without the mode-2 term, registered now and applied when
+       step 3 next runs** (the two methods rulings above):
+       - the pool is the rows pooled, as here; the candidate is the plan's §5o centre rule on
+         that pool (the pair nearest the pool's weighted median in the pinned vector, a real
+         pair, the next nearest if it fails a check), voiced at the 11 mm edge;
+       - the two felt corners are the same rule with the pool's 10th and 90th percentile of ff
+         contact time, all three grades together, in place of the median; each corner's
+         distance is reported and the drift guard is applied with the corner as the centre;
+       - rule 7 blocks on criterion 2 at both planes and on check T2 when it can be scored;
+         check 10a is reported with rescue leads; check 10b's fails stand, its passes hold with
+         no lead only, and its sinking lead is reported;
+       - the ear gate hears the candidate and its corners and may accept or reject. An accept
+         must hold at both corners. A reject is a finding and never leads to a pick by ear.
+         The maintainer's confirmation that the veto replaces the pick is asked.
+     - **Known answer for the tool, passed before this registration:** on generation 8 alone
+       under the first weighing, the stage's own sampling target reproduces what the sampler
+       printed for that generation: an effective sample size of 517 and its nine z* percentiles
+       within 0.004 mm.
+     - **Ready:** the sampler can drop the mode-2 term (its default weighing is unchanged, byte
+       for byte), and the level-based F4's tables are built on the current law with the
+       technician's gaps at both planes (`local-docs/pickup-rev/a6/`; their held-out points
+       agree with direct renders within 0.08 dB).
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
