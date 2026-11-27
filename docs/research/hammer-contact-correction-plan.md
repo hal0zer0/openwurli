@@ -3469,6 +3469,159 @@ the maintainer's go, which is not yet given.**
   - *The let-off term raises the median k:* holds, by 0.06 inside the band and by 0.92
     without it.
 
+**Stage 9, step 3: result (2026-11-27; `local-docs/pickup-rev/stage9/step3/` and `engine/`). A
+candidate and five of the six corners stand, each passing every check that can be scored. The
+lower k corner cannot be built. The candidate strikes A1 at 0.51 of its length, which is where
+the branch's instrument strikes it, and its bass is the branch's bass again. Criterion 2 at C2
+is now the check that binds.**
+- **Both known answers pass.** The tool, on the pool's five nearest pairs: a pair re-solved at
+  its own p returns its own z* within 0.21 % (2 % allowed). The engine pipeline: the branch's
+  instrument through this run's script reproduces stage 8's stored criterion-2 windows exactly
+  at both planes (-0.11 / -0.02 dB at C2, +1.33 / +1.50 at C4).
+  - *Disclosed:* both were run after the builds. The order registered for stage 8's step 3,
+    which this step inherits, has them before.
+- **Rule 4's p** is the pool's weighted median, 2.48 / 2.51 / 2.50 (the prior's 2.5).
+- **The instruments** (bass / middle / treble where three figures are given; the two
+  contact-time corners keep stage 8's names, and the two strain corners are named by their
+  felt):
+
+  | | Candidate | Short-contact corner | Long-contact corner | Stiff-felt corner (strain at the 10th) | Soft-felt corner (strain at the 90th) | Upper k corner |
+  |---|---|---|---|---|---|---|
+  | pool pair, boundaries | 110, blank-pickup | 11816, damper-felt | 2474, damper-felt | 11954, blank-pickup | 5772, damper-felt | 1132, code |
+  | pairs tried | 2 | 1 | 10 | 5 | 1 | 8 |
+  | z*, mm | 0.48 / 0.26 / 0.24 | 0.44 / 0.23 / 0.10 | 0.82 / 0.53 / 0.41 | 0.23 / 0.16 / 0.15 | 0.91 / 0.73 / 0.47 | 0.29 / 0.23 / 0.13 |
+  | thickness, mm | 4.4 / 2.7 / 2.1 | 6.8 / 4.0 / 2.2 | 6.5 / 3.3 / 2.8 | 5.0 / 4.5 / 2.8 | 3.6 / 3.2 / 2.5 | 5.4 / 3.4 / 2.0 |
+  | effective strain | 0.108 / 0.098 / 0.115 | 0.065 / 0.057 / 0.046 | 0.126 / 0.159 / 0.147 | 0.045 / 0.036 / 0.054 | 0.249 / 0.225 / 0.193 | 0.053 / 0.070 / 0.063 |
+  | hammer mass, g | 1.71 / 1.55 / 1.77 | 1.86 / 2.11 / 1.77 | 3.27 / 2.79 / 2.94 | 2.22 / 2.26 / 2.10 | 1.47 / 1.23 / 1.24 | 2.08 / 2.80 / 2.81 |
+  | strike exponent k | 1.70 | 1.77 | 1.75 | 1.69 | 1.73 | 1.84 |
+  | A1 struck at, as voiced (0.5 is "halfway"; the band is 0.415 to 0.577; the judgement bound 0.6) | 0.51 | 0.51 | 0.53 | 0.51 | 0.51 | 0.56 |
+  | felt loss, ms | 0.056 | 0.035 | 0.066 | 0.048 | 0.043 | 0.051 |
+  | ff contact as drawn, periods | 0.19 / 0.26 / 0.94 | 0.16 / 0.24 / 0.34 | 0.46 / 0.50 / 1.09 | 0.18 / 0.25 / 0.92 | 0.18 / 0.31 / 1.00 | 0.16 / 0.30 / 0.91 |
+  | ff contact as built, summed | 0.19 / 0.22 / 0.96 | 0.17 / 0.22 / 0.55 | 0.46 / 0.41 / 1.12 | 0.17 / 0.22 / 0.92 | 0.18 / 0.27 / 1.04 | 0.16 / 0.26 / 0.91 |
+  | ff contact as built, first contact | the same | 0.17 / 0.22 / 0.37 | 0.23 / 0.31 / 1.12 | the same | the same | the same |
+  | distance from target, before to after (limit) | 0.04 to 0.11 (0.96) | 0.16 to 0.21 (1.26) | 0.53 to 0.66 (2.13) | 0.09 to 0.19 (1.15) | 0.04 to 0.21 (1.34) | 0.15 to 0.13 (1.20) |
+  | notes struck more than once at ff | 0 of 20 / 0 of 22 / 2 of 22 | 0 of 14 / 0 of 26 / 3 of 24 | 14 of 14 / 10 of 26 / 1 of 24 | 1 of 20 / 0 of 22 / 2 of 22 | none | 3 of 20 / 0 of 20 / 3 of 24 |
+  | bass ff swing at the pickup, mm | 5.4 to 8.7 | 5.4 to 7.7 | 3.8 to 7.0 | 5.1 to 8.6 | 5.7 to 7.7 | 4.2 to 7.3 |
+  | bass swing step between neighbours, dB rms (largest) | 0.35 (0.86) | 0.26 (0.32) | 1.30 (4.22) | 0.39 (0.88) | 0.21 (0.30) | 0.38 (0.87) |
+  | shield A1 needs at the let-off's primary point, mm (the edge is 11) | 10.85 | 10.99 | 9.68 | 10.31 | 10.98 | 10.48 |
+  | worst F4 note re C4, dB | -3.0 | -1.5 | -7.9 | -2.0 | -8.1 | -1.3 |
+  | C4 ff swing, as drawn and as built, mm (the proxy's bar is 3.72) | 1.74, 1.82 | 2.39, 2.41 | 3.08, 3.16 | 2.48, 2.37 | 1.43, 1.65 | 2.79, 3.03 |
+  | criterion 2 at C2, margin dB (-12 / -120 mm) | +0.30 / +0.40 | +0.28 / +0.38 | +1.70 / +1.92 | +0.06 / +0.15 | +0.66 / +0.77 | +0.32 / +0.41 |
+  | criterion 2 at C4, margin dB | +1.62 / +1.74 | +1.13 / +1.32 | +0.38 / +0.62 | +1.17 / +1.36 | +1.71 / +1.78 | +0.49 / +0.72 |
+
+  - Every re-check passes at both corners for all six (the level-based F4, validity, the
+    let-off and the shield against the 11 mm edge), and the drift guard passes in every pin
+    that defines each instrument.
+  - *The spread between the grades' effective strains* is 1.18, 1.42, 1.26, 1.49, 1.29 and
+    1.31 times (the prior's structure allows 1.32, and is not re-imposed).
+  - *Labels, as registered.* The stiff-felt corner is set by the prior's floor: its target
+    strain is 0.038 against the prior's 10th percentile of 0.040, and it is built at 0.045.
+    The upper k corner is set by the band's upper edge: its target, the pool's 90th
+    percentile of k (1.863), lies 0.034 under the edge (1.897); it is built at 1.84.
+- **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn,
+  since the build sets p to the pool's median):
+
+  | Coordinate | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Upper k |
+  |---|---|---|---|---|---|---|
+  | strain | 0.56 | 0.32 | 0.65 | 0.20 | 0.85 | 0.26 |
+  | k | 0.50 | 0.65 | 0.62 | 0.50 | 0.56 | 0.82 |
+  | felt loss | 0.50 | 0.35 | 0.55 | 0.45 | 0.41 | 0.47 |
+  | fastest-key speed | 0.21 | 0.46 | 0.38 | 0.15 | 0.48 | 0.48 |
+  | bass blank | 0.44 | 0.69 | 0.12 | 0.57 | 0.27 | 0.96 |
+  | z*, b / m / t | 0.50 / 0.41 / 0.50 | 0.46 / 0.35 / 0.13 | 0.72 / 0.70 / 0.74 | 0.15 / 0.19 / 0.31 | 0.75 / 0.84 / 0.80 | 0.28 / 0.36 / 0.24 |
+  | thickness | 0.25 / 0.07 / 0.08 | 0.79 / 0.70 / 0.22 | 0.75 / 0.38 / 0.71 | 0.38 / 0.87 / 0.70 | 0.08 / 0.33 / 0.47 | 0.50 / 0.42 / 0.03 |
+  | hammer mass | 0.35 / 0.28 / 0.39 | 0.42 / 0.55 / 0.39 | 0.88 / 0.79 / 0.82 | 0.58 / 0.60 / 0.54 | 0.22 / 0.12 / 0.12 | 0.52 / 0.80 / 0.78 |
+  | p | 0.35 / 0.95 / 0.38 | 0.64 / 0.64 / 0.80 | 0.10 / 0.26 / 0.09 | 0.75 / 0.74 / 0.28 | 0.56 / 0.77 / 0.69 | 0.41 / 0.27 / 0.11 |
+
+  - **The candidate is central in what the rule pins** (strain, k, the felt loss, z* in each
+    grade) **and not in what it leaves free:** its middle and treble felts are thin for the
+    pool (2.7 and 2.1 mm, the 7th and 8th percentiles), its fastest-key speed sits at the
+    21st, and its hammers at the 28th to 39th.
+- **Why pairs were passed over.**
+  - *Candidate:* the nearest pair (8507, damper-felt) builds, passes the re-check and is
+    blocked by criterion 2 at C2, by 0.20 and 0.12 dB at the two planes.
+  - *Long-contact corner:* four pairs have no voicing of A1 that passes at the 11 mm edge;
+    three pass the re-check and are stopped by the drift guard; one proposal under two
+    boundary pairs (5652) is blocked by criterion 2 at C4 at the -12 mm plane, by 0.26 dB (at
+    the -120 mm plane its margins, +0.003 and +0.006 dB, are inside the numerical band).
+  - *Stiff-felt corner:* the four nearest pairs have no voicing of A1 at the 11 mm edge.
+  - *Upper k corner:* four pairs have no voicing of A1, two none of F#2, and one is stopped by
+    the drift guard.
+- **The lower k corner fails: reported as failed, as registered.** Its target is k at the
+  pool's 10th percentile (1.448, A1 struck at 0.44) with every other pin at its median. Of
+  the 25 nearest pairs, 24 have no voicing of A1 that passes and one cannot hold its middle
+  contact at the pool's p.
+  - *Which condition* (a diagnostic on the five nearest, run after the failure): the shield.
+    At the fastest key speed A1's tip swings 12 to 16 mm at every voicing offset, past the
+    11 mm edge. The let-off is met (the crown's end swings 3.5 to 5.5 mm against the 3.2 mm
+    needed) and so is the compression cap.
+  - *Why:* the target moves the strike toward the clamp while holding the bass reach at the
+    pool's median. The same reach at a point nearer the clamp needs a larger swing at the
+    tip. The pool's low-k draws carry their weight at the wider shield clearances; the build
+    voices at the strictest.
+  - So no instrument stands at the low end of the band. The band's lower edge was shown at
+    the weighing to cut the pool's tail; here its low end cannot be built at the 11 mm edge
+    with a central bass reach.
+- **The proxy against the engine, out of sample** (criterion 2 at C4; every proposal built and
+  scored in this step, the report-only centres included: twelve).
+  - Eleven have a C4 swing as drawn of 1.4 to 3.1 mm, under the calibration's overlap, and
+    all eleven pass in the engine at both planes.
+  - One (5652) has 3.51 mm as drawn, inside the overlap (3.32 to 3.67 mm), and 3.81 mm as
+    built. The proxy passes it; the engine fails it at the -12 mm plane and leaves it inside
+    the numerical band at the -120 mm plane. It is a false pass of the kind the calibration
+    counted (three in 60), and the engine blocked it.
+- **Finding 1: criterion 2 at C2 binds, and nothing in the target carries it.** The proxy
+  covers C4 alone; at C2 the criterion is an engine block, as registered.
+  - Five of the six standing instruments pass it by under 0.7 dB at the -12 mm plane, the
+    stiff-felt corner by 0.06 dB. Two proposals near a centre are blocked by it (8507 here,
+    and 11963 at the let-off-only centre below).
+  - It goes with the size of C2's ff swing as built: the two that fail have the largest (8.9
+    and 8.7 mm); those at 8.1 to 8.2 mm pass by 0.02 to 0.30 dB; at 5.1 to 6.2 mm the margin
+    is 1.7 to 2.1 dB. The order is not strict (6.9 mm passes by 0.32 dB).
+  - So a part of the primary pool near its centre would be blocked at C2, and its size is
+    not known: the pool's centre leans toward a larger bass swing by that much, as it leaned
+    toward heavier hammers before the C4 proxy. This is put to both reviewers.
+- **Finding 2: the corners span the felt this time.** Between the two strain corners z*
+  differs by 4.0, 4.4 and 3.2 times in the three grades, with hammers of 2.1 to 2.3 g at the
+  stiff end and 1.2 to 1.5 g at the soft. The two contact-time corners differ in the felt too
+  (1.9, 2.3 and 4.0 times) and in the hammer (1.8 to 2.1 g against 2.8 to 3.3 g). Stage 8's
+  corners spanned the hammer's mass and hardly the felt (at most 1.15 times in any grade).
+- **Finding 3: with the strike at mid-reed the bass is struck once, strongly and evenly.** The
+  candidate strikes every bass and middle note once. Its bass ff swings run from 5.4 to
+  8.7 mm, with neighbouring notes 0.35 dB rms apart (stage 8's candidate: every bass note
+  struck two to four times, 2.5 to 5.2 mm, 0.94 dB rms; the branch: 4.8 to 9.1 mm, 0.30 dB).
+  - The candidate's k (1.70) is the branch's (1.69). What differs from the branch is the felt
+    (z* 0.48 / 0.26 / 0.24 mm against 2.24 / 1.44 / 0.71) and that criterion 2 at C2 now
+    passes, narrowly, where the branch fails by 0.11 dB.
+  - A1's voicing sits against the shield: the candidate needs 10.85 mm of the 11.
+- **The four report-only centres** (one instrument each, by the same rule inside its own
+  target's pool):
+
+  | | Fifth target: the judgement bound | Band, no let-off | Let-off, no band | Ceiling alone |
+  |---|---|---|---|---|
+  | pool pair, boundaries | **110, blank-pickup: the candidate's own pair** | 4530, damper-felt | 6961, blank-pickup | 2172, code |
+  | pairs tried | 1 | 1 | 6 | 1 |
+  | k; A1 struck at | 1.70; 0.51 | 1.59; 0.48 | 1.91; 0.58 | 0.94; 0.32 |
+  | z*, mm | 0.48 / 0.27 / 0.24 | 0.52 / 0.40 / 0.21 | 0.33 / 0.36 / 0.25 | 0.62 / 0.37 / 0.19 |
+  | hammer mass, g | 1.71 / 1.55 / 1.77 | 1.40 / 1.70 / 1.47 | 2.14 / 2.02 / 2.00 | 1.98 / 1.91 / 1.36 |
+  | bass notes struck more than once at ff | 0 of 20 | 0 of 14 | 19 of 20 | 0 of 20 |
+  | bass ff swing, mm; step, dB rms | 5.3 to 8.7; 0.35 | 6.1 to 8.4; 0.22 | 6.3 to 8.8; 0.29 | 4.8 to 5.4; 0.27 |
+  | let-off at the primary point (reach against the 3.2 mm gap, mm) | met, +0.06 | not met, -0.45 | met, +0.73 | not met, -1.85 |
+  | criterion 2 at C2, margin dB | +0.30 / +0.40 | +0.87 / +1.03 | +0.02 / +0.14 | +2.11 / +2.33 |
+  | criterion 2 at C4, margin dB | +1.62 / +1.74 | +1.55 / +1.69 | +1.21 / +1.40 | +1.60 / +1.73 |
+
+  - **The measurement branch and the technician's "about halfway" give the same
+    instrument.** The centre of the fifth target's pool, which has no lower edge, is the
+    candidate's own pair (rule 4's p differs in the third digit, so its built z* does too).
+  - *Without the band* the let-off term's centre strikes A1 at 0.58 and strikes 19 of its 20
+    bass notes two or three times. Of the five nearer pairs, three pass the re-check and are
+    stopped by the drift guard, and two (proposal 11963 under two boundary pairs) are
+    blocked by criterion 2 at C2, by 0.18 and 0.09 dB at the two planes.
+  - *Without the let-off term and the band* the centre strikes A1 at 0.32, inside the range of
+    the inventor's patents (0.25 to 0.35). Its bass swing is the smallest and flattest built
+    (4.8 to 5.4 mm) and it passes criterion 2 at C2 with 2.1 dB of room; the crown's end
+    falls 1.85 mm short of the let-off gap.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -3516,6 +3669,39 @@ is picked by ear.
     gain applied is 0.57 dB. The single notes are untouched.
   - A certain "worse" on the candidate against the median-k instrument is the reject under the
     mapping: a finding that a coordinate the rule left free can be heard.
+
+**Stage 9's listening set, registered 2026-11-27 after the instruments stand and before
+anything is rendered or heard** (`local-docs/pickup-rev/stage9/listen/`). Listening is optional,
+and nothing is picked by ear. No response to stage 8's set has been recorded.
+- **What is heard:** five instruments at each plane, each its own engine build on the same
+  pickup law with the hammer contact played by the engine: the candidate; the upper k corner;
+  the stiff-felt and the soft-felt corner; and the instrument now on the branch as the
+  reference.
+  - **The lower k corner is absent: it could not be built.** The set hears k on one side
+    only. Nothing stands in for it. The centre without the let-off term strikes lower (A1 at
+    0.48), but it is another target's centre and not a corner of this one.
+- **Material, level and blinding** are those of stage 8's set as amended: the ten ear-gate
+  notes for two seconds each at MIDI velocities 127, 96, 64 and 32; the first 45 seconds of
+  the same two pieces through the full chain at the bench's defaults, the MLP off, matched on
+  integrated loudness within each plane's block; the single notes on each build's re-held
+  anchor and otherwise untouched. The labels are J to N, by a new seeded shuffle at each
+  plane. The key is sealed beside the renders and opened only after the responses are
+  recorded, per trial, in the maintainer's words, with whether he said "certain".
+- **What a response means** is the mapping under decision 8, unchanged.
+  - A certain "worse" on the candidate, against a corner or against the reference, is the
+    reject: a finding and a re-examination, never a pick.
+  - A certain "worse" on a felt corner alone, or a certain preference between the two, is the
+    finding that the felt's remaining uncertainty can be heard. These two corners differ in
+    z* by 3 to 4.5 times, so it is a statement about the felt, and it raises the priority of
+    the felt measurements.
+  - A certain "worse" on the upper k corner alone is the same kind of finding about the upper
+    edge of the strike point's band.
+  - A certain "better" on the candidate counts as an accept only if it holds against all
+    three corners heard.
+  - *Against the reference:* the candidate and the branch's instrument strike the bass at
+    the same point (k 1.70 and 1.69). A certain difference between them in the bass is heard
+    across the felt and the hammer, not across the strike point.
+- A statement between the planes, or between this set and stage 8's, is a note only.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
