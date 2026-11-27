@@ -1971,6 +1971,10 @@ new prior's support is not inside the old one, so nothing stored can seed it.
     its end and the nine run side by side, so nothing was saved before the end: a flaw of this
     runner for a job of this length, to be mended (a save per note) before any further
     generation.
+  - *Mended 2026-11-27:* the strike run saves after every note and resumes from that
+    (`--checkpoint`). Known answer, passed: on a 24-instrument batch, a run stopped after seven
+    notes and resumed is byte-identical to the uninterrupted run made before the change, and so
+    is a run with the saving on and no stop.
 
 **The methods reviewer's ruling on this registration (2026-11-26, before any draw): sound to draw
 under, with two additions, both registered here before the draw.**

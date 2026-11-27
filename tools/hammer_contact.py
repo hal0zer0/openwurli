@@ -681,14 +681,39 @@ V_PP_MS = 0.25
 CONTACT_STREAM = 8
 
 
-def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_contact=False, contact_notes=()):
+CHECKPOINT_VERSION = 1
+
+
+def _checkpoint_key(notes, seed, split, survey, origin, instruments, pp_contact, contact_notes):
+    """What a keyboard3b checkpoint belongs to: the run's arguments and the instruments file's own bytes."""
+    import hashlib
+    digest = hashlib.sha256(open(instruments, "rb").read()).hexdigest() if instruments else ""
+    return dict(version=CHECKPOINT_VERSION, notes=list(notes), seed=seed, split=split, survey=survey, origin=origin,
+                instruments_sha256=digest, pp_contact=bool(pp_contact), contact_notes=list(contact_notes))
+
+
+def _checkpoint_write(path, key, res, cres, rng, rng_c):
+    """A whole note at a time, to a temporary name first: a checkpoint on disk is always a finished one."""
+    state = dict(key=key, res=res, cres=cres, rng=rng.bit_generator.state,
+                 rng_c=None if rng_c is None else rng_c.bit_generator.state)
+    with open(path + ".tmp", "w") as fh:
+        json.dump(state, fh)
+    os.replace(path + ".tmp", path)
+
+
+def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_contact=False, contact_notes=(),
+               checkpoint=""):
     """`instruments`: a JSON of given instrument parameters (tools/hammer_contact_smc.py proposals) in place of prior
     draws; the per-note nuisances (FE variant, strike scatter) are still drawn from `seed`.
 
     Stage 8 (correction plan, A7), both off by default and neither changing any other column: `pp_contact` also
     strikes every note at the velocity map's softest speed, at the same random offset, and stores its contact time
     and count; `contact_notes` are struck at that speed and at v_ff for their contact times alone (they enter no
-    check), with their nuisances drawn from a stream of their own."""
+    check), with their nuisances drawn from a stream of their own.
+
+    `checkpoint`: a file the run saves to after every note (its results so far and both random streams' states) and
+    resumes from, so a long run can be stopped and restarted. A resumed run's output is the uninterrupted run's,
+    byte for byte. A checkpoint made for other arguments or instruments stops the run."""
     rng = np.random.default_rng(seed)
     if instruments:
         inst = {k: np.asarray(v, dtype=float) for k, v in json.load(open(instruments))["instruments"].items()}
@@ -708,7 +733,19 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_co
             if o.get("status") == "line":
                 measured[row["midi"]] = o["ratio"]
     res = {}
+    ck_key, ck_cres, ck_rng_c = None, {}, None
+    if checkpoint:
+        ck_key = _checkpoint_key(notes, seed, split, survey, origin, instruments, pp_contact, contact_notes)
+        if os.path.exists(checkpoint):
+            ck = json.load(open(checkpoint))
+            if ck["key"] != ck_key:
+                sys.exit(f"{checkpoint}: made for another run (arguments or instruments differ); remove it to start over")
+            res, ck_cres, ck_rng_c = ck["res"], ck["cres"], ck["rng_c"]
+            rng.bit_generator.state = ck["rng"]
+            print(f"resumed from {checkpoint}: {len(res)} notes and {len(ck_cres)} contact-only notes done", flush=True)
     for midi in notes:
+        if str(midi) in res:   # done before the stop (a reloaded checkpoint's keys are strings)
+            continue
         g = grade_of(midi, split)
         if midi - (MIDI_LOWEST - 1) <= BASS_REEDS:  # bass blank: the instrument's own thickness
             vs = [(f"bass {t:.3f}", t * INCH, t * INCH) for t in BASS_BLANK_LEVELS_IN]
@@ -782,11 +819,17 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_co
         if pp_contact:
             res[midi].update(t_contact_pp_T1=t_pp.tolist(), contacts_pp=contacts_pp.tolist())
         print(f"MIDI {midi} (grade {g}) done", flush=True)
+        if checkpoint:
+            _checkpoint_write(checkpoint, ck_key, res, ck_cres, rng, None)
     extra = {}
     if contact_notes:
         rng_c = np.random.default_rng([seed, CONTACT_STREAM])
-        cres = {}
+        if ck_rng_c is not None:
+            rng_c.bit_generator.state = ck_rng_c
+        cres = ck_cres
         for midi in contact_notes:
+            if str(midi) in cres:   # done before the stop
+                continue
             if midi in notes:
                 sys.exit(f"contact note {midi} is already a scored note")
             if midi - (MIDI_LOWEST - 1) <= BASS_REEDS:
@@ -817,6 +860,8 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_co
             cres[midi] = dict(grade=g, L_mm=float(rds[0]["L"] * MM_PER_M), **{k: v.tolist() for k, v in t.items()},
                               **{k: v.tolist() for k, v in c.items()})
             print(f"MIDI {midi} (grade {g}, contact only) done", flush=True)
+            if checkpoint:
+                _checkpoint_write(checkpoint, ck_key, res, cres, rng, rng_c)
         extra["contact_notes"] = cres
     if pp_contact:
         extra["v_pp_ms"] = V_PP_MS
@@ -860,6 +905,8 @@ if __name__ == "__main__":
                     help="keyboard3b: also store each note's contact at the velocity map's softest strike")
     ap.add_argument("--contact-notes", default="",
                     help="keyboard3b: notes struck for their soft and ff contact times alone, comma-separated")
+    ap.add_argument("--checkpoint", default="",
+                    help="keyboard3b: save to this file after every note, and resume from it if it exists")
     ap.add_argument("--split", choices=tuple(SPLITS), default="code")
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--notes", default="33,42,48,52,55,60,66,72,78,84,90,96")
@@ -873,7 +920,7 @@ if __name__ == "__main__":
         calibrate([int(x) for x in a.notes.split(",")], a.n, a.seed, a.bench, a.sensor, a.workdir, a.out)
     elif a.cmd == "keyboard3b":
         keyboard3b([int(x) for x in a.notes.split(",")], a.n, a.seed, a.out, a.split, a.survey, a.origin, a.instruments,
-                   a.pp_contact, tuple(int(x) for x in a.contact_notes.split(",") if x))
+                   a.pp_contact, tuple(int(x) for x in a.contact_notes.split(",") if x), a.checkpoint)
     elif a.cmd == "keyboard3":
         keyboard3([int(x) for x in a.notes.split(",")], a.n, a.seed, a.out, a.split, a.survey, a.origin)
     elif a.cmd == "keyboard":

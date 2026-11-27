@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Stage 8 (hammer-contact-correction-plan.md, A7): one generation's keyboard strike runs, every chunk under the three
-# grade-boundary pairs, side by side. Resumable: a finished output is kept and skipped, and each run writes to a
-# temporary name first, so a partial file is never taken for a finished one.
+# grade-boundary pairs, side by side. Resumable: a finished output is kept and skipped; an unfinished run saves after
+# every note and picks up from there (its checkpoint sits beside the output and is removed when the run ends); and
+# each run writes its output to a temporary name first, so a partial file is never taken for a finished one.
 #
 # Usage, from the repository root:
 #     tools/stage8_strikes.sh PREFIX FIRST_SEED SURVEY.json
@@ -29,8 +30,9 @@ while [ -e "${prefix}_c${i}.inst.json" ]; do
             python3 -I tools/hammer_contact.py keyboard3b --origin fillet-floor --split "$split" \
                 --seed $((first_seed + i)) --survey "$survey" --notes "$notes" \
                 --instruments "${prefix}_c${i}.inst.json" --pp-contact --contact-notes "$contact_notes" \
-                --out "$out.part" > "${prefix}_c${i}_${split}.log" 2>&1
+                --checkpoint "$out.checkpoint" --out "$out.part" >> "${prefix}_c${i}_${split}.log" 2>&1
             mv "$out.part" "$out"
+            rm -f "$out.checkpoint"
         ) &
         pids+=($!)
     done
