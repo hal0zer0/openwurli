@@ -2229,8 +2229,9 @@ engine falsifier cuts the pool's long-contact end.**
   - *Candidate:* the two nearest pairs (one proposal under two boundary pairs) have no voicing of
     A1 that passes at the 11 mm edge.
   - *Short-contact corner:* the seven nearest pairs cannot hold their contact at the pool's p
-    with the effective strain inside its range. They hold it with felt stiffer than the prior
-    admits, at a p of their own.
+    with the effective strain inside its range. Each holds it as drawn, at a p of its own; at
+    the pool's p it would need a strain outside the range (the tool does not record on which
+    side; a contact this short points to the stiff side).
   - *Long-contact corner:* six pairs have no passing voicing in the bass, and **17 are blocked by
     criterion 2**.
 - **Finding 1: the corners differ in hammer mass, hardly in felt.** Across the three instruments
@@ -2247,8 +2248,8 @@ engine falsifier cuts the pool's long-contact end.**
     stiffness. This is put to the methods reviewer.
 - **Finding 2: criterion 2 cuts the pool's long-contact end.** Of the 18 pairs near the
   long-contact target that were built and scored in the engine (nine proposals under their
-  boundary pairs), 17 fail criterion 2 at C4 at both planes, by 0.5 to 1.8 dB at the -12 mm
-  plane; eight also fail at C2.
+  boundary pairs), 17 fail criterion 2 at C4 at both planes, by 0.8 to 1.8 dB at the -12 mm
+  plane and by 0.5 to 1.6 dB at the -120 mm plane; eight also fail at C2.
   - The one that passes does so by 0.07 dB at C4, and it lost its long middle contact in the
     build: 0.70 periods as drawn, 0.35 as built (its drawn strikes re-struck where its voiced
     ones strike once). As built it is long in the bass and treble only.
