@@ -26,6 +26,14 @@ The rules are the plan's §5o as amended for a posterior without the mode-2 term
 The registered falsifiers that need the engine (criterion 2 at both planes) are scored from the exported instrument by
 a run script, not here. A pair they block is passed back with --skip, and the next nearest is taken.
 
+Added on the methods ruling of 2026-11-26 (all report-only):
+  --strain-range LO HI   the felt instruments: the same centre rule on the part of the pool whose shared strain lies in
+                         [LO, HI) (p from that part's own weighted median);
+  --sample N SEED        the pool sample for criterion 2: pool pairs in the order of a seeded draw without
+                         replacement by pool weight, built by steps 4 to 6 until N are built (step 7 recorded, filtering
+                         nothing);
+  --pair-p               rule 8's p corners: one pool pair rebuilt with p set in every grade.
+
 Usage:
     python3 -I tools/hammer_step3_s8.py SURVEY --prefixes P1 [P2 ...] --out-dir DIR \\
         --corner CAL TOP TOP0 C4 --corner CAL TOP TOP0 C4 [--skip TARGET:INDEX:SPLIT ...] [--only TARGET ...]
@@ -288,6 +296,11 @@ def build(pool, i, s, p_med, measured):
                     flags.append((midi, key, round(entry[key][0], 3), round(float(lo_p), 3), round(float(hi_p), 3)))
         notes[str(midi)] = entry
     rep["step5"] = dict(offset_moves=moves, null_flags=flags)
+    rep["contact_as_built"] = {g: dict(summed_T1=float(np.median([e["t_contact_T1"][0] for e in notes.values()
+                                                                 if e["grade"] == gi])),
+                                       first_T1=float(np.median([e["t_first_T1"][0] for e in notes.values()
+                                                                if e["grade"] == gi])))
+                               for gi, g in enumerate(GRADES)}
     rep["contacts_ff"] = {g: dict(notes=int(sum(1 for e in notes.values() if e["grade"] == gi)),
                                   struck_more_than_once=int(sum(1 for e in notes.values()
                                                                 if e["grade"] == gi and e["contacts"][0] > 1)))
@@ -355,6 +368,12 @@ def main():
     ap.add_argument("--out-name", default="step3.json", help="the report's file name inside --out-dir")
     ap.add_argument("--pool-cache", default="", metavar="FILE.npz",
                     help="keep the pool's arrays here and reuse them (the same prefixes and corners only)")
+    ap.add_argument("--strain-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
+                    help="the felt instruments: keep only the pool's proposals whose shared strain is in [LO, HI)")
+    ap.add_argument("--label", default="", help="with one --only target: the name its outputs take")
+    ap.add_argument("--sample", nargs=2, type=int, default=None, metavar=("N", "SEED"),
+                    help="the pool sample: build pool pairs in the order of a seeded draw without replacement, by "
+                         "pool weight, until N are built; nothing is ranked or chosen")
     ap.add_argument("--pair-p", nargs=4, action="append", default=[], metavar=("NAME", "INDEX", "SPLIT", "P"),
                     help="rule 8's p corners: build this pool pair with p set to P in every grade (the same re-solve "
                          "and re-check, measured from the candidate's target), under NAME; nothing is ranked")
@@ -369,6 +388,46 @@ def main():
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
                 if r.get("onset", {}).get("status") == "line"}
     pool = cached_pool(a, tabs_list)
+    if a.strain_range:
+        strain = pool["lay"].to_inst(pool["x"])["strain"]
+        keep = (strain >= a.strain_range[0]) & (strain < a.strain_range[1])
+        pool["L"] = pool["L"] * keep[None, :, None]
+        print(f"the pool is cut to a shared strain in [{a.strain_range[0]:g}, {a.strain_range[1]:g}): "
+              f"{int(keep.sum())} of {len(keep)} proposals", flush=True)
+    if a.sample:
+        n_want, seed = a.sample
+        ii, ss, pw = pool_weights(pool)
+        rng = np.random.default_rng(seed)
+        order = np.argsort(-(np.log(pw) + rng.gumbel(size=len(pw))), kind="stable")   # weighted, without replacement
+        _, target, spread, d2_med, _ = ranked(pool, TARGETS["candidate"])
+        p_med = pool_p_median(pool)
+        rows, built = [], 0
+        for o in order:
+            i, sp = int(ii[o]), int(ss[o])
+            split = H.SPLIT_NAMES[sp]
+            d2 = float(np.sum(((pool["pins"][i, sp] - target) / spread) ** 2))
+            ok, entry, cand = evaluate(pool, i, sp, d2, target, spread, d2_med, p_med, measured)
+            if cand is None:
+                rows.append(dict(pair=[i, split], rejected=entry["rejected"]))
+                continue
+            built += 1
+            name = f"sample_{built:03d}_pair{i}_{split}"
+            json.dump({name: dict(candidate={k: (np.asarray(v).tolist() if k != "notes" else v)
+                                             for k, v in cand.items()})},
+                      open(os.path.join(a.out_dir, f"{name}.cand.json"), "w"), indent=1, default=float)
+            rows.append(dict(name=name, pair=[i, split], distance=d2, recheck_passes=bool(ok),
+                             z_star_mm=(np.asarray(cand["z_star"]) * MM_PER_M).tolist(),
+                             m_h_g=(np.asarray(cand["m_h"]) * 1e3).tolist(), h_mm=np.asarray(cand["h_mm"]).tolist(),
+                             k=float(cand["k"]), tau_d_ms=float(cand["tau_d"]) * 1e3,
+                             contact_as_built=entry["contact_as_built"], contacts_ff=entry["contacts_ff"]))
+            print(f"  {name}: built ({'re-check passes' if ok else 're-check fails'})", flush=True)
+            if built == n_want:
+                break
+        json.dump(dict(seed=seed, n=n_want, built=built, p_median=p_med.tolist(), sample=rows),
+                  open(os.path.join(a.out_dir, a.out_name), "w"), indent=1, default=float)
+        print(f"wrote {os.path.join(a.out_dir, a.out_name)}: {built} built, "
+              f"{sum(1 for r in rows if 'rejected' in r)} rejected by steps 4 to 6")
+        return
     if a.self_check:
         order, _, _, _, _ = ranked(pool, TARGETS["candidate"])
         worst, done = 0.0, 0
@@ -415,9 +474,12 @@ def main():
         tname, idx, split = item.rsplit(":", 2)
         skips.setdefault(tname, set()).add((int(idx), split))
     report = {}
-    for name, quantile in TARGETS.items():
-        if a.only and name not in a.only:
+    if a.label and (not a.only or len(a.only) != 1):
+        sys.exit("--label names one target: give exactly one with --only")
+    for target_name, quantile in TARGETS.items():
+        if a.only and target_name not in a.only:
             continue
+        name = a.label or target_name
         order, target, spread, d2_med, n_pool = ranked(pool, quantile)
         print(f"== {name}: pool {n_pool} pairs; target {dict(zip(PIN_NAMES, np.round(target, 3).tolist()))}; "
               f"weighted median distance {d2_med:.3f}", flush=True)

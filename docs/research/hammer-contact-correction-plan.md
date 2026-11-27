@@ -2374,6 +2374,91 @@ engine falsifier cuts the pool's long-contact end.**
 - *For the mode-2 report, when it runs:* at A1 and C2, which the candidate strikes four times,
   the last ff contact must end before the 5 ms skip, or those notes' readings are refused.
 
+**The physics review on the candidate (2026-11-26, late; it re-ran the candidate with its own copy
+of the integrator, which reproduces ours exactly).**
+- **The repeated bass strikes are physical for these coordinates, and the strike point decides
+  them, not the felt.**
+  - *The mechanism:* a short, nearly elastic contact against an effective mass leaves the hammer
+    nearly at rest when the two masses are close, and the reed comes back about half a period
+    later. The candidate strikes A1 at 0.79 of its length, on mode 2's node, where the reed's
+    effective mass is 2.3 to 3.3 g across the bass against a hammer of 1.6 g.
+  - *With the strike moved and all else as built:* at 0.50 of the length every bass note tried
+    is struck once; at 0.61 (the pool's median k) the lowest four are struck once. The branch's
+    soft bass felt at the candidate's strike point is still struck twice.
+  - The counts are unchanged at 5 or 9 modes, 21 or 81 crown points and twice the steps.
+  - *Nothing sourced stops it.* After its first rebound the real hammer is a free pivoted body
+    until the back check, 13 to 17 ms away at these speeds, after the reed has returned.
+    Gravity moves the crown 0.2 to 0.6 mm in that time: it removes one grazing contact and
+    merges two. Shank flex has no figure for this action.
+  - **The documents put the strike nearer mid-reed** (the inventor's "between the fixed end and
+    the middle"; the technician's "about halfway down"). What pushes it out is the let-off
+    term, whose mechanism is the physics review's own reading of a practitioner's remark,
+    labelled a guess. That remark concerns the next stroke while the jack still drives the
+    hammer, not this free rebound. So two weak sources pull opposite ways, and the candidate,
+    with k near the pool's 90th percentile, sits on the let-off's side.
+  - *The unevenness* steps where the count steps. A real instrument in that regime would be at
+    least as uneven. Whether a real bass is uneven at ff is a matter of observation.
+- **Criterion 2 at C4 is a ceiling on the ff swing under the bench's pickup law.** Past the fold
+  the output falls at about half the swing's rate or less. The branch's C4 swings 2.2 mm and
+  passes by 1.3 dB; the blocked pairs swing 5 mm or more. With the ff speed fixed, the ceiling
+  lands on the hammer's mass.
+  - *Four inputs it rides on, not to be leaned on at margins of 0.8 to 1.8 dB:* C4's reed decay
+    rate, which is the unverified power law and sets both the bar and how far under the fold
+    the window reaches; the capacitance tails, where the 3D correction is not closed; the air
+    drag, whose band spanned fail to pass at C2; and the ff speed itself, a convention that
+    turns a cut on swing into a cut on mass, as a convention placed the stiff-end bound.
+  - Nothing physical makes a 5 mm swing at C4 implausible: reported reed breakages cluster just
+    above C4, which is the direction a large swing there would point.
+  - *Suggested, not yet registered:* an input band on C4's decay rate, as C2's floor has, read
+    beside the sample below, so that a fail inside the band is reported as inside the inputs.
+- *For the mode-2 report:* every bass note of the candidate has its last ff contact ending after
+  5 ms (A1 at 8.4 ms, C2 at 9.0), not A1 and C2 alone. By the registered rule every bass
+  reading of it is refused.
+
+**The three felt instruments, built 2026-11-27 on the methods ruling (report-only, never shipped).
+Each passes the re-check and criterion 2 at both planes on its first engine score.**
+
+| | Stiff (strain under 0.06) | Floor 0.06 | Floor 0.12 |
+|---|---|---|---|
+| pool pair | 11985, damper-felt | 10207, blank-pickup | 2494, blank-pickup |
+| pairs tried | 1 | 7 | 4 |
+| z*, mm | 0.26 / 0.15 / 0.16 | 1.11 / 0.64 / 0.54 | 0.86 / 0.66 / 0.56 |
+| effective strain | 0.046 / 0.039 / 0.046 | 0.26 / 0.23 / 0.25 | 0.17 / 0.20 / 0.18 |
+| hammer mass, g | 1.77 / 1.74 / 1.60 | 0.84 / 0.94 / 1.16 | 1.69 / 1.66 / 1.60 |
+| k, and where A1 is struck | 2.38, 0.78 of its length | 2.47, 0.83 | 1.85, 0.56 |
+| criterion 2 at C2, margin dB (-12 / -120 mm) | +1.36 / +1.55 | +3.29 / +3.57 | +0.78 / +0.89 |
+| criterion 2 at C4 | +1.33 / +1.51 | +1.74 / +1.75 | +1.44 / +1.60 |
+| worst F4 note re C4, dB | -1.8 | -8.5 | -15.0 |
+
+- The floor instruments' z* stand softer than their parts' medians (0.68 / 0.44 / 0.32 and
+  0.99 / 0.65 / 0.45 mm): the centre is taken in what the checks pin, and each is one real pair.
+- With softer treble felt the top of the keyboard weakens again: the worst F4 note stands 15 dB
+  under C4 at a floor of 0.12, against 2.7 dB in the candidate.
+
+**Contact, strike point and the bass, across the six instruments built** (summed and first-contact
+durations are each grade's median over all its notes, in periods):
+
+| | Summed contact | First contact | k | A1 struck at | A1 contacts | Bass swing, mm | Bass step, dB rms |
+|---|---|---|---|---|---|---|---|
+| candidate | 0.24 / 0.25 / 0.91 | 0.12 / 0.24 / 0.91 | 2.40 | 0.79 | 4 | 2.5 to 4.9 | 1.09 |
+| short-contact corner | 0.15 / 0.20 / 0.77 | 0.15 / 0.20 / 0.63 | 1.94 | 0.57 | 2 | 4.7 to 6.6 | 0.25 |
+| long-contact corner | 0.51 / 0.30 / 0.98 | 0.20 / 0.30 / 0.98 | 2.23 | 0.71 | 4 | 4.6 to 9.1 | 1.26 |
+| felt, stiff | 0.28 / 0.21 / 0.84 | 0.09 / 0.19 / 0.72 | 2.38 | 0.78 | 5 | 1.7 to 5.9 | 1.70 |
+| felt, floor 0.06 | 0.27 / 0.26 / 1.05 | 0.16 / 0.26 / 1.05 | 2.47 | 0.83 | 2 | 2.2 to 4.6 | 1.57 |
+| felt, floor 0.12 | 0.18 / 0.34 / 1.13 | 0.18 / 0.34 / 1.13 | 1.85 | 0.56 | 1 | 4.4 to 6.4 | 0.25 |
+
+- The bass step is the difference in ff swing between neighbouring notes over MIDI 33 to 46
+  (the branch's instrument: 0.30 dB).
+- **The pattern is the physics review's: the two instruments that strike A1 near 0.56 of its
+  length have an even bass and one or two contacts, whatever their felt; the four that strike
+  it at 0.71 to 0.83 have an uneven bass and two to five contacts.**
+- **The candidate's k is not central.** The centre rule takes the pair nearest the pool's centre
+  in what the checks pin, and k is not among the pins. The candidate's 2.40 stands near the
+  pool's 90th percentile (2.42; the median is 2.00). So the feature that most shapes its bass
+  is one the rule left free. This is put to the methods reviewer with the sample below.
+- In the bass the summed contact is two to three times the first contact wherever the reed is
+  struck again; in the middle and treble the two agree except where a note re-strikes.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
