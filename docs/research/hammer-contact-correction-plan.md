@@ -3333,6 +3333,34 @@ the maintainer's go, which is not yet given.**
         values.** It is still weighed, since it was registered, and is labelled "beyond what
         the frame allows" in the result.
       - A later re-read of the spacings is a report.
+    - **The physics review corrects the basis of that ruling (the same morning, before the
+      weighing): the frame bounds the term more tightly than "0 to +0.015".**
+      - +0.015 was the net at a spacing ratio of 1.06, where the refitted clamp line already
+        sits 6.5 px outboard of the bar face seen in the frame. The reed lies still on the bar
+        from about 850 px inboard, so it cannot be clamped outboard of the face: the face is a
+        physical bound.
+      - With the face as the bound, the earlier study refitted at ratios from 1.00 to 1.25
+        puts the clamp on the face (845 px) at a ratio of 1.022 or 1.045 (depth as 1/Z or as
+        1/Z squared), where the net shift at the read is +0.005. Allowing that study's model
+        5 px of slack, about +0.011.
+      - **So the frame-consistent net is 0 to +0.005, or 0 to +0.011 with slack.** The bound
+        is conditional on the earlier study's fit model, and rated moderate to weak: its six
+        columns are a superseded profile, and the later 23-point profile does not fit a
+        single cantilever clamped at the face.
+      - *A ratio of 1.20 is not credible as depth on this frame:* it would need the reed
+        yawed 25 to 31 degrees out of the image plane, and it puts the refitted clamp 28 px
+        outboard of the face. Likelier, the line read near the tip is another feature, or
+        the two reeds are not parallel (0.5 mm in 37 mm would do it).
+      - **What it means for the target.** The range 0 to 0.025 still covers the consistent
+        values, but the target's centre (+0.0125) lies above the whole consistent range, by
+        0.007 to 0.010 above its middle: 0.02 to 0.04 in k at the edges, on a band 0.52 wide.
+        The row with the term left out sits 0.0025 to 0.0055 below the middle and is the
+        closer estimate in both cases. The physics review does not ask for a change on this
+        margin and leaves the target to the methods reviewer.
+      - The label "beyond what the frame allows" fits the term at +0.015 as well as the term
+        whole.
+      - *Put to the methods reviewer at once.* The target stays as ruled unless it rules
+        again before the weighing.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
