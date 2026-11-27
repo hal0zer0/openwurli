@@ -867,6 +867,10 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        2026-11-25, the labels resolved only after the responses are recorded.
      - This mapping interprets the maintainer's words, so it is put to him beside the reading
        above, and he may correct either.
+     - **Confirmed the same evening, as relayed by the methods reviewer:** the maintainer's
+       words to it on this mapping were "yes that reading is fine". The mapping stands. The
+       first reading above is superseded where the two differ: a certain "worse" on a corner
+       alone is not the reject.
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
 before stage 8 is registered; `tools/contact_bound_window.py`,
