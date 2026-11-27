@@ -54,6 +54,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hammer_contact import BASS_BLANKS_IN, MIDI_LOWEST, PRIORS, SPLITS, STRIKE_K_RANGE, V_MAX_CEIL
 from hammer_contact_pool import K_EDGE_BAND, MARGINAL_F4_DB
+from hammer_contact_score import SCORED
 import f4_level  # noqa: E402
 from hammer_contact_score3c import (F4_MIN_SWING_MM, F4_NOTES, LETOFF_GAP_MM, LETOFF_NB, band_pass, load_refs,
                                     shield_inputs, survivors)
@@ -469,9 +470,10 @@ def report_f4_level(base, ok_old, needs_all, f4d):
               f"C4 off grid {np.sum(Wr[f4d['c4_off_grid']]):.3f}")
 
 
-def load_gen(prefix, fits, rec, f4_level_paths=None):
+def load_gen(prefix, fits, rec, f4_level_paths=None, f1_skip=()):
     """Read one generation's keyboard runs and score them (cmd_weigh's loading, shared with cmd_pool). Returns the
-    per-proposal arrays the weighing and the reports use."""
+    per-proposal arrays the weighing and the reports use. `f1_skip` leaves scored notes out of the mode-2 term; all
+    of them drops the term (correction plan section 2, decision 6). The registered stage-6 rule is f1_skip=()."""
     meta = json.load(open(f"{prefix}.meta.json"))
     lay = layout_of(meta)
     x, log_q = np.asarray(meta["x"]), np.asarray(meta["log_q"])
@@ -509,10 +511,10 @@ def load_gen(prefix, fits, rec, f4_level_paths=None):
                     sys.exit(f"chunk {i} {sp}: instruments differ from the proposal ({key})")
             seeds.add(kb["seed"])
             if stage6:
-                ok_all[idx, s], needs = shield_inputs(kb, fits, rec, f4_fn)
+                ok_all[idx, s], needs = shield_inputs(kb, fits, rec, f4_fn, f1_skip)
                 needs_all[idx, s] = needs.T
                 if f4_fn is not None:
-                    ok_old[idx, s], _ = shield_inputs(kb, fits, rec)
+                    ok_old[idx, s], _ = shield_inputs(kb, fits, rec, None, f1_skip)
                     if s == 0:
                         for k in f4d:
                             f4d[k][idx] = f4_rec[-1][k]
@@ -537,7 +539,10 @@ def load_gen(prefix, fits, rec, f4_level_paths=None):
 
 def cmd_weigh(args):
     fits, rec = load_refs(args.cal, args.survey)
-    G = load_gen(args.prefix, fits, rec, getattr(args, "f4_level", None))
+    f1_skip = tuple(SCORED) if getattr(args, "drop_f1", False) else ()
+    if f1_skip:
+        print("THE MODE-2 TERM IS DROPPED in every grade (correction plan section 2, decision 6): not the stage-6 rule")
+    G = load_gen(args.prefix, fits, rec, getattr(args, "f4_level", None), f1_skip)
     meta, lay, x, log_q, stage6, passes = G["meta"], G["lay"], G["x"], G["log_q"], G["stage6"], G["passes"]
     ok_all, needs_all, c4_first, a1_frac = G["ok_all"], G["needs_all"], G["c4_first"], G["a1_frac"]
     f4_db, c4_tc, f4_fn, ok_old, f4d = G["f4_db"], G["c4_tc"], G["f4_fn"], G["ok_old"], G["f4d"]
@@ -629,7 +634,10 @@ def cmd_pool(args):
     prior / q_g x P(pass), per registered row, on one common scale. Registered verdicts stay on cmd_weigh's
     single-generation estimator; this is reported beside it."""
     fits, rec = load_refs(args.cal, args.survey)
-    gens = [load_gen(p, fits, rec, args.f4_level) for p in args.prefixes]
+    f1_skip = tuple(SCORED) if getattr(args, "drop_f1", False) else ()
+    if f1_skip:
+        print("THE MODE-2 TERM IS DROPPED in every grade (correction plan section 2, decision 6): not the stage-6 rule")
+    gens = [load_gen(p, fits, rec, args.f4_level, f1_skip) for p in args.prefixes]
     if len({g["lay"].stage for g in gens}) != 1 or not all(g["stage6"] for g in gens):
         sys.exit("pool: stage-6 generations of one layout only")
     lay = gens[0]["lay"]
@@ -774,12 +782,15 @@ def main():
     w.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None,
                    help="stage 6: score F4 on level (plan §5o, tools/f4_level.py) instead of swing; C4's table "
                         "must be the corner CAL belongs to")
+    w.add_argument("--drop-f1", action="store_true",
+                   help="drop the mode-2 term in every grade (correction plan section 2, decision 6)")
     li = sub.add_parser("lift")
     li.add_argument("particles"), li.add_argument("--seed", type=int, required=True)
     li.add_argument("--out", required=True)
     po = sub.add_parser("pool")
     po.add_argument("cal"), po.add_argument("survey"), po.add_argument("--prefixes", nargs="+", required=True)
     po.add_argument("--f4-level", nargs=3, metavar=("TOP.json", "TOP0.json", "C4.json"), default=None)
+    po.add_argument("--drop-f1", action="store_true", help="drop the mode-2 term in every grade (as for weigh)")
     pc = sub.add_parser("precheck")
     pc.add_argument("survey"), pc.add_argument("--prefix", required=True)
     pc.add_argument("--corner", nargs="+", action="append", required=True,
