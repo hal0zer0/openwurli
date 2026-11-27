@@ -4320,6 +4320,17 @@ corrected (2026-11-27; no draw of stage 10 had been weighed).**
   - None lies in the calibration's overlap (3.32 to 3.67 mm) or in its gap (3.67 to 3.78).
     With them the sample's pass share at both planes would read 39 of 63, where it read 37
     of 60: 0.62 both ways. The bar stays where it was registered.
+  - *The calibration on the 63 beside the 60* (asked by the methods reviewer; report-only).
+    At the -12 mm plane the verdicts at C4 overlap between stored swings of 3.324 and
+    3.669 mm, and at the -120 mm plane they separate between 3.669 and 3.779 mm (midpoint
+    3.724): the same on 63 as on 60. The bar at 3.72 mm makes three false passes at the
+    -12 mm plane and no error at the -120 mm plane, on both. C4 passes at both planes in 41
+    of 63, where it read 39 of 60.
+  - *Their verdicts at C2:* all three pass. The sizing of the C2 block is the same on 63 as
+    on 60, since none of the three lies inside stage 9's target.
+  - *Missing at random, as the methods reviewer expected of a numerical fault:* the three
+    fall on both sides of the bar and none near it, and their verdicts are what the bar
+    predicts.
 
 **Stage 10: the first block, and its known answer (2026-11-27; `local-docs/pickup-rev/stage10/`).
 Known answer 2 failed as coded (4.10 against 4). The cause is in the comparison statistic: the
