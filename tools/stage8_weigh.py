@@ -87,6 +87,9 @@ BOOTSTRAP_SEED = 0
 # than 10 % with negligible probability.
 COMPARE_MAX_SE = 4.0
 COMPARE_ESS_TOL = 0.10
+# The pin on the fastest-key speed is labelled "set by the prior" only if the target leaves the cut prior's 10th, 50th
+# and 90th percentiles of v_max within this fraction: half the half-width of the guard that step 3 holds on v_max.
+V_MAX_UNMOVED = 0.05
 PRIOR_DRAWS = 1_000_000   # prior draws for the prior's own percentiles
 PRIOR_SEED = 0
 KNOWN_WEIGHING = "3 term dropped, F4 on the current law"   # a6_reweigh's label for this tool's target
@@ -159,10 +162,11 @@ def boot_se(values, weights, rng):
     return [float(x) for x in draws.std(axis=0, ddof=1)]
 
 
-def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False):
+def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False, v_max_range=None):
     """The own-weight pool of `gens` at one corner: per-row and row-pooled reports. `c4_max`: the C4-swing ceiling
     as one more term. `k_range`: the strike information. `no_letoff`: the shield alone in place of the let-off and
-    the shield. `bootstrap`: standard errors of the pooled rows' main percentiles."""
+    the shield. `bootstrap`: standard errors of the pooled rows' main percentiles. `v_max_range`: the prior on the
+    fastest-key speed cut to this range, an exact re-weighting of draws made under the wider prior."""
     lay = gens[0]["lay"]
     log_base = np.concatenate([-g["lay"].log_vol - g["log_q"] for g in gens])   # no per-generation shift
     base = np.exp(log_base - log_base.max())
@@ -194,10 +198,17 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False)
     strike = None if k_range is None else ((inst["k"] >= k_range[0]) & (inst["k"] <= k_range[1])).astype(float)
     if strike is not None:
         liks = [L * strike[:, None] for L in liks]
+    speed = None if v_max_range is None else \
+        ((inst["v_max"] >= v_max_range[0]) & (inst["v_max"] <= v_max_range[1])).astype(float)
+    if speed is not None:
+        liks = [L * speed[:, None] for L in liks]
     named = [(f"{lo:g}-{hi:g} mm", L) for (lo, hi), L in zip(H.SHIELD_ROWS_MM, liks)]
     named.append(("rows pooled", np.mean(liks, axis=0)))
     evidence = [float((base[:, None] * L).sum()) for L in liks]
     out = dict(n=int(len(base)), row_share=[e / sum(evidence) for e in evidence], rows={})
+    if speed is not None:   # the cut prior's own percentiles of v_max on these draws, for the pin's label
+        out["v_max_cut_prior"] = wq(inst["v_max"], base * speed)
+        out["v_max_cut_keeps"] = wshare(speed, base)
 
     # What each term cuts on its own, over the proposals as weighted to the prior (each split a third).
     prior_w = np.repeat(base[:, None], ns, axis=1) / ns
@@ -210,6 +221,9 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False)
         terms.append((f"the C4 swing ceiling at {c4_max:g} mm", ceiling))
     if strike is not None:
         terms.append((f"the strike information, k in {k_range[0]:g} to {k_range[1]:g}", np.repeat(strike[:, None], ns, axis=1)))
+    if speed is not None:
+        terms.append((f"the fastest-key speed, v_max in {v_max_range[0]:g} to {v_max_range[1]:g} m/s",
+                      np.repeat(speed[:, None], ns, axis=1)))
     if no_letoff:
         terms.append(("the shield alone, rows pooled (the let-off off)",
                       np.mean([np.concatenate([e["rows0"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))], axis=0)))
@@ -324,6 +338,13 @@ def show(title, res, prior):
               + ", ".join(f"{g} {d['z_median_mm'][g]:.2f}" for g in GRADES) + " mm")
     for key, label in (("tau_d_ms", "felt loss ms"), ("k", "k"), ("v_max", "v_max m/s"), ("bass_blank_mil", "bass blank mil")):
         print(f"    {label:20s} {t(r[key])}  [{t(prior[key])}]")
+    if "v_max_cut_prior" in res:
+        cut = res["v_max_cut_prior"]
+        moved = [x / y - 1.0 for x, y in zip(r["v_max"], cut)]
+        res["v_max_unmoved"] = bool(max(abs(m) for m in moved) <= V_MAX_UNMOVED)
+        print(f"    v_max against the cut prior's on these draws ({res['v_max_cut_keeps']:.3f} of the prior kept): "
+              f"{t(r['v_max'])} against {t(cut)}, " + "/".join(f"{m:+.1%}" for m in moved)
+              + f" -> {'unmoved: the pin is set by the prior' if res['v_max_unmoved'] else 'MOVED by the target'}")
     print("    ff contact, periods  " + " ".join(f"{g[0]} {t(r['contact_T1'][g])}" for g in GRADES)
           + f" | C4 {t(r['c4_contact_T1'])}")
     print("    struck more than once at ff: " + " ".join(f"{g[0]} {r['struck_more_than_once'][g]:.2f}" for g in GRADES)
@@ -357,6 +378,8 @@ def main():
     ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM")
     ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"))
     ap.add_argument("--no-letoff", action="store_true")
+    ap.add_argument("--v-max-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
+                    help="the prior on the fastest-key speed cut to LO..HI m/s (an exact re-weighting)")
     ap.add_argument("--bootstrap", action="store_true")
     ap.add_argument("--compare-to", default="", metavar="OTHER.json")
     a = ap.parse_args()
@@ -368,7 +391,7 @@ def main():
             sys.exit("generations of one stage only")
         lay = gens[0]["lay"]
         res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes], a.c4_swing_max,
-                    a.bootstrap or bool(a.compare_to), a.k_range, a.no_letoff)
+                    a.bootstrap or bool(a.compare_to), a.k_range, a.no_letoff, a.v_max_range)
         if a.known_answer:
             want = json.load(open(a.known_answer))["result"][f"{name} | {KNOWN_WEIGHING}"]["pool"]["rows"]["rows pooled"]
             got = res["rows"]["rows pooled"]
@@ -396,13 +419,13 @@ def main():
     print(f"\nstopping rule (ESS >= {H.ESS_TARGET} for every row at every corner): smallest row ESS {min(stop):.0f} -> "
           f"{'MET' if met else 'not met'}")
     json.dump(dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
-                   c4_swing_max=a.c4_swing_max, k_range=a.k_range, no_letoff=a.no_letoff,
+                   c4_swing_max=a.c4_swing_max, k_range=a.k_range, no_letoff=a.no_letoff, v_max_range=a.v_max_range,
                    prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
     print(f"wrote {a.out}")
     if a.compare_to:
         other = json.load(open(a.compare_to))
-        if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff"))) != \
-                (a.c4_swing_max, a.k_range, a.no_letoff):
+        if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff")), other.get("v_max_range")) != \
+                (a.c4_swing_max, a.k_range, a.no_letoff, a.v_max_range):
             sys.exit(f"{a.compare_to} was weighed under another target")
         worst, ok = 0.0, True
         print(f"\nknown answer for new draws: this run against {a.compare_to}, rows pooled, in combined standard errors")

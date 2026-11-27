@@ -517,6 +517,11 @@ def main():
                          "a pair outside is passed over before it is built")
     ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
                     help="the strike information: keep only the proposals whose k lies in [LO, HI]")
+    ap.add_argument("--v-max-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
+                    help="the prior on the fastest-key speed cut to LO..HI m/s: keep only those proposals")
+    ap.add_argument("--edge-row", type=int, default=0, choices=range(len(H.SHIELD_ROWS_MM)),
+                    help="voice and re-check at this shield row's edge in place of the strictest (row 0): the "
+                         "registered fallback when no candidate stands at the strictest edge, report-only")
     ap.add_argument("--no-letoff", action="store_true",
                     help="a report-only target without the let-off term (the shield alone), at the pool, the build "
                          "and the re-check")
@@ -536,8 +541,12 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
-    global EXTRA_PINS, PIN_GUARD, NO_LETOFF, CENTRAL_PINS
+    global EXTRA_PINS, PIN_GUARD, NO_LETOFF, CENTRAL_PINS, EDGE_MM
     PIN_GUARD, NO_LETOFF = a.pin_guard, a.no_letoff
+    EDGE_MM = H.SHIELD_ROWS_MM[a.edge_row][0]
+    if a.edge_row:
+        print(f"REPORT ONLY: voiced and re-checked at the {EDGE_MM:g} mm edge, not valid at "
+              f"{H.SHIELD_ROWS_MM[0][0]:g} mm", flush=True)
     EXTRA_PINS = tuple(EXTRA_PIN_CHOICES[n] for n in dict.fromkeys(a.pin + (["k"] if a.pin_k else [])))
     CENTRAL_PINS = tuple(CENTRAL_PIN_CHOICES[n] for n in dict.fromkeys(a.central))
     if not set(CENTRAL_PINS) <= set(EXTRA_PINS):
@@ -558,6 +567,12 @@ def main():
         pool["L"] = pool["L"] * keep_k[None, :, None]
         print(f"the strike information keeps k in [{a.k_range[0]:g}, {a.k_range[1]:g}]: {int(keep_k.sum())} of "
               f"{len(keep_k)} proposals", flush=True)
+    if a.v_max_range:
+        v = pool["lay"].to_inst(pool["x"])["v_max"]
+        keep_v = (v >= a.v_max_range[0]) & (v <= a.v_max_range[1])
+        pool["L"] = pool["L"] * keep_v[None, :, None]
+        print(f"the fastest-key speed is cut to [{a.v_max_range[0]:g}, {a.v_max_range[1]:g}] m/s: {int(keep_v.sum())} "
+              f"of {len(keep_v)} proposals", flush=True)
     if a.c4_swing_max is not None:
         keep = pool["c4_swing"] <= a.c4_swing_max
         before = float((pool["base"][None, :, None] * pool["L"]).sum())
@@ -671,11 +686,12 @@ def main():
         order, target, spread, d2_med, n_pool = ranked(pool, spec)
         print(f"== {name}: pool {n_pool} pairs; target {dict(zip(pin_names(), np.round(target, 3).tolist()))}; "
               f"weighted median distance {d2_med:.3f}", flush=True)
-        tried, built, outside = [], 0, []
+        tried, built, outside, depth = [], 0, [], 0
         pins_all = pool_pins(pool) if CENTRAL_PINS else None
         for (i, s, d2) in order:
             if built >= S3.MAX_TRIES:
                 break
+            depth += 1   # how far down the ranked list this target went
             if CENTRAL_PINS and not central(pool, pins_all[i, s]):
                 outside.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2))   # not built, and not counted
                 continue
@@ -696,16 +712,17 @@ def main():
             if ok:
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
                 report[name] = dict(entry, target=dict(zip(pin_names(), target.tolist())), tried=tried, pool_pairs=n_pool,
-                                    outside_central=outside)
+                                    outside_central=outside, rank_depth=depth, edge_mm=EDGE_MM)
                 slug = name.replace(" ", "_")
                 json.dump({slug: dict(candidate=entry["candidate"])},
                           open(os.path.join(a.out_dir, f"{slug}.cand.json"), "w"), indent=1, default=float)
                 break
         if name not in report:
-            report[name] = dict(failed=True, tried=tried, outside_central=outside)
+            report[name] = dict(failed=True, tried=tried, outside_central=outside, rank_depth=depth, edge_mm=EDGE_MM,
+                                pool_pairs=n_pool)
         if CENTRAL_PINS:
-            print(f"  passed over before building, outside the centre in {list(CENTRAL_PINS)}: {len(outside)} nearer pairs",
-                  flush=True)
+            print(f"  passed over before building, outside the centre in {list(CENTRAL_PINS)}: {len(outside)} nearer pairs; "
+                  f"rank depth reached {depth} of {n_pool}", flush=True)
         json.dump(dict(p_median=p_med.tolist(), targets=report), open(os.path.join(a.out_dir, a.out_name), "w"),
                   indent=1, default=float)
     print(f"wrote {os.path.join(a.out_dir, a.out_name)}")

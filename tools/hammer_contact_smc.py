@@ -196,14 +196,17 @@ class Layout:
             ok &= (x[:, a] >= x[:, b]) & (x[:, b] >= x[:, c])
         return ok
 
-    def prior_draw(self, rng, n):
-        x = rng.uniform(self.box[:, 0], self.box[:, 1], (n, len(self.box)))
+    def prior_draw(self, rng, n, box=None):
+        """`box`: a sub-box of the prior's to draw from in its place (the prior cut in one coordinate); every other
+        coordinate then takes the value the uncut draw gives it under the same seed."""
+        box = self.box if box is None else box
+        x = rng.uniform(box[:, 0], box[:, 1], (n, len(box)))
         for g in self.ordered:
             x[:, list(g)] = np.sort(x[:, list(g)], axis=1)[:, ::-1]  # uniform on the ordered region
         if self.rejected:
             bad = ~self.in_support(x)
             while bad.any():  # whole rows redrawn until every rejected triple is in order
-                x[bad] = rng.uniform(self.box[:, 0], self.box[:, 1], (int(bad.sum()), len(self.box)))
+                x[bad] = rng.uniform(box[:, 0], box[:, 1], (int(bad.sum()), len(box)))
                 bad = ~self.in_support(x)
         return x
 
@@ -478,15 +481,30 @@ def cmd_prior(args):
     lay = LAYOUTS[args.stage]
     if not lay.rejected:
         sys.exit(f"stage {args.stage}: generation 1 from the prior is registered for stage 8 only")
-    x = lay.prior_draw(np.random.default_rng(args.seed), args.n)
+    box = None
+    if args.v_max_range:
+        # The prior on the fastest-key speed cut to a range inside its own: v_max is log-uniform, so the cut is a
+        # sub-interval of its unit coordinate. Draws made this way and draws of the uncut prior that fall inside the
+        # range sample the same cut prior, so they pool at equal base weight: log_q keeps the uncut prior's value,
+        # and a weighing must apply the same range to the uncut draws it pools them with.
+        span = np.log(V_MAX_CEIL / V_FF_STAGE5)
+        u = [float(np.log(v / V_FF_STAGE5) / span) for v in args.v_max_range]
+        if not 0.0 <= u[0] < u[1] <= 1.0:
+            sys.exit(f"--v-max-range must lie inside the prior's {V_FF_STAGE5:g} to {V_MAX_CEIL:g} m/s")
+        box = lay.box.copy()
+        box[lay.names.index("u_vmax")] = u
+    x = lay.prior_draw(np.random.default_rng(args.seed), args.n, box)
     for i, idx in enumerate(np.array_split(np.arange(args.n), args.chunks)):
         inst = {k: v.tolist() for k, v in lay.to_inst(x[idx]).items()}
         json.dump(dict(instruments=inst), open(f"{args.prefix}_c{i}.inst.json", "w"))
-    json.dump(dict(gen=1, stage=lay.stage, n=args.n, chunks=args.chunks, seed=args.seed, x=x.tolist(),
-                   log_q=np.full(args.n, -lay.log_vol).tolist(), z=None, z_mc_accept=None, fresh=args.n,
-                   kernel_alpha=1.0, is_fresh=[True] * args.n, from_prior=True),
-              open(f"{args.prefix}.meta.json", "w"))
-    print(f"generation 1 (stage {lay.stage}): {args.n} prior draws in {args.chunks} chunks")
+    meta = dict(gen=1, stage=lay.stage, n=args.n, chunks=args.chunks, seed=args.seed, x=x.tolist(),
+                log_q=np.full(args.n, -lay.log_vol).tolist(), z=None, z_mc_accept=None, fresh=args.n,
+                kernel_alpha=1.0, is_fresh=[True] * args.n, from_prior=True)
+    if args.v_max_range:
+        meta["v_max_range"] = list(args.v_max_range)
+    json.dump(meta, open(f"{args.prefix}.meta.json", "w"))
+    print(f"generation 1 (stage {lay.stage}): {args.n} prior draws in {args.chunks} chunks"
+          + (f", v_max cut to {args.v_max_range[0]:g}-{args.v_max_range[1]:g} m/s" if args.v_max_range else ""))
 
 
 def cmd_replay(args):
@@ -871,6 +889,8 @@ def main():
     pr.add_argument("--stage", type=int, required=True, choices=(8,))
     pr.add_argument("--n", type=int, required=True), pr.add_argument("--chunks", type=int, required=True)
     pr.add_argument("--seed", type=int, required=True), pr.add_argument("--prefix", required=True)
+    pr.add_argument("--v-max-range", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                    help="draw from the prior with the fastest-key speed cut to LO..HI m/s")
     p = sub.add_parser("propose")
     p.add_argument("particles"), p.add_argument("--n", type=int, required=True)
     p.add_argument("--chunks", type=int, required=True), p.add_argument("--seed", type=int, required=True)
