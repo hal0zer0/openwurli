@@ -37,6 +37,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
 | A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. **Step 3 run the same night:** a candidate and two corners stand and pass criterion 2 at both planes; the corners differ in hammer mass and hardly in felt, and criterion 2 cuts the pool's long-contact end. Both are put to the reviewers. |
+| A8, stage 9 (the bass strike point brought in) | Registered and run 2026-11-27 on the maintainer's go: 12,000 new draws, the known answer against stage 8 passed, no top-up. A frame of video measures A1's strike at 0.50 of its length on one Wurlitzer of unestablished model, and the primary pool strikes A1 at 0.44 to 0.56. **Step 3 the same day:** a candidate (pool pair 110) and five of the six corners stand; the lower k corner cannot be built. The technician's "about halfway" gives the same pair. Its bass is the branch's again and criterion 2 at C2 binds; the soft-treble collapse is largely gone and follows the felt, which is still not identified. The methods reviewer ruled that the candidate stands, labelled as the pool's centre before criterion 2 at C2. A listening set is rendered and unheard. Nothing is ported. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -3408,11 +3409,14 @@ the maintainer's go, which is not yet given.**
   pool: effective sample sizes 3425 against 3414 and 3422 against 3410 at the two corners, and
   the largest of the 48 percentile differences is 3.06 combined standard errors, against the
   bar of 4.
-  - *Disclosed:* ten of the 48 lie at or beyond 2 standard errors, all in one direction and
-    all on quantities that move together: the soft tail of the strain (its 90th percentile
-    0.214 against 0.222) and the z* and contact times that follow it, at both corners. It is
-    one fluctuation of the soft tail and not ten independent ones, and it is inside the bar
-    as registered.
+  - *Disclosed (re-worded 2026-11-27 on the methods reviewer's read of the table; the first
+    wording called it a fluctuation of the soft tail alone):* ten of the 48 lie at or beyond
+    2 standard errors. They are five quantities at both corners, and the corners share the
+    draws: the strain's 90th percentile (0.214 against 0.222), the bass z*'s 10th, the bass
+    contact's 90th, and the middle contact's median and 90th. Every z* percentile in every
+    grade is lower on the new draws, by 0.6 to 5 %. So it is a shift across the felt's
+    distribution toward the stiff side, and not only in its soft tail. It is consistent
+    with one correlated fluctuation and is inside the bar as registered.
 - **The stopping rule is met by every target, so there is no top-up.** The smallest row at
   either corner is 709 for the primary target and 643 over all ten weighings.
 - **The pools** (rows pooled, at the -12 mm plane; the far plane agrees to within 0.001 in
@@ -3480,6 +3484,8 @@ is now the check that binds.**
   at both planes (-0.11 / -0.02 dB at C2, +1.33 / +1.50 at C4).
   - *Disclosed:* both were run after the builds. The order registered for stage 8's step 3,
     which this step inherits, has them before.
+  - *The code is the same for the builds and the checks:* the tracked tools last changed at
+    `89e0a57`, before the builds, and no tracked file was modified between them.
 - **Rule 4's p** is the pool's weighted median, 2.48 / 2.51 / 2.50 (the prior's 2.5).
 - **The instruments** (bass / middle / treble where three figures are given; the two
   contact-time corners keep stage 8's names, and the two strain corners are named by their
@@ -3622,6 +3628,127 @@ is now the check that binds.**
     (4.8 to 5.4 mm) and it passes criterion 2 at C2 with 2.1 dB of room; the crown's end
     falls 1.85 mm short of the let-off gap.
 
+**Stage 9's difference table (2026-11-27; `local-docs/pickup-rev/stage9/table/`; the branch's
+rows are stage 8's, on the same law).**
+- *Soft treble:* a top note's tone level against the instrument's own C4 at the same MIDI
+  velocity, dB, at velocities 32 / 64 / 100 / 127, at the -12 mm plane.
+
+  | Note | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Upper k | Branch |
+  |---|---|---|---|---|---|---|---|
+  | C5 | +1.3 / +1.9 / +4.1 / +7.7 | +1.3 / +2.3 / +6.1 / +9.4 | -2.4 / +1.3 / +8.1 / +11.0 | +1.6 / +2.5 / +6.0 / +9.2 | -1.5 / +0.6 / +3.0 / +6.9 | +0.9 / +2.9 / +8.0 / +10.5 | -14.4 / -5.6 / +2.8 / +9.7 |
+  | C6 | -1.6 / +1.4 / +5.8 / +12.5 | +0.6 / +2.6 / +8.7 / +16.2 | -22.7 / -8.3 / +5.9 / +16.2 | -1.1 / +1.5 / +7.9 / +15.6 | -7.5 / -1.8 / +3.7 / +10.5 | -2.8 / +0.8 / +9.9 / +18.0 | -20.3 / -9.2 / +0.9 / +11.3 |
+  | F#6 | -15.0 / -8.3 / -1.7 / +6.4 | -7.4 / -4.8 / +2.2 / +10.7 | -29.9 / -23.7 / -9.3 / +5.3 | -11.9 / -7.5 / +0.4 / +9.4 | -36.8 / -15.4 / -4.8 / +4.4 | -15.3 / -9.6 / +1.2 / +10.7 | -49.5 / -31.6 / -10.4 / +3.7 |
+  | C7 | -29.4 / -25.2 / -13.8 / -3.5 | -21.4 / -16.3 / -7.7 / +1.6 | -44.1 / -40.3 / -15.6 / -2.0 | -25.7 / -19.4 / -9.2 / +0.9 | -56.8 / -33.1 / -28.1 / -10.0 | -22.7 / -17.1 / -5.6 / +4.4 | -57.9 / -53.5 / -39.7 / -14.1 |
+
+  - **The branch's soft-treble collapse is largely gone in the candidate:** at velocity 32
+    its F#6 stands 15 dB under its C4 against 50 on the branch, and its C7 29 dB under
+    against 58.
+  - **It still follows the treble felt, which is not identified.** With a treble z* of 0.10
+    to 0.24 mm (four instruments) F#6 stands 7 to 15 dB under C4 at velocity 32; at 0.41 and
+    0.47 mm, 30 and 37 dB; on the branch at 0.71 mm, 50 dB. Between the two felt corners C7
+    at a soft touch is 26 or 57 dB under C4.
+- *Velocity span* (attack level at MIDI 127 minus at 32, full chain, median over each grade's
+  keys, dB; v0.9.0 gives 16.4 / 17.6 / 19.9 and the branch 10.2 / 13.0 / 34.2): candidate 9.9
+  / 10.4 / 18.7; short-contact 10.2 / 8.9 / 15.2; long-contact 10.5 / 9.4 / 29.8; stiff-felt
+  10.1 / 8.7 / 16.4; soft-felt 10.1 / 12.0 / 25.7; upper k 10.5 / 8.4 / 16.6. The bass and
+  middle stay 6 to 9 dB narrower than v0.9.0's in every instrument built.
+- *Where the fundamental stops growing* (the MIDI velocity at which it peaks, and its level
+  at 127 against that peak in dB at the -12 / -120 mm plane):
+
+  | Note | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Upper k | Branch |
+  |---|---|---|---|---|---|---|---|
+  | A1 | 32, -16.5 / -27.7 | 32, -15.0 / -33.3 | 48, -11.9 / -19.6 | 32, -16.5 / -28.2 | 32, -14.9 / -31.8 | 32, -14.4 / -31.6 | 32, -17.1 / -25.7 |
+  | C2 | 32, -15.5 / -32.2 | 32, -14.6 / -32.5 | 48, -12.2 / -20.5 | 32, -15.5 / -33.1 | 32, -14.2 / -29.3 | 32, -13.8 / -27.4 | 32, -16.1 / -29.8 |
+  | C3 | 48, -12.7 / -20.7 | 48, -12.5 / -20.4 | 80 and 64, -8.6 / -11.6 | 48, -12.6 / -20.5 | 48, -10.4 / -15.1 | 48, -10.9 / -16.3 | 48, -11.8 / -18.7 |
+  | C4 | 96, -2.9 / -3.4 | 80, -5.5 / -6.8 | 64, -8.0 / -10.5 | 80, -5.3 / -6.6 | 96, -1.9 / -2.3 | 64, -7.6 / -9.9 | 80, -4.6 / -5.6 |
+
+  - **The bass fold is the branch's in every instrument built.** A1 and C2 peak at velocity
+    32 in five of the six, and at 48 in the long-contact corner, whose bass is struck twice.
+    At velocity 127 the fundamental reads 12 to 17 dB under its own peak at the -12 mm plane
+    and 20 to 33 dB under at the -120 mm plane. Between the two felt corners it moves by
+    under 2 dB at the -12 mm plane.
+  - On the candidate's A1 a harmonic first exceeds the fundamental at velocity 48.
+- *Criterion 6 (report):* the fundamental's rise at C2 / C3, dB, at the -12 mm plane and then
+  at the -120 mm: candidate 10.9 / 13.4 and 14.3 / 17.8; short-contact 9.9 / 13.0 and 14.2 /
+  17.4; long-contact 10.4 / 9.7 and 11.7 / 11.8; stiff-felt 9.9 / 13.1 and 13.0 / 17.4;
+  soft-felt 10.8 / 11.7 and 15.7 / 15.8; upper k 9.2 / 11.7 and 14.4 / 15.8; the branch 9.8
+  / 12.7 at the -12 mm plane. The line it reads is 6 dB.
+- **The candidate's two p corners both pass** the re-check and criterion 2 at both planes: at
+  p 1.5, +0.29 / +0.39 dB at C2 and +1.60 / +1.72 at C4; at p 3.5, +0.31 / +0.42 and +1.64 /
+  +1.75. Neither leaves the support. The treble's span is 16.9 and 19.0 dB (18.7 at the
+  pool's p) and the fold does not move. The one row that moves is C7 at a soft touch: 22.8
+  and 36.8 dB under C4 at velocity 32, against 29.4.
+- *The planes:* the soft-treble rows agree between the planes within 0.1 dB at a soft touch
+  and the velocity spans within 0.4 dB. The -120 mm plane deepens the bass fold, as it did
+  in stage 8.
+- **Not in the table:** both top-reed geometries; the keyboard balance; checks 10a and 10b,
+  which wait for the built at-strike reading; check T2, which needs a recording.
+
+**The methods reviewer's ruling on stage 9's result (2026-11-27), and what it registers.**
+- **The candidate stands as the registered output. No proxy for criterion 2 at C2 is added on
+  these draws.**
+  - Criterion 2 at C2 as an engine block alone is what was registered. The candidate passes
+    it, and the nearest pair's block is that rule doing its work.
+  - *Why no proxy now.* C4's bar came from a sample drawn by pool weight, placed by a rule
+    stated before the builds and checked out of sample. The only C2 verdicts on this pool are
+    the twelve builds, chosen by the centre rule and already seen. Calibrating on them and
+    re-weighting the same draws would design the target after its output.
+  - *Nor is a predictor in hand.* The pool stores C4's swing alone. The bass-reach pin is the
+    crown's end against the let-off gap, not the swing at the pickup. The margin is not a
+    function of C2's swing alone, and the built C2 swings do not follow k one way (the
+    largest at k 1.91, the smallest at 0.94). So the record supports no direction in k for
+    the lean that finding 1 describes.
+  - *Its own miss, as it states it:* it accepted criterion 2 at C2 as an engine block on a
+    pool-wide three of 60 without asking where the failures sat. The branch's instrument
+    fails C2 and strikes A1 at 0.51, where the band centres, and that was on the record when
+    stage 9 was confirmed.
+  - **The candidate's label, required:** "the pool's median in every pin. The pool carries
+    criterion 2 at C4 by the proxy and at C2 not at all. The nearest pair was blocked at C2
+    (-0.20 / -0.12 dB); the candidate passes by +0.30 / +0.40 dB. An unknown share of the
+    pool near its centre is blocked at C2, so this is the centre before that check."
+    Wherever this pool's median is called a posterior median it means before criterion 2 at
+    C2. The 11 mm edge is already handled this way: the pool is weighed over the shield
+    rows, the build voices at the strictest edge, and the pairs passed over are reported.
+  - *Carrying C2 in the target is a next stage,* by the path C4 took: a seeded sample by pool
+    weight from a pool of stage 9's kind (its size fixed beforehand, 60 or more), the bar
+    placed by a rule stated before the builds, fresh draws for the target, and an
+    out-of-sample check on the next builds. Whether that runs before anything ships is the
+    maintainer's call. It sits with his open question on whether the 2026-11-24 decision
+    that criterion 2 does not block covers the choice of what ships.
+- **The size of the C2 block, on stage 8's pool sample (report-only, as ruled; no build;
+  `local-docs/pickup-rev/stage9/size_c2.py`).** Stage 9's primary target over stage 8's is an
+  indicator on each draw: k inside the band and the C4 swing as drawn under the ceiling (the
+  let-off term is in both). So the pairs of stage 8's sample that meet it are a sample of the
+  primary pool on stage 8's draws, each with weight one.
+  - Of the 99 pairs drawn, 24 have k inside the band and 16 also lie under the ceiling: an
+    effective sample of 16.
+  - **Eleven of the 16 have no voicing at the 11 mm edge** (0.69; 95 % interval 0.44 to
+    0.86), at A1 or another note of the lowest nine. Two more cannot hold a contact at the
+    pool's p. Over the whole of stage 8's sample the edge took 32 of 99.
+  - Three were built. One is blocked at C2 (-0.13 / -0.05 dB, with the largest C2 swing of
+    the three, 8.3 mm); the other two pass (+0.28 / +0.37 dB at 7.1 mm, +2.25 / +2.52 at
+    4.7 mm). **Three is too few to size the C2 block** (the interval is 0.06 to 0.79), and
+    nothing new is built for it now, as ruled.
+  - **What it does show: most of the primary pool cannot be built at the strictest shield
+    edge.** Struck at mid-reed with the let-off met, the lowest notes swing past 11 mm at the
+    fastest key speed in about two draws of three. Those draws carry their weight at the
+    wider shield rows (12 to 14 mm and beyond). The candidate itself needs 10.85 mm. So the
+    centre as built is the pool's centre before the 11 mm edge as well as before criterion 2
+    at C2, and of the two the edge takes the larger share that can be measured here. This
+    goes back to both reviewers.
+- **The listening set stands as registered,** five at each plane, with no stand-in for the
+  lower k corner. The centre without the let-off term belongs to another target and also
+  misses the let-off (by 0.45 mm), so it would confound k with the let-off. A corner with the
+  reach unpinned, designed after the failure, would be an instrument made after the fact; if
+  it is wanted it is registered for a next stage. The mapping's text is amended before
+  anything is heard (under the set's registration below).
+- **The two known answers stand as disclosed.** The tools were the same code for the builds
+  and the checks, both checks are stage 8's own definitions, and both passed, so nothing was
+  changed with the builds in view. The condition, that the record names the tools' commit,
+  is met above. The next stage keeps the order.
+- **The weighing's known-answer disclosure is re-worded** (above): it had described its own
+  table as a fluctuation of the soft tail alone. The pass stands.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -3690,18 +3817,31 @@ and nothing is picked by ear. No response to stage 8's set has been recorded.
 - **What a response means** is the mapping under decision 8, unchanged.
   - A certain "worse" on the candidate, against a corner or against the reference, is the
     reject: a finding and a re-examination, never a pick.
+  - *Amended by the methods reviewer after the renders and before anything is heard (text
+    only; nothing is rendered again):* a finding on a corner is attributed to everything in
+    which that corner differs from the candidate as built, and not to its pin alone. The
+    two bullets below are the amended ones; as first registered they read the felt corners
+    as a statement about the felt and the upper k corner as one about the band's upper edge.
   - A certain "worse" on a felt corner alone, or a certain preference between the two, is the
-    finding that the felt's remaining uncertainty can be heard. These two corners differ in
-    z* by 3 to 4.5 times, so it is a statement about the felt, and it raises the priority of
-    the felt measurements.
-  - A certain "worse" on the upper k corner alone is the same kind of finding about the upper
-    edge of the strike point's band.
+    finding that the remaining uncertainty can be heard. The two corners differ in z* by 3
+    to 4.5 times and also in the hammer (2.10 to 2.26 g at the stiff end, 1.23 to 1.47 g at
+    the soft: 1.5 to 1.8 times). Their contrast is the felt and the hammer together, and the
+    priority it raises is for both measurements.
+  - A certain "worse" on the upper k corner alone is a finding of the same kind. That corner
+    differs from the candidate by 0.14 in k (A1 struck at 0.56 against 0.51). It also
+    carries 1.2 to 1.8 times the candidate's hammer (2.08 / 2.80 / 2.81 g against 1.71 /
+    1.55 / 1.77) and a bass z* of 0.29 mm against 0.48. So it is not a finding about the
+    upper edge of the strike point's band alone.
   - A certain "better" on the candidate counts as an accept only if it holds against all
-    three corners heard.
+    three corners heard, and an accept is labelled "k heard on the upper side only".
   - *Against the reference:* the candidate and the branch's instrument strike the bass at
     the same point (k 1.70 and 1.69). A certain difference between them in the bass is heard
     across the felt and the hammer, not across the strike point.
 - A statement between the planes, or between this set and stage 8's, is a note only.
+- **Rendered 2026-11-27, after this registration; nothing has been heard.** The two pieces
+  are matched at -45.2 and -41.5 LUFS integrated at the -12 mm plane and at -45.1 and -41.4
+  at the -120 mm plane; the largest gain applied is 0.47 dB. Nothing clips: the largest peak
+  in the set is -25.1 dBFS. The files are quiet, as stage 8's are.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
