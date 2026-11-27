@@ -36,7 +36,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
-| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. Its first generation waits on the methods reviewer's read of the registration. |
+| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. Generation 1 runs next. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -844,6 +844,29 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
    - An accept is not needed for the candidate to stand. The methods ruling's condition 3 (an
      accept counts only if it holds at both corners) applies to a stated-certain "better".
    - The maintainer has this reading and can correct it.
+   - **The methods reviewer (2026-11-26): the decision meets its conditions, and no explicit
+     accept is needed.** The guard was always a veto. With no certain response the record says
+     "no objection by ear", never "accepted by ear". It closes one gap in the reading above:
+     the maintainer's words are comparative, and every certain comparison is a "better" for
+     one instrument and a "worse" for another. So the comparisons are mapped before any
+     listening:
+     - a certain "worse" on the candidate, against a corner or against any reference heard, is
+       the reject: a finding and a re-examination, never a pick. What ships meanwhile is the
+       maintainer's call;
+     - a certain "worse" on a corner alone does not reject the candidate and does not by
+       itself send the priors back. A corner is never shipped, and moving the range on a
+       preference would be the ear setting the felt. It is recorded as a finding that the
+       remaining uncertainty in the felt can be heard, which raises the priority of the felt
+       measurements. A click heard on the stiff corner ties to the service manual's remark, a
+       physical basis the physics review can weigh;
+     - a certain "better" on the candidate counts as an accept only if it holds against both
+       corners. A certain preference between the two corners alone is the same
+       audible-uncertainty finding.
+     - What is heard is registered before listening: the candidate, both corners, and whether
+       the instrument now on the branch is played as a reference. Blind and level-matched as on
+       2026-11-25, the labels resolved only after the responses are recorded.
+     - This mapping interprets the maintainer's words, so it is put to him beside the reading
+       above, and he may correct either.
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
 before stage 8 is registered; `tools/contact_bound_window.py`,
@@ -1931,7 +1954,8 @@ new prior's support is not inside the old one, so nothing stored can seed it.
   pooled, one candidate by the centre rule voiced at the 11 mm edge, the two corners at the
   pool's 10th and 90th percentile of ff contact time, the blocking checks, and the contact
   counts reported beside them. Three consequences of the new prior are stated now:
-  - the centre rule sets p to the prior's median, which is now 2.5 in every grade;
+  - the centre rule sets p to the prior's median, which is now 2.5 in every grade (amended
+    before the draw by the methods ruling below: the pool's median per grade);
   - the difference table's two p corners are 1.5 and 3.5;
   - wherever those rules name the validity flag, it is the cap at half the candidate's own
     thickness for the note's grade.
@@ -1939,6 +1963,47 @@ new prior's support is not inside the old one, so nothing stored can seed it.
 - **Cost.** About an hour to an hour and a half for a generation, on nine processes at low
   priority, as a resumable user service (`tools/stage8_strikes.sh`; each chunk's output is its
   checkpoint).
+
+**The methods reviewer's ruling on this registration (2026-11-26, before any draw): sound to draw
+under, with two additions, both registered here before the draw.**
+- It checked the prior's known answers with its own quadrature and Monte Carlo, and they match
+  (acceptance 0.66376; the z* medians and percentiles; 12.3 %; the strain's percentiles; the
+  supports). The own-weight pool is the form it ruled valid earlier. Generation 1 from the prior
+  with stage 6's stopping rule is right. The dry run is adequately disclosed.
+- **Addition 1, on the term table.** It is a report and not an attribution: the cap and F4 both
+  trim the soft end, so their own cuts overlap and do not add. "No term cuts the stiff end" is
+  given a statistic: under each term alone, the strain's 10th percentile lies within a factor
+  of 1.5 of the prior's 0.040. A term that fails it cuts the stiff end.
+- **Addition 2, report only: how far the pool's centre leans on the guessed floor.** The pool's
+  weighted median z* per grade with the strain truncated from below at 0.06 and at 0.12, each
+  an exact re-weighting of the same draws (under the prior they drop about 25 % and 49 %).
+  - The strain's floor of 0.03 is a labelled guess and nothing cuts the stiff end, so the centre
+    rule's candidate leans on that guess by construction. This line is how the release record
+    shows by how much. It selects nothing.
+  - A floor below 0.03 cannot be shown without new draws, and the record says so.
+- **Step 3's rule 4 is amended, and its re-solve completed** (in place of "p goes to the prior's
+  median, 2.5" above):
+  - *p goes to the pool's weighted median of p in each grade,* with the prior's 2.5 reported
+    beside it. The old 2.85 was the prior's median only because p was unidentified. Here a
+    validity term can move p: the cap compares the peak compression with the thickness, and at
+    a soft strain a low p fails it. Where p stays unidentified the pool's median is 2.5 within
+    sampling noise and nothing changes; where it moves, the prior's median would put the
+    candidate where the target has thinned.
+  - *Which coordinate takes the re-solved z\*.* Each grade's thickness is held at the pair's
+    own, which keeps the sourced order and is what calipers would measure. The grade's
+    effective strain, z* over thickness, takes the change.
+  - *The support check* is that effective strain lying in the prior's range for one grade,
+    0.026 to 0.575 (the strain's range widened by the material factor). Outside it the next
+    pool pair is taken, and that is reported.
+  - The shared strain and its material factors are not re-imposed on the substituted vector:
+    they are a guessed structure of the prior, and the vector is a pinned substitute and not a
+    particle. The spread between the grades' effective strains that it implies is reported.
+  - *The two p corners, 1.5 and 3.5 (confirmed),* use the same re-solve. A corner that leaves
+    the support or fails the cap is reported as outside the model, and no conclusion by ear
+    can hold at it.
+  - *The validity flag at the candidate's own thickness, per grade (confirmed).* The first
+    drift guard's "largest peak compression against 2.5 mm" becomes "against half the grade's
+    thickness". The two felt corners are other pairs and are checked at their own thicknesses.
 
 **A8. Step 3 on the new posterior, with two amendments to its rules (§5o).**
 1. **Rule 7, the re-check, runs every registered falsifier before any listening:** the corrected

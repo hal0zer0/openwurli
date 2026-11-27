@@ -13,7 +13,13 @@ Reported per verdict corner:
     corners), and each row's share of the evidence;
   - what each term cuts on its own (the pass share over the proposals as weighted to the prior, and the shared
     strain's percentiles under that term alone): the cap at the ff strike, F4, the let-off with the cap at v_max, and
-    each shield row;
+    each shield row. A report and not an attribution: the terms' cuts overlap and do not add. Beside each, whether
+    the strain's 10th percentile under that term alone stays within STRAIN_P10_FACTOR of the prior's (the registered
+    form of "no term cuts the stiff end");
+  - REPORT ONLY: the pool's median z* per grade with the shared strain truncated at each of STRAIN_FLOOR_PROBES, an
+    exact re-weighting of the same draws. The prior's strain floor is a labelled guess and no term cuts the stiff
+    end, so this shows how far the pool's centre leans on that guess. A floor below the prior's cannot be shown
+    without new draws;
   - the weighted 10th, 50th and 90th percentile of the shared strain, each grade's thickness, z*, p and hammer mass,
     the felt loss, k, v_max and the bass blank, with the prior's beside them; each grade's ff contact time (the
     median over the run's notes in the grade, in periods), C4's, the share of ff strikes with more than one contact,
@@ -54,6 +60,8 @@ C4_MIDI = 60
 # The physics review's expectations for the shared strain (registered as guesses): the posterior's 90th percentile
 # below the prior's, and its 10th within this factor of the prior's.
 STRAIN_P10_FACTOR = 1.5
+# The methods reviewer's probes of the strain's floor (the prior's 0.03 is a labelled guess): twice and four times it.
+STRAIN_FLOOR_PROBES = (0.06, 0.12)
 PRIOR_DRAWS = 1_000_000   # prior draws for the prior's own percentiles
 PRIOR_SEED = 0
 KNOWN_WEIGHING = "3 term dropped, F4 on the current law"   # a6_reweigh's label for this tool's target
@@ -165,6 +173,12 @@ def weigh(gens, ex):
         if "strain" in inst:
             row["strain"] = wq(inst["strain"], wr)
             row["h_mm"] = {g: wq(inst["h_mm"][:, gi], wr) for gi, g in enumerate(GRADES)}
+            row["strain_floor_probe"] = {}
+            for floor in STRAIN_FLOOR_PROBES:   # the strain truncated from below: an exact re-weighting
+                wf = wr * (inst["strain"] >= floor)
+                row["strain_floor_probe"][f"{floor:g}"] = dict(
+                    weight_kept=float(wf.sum() / wr.sum()),
+                    z_median_mm={g: wq(inst["z_star"][:, gi] * 1e3, wf)[1] for gi, g in enumerate(GRADES)})
         pw = ws.ravel()  # each grade's contact is the pair's own (its split sets the grades)
         row["contact_T1"] = {g: wq(tc[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
         row["struck_more_than_once"] = {g: wshare(multi[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
@@ -208,9 +222,16 @@ def show(title, res, prior):
     print(f"\n{title}: {res['n']} proposals")
     print("  row shares of the evidence: " + ", ".join(f"{lo:g}-{hi:g} mm {s:.2f}"
                                                         for (lo, hi), s in zip(H.SHIELD_ROWS_MM, res["row_share"])))
-    print("  what each term cuts on its own (pass share under the prior; the shared strain's p10/50/90 under it):")
+    print("  what each term cuts on its own (pass share under the prior; the shared strain's p10/50/90 under it). "
+          "A report, not an attribution: the cuts overlap and do not add.")
     for name, d in res["terms"].items():
-        print(f"    {name:44s} {d['pass_share']:.3f}" + ("" if d["strain"] is None else f" | s {t(d['strain'], '.3f')}"))
+        line = f"    {name:44s} {d['pass_share']:.3f}"
+        if d["strain"] is not None:
+            lo, hi = prior["strain"][0] / STRAIN_P10_FACTOR, prior["strain"][0] * STRAIN_P10_FACTOR
+            d["stiff_end_uncut"] = bool(lo <= d["strain"][0] <= hi)
+            line += (f" | s {t(d['strain'], '.3f')} | p10 within a factor of {STRAIN_P10_FACTOR} of the prior's "
+                     f"{prior['strain'][0]:.3f}: {'holds' if d['stiff_end_uncut'] else 'FAILS'}")
+        print(line)
     for name, r in res["rows"].items():
         print(f"  {name:12s} ESS {r['ess']:6.0f} ({r['distinct']} distinct) | split "
               + ", ".join(f"{sp} {v:.2f}" for sp, v in r["split"].items()))
@@ -224,6 +245,9 @@ def show(title, res, prior):
         for g in GRADES:
             unit = {"z_mm": " mm", "p": "", "m_g": " g"}[key]
             print(f"    {label}, {g:7s}{unit:3s} {t(r[key][g], f)}  [{t(prior[key][g], f)}]")
+    for floor, d in r.get("strain_floor_probe", {}).items():
+        print(f"    REPORT ONLY, strain truncated at {floor} ({d['weight_kept']:.2f} of the pool's weight kept): median z* "
+              + ", ".join(f"{g} {d['z_median_mm'][g]:.2f}" for g in GRADES) + " mm")
     for key, label in (("tau_d_ms", "felt loss ms"), ("k", "k"), ("v_max", "v_max m/s"), ("bass_blank_mil", "bass blank mil")):
         print(f"    {label:20s} {t(r[key])}  [{t(prior[key])}]")
     print("    ff contact, periods  " + " ".join(f"{g[0]} {t(r['contact_T1'][g])}" for g in GRADES)
