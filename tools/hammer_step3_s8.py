@@ -341,12 +341,25 @@ def build(pool, i, s, p_med, measured):
         target = float(np.median([notes_run[m]["t_contact_T1"][j] for m in gn]))
         lo_, hi_ = (np.log(e * h_mm[g] / MM_PER_M) for e in EFFECTIVE_STRAIN)
         own = float(np.log(inst["z_star"][g]))
-        crossings = 0
+        crossings, widened, wide = 0, False, None
+
+        def contact_on(grid):
+            return np.median([S3.strike(S3.reed(m, *run[m]["variant"][1:]), np.exp(grid), p_med[g], inst["m_h"][g],
+                                        inst["v"], run[m]["d_s"], inst["tau_d"])["t_contact_T1"] for m in gn], axis=0)
         for level in range(2):
             grid = np.linspace(lo_, hi_, S3.ZSOLVE_GRID)
-            med = np.median([S3.strike(S3.reed(m, *run[m]["variant"][1:]), np.exp(grid), p_med[g], inst["m_h"][g],
-                                       inst["v"], run[m]["d_s"], inst["tau_d"])["t_contact_T1"] for m in gn], axis=0)
+            med = contact_on(grid)
             cross = np.nonzero(np.diff(np.sign(med - target)))[0]
+            if cross.size == 0 and level == 1:
+                # The second pass strikes a finer batch than the first, and a batch's integration step is set by its
+                # stiffest member, so the two passes differ by the integrator's step error. When the crossing lies
+                # within that error of a first-pass grid point, the first pass can bracket it on the wrong side of
+                # the point and the second then finds no crossing inside the bracket. The bracket is widened by one
+                # first-pass step each way and struck once more. A pass that solved before is untouched by this.
+                grid = np.linspace(*wide, S3.ZSOLVE_GRID)
+                med = contact_on(grid)
+                cross = np.nonzero(np.diff(np.sign(med - target)))[0]
+                widened = True
             if cross.size == 0:
                 return None, (f"step 4: {GRADES[g]} contact {target:.3f} T1 is not reached at p {p_med[g]:.3f} with the "
                               f"effective strain inside {EFFECTIVE_STRAIN[0]:.3f} to {EFFECTIVE_STRAIN[1]:.3f}")
@@ -356,6 +369,8 @@ def build(pool, i, s, p_med, measured):
             # grade's contact. The one nearest the pair's own z* is taken: the smallest change to the pair.
             k0 = min(cross, key=lambda k: 0.0 if grid[k] <= own <= grid[k + 1]
                      else min(abs(grid[k] - own), abs(grid[k + 1] - own)))
+            if level == 0:
+                wide = (grid[max(k0 - 1, 0)], grid[min(k0 + 2, len(grid) - 1)])
             lo_, hi_ = grid[k0], grid[k0 + 1]
         zg = float(np.exp(np.interp(target, sorted([med[k0], med[k0 + 1]]),
                                     [lo_, hi_] if med[k0] <= med[k0 + 1] else [hi_, lo_])))
@@ -366,6 +381,8 @@ def build(pool, i, s, p_med, measured):
         ch = np.array(after) / np.array(before) - 1
         dchange[GRADES[g]] = dict(target_T1=target, median_after_T1=float(np.median(after)), crossings=crossings,
                                   per_note_change_min=float(ch.min()), per_note_change_max=float(ch.max()))
+        if widened:   # recorded only where it happened, so a report without it reads as it always did
+            dchange[GRADES[g]]["second_pass_widened"] = True
     eff = np.array(z_new) * MM_PER_M / h_mm
     rep["step4"] = dict(p=p_med.tolist(), p_before=np.asarray(inst["p"]).tolist(),
                         z_star_mm=[z * MM_PER_M for z in z_new],
