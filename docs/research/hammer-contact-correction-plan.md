@@ -3317,6 +3317,22 @@ the maintainer's go, which is not yet given.**
       refitted clamp line already lands outboard of the bar face seen in the frame, and a
       larger term would push it further from a face that is visible. The rows with the term
       left out and with it whole are weighed beside the target either way.
+    - **The methods reviewer's ruling, before the weighing: keep. The target's band stays at
+      0.427 to 0.590, k 1.416 to 1.934.**
+      - *What survives the withdrawal:* the direction reproduces and the size does not, and
+        the physics review's refit bounds the term from the frame's side. The consistent net
+        is about 0 to +0.015, and the range as fixed, 0 to 0.025, covers all of it.
+      - *The alternatives move less than the band resolves.* Fixing it anew on 0 to 0.015
+        would move each edge by about 0.016 in k, on a band 0.52 wide, and would bring in a
+        number nobody registered, after a withdrawal and with the read in sight. Dropping the
+        term discards a sign that is still likely; that row is already a report.
+      - **The range is re-based.** It now stands as a covering of the physics review's
+        frame-bounded 0 to +0.015 net and no longer on the reader's figure. The target's
+        centre sits 0.005 above the middle of that consistent range, about 0.016 in k.
+      - **The row with the term whole (k 1.466 to 1.965) is now outside the consistent
+        values.** It is still weighed, since it was registered, and is labelled "beyond what
+        the frame allows" in the result.
+      - A later re-read of the spacings is a report.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
