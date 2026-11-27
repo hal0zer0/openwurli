@@ -4307,6 +4307,19 @@ corrected (2026-11-27; no draw of stage 10 had been weighed).**
     that were the fault lie outside stage 9's target (k 2.16 to 2.46).
 - The fault can only pass a pair over, never build a wrong instrument: a pair that solves is
   solved on the fine grid as before.
+- **The three pairs of stage 8's sample, built and scored (report-only;
+  `local-docs/pickup-rev/stage8/sample_fix/`). The proxy's bar agrees with the engine on all
+  three.**
+
+  | Pair | C4 ff swing as drawn (as built), mm | The proxy at 3.72 mm | Criterion 2 at C4, margin dB (-12 / -120 mm) | At C2 |
+  |---|---|---|---|---|
+  | 156, code | 4.52 (4.57) | fails | -1.02 / -0.74: fails | +1.79 / +1.98 |
+  | 8226, damper-felt | 2.85 (2.90) | passes | +0.64 / +0.87: passes | +0.71 / +0.82 |
+  | 7261, code | 2.90 (2.98) | passes | +0.54 / +0.78: passes | +2.14 / +2.38 |
+
+  - None lies in the calibration's overlap (3.32 to 3.67 mm) or in its gap (3.67 to 3.78).
+    With them the sample's pass share at both planes would read 39 of 63, where it read 37
+    of 60: 0.62 both ways. The bar stays where it was registered.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
