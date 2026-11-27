@@ -2081,7 +2081,7 @@ with its soft end trimmed. The felt is not identified by recordings or measureme
     The centre rule's candidate leans on that guess to this degree. A floor below 0.03 cannot be
     shown without new draws.
   - For scale, the instrument on the branch has 2.24 / 1.44 / 0.71 mm: softer than this pool's
-    90th percentile in the bass and middle, and softer than its median at any of these floors.
+    90th percentile in every grade, and softer than its median at any of these floors.
 - **Contact, rows pooled.** The grades' ff contact times, in periods: bass 0.16 / 0.26 / 0.55,
   middle 0.20 / 0.33 / 0.83, treble 0.40 / 0.94 / 1.15; C4 0.18 / 0.26 / 0.41.
   - Share of ff strikes with more than one contact: bass 0.57, middle 0.16, treble 0.15, C4
