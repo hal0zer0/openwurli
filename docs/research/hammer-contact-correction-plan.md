@@ -2389,8 +2389,10 @@ of the integrator, which reproduces ours exactly).**
   them, not the felt.**
   - *The mechanism:* a short, nearly elastic contact against an effective mass leaves the hammer
     nearly at rest when the two masses are close, and the reed comes back about half a period
-    later. The candidate strikes A1 at 0.79 of its length, on mode 2's node, where the reed's
-    effective mass is 2.3 to 3.3 g across the bass against a hammer of 1.6 g.
+    later. The candidate strikes A1 at 0.79 of its length, where the reed's effective mass is
+    2.3 to 3.3 g across the bass against a hammer of 1.6 g. (The review first placed that strike
+    on mode 2's node and withdrew it: with the reed's tip mass the node is at 0.92 of the
+    length. The reading rests on mode 1 and is unchanged.)
   - *With the strike moved and all else as built:* at 0.50 of the length every bass note tried
     is struck once; at 0.61 (the pool's median k) the lowest four are struck once. The branch's
     soft bass felt at the candidate's strike point is still struck twice.
@@ -2882,6 +2884,103 @@ read is back and before any draw).**
   both corners), each within four combined bootstrap standard errors, and the effective sample
   sizes within 10 %. It is worth having beyond the seeds because the strike runner has changed
   since stage 8 (the saving after every note).
+
+**Registered 2026-11-27 before the frame read is back: the allowance for other units, and the
+mapping from the read to k (the physics review's, both labelled).**
+- **The allowance is 0.06 of the free length, as a half-width, a labelled judgement.** Three
+  parts in quadrature (0.056, rounded up): one hammer's own offset from the strike law, the
+  model's registered scatter of 1.5 mm each way, 0.024 of A1's 63.6 mm; placement in service
+  and from unit to unit, a few millimetres and no figure held, 0.04, a guess; and the model,
+  a 200-series of unstated type, 0.03, a guess. It does not include the read's own
+  uncertainty, which is to include the tip's position as well as the crown's and the clamp
+  line's.
+- **The mapping keeps the fraction and not the distance:** a strike at fraction f of the real
+  reed's free length is a strike at fraction f of the model's whole length, so A1 is struck at
+  74.93 f mm and k = ln(5.677 f) / 0.6252.
+  - k at f of 0.35 / 0.45 / 0.50 / 0.55 / 0.60 / 0.65 / 0.70 / 0.80: 1.10 / 1.50 / 1.67 /
+    1.82 / 1.96 / 2.09 / 2.21 / 2.42.
+  - *Why:* in the model a strike point acts through where it sits on the mode shape. The review
+    built A1 on the model's 74.93 mm and on the frame's 63.6 mm, each brought to pitch, and
+    mode 1's shape agrees at equal fraction within 0.006 and its effective mass within 6 %.
+    Mode 2 does not map (its node sits at different fractions on the two), which is the open
+    question of the reed's free length.
+  - *The fallback bound's sensitivity* maps to k of 1.82, 1.96 and 2.09 for 0.55, 0.60 and 0.65.
+
+**Stage 9: registered 2026-11-27, before any draw and before the frame read is back. It runs on
+the maintainer's go, which is not yet given.**
+- **Seen before this registration.** All of stage 8 and its step 3: the pool's percentiles, the
+  eight instruments built and their scores, and the sample of 60. The proxy's calibration. Not
+  seen: the frame; any draw of stage 9; stage 8's draws under any term added here (one such
+  run was made as a test of the code path and its output deleted unread). The options added
+  for this run were exercised on the 45 throwaway draws alone, and those numbers are not used.
+- **The draws:** 12,000 from stage 8's prior, unchanged (seed 9001), in three chunks (strike
+  seeds 9101 to 9103), with stage 8's notes, contact-only notes and options, on the runner
+  that saves after every note.
+- **The known answer comes first.** Stage 8's registered target is weighed on the new draws and
+  compared with stage 8's pool: the 48 percentiles each within four combined bootstrap standard
+  errors, and the effective sample sizes within 10 %. If it fails, nothing further is read
+  until the cause is found.
+- **Four targets, all exact re-weightings of the same draws.** Each is stage 8's target with
+  the ceiling on C4's ff swing (3.72 mm, at both corners), and then with or without the strike
+  information and with or without the let-off term.
+  - **The primary target has both.** The other three are reported: their pool percentiles and
+    one centre instrument each.
+  - *The strike information, measurement branch.* It applies if the frame read gives the
+    crown's centre with an uncertainty of its own of 0.1 of the free length or less. A1's
+    strike lies within the read plus or minus the square root of (the read's uncertainty
+    squared plus 0.06 squared), in the fraction; both edges are mapped to k as above and cut
+    at the prior's range for k.
+  - *The strike information, judgement branch.* It applies otherwise. A1 is struck at or under
+    0.6 of its length: k at or under 1.96. The pool's percentiles and the candidate's k are
+    also reported with the bound at 1.82 and at 2.09.
+  - *Topping up.* If any row of any target has an effective sample size under 300 at either
+    corner, further blocks of 12,000 prior draws are added (seeds 9002 and 9003; strike seeds
+    9201 to 9203 and 9301 to 9303), to 36,000 at most.
+  - *If the primary target is still under 300 after that,* the strike information and the
+    let-off term cannot both be met: a finding. In the measurement branch the primary is then
+    the band alone, with the let-off reported as failing. In the judgement branch the result
+    is reported as it stands and goes back to the reviewers.
+- **The read** (`tools/stage8_weigh.py` with this run's options), for each of the four targets:
+  what stage 8 read, and besides it the ceiling and the strike information in the term table;
+  the pool's weight with a C4 swing inside the proxy's overlap (3.32 to 3.67 mm); the table of
+  median z* with the strain's floor at 0.06 and 0.12; and, between the targets, what the
+  let-off term moves and what the strike information moves, in k and in the bass.
+- **Expectations, registered as guesses.**
+  - The physics review's two on the strain, as in stage 8, read on the primary target.
+  - Under the judgement branch the pool piles against the bound: the 90th percentile of k lies
+    within 0.05 of 1.96. If so the record says the candidate's k is set by the bound's edge.
+  - The ceiling lowers the hammers: the pool's median mass in C4's grade lies under stage 8's
+    2.31 g.
+  - With the let-off term on, the pool's median k is higher than with it off.
+- **Step 3 on the primary target's pool** (`tools/hammer_step3_s8.py`): seven instruments.
+  - The centre rule's pins are what the checks pin (the three contact times, the bass reach,
+    the level margin, the felt loss) and, beside them, the strain (the mean over the grades of
+    the log of z* over thickness) and k.
+  - *The instruments:* the candidate at the pool's median in every pin; two contact-time
+    corners, the three contact times at the 10th and at the 90th percentile; two strain
+    corners, the strain at the 10th and the 90th; two k corners, k at the 10th and the 90th.
+    In each the other pins stay at their medians. The stiff strain corner is labelled as set
+    by the prior's floor, and a k corner at the bound's edge as set by the bound.
+  - Rule 4 as amended (the pool's median p; the crossing nearest the pair's own z*; the
+    support in effective strain), the voicing at the 11 mm edge, the re-check, and criterion 2
+    in the engine at both planes on everything built, as in stage 8's step 3. At most 25
+    pairs are built per instrument; one that finds none is reported as failed.
+  - *The per-pin drift guard is enforced:* a corner must end nearer its own target than the
+    centre's value in each pin that defines it; the candidate nearer the median than either
+    corner value in every pin that has corners. Every pin's drift is reported.
+  - *Reported per instrument:* its pool percentile in every coordinate; its first-contact and
+    summed contact durations; where it strikes A1; its bass evenness and re-strike counts; the
+    proxy's verdict beside the engine's (the out-of-sample table).
+  - One centre instrument is built for each of the three other targets, by the same rule
+    inside that target's pool, report-only.
+- **The listening set** is registered after the instruments stand and before anything is heard:
+  the candidate, both k corners, both strain corners, and the branch's instrument as reference.
+- **What the result will be.** A candidate whose bass strike point is set by a labelled
+  judgement or by a read of one unit, whichever branch runs, and said so; whose hammers are
+  bounded by a proxy of criterion 2 at the conventional ff speed; and whose felt is still not
+  identified by recordings or measurement.
+- **Cost.** About 100 minutes for the draws, then one to two hours for the instruments and
+  their engine scores.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing

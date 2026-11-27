@@ -54,7 +54,7 @@ from hammer_contact import (BASS_BLANK_LEVELS_IN, BASS_REEDS, MIDI_LOWEST, MM_PE
                             VOICED_OFFSETS_MM, grade_of)
 from hammer_contact_score import SCORED  # noqa: E402
 from hammer_contact_score3c import (DPEAK_MAX_FRACTION, F4_NOTES, LETOFF_GAP_MM, LETOFF_NB, PRIMARY,  # noqa: E402
-                                    band_pass, dpeak_caps, load_refs, score, shield_inputs, shield_need)
+                                    band_pass, dpeak_caps, load_refs, score, shield_need)
 
 GRADES = S3.GRADES
 EDGE_MM = H.SHIELD_ROWS_MM[0][0]      # the strictest shield edge: a voicing valid at every admitted clearance
@@ -83,6 +83,13 @@ PIN_NAMES = ("contact bass T1", "contact middle T1", "contact treble T1", "bass 
 # rule 4's re-solve, so the pin means the same thing before and after a build.
 EXTRA_PINS = ()
 EXTRA_PIN_CHOICES = {"strain": "ln strain", "k": "k"}
+# The next run's per-pin drift guard (the methods ruling of 2026-11-27), enforced only when asked: an instrument built
+# for a corner must end nearer its own target than the centre's value in each pin that defines the corner, and the
+# centre instrument nearer the median than either corner value in every pin that has corners. The bass-reach pin has
+# no corners and is exempt: as drawn it is a maximum over voicings, as built one voicing.
+PIN_GUARD = False
+# A report-only target without the let-off term: the shield alone at the build and the re-check, as in the pool.
+NO_LETOFF = False
 
 
 def pin_names():
@@ -163,7 +170,7 @@ def load_pool(prefixes, cals, survey, tabs_list):
     where each pair's run is. Proposals are indexed along the generations in the order given."""
     refs = [load_refs(c, survey) for c in cals]
     skip = tuple(SCORED)
-    L, pins, base, xs, c4, where, lay, offset = [], [], [], [], [], {}, None, 0
+    L, L0, pins, base, xs, c4, where, lay, offset = [], [], [], [], [], [], {}, None, 0
     ns = len(H.SPLIT_NAMES)
     for prefix in prefixes:
         meta = json.load(open(f"{prefix}.meta.json"))
@@ -173,26 +180,35 @@ def load_pool(prefixes, cals, survey, tabs_list):
         inst = lay.to_inst(x)
         Lg, pg = np.zeros((len(cals), n, ns)), np.full((n, ns, len(PIN_NAMES)), np.nan)
         c4g = np.full((n, ns), np.nan)
+        L0g = np.zeros((len(cals), n, ns))
         for ci, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
             for s, sp in enumerate(H.SPLIT_NAMES):
                 path = f"{prefix}_c{ci}_{sp}.json"
                 kb = json.load(open(path))
                 notes = S3.note_arrays(kb)
                 for c, (fits, rec) in enumerate(refs):
-                    ok, needs = shield_inputs(kb, fits, rec, f4_level.mask_fn(tabs_list[c]), skip)
+                    # shield_inputs' own steps, kept open so the shield without the let-off is read beside them
+                    sc_notes, sc_inst, f1, _, _, f4, valid = score(kb, fits, rec, f4_level.mask_fn(tabs_list[c]), skip)
+                    ok = f1 & f4 & valid
+                    caps = dpeak_caps(sc_notes, sc_inst)
+                    needs = np.array([shield_need(sc_notes, kb["n"], nb, gap, caps)
+                                      for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
+                    need0 = shield_need(sc_notes, kb["n"], 0, 0.0, caps)[None, :]
                     Lg[c, idx, s] = np.mean([band_pass(ok, needs, band) for band in H.SHIELD_ROWS_MM], axis=0)
+                    L0g[c, idx, s] = np.mean([band_pass(ok, need0, band) for band in H.SHIELD_ROWS_MM], axis=0)
                 c4g[idx, s] = notes[f4_level.C4_MIDI]["swing_mm"]
                 lvl = S3.level_margin(notes, tabs_list)
                 for j, i in enumerate(idx):
                     pg[i, s] = pinned(notes, j, inst["tau_d"][i], caps_of(inst["h_mm"][i], notes), f4_pin=float(lvl[j]))
                     where[(offset + int(i), s)] = (path, j)
                 print(f"  pool: {os.path.basename(path)} read", flush=True)
-        L.append(Lg), pins.append(pg), xs.append(x), c4.append(c4g)
+        L.append(Lg), pins.append(pg), xs.append(x), c4.append(c4g), L0.append(L0g)
         base.append(-lay.log_vol - log_q)   # on one common scale: no per-generation shift
         offset += n
     log_base = np.concatenate(base)
     return dict(lay=lay, x=np.vstack(xs), L=np.concatenate(L, axis=1), pins=np.concatenate(pins), where=where,
-                base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list, c4_swing=np.concatenate(c4))
+                base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list, c4_swing=np.concatenate(c4),
+                L_no_letoff=np.concatenate(L0, axis=1))
 
 
 def cached_pool(a, tabs_list):
@@ -204,16 +220,17 @@ def cached_pool(a, tabs_list):
             sys.exit(f"{a.pool_cache} was made from other prefixes or corners")
         where = {(int(i), int(s)): (str(path), int(j)) for i, s, path, j in
                  zip(z["where_i"], z["where_s"], z["where_path"], z["where_j"])}
-        if "c4_swing" not in z.files:
-            sys.exit(f"{a.pool_cache} predates the C4 swing; remove it and it is made again")
+        if "c4_swing" not in z.files or "L_no_letoff" not in z.files:
+            sys.exit(f"{a.pool_cache} predates the next run's terms; remove it and it is made again")
         meta = json.load(open(f"{a.prefixes[0]}.meta.json"))
         return dict(lay=H.layout_of(meta), x=z["x"], L=z["L"], pins=z["pins"], where=where, base=z["base"],
-                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list, c4_swing=z["c4_swing"])
+                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list, c4_swing=z["c4_swing"],
+                    L_no_letoff=z["L_no_letoff"])
     pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
     if a.pool_cache:
         keys = sorted(pool["where"])
         np.savez(a.pool_cache, key=key, x=pool["x"], L=pool["L"], pins=pool["pins"], base=pool["base"],
-                 c4_swing=pool["c4_swing"],
+                 c4_swing=pool["c4_swing"], L_no_letoff=pool["L_no_letoff"],
                  where_i=[k[0] for k in keys], where_s=[k[1] for k in keys],
                  where_path=[pool["where"][k][0] for k in keys], where_j=[pool["where"][k][1] for k in keys])
     return pool
@@ -253,10 +270,27 @@ def ranked(pool, spec):
     target = med.copy()
     for k, quantile in target_columns(spec).items():
         target[k] = H.wquant(P[:, k], pw, (quantile,))[0]
+    pool["pin_q"] = np.array([H.wquant(P[:, k], pw, (0.1, 0.5, 0.9)) for k in range(P.shape[1])])
     d2 = np.sum(((P - target) / spread) ** 2, axis=1)
     order = np.argsort(d2, kind="stable")
     return [(int(ii[o]), int(ss[o]), float(d2[o])) for o in order], target, spread, \
         float(H.wquant(d2, pw, (0.5,))[0]), len(pw)
+
+
+def pin_guard(pool, spec, target, pin_after):
+    """The per-pin drift guard for one built instrument (see PIN_GUARD). Returns each guarded pin's verdict."""
+    names, q = pin_names(), pool["pin_q"]
+    with_corners = sorted(set(range(CONTACT_PINS)) | {names.index(n) for n in EXTRA_PINS})
+    own = target_columns(spec)
+    out = {}
+    if own:   # a corner: nearer its own target than the centre's value, in each pin that defines it
+        for k in own:
+            out[names[k]] = bool(abs(pin_after[k] - target[k]) < abs(pin_after[k] - q[k, 1]))
+    else:     # the centre: nearer the median than either corner value, in every pin that has corners
+        for k in with_corners:
+            d_med = abs(pin_after[k] - q[k, 1])
+            out[names[k]] = bool(d_med <= min(abs(pin_after[k] - q[k, 0]), abs(pin_after[k] - q[k, 2])))
+    return out
 
 
 def pool_p_median(pool):
@@ -336,7 +370,7 @@ def build(pool, i, s, p_med, measured):
             rv = S3.strike(rd, np.full(len(offs), args[0]), args[1], args[2], inst["v_max"],
                            S3.place(rd, inst["k"], offs), inst["tau_d"])
             ok = (rv["d_peak_mm"] <= cap) & (rv["tip_mm"][:, 0] <= EDGE_MM)
-            if midi - (MIDI_LOWEST - 1) <= PRIMARY[0]:
+            if midi - (MIDI_LOWEST - 1) <= PRIMARY[0] and not NO_LETOFF:
                 ok &= rv["crown_end_swing_mm"] >= PRIMARY[1]
             if not ok.any():
                 return None, f"step 5: MIDI {midi} has no passing voiced offset"
@@ -397,7 +431,7 @@ def recheck(cand, pool):
         tabs = pool["tabs"][c]
         notes, inst, _, _, _, f4, valid = score(kb, fits, rec, f4_level.mask_fn(tabs), tuple(SCORED))
         caps = dpeak_caps(notes, inst)
-        s_prim = float(shield_need(notes, 1, *PRIMARY, caps)[0])
+        s_prim = float(shield_need(notes, 1, *((0, 0.0) if NO_LETOFF else PRIMARY), caps)[0])
         grid = np.mean([shield_need(notes, 1, nb, gap, caps)[0] <= EDGE_MM for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
         out.append(dict(f4=bool(f4[0]), valid=bool(valid[0]), s_star_primary_mm=s_prim,
                         f2f3_primary=bool(s_prim <= EDGE_MM), letoff_grid_share=float(grid),
@@ -407,7 +441,7 @@ def recheck(cand, pool):
     return out, notes
 
 
-def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured):
+def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured, spec=None):
     cand, rep = build(pool, i, s, p_med, measured)
     if cand is None:
         return False, dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, rejected=rep), None
@@ -422,12 +456,17 @@ def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured):
         pin_after = np.append(pin_after, [float(built[name]) for name in EXTRA_PINS])
     d2_after = float(np.sum(((pin_after - target) / spread) ** 2))
     ok = all(c["passes"] for c in checks) and d2_after <= d2_med
+    guard = None if spec is None else pin_guard(pool, spec, target, pin_after)
+    if PIN_GUARD and guard is not None:
+        ok = ok and all(guard.values())
+    drift = ((pin_after - pool_pins(pool)[i, s]) / spread).tolist()
     notes_pair = S3.note_arrays(kb)
     before = [margins(notes_pair, j, caps_of(cand["h_mm"], notes_pair), t) for t in pool["tabs"]]
     entry = dict(rep, distance_before=d2, distance_after=d2_after, distance_limit=d2_med,
                  pinned_before=dict(zip(pin_names(), pool_pins(pool)[i, s].tolist())),
                  pinned_after=dict(zip(pin_names(), pin_after.tolist())), checks=checks, margins_before=before,
-                 pool_percentile=pool_percentiles(pool, i, cand))
+                 pool_percentile=pool_percentiles(pool, i, cand),
+                 pin_drift_in_spans=dict(zip(pin_names(), drift)), pin_guard=guard)
     return ok, entry, cand
 
 
@@ -450,6 +489,12 @@ def main():
                     help="report-only (the methods ruling of 2026-11-27): k is one more pin of the centre rule")
     ap.add_argument("--pin", nargs="+", choices=tuple(EXTRA_PIN_CHOICES), default=[],
                     help="pins beyond what the checks pin (the next run: the strain and k)")
+    ap.add_argument("--pin-guard", action="store_true", help="enforce the per-pin drift guard (the next run)")
+    ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
+                    help="the strike information: keep only the proposals whose k lies in [LO, HI]")
+    ap.add_argument("--no-letoff", action="store_true",
+                    help="a report-only target without the let-off term (the shield alone), at the pool, the build "
+                         "and the re-check")
     ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM",
                     help="the target's proxy for criterion 2 at C4: keep only the pairs whose C4 ff swing, as drawn, "
                          "is at or under this")
@@ -466,7 +511,8 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
-    global EXTRA_PINS
+    global EXTRA_PINS, PIN_GUARD, NO_LETOFF
+    PIN_GUARD, NO_LETOFF = a.pin_guard, a.no_letoff
     EXTRA_PINS = tuple(EXTRA_PIN_CHOICES[n] for n in dict.fromkeys(a.pin + (["k"] if a.pin_k else [])))
     if len(a.corner) != 2:
         sys.exit("two verdict corners are registered")
@@ -475,6 +521,15 @@ def main():
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
                 if r.get("onset", {}).get("status") == "line"}
     pool = cached_pool(a, tabs_list)
+    if a.no_letoff:
+        pool["L"] = pool["L_no_letoff"].copy()
+        print("the let-off term is OFF: the shield alone (a report-only target)", flush=True)
+    if a.k_range:
+        k = pool["lay"].to_inst(pool["x"])["k"]
+        keep_k = (k >= a.k_range[0]) & (k <= a.k_range[1])
+        pool["L"] = pool["L"] * keep_k[None, :, None]
+        print(f"the strike information keeps k in [{a.k_range[0]:g}, {a.k_range[1]:g}]: {int(keep_k.sum())} of "
+              f"{len(keep_k)} proposals", flush=True)
     if a.c4_swing_max is not None:
         keep = pool["c4_swing"] <= a.c4_swing_max
         before = float((pool["base"][None, :, None] * pool["L"]).sum())
@@ -597,7 +652,7 @@ def main():
                 tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, blocked_by_engine_falsifier=True))
                 print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): blocked by an engine falsifier, passed over")
                 continue
-            ok, entry, cand = evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured)
+            ok, entry, cand = evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured, spec)
             if cand is None:
                 tried.append(entry)
                 print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): {entry['rejected']}", flush=True)
