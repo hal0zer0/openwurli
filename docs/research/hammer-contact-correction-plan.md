@@ -3106,6 +3106,71 @@ the maintainer's go, which is not yet given.**
        reed, the view, the expected half-width, and whether that half-width can be split into
        a shared and a per-read part.
   - If only A1's frame comes back usable, stage 9 runs exactly as registered.
+- **The frame read of A1's strike point, as returned (2026-11-27, while the draws run; no
+  stage-9 weighing exists and no pool has been read).**
+  - **The read.** Nothing hides the crown in the contact frame: the damper has lifted clear,
+    and both edges of the crown are seen. Its top is pressed flat against the reed. As a
+    fraction of the free length from the fitted clamp line, with the tip at the middle of the
+    earlier study's range: the crown's centre at **0.496**, its edges at 0.454 and 0.538.
+    - The tip is hidden in the pickup, and its range (245 to 315 px) is the largest term:
+      the centre is 0.467 to 0.529 over it. The rebound frames, with the hammer's travel
+      removed, put the dome's apex at 0.488.
+    - *The reader's half-width: about 0.04.* Shared by the view: the tip's placement 0.03, the
+      clamp line's 0.005, parallax between hammer and reed up to 0.01. Per read: 0.01.
+    - *A one-sided term the reader raises:* the clamp end is farther from the camera (the
+      spacing of the first two reeds is 22.8 px near the tip and 21.5 px near the clamp), so a
+      fraction taken linearly in pixels may be up to 0.025 too low. The earlier study's fit
+      was linear in pixels (its scale is one length over one pixel span), so this is not
+      already in it. Its size is the reader's arithmetic and is put to the physics review.
+  - **Against what was written before the read.** The physics review's guess (the centre at
+    0.35 to 0.60, probability about 0.7) holds. In the model's terms the branch's instrument
+    strikes A1 at 0.51, the median-k instrument at 0.62 and stage 8's candidate at 0.79.
+    **On this unit the technician's "about halfway" is what the frame shows.**
+  - **The branch: measurement.** The read's own half-width is under the 0.1 bar on any
+    reading of the terms above (0.04; 0.065 if the one-sided term is added whole).
+  - **The band, fixed here before any pool is read.** By the registered form, the read plus or
+    minus the square root of (its half-width squared plus 0.06 squared), mapped to k by
+    k = ln(5.677 f) / 0.6252.
+    - *The one-sided term is taken as a range, halved,* which is the registered treatment of a
+      range: the centre moves up by 0.0125 and 0.0125 joins the half-width in quadrature. This
+      is this work's reading of the rule, made without a pool in sight and sent to both
+      reviewers; the two other readings are weighed beside it as report-only re-weightings.
+
+    | Reading of the one-sided term | Centre | Band, fraction of the free length | Band in k |
+    |---|---|---|---|
+    | **A range, halved (the target)** | 0.5085 | **0.435 to 0.582** | **1.447 to 1.911** |
+    | Left out (as the reader's central figure) | 0.496 | 0.424 to 0.568 | 1.405 to 1.873 |
+    | Applied whole | 0.521 | 0.449 to 0.593 | 1.496 to 1.942 |
+
+    - The band is neither wholly below 0.4 nor wholly past 0.6: no disagreement with the
+      technician's statement, on the two-sided rule. Its upper edge sits just inside the
+      judgement bound (k 1.96), so the judgement target, weighed beside it as the fifth,
+      differs from it mainly by having no lower edge.
+  - **What the read does not establish, carried into the record of the result.**
+    - *The unit's model is not stated.* The clip says "Wurlitzer" and nothing more; nothing
+      held puts the unit inside or outside the 200 series. The registration called it a
+      200-series unit of unstated type, which was more than the source supports. It enters
+      as registered, and the question goes to both reviewers with the family's boundary.
+    - *The reed is inferred to be A1:* the nearest reed at the bar's end, swinging at 54.5 Hz
+      if the clip's slow-motion factor is the one inferred for it.
+    - Nothing in the frames says whether the action is in regulation. It is one strike.
+  - **The inventory of the rest of the held video (no figure sent or read).**
+    - *One other view allows a read:* a 206A filmed obliquely from the bar's end, with the
+      hammer seen below its reed through the end bracket. The reed's number is not
+      established (it is at the end of one of two reed bars), the tip is under the pickup
+      plate, and the reader expects a half-width of about 0.10, almost all of it shared by the
+      view. **It is not admitted:** without the reed it cannot be converted, and at 0.10
+      before conversion it would not pass the bar in any case. No figure is asked for.
+    - *The same clip as the frame has further strikes,* at normal speed, not held. They would
+      share the view's errors (the tip's placement above all) and so combine without any
+      gain in the shared part. They are not fetched.
+    - *No read is possible from the rest:* a 200 whose lowest hammer is seen side-on but whose
+      reed cannot be made out; two units whose strike lines were reset by hand in the videos;
+      the technician's own clips of a 200A, which show the reed bar and pickup from above and
+      no hammer in the frames held. Nothing held shows a hammer under a reed in the middle or
+      the treble, so the law's anchor and its floor stay untested by video.
+  - **So stage 9 runs as registered, in the measurement branch, on the one read.** Its primary
+    target: the ceiling, k inside 1.447 to 1.911, and the let-off term.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
