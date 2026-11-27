@@ -2524,6 +2524,55 @@ durations are each grade's median over all its notes, in periods):
   - To the ear the candidate's bass is about as uneven from key to key as v0.9.0's (0.78
     against 0.64 dB rms) and less even than the branch's (0.29).
 
+**What criterion 2 does to the pool: the sample's result (2026-11-27, report-only;
+`local-docs/pickup-rev/stage8/sample/`). About six in ten of the pool's buildable instruments
+pass, and what fails is the heavy hammers: at C4 the criterion is a ceiling on the ff swing, near
+3.6 mm, which at the ff speed of the convention is a hammer of about 3 g.**
+- **The sample.** In the seeded weighted order, 99 pool pairs were taken to build 60. Steps 4 to
+  6 rejected 39: 7 at the re-solve and 32 for want of a voicing that passes at the 11 mm edge
+  (19 of them at A1). The re-check of step 7 passes in 36 of the 60; it is recorded and filters
+  nothing.
+- **Pass shares** (the tool's own verdict; 95 % intervals):
+
+  | | Pass | Share | Interval |
+  |---|---|---|---|
+  | both notes, -12 mm plane | 37 of 60 | 0.62 | 0.49 to 0.73 |
+  | both notes, -120 mm plane | 40 of 60 | 0.67 | 0.54 to 0.77 |
+  | both notes, both planes | 37 of 60 | 0.62 | 0.49 to 0.73 |
+  | C2, both planes | 57 of 60 | 0.95 | 0.86 to 0.98 |
+  | C4, both planes | 39 of 60 | 0.65 | 0.52 to 0.76 |
+
+  - One margin at C4 and two at C2 lie inside the 0.01 dB numerical band at the -12 mm plane,
+    so a share can move by 0.02 to 0.03 on the finer grid.
+- **At C4 the margin is a function of the ff swing.** Its rank correlation with C4's ff swing
+  is -1.00 over the 60. The largest swing that passes is 3.54 mm and the smallest that fails
+  3.64 mm at the -12 mm plane (3.81 and 3.83 mm at the -120 mm plane).
+  - With the hammer's mass in C4's grade the correlation is -0.97: the heaviest that passes is
+    3.2 g and the lightest that fails 2.9 g. The medians are 2.0 g among the instruments that
+    pass and 3.7 to 4.2 g among those that fail.
+  - With the felt it is weak: +0.11 to +0.26 with z* per grade. Criterion 2 does not act on the
+    felt's stiffness.
+  - With contact time it is -0.74 in the middle and -0.80 in the bass, which is the mass again.
+- **At C2 almost everything passes** (57 of 60), and the margin there rises with k (+0.60): a
+  strike further out gives a smaller bass swing.
+- **The bass against k, as the physics review asked.** Most of the pool's bass is struck more
+  than once whatever k is: the mean share of bass notes re-struck is 0.79 in the half of the
+  sample with k under its median and 0.88 in the other (rank correlation +0.12). What k moves
+  is the evenness: the bass swing's step between neighbouring notes has a median of 0.48 dB
+  rms in the lower half and 1.41 dB in the upper (rank correlation +0.58).
+  - So the candidate's repeated bass strikes are typical of the pool; its unevenness belongs to
+    its high k.
+- **Read.**
+  - The candidate is the centre of a pool of which a registered falsifier admits about six
+    tenths. By the methods ruling that is recorded, criterion 2 keeps its role as a block on
+    one instrument for this release, and a next stage would carry it in its target, registered
+    then.
+  - What it would carry is a ceiling on the middle's hammer mass at the convention's ff speed,
+    riding on the four inputs the physics review named (C4's unverified decay rate, the
+    capacitance tails, the air drag and the ff speed). The input band on C4's decay rate that
+    the review suggests is not yet registered; a fail near the ceiling may sit inside it.
+  - It says nothing about the felt. The felt stays unidentified.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
