@@ -2156,6 +2156,40 @@ with its soft end trimmed. The felt is not identified by recordings or measureme
   contact played, blind and level-matched as on 2026-11-25. A row is still never cited as a
   clearance read.
 
+**Step 3 on stage 8's pool: the run, registered 2026-11-26 before any of its output is read.**
+- **Seen before this registration:** stage 8's result above, which includes the pool's
+  percentiles of the three contact times that set the targets. The targets follow from the
+  registered rule and leave nothing to choose. No pair has been ranked, built or scored.
+- **The three instruments** (`tools/hammer_step3_s8.py`): the candidate at the pool's median of
+  the pinned vector; the stiff corner with the three grades' ff contact times at the pool's 10th
+  percentile; the soft corner with them at its 90th. The other three pins stay at their medians.
+  Each is the pool pair nearest its target that passes steps 4 to 7 and the engine falsifier.
+  - The pool is generation 1's pairs with positive weight at both corners, the rows pooled; a
+    pair's weight is the mean over the corners of its normalised weight.
+  - At most 25 pairs are built per target, as in stage 6's step 3. A target that finds none is
+    reported as failed.
+  - *Known answer for the tool:* a pair re-solved at its own p returns its own z* within 2 %
+    (the tolerance and its reason are in the tool; 0.5 % was measured on the dry run's pairs).
+    It runs on the pool's five nearest pairs before the build.
+- **The engine falsifier is criterion 2,** at C2 and C4 at ff, at the -12 mm and the -120 mm
+  plane, at the registered decay floor (3.0 dB/s).
+  - *The benches* are built as the side-gap study's were: this branch's crates, the pickup
+    tables at the technician's side gaps at each plane (the law the re-identification uses,
+    decision 1), the instrument's own hammer tables and air-drag table, and the level anchor
+    re-held. Scored with `tools/ff_criteria_check.py`, unchanged.
+  - *Pass* is the tool's own verdict at both notes and both planes. A pair that fails is passed
+    over for its target and the next nearest is built; each such pair is recorded.
+  - *A margin within 0.01 dB of the bar* is inside the numerical band (the methods ruling). It
+    is reported as undecided on this grid and counts neither way until re-scored on the finer
+    one. At the -120 mm plane that needs field solves, which wait for the maintainer.
+  - *Known answer for the pipeline:* the instrument on the branch, through the same script,
+    reproduces the side-gap study's stored criterion-2 windows at both planes.
+- **Reported, not blocking:** criteria 3 and 6 from the same tool; each instrument's contact
+  counts; the spread between the grades' effective strains after the re-solve.
+- **Not scorable now, and said so beside each instrument:** check T2 (no recording with a soft
+  C4 and a soft top note); checks 10a and 10b as reports (they wait for the built at-strike
+  reading). The rest of rule 8's difference table follows once the three instruments stand.
+
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
 porters' section, and an independent review of the diff. Then the MLP retrain and the release.
