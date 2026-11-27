@@ -2573,6 +2573,54 @@ pass, and what fails is the heavy hammers: at C4 the criterion is a ceiling on t
     the review suggests is not yet registered; a fail near the ceiling may sit inside it.
   - It says nothing about the felt. The felt stays unidentified.
 
+**The methods reviewer's ruling on the candidate's k (2026-11-27), and the median-k instrument,
+registered here before it is built.**
+- **The candidate stands as the registered output.** Replacing it now would be a swap
+  conditioned on a property already seen, its uneven bass: the same reasoning as for 10395.
+  Its label gains two things.
+  - *Its pool percentile in every coordinate.* The centre rule pins what the checks pin, and
+    every other coordinate is whatever the nearest pair carries: in effect one draw from the
+    pool given the pins. k at the 90th percentile is the visible case and not the only possible
+    one. The release record's "posterior median" is true of the felt and must not be read as
+    true of k.
+  - *On k:* "k 2.40, at the pool's 90th percentile and near the prior's comb ceiling; A1 struck
+    at 0.79 of its length against the technician's 'about halfway'; the bass's re-striking and
+    unevenness go with it." The prior's range for k ends at 2.5, the pickup comb's limit at A1
+    read from one photo.
+- **The felt instruments are not ordered in the bass, and their table says so.** At a floor of
+  0.06 the bass z* is 1.11 mm, softer than at a floor of 0.12 (0.86 mm) and than its own
+  part's median (0.68 mm). The centre rule pins contact and not z*, and at a held contact the
+  felt and the hammer's mass trade off. Each felt instrument's percentile in its own part of
+  the pool is reported beside it. They still do their job in the middle and treble, and the
+  stiff one in every grade.
+- **For the next run:** the pinned vector carries every coordinate the pool moves from the
+  prior, here the strain and k, beside what the checks pin, and the candidate's pool percentile
+  in every coordinate is reported as a matter of course. Whether the technician's "about
+  halfway" earns a labelled-judgement role is a question for that run's registration, with the
+  physics review.
+- **The median-k instrument: report-only, never shipped by this method.**
+  - *The rule:* the registered centre rule on the same pool with k added as a fifth pin, in
+    the same form as the others: the term ((k minus the pool's weighted median k) over (the
+    pool's weighted 90th minus 10th percentile of k)) squared. p by rule 4 as amended; steps 4
+    to 7 and criterion 2 at both planes as for the candidate; at most 25 pairs built, the
+    passed-over ones counted and reported.
+  - *Reported:* its k and k's percentile (the pin penalises distance from the median and does
+    not fix k there), its bass evenness and re-strike counts, and its pool percentile in every
+    coordinate, as for the candidate.
+  - *It joins the listening set in both plane blocks.* Without it a reject of the candidate
+    could not be attributed: an uneven bass at a free k could not be told from anything else.
+    A certain "worse" on the candidate against it is the reject under the mapping, a finding
+    that a coordinate the rule left free can be heard. It never leads to a pick; the next
+    run's pinned vector is the remedy. If the maintainer then ships it, that is his voicing
+    call, recorded as voicing after a reject and never as a read of k.
+  - The set changes, so it is registered again, each plane's block is shuffled again with a new
+    seed and sealed again before anything is heard. The earlier key is retired unread.
+- **On the pool sample: two shares, not one.** 0.62 is the share among the 60 built. Of the 99
+  pairs drawn, 37 survive steps 4 to 6 and criterion 2 at both planes, a share of 0.37; 32 fell
+  to the voicing at the 11 mm edge, a registered rule doing its work. The cut at C4 bounds the
+  hammer's mass only given the conventional ff speed. Any input band on C4's decay rate is
+  registered before it is applied to anything, and passes the methods reviewer first.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
