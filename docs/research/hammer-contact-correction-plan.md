@@ -847,6 +847,28 @@ review).**
           4. codec cases in the known answers: several codecs and bit rates, in both orders
              (coded before the trim, and after the edit), at both sample rates;
           5. a fresh held-out set for the amended check. The present one has been seen.
+        - **The first of these is answered (the source holder, 2026-11-26; header and document
+          facts only).**
+          - The set arrived as it is: 465 files of 16-bit mono PCM in one archive, byte for
+            byte what is on the shelf. Nothing on this side converted anything.
+          - The vendor states no bit depth, rate, normalisation, noise reduction, rate
+            conversion or lossy stage. The headers carry no date, tag or encoder string. The
+            only dates are the archive's: all 465 files within eight seconds on 2015-04-02,
+            which dates a batch export and nothing earlier.
+          - So nothing states a lossy stage and nothing excludes one. Only a spectral test can
+            say (the second requirement).
+          - **Every note file carries a sustain loop in its header,** ending two frames before
+            the last sample, 50 to 241 ms long, starting 93 to 99 % of the way through. A
+            window that reaches a file's last 5 to 7 % sits in the vendor's loop.
+            - The floor read above took each file's last second. Its window tapers to under a
+              thousandth of its weight over that last stretch, so the loop does not bear on
+              its figures. It is stated here because the read was registered without knowing.
+          - *An observation from the floor read's stored curves, not a registered test:* from
+            8 to 20 kHz the across-file percentiles fall smoothly by about 1 dB, with no step
+            of 0.5 dB at any 1 kHz boundary, and they keep a clean floor's spacing. The median
+            file's floor stands 1.5 to 3 dB over the rounding floor, so a band limit under
+            20 kHz that removed recorded noise above it would show as a step of that size. It
+            is suggestive, and it says nothing about a codec with a higher limit.
         - **If the set proves to have been through a lossy codec, the problem is wider than
           the onset.** Members 45 to 68 dB under H1 and 44 to 122 Hz from a harmonic are what
           a perceptual coder is built to discard or to replace with noise, and property 8's
