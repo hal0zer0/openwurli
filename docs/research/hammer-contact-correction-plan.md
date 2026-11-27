@@ -566,6 +566,11 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      since nothing else constrains that grade.**
      - *A. Calipers (already asked):* crown felt thickness at the crown's centre, uncompressed,
        on the adjacent pairs 14/15, 20/21, 40/41, 42/43 and 51/52, and on keys 1, 30 and 64.
+       - *Added by the physics review after the document sweep (a guess, held with the rest):*
+         the manual draws the bass head with a dark inner layer, and a piano hammer's inner
+         layers are stiffer. If the bass head carries a separate underfelt, the outer felt and
+         the whole covering are measured separately, so the record shows which thickness the
+         compression cap was given.
      - *B. Three removed hammers, one per section (keys 7, 30 and 58, say), the part that swings
        on the centre pin:* its mass; its balance point from the centre-pin axis, on a knife
        edge; the distance from that axis to the middle of the crown felt; and its swing period,
@@ -1850,6 +1855,31 @@ new prior's support is not inside the old one, so nothing stored can seed it.
     "why", because the reed gives. That narrows the windows further. It also corrects one
     phrase: the number of grades is documented (three hammer part numbers); the boundaries and
     the two speeds are not.
+  - **The document sweep came back the same day, before any draw, and changes nothing here.**
+    The source holder's reads (single scans, mostly read from the page image) give no contact
+    time, covering hardness, thickness or mass for any 200A hammer, and name no note and no
+    strike. So no form of a stiff-end constraint gains a basis. What they add, all qualitative:
+    - the inventor, 1955: "by using hard hammers, it is possible to produce chime or bell
+      tones". A hard hammer is treated as a different voice. It gives no number, and it
+      describes the 1955 design, whose reeds are not the 200A's;
+    - the same article has the reeds struck "at their third partial nodal points", which for a
+      clamped-free reed is 0.504 of the length: consistent with a strike at mid-reed on that
+      design, and no 200A figure;
+    - a later action patent calls the hammers "small, relatively lightweight elements",
+      consistent with the mass range and no number;
+    - a 2022 secondary source gives "three different types of hammers of three different
+      thicknesses", the largest for the bass: the grade count and the order, no ranges;
+    - practitioners, as anecdote: felt that is too hard is "extremely rare" in these
+      instruments, and worn felt can "harden and create a metallic ping on the note attack".
+      These are statements at the ear, and report material at most;
+    - every piano figure held was measured against a narrow, string-like target (a strip
+      1.0 mm wide, piano wires, a piece of string, real strings). A 200A reed is a flat target
+      2.5 to 3.8 mm wide, on which the same felt shows a smaller z*. So the piano figures stay
+      above this felt's floor and not on it, now on the documents' own descriptions;
+    - not to be transferred: a factory drawing of a felt section with a chisel edge belongs to
+      an earlier model;
+    - general compression data for wool felt is not held. It could bound the strain only
+      through this felt's density, which no document gives.
 - **The sampler.**
   - Generation 1 is 12,000 draws from the prior itself (seed 8001), in three chunks (strike
     seeds 8101 to 8103), each struck under the three boundary pairs. A draw's weight under a
