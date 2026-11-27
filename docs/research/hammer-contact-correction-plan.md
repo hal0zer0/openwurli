@@ -433,6 +433,58 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      - **So the prior's centre has no basis of its own, which is the case the methods reviewer
        named.** Where A6 leaves a grade near its prior, that grade's felt is not identified by
        anything held, and the record says so. Measurement 1 is what would identify it.
+   - **The methods reviewer's second ruling (2026-11-26), on the shield row and on the prior.**
+     - **The row is marginalised, not picked.** The plan's §5o builds one candidate per shield
+       row by a registered centre rule, and the ear then chose among the rows' candidates. A
+       row's choice moves the felt (2026-11-02: a bass z* of 1.63 mm in one row's candidate
+       against 2.42 mm in another's), so under the guard above the ear may not make it.
+       - One pool over the four scored rows, under a uniform prior on the rows. That weights
+         each row by its evidence: its share is its own normalising constant over the sum,
+         estimable from the unnormalised weights. Averaging the four normalised posteriors
+         would be a different choice, forcing each row to a quarter. The row shares are
+         reported.
+       - What ships is voiced at the strictest edge, 11 mm, which is valid at every admitted
+         clearance. The nearer pairs rejected for that edge are reported.
+       - A photo of the shield with a rule, if it arrives, supersedes the pooling: the pool is
+         re-weighted by the measured clearance.
+       - Taking the rows that hold the half-inch figure is refused: that figure was known when
+         the rows were registered as the clearance's uncertainty, and the choice would
+         knowingly select one candidate.
+       - *The felt corners* are the pool's 10th and 90th percentile of ff contact time, all
+         three grades together, substituted for the median in the centre rule. A joint corner
+         lies further out than a marginal one, which is the conservative side for "an accept
+         must hold at both corners". Each corner's distance is reported, and rule 7's drift
+         guard is applied with the corner as the centre.
+       - **A flag for the maintainer.** With one pool, rule 9's "the user picks" no longer
+         picks anything. The 2026-11-02 decision "always an ear gate" is kept, as a veto.
+         Whether the veto replaces the pick is the maintainer's to confirm. The reviewer
+         recommends the veto: a clearance is an input the ear may not set (§9, method change 5).
+     - **The prior's centre is re-registered before anything is weighed under the new target.**
+       - It is legitimate now and only now. The lean is a consequence of sorting three draws
+         on one common range, found from the prior's construction and from no posterior, and
+         nothing has been seen under the new target.
+       - What the registration sourced is the order of the grades (US 2,942,512). The centre
+         was never sourced. Shipping a treble felt stiffer than a piano's because of a sort is
+         worse than replacing an unsourced centre with a stated one.
+       - The physics review sets a range per grade, sourced where it can be and labelled a
+         judgement where not, with the order kept as a constraint. The same for the hammer
+         mass. The range of p covers used and unused hammers, 1.5 to 3.5, unless the tips'
+         history is known.
+       - New draws are not necessarily needed. Where the new support lies inside the old, the
+         stored draws re-weight to the new prior with bounded weights, and the stopping rule
+         already set for A6 decides whether stage 8 runs. Extending p below 2.2 does need new
+         draws: the stored ones have no support there.
+       - **A6 under the old prior, with the term dropped, is still run,** as the measure of
+         what the sort does. It is registered beside the new target, and both are registered
+         before either is read, so the new prior cannot be fitted to the old one's result.
+       - Where the new target still leaves a grade near its prior, the record says "not
+         identified", the felt ships at a stated centre with its band, and the drop test is
+         what would identify it. Whether to wait for that test is the maintainer's call.
+   - **Ready for A6, 2026-11-26; nothing weighed under any new target.** The sampler can drop
+     the mode-2 term (its default weighing is unchanged, byte for byte), and the level-based
+     F4's tables are built on the current law with the technician's gaps at both planes
+     (`local-docs/pickup-rev/a6/`; their held-out points agree with direct renders within
+     0.08 dB). The registration waits for the physics review's ranges.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
