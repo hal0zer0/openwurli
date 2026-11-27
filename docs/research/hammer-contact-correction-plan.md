@@ -4020,6 +4020,29 @@ maintainer's.**
   - The swing's amplitude at that column is now seen, as the reviewer said it would be: the
     swing beside the speed stays a report.
 
+- **Not admitted (the methods reviewer, 2026-11-27). The read is not taken.** Two reasons,
+  either sufficient.
+  - *It fails as written.* An amendment before the figure would have been permissible, since
+    no hammer position has been read and it could not be conditioned on one. But the blind
+    spot was the reviewer's own, as it states: its P1 built in the inventory's either-or,
+    and this work's criterion inherited it.
+  - *Rescuing it buys nothing.* On the mid-hold clock the interval's long end must carry the
+    observed tails, about 1.4 to 1.5 of the nominal interval, and the factor of two is
+    excluded only empirically (a largest timing error of half a slot over 24 captures).
+    With the inventory's own terms the bound comes to about 0.44 to 0.54 of the nominal
+    speed. It would cut the prior's floor only for a press above about 5.3 to 6.5 m/s, and
+    exclude the candidate only above about 6.0 to 7.4 m/s: at or past the prior's own
+    ceiling of 5 m/s and past the source scaling's 4.9. So before any figure it cannot move
+    anything inside the prior.
+  - *What remains.* The read would be a report labelled "not admitted", of use only as a
+    check on the prior's ceiling and on the 4.9 m/s scaling, and it enters no prior at any
+    stage on this clip's time base. It is not asked for. The two judgements asked of the
+    physics review for it (the tuning allowance and the family) are withdrawn; its prior on
+    v_max for the pin still stands as asked.
+  - The reviewer confirms this work's reading of the second bound, which is now moot, and
+    has no objection to the order as disclosed.
+  - **So no held source gives a hammer speed, and v_max stays set by its prior.**
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
