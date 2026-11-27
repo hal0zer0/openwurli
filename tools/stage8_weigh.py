@@ -81,6 +81,7 @@ STRAIN_FLOOR_PROBES = (0.06, 0.12)
 PROXY_OVERLAP_MM = (3.32, 3.67)
 BOOTSTRAP_DRAWS = 400     # resamples for the percentiles' standard errors
 BOOTSTRAP_SEED = 0
+BOOTSTRAP_SEED_BY_PROPOSAL = 1   # the contact times' own stream (proposals resampled), apart from the others'
 # The new-draws known answer. 48 percentiles are compared; under equality the chance that any of 48 independent
 # differences exceeds four standard errors is about 0.3 %. The effective sample size follows the pass share, whose
 # relative standard error at 12,000 draws and a share near 0.2 is about 2 %, so two independent runs differ by more
@@ -160,6 +161,24 @@ def boot_se(values, weights, rng):
     m = max(int(round(1.0 / np.sum(w ** 2))), 2)
     draws = np.array([np.quantile(v[rng.choice(len(v), size=m, p=w)], QS) for _ in range(BOOTSTRAP_DRAWS)])
     return [float(x) for x in draws.std(axis=0, ddof=1)]
+
+
+def boot_se_by_proposal(values, weights, rng):
+    """Standard errors of the weighted percentiles of a quantity that each proposal carries once per boundary pair
+    (`values` and `weights` are proposal by pair). A proposal's pairs are one instrument, so proposals are resampled
+    by their summed weight, each bringing all its pairs, in resamples the size of the proposals' effective sample.
+    Resampling the pairs as if independent understates these errors by about the root of the pairs per proposal."""
+    wr = weights.sum(axis=1)
+    ok = wr > 0
+    v, w, wr = np.asarray(values)[ok], weights[ok], wr[ok]
+    prob = wr / wr.sum()
+    m = max(int(round(1.0 / np.sum(prob ** 2))), 2)
+    within = w / wr[:, None]
+    draws = []
+    for _ in range(BOOTSTRAP_DRAWS):
+        idx = rng.choice(len(v), size=m, p=prob)
+        draws.append(wq(v[idx].ravel(), within[idx].ravel()))
+    return [float(x) for x in np.array(draws).std(axis=0, ddof=1)]
 
 
 def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False, v_max_range=None):
@@ -265,11 +284,16 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False,
             row["weight_in_proxy_overlap"] = wshare(((c4_swing >= lo_mm) & (c4_swing <= hi_mm)).astype(float).ravel(), pw)
             if bootstrap:
                 rng = np.random.default_rng(BOOTSTRAP_SEED)
+                # The contact times' errors as first coded, pairs resampled as if independent: kept under their own
+                # name, and still drawn from the same stream, so every other error here stays what it was.
                 se = dict(z_mm={g: boot_se(inst["z_star"][:, gi] * 1e3, wr, rng) for gi, g in enumerate(GRADES)},
                           k=boot_se(inst["k"], wr, rng),
-                          contact_T1={g: boot_se(tc[:, :, gi].ravel(), pw, rng) for gi, g in enumerate(GRADES)})
+                          contact_T1_pairwise={g: boot_se(tc[:, :, gi].ravel(), pw, rng)
+                                               for gi, g in enumerate(GRADES)})
                 if "strain" in inst:
                     se["strain"] = boot_se(inst["strain"], wr, rng)
+                rng_c = np.random.default_rng(BOOTSTRAP_SEED_BY_PROPOSAL)
+                se["contact_T1"] = {g: boot_se_by_proposal(tc[:, :, gi], ws, rng_c) for gi, g in enumerate(GRADES)}
                 row["se"] = se
         if name == "rows pooled":   # the inventor's stated contact time, per note: report only
             statement = {}
@@ -427,6 +451,9 @@ def main():
         if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff")), other.get("v_max_range")) != \
                 (a.c4_swing_max, a.k_range, a.no_letoff, a.v_max_range):
             sys.exit(f"{a.compare_to} was weighed under another target")
+        for corner in other["result"]:   # an older file holds the contact times' pairwise errors under the new name
+            if "contact_T1_pairwise" not in other["result"][corner]["rows"]["rows pooled"].get("se", {}):
+                sys.exit(f"{a.compare_to} predates the contact times' errors by proposal: weigh it again with this tool")
         worst, ok = 0.0, True
         print(f"\nknown answer for new draws: this run against {a.compare_to}, rows pooled, in combined standard errors")
         for corner in result:
