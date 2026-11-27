@@ -3170,7 +3170,9 @@ the maintainer's go, which is not yet given.**
       no hammer in the frames held. Nothing held shows a hammer under a reed in the middle or
       the treble, so the law's anchor and its floor stay untested by video.
   - **So stage 9 runs as registered, in the measurement branch, on the one read.** Its primary
-    target: the ceiling, k inside 1.447 to 1.911, and the let-off term.
+    target: the ceiling, k inside the band, and the let-off term. The band was first fixed
+    here at k 1.447 to 1.911; the physics review then re-stated the allowance, before any pool
+    figure, and **the target's band is k 1.416 to 1.934** (below).
   - **The methods reviewer's read of this (2026-11-27, before any pool is read): no objection;
     weigh as written.** It re-derived the three bands, and the reader's 0.04 is at or above its
     parts in quadrature (0.034).
@@ -3207,6 +3209,69 @@ the maintainer's go, which is not yet given.**
         against 10.2 to 11.6 mm read from photos for the widest 200-series felts. This is
         this work's arithmetic on the reader's figures, put to the physics review with the
         rest.
+  - **The physics review on the read (2026-11-27, before any pool figure is read; no stage-9
+    weighing exists).**
+    - **The allowance's model part is re-stated, 0.03 to 0.05, and the allowance with it, 0.06
+      to 0.07** (0.068 in quadrature with the 0.024 and 0.04 parts, rounded up as before).
+      - *Why:* nothing in the frame separates a 200-series unit from a 140A, 140B, 145A or
+        145B. On the technician's model notes those share the 200's reeds, and the 200's
+        action continues the last 140B revisions with shorter keysticks, a changed balance
+        point and a moved whippen interface. Nothing held says whether the strike line moved
+        at either change. So a few millimetres are added at A1.
+      - *When:* after the read's value was known, on the family evidence alone, and before any
+        pool figure. That is inside the condition the methods reviewer set, so it enters the
+        target. The band at 0.06 is weighed beside it, report-only.
+      - *Not in it:* a unit of the 120's generation or older. A practitioner's note says the
+        maker later struck the reed much nearer the screw, so such a unit's read would be at
+        most an upper bound on a 200A's. That case is one-sided, toward the clamp, and touches
+        only the band's lower edge; the 10th percentile of k, already added to the report,
+        shows whether that edge binds.
+    - **The band, as it now stands:**
+
+      | | Band, fraction of the free length | Band in k |
+      |---|---|---|
+      | **The target** (allowance 0.07, the one-sided term as a halved range) | **0.427 to 0.590** | **1.416 to 1.934** |
+      | Report-only: allowance 0.06 (as first fixed) | 0.435 to 0.582 | 1.447 to 1.911 |
+      | Report-only: the one-sided term left out (allowance 0.07) | 0.415 to 0.577 | 1.372 to 1.897 |
+      | Report-only: the one-sided term whole (allowance 0.07) | 0.440 to 0.602 | 1.466 to 1.965 |
+
+      The two rows first registered at 0.06 for the one-sided term (k 1.405 to 1.873 and 1.496
+      to 1.942) are weighed too, so nothing registered is dropped.
+    - *The family* (the ruling's item 6). Entering: the models the 200 and 200A manuals cover
+      (200, 203, 206, 207, 270; 200A, 205VA, 206A, 207VA, 214A and VA, 215VA), with the 214
+      and the 200B. Report-only, the nearest: 140A and B, 145A and B, 720A and B (the same
+      reeds, a related action, the strike line not held). Report-only and one-sided at most:
+      the 140 without a letter, the 120, the 112A and 700, the 110 to 112.
+      - *Whether this unit is of the 120's generation cannot be told from the frame.* 54.5 Hz
+        is A1 on every 64-note model. The reed's length is assumed, not measured: the fit is
+        nearly blind to it. The one scale-free check is the head's outline over the reed's
+        length, 0.140 to 0.156 against 0.136 to 0.155 for 200-series parts, and it separates
+        models only if an older bass hammer or reed differs by a tenth or more, for which no
+        dimensions are held. What the clip shows of the case, the lid and the damper arms may
+        tell someone who knows the models.
+    - *The perspective term: the halved range stands and the band's centre is kept.*
+      - Carried along the whole reed, the reader's spacings give a depth ratio of 1.10 to 1.11
+        and move the read by +0.025: the reader's figure is the projective value on the
+        earlier study's clamp line, not an outer edge.
+      - But the earlier study's clamp fit is linear in pixels too. Refitted under the same
+        perspective its clamp line moves from 849.5 to 838.5 px (free length 61.3 mm), and the
+        same read pixel then gives 0.511: a net +0.015, the methods reviewer's number, reached
+        by cancellation. If the spacing is parallax between two reeds at different depths,
+        the term halves (+0.007 to +0.013). Every consistent value lies in 0 to 0.025.
+      - **A finding on the earlier study (§5s F):** its clamp line is not robust to
+        perspective. The 11 px move is outside that study's stated sensitivity (848 to 852 px).
+        The bass free length was already recorded there as not established.
+      - *Open, not needed for the band:* whether the two spacings were read on a frame with
+        both reeds at rest. A lifted damper on one of them would change the spacing by more
+        than the 1.3 px the term rests on.
+    - *The crown's read width is not evidence about the family.* A domed crown pressed in a
+      little makes a narrow flat, and the first frame of touching can come before the whole
+      crown is down. The head's outline rules out the 1.7-fold scale error that the second
+      explanation would need.
+      - *A report item for the model:* its crown is flat, so its contact is always the full
+        9.2 mm. Against the 5.3 mm seen that is 0.06 of A1's length, small for mode 1.
+    - *The 0.4 edge of the finding rule stays the mirror of 0.6:* setting it otherwise now
+      would be done with the read in sight.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
