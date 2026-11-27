@@ -4321,6 +4321,74 @@ corrected (2026-11-27; no draw of stage 10 had been weighed).**
     With them the sample's pass share at both planes would read 39 of 63, where it read 37
     of 60: 0.62 both ways. The bar stays where it was registered.
 
+**Stage 10: the first block, and its known answer (2026-11-27; `local-docs/pickup-rev/stage10/`).
+Known answer 2 failed as coded (4.10 against 4). The cause is in the comparison statistic: the
+contact rows' standard errors resampled boundary pairs as independent. Under the corrected
+statistic, on the same draws, the largest is 2.12.**
+- **The draws.** 12,000 under the present prior, as registered (seed 10001, strike seeds 10101
+  to 10103), struck in 100 minutes.
+- **As coded, the known answer fails.** Stage 9's primary target, uncut, on the new block
+  against stage 9's stored weighing: the effective sample sizes agree (1002 against 997, and
+  1002 against 996), and the largest of the 48 differences is 4.10 combined standard errors,
+  against the bar of 4. It is the 10th percentile of the treble's contact time, 0.348 periods
+  against 0.388, at both corners. By the registered rule nothing further was read until the
+  cause was found: no weighing of the cut pool, no top-up, no build.
+- **What was tested before the cause was named.** The share of the prior passing each term of
+  the target agrees between the two sets of draws to the second or third digit (every term
+  together 0.050 against 0.049); the distinct proposals with weight are 1296 against 1294;
+  the percentiles of v_max, the masses, p, the felt loss, the bass blank and the thicknesses
+  agree. Every row that is not a contact time is within 1.6 standard errors.
+- **The cause: a fault in the statistic.** The contact times' standard errors were
+  bootstrapped over pairs of a proposal and a grade-boundary choice, as if the pairs were
+  independent draws, in resamples as large as the pairs' effective sample, which is three
+  times the proposals'. A proposal's three pairs are one instrument. The rows for the strain,
+  k and z* resample proposals and are right.
+  - *Measured on both sets of draws:* with proposals resampled, each bringing its three
+    pairs, the contact times' standard errors are 1.3 to 2.0 times the coded ones (the root
+    of three is 1.73).
+  - *The methods reviewer checked the fault in the code and not from this account:* the
+    boundary pairs are a fixed enumeration of a nuisance, so the proposal is the only random
+    unit, and the pairwise error is wrong by construction, which can be shown without the
+    result. For a statistic that behaves like a mean the understatement is at most the root
+    of three. A ratio well above that (over 2.1) would be a defect in the new code; the
+    largest on stage 10's block is 1.98.
+- **The correction** (`tools/stage8_weigh.py`): the contact rows' errors by proposal, with
+  the pairwise errors kept beside them under their own name and drawn from the same stream,
+  so that every other error is bit for bit what it was. The comparison refuses a stored
+  weighing that lacks them. Stage 9's primary weighing was computed again with the corrected
+  tool into a new file; stage 9's stored output is untouched, and the new one agrees with it
+  in everything but those errors.
+- **Under the corrected statistic, on the same draws, the largest of the 48 is 2.12** (the
+  same percentile), with the effective sample sizes as above.
+  - **This is not a blind pass.** The correction was made after the failure, and its figure
+    was known from the diagnosis before the re-run.
+  - *Why stage 10 goes on all the same (the methods ruling):* the conclusion that the draws
+    are sound does not rest on that figure. It rests on two legs the correction does not
+    touch. The code is the same: the draw tool reproduces stage 9's draws byte for byte and
+    the runner is identical, so both sides are one generation from one prior under one
+    target, and only the seed differs. And the 30 percentiles that are not contact times,
+    under the unchanged statistic, are all within 1.6, with the terms' pass shares agreeing.
+    A difference in the contact times alone would need identical code and inputs to produce
+    a different distribution.
+  - *Drawing a fresh block in place of this one was rejected.* Under the coded statistic it
+    would test nothing: about one sound block in six or seven fails it. Under the corrected
+    one it would test only the correction's calibration, which the test below gets without
+    new draws.
+- **One blind test of the correction, registered now, before any top-up is drawn or read**
+  (the methods reviewer's addition). If a top-up block is drawn, it is weighed alone under
+  the primary target and compared with the first block's draws kept by the cut, under the
+  corrected statistic: the 48 percentiles against the bar of 4 standard errors, with no term
+  for the effective sample size, since the two blocks differ in efficiency by design.
+  - If it fails, nothing further is read until the cause is found.
+  - It is also the empirical check on pooling two blocks drawn under different priors at
+    equal base weight, which has been verified analytically alone.
+  - If no top-up is drawn there is no blind test, and the record says so.
+- **Stage 9's known answer, re-stated.** Its largest difference, 3.06, was a contact row
+  too, so it was overstated in the same way, and its pass stands a fortiori. Its disclosure
+  of ten results at or beyond 2 standard errors counted three contact quantities on the
+  understated errors; it is re-stated under stage 9's weighing above once stage 8's pool has
+  been weighed again with the corrected tool.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
