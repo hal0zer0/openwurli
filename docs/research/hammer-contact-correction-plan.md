@@ -2752,6 +2752,72 @@ whether it runs is the maintainer's).**
   registration records that he did and what he said, and labels any choice made after it. The
   present set stays a hearing of stage 8's candidate; a new candidate gets a set of its own.
 
+**The physics review on the bass strike point (2026-11-27), for the next run.**
+- **Better supported: the bass struck at or inside mid-reed.** Nothing held places a bass strike
+  past about 0.6 of the reed's length.
+  - Every source that locates a strike puts it there: three of the inventor's patents (between
+    the fixed end and the middle; the mid-reed node of the third partial; 0.25 to 0.35 of the
+    length; designs, with production unverified); one photographed 200-series hammer at 0.33 to
+    0.37 in the upper middle; the technician's "about halfway down".
+  - A practitioner's note of 2015, on an earlier model, says the maker later dealt with a bass
+    problem "by having the hammers strike the reed much closer to the screw". It is
+    comparative and gives no number; it points away from a far-out bass.
+  - The one far-out figure held, "80 to 95 % from the clamp" in this repo's reed document, is
+    an unsourced visual estimate.
+  - **The candidate's far-out bass comes from the fit** (the let-off term with the mass and
+    speed priors): a consequence of the model and not evidence.
+- *Two held items read against the two basses, both weak:*
+  - A real A1 was seen to swing 4 to 5 mm at the fingers at one demonstration press of unknown
+    strength. That speaks against neither bass.
+  - The reference set's bass swell at a medium strike (2 to 3 dB at D2 to D3). A swell needs
+    the strike to start past the fundamental's peak, which the mid-reed instruments do
+    (fundamental peaking at velocity 16 to 32) and the candidate does not (80 and 96). It leans
+    toward mid-reed, weakly to moderately: the reference's strike strength is unknown, the
+    velocity map is a convention, it is one unit, and whether that swell is fold or beating
+    was left open. It is seen data, so any use of it is the methods reviewer's to rule.
+- **A labelled-judgement bound is offered, unless a measurement replaces it:** A1's crown centre
+  at or under 0.6 of its free length, measured from where the reed leaves the bar. The 0.6 is
+  the review's margin over "about halfway", a guess; 0.55 to 0.65 is as defensible, and that
+  sensitivity is to be reported. In the present whole-length geometry it is k at or under 1.96.
+  It sits at the pool's median k and so cuts about half the pool. It is reported with and
+  without, and whether it enters the target is the methods reviewer's call.
+- **The let-off term keeps its form and is run with and without.** Its direction now has three
+  practitioners behind it (a driven hammer can meet a still-ringing bass reed and stop it), so
+  it is more than the review's own reading. Its threshold is still the review's guess, no
+  source gives an excursion or a count of reeds, and the same 2015 note gives the later remedy
+  as striking nearer the screw. The remark needs a large bass swing and not a far-out strike,
+  and the pool's instruments struck at 0.56 to 0.62 meet it. It must not set k alone.
+- **A held frame may measure the strike directly, with no technician.** A side-on slow-motion
+  video of a 200-series reed bar, already indexed for an earlier study, has a frame marked as
+  the first in which the hammer touches A1's reed. That study fitted the reed's clamp line and
+  its free length (63.6 mm) in the same view.
+
+**The frame read of A1's strike point: its use, registered 2026-11-27 before it is taken.**
+- **What is read:** in that frame, the position of the hammer crown's centre along the reed, as
+  a fraction of the reed's free length from the fitted clamp line, with the read's own
+  uncertainty (both edges of the crown if they can be seen). The damper hides part of the
+  reed in that view (about 0.39 to 0.61 of the free length), so the crown may be partly or
+  wholly hidden; if it is, that is the result.
+- **Who reads it:** the source holder, from the frame and the earlier study's fitted lines.
+  This work does not look at the frame before the read is back.
+- **Predictions, before any read.** The physics review's, a guess: the crown's centre at 0.35
+  to 0.60 of the free length, with a probability of about 0.7; past 0.70, 0.15 or less. For
+  scale, in the model's whole-length terms the branch's instrument strikes A1 at 0.51, the
+  median-k instrument at 0.62 and the candidate at 0.79.
+- **How it will be used.**
+  - It is one unit, of a 200-series model not stated, at one strike. It is recorded as a
+    physical fraction of the free length. Its mapping into the model's k is the physics
+    review's, stated for each reed geometry in use, before the next run's target is
+    registered.
+  - If the read localises the crown's centre to within 0.1 of the free length, it stands in
+    place of the labelled-judgement bound: the methods reviewer rules how a one-unit
+    measurement enters the target (a band about it, with what allowance for other units), and
+    the let-off term becomes a check on that strike and not what sets k.
+  - If it does not, there is no measurement, and the bound at 0.6 with its 0.55 to 0.65
+    sensitivity is what goes to the methods reviewer, reported with and without.
+  - Either way the next run's draws are the prior's, and each of these is an exact re-weighting
+    of them, so the read's outcome changes no draw.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
