@@ -386,6 +386,53 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        is rendered through the chain and read with the built reading, as property 8 is.
      - Whether step 3 waits for the physics review's answer on what constrains the felt is a
        matter of timing, and the maintainer's.
+   - **The physics review on what can constrain the felt (2026-11-26). All of it is work on
+     hardware, for a technician.** Ranked, most trusted first:
+     1. **A drop test on the felt itself.** One hammer per grade, clamped crown up. A flat steel
+        striker of reed width and about 2 g (a spare reed and a weight) is dropped through a tube
+        at 0.5 to 3 m/s, which is 1.3 to 46 cm. The contact time is read from a foil-and-battery
+        circuit into the recorder, and the restitution from the intervals between bounces.
+        - A known mass and speed, with no reed and no chain, give z*, p and the felt loss in the
+          model's own form, and test that form: p to about ±0.15 and z* to about 5 % (derived).
+        - Its predictions on the shipped felt are registered by the physics review before any
+          test: for 2 g at 1 and at 3 m/s, contact times of 3.66 and 2.13 ms in the bass (restitution
+          0.87 and 0.79), 2.62 and 1.51 ms in the middle (0.82 and 0.72), and 1.52 and 0.87 ms
+          in the treble (0.72 and 0.59).
+     2. **The hammer's effective mass, not its mass on a scale.** For each removed hammer: its
+        mass, its balance point from the flange pin, the distance from the pin to the crown, and
+        the period of small swings on the pin. It separates the hammer's mass from the felt's
+        stiffness, which the present terms cannot.
+     3. **The contact time in the instrument.** The same foil on the C4 and C7 hammers, with the
+        instrument unplugged (the reed bar carries a polarising voltage), recorded beside the
+        direct signal on the light and firm takes. With 2 it gives z* for a given p. With 1's p
+        it gives each take's hammer speed, which check T2b's pair rule lacks.
+     4. *The at-strike mode-2 read on direct takes with silence before each strike.* One-sided,
+        through the fold and the chain, on one unit. It needs several firm takes per note, and
+        the unit's model, serial and tap.
+     5. *Checks T2 and T2b:* the treble only, and weak alone. Usable with 3.
+     6. *Felt grade names and density:* the order of the grades only. Nothing derives a
+        stiffness from a density.
+     - Not useful: indentation under weights gives only an upper bound on z*, because felt creeps
+       over seconds and z* is its law at contact times. A contact microphone shows a contact's
+       start and not its end.
+     - To ask with any of these: whether the hammer tips are original. The prior's range for p
+       (2.2 to 3.5) is a published range for used hammers; unused ones measured 1.5 to 2.8, and a
+       re-tipped unit carries new felt.
+   - **The priors, with the mode-2 term gone (the same review).**
+     - *z\*.* Its range (0.1 to 5 mm) and the order of the grades were registered before any
+       data. But a prior uniform on the ordered region gives each grade the marginal of an order
+       statistic, with medians of 2.2, 0.71 and 0.22 mm for bass, middle and treble. The shipped
+       bass sits on its median. **With the term dropped, the middle and treble slide toward those
+       medians unless the level term holds them, and that lean comes from the sort and not from
+       any evidence:** 0.22 mm is stiffer than a piano's felt.
+     - *The hammer mass* is sorted the same way (medians 3.6, 2.2 and 1.4 g). Its order rests on
+       piano practice alone; measurement 2 tests it.
+     - *p* was never identified. Its 2.85 is the prior's median by choice.
+     - The stored draws were shaped by the mode-2 term, so a re-weighing is thin where that term
+       cut. The stopping rule registered for A6 is what decides whether it suffices.
+     - **So the prior's centre has no basis of its own, which is the case the methods reviewer
+       named.** Where A6 leaves a grade near its prior, that grade's felt is not identified by
+       anything held, and the record says so. Measurement 1 is what would identify it.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
