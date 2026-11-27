@@ -2818,6 +2818,71 @@ whether it runs is the maintainer's).**
   - Either way the next run's draws are the prior's, and each of these is an exact re-weighting
     of them, so the read's outcome changes no draw.
 
+**The methods reviewer's ruling on the next run's remaining design (2026-11-27, before the frame
+read is back and before any draw).**
+- **The primary target is with the strike information and with the let-off term.** The other
+  three combinations are report-only re-weightings of the same draws, each with its pool
+  percentiles and one centre instrument.
+  - *Why the strike information may enter the target and not only the report:* every held source
+    that locates a bass strike puts it at or inside mid-reed; the concern was registered as a
+    report as long ago as stage 5 ("k above 2 is checked against the technician's 'about
+    halfway' and the patent's mid-reed") and is promoted now for new draws, before the draw,
+    with its basis stated and reported with and without; and the alternative is a candidate
+    whose strike contradicts every source held.
+  - *Conditions:* the release record says the bass strike point is set by a labelled judgement,
+    or by a one-unit measurement, whichever branch runs. If the pool piles against the bound,
+    the record says the candidate's k is set by the bound's edge, and the 0.55 to 0.65
+    sensitivity shows by how much.
+  - *If any of the four targets has an effective sample size under 300,* it is topped up with
+    further prior draws and not with kernel proposals, so that all four stay exact
+    re-weightings of one prior sample.
+- **How the frame read enters, if it localises the crown's centre to within 0.1 of the free
+  length:** a two-sided hard band in the free-length fraction, mapped to k by the physics
+  review's stated mapping for the geometry in use. It replaces the bound at 0.6.
+  - *Centre:* the read of the crown's centre. *Half-width:* the read's own uncertainty combined
+    in quadrature with an allowance for other units and models.
+  - **The allowance is the physics review's labelled judgement, registered before the read
+    comes back,** so that it cannot be fitted to what the read keeps or cuts. Its floor is 0.05
+    of the free length: the review itself called 0.55 to 0.65 as defensible for the bound, so a
+    one-unit read cannot claim less spread across units than that.
+  - If the band and the let-off term together leave no draw (under 300 after the top-up), that
+    is a finding, the let-off's guessed threshold against a measurement: the primary is then
+    the band alone, with the let-off reported as failing.
+  - If the read lands past 0.7, against the prediction, it stands as registered, and the record
+    notes its conflict with the documents.
+  - The reference set's bass swell at a medium strike is recorded only. It is seen data and
+    weak.
+- **The strain pin is the mean over the grades of ln(z\* / thickness): confirmed.** A pin must
+  mean the same thing before and after a build, or the drift guard compares unlike things. As
+  drawn it equals the log of the shared strain plus the mean log material factor.
+- **Seven instruments under the primary target: confirmed.** The candidate, the two
+  contact-time corners, the two strain corners and the two k corners.
+  - The strain corners replace the three strain-cut instruments: with the strain pinned they
+    express the posterior's spread in the felt directly. The stiff one is labelled as set by
+    the prior's floor.
+  - The table of the pool's median z* with the strain's floor at 0.06 and 0.12 is kept as a
+    report on the new draws: the corners show the spread under this prior, and that table shows
+    how far the prior's guess moves it.
+  - *The listening set* is registered before anything is heard. The recommended minimum: the
+    candidate, both k corners, both strain corners, and the branch's instrument as reference.
+    The k corners carry the audible trade found here, the bass's level and evenness against
+    its fold, and the strain corners the felt.
+- **The per-pin drift guard: agreed, with one amendment.**
+  - *The bar:* an instrument built for a corner must end nearer its own target than the centre's
+    value in the pin that defines the corner. It is the midpoint rule and needs no further
+    reason.
+  - *Amended:* the centre instrument is guarded in every pin that has corners, the strain as
+    well as the contact pins (the re-solve can move the strain; k cannot move, and its check is
+    kept for completeness).
+  - The bass-reach pin is exempt and reported: as drawn it is a maximum over voicings and as
+    built one voicing, so it drifts down by construction. Every pin's drift is reported, the F4
+    margin and the felt loss included.
+- **The known answer for the new draws: confirmed.** Stage 8's registered target on the new
+  draws against stage 8's pool: 48 percentiles (the strain, k, and z* and contact per grade, at
+  both corners), each within four combined bootstrap standard errors, and the effective sample
+  sizes within 10 %. It is worth having beyond the seeds because the strike runner has changed
+  since stage 8 (the saving after every note).
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
