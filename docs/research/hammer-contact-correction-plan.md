@@ -869,6 +869,52 @@ review).**
             file's floor stands 1.5 to 3 dB over the rounding floor, so a band limit under
             20 kHz that removed recorded noise above it would show as a step of that size. It
             is suggestive, and it says nothing about a codec with a higher limit.
+        - **The second, a test for a coder's signature, registered and read 2026-11-26**
+          (`tools/reference_lossy_check.py`; `local-docs/pickup-rev/a3p8/lossy_*`).
+          - *Not blind, and said so:* the floor read's stored curves had been looked at up to
+            the Nyquist frequency before this test was fixed, and they were flat. What the
+            test adds is its known answers, which say what a flat floor excludes.
+          - *The idea.* A perceptual coder low-passes its input. In a decoded file the band
+            above its limit holds only what was added afterwards (dither and rounding), while
+            below it the recorded noise is still there. Most of this set's files carry noise
+            above the rounding floor right up to the top of the band.
+          - *Statistic.* On the floor read's across-file median curve, the largest drop
+            between neighbouring 1 kHz slices from 8 kHz to 0.975 of the Nyquist frequency. A
+            drop of more than 1 dB is a signature: three times what the curves wander by.
+            Read on the 44.1 kHz files only.
+          - *Known answers:* the engine's notes made into sets like this one (recorded noise
+            drawn to give its spread of floors, dither at the export), unprocessed and through
+            real coders before the export.
+
+            | Set of 40 files | Largest drop | Read as |
+            |---|---|---|
+            | Unprocessed | -0.5 dB | none |
+            | MP3 at 128, 192, 320 kbit/s | -3.2 to -3.3 dB at 20 kHz | signature |
+            | Opus at 64, 128 kbit/s | -2.8 to -2.9 dB at 20 kHz | signature |
+            | AAC at 96 kbit/s | -2.4 dB at 19 kHz | signature |
+            | MP3 at 64 kbit/s | -1.2 dB at 16 kHz | signature, barely |
+            | Vorbis at quality 2 | -1.2 dB at 15 kHz | signature, barely |
+            | Vorbis at quality 5 and 7 | -0.7 dB | **not seen** |
+            | AAC at 128 and 256 kbit/s | -0.2 to -0.4 dB | **not seen** |
+
+          - **Result: no signature.** The 246 files at 44.1 kHz read a largest drop of 0.32 dB,
+            at 11 kHz.
+          - **What that excludes, and what it does not.**
+            - Excluded on the 44.1 kHz files: MP3 at 128 kbit/s and up, Opus, and AAC at
+              96 kbit/s. MP3 at 64 kbit/s and Vorbis at quality 2 are excluded with little
+              margin.
+            - Not excluded: a coder that keeps the whole band (AAC at 128 kbit/s and up, in
+              this encoder) or one that leaves no edge (Vorbis from quality 5). Those are the
+              gentler cases, and the test cannot see them.
+            - **Nothing is established for the 182 files at 22.05 kHz,** which hold the scored
+              notes at MIDI 47, 48, 50 and 59. A rate converter is itself a low-pass: an
+              unprocessed half-rate set reads a drop of its own (0.9 dB), and a file coded at
+              44.1 kHz and then halved cannot be told from one that was not. Those files
+              share the vendor and the export with the others; that is all that can be said.
+            - It rests on the files' noise above the rounding floor having been recorded and
+              not added afterwards.
+          - The files' spread of floors is reported beside the drop and decides nothing: its
+            known answer does not separate the cases.
         - **If the set proves to have been through a lossy codec, the problem is wider than
           the onset.** Members 45 to 68 dB under H1 and 44 to 122 Hz from a harmonic are what
           a perceptual coder is built to discard or to replace with noise, and property 8's
