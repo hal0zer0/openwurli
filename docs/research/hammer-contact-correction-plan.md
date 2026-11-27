@@ -3707,8 +3707,10 @@ rows are stage 8's, on the same law).**
     (-0.20 / -0.12 dB); the candidate passes by +0.30 / +0.40 dB. An unknown share of the
     pool near its centre is blocked at C2, so this is the centre before that check."
     Wherever this pool's median is called a posterior median it means before criterion 2 at
-    C2. The 11 mm edge is already handled this way: the pool is weighed over the shield
-    rows, the build voices at the strictest edge, and the pairs passed over are reported.
+    C2. The reviewer added that the 11 mm edge "is already handled this way" (the pool
+    weighed over the shield rows, the build voiced at the strictest edge, the pairs passed
+    over reported), and withdrew that comparison the same day: the two differ in kind (under
+    the sizing below).
   - *Carrying C2 in the target is a next stage,* by the path C4 took: a seeded sample by pool
     weight from a pool of stage 9's kind (its size fixed beforehand, 60 or more), the bar
     placed by a rule stated before the builds, fresh draws for the target, and an
@@ -3729,13 +3731,31 @@ rows are stage 8's, on the same law).**
     the three, 8.3 mm); the other two pass (+0.28 / +0.37 dB at 7.1 mm, +2.25 / +2.52 at
     4.7 mm). **Three is too few to size the C2 block** (the interval is 0.06 to 0.79), and
     nothing new is built for it now, as ruled.
-  - **What it does show: most of the primary pool cannot be built at the strictest shield
-    edge.** Struck at mid-reed with the let-off met, the lowest notes swing past 11 mm at the
-    fastest key speed in about two draws of three. Those draws carry their weight at the
-    wider shield rows (12 to 14 mm and beyond). The candidate itself needs 10.85 mm. So the
-    centre as built is the pool's centre before the 11 mm edge as well as before criterion 2
-    at C2, and of the two the edge takes the larger share that can be measured here. This
-    goes back to both reviewers.
+  - **What it does show: the pool's centre is mostly not buildable at the 11 mm edge** (11 of
+    16 in the sizing, interval 0.44 to 0.86). **The candidate is the nearest buildable pair
+    and sits at the edge** (10.85 of 11 mm). Struck at mid-reed with the let-off met, the
+    lowest notes swing past 11 mm at the fastest key speed in about two draws of three, and
+    those draws carry their weight at the wider shield rows (12 to 14 mm and beyond).
+  - *The methods reviewer on this (the same day): the two checks differ in kind, and the
+    wording keeps them apart.* This work had first written that the candidate is the centre
+    "before the 11 mm edge as well as before criterion 2 at C2".
+    - Criterion 2 at C2 is a check real instruments are taken to pass: rule 7 blocks on it.
+      A draw that fails it is less plausible as the truth, so its weight belongs out of the
+      pool. Hence a term in the target, at a next stage. "The centre before that check" is
+      kept for C2 alone.
+    - The 11 mm edge is a constraint on what ships, chosen so that the instrument is valid
+      at every admitted clearance. It is not evidence about the felt. For such a constraint
+      the buildable pair nearest the pool's centre is the right answer and not a lean: it is
+      the buildable instrument closest to the most plausible felt. Re-centring on the
+      buildable part of the pool would treat a product choice as evidence, so the edge gets
+      no term in the target, at the next stage either.
+    - **What follows: the shield's clearance is now the measurement that would move the
+      candidate most.** A photo of the shield with a rule supersedes the pooling over the
+      rows (the ruling of 2026-11-26), and the pool is then re-weighted by the measured
+      clearance. At 12 to 14 mm most of the pool becomes buildable and the candidate can
+      change. The reviewer recommends that it head the asks held for the technician. The
+      list's order is the maintainer's call, and it stays held with the rest (§2,
+      decision 6).
 - **The listening set stands as registered,** five at each plane, with no stand-in for the
   lower k corner. The centre without the let-off term belongs to another target and also
   misses the let-off (by 0.45 mm), so it would confound k with the let-off. A corner with the
@@ -3748,6 +3768,257 @@ rows are stage 8's, on the same law).**
   is met above. The next stage keeps the order.
 - **The weighing's known-answer disclosure is re-worded** (above): it had described its own
   table as a fluctuation of the soft tail alone. The pass stands.
+  - *Whether the shift comes from the draws or from the runner that saves after every note,*
+    tested as the reviewer suggested (report-only): stage 8's first chunk under one boundary
+    pair was struck again through the present runner, with stage 8's seed, and stopped after
+    two notes. A1 and C2, 4,000 draws each and 19 stored quantities per note, are identical
+    to stage 8's stored output. The runner is not the source; the shift is in the draws.
+
+**The physics review on the bass inputs behind stage 9's result (2026-11-27; evaluations on
+stored outputs, each prediction written before its figure was read).** It was asked which of
+four inputs is least supported: the let-off term, the 11 mm shield edge, the two hammer speeds,
+and the bass pickup law.
+- **The least supported is the bridge between the two speeds, and it carries the margin.** The
+  let-off and the shield are statements about the hardest playing. They are enforced at each
+  draw's v_max, which the prior leaves between 2.9 and 5 m/s as a guess, which nothing
+  identifies, and which the centre rule leaves free. Criterion 2 is read at 2.9 m/s. With the
+  let-off binding, C2's ff swing goes about as 2.9 m/s over v_max. The 11 mm edge is applied
+  at v_max too and acts through the same channel.
+  - *Stage 8's sample of 99:* the pairs lost to the edge have a median v_max of 4.21 m/s
+    against 3.70 for those built; among the 16 that meet stage 9's target, 4.55 against 3.92
+    (predicted: at least 0.2 m/s apart; held).
+  - *Stage 8's 60 builds* (rank correlations): v_max against C2's ff swing, -0.59; against
+    C2's margin, +0.54 at both planes, and +0.38 with k partialled out (predicted: at most
+    -0.3, at least +0.3, at least +0.2; all held). Split at the median v_max, C2's swing is
+    6.44 against 4.85 mm and its margin +0.90 against +1.92 dB. Both blocked builds are in
+    the slower half.
+  - *Stage 9's twelve builds (read after the fact):* all lie at 3.01 to 3.78 m/s, under the
+    pool's median of about 3.8; the candidate is at 3.26. Among those built under the let-off
+    term, the four slowest are the two pairs blocked at C2 and the two that pass it by 0.02
+    and 0.06 dB.
+  - **So the edge's selecting and criterion 2 binding at C2 are largely one selection, on
+    v_max** (its inference). The edge's guarantee holds only up to the build's own v_max,
+    and the selection pulls that low: 12 % above MIDI 127's speed on the candidate, against
+    about 4.9 m/s at the fastest key by the source scaling.
+- *The let-off: faithful to its sources.* A technician's video says an eighth of an inch "is
+  good for anything above the last 10 bass notes or so as those reeds move quite a lot more
+  and could choke out the reed", and two further practitioners' notes point the same way.
+  With the check-off the choke is a re-strike (its inference), so reading the reach at the
+  peak just after contact is the lenient reading. Against it: the service manual sets one
+  let-off for the whole keyboard.
+- *The shield: the least sourced.* Bass reeds can reach it on the upswing; nothing held gives
+  its height.
+- *The pickup law: the best supported of the four.* The margin is nearly the same at the two
+  planes (+0.30 and +0.40 dB).
+- *Criterion 2's bar* rides on the decay floor and the drag band, neither of them sourced.
+  The drag band alone moved C2's margin by -0.3 to +1.2 dB (2026-11-24). So a margin of
+  +0.30 dB is evidence on none of the four.
+- **Checks it would register before a next stage's builds:** C2's margin against v_max, plain
+  and with k partialled out (predicted at least +0.3 and +0.2); the blocked share above and
+  below the median v_max (the slower half's at least twice the faster's); the median v_max of
+  the pairs lost to the edge against the built pairs' (0.3 m/s faster or more). If they hold,
+  C2's margins and the edge's passes are labelled as conditional on the prior for v_max.
+  Whether v_max joins the pins is put to the methods reviewer.
+- *A possible measurement.* No held source gives a hammer speed. In the clip that gave the
+  frame of A1's strike, the crown's rise before contact might be timed if it is in view: one
+  press, at an inferred slow-motion factor. The source holder is asked whether it is in view,
+  and for no figure.
+- **Read together with the methods ruling:** two unmeasured quantities now decide the bass of
+  whatever is built from this pool, the shield's clearance and the hardest hammer speed. The
+  strike point, which this stage brought in, is not what makes the bass fold.
+
+**The methods reviewer on the physics review's finding (2026-11-27), and what it registers for
+a next stage. Nothing is drawn or read under it yet, and whether a next stage runs is the
+maintainer's.**
+- **A correction to its own wording on the 11 mm edge, as it states it.** It had called the
+  edge a constraint on what ships, "valid at every admitted clearance", without checking the
+  speed the edge is applied at. It is applied at each draw's v_max, and no MIDI velocity
+  reaches v_max: the engine's velocity map ends at the conventional ff speed, and v_max is
+  used by tests alone (confirmed in the engine's source by this work). So nothing ships at
+  the edge's speed.
+  - The edge is a consistency requirement on the explanation: this felt, hammer and voicing
+    would not hit an 11 mm shield at the hardest playing. It holds only at the instrument's
+    own v_max.
+  - The distinction from criterion 2 survives in that form. The edge is a robustness
+    requirement, so the nearest qualifying pair is the right pick; criterion 2 is a
+    plausibility check, so its blocked weight comes out of the pool. But the physics review
+    shows the requirement is mostly met by a slow v_max, which hollows it. The pin below
+    answers that.
+- **v_max joins the pins of the centre rule at a next stage.** It is stage 8's rule for k
+  extended: a free coordinate that the selection pulls to a tail is pinned. Here the build's
+  filters pull it, and not the pool.
+  - *The pin:* the pool's weighted median, scaled by its 10th-to-90th span like the others,
+    and labelled "set by the prior", since nothing identifies it. Its drift is reported. It
+    has no corners: it is not playable, so a corner in it would give a listening set nothing
+    to attribute.
+  - With v_max pinned, the edge must be met by the felt, the hammer and the strike at a
+    central fastest-key speed. If nothing near the centre can then be voiced at 11 mm, that
+    is a finding against the 11 mm row, and reported as one.
+  - *The term for criterion 2 at C2 waits on this.* With v_max pinned, whether C2 still
+    binds near the centre is checked again before any proxy is built. The bar's uncertainty
+    is reported beside any C2 margin (the drag band alone moved it by -0.3 to +1.2 dB).
+  - The prior on v_max, including whether the source scaling's 4.9 m/s should move it, is the
+    physics review's to set before a next draw. The pin follows whatever prior is
+    registered.
+  - No objection to the physics review's checks being registered before the next builds.
+    They stay reports beside the pin.
+- **The candidate's label gains a line now:** "Its let-off and its 11 mm clearance hold at its
+  own fastest-key speed, 3.26 m/s. That is the pool's 21st percentile, 12 % above MIDI 127's
+  2.9 m/s, against about 4.9 m/s by the source scaling. The build's two filters select on
+  that speed, and the nearest buildable pair is a slow one. No MIDI velocity reaches it, so
+  this conditions the instrument's physical consistency, not anything played."
+- **One press's hammer speed from video, ruled before any figure is asked for or read.**
+  - *Admission is decided on the inventory:* whether the rise is in view and over how many
+    frames; whether the clip is filmed at a high frame rate or interpolated (synthesised
+    slow-motion frames void a frame count over the rise); the time base, preferring a
+    measured clock, the reed's own cycles after contact at A1's known frequency if they
+    resolve (about four frames or more per cycle, with an unambiguous count), since otherwise
+    the inferred factor's uncertainty enters the speed in full; the expected half-width; and
+    the unit's family, since hammer speed runs through the action.
+  - *(a) It enters as a lower bound on v_max, and as nothing else,* because no press is
+    faster than the hardest playing. At a next draw the prior is cut at the observed speed
+    less its half-width. It is never a centre: one press says nothing about how fast the
+    hardest playing can be, and its dynamic is unknown.
+    - It cuts exactly the slow draws that the build now selects. If it lands above
+      3.26 m/s the present candidate lies outside it, and that is reported as such and not
+      as a new pick.
+    - If it lands above 2.9 m/s, a real press is faster than the velocity map's top. That is
+      a note on the map's convention, which is the maintainer's.
+  - *(b) The same strike's swing beside its speed is a report by default.* It checks the
+    model's A1 swing at that speed, which runs through the felt, the hammer and the strike
+    point together, and one strike cannot separate them. It becomes a term only under a
+    registration made before the figure, on the frame read's pattern: the read's
+    half-widths, with the length scale shared by speed and swing stated apart from the time
+    base, which enters the speed alone; the physics review's allowance between units on the
+    swing at a given speed; and admission on the worst case over the pool's range.
+  - If both come, (a) cuts the prior first, and the pin is then taken on the cut pool.
+
+- **The inventory for that read, as returned by the source holder (2026-11-27; nothing on the
+  hammer was measured, and no figure was sent).**
+  - *In view, briefly.* The crown's top is seen in two distinct frames before contact. In the
+    first it has only just cleared a bar that crosses the frame below the reed, against
+    background shapes that are there at rest too, so its position is ambiguous. In the second
+    the head is clear of the bar and blurred along its motion. Earlier frames hide the hammer
+    behind the bar. So there are two positions and the contact frame: one interval between
+    positions, and one that ends at an unknown moment inside the contact frame and so gives
+    a lower bound alone.
+  - *The frames are real captures:* neither is a blend of its neighbours.
+  - *The scale* is the strike read's (about 5 % from where the tip is placed) and carries to
+    vertical travel if the crown moves at reed 1's depth and the camera is not tilted. A tilt
+    is not measured and would understate the travel.
+  - *The time base is the weak part.* The slow-motion factor is still inferred (the filming
+    rate from the clip's title, the factor from a count of repeated frames that gives about
+    33 distinct frames a second where a clean factor gives 30). The export spaces distinct
+    frames unevenly, so it is not settled that the two frames are one capture interval
+    apart: if not, the speed is ambiguous by a factor of two and the read is unusable.
+    - It can be settled without touching the hammer: the reed's swing after contact, refitted
+      at a column where the swing is large, once with times from the count of distinct
+      frames and once with the export's times. Not run.
+    - The reed's 54.5 Hz is not an independent clock as it stands, because the reed's
+      identity as A1 partly rests on it. With the identity taken from the reed's position
+      alone (the end reed of the bar), the swing ties the factor to that unit's tuning.
+  - *Expected half-width on a speed:* at best 0.25 to 0.3 of the speed, from the one
+    interval (the crown's two positions about 0.2 between them, the scale 0.05, the tilt
+    unmeasured). The exposure time is unknown, so the blur gives no second clock. Whether
+    the first frame is before or after let-off is not established.
+  - *The swing read is from this same press,* by the same fixed camera in the same run of
+    frames. A speed and a swing from it would share the length scale, the slow-motion factor
+    and the unmeasured tilt.
+  - *The clip's further strikes add nothing:* at normal speed the stretch seen here falls
+    inside about one frame.
+  - Admission is the methods reviewer's, on this inventory, before any figure.
+
+- **Admitted as (a), conditionally (the methods reviewer, 2026-11-27). Every precondition is
+  settled before any hammer position is read. If one fails, the read is a report or is not
+  taken.**
+  - *P1, the time base.* The refit of the swing is a precondition, with its pass criterion
+    registered before it runs (below). The ambiguity of a factor of two sits on the unsafe
+    side for a lower bound, since one interval assumed where there are two doubles the
+    speed, so no half-width can carry it.
+  - *P2, the reed's identity.* Reed 1 is A1 as the bass end reed, by position and length,
+    and not by frequency. The frequency is then spent as the clock, so the strike read's
+    identification of A1 is re-stated on position alone (most of it rested there already:
+    54.5 Hz is A1 on every 64-note model). The unit's tuning enters as an allowance that the
+    physics review names, a labelled judgement, before the refit.
+  - *P3, the family.* Before the figure, the physics review states whether any family the
+    frame cannot exclude could drive the hammer faster than a 200A at the same playing.
+    That is the unsafe side: a faster action makes the bound too high for a 200A. If it
+    cannot bound that, the read is a report.
+  - *P4, the formula, registered here before the read.* The bound is a bound, and not a
+    centre less a half-width: the rear edge of the second frame's blur, minus the first
+    frame's most advanced admissible position, times the scale at its low edge, over the
+    capture interval at its long end.
+    - The exposure drops out. At the end of the first frame's exposure the crown is at or
+      behind that position, and at the start of the second's it is at the blur's rear edge,
+      so the time between is at most one interval.
+    - The first frame's ambiguity is taken on the side of less travel. A tilt, and a first
+      frame taken before let-off, both bias the bound low, which is safe.
+    - *A second bound, from the second frame to contact* (this work's reading of the
+      ruling, put back to the reviewer): the travel from the second frame's rear blur edge
+      to the contact position, over two capture intervals at their long end. Contact falls
+      no later than the end of the contact frame's exposure, and an exposure is at most one
+      interval. The larger of the two bounds is used, and both are reported.
+  - *The expectation, recorded before the read:* the bound cuts the prior only if it exceeds
+    2.9 m/s, and excludes the candidate only if it exceeds 3.26 m/s. At the inventory's
+    half-width that needs a press of about 4.1 and 4.7 m/s. A bound that does not bite
+    cuts nothing and is reported as such.
+  - *(b) stays a report, for good.* The refit reads the swing after contact, so the swing's
+    figure is seen before any registration of it could be made: the refit exposes it. And
+    one strike that shares the scale, the factor and the tilt with the speed cannot
+    separate the felt, the hammer and the strike point, so nothing worth keeping is lost.
+- **The refit's pass criterion, as this work registered it** (written without sight of any
+  refit; see below for what had already been run).
+  - The swing after contact is fitted at a column where it is large, by one decaying
+    sinusoid with its frequency free, twice: with the frames' times from the count of
+    distinct frames (captures evenly spaced), and with the export's times.
+  - *One capture interval apart:* the fit on the distinct-frame times has an rms residual at
+    most half that of the fit on the export's times. If the ratio lies between a half and
+    two, the time base is unsettled and the read is not admitted. Above two the export's
+    times are the real ones, the two frames are not one interval apart, and the read is
+    not admitted.
+  - *The factor unambiguous:* taking the reed as A1 at 55 Hz within the tuning allowance,
+    the fitted cycles per capture give one capture rate, and no alias of that count gives
+    another between 100 and 1,000 captures a second (the range of slow-motion cameras; a
+    labelled judgement). If one does, the read is not admitted.
+  - *The capture interval's long end,* for P4: the fitted cycles per capture at the upper
+    end of the fit's 95 % interval, over A1's frequency at the low end of the tuning
+    allowance.
+
+- **The refit had already been run, and the criterion as written does not fit what it
+  shows (2026-11-27). No hammer position has been read.**
+  - *The order, disclosed.* While answering the inventory's two added items, the source
+    holder fitted the reed's swing after contact on its own initiative. That was before the
+    criterion above existed, and the criterion never reached it. This work wrote the
+    criterion before reading that reply, so neither was made with the other in view; but
+    the criterion was not registered before the run, as the admission required.
+  - *The frames:* filmed at a high frame rate and not synthesised (an even smear at
+    mid-swing and one sharp line at the turning points; no blend and no warped frame). The
+    export holds each capture for one to five of its slots, and some captures are missing:
+    24 distinct captures in the free swing where a clean factor gives 25.
+  - *The fits* (one decaying sinusoid, at a column where the swing is 19.5 px): with the
+    count of distinct frames as the clock, rms 6.6 px; with the export's time of each
+    frame's first appearance, 4.7 px; with the export's time at the middle of each frame's
+    hold, 3.0 px. Mid-swing frames sit within half a slot of that last fit, rms 0.27 slot.
+  - **Against the criterion as written: it fails.** The distinct-frame fit does not beat the
+    export's; it is worse by 1.4 or 2.2 times, depending on which export time is taken. On
+    the written text the read is not admitted.
+  - *What the criterion did not foresee.* It took over the inventory's either-or: evenly
+    spaced captures, or the two frames not one interval apart. The refit shows a third
+    case. A frame count is void as a clock, but by the export's mid-hold times the two
+    frames before contact are about one nominal capture apart, with a scatter of about 0.2
+    of the interval rms and tails to 0.5. So the factor-of-two ambiguity that P1 guards
+    against is replaced by a scatter, which a long end of the interval can carry.
+  - *The factor:* the swing is 6.815 Hz in video time, and A1 at 55 Hz then gives a factor
+    within 1 % of the inferred one. The reed's cycles resolve (about four captures a cycle,
+    every turning point in view). At the capture rate the aliases of that frequency are
+    185.5 and 294.5 Hz, excluded only by the reed being the bass end reed; no alias gives
+    another capture rate between 100 and 1,000 a second. The criterion's second part
+    passes.
+  - **This work does not re-word a criterion after its result.** Whether the read is
+    admitted on the mid-hold clock, with the interval taken at its long end, is put to the
+    methods reviewer with these figures. Until it rules, no hammer position is read.
+  - The swing's amplitude at that column is now seen, as the reviewer said it would be: the
+    swing beside the speed stays a report.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
