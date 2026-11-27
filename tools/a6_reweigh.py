@@ -15,6 +15,9 @@ share of the evidence; and the weighted 10th, 50th and 90th percentile of z*, p 
 felt loss, k, each grade's ff contact time (the median over the run's notes in the grade, in periods) and the worst
 F4 note's level against C4. Generation 8 alone is reported beside the pool.
 
+Added after the first result, at the physics review's prompting, and report-only: the share of ff strikes with more
+than one contact, per grade (the mean over the run's notes in the grade) and at C4. A stiff felt re-strikes.
+
 Known answer (`--known-answer`): on generation 8 alone under weighing 1, the stage's own sampling target (the
 strictest and loosest rows equally) reproduces what `hammer_contact_smc.py weigh` printed for that generation: its
 effective sample size and its z* percentiles.
@@ -43,18 +46,25 @@ KNOWN_Z_MM = ((1.21, 1.64, 2.18), (0.95, 1.28, 1.71), (0.52, 0.65, 0.84))   # it
 KNOWN_TOL_MM = 0.006                             # the printed figures carry two decimals
 
 
+C4_MIDI = "60"
+
+
 def grade_contact(prefix):
-    """(proposals, splits, grades): the median ff contact time, in periods, over the run's notes in each grade."""
+    """Per (proposal, split): each grade's median ff contact time in periods, each grade's share of notes struck more
+    than once, and whether C4 is struck more than once. Shapes (n, splits, grades), the same, and (n, splits)."""
     meta = json.load(open(f"{prefix}.meta.json"))
-    out = np.full((meta["n"], len(H.SPLIT_NAMES), len(GRADES)), np.nan)
+    shape = (meta["n"], len(H.SPLIT_NAMES), len(GRADES))
+    out, multi, c4 = np.full(shape, np.nan), np.full(shape, np.nan), np.full(shape[:2], np.nan)
     for i, idx in enumerate(np.array_split(np.arange(meta["n"]), meta["chunks"])):
         for s, sp in enumerate(H.SPLIT_NAMES):
             notes = json.load(open(f"{prefix}_c{i}_{sp}.json"))["notes"]
+            c4[idx, s] = np.asarray(notes[C4_MIDI]["contacts"]) > 1
             for g in range(len(GRADES)):
-                tc = [np.asarray(v["t_contact_T1"], float) for v in notes.values() if v["grade"] == g]
-                if tc:
-                    out[idx, s, g] = np.median(tc, axis=0)
-    return out
+                in_grade = [v for v in notes.values() if v["grade"] == g]
+                if in_grade:
+                    out[idx, s, g] = np.median([np.asarray(v["t_contact_T1"], float) for v in in_grade], axis=0)
+                    multi[idx, s, g] = np.mean([np.asarray(v["contacts"]) > 1 for v in in_grade], axis=0)
+    return out, multi, c4
 
 
 def weigh(gens, contact, which):
@@ -65,7 +75,7 @@ def weigh(gens, contact, which):
     inst = {k: np.concatenate([gens[i]["lay"].to_inst(gens[i]["x"])[k] for i in which])
             for k in lay.to_inst(gens[which[0]]["x"][:1])}
     c4_tc = np.concatenate([gens[i]["c4_tc"] for i in which])
-    tc = np.concatenate([contact[i] for i in which])
+    tc, multi, c4_multi = (np.concatenate([contact[i][j] for i in which]) for j in range(3))
     delta = np.concatenate([gens[i]["f4d"]["delta"] for i in which])
 
     def row_lik(band):
@@ -98,6 +108,11 @@ def weigh(gens, contact, which):
             v = tc[:, :, gi].ravel()
             ok = (pw > 0) & np.isfinite(v)
             row.setdefault("contact_T1", {})[g] = [float(x) for x in H.wquant(v[ok], pw[ok] / pw[ok].sum(), QS)]
+            m = multi[:, :, gi].ravel()
+            ok = (pw > 0) & np.isfinite(m)
+            row.setdefault("struck_more_than_once", {})[g] = float(np.sum(pw[ok] * m[ok]) / pw[ok].sum())
+        ok = (pw > 0) & np.isfinite(c4_multi.ravel())
+        row["c4_struck_more_than_once"] = float(np.sum(pw[ok] * c4_multi.ravel()[ok]) / pw[ok].sum())
         out["rows"][name] = row
     return out
 
@@ -116,6 +131,9 @@ def show(title, res):
               + f" | tau_d ms {t(r['tau_d_ms'])} | k {t(r['k'])} | contact T1 "
               + " ".join(f"{g[0]} {t(r['contact_T1'][g])}" for g in GRADES)
               + (f" | F4 worst note re C4 dB {t(r['f4_delta_db'])}" if r["f4_delta_db"] else ""))
+        print(f"  {'':12s} struck more than once at ff: "
+              + " ".join(f"{g[0]} {r['struck_more_than_once'][g]:.2f}" for g in GRADES)
+              + f" | C4 {r['c4_struck_more_than_once']:.2f}")
 
 
 def main():
@@ -138,8 +156,9 @@ def main():
             prefixes = a.prefixes[-1:] if a.known_answer else a.prefixes
             gens = [H.load_gen(p, fits, rec, list(f4), skip) for p in prefixes]
             if a.known_answer:
-                r = weigh(gens, [np.zeros((g["meta"]["n"], len(H.SPLIT_NAMES), len(GRADES))) for g in gens],
-                          [0])["rows"]["sampling target"]
+                blank = [(np.zeros((g["meta"]["n"], len(H.SPLIT_NAMES), len(GRADES))),) * 2
+                         + (np.zeros((g["meta"]["n"], len(H.SPLIT_NAMES))),) for g in gens]
+                r = weigh(gens, blank, [0])["rows"]["sampling target"]
                 worst = max(abs(x - y) for g, k in zip(GRADES, KNOWN_Z_MM) for x, y in zip(r["z_mm"][g], k))
                 ok = round(r["ess"]) == KNOWN_ESS and worst <= KNOWN_TOL_MM
                 print(f"known answer, {name}: the last generation under its sampling target: ESS {r['ess']:.0f} "

@@ -711,6 +711,34 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - Nothing here is a candidate. The old prior's sort still shapes weighings 2 and 3, which
          is why the new target is registered beside them.
        - What would identify the felt is unchanged: the drop test first. Those asks are held.
+     - **The physics review's check on this result (2026-11-26), and a figure added for it.**
+       - **The drift below the sort's medians is not evidence that the felt is stiff.** The
+         soft end is trimmed (the compression cap, the level term) and nothing registered cuts
+         the stiff end, so the pool drifts toward it.
+       - **The stiff end has a cost the table above does not show: a stiff felt strikes the
+         reed more than once.** Added after the result at the review's prompting, report-only
+         and labelled as prompted by the result: the share of ff strikes with more than one
+         contact, as the mean over each grade's notes, the rows pooled.
+
+         | Weighing | Bass | Middle | Treble | C4 alone |
+         |---|---|---|---|---|
+         | 1, as stored | 0.42 | 0.06 | 0.02 | 0.04 |
+         | 2 and 3, term dropped | 0.60 | 0.14 to 0.15 | 0.20 | 0.04 |
+
+         - The treble goes from one strike in fifty to one in five, and the middle from 6 % to
+           15 %. C4 itself stays at 4 %, which the review had expected to rise. The bass was
+           already struck more than once in 42 % of strikes as stored.
+         - Every figure of the registered run is reproduced exactly by the amended tool.
+       - *The one document on the stiff end* is the service manual's section on the felt:
+         serviced felt does not click, hardened felt does. Reading the click as a strike with
+         more than one contact is the review's inference, labelled a guess. A term built on it
+         would have been prompted by this result and is recorded that way; whether it may be
+         used at all is the methods reviewer's to rule, and it is asked.
+       - The same question stands under the new prior, whose middle and treble centres (0.43
+         and 0.31 mm) are also stiff.
+       - **So the earlier terms' real work was at the stiff end.** The mode-2 rule was this
+         plan's evidence against a hard, chattering strike. With it report-only, nothing
+         registered speaks there.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
