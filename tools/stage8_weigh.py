@@ -406,6 +406,9 @@ def main():
                     help="the prior on the fastest-key speed cut to LO..HI m/s (an exact re-weighting)")
     ap.add_argument("--bootstrap", action="store_true")
     ap.add_argument("--compare-to", default="", metavar="OTHER.json")
+    ap.add_argument("--compare-skip-ess", action="store_true",
+                    help="with --compare-to: no term for the effective sample size (two blocks that differ in "
+                         "efficiency by design, as a block drawn from a cut prior against one cut afterwards)")
     a = ap.parse_args()
     result, stop, lay = {}, [], None
     for name, cal, top, top0, c4 in a.corner:
@@ -459,10 +462,10 @@ def main():
         for corner in result:
             mine, theirs = result[corner]["rows"]["rows pooled"], other["result"][corner]["rows"]["rows pooled"]
             ratio = mine["ess"] / theirs["ess"]
-            ess_ok = abs(ratio - 1.0) <= COMPARE_ESS_TOL
+            ess_ok = a.compare_skip_ess or abs(ratio - 1.0) <= COMPARE_ESS_TOL
             ok &= ess_ok
             print(f"  {corner}: effective sample size {mine['ess']:.0f} against {theirs['ess']:.0f} (ratio {ratio:.3f})  "
-                  f"{'pass' if ess_ok else 'FAIL'}")
+                  f"{'not compared' if a.compare_skip_ess else 'pass' if ess_ok else 'FAIL'}")
             items = [("strain", mine.get("strain"), theirs.get("strain"), mine["se"].get("strain"), theirs["se"].get("strain")),
                      ("k", mine["k"], theirs["k"], mine["se"]["k"], theirs["se"]["k"])]
             for g in GRADES:
