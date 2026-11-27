@@ -36,7 +36,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
-| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. Step 3 on the pool is next. |
+| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. **Step 3 run the same night:** a candidate and two corners stand and pass criterion 2 at both planes; the corners differ in hammer mass and hardly in felt, and criterion 2 cuts the pool's long-contact end. Both are put to the reviewers. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -2189,6 +2189,120 @@ with its soft end trimmed. The felt is not identified by recordings or measureme
 - **Not scorable now, and said so beside each instrument:** check T2 (no recording with a soft
   C4 and a soft top note); checks 10a and 10b as reports (they wait for the built at-strike
   reading). The rest of rule 8's difference table follows once the three instruments stand.
+
+**Step 3 on stage 8's pool: result (2026-11-26; `local-docs/pickup-rev/stage8/step3/` and
+`engine/`). One candidate and two corners stand, each passing every check that can be scored.
+The corners turn out to bracket the hammer's contact time and not the felt's stiffness, and the
+engine falsifier cuts the pool's long-contact end.**
+- **Both known answers pass.** The tool, on the pool's five nearest pairs: a pair re-solved at
+  its own p returns its own z* within 0.18 %. The engine pipeline: the branch's instrument
+  reproduces the side-gap study's stored criterion-2 windows exactly at both planes.
+- **Rule 4's p** is the pool's weighted median, 2.48 / 2.51 / 2.54 (the prior's 2.5).
+- **The three instruments** (bass / middle / treble where three figures are given):
+
+  | | Candidate | Short-contact corner | Long-contact corner |
+  |---|---|---|---|
+  | pool pair | 6786, damper-felt boundaries | 5623, damper-felt | 10395, code |
+  | pairs tried | 3 | 8 | 24 |
+  | z*, mm | 0.42 / 0.36 / 0.23 | 0.46 / 0.35 / 0.22 | 0.41 / 0.35 / 0.25 |
+  | thickness, mm | 4.6 / 3.2 / 2.5 | 7.7 / 3.5 / 2.1 | 7.1 / 3.5 / 3.3 |
+  | effective strain | 0.091 / 0.112 / 0.095 | 0.060 / 0.100 / 0.107 | 0.057 / 0.098 / 0.076 |
+  | hammer mass, g | 1.59 / 1.74 / 1.29 | 1.12 / 1.20 / 0.89 | 3.05 / 2.88 / 2.47 |
+  | strike exponent k | 2.40 | 1.94 | 2.23 |
+  | felt loss, ms | 0.063 | 0.070 | 0.062 |
+  | ff contact as drawn, periods | 0.23 / 0.29 / 0.91 | 0.15 / 0.21 / 0.38 | 0.51 / 0.70 / 0.97 |
+  | ff contact as built | 0.23 / 0.28 / 0.91 | 0.15 / 0.21 / 0.38 | 0.51 / 0.35 / 0.97 |
+  | distance from target, before to after (limit) | 0.02 to 0.12 (0.72) | 0.05 to 0.07 (1.10) | 0.14 to 0.69 (1.76) |
+  | notes struck more than once at ff | 14 of 14 / 3 of 26 / 1 of 24 | 2 of 14 / 0 of 26 / 2 of 24 | 20 of 20 / 1 of 20 / 2 of 24 |
+  | worst F4 note re C4, dB | -2.7 | -0.6 | -4.3 |
+  | criterion 2 at C2, margin dB (-12 / -120 mm) | +2.68 / +2.95 | +1.15 / +1.29 | +2.92 / +3.23 |
+  | criterion 2 at C4, margin dB | +1.16 / +1.35 | +1.70 / +1.75 | +0.07 / +0.33 |
+
+  - Every re-check passes at both corners for all three (the level-based F4, validity, the
+    let-off and the shield against the 11 mm edge).
+  - *The spread between the grades' effective strains* is 1.23, 1.80 and 1.72 times. The prior's
+    structure (a shared strain with a material factor of 1.15 each way) allows 1.32; it is not
+    re-imposed on the substituted vectors, by the methods ruling.
+  - *For scale, the branch's instrument on the same benches:* criterion 2 at C2 -0.11 / -0.02 dB
+    (fails), at C4 +1.33 / +1.50; z* 2.24 / 1.44 / 0.71 mm; every note struck once.
+- **Why pairs were passed over.**
+  - *Candidate:* the two nearest pairs (one proposal under two boundary pairs) have no voicing of
+    A1 that passes at the 11 mm edge.
+  - *Short-contact corner:* the seven nearest pairs cannot hold their contact at the pool's p
+    with the effective strain inside its range. They hold it with felt stiffer than the prior
+    admits, at a p of their own.
+  - *Long-contact corner:* six pairs have no passing voicing in the bass, and **17 are blocked by
+    criterion 2**.
+- **Finding 1: the corners differ in hammer mass, hardly in felt.** Across the three instruments
+  z* varies by at most 1.15 times in any grade, while the hammer mass runs from about 1 g to
+  about 3 g. The pool's own z* spans a factor of six between its 10th and 90th percentiles, and
+  none of that is expressed by the corners.
+  - Over the pool, each grade's ff contact time ranks with that grade's z* at +0.21 / +0.69 /
+    +0.76 and with its hammer mass at +0.61 / +0.52 / +0.41 (weighted rank correlations; the
+    bass also with k, +0.51). Contact time follows the felt in the middle and treble, but a
+    target that asks all three grades to be short, or long, together is met most nearly by the
+    quantity the grades share most strongly, which is the mass.
+  - So what the methods ruling called the felt corners are corners of contact time. An ear
+    conclusion that "holds at both corners" has been heard across hammer mass, not across felt
+    stiffness. This is put to the methods reviewer.
+- **Finding 2: criterion 2 cuts the pool's long-contact end.** Of the 18 pairs near the
+  long-contact target that were built and scored in the engine (nine proposals under their
+  boundary pairs), 17 fail criterion 2 at C4 at both planes, by 0.5 to 1.8 dB at the -12 mm
+  plane; eight also fail at C2.
+  - The one that passes does so by 0.07 dB at C4, and it lost its long middle contact in the
+    build: 0.70 periods as drawn, 0.35 as built (its drawn strikes re-struck where its voiced
+    ones strike once). As built it is long in the bass and treble only.
+  - So no pair tried is long in the middle and passes criterion 2 at C4. A registered falsifier
+    that the sampling did not carry is acting as a limit on the middle's contact time, from the
+    long side. It is the same side the cap and F4 trim; the short side stays open.
+  - The drift guard let that pair through at a distance of 0.69 against a limit of 1.76. The
+    guard is loose at a corner, where the pool is thin.
+- **Finding 3: the candidate's bass strikes again, at every bass note.** Each of its 14 bass
+  notes is struck two to four times at ff (A1 and C2 four times).
+  - Its ff swings at the pickup run from 2.5 to 5.2 mm across the bass, against 4.8 to 9.1 mm
+    on the branch, and they are uneven from note to note: neighbouring notes differ by 0.94 dB
+    rms and by up to 2.8 dB (the branch: 0.30 and 0.45 dB). The long-contact corner is rougher
+    still, 1.9 dB rms and up to 4.2 dB.
+  - Whether a hammer that strikes a bass reed four times is physical for this action, or an
+    artefact of a free hammer mass, is put to the physics review.
+- **The difference table so far** (-12 mm plane; candidate | short-contact corner | long-contact
+  corner | the branch's instrument on the same law):
+  - *Soft treble:* a top note's tone level against the instrument's own C4 at the same MIDI
+    velocity, dB, at velocities 32 / 64 / 100 / 127.
+
+    | Note | Candidate | Short-contact | Long-contact | Branch |
+    |---|---|---|---|---|
+    | C5 | -0.6 / +0.8 / +5.3 / +10.0 | +0.5 / +1.1 / +2.8 / +6.4 | -0.8 / +2.4 / +9.0 / +11.7 | -14.4 / -5.6 / +2.8 / +9.7 |
+    | C6 | -3.6 / -0.7 / +5.9 / +14.1 | -1.3 / +0.3 / +3.2 / +8.8 | -7.8 / -1.7 / +9.7 / +18.4 | -20.3 / -9.2 / +0.9 / +11.3 |
+    | F#6 | -13.3 / -8.3 / -0.2 / +8.9 | -8.5 / -5.4 / -1.7 / +4.3 | -29.1 / -14.9 / +0.1 / +10.9 | -49.5 / -31.6 / -10.4 / +3.7 |
+    | C7 | -40.7 / -22.5 / -10.6 / +0.2 | -23.4 / -15.8 / -10.0 / -3.0 | -34.2 / -24.2 / -9.3 / +2.7 | -57.9 / -53.5 / -39.7 / -14.1 |
+
+    - **The soft-treble collapse of the branch's instrument is largely gone in all three.** At
+      velocity 32 the branch's F#6 stands 50 dB under its C4; the candidate's stands 13 dB
+      under. C7 at a soft touch is still far down (41 dB under at velocity 32 in the candidate).
+    - Check T2 itself is still not scorable: it needs a recording.
+  - *Velocity span* (attack level at MIDI 127 minus at 32, full chain, median over each grade's
+    keys, dB; v0.9.0 gives 16.4 / 17.6 / 19.9): candidate 10.2 / 9.8 / 17.9; short-contact
+    10.4 / 11.3 / 17.4; long-contact 9.4 / 8.4 / 20.5; branch 10.2 / 13.0 / 34.2. The treble's
+    span returns to about v0.9.0's. The bass and middle stay about 7 dB narrower than v0.9.0's.
+  - *Where the fundamental stops growing* (the MIDI velocity at which it peaks, and its level
+    at 127 against that peak):
+
+    | Note | Candidate | Short-contact | Long-contact | Branch |
+    |---|---|---|---|---|
+    | A1 | 80, -8.6 dB | 32, -13.3 | 64, -10.5 | 32, -17.1 |
+    | C2 | 96, -3.1 | 48, -12.8 | 48, -9.0 | 32, -16.1 |
+    | C3 | 48, -11.0 | 48, -10.3 | 64, -9.0 | 48, -11.8 |
+    | C4 | 80, -5.4 | 96, -1.4 | 64, -8.9 | 80, -4.6 |
+
+    - In the candidate the fundamental at A1 and C2 keeps growing to a much firmer strike than
+      on the branch, which goes with its smaller bass swing. C3 and C4 are as on the branch.
+  - *Criterion 6 (report):* the fundamental's rise at C2 / C3, dB, at the -12 mm plane:
+    candidate 3.7 / 11.7; short-contact 10.5 / 11.6; long-contact 9.2 / 8.7; branch 9.8 / 12.7.
+    The line it reads is 6 dB. At the -120 mm plane: 4.5 / 15.8, 16.3 / 15.7 and 11.3 / 10.3.
+- **Not yet in the table:** the -120 mm plane's rows beyond criterion 2; the two p corners (1.5
+  and 3.5); both top-reed geometries; the keyboard balance; checks 10a and 10b, which wait for
+  the built at-strike reading.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
