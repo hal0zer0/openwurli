@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Step 3 on stage 8's pool (hammer-contact-correction-plan.md, A7 and A8; section 2, decisions 6 to 8): one
+candidate instrument and its two felt corners, each a real pair of the pool, with the re-check and the drift guards.
+
+The rules are the plan's §5o as amended for a posterior without the mode-2 term:
+  - the pool is the (proposal, split) pairs of the given generations with positive weight at both verdict corners,
+    the shield rows pooled under a uniform prior on the rows; a pair's weight is the mean over the corners of its
+    normalised weight (each generation's proposals under their own weight, prior over proposal density);
+  - the centre is taken in what the checks pin: each grade's median ff contact time, the bass reach, the level-F4
+    margin and ln tau_d, at the pool's weighted medians. The two felt corners put the three contact times at the
+    pool's 10th and at its 90th percentile, all three grades together, and leave the other three at their medians.
+    For each of the three targets the pool pair nearest it is taken, and the next nearest when a step rejects it;
+  - rule 4 as amended by the methods ruling: p goes to the pool's weighted median of p in each grade; z* is
+    re-solved per grade to hold the grade's median ff contact; the grade's thickness stays the pair's own and its
+    effective strain, z* over thickness, takes the change. The effective strain must lie in the prior's range for
+    one grade (EFFECTIVE_STRAIN), or the next pair is taken. Where several z* hold the contact (the summed contact
+    time is not monotone in z*), the one nearest the pair's own is taken, and the number of crossings is reported.
+    The shared strain and material factors are not re-imposed; the spread between the grades' effective strains is
+    reported;
+  - rules 5 and 6 as registered, voiced at the strictest shield edge (EDGE_MM), with the validity flag at half the
+    pair's own thickness for the note's grade;
+  - rule 7's re-check at both corners (the level-based F4, validity, the let-off and the shield at the primary
+    point against EDGE_MM) and its drift guards: every margin before and after, and the pinned-vector distance from
+    the target after the substitution, which must not exceed the pool's weighted median distance from that target.
+
+The registered falsifiers that need the engine (criterion 2 at both planes) are scored from the exported instrument by
+a run script, not here. A pair they block is passed back with --skip, and the next nearest is taken.
+
+Usage:
+    python3 -I tools/hammer_step3_s8.py SURVEY --prefixes P1 [P2 ...] --out-dir DIR \\
+        --corner CAL TOP TOP0 C4 --corner CAL TOP TOP0 C4 [--skip TARGET:INDEX:SPLIT ...] [--only TARGET ...]
+"""
+
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import f4_level  # noqa: E402
+import hammer_contact_smc as H  # noqa: E402
+import hammer_step3 as S3  # noqa: E402
+from hammer_contact import (BASS_BLANK_LEVELS_IN, BASS_REEDS, MIDI_LOWEST, MM_PER_M, VOICED_MAX_MIDI,  # noqa: E402
+                            VOICED_OFFSETS_MM, grade_of)
+from hammer_contact_score import SCORED  # noqa: E402
+from hammer_contact_score3c import (DPEAK_MAX_FRACTION, F4_NOTES, LETOFF_GAP_MM, LETOFF_NB, PRIMARY,  # noqa: E402
+                                    band_pass, dpeak_caps, load_refs, score, shield_inputs, shield_need)
+
+GRADES = S3.GRADES
+EDGE_MM = H.SHIELD_ROWS_MM[0][0]      # the strictest shield edge: a voicing valid at every admitted clearance
+# The prior's range of one grade's effective strain, z* over thickness: the shared strain's range widened by the
+# material factor each way (the methods ruling's support check for the re-solved z*).
+EFFECTIVE_STRAIN = (H.S8_STRAIN[0] / H.S8_MATERIAL, H.S8_STRAIN[1] * H.S8_MATERIAL)
+CONTACT_PINS = 3                      # the pinned vector's first three entries are the grades' ff contact times
+# The three targets: the pool's weighted quantile of the contact pins (the other pins stay at their medians).
+TARGETS = {"candidate": 0.5, "stiff corner": 0.1, "soft corner": 0.9}
+SELF_CHECK_PAIRS = 5                  # pairs the known answer re-solves at their own p
+# The largest relative change of z* allowed there. The solver strikes a grid of z* in one batch, whose step is set by
+# its stiffest member, while the run struck the pair inside a batch of its own neighbours; the two contact times
+# differ by the integrator's step error. Measured on the dry run's pairs: 0.5 % of z*. The tolerance is four times
+# that, set after seeing it, and far below anything read from the pool (whose z* spans a factor of ten).
+SELF_CHECK_TOL = 0.02
+PIN_NAMES = ("contact bass T1", "contact middle T1", "contact treble T1", "bass reach mm", "F4 level margin dB",
+             "ln tau_d")
+
+
+def caps_of(h_mm, notes):
+    """Each note's validity cap for one instrument: DPEAK_MAX_FRACTION of its own grade's thickness, mm."""
+    return {m: DPEAK_MAX_FRACTION * float(h_mm[v["grade"]]) for m, v in notes.items()}
+
+
+def pinned(notes, i, tau_d, caps, note_set=None, f4_pin=None):
+    """Step 3's pinned vector for instrument i of a notes dict, with the validity flag at each note's own cap."""
+    use = [m for m in notes if note_set is None or m in note_set]
+    c = [np.median([notes[m]["t_contact_T1"][i] for m in use if notes[m]["grade"] == g]) for g in range(3)]
+    ends = []
+    for m in S3.REACH_NOTES:
+        v = notes[m]
+        ok = v["voiced_d_peak_mm"][i] <= caps[m]
+        ends.append(np.max(v["voiced_crown_end_mm"][i][ok]) if ok.any() else -np.inf)
+    return np.array(c + [np.median(ends), f4_pin, np.log(tau_d)])
+
+
+def margins(notes, i, caps, tabs):
+    """Guard 1 without the mode-2 term: the level-F4 margin (dB), the largest peak felt compression against its own
+    cap (mm, over every strike the checks read), and the bass reach against the primary gap (mm)."""
+    f4 = float(f4_level.deltas(notes, tabs)["delta"][i] - f4_level.F4_LEVEL_DB)
+    dp = []
+    for m, v in notes.items():
+        worst = float(np.nanmax(v["voiced_d_peak_mm"][i])) if v["voiced"] else float(v["d_peak_vmax_mm"][i])
+        dp.append(max(float(v["d_peak_mm"][i]), worst) - caps[m])
+    reach = []
+    for m, v in notes.items():
+        if v["voiced"] and m - (MIDI_LOWEST - 1) <= PRIMARY[0]:
+            ok = v["voiced_d_peak_mm"][i] <= caps[m]
+            reach.append(np.max(v["voiced_crown_end_mm"][i][ok]) - PRIMARY[1] if ok.any() else -np.inf)
+    return dict(f4_level_margin_db=f4, d_peak_vs_cap_mm=float(max(dp)), reach_vs_gap_mm=float(min(reach)))
+
+
+def load_pool(prefixes, cals, survey, tabs_list):
+    """Every (proposal, split) pair of the generations: the row-pooled likelihood per corner, the pinned vectors and
+    where each pair's run is. Proposals are indexed along the generations in the order given."""
+    refs = [load_refs(c, survey) for c in cals]
+    skip = tuple(SCORED)
+    L, pins, base, xs, where, lay, offset = [], [], [], [], {}, None, 0
+    ns = len(H.SPLIT_NAMES)
+    for prefix in prefixes:
+        meta = json.load(open(f"{prefix}.meta.json"))
+        lay = H.layout_of(meta)
+        x, log_q = np.asarray(meta["x"]), np.asarray(meta["log_q"])
+        n = meta["n"]
+        inst = lay.to_inst(x)
+        Lg, pg = np.zeros((len(cals), n, ns)), np.full((n, ns, len(PIN_NAMES)), np.nan)
+        for ci, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
+            for s, sp in enumerate(H.SPLIT_NAMES):
+                path = f"{prefix}_c{ci}_{sp}.json"
+                kb = json.load(open(path))
+                notes = S3.note_arrays(kb)
+                for c, (fits, rec) in enumerate(refs):
+                    ok, needs = shield_inputs(kb, fits, rec, f4_level.mask_fn(tabs_list[c]), skip)
+                    Lg[c, idx, s] = np.mean([band_pass(ok, needs, band) for band in H.SHIELD_ROWS_MM], axis=0)
+                lvl = S3.level_margin(notes, tabs_list)
+                for j, i in enumerate(idx):
+                    pg[i, s] = pinned(notes, j, inst["tau_d"][i], caps_of(inst["h_mm"][i], notes), f4_pin=float(lvl[j]))
+                    where[(offset + int(i), s)] = (path, j)
+                print(f"  pool: {os.path.basename(path)} read", flush=True)
+        L.append(Lg), pins.append(pg), xs.append(x)
+        base.append(-lay.log_vol - log_q)   # on one common scale: no per-generation shift
+        offset += n
+    log_base = np.concatenate(base)
+    return dict(lay=lay, x=np.vstack(xs), L=np.concatenate(L, axis=1), pins=np.concatenate(pins), where=where,
+                base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list)
+
+
+def pool_weights(pool):
+    """The pool's pairs (positive weight at both corners) and each one's weight (the mean over the corners of its
+    normalised weight)."""
+    w = pool["base"][None, :, None] * pool["L"] / len(H.SPLIT_NAMES)    # (corner, n, split)
+    wn = w / w.sum(axis=(1, 2), keepdims=True)
+    both = (w > 0).all(axis=0)
+    ii, ss = np.nonzero(both)
+    return ii, ss, wn.mean(axis=0)[both]
+
+
+def ranked(pool, quantile):
+    """The pool's pairs nearest the target first. The target holds the contact pins at the pool's weighted
+    `quantile` and the other pins at their medians; distances are scaled by each pin's p10-p90 spread."""
+    ii, ss, pw = pool_weights(pool)
+    P = pool["pins"][ii, ss]
+    med = np.array([H.wquant(P[:, k], pw, (0.5,))[0] for k in range(P.shape[1])])
+    spread = np.array([np.subtract(*H.wquant(P[:, k], pw, (0.9, 0.1))) for k in range(P.shape[1])])
+    target = med.copy()
+    target[:CONTACT_PINS] = [H.wquant(P[:, k], pw, (quantile,))[0] for k in range(CONTACT_PINS)]
+    d2 = np.sum(((P - target) / spread) ** 2, axis=1)
+    order = np.argsort(d2, kind="stable")
+    return [(int(ii[o]), int(ss[o]), float(d2[o])) for o in order], target, spread, \
+        float(H.wquant(d2, pw, (0.5,))[0]), len(pw)
+
+
+def pool_p_median(pool):
+    """Rule 4 as amended: the pool's weighted median of p in each grade."""
+    ii, _, pw = pool_weights(pool)
+    p = pool["lay"].to_inst(pool["x"])["p"][ii]
+    return np.array([H.wquant(p[:, g], pw, (0.5,))[0] for g in range(3)])
+
+
+def build(pool, i, s, p_med, measured):
+    """Steps 4 to 6 for pair (i, s). Returns (candidate dict, report dict) or (None, reason)."""
+    path, j = pool["where"][(i, s)]
+    kb = json.load(open(path))
+    run = S3.replay_run(kb, j, measured)
+    notes_run = S3.note_arrays(kb)
+    inst = {k: np.asarray(v)[0] for k, v in pool["lay"].to_inst(pool["x"][i:i + 1]).items()}
+    split = H.SPLIT_NAMES[s]
+    h_mm = np.asarray(inst["h_mm"], float)
+    rep = dict(pair=[i, split], run=[os.path.basename(path), j],
+               params_posterior={k: np.asarray(v).tolist() for k, v in inst.items()})
+    # Step 4: p to the pool's median, z* re-solved per grade on the run's own notes, strikes and reeds; the
+    # thickness is the pair's own and the effective strain takes the change, inside its prior range.
+    z_new, dchange = [], {}
+    for g in range(3):
+        gn = [m for m in run if run[m]["grade"] == g]
+        target = float(np.median([notes_run[m]["t_contact_T1"][j] for m in gn]))
+        lo_, hi_ = (np.log(e * h_mm[g] / MM_PER_M) for e in EFFECTIVE_STRAIN)
+        own = float(np.log(inst["z_star"][g]))
+        crossings = 0
+        for level in range(2):
+            grid = np.linspace(lo_, hi_, S3.ZSOLVE_GRID)
+            med = np.median([S3.strike(S3.reed(m, *run[m]["variant"][1:]), np.exp(grid), p_med[g], inst["m_h"][g],
+                                       inst["v"], run[m]["d_s"], inst["tau_d"])["t_contact_T1"] for m in gn], axis=0)
+            cross = np.nonzero(np.diff(np.sign(med - target)))[0]
+            if cross.size == 0:
+                return None, (f"step 4: {GRADES[g]} contact {target:.3f} T1 is not reached at p {p_med[g]:.3f} with the "
+                              f"effective strain inside {EFFECTIVE_STRAIN[0]:.3f} to {EFFECTIVE_STRAIN[1]:.3f}")
+            if level == 0:
+                crossings = int(cross.size)
+            # The summed contact time is not monotone in z* (a stiff felt re-strikes), so several z* can hold the
+            # grade's contact. The one nearest the pair's own z* is taken: the smallest change to the pair.
+            k0 = min(cross, key=lambda k: 0.0 if grid[k] <= own <= grid[k + 1]
+                     else min(abs(grid[k] - own), abs(grid[k + 1] - own)))
+            lo_, hi_ = grid[k0], grid[k0 + 1]
+        zg = float(np.exp(np.interp(target, sorted([med[k0], med[k0 + 1]]),
+                                    [lo_, hi_] if med[k0] <= med[k0 + 1] else [hi_, lo_])))
+        z_new.append(zg)
+        after = [S3.strike(S3.reed(m, *run[m]["variant"][1:]), zg, p_med[g], inst["m_h"][g], inst["v"], run[m]["d_s"],
+                           inst["tau_d"])["t_contact_T1"][0] for m in gn]
+        before = [notes_run[m]["t_contact_T1"][j] for m in gn]
+        ch = np.array(after) / np.array(before) - 1
+        dchange[GRADES[g]] = dict(target_T1=target, median_after_T1=float(np.median(after)), crossings=crossings,
+                                  per_note_change_min=float(ch.min()), per_note_change_max=float(ch.max()))
+    eff = np.array(z_new) * MM_PER_M / h_mm
+    rep["step4"] = dict(p=p_med.tolist(), p_before=np.asarray(inst["p"]).tolist(),
+                        z_star_mm=[z * MM_PER_M for z in z_new],
+                        z_star_before_mm=(np.asarray(inst["z_star"]) * MM_PER_M).tolist(), h_mm=h_mm.tolist(),
+                        effective_strain=eff.tolist(), effective_strain_spread=float(eff.max() / eff.min()),
+                        prior_structure_spread_limit=H.S8_MATERIAL ** 2, contact=dchange)
+    cand = dict(inst, z_star=np.array(z_new), p=np.asarray(p_med, float), split=split)
+    cand.pop("strain")   # the pair's shared strain no longer describes the re-solved z*; it stays in the report
+    # Steps 5 and 6: reeds and strike points for all 64 notes, voiced at the strictest shield edge.
+    level = int(np.argmin(np.abs(inst["t_bass_in"] - np.array(BASS_BLANK_LEVELS_IN))))
+    notes, moves, flags = {}, [], []
+    for midi in S3.ALL_NOTES:
+        vs = S3.note_variants(midi)
+        bass = midi - (MIDI_LOWEST - 1) <= BASS_REEDS
+        kv = level if bass else (S3.measured_pick(midi, vs, measured) if midi in measured else len(vs) // 2)
+        rd = S3.reed(midi, *vs[kv][1:])
+        g = grade_of(midi, split)
+        cap = DPEAK_MAX_FRACTION * h_mm[g]
+        args = (cand["z_star"][g], cand["p"][g], inst["m_h"][g])
+        entry = dict(grade=g, L_mm=float(rd["L"] * MM_PER_M), voiced=bool(midi <= VOICED_MAX_MIDI),
+                     variant=vs[kv][0])
+        if midi <= VOICED_MAX_MIDI:
+            offs = np.asarray(VOICED_OFFSETS_MM)
+            rv = S3.strike(rd, np.full(len(offs), args[0]), args[1], args[2], inst["v_max"],
+                           S3.place(rd, inst["k"], offs), inst["tau_d"])
+            ok = (rv["d_peak_mm"] <= cap) & (rv["tip_mm"][:, 0] <= EDGE_MM)
+            if midi - (MIDI_LOWEST - 1) <= PRIMARY[0]:
+                ok &= rv["crown_end_swing_mm"] >= PRIMARY[1]
+            if not ok.any():
+                return None, f"step 5: MIDI {midi} has no passing voiced offset"
+            best = min(np.nonzero(ok)[0], key=lambda q: (abs(offs[q]), rv["tip_mm"][q, 0]))
+            off = float(offs[best])
+            if off != 0.0:
+                moves.append((midi, off))
+            entry.update(offset_mm=off, voiced_tip_mm=[[float(rv["tip_mm"][best, 0])]],
+                         voiced_crown_end_mm=[[float(rv["crown_end_swing_mm"][best])]],
+                         voiced_d_peak_mm=[[float(rv["d_peak_mm"][best])]])
+        else:
+            off = 0.0
+            entry["offset_mm"] = off
+            rv = S3.strike(rd, args[0], args[1], args[2], inst["v_max"], S3.place(rd, inst["k"], off), inst["tau_d"])
+            entry.update(tip_vmax_mm=[float(rv["tip_mm"][0, 0])], d_peak_vmax_mm=[float(rv["d_peak_mm"][0])])
+            grid = S3.strike(rd, np.full(len(S3.NULL_GRID), args[0]), args[1], args[2], inst["v"],
+                             S3.place(rd, inst["k"], S3.NULL_GRID), inst["tau_d"])
+        d_s = float(S3.place(rd, inst["k"], off))
+        r = S3.strike(rd, args[0], args[1], args[2], inst["v"], d_s, inst["tau_d"])
+        entry.update(d_s_mm=[d_s], swing_mm=[float(r["swing_mm"][0])], m2_out_db=[float(r["m2_out_db"][0])],
+                     tip_mm=[float(r["tip_mm"][0, 0])], crown_end_mm=[float(r["crown_end_swing_mm"][0])],
+                     d_peak_mm=[float(r["d_peak_mm"][0])], t_contact_T1=[float(r["t_contact_T1"][0])],
+                     t_first_T1=[float(r["t_first_T1"][0])], contacts=[int(r["n_contacts"][0])])
+        if midi > VOICED_MAX_MIDI:
+            for key in ("swing_mm", "m2_out_db"):
+                lo_p, hi_p = np.percentile(grid[key], S3.NULL_PCT)
+                if not lo_p <= entry[key][0] <= hi_p:
+                    flags.append((midi, key, round(entry[key][0], 3), round(float(lo_p), 3), round(float(hi_p), 3)))
+        notes[str(midi)] = entry
+    rep["step5"] = dict(offset_moves=moves, null_flags=flags)
+    rep["contacts_ff"] = {g: dict(notes=int(sum(1 for e in notes.values() if e["grade"] == gi)),
+                                  struck_more_than_once=int(sum(1 for e in notes.values()
+                                                                if e["grade"] == gi and e["contacts"][0] > 1)))
+                          for gi, g in enumerate(GRADES)}
+    cand["notes"] = notes
+    return cand, rep
+
+
+def as_run(cand):
+    """The finished candidate as a one-instrument keyboard run, for the registered scorers."""
+    inst = {k: np.atleast_1d(v).tolist() for k, v in cand.items() if k not in ("notes", "split")}
+    for k in ("z_star", "p", "m_h", "h_mm"):
+        inst[k] = [np.asarray(cand[k]).tolist()]
+    return dict(n=1, instruments=inst, notes=cand["notes"])
+
+
+def recheck(cand, pool):
+    """Rule 7 without the mode-2 term: the level-based F4, validity, and the let-off and shield at the primary point
+    against the strictest edge, at both corners."""
+    kb = as_run(cand)
+    out, notes = [], None
+    for c, (fits, rec) in enumerate(pool["refs"]):
+        tabs = pool["tabs"][c]
+        notes, inst, _, _, _, f4, valid = score(kb, fits, rec, f4_level.mask_fn(tabs), tuple(SCORED))
+        caps = dpeak_caps(notes, inst)
+        s_prim = float(shield_need(notes, 1, *PRIMARY, caps)[0])
+        grid = np.mean([shield_need(notes, 1, nb, gap, caps)[0] <= EDGE_MM for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
+        out.append(dict(f4=bool(f4[0]), valid=bool(valid[0]), s_star_primary_mm=s_prim,
+                        f2f3_primary=bool(s_prim <= EDGE_MM), letoff_grid_share=float(grid),
+                        margins=margins(notes, 0, {m: float(np.ravel(v)[0]) for m, v in caps.items()}, tabs),
+                        f4_level_delta_db=float(f4_level.deltas(notes, tabs)["delta"][0]),
+                        passes=bool(f4[0] and valid[0] and s_prim <= EDGE_MM)))
+    return out, notes
+
+
+def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured):
+    cand, rep = build(pool, i, s, p_med, measured)
+    if cand is None:
+        return False, dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, rejected=rep), None
+    checks, notes_c = recheck(cand, pool)
+    path, j = pool["where"][(i, s)]
+    kb = json.load(open(path))
+    run_notes = set(int(m) for m in kb["notes"])
+    caps_c = caps_of(cand["h_mm"], notes_c)
+    pin_after = pinned(notes_c, 0, cand["tau_d"], caps_c, run_notes, float(S3.level_margin(notes_c, pool["tabs"])[0]))
+    d2_after = float(np.sum(((pin_after - target) / spread) ** 2))
+    ok = all(c["passes"] for c in checks) and d2_after <= d2_med
+    notes_pair = S3.note_arrays(kb)
+    before = [margins(notes_pair, j, caps_of(cand["h_mm"], notes_pair), t) for t in pool["tabs"]]
+    entry = dict(rep, distance_before=d2, distance_after=d2_after, distance_limit=d2_med,
+                 pinned_before=dict(zip(PIN_NAMES, pool["pins"][i, s].tolist())),
+                 pinned_after=dict(zip(PIN_NAMES, pin_after.tolist())), checks=checks, margins_before=before)
+    return ok, entry, cand
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("survey")
+    ap.add_argument("--prefixes", nargs="+", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--corner", nargs=4, action="append", required=True, metavar=("CAL", "TOP", "TOP0", "C4"))
+    ap.add_argument("--skip", action="append", default=[], metavar="TARGET:INDEX:SPLIT",
+                    help="a pair a registered engine falsifier blocked for that target: passed over, and recorded")
+    ap.add_argument("--only", nargs="+", default=None, help="build these targets alone")
+    ap.add_argument("--self-check", action="store_true",
+                    help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
+                         "candidate target), and stop")
+    a = ap.parse_args()
+    if len(a.corner) != 2:
+        sys.exit("two verdict corners are registered")
+    os.makedirs(a.out_dir, exist_ok=True)
+    tabs_list = [f4_level.load(*c[1:]) for c in a.corner]
+    measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
+                if r.get("onset", {}).get("status") == "line"}
+    pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
+    if a.self_check:
+        order, _, _, _, _ = ranked(pool, TARGETS["candidate"])
+        worst, done = 0.0, 0
+        for (i, s, _) in order:
+            own = pool["lay"].to_inst(pool["x"][i:i + 1])
+            cand, rep = build(pool, i, s, own["p"][0], measured)
+            if cand is None and rep.startswith("step 5"):
+                continue   # step 4 was reached and passed; this pair has no voicing, which the check does not test
+            if cand is None:
+                sys.exit(f"self-check: pair {i}/{H.SPLIT_NAMES[s]} rejected at its own p: {rep}")
+            worst = max(worst, float(np.max(np.abs(cand["z_star"] / own["z_star"][0] - 1))))
+            done += 1
+            if done == SELF_CHECK_PAIRS:
+                break
+        ok = done == SELF_CHECK_PAIRS and worst <= SELF_CHECK_TOL
+        print(f"self-check: {done} pairs re-solved at their own p; the largest change of z* is {worst:.2e} "
+              f"(allowed {SELF_CHECK_TOL:g})  {'pass' if ok else 'FAIL'}")
+        sys.exit(0 if ok else 1)
+    p_med = pool_p_median(pool)
+    print(f"rule 4: the pool's weighted median p per grade {np.round(p_med, 3).tolist()} "
+          f"(the prior's {np.mean(H.S8_P):g})", flush=True)
+    skips = {}
+    for item in a.skip:
+        tname, idx, split = item.rsplit(":", 2)
+        skips.setdefault(tname, set()).add((int(idx), split))
+    report = {}
+    for name, quantile in TARGETS.items():
+        if a.only and name not in a.only:
+            continue
+        order, target, spread, d2_med, n_pool = ranked(pool, quantile)
+        print(f"== {name}: pool {n_pool} pairs; target {dict(zip(PIN_NAMES, np.round(target, 3).tolist()))}; "
+              f"weighted median distance {d2_med:.3f}", flush=True)
+        tried, built = [], 0
+        for (i, s, d2) in order:
+            if (i, H.SPLIT_NAMES[s]) in skips.get(name, ()):
+                tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, blocked_by_engine_falsifier=True))
+                print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): blocked by an engine falsifier, passed over")
+                continue
+            if built >= S3.MAX_TRIES:
+                break
+            built += 1
+            ok, entry, cand = evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured)
+            if cand is None:
+                tried.append(entry)
+                print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): {entry['rejected']}", flush=True)
+                continue
+            tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, accepted=ok,
+                              checks=[c["passes"] for c in entry["checks"]], distance_after=entry["distance_after"]))
+            print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f} -> {entry['distance_after']:.3f}, limit {d2_med:.3f}): "
+                  f"checks {[c['passes'] for c in entry['checks']]} -> {'ACCEPTED' if ok else 'next'}", flush=True)
+            if ok:
+                entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
+                report[name] = dict(entry, target=dict(zip(PIN_NAMES, target.tolist())), tried=tried, pool_pairs=n_pool)
+                slug = name.replace(" ", "_")
+                json.dump({slug: dict(candidate=entry["candidate"])},
+                          open(os.path.join(a.out_dir, f"{slug}.cand.json"), "w"), indent=1, default=float)
+                break
+        if name not in report:
+            report[name] = dict(failed=True, tried=tried)
+        json.dump(dict(p_median=p_med.tolist(), targets=report), open(os.path.join(a.out_dir, "step3.json"), "w"),
+                  indent=1, default=float)
+    print(f"wrote {os.path.join(a.out_dir, 'step3.json')}")
+
+
+if __name__ == "__main__":
+    main()

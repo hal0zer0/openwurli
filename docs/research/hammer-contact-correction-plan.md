@@ -1967,6 +1967,10 @@ new prior's support is not inside the old one, so nothing stored can seed it.
 - **Cost.** About an hour to an hour and a half for a generation, on nine processes at low
   priority, as a resumable user service (`tools/stage8_strikes.sh`; each chunk's output is its
   checkpoint).
+  - *As run:* generation 1 took 98 minutes (2026-11-26, 20:45 to 22:23). A chunk saves only at
+    its end and the nine run side by side, so nothing was saved before the end: a flaw of this
+    runner for a job of this length, to be mended (a save per note) before any further
+    generation.
 
 **The methods reviewer's ruling on this registration (2026-11-26, before any draw): sound to draw
 under, with two additions, both registered here before the draw.**
@@ -1996,6 +2000,13 @@ under, with two additions, both registered here before the draw.**
   - *Which coordinate takes the re-solved z\*.* Each grade's thickness is held at the pair's
     own, which keeps the sourced order and is what calipers would measure. The grade's
     effective strain, z* over thickness, takes the change.
+  - *Which z\* where several hold the contact (added 2026-11-26, after the draw and before
+    anything of the pool was read).* The summed contact time is not monotone in z*: a stiff felt
+    strikes again. So more than one z* can hold a grade's contact, and rule 4 did not say which.
+    The one nearest the pair's own z* is taken, the smallest change to the pair, and the number
+    of crossings is reported. It was found on the dry run's throwaway draws: the step-3 tool's
+    known answer (re-solved at a pair's own p, its own z* comes back) failed by up to 24 % under
+    stage 6's choice of the stiffest crossing, and passes at 0.5 % under this one.
   - *The support check* is that effective strain lying in the prior's range for one grade,
     0.026 to 0.575 (the strain's range widened by the material factor). Outside it the next
     pool pair is taken, and that is reported.
