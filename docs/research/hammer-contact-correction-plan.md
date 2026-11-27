@@ -340,6 +340,52 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        report-only, so that no listening test selects the felt.
    - The at-strike level is still built and validated (property 8). It now serves the report
      and any later set with a measured onset, and gates neither the re-weighing nor the port.
+   - **The methods reviewer's ruling on what follows (2026-11-26).**
+     - *The guard on step 3 is accepted in shape:* one candidate fixed by a registered rule,
+       which the ear gate may veto and may not steer. The veto is kept: if the pick the
+       evidence gives sounds wrong, that is a finding. Four conditions:
+       1. The candidate and its corners are defined exactly and registered before A6's
+          posterior is read. The candidate must be a real particle: the one nearest the
+          posterior's centre among those that pass every blocking falsifier at both verdict
+          corners, and the next nearest if it fails one. The felt corners are the same rule
+          applied at the 10th and 90th percentile of one registered felt scalar per grade,
+          never each parameter's own percentiles combined, which can describe an instrument
+          the posterior does not hold.
+       2. A reject never leads to another candidate chosen by ear. It is recorded as a
+          finding, and it sends the range and the priors back for re-examination (§9, method
+          change 5). What ships meanwhile is the maintainer's call.
+       3. An accept counts only if it holds at both felt corners. Hearing the corners gives
+          "accept" or "unresolved: re-examine". It never picks a corner.
+       4. Rule 7's list is stated under decision 6: check 10a is reported with rescue leads;
+          criterion 2 at both planes blocks, and check T2 when it can be scored; check 10b is
+          a lower bound on the model, read on the same set. A lead moves the recording's late
+          window later, where its mode 2 stands lower against H1, so 10b's bar reads low: its
+          fails stand, a pass holds with no lead only, and its "sinking lead" is reported
+          beside it as the rescue lead's mirror.
+     - *Where the re-weighed posterior sits close to the prior, the prior is what ships.* Its
+       centre then needs a stated basis, from the physics review: a range chosen wide so as
+       not to constrain has an arbitrary midpoint. The release record says, per grade, "felt
+       not identified by recordings; posterior median under priors, the remaining terms and
+       validity".
+     - *A6 may be registered and run now.* It needs neither the at-strike reading nor the
+       recording. Conditions:
+       - the candidate and corner rules are registered before its posterior is read;
+       - what decides whether stage 8 runs is registered now: if the own-weight pool under
+         the final target (the mode-2 term dropped, the level-based F4 on the current law)
+         meets stage 6's stopping rule at both corners, it is the posterior step 3 uses and
+         no stage 8 runs; otherwise stage 8 runs on the remaining terms;
+       - three weighings: as stored; the term dropped with the stored F4; the term dropped
+         with the level-based F4 on the current law. The first difference is the mode-2 term's
+         leverage, bias included; the second is F4's change of law;
+       - A6's registered expectations and its withdrawal clause were written for the
+         corrected statistic. With the term dropped they go untested, and the widening is not
+         read against them.
+     - *A5.* The proxy's calibration is not needed while the term is dropped; it is built
+       when a set with a measured onset brings the rule back. The level-based F4's tables on
+       the current law are still needed. The mode-2 report on the candidate and its corners
+       is rendered through the chain and read with the built reading, as property 8 is.
+     - Whether step 3 waits for the physics review's answer on what constrains the felt is a
+       matter of timing, and the maintainer's.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
