@@ -772,6 +772,48 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
            finding and not a pick.
          - Where the pool piles toward the prior's stiff edge, the record says the candidate's
            felt is set by that edge.
+       - **The physics review's answer on the stiff end (2026-11-26). It had A6's figures
+         before setting anything, and says so; every bar below comes from its basis and from
+         computation on the shipped instrument, none placed against A6.**
+         - **No source gives a floor on the strain or on z\*.** Nothing held measures felt of
+           this thickness, no maker's hardness limit is held, and no density of this felt. The
+           held figures are thick piano hammers (z* of 0.42 to 0.56 mm at 10 N for one maker's;
+           0.34 to 0.41 mm for the hardest published fits), and any transfer to 3 mm of felt
+           under a flat reed goes down by unsourced factors. So those sit above this felt's
+           floor and not on it. The strain's floor of 0.03 stays a labelled guess. A sweep of
+           further documents is out with the source holder.
+         - **The inventor's contact time can bear a bound in the middle and treble, as a
+           labelled judgement.**
+           - *The sentence* (US 2,932,231): the hammer "remains in impulsive contact with the
+             reed for only three fourths to one cycle of vibration at its fundamental
+             frequency, whereby it imparts negligible damping for partial I". It names no note
+             and no strength, and it names "very soft felts" as an alternative to its foam pad.
+           - *The form that is true whatever strength was meant:* contact is longest at the
+             softest strike, so each note's own contact at the softest strike of the velocity
+             map (0.25 m/s) is at least three quarters of a period. It is computed on the
+             model alone.
+           - *What it would cut,* on the shipped instrument with z* alone varied: the stiffest
+             z* that passes is 1.19 mm at MIDI 47, 0.94 at 50, 1.03 at 53, 0.79 at 56, 0.56
+             at C4, 0.34 at 65 and 0.13 at 72; in the treble 0.23 at 73 and 0.06 at 80, and
+             nothing at C7. Each grade's lowest note sets its bound, so the split matters.
+           - *It fails in the bass:* A1 would need a z* of 4.0 mm, at the cap of the thickest
+             felt admitted.
+           - *The same sentence gives a ceiling:* contact at the ff strike of no more than one
+             period, if the strength meant is no harder than ff. The shipped C7 sits at 1.65
+             periods, so this cuts the treble's soft end, beside the level term. **Both edges
+             are taken, or neither.**
+           - *Its weak points, stated:* the figure belongs to the patent's foam pad; production
+             follows another patent, which states no contact time; the bass shows production
+             did not meet the figure everywhere; and "only" stresses the ceiling and not the
+             three quarters. It would nearly decide the middle's stiff end on one design
+             sentence. It acts on the contact, which joins z*, the hammer mass, the strike
+             point and p, so it is a truncation of the prior by a labelled judgement and not a
+             floor on z*. Results are reported with it and without it.
+         - *Other documents give no bar:* soft bass material "of the order of that of the
+           conventional damper felts"; a covering with "some viscosity, to aid in the damping
+           of upper partials"; softening a clicking felt with methanol; compacted tips sanded
+           back to fresh felt; and one published figure whose slow pre-run would mean soft bass
+           felt if it is the contact.
        - **Registered now for the mode-2 report (the reviewer's addition).** The 5 ms skip was
          found clear of the contact on the shipped instrument's strikes only. At each
          instrument the report reads, the candidate and its corners, the last ff contact must
