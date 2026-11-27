@@ -739,6 +739,44 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - **So the earlier terms' real work was at the stiff end.** The mode-2 rule was this
          plan's evidence against a hard, chattering strike. With it report-only, nothing
          registered speaks there.
+     - **The methods reviewer's ruling on the stiff end (2026-11-26).**
+       - **A stiff-end constraint may be registered before any draw under the new target.** The
+         gap was on record before A6 was read (the new prior's own expectations say nothing
+         cuts the stiff end), so the result confirmed a structural gap and showed no pattern to
+         tune to. Conditions: it has a basis, a source or a judgement labelled as one; its form
+         and bar come from that basis and from computation on the model alone, never placed
+         against A6's percentiles; it is registered before any draw; and results are reported
+         with and without it, a conclusion that holds only with it being labelled so.
+       - **The multi-contact share is refused as that constraint.**
+         - In the bass the stored posterior, the softest felt anything here holds, already
+           strikes twice in 42 % of strikes. If a click were a second contact, that felt would
+           click, and the manual says serviced felt does not. So in the bass the count
+           measures how the reed and hammer move and not how hard the felt is.
+         - In the middle and treble it does follow stiffness, but "click" means a second
+           contact only by a labelled guess, and the manual's text gives no bar.
+         - At most it is reported beside the posterior in the middle and treble, as a labelled
+           judgement, and it never selects.
+       - **Where the stiff end belongs is the prior's floor.** If a source bounds how stiff this
+         felt can be, it sets the floor on the strain or on z*, with any transfer from another
+         felt labelled a judgement, before any draw. That is asked of the physics review,
+         together with whether the inventor's stated contact time (three quarters to one period,
+         a design statement for a foam pad in US 2,932,231, report-only in the plan) can bear a
+         labelled bound in any register.
+       - **A ceiling on the lead is refused:** it is the assumed lead again. Making gross fails
+         of the mode-2 report count would reverse decision 6 for them, which only the maintainer
+         can do, and then as a labelled editing assumption registered before the unseal.
+       - **Otherwise the stiff end is open until a measurement.**
+         - The candidate's and both corners' contact counts are reported beside them, with the
+           bass's share noted as kinematic.
+         - The ear's veto may act on what it hears. A click heard is a reject, which is a
+           finding and not a pick.
+         - Where the pool piles toward the prior's stiff edge, the record says the candidate's
+           felt is set by that edge.
+       - **Registered now for the mode-2 report (the reviewer's addition).** The 5 ms skip was
+         found clear of the contact on the shipped instrument's strikes only. At each
+         instrument the report reads, the candidate and its corners, the last ff contact must
+         end before the skip at each scored note. Where it does not, that note's reading is
+         refused. A printed rescue lead says "at least 5 ms" and no more than that.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
