@@ -2413,8 +2413,19 @@ of the integrator, which reproduces ours exactly).**
     turns a cut on swing into a cut on mass, as a convention placed the stiff-end bound.
   - Nothing physical makes a 5 mm swing at C4 implausible: reported reed breakages cluster just
     above C4, which is the direction a large swing there would point.
-  - *Suggested, not yet registered:* an input band on C4's decay rate, as C2's floor has, read
-    beside the sample below, so that a fail inside the band is reported as inside the inputs.
+  - *An input band on C4's decay rate was suggested here and is withdrawn by the physics review
+    (2026-11-27).* It had leaned on criterion 1's misses at MIDI 58 and 62, which the methods
+    ruling on study C3d had already made bent references, no evidence about the decay rate in
+    either direction. Those references imply no rate for C4.
+    - What physics gives at C4 is what it gave at C2, a lower edge only: thermoelastic loss of
+      2.08 dB/s (the reed's own taper, weighted by each element's mode-1 strain energy) and
+      viscous air of 0.49 dB/s, together 2.57 dB/s, 0.58 times the law's 4.45 (0.44 to 0.74
+      over the constants' bracket). Clamp loss and internal friction only add, and nothing
+      held sizes them, so there is no upper edge.
+    - A slower reed is stricter under criterion 2, since the window then stays nearer the
+      fold. So a band on this basis could only move passes near the ceiling toward a fail, and
+      can put no fail inside the inputs. It is not registered. The first of the four inputs
+      reads "an unverified law, direction unknown".
 - *For the mode-2 report:* every bass note of the candidate has its last ff contact ending after
   5 ms (A1 at 8.4 ms, C2 at 9.0), not A1 and C2 alone. By the registered rule every bass
   reading of it is refused.
@@ -2569,8 +2580,8 @@ pass, and what fails is the heavy hammers: at C4 the criterion is a ceiling on t
     then.
   - What it would carry is a ceiling on the middle's hammer mass at the convention's ff speed,
     riding on the four inputs the physics review named (C4's unverified decay rate, the
-    capacitance tails, the air drag and the ff speed). The input band on C4's decay rate that
-    the review suggests is not yet registered; a fail near the ceiling may sit inside it.
+    capacitance tails, the air drag and the ff speed). No input band excuses a fail near the
+    ceiling: the one the review first suggested is withdrawn (above).
   - It says nothing about the felt. The felt stays unidentified.
 
 **The methods reviewer's ruling on the candidate's k (2026-11-27), and the median-k instrument,
@@ -2620,6 +2631,36 @@ registered here before it is built.**
   to the voicing at the 11 mm edge, a registered rule doing its work. The cut at C4 bounds the
   hammer's mass only given the conventional ff speed. Any input band on C4's decay rate is
   registered before it is applied to anything, and passes the methods reviewer first.
+
+**Where each built instrument sits in the pool, coordinate by coordinate (2026-11-27; the pool's
+weighted share at or below the instrument's value; a felt instrument is read in its own part of
+the pool).** The centre rule pins contact, reach, the level margin and the felt loss; every other
+coordinate is one draw from the pool given those.
+
+| Coordinate | Candidate | Short-contact | Long-contact | Felt, stiff | Felt, 0.06 | Felt, 0.12 |
+|---|---|---|---|---|---|---|
+| shared strain | 0.48 | 0.56 | 0.38 | 0.47 | 0.87 | 0.52 |
+| k | **0.89** | 0.44 | 0.73 | 0.85 | **0.97** | 0.37 |
+| z* as built, bass / middle / treble | 0.45 / 0.58 / 0.51 | 0.49 / 0.56 / 0.50 | 0.43 / 0.55 / 0.54 | 0.61 / 0.49 / 0.92 | 0.79 / 0.73 / 0.83 | 0.36 / 0.52 / 0.72 |
+| hammer mass | 0.25 / 0.32 / 0.14 | 0.07 / 0.10 / 0.01 | 0.68 / 0.65 / 0.55 | 0.28 / 0.28 / 0.23 | 0.00 / 0.02 / 0.09 | 0.36 / 0.35 / 0.32 |
+| thickness | 0.28 / 0.34 / 0.45 | 0.95 / 0.48 / 0.10 | 0.85 / 0.51 / 0.93 | 0.54 / 0.67 / 0.97 | 0.18 / 0.11 / 0.19 | 0.35 / 0.40 / 0.88 |
+| p as drawn | 0.60 / 0.03 / 0.33 | 0.07 / 0.31 / 0.11 | 0.57 / 0.12 / 0.23 | 0.13 / 0.57 / 0.23 | 0.69 / 0.19 / 0.84 | 0.14 / 0.16 / 0.93 |
+| felt loss | 0.53 | 0.56 | 0.53 | 0.41 | 0.58 | 0.52 |
+| v_max | 0.89 | 0.73 | 0.01 | 0.33 | 0.88 | 0.79 |
+| bass blank | 0.91 | 0.45 | 0.13 | 0.36 | 0.23 | 0.86 |
+
+- **The candidate is central in the felt and the strain and not in k:** its built z* sits at the
+  pool's 45th, 58th and 51st percentiles and its strain at the 48th, while its k sits at the
+  89th, its fastest-key speed at the 89th and its hammers at the 14th to 32nd. Its label, by
+  the methods ruling: "k 2.40, at the pool's 90th percentile and near the prior's comb ceiling;
+  A1 struck at 0.79 of its length against the technician's 'about halfway'; the bass's
+  re-striking and unevenness go with it."
+- **The felt instrument at a floor of 0.06 is an outlier in its own part:** its strain at the
+  87th percentile, its k at the 97th and its hammers at the bottom (0.00 to 0.09). It reached
+  the pinned contact with soft felt and very light hammers. It is not to be read as the centre
+  of that part, and the felt instruments are not ordered in the bass.
+- The long-contact corner's hammers sit only at the 55th to 68th percentile: the heavier part
+  of the pool is what criterion 2 blocked on the way to it.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
