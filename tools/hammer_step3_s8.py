@@ -134,6 +134,27 @@ def load_pool(prefixes, cals, survey, tabs_list):
                 base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list)
 
 
+def cached_pool(a, tabs_list):
+    """load_pool, or its arrays from --pool-cache when that file was made from the same prefixes and corners."""
+    key = json.dumps([a.prefixes, a.corner, a.survey])
+    if a.pool_cache and os.path.exists(a.pool_cache):
+        z = np.load(a.pool_cache, allow_pickle=False)
+        if str(z["key"]) != key:
+            sys.exit(f"{a.pool_cache} was made from other prefixes or corners")
+        where = {(int(i), int(s)): (str(path), int(j)) for i, s, path, j in
+                 zip(z["where_i"], z["where_s"], z["where_path"], z["where_j"])}
+        meta = json.load(open(f"{a.prefixes[0]}.meta.json"))
+        return dict(lay=H.layout_of(meta), x=z["x"], L=z["L"], pins=z["pins"], where=where, base=z["base"],
+                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list)
+    pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
+    if a.pool_cache:
+        keys = sorted(pool["where"])
+        np.savez(a.pool_cache, key=key, x=pool["x"], L=pool["L"], pins=pool["pins"], base=pool["base"],
+                 where_i=[k[0] for k in keys], where_s=[k[1] for k in keys],
+                 where_path=[pool["where"][k][0] for k in keys], where_j=[pool["where"][k][1] for k in keys])
+    return pool
+
+
 def pool_weights(pool):
     """The pool's pairs (positive weight at both corners) and each one's weight (the mean over the corners of its
     normalised weight)."""
@@ -331,6 +352,9 @@ def main():
     ap.add_argument("--skip", action="append", default=[], metavar="TARGET:INDEX:SPLIT",
                     help="a pair a registered engine falsifier blocked for that target: passed over, and recorded")
     ap.add_argument("--only", nargs="+", default=None, help="build these targets alone")
+    ap.add_argument("--out-name", default="step3.json", help="the report's file name inside --out-dir")
+    ap.add_argument("--pool-cache", default="", metavar="FILE.npz",
+                    help="keep the pool's arrays here and reuse them (the same prefixes and corners only)")
     ap.add_argument("--self-check", action="store_true",
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
@@ -341,7 +365,7 @@ def main():
     tabs_list = [f4_level.load(*c[1:]) for c in a.corner]
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
                 if r.get("onset", {}).get("status") == "line"}
-    pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
+    pool = cached_pool(a, tabs_list)
     if a.self_check:
         order, _, _, _, _ = ranked(pool, TARGETS["candidate"])
         worst, done = 0.0, 0
@@ -376,13 +400,13 @@ def main():
               f"weighted median distance {d2_med:.3f}", flush=True)
         tried, built = [], 0
         for (i, s, d2) in order:
+            if built >= S3.MAX_TRIES:
+                break
+            built += 1   # a pair passed over was built in an earlier run, so it counts toward the limit
             if (i, H.SPLIT_NAMES[s]) in skips.get(name, ()):
                 tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, blocked_by_engine_falsifier=True))
                 print(f"  pair {i}/{H.SPLIT_NAMES[s]} (d {d2:.3f}): blocked by an engine falsifier, passed over")
                 continue
-            if built >= S3.MAX_TRIES:
-                break
-            built += 1
             ok, entry, cand = evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured)
             if cand is None:
                 tried.append(entry)
@@ -401,9 +425,9 @@ def main():
                 break
         if name not in report:
             report[name] = dict(failed=True, tried=tried)
-        json.dump(dict(p_median=p_med.tolist(), targets=report), open(os.path.join(a.out_dir, "step3.json"), "w"),
+        json.dump(dict(p_median=p_med.tolist(), targets=report), open(os.path.join(a.out_dir, a.out_name), "w"),
                   indent=1, default=float)
-    print(f"wrote {os.path.join(a.out_dir, 'step3.json')}")
+    print(f"wrote {os.path.join(a.out_dir, a.out_name)}")
 
 
 if __name__ == "__main__":
