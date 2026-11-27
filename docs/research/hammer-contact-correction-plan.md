@@ -3433,7 +3433,8 @@ the maintainer's go, which is not yet given.**
 
   - The primary pool's standard errors on k are 0.007, 0.007 and 0.002.
   - *The band's history moves little:* across the six bands the pool's median strike at A1
-    is 0.51 to 0.54 of the reed, and across the four the frame allows, 0.51 to 0.52.
+    is 0.51 to 0.54 of the reed: 0.51 in the two with the perspective term left out, 0.52
+    with it as a halved range, and 0.53 to 0.54 with it whole.
 - **The primary pool.** A1 is struck at 0.44 to 0.56 of its length, median 0.51, and no weight
   lies past 0.6. The shared strain is 0.038 / 0.091 / 0.229 (the prior's 0.040 / 0.122 /
   0.378); the median z* is 0.48 / 0.32 / 0.24 mm in the bass, middle and treble. Under the
