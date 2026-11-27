@@ -63,7 +63,12 @@ EDGE_MM = H.SHIELD_ROWS_MM[0][0]      # the strictest shield edge: a voicing val
 EFFECTIVE_STRAIN = (H.S8_STRAIN[0] / H.S8_MATERIAL, H.S8_STRAIN[1] * H.S8_MATERIAL)
 CONTACT_PINS = 3                      # the pinned vector's first three entries are the grades' ff contact times
 # The three targets: the pool's weighted quantile of the contact pins (the other pins stay at their medians).
-TARGETS = {"candidate": 0.5, "stiff corner": 0.1, "soft corner": 0.9}
+# The targets: which pins leave the pool's median, and to which weighted quantile ("contact" is the three contact
+# pins together). The strain and k corners exist only when those are pinned (the next run, on the methods ruling).
+TARGETS = {"candidate": {}, "stiff corner": {"contact": 0.1}, "soft corner": {"contact": 0.9},
+           "strain low corner": {"ln strain": 0.1}, "strain high corner": {"ln strain": 0.9},
+           "k low corner": {"k": 0.1}, "k high corner": {"k": 0.9}}
+STAGE8_TARGETS = ("candidate", "stiff corner", "soft corner")   # what stage 8's step 3 registered
 SELF_CHECK_PAIRS = 5                  # pairs the known answer re-solves at their own p
 # The largest relative change of z* allowed there. The solver strikes a grid of z* in one batch, whose step is set by
 # its stiffest member, while the run struck the pair inside a batch of its own neighbours; the two contact times
@@ -72,20 +77,34 @@ SELF_CHECK_PAIRS = 5                  # pairs the known answer re-solves at thei
 SELF_CHECK_TOL = 0.02
 PIN_NAMES = ("contact bass T1", "contact middle T1", "contact treble T1", "bass reach mm", "F4 level margin dB",
              "ln tau_d")
-# The methods ruling of 2026-11-27: a report-only instrument with k as one more pin, in the same form as the others.
-PIN_K = False
+# The methods rulings of 2026-11-27: pins beyond what the checks pin, each in the same form as the others. "k" is
+# the strike-law exponent. "ln strain" is the felt's mean strain at 10 N as the instrument has it, the mean over the
+# grades of ln(z* / thickness): the shared strain times the material factors as drawn, and the same quantity after
+# rule 4's re-solve, so the pin means the same thing before and after a build.
+EXTRA_PINS = ()
+EXTRA_PIN_CHOICES = {"strain": "ln strain", "k": "k"}
 
 
 def pin_names():
-    return PIN_NAMES + (("k",) if PIN_K else ())
+    return PIN_NAMES + tuple(EXTRA_PINS)
+
+
+def mean_ln_strain(z_star_m, h_mm):
+    return np.mean(np.log(np.asarray(z_star_m, float) * MM_PER_M / np.asarray(h_mm, float)), axis=-1)
+
+
+def extra_pin_values(inst):
+    """Each extra pin's value for instruments given by their parameters (arrays over instruments, or one)."""
+    return {"ln strain": mean_ln_strain(inst["z_star"], inst["h_mm"]), "k": np.asarray(inst["k"], float)}
 
 
 def pool_pins(pool):
-    """The pool's pinned vectors, (proposal, split, pin), with k appended when it is pinned."""
-    if not PIN_K:
+    """The pool's pinned vectors, (proposal, split, pin), with the extra pins appended."""
+    if not EXTRA_PINS:
         return pool["pins"]
-    k = pool["lay"].to_inst(pool["x"])["k"]
-    return np.concatenate([pool["pins"], np.repeat(k[:, None, None], pool["pins"].shape[1], axis=1)], axis=2)
+    vals = extra_pin_values(pool["lay"].to_inst(pool["x"]))
+    cols = [np.repeat(vals[name][:, None, None], pool["pins"].shape[1], axis=1) for name in EXTRA_PINS]
+    return np.concatenate([pool["pins"]] + cols, axis=2)
 
 
 def pool_percentiles(pool, i, cand):
@@ -144,7 +163,7 @@ def load_pool(prefixes, cals, survey, tabs_list):
     where each pair's run is. Proposals are indexed along the generations in the order given."""
     refs = [load_refs(c, survey) for c in cals]
     skip = tuple(SCORED)
-    L, pins, base, xs, where, lay, offset = [], [], [], [], {}, None, 0
+    L, pins, base, xs, c4, where, lay, offset = [], [], [], [], [], {}, None, 0
     ns = len(H.SPLIT_NAMES)
     for prefix in prefixes:
         meta = json.load(open(f"{prefix}.meta.json"))
@@ -153,6 +172,7 @@ def load_pool(prefixes, cals, survey, tabs_list):
         n = meta["n"]
         inst = lay.to_inst(x)
         Lg, pg = np.zeros((len(cals), n, ns)), np.full((n, ns, len(PIN_NAMES)), np.nan)
+        c4g = np.full((n, ns), np.nan)
         for ci, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
             for s, sp in enumerate(H.SPLIT_NAMES):
                 path = f"{prefix}_c{ci}_{sp}.json"
@@ -161,17 +181,18 @@ def load_pool(prefixes, cals, survey, tabs_list):
                 for c, (fits, rec) in enumerate(refs):
                     ok, needs = shield_inputs(kb, fits, rec, f4_level.mask_fn(tabs_list[c]), skip)
                     Lg[c, idx, s] = np.mean([band_pass(ok, needs, band) for band in H.SHIELD_ROWS_MM], axis=0)
+                c4g[idx, s] = notes[f4_level.C4_MIDI]["swing_mm"]
                 lvl = S3.level_margin(notes, tabs_list)
                 for j, i in enumerate(idx):
                     pg[i, s] = pinned(notes, j, inst["tau_d"][i], caps_of(inst["h_mm"][i], notes), f4_pin=float(lvl[j]))
                     where[(offset + int(i), s)] = (path, j)
                 print(f"  pool: {os.path.basename(path)} read", flush=True)
-        L.append(Lg), pins.append(pg), xs.append(x)
+        L.append(Lg), pins.append(pg), xs.append(x), c4.append(c4g)
         base.append(-lay.log_vol - log_q)   # on one common scale: no per-generation shift
         offset += n
     log_base = np.concatenate(base)
     return dict(lay=lay, x=np.vstack(xs), L=np.concatenate(L, axis=1), pins=np.concatenate(pins), where=where,
-                base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list)
+                base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list, c4_swing=np.concatenate(c4))
 
 
 def cached_pool(a, tabs_list):
@@ -183,13 +204,16 @@ def cached_pool(a, tabs_list):
             sys.exit(f"{a.pool_cache} was made from other prefixes or corners")
         where = {(int(i), int(s)): (str(path), int(j)) for i, s, path, j in
                  zip(z["where_i"], z["where_s"], z["where_path"], z["where_j"])}
+        if "c4_swing" not in z.files:
+            sys.exit(f"{a.pool_cache} predates the C4 swing; remove it and it is made again")
         meta = json.load(open(f"{a.prefixes[0]}.meta.json"))
         return dict(lay=H.layout_of(meta), x=z["x"], L=z["L"], pins=z["pins"], where=where, base=z["base"],
-                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list)
+                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list, c4_swing=z["c4_swing"])
     pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
     if a.pool_cache:
         keys = sorted(pool["where"])
         np.savez(a.pool_cache, key=key, x=pool["x"], L=pool["L"], pins=pool["pins"], base=pool["base"],
+                 c4_swing=pool["c4_swing"],
                  where_i=[k[0] for k in keys], where_s=[k[1] for k in keys],
                  where_path=[pool["where"][k][0] for k in keys], where_j=[pool["where"][k][1] for k in keys])
     return pool
@@ -205,15 +229,30 @@ def pool_weights(pool):
     return ii, ss, wn.mean(axis=0)[both]
 
 
-def ranked(pool, quantile):
-    """The pool's pairs nearest the target first. The target holds the contact pins at the pool's weighted
-    `quantile` and the other pins at their medians; distances are scaled by each pin's p10-p90 spread."""
+def target_columns(spec):
+    """The pin columns a target moves off the median, each with its quantile."""
+    names = pin_names()
+    cols = {}
+    for key, quantile in spec.items():
+        if key == "contact":
+            cols.update({k: quantile for k in range(CONTACT_PINS)})
+        elif key in names:
+            cols[names.index(key)] = quantile
+        else:
+            sys.exit(f"a target moves the pin '{key}', which is not pinned in this run")
+    return cols
+
+
+def ranked(pool, spec):
+    """The pool's pairs nearest the target first. The target holds the pins named in `spec` at the pool's weighted
+    quantile given there and every other pin at its median; distances are scaled by each pin's p10-p90 spread."""
     ii, ss, pw = pool_weights(pool)
     P = pool_pins(pool)[ii, ss]
     med = np.array([H.wquant(P[:, k], pw, (0.5,))[0] for k in range(P.shape[1])])
     spread = np.array([np.subtract(*H.wquant(P[:, k], pw, (0.9, 0.1))) for k in range(P.shape[1])])
     target = med.copy()
-    target[:CONTACT_PINS] = [H.wquant(P[:, k], pw, (quantile,))[0] for k in range(CONTACT_PINS)]
+    for k, quantile in target_columns(spec).items():
+        target[k] = H.wquant(P[:, k], pw, (quantile,))[0]
     d2 = np.sum(((P - target) / spread) ** 2, axis=1)
     order = np.argsort(d2, kind="stable")
     return [(int(ii[o]), int(ss[o]), float(d2[o])) for o in order], target, spread, \
@@ -378,8 +417,9 @@ def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured):
     run_notes = set(int(m) for m in kb["notes"])
     caps_c = caps_of(cand["h_mm"], notes_c)
     pin_after = pinned(notes_c, 0, cand["tau_d"], caps_c, run_notes, float(S3.level_margin(notes_c, pool["tabs"])[0]))
-    if PIN_K:
-        pin_after = np.append(pin_after, float(cand["k"]))   # the build does not move k
+    if EXTRA_PINS:   # as built: the build does not move k; the mean strain moves with the re-solved z*
+        built = extra_pin_values(dict(z_star=cand["z_star"], h_mm=cand["h_mm"], k=cand["k"]))
+        pin_after = np.append(pin_after, [float(built[name]) for name in EXTRA_PINS])
     d2_after = float(np.sum(((pin_after - target) / spread) ** 2))
     ok = all(c["passes"] for c in checks) and d2_after <= d2_med
     notes_pair = S3.note_arrays(kb)
@@ -408,6 +448,11 @@ def main():
     ap.add_argument("--label", default="", help="with one --only target: the name its outputs take")
     ap.add_argument("--pin-k", action="store_true",
                     help="report-only (the methods ruling of 2026-11-27): k is one more pin of the centre rule")
+    ap.add_argument("--pin", nargs="+", choices=tuple(EXTRA_PIN_CHOICES), default=[],
+                    help="pins beyond what the checks pin (the next run: the strain and k)")
+    ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM",
+                    help="the target's proxy for criterion 2 at C4: keep only the pairs whose C4 ff swing, as drawn, "
+                         "is at or under this")
     ap.add_argument("--percentiles", nargs=3, action="append", default=[], metavar=("NAME", "INDEX", "CAND.json"),
                     help="report where this pool pair sits in the pool (as cut by --strain-range), coordinate by "
                          "coordinate, with its built z* read from CAND.json; nothing is built")
@@ -421,8 +466,8 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
-    global PIN_K
-    PIN_K = a.pin_k
+    global EXTRA_PINS
+    EXTRA_PINS = tuple(EXTRA_PIN_CHOICES[n] for n in dict.fromkeys(a.pin + (["k"] if a.pin_k else [])))
     if len(a.corner) != 2:
         sys.exit("two verdict corners are registered")
     os.makedirs(a.out_dir, exist_ok=True)
@@ -430,6 +475,12 @@ def main():
     measured = {r["midi"]: r["onset"]["ratio"] for r in json.load(open(a.survey))
                 if r.get("onset", {}).get("status") == "line"}
     pool = cached_pool(a, tabs_list)
+    if a.c4_swing_max is not None:
+        keep = pool["c4_swing"] <= a.c4_swing_max
+        before = float((pool["base"][None, :, None] * pool["L"]).sum())
+        pool["L"] = pool["L"] * keep[None]
+        print(f"the C4 swing ceiling at {a.c4_swing_max:g} mm keeps "
+              f"{float((pool['base'][None, :, None] * pool['L']).sum()) / before:.3f} of the pool's weight", flush=True)
     if a.strain_range:
         strain = pool["lay"].to_inst(pool["x"])["strain"]
         keep = (strain >= a.strain_range[0]) & (strain < a.strain_range[1])
@@ -527,11 +578,14 @@ def main():
     report = {}
     if a.label and (not a.only or len(a.only) != 1):
         sys.exit("--label names one target: give exactly one with --only")
-    for target_name, quantile in TARGETS.items():
-        if a.only and target_name not in a.only:
-            continue
+    for target_name, spec in TARGETS.items():
+        if a.only:
+            if target_name not in a.only:
+                continue
+        elif target_name not in STAGE8_TARGETS and not all(k in pin_names() for k in spec):
+            continue   # a strain or k corner, in a run that does not pin it
         name = a.label or target_name
-        order, target, spread, d2_med, n_pool = ranked(pool, quantile)
+        order, target, spread, d2_med, n_pool = ranked(pool, spec)
         print(f"== {name}: pool {n_pool} pairs; target {dict(zip(pin_names(), np.round(target, 3).tolist()))}; "
               f"weighted median distance {d2_med:.3f}", flush=True)
         tried, built = [], 0
