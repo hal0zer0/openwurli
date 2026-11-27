@@ -2463,6 +2463,43 @@ durations are each grade's median over all its notes, in periods):
 - In the bass the summed contact is two to three times the first contact wherever the reed is
   struck again; in the middle and treble the two agree except where a note re-strikes.
 
+**The difference table, continued (2026-11-27; `local-docs/pickup-rev/stage8/table/`).**
+- **The candidate's two p corners both pass,** the re-check and criterion 2 at both planes: at
+  p 1.5, +2.68 / +2.97 dB at C2 and +1.10 / +1.30 at C4; at p 3.5, +2.28 / +2.52 and +1.21 /
+  +1.40. Neither leaves the support. Nothing else of the candidate turns on p: the treble's
+  span is 17.3 and 18.6 dB (17.9 at the pool's p), the fundamental at C2 peaks at velocity 80
+  and 96 (96), and criterion 6's rise at C2 is 6.0 and 2.7 dB (3.7). The one row that moves is
+  C7 at a soft touch: 31.6 dB under C4 at velocity 32 at p 1.5, against 40.7.
+- **The -120 mm plane deepens the bass fold at ff in every instrument and changes little else.**
+  The fundamental's level at velocity 127 against its own peak, dB, at the -12 / -120 mm plane:
+
+  | Note | Candidate | Short-contact | Long-contact | Branch |
+  |---|---|---|---|---|
+  | A1 | -8.6 / -12.0 | -13.3 / -24.6 | -10.5 / -15.8 | -17.1 / -25.7 |
+  | C2 | -3.1 / -4.0 | -12.8 / -22.3 | -9.0 / -12.7 | -16.1 / -29.8 |
+  | C4 | -5.4 / -6.7 | -1.4 / -1.7 | -8.9 / -11.9 | -4.6 / -5.6 |
+
+  - The soft-treble rows agree between the planes within 0.2 dB at a soft touch, and the
+    velocity spans within 0.4 dB.
+- **The felt instruments' rows** (-12 mm plane; the candidate beside them):
+
+  | | Stiff | Floor 0.06 | Floor 0.12 | Candidate |
+  |---|---|---|---|---|
+  | treble z*, mm | 0.16 | 0.54 | 0.56 | 0.23 |
+  | velocity span, 127 minus 32, per grade, dB | 13.2 / 9.6 / 16.3 | 11.8 / 12.2 / 28.0 | 10.8 / 11.1 / 30.4 | 10.2 / 9.8 / 17.9 |
+  | F#6 against C4 at velocity 32, and at 127, dB | -9.3, +9.5 | -32.9, +1.6 | -36.1, +3.7 | -13.3, +8.9 |
+  | C7 against C4 at velocity 32, and at 127 | -27.8, +0.2 | -43.5, -12.1 | -50.3, -13.8 | -40.7, +0.2 |
+  | velocity at which the fundamental peaks, A1 and C2 | 48, 48 | 112, 112 | 48, 48 | 80, 96 |
+  | criterion 6's rise at C2 / C3, dB | 8.2 / 2.4 | 3.6 / 10.9 | 9.0 / 10.8 | 3.7 / 11.7 |
+
+  - **The soft-treble collapse follows the treble felt's stiffness across everything built.**
+    At velocity 32, F#6 stands 9 and 13 dB under C4 with treble z* of 0.16 and 0.23 mm, 33 and
+    36 dB under with 0.54 and 0.56 mm, and 50 dB under on the branch with 0.71 mm. The treble's
+    velocity span moves the same way (16 and 18 dB, then 28, 30 and 34).
+  - So a recording with a soft and a firm touch at C4 and at a top note, which check T2 and its
+    companion need, would separate these instruments by tens of decibels. That is the treble
+    felt's best available test, and it is among the asks held for the technician.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -2500,6 +2537,11 @@ is picked by ear.
     BS.1770 reading), and the matched figure is stated, so that "better" cannot be "louder".
   - *Responses* are recorded per trial in his words, with whether he said "certain", before the
     key is opened.
+- **As rendered, 2026-11-27.** Six instruments at each plane, labelled U to Z by a separate
+  shuffle per plane (`local-docs/pickup-rev/stage8/listen/p12/` and `p120/`; the first render
+  of four was discarded unheard). The two pieces are matched at -45.5 and -41.6 LUFS integrated
+  at the -12 mm plane and -45.5 and -41.6 at the -120 mm plane; the largest gain applied is
+  0.46 dB. The single notes are untouched.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
