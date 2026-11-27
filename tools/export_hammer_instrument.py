@@ -23,7 +23,7 @@ import hammer_contact as HC  # noqa: E402
 from hammer_step3 import note_variants  # noqa: E402
 
 # The registered velocity map (plan §5r): MIDI 1 -> V_PP, MIDI 127 -> V_FF, log-linear between.
-V_PP_MS = 0.25
+V_PP_MS = HC.V_PP_MS
 V_FF_MS = 2.9
 MIDI_VEL_MIN, MIDI_VEL_MAX = 1, 127
 # The integrator settings §5r found adequate against the prototype (tools/contact_budget.py, "m7_steps50").

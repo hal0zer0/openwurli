@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Stage 8's weighing and report (hammer-contact-correction-plan.md, A7): the physics review's prior with the mode-2
+term dropped, the level-based F4 on the current law, the let-off grid and the shield rows marginalised, and the felt-
+compression cap at half each grade's own thickness. Scores only: no strike is integrated and no recording is read.
+
+The estimator is the own-weight pool of the given generations (every proposal under its own generation's weight,
+prior / q times P(pass), on one common scale); with generation 1 drawn from the prior alone that weight is the pass
+probability. The shield rows are pooled under a uniform prior on the rows (a proposal's likelihood is its mean over
+the rows), and each row is reported beside the pool.
+
+Reported per verdict corner:
+  - each row's and the pool's effective sample size, against the stopping rule (ESS_TARGET for every row at both
+    corners), and each row's share of the evidence;
+  - what each term cuts on its own (the pass share over the proposals as weighted to the prior, and the shared
+    strain's percentiles under that term alone): the cap at the ff strike, F4, the let-off with the cap at v_max, and
+    each shield row;
+  - the weighted 10th, 50th and 90th percentile of the shared strain, each grade's thickness, z*, p and hammer mass,
+    the felt loss, k, v_max and the bass blank, with the prior's beside them; each grade's ff contact time (the
+    median over the run's notes in the grade, in periods), C4's, the share of ff strikes with more than one contact,
+    the worst F4 note's level against C4, and the share striking A1 beyond A1_HALFWAY_FRAC of its length;
+  - the physics review's registered expectations for the shared strain, on the pool;
+  - REPORT ONLY, selecting nothing: the inventor's stated contact time, per note. The weighted share of the pool
+    whose contact at the softest strike lasts at least FLOOR_T1 periods, whose ff contact lasts at most CEILING_T1,
+    and both, with the median of each contact time.
+
+Known answer (`--known-answer A6.json`): on stored stage-6 generations, this tool's pool reproduces the figures
+`tools/a6_reweigh.py` recorded under its third weighing (the term dropped, F4 on the current law), at each corner:
+the pool's effective sample size and its z* percentiles.
+
+Usage:
+    python3 -I tools/stage8_weigh.py OUT.json --survey SURVEY --prefixes P1 [P2 ...] \\
+        --corner NAME CAL TOP TOP0 C4 [--corner ...] [--known-answer A6.json]
+"""
+
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import f4_level  # noqa: E402
+import hammer_contact_smc as H  # noqa: E402
+from contact_bound_window import CEILING_T1, FLOOR_T1  # noqa: E402
+from hammer_contact import MIDI_LOWEST  # noqa: E402
+from hammer_contact_score import SCORED  # noqa: E402
+from hammer_contact_score3c import (LETOFF_GAP_MM, LETOFF_NB, band_pass, dpeak_caps, load_refs, score,  # noqa: E402
+                                    shield_need)
+
+GRADES = ("bass", "middle", "treble")
+QS = (0.1, 0.5, 0.9)
+C4_MIDI = 60
+# The physics review's expectations for the shared strain (registered as guesses): the posterior's 90th percentile
+# below the prior's, and its 10th within this factor of the prior's.
+STRAIN_P10_FACTOR = 1.5
+PRIOR_DRAWS = 1_000_000   # prior draws for the prior's own percentiles
+PRIOR_SEED = 0
+KNOWN_WEIGHING = "3 term dropped, F4 on the current law"   # a6_reweigh's label for this tool's target
+KNOWN_ESS_TOL = 0.5       # the pool's effective sample size, absolute
+KNOWN_Z_TOL_MM = 1e-9     # its z* percentiles: the same particles, so the same values
+
+
+def extras(prefix, fits, rec, f4_paths):
+    """One pass over a generation's keyboard runs for what `hammer_contact_smc.load_gen` does not keep. Per
+    (proposal, split): each term's pass on its own, each grade's median ff contact and multi-contact share, and
+    every note's contact at the ff and the softest strike (the latter NaN where the run did not strike it)."""
+    meta = json.load(open(f"{prefix}.meta.json"))
+    n, ns = meta["n"], len(H.SPLIT_NAMES)
+    f4_fn = f4_level.mask_fn(f4_level.load(*f4_paths))
+    out = dict(valid=np.zeros((n, ns), bool), f4=np.zeros((n, ns), bool), letoff=np.zeros((n, ns)),
+               rows=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)), tc=np.full((n, ns, len(GRADES)), np.nan),
+               multi=np.full((n, ns, len(GRADES)), np.nan), c4_multi=np.full((n, ns), np.nan), notes={})
+    for i, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
+        for s, sp in enumerate(H.SPLIT_NAMES):
+            kb = json.load(open(f"{prefix}_c{i}_{sp}.json"))
+            notes, inst, _, _, _, f4, valid = score(kb, fits, rec, f4_fn, tuple(SCORED))
+            caps = dpeak_caps(notes, inst)
+            needs = np.array([shield_need(notes, kb["n"], nb, gap, caps) for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
+            always = np.ones(kb["n"], bool)
+            out["valid"][idx, s], out["f4"][idx, s] = valid, f4
+            out["letoff"][idx, s] = band_pass(always, needs, None)
+            for r, band in enumerate(H.SHIELD_ROWS_MM):
+                out["rows"][r, idx, s] = band_pass(always, needs, band)
+            out["c4_multi"][idx, s] = notes[C4_MIDI]["contacts"] > 1
+            for g in range(len(GRADES)):
+                in_grade = [v for v in notes.values() if v["grade"] == g]
+                if in_grade:
+                    out["tc"][idx, s, g] = np.median([v["t_contact_T1"] for v in in_grade], axis=0)
+                    out["multi"][idx, s, g] = np.mean([v["contacts"] > 1 for v in in_grade], axis=0)
+            every = dict(notes)
+            every.update({int(m): {k: (np.asarray(x, float) if isinstance(x, list) else x) for k, x in v.items()}
+                          for m, v in kb.get("contact_notes", {}).items()})
+            for m, v in every.items():
+                d = out["notes"].setdefault(m, dict(ff=np.full((n, ns), np.nan), pp=np.full((n, ns), np.nan),
+                                                    grade=[None] * ns))
+                d["ff"][idx, s] = v["t_contact_T1"]
+                if "t_contact_pp_T1" in v:
+                    d["pp"][idx, s] = v["t_contact_pp_T1"]
+                d["grade"][s] = v["grade"]
+    return out
+
+
+def wq(a, w):
+    ok = (w > 0) & np.isfinite(a)
+    return [float(v) for v in H.wquant(np.asarray(a)[ok], w[ok] / w[ok].sum(), QS)] if ok.any() else None
+
+
+def wshare(a, w):
+    ok = (w > 0) & np.isfinite(a)
+    return float(np.sum(w[ok] * a[ok]) / w[ok].sum()) if ok.any() else None
+
+
+def weigh(gens, ex):
+    """The own-weight pool of `gens` at one corner: per-row and row-pooled reports."""
+    lay = gens[0]["lay"]
+    log_base = np.concatenate([-g["lay"].log_vol - g["log_q"] for g in gens])   # no per-generation shift
+    base = np.exp(log_base - log_base.max())
+    inst = {k: np.concatenate([g["lay"].to_inst(g["x"])[k] for g in gens]) for k in lay.to_inst(gens[0]["x"][:1])}
+    cat = lambda k: np.concatenate([e[k] for e in ex])  # noqa: E731
+    a1_frac = np.concatenate([g["a1_frac"] for g in gens])
+    c4_tc = np.concatenate([g["c4_tc"] for g in gens])
+    delta = np.concatenate([g["f4d"]["delta"] for g in gens])
+    off_grid = {k: np.concatenate([g["f4d"][k] for g in gens])
+                for k in ("top_below_grid", "top_above_grid", "c4_off_grid")}
+    tc, multi, c4_multi = cat("tc"), cat("multi"), cat("c4_multi")
+    ns = len(H.SPLIT_NAMES)
+
+    def row_lik(band):
+        return np.concatenate([np.column_stack([band_pass(g["ok_all"][:, k], g["needs_all"][:, k].T, band)
+                                                for k in range(ns)]) for g in gens])
+    liks = [row_lik(b) for b in H.SHIELD_ROWS_MM]
+    named = [(f"{lo:g}-{hi:g} mm", L) for (lo, hi), L in zip(H.SHIELD_ROWS_MM, liks)]
+    named.append(("rows pooled", np.mean(liks, axis=0)))
+    evidence = [float((base[:, None] * L).sum()) for L in liks]
+    out = dict(n=int(len(base)), row_share=[e / sum(evidence) for e in evidence], rows={})
+
+    # What each term cuts on its own, over the proposals as weighted to the prior (each split a third).
+    prior_w = np.repeat(base[:, None], ns, axis=1) / ns
+    strain_pair = np.repeat(inst["strain"][:, None], ns, axis=1) if "strain" in inst else None
+    terms = [("the cap at the ff strike", cat("valid").astype(float)), ("F4", cat("f4").astype(float)),
+             ("the let-off, with the cap at v_max", cat("letoff"))]
+    terms += [(f"the let-off and the shield at {lo:g}-{hi:g} mm", np.concatenate([e["rows"][r] for e in ex]))
+              for r, (lo, hi) in enumerate(H.SHIELD_ROWS_MM)]
+    out["terms"] = {name: dict(pass_share=wshare(L.ravel(), prior_w.ravel()),
+                               strain=None if strain_pair is None else wq(strain_pair.ravel(), (prior_w * L).ravel()))
+                    for name, L in terms}
+    out["terms"]["every term, rows pooled"] = dict(
+        pass_share=wshare(np.mean(liks, axis=0).ravel(), prior_w.ravel()), strain=None)
+
+    for name, L in named:
+        ws = base[:, None] * L / ns
+        wr = ws.sum(axis=1)
+        sel = wr > 0
+        W = wr[sel] / wr[sel].sum()
+        row = dict(ess=float(1.0 / np.sum(W ** 2)), distinct=int(sel.sum()),
+                   split={sp: float(ws[:, k].sum() / ws.sum()) for k, sp in enumerate(H.SPLIT_NAMES)},
+                   z_mm={g: wq(inst["z_star"][:, gi] * 1e3, wr) for gi, g in enumerate(GRADES)},
+                   p={g: wq(inst["p"][:, gi], wr) for gi, g in enumerate(GRADES)},
+                   m_g={g: wq(inst["m_h"][:, gi] * 1e3, wr) for gi, g in enumerate(GRADES)},
+                   tau_d_ms=wq(inst["tau_d"] * 1e3, wr), k=wq(inst["k"], wr), v_max=wq(inst["v_max"], wr),
+                   bass_blank_mil=wq(inst["t_bass_in"] * 1e3, wr), c4_contact_T1=wq(c4_tc, wr),
+                   f4_delta_db=wq(delta, wr), a1_beyond=wshare((a1_frac > H.A1_HALFWAY_FRAC).astype(float), wr),
+                   f4_off_grid={k: wshare(v.astype(float), wr) for k, v in off_grid.items()})
+        if "strain" in inst:
+            row["strain"] = wq(inst["strain"], wr)
+            row["h_mm"] = {g: wq(inst["h_mm"][:, gi], wr) for gi, g in enumerate(GRADES)}
+        pw = ws.ravel()  # each grade's contact is the pair's own (its split sets the grades)
+        row["contact_T1"] = {g: wq(tc[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
+        row["struck_more_than_once"] = {g: wshare(multi[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
+        row["c4_struck_more_than_once"] = wshare(c4_multi.ravel(), pw)
+        if name == "rows pooled":   # the inventor's stated contact time, per note: report only
+            statement = {}
+            for m in sorted(ex[0]["notes"]):
+                ff = np.concatenate([e["notes"][m]["ff"] for e in ex]).ravel()
+                pp = np.concatenate([e["notes"][m]["pp"] for e in ex]).ravel()
+                d = dict(grade_by_split=dict(zip(H.SPLIT_NAMES, ex[0]["notes"][m]["grade"])), ff_T1=wq(ff, pw))
+                d["ceiling"] = wshare((ff <= CEILING_T1).astype(float), pw)
+                if np.isfinite(pp).any():
+                    d.update(pp_T1=wq(pp, pw), floor=wshare(np.where(np.isfinite(pp), pp >= FLOOR_T1, np.nan), pw),
+                             both=wshare(np.where(np.isfinite(pp), (pp >= FLOOR_T1) & (ff <= CEILING_T1), np.nan), pw))
+                statement[m] = d
+            row["contact_statement"] = statement
+        out["rows"][name] = row
+    return out
+
+
+def prior_quantiles(lay):
+    x = lay.prior_draw(np.random.default_rng(PRIOR_SEED), PRIOR_DRAWS)
+    inst = lay.to_inst(x)
+    q = lambda a: [float(v) for v in np.quantile(a, QS)]  # noqa: E731
+    out = dict(z_mm={g: q(inst["z_star"][:, gi] * 1e3) for gi, g in enumerate(GRADES)},
+               p={g: q(inst["p"][:, gi]) for gi, g in enumerate(GRADES)},
+               m_g={g: q(inst["m_h"][:, gi] * 1e3) for gi, g in enumerate(GRADES)},
+               tau_d_ms=q(inst["tau_d"] * 1e3), k=q(inst["k"]), v_max=q(inst["v_max"]),
+               bass_blank_mil=q(inst["t_bass_in"] * 1e3))
+    if "strain" in inst:
+        out["strain"] = q(inst["strain"])
+        out["h_mm"] = {g: q(inst["h_mm"][:, gi]) for gi, g in enumerate(GRADES)}
+    return out
+
+
+def t(v, f=".2f"):
+    return "-" if v is None else "/".join(format(x, f) for x in v)
+
+
+def show(title, res, prior):
+    print(f"\n{title}: {res['n']} proposals")
+    print("  row shares of the evidence: " + ", ".join(f"{lo:g}-{hi:g} mm {s:.2f}"
+                                                        for (lo, hi), s in zip(H.SHIELD_ROWS_MM, res["row_share"])))
+    print("  what each term cuts on its own (pass share under the prior; the shared strain's p10/50/90 under it):")
+    for name, d in res["terms"].items():
+        print(f"    {name:44s} {d['pass_share']:.3f}" + ("" if d["strain"] is None else f" | s {t(d['strain'], '.3f')}"))
+    for name, r in res["rows"].items():
+        print(f"  {name:12s} ESS {r['ess']:6.0f} ({r['distinct']} distinct) | split "
+              + ", ".join(f"{sp} {v:.2f}" for sp, v in r["split"].items()))
+    r = res["rows"]["rows pooled"]
+    print("  rows pooled, p10/50/90 (the prior's in brackets):")
+    if "strain" in r:
+        print(f"    shared strain        {t(r['strain'], '.3f')}  [{t(prior['strain'], '.3f')}]")
+        for g in GRADES:
+            print(f"    thickness, {g:7s} mm {t(r['h_mm'][g])}  [{t(prior['h_mm'][g])}]")
+    for key, label, f in (("z_mm", "z*", ".2f"), ("p", "p", ".2f"), ("m_g", "hammer mass", ".2f")):
+        for g in GRADES:
+            unit = {"z_mm": " mm", "p": "", "m_g": " g"}[key]
+            print(f"    {label}, {g:7s}{unit:3s} {t(r[key][g], f)}  [{t(prior[key][g], f)}]")
+    for key, label in (("tau_d_ms", "felt loss ms"), ("k", "k"), ("v_max", "v_max m/s"), ("bass_blank_mil", "bass blank mil")):
+        print(f"    {label:20s} {t(r[key])}  [{t(prior[key])}]")
+    print("    ff contact, periods  " + " ".join(f"{g[0]} {t(r['contact_T1'][g])}" for g in GRADES)
+          + f" | C4 {t(r['c4_contact_T1'])}")
+    print("    struck more than once at ff: " + " ".join(f"{g[0]} {r['struck_more_than_once'][g]:.2f}" for g in GRADES)
+          + f" | C4 {r['c4_struck_more_than_once']:.2f}")
+    print(f"    worst F4 note re C4, dB {t(r['f4_delta_db'], '.1f')} | A1 struck beyond {H.A1_HALFWAY_FRAC} L "
+          f"{r['a1_beyond']:.2f} | F4 off its tables: " + ", ".join(f"{k} {v:.3f}" for k, v in r["f4_off_grid"].items()))
+
+
+def show_statement(res):
+    st = res["rows"]["rows pooled"]["contact_statement"]
+    print(f"\n  REPORT ONLY, the inventor's stated contact time per note (rows pooled): share of the pool with the "
+          f"softest strike's contact >= {FLOOR_T1} periods, the ff contact <= {CEILING_T1}, and both")
+    print("    MIDI  grade(b-p/code/d-f)  soft p10/50/90      ff p10/50/90        floor  ceiling  both")
+    for m, d in st.items():
+        g = "/".join(str(d["grade_by_split"][sp]) for sp in H.SPLIT_NAMES)
+        fl = "-" if d.get("floor") is None else f"{d['floor']:.2f}"
+        bo = "-" if d.get("both") is None else f"{d['both']:.2f}"
+        print(f"    {m:4d}  {g:18s}  {t(d.get('pp_T1')):18s}  {t(d['ff_T1']):18s}  {fl:5s}  {d['ceiling']:.2f}     {bo}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("out")
+    ap.add_argument("--survey", required=True)
+    ap.add_argument("--prefixes", nargs="+", required=True)
+    ap.add_argument("--corner", nargs=5, action="append", required=True, metavar=("NAME", "CAL", "TOP", "TOP0", "C4"))
+    ap.add_argument("--known-answer", default="", metavar="A6.json",
+                    help="check the pool against a6_reweigh's stored third weighing, and stop")
+    a = ap.parse_args()
+    result, stop, lay = {}, [], None
+    for name, cal, top, top0, c4 in a.corner:
+        fits, rec = load_refs(cal, a.survey)
+        gens = [H.load_gen(p, fits, rec, [top, top0, c4], tuple(SCORED)) for p in a.prefixes]
+        if len({g["lay"].stage for g in gens}) != 1:
+            sys.exit("generations of one stage only")
+        lay = gens[0]["lay"]
+        res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes])
+        if a.known_answer:
+            want = json.load(open(a.known_answer))["result"][f"{name} | {KNOWN_WEIGHING}"]["pool"]["rows"]["rows pooled"]
+            got = res["rows"]["rows pooled"]
+            dz = max(abs(x - y) for g in GRADES for x, y in zip(got["z_mm"][g], want["z_mm"][g]))
+            ok = abs(got["ess"] - want["ess"]) <= KNOWN_ESS_TOL and dz <= KNOWN_Z_TOL_MM
+            print(f"known answer, {name}: the pool's ESS {got['ess']:.1f} (a6_reweigh {want['ess']:.1f}); its z* "
+                  f"percentiles differ by at most {dz:.2e} mm  {'pass' if ok else 'FAIL'}")
+            if not ok:
+                sys.exit(1)
+            continue
+        result[name] = res
+        show(f"{name}: the pool of {len(gens)} generation(s)", res, prior_quantiles(lay))
+        show_statement(res)
+        stop += [r["ess"] for n_, r in res["rows"].items() if n_ != "rows pooled"]
+        if "strain" in res["rows"]["rows pooled"]:
+            prior = prior_quantiles(lay)["strain"]
+            p10, _, p90 = res["rows"]["rows pooled"]["strain"]
+            print(f"  the physics review's expectations (guesses), rows pooled: strain p90 {p90:.3f} below the prior's "
+                  f"{prior[2]:.3f}: {'holds' if p90 < prior[2] else 'FAILS'}; p10 {p10:.3f} within a factor of "
+                  f"{STRAIN_P10_FACTOR} of the prior's {prior[0]:.3f}: "
+                  f"{'holds' if prior[0] / STRAIN_P10_FACTOR <= p10 <= prior[0] * STRAIN_P10_FACTOR else 'FAILS'}")
+    if a.known_answer:
+        return
+    met = min(stop) >= H.ESS_TARGET
+    print(f"\nstopping rule (ESS >= {H.ESS_TARGET} for every row at every corner): smallest row ESS {min(stop):.0f} -> "
+          f"{'MET' if met else 'not met'}")
+    json.dump(dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
+                   prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
+    print(f"wrote {a.out}")
+
+
+if __name__ == "__main__":
+    main()

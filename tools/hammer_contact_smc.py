@@ -13,6 +13,10 @@ Coordinates x, in which the prior is uniform on a box intersected with the grade
     stage 5 (plan §5l): ln z*_b, ln z*_m, ln z*_t | p_b, p_m, p_t | ln m_h_b, ln m_h_m, ln m_h_t | u_vmax | k | t_bass
                         (hammer mass graded and ordered like the felt; v_ff fixed at V_FF_STAGE5)
     stage 6 (plan §5n): stage 5's | ln tau_d (felt loss, log-uniform on TAU_D_PRIOR_S)
+    stage 8 (correction plan, A7; the physics review's prior): ln s | ln h_b, ln h_m, ln h_t | ln c_b, ln c_m, ln c_t |
+                        p_b, p_m, p_t | ln m0 | ln c'_b, ln c'_m, ln c'_t | u_vmax | k | t_bass | ln tau_d
+                        (z*_g = s h_g c_g: a shared strain, the grade's crown thickness and a material factor;
+                        m_h,g = m0 c'_g; nothing is ordered but the thicknesses, and those by rejection, not by sorting)
 with u_vmax = ln(v_max / v_ff) / ln(V_MAX_CEIL / v_ff): v_max log-uniform on [v_ff, V_MAX_CEIL] is uniform in u.
 Every particle and meta file records its stage.
 
@@ -28,6 +32,9 @@ Commands:
                                                       generation 0 from earlier keyboard runs (seeds the proposal only:
                                                       they were scored under the previous stage's rules); for stage 5,
                                                       only instruments with v_ff in the window, mass copied to all grades
+    prior   --stage 8 --n N --chunks C --seed S --prefix P
+                                                      generation 1 drawn from the prior itself (no seed generation):
+                                                      writes what propose writes, every row a prior draw
     propose PARTICLES.json --n N --chunks C --seed S --prefix P
                                                       writes P.meta.json and P_c{i}.inst.json (keyboard3b --instruments)
     weigh   CAL SURVEY --prefix P --out PARTICLES.json [--f4-level TOP TOP0 C4]
@@ -101,7 +108,7 @@ ESS_TARGET = 300       # stop when a generation's effective sample size reaches 
 # The proposal changes, the target does not: the importance weights stay valid for any proposal with fresh draws.
 KERNEL_MIN_ESS = 50
 TEMPER_BISECTIONS = 60  # bisection steps for alpha (numerical; resolves alpha far below any effect)
-MAX_GEN = {4: 4, 5: 4, 6: 8}  # per stage: generations before reporting without reaching ESS_TARGET (6: plan §5n)
+MAX_GEN = {4: 4, 5: 4, 6: 8, 8: 8}  # per stage: generations before reporting without reaching ESS_TARGET (6: plan §5n)
 A1_HALFWAY_FRAC = 0.6  # report: posterior share striking A1 beyond this fraction of L ("about halfway", mid-reed)
 M_H_EDGE_FRAC = 0.1    # report (stage 5, plan §5l): bass hammer mass within this fraction of the prior's ceiling
 BOOTSTRAP_DRAWS = 1000  # stage 6: weighted bootstrap of the registered quantities (90 % interval)
@@ -110,6 +117,20 @@ BOOTSTRAP_PCT = (5, 95)  # the 90 % interval's percentiles
 BOOTSTRAP_MIN_SIZE = 2   # smallest resample (a median of a bin needs points on both sides)
 LIFT_COPIES = 4        # stage 6 seeding: tau_d prior draws per stage-5 particle (seeds the proposal only)
 
+# --- Stage 8 prior (correction plan, section 2, decision 6: the physics review's, set from sources and physics with
+# no posterior read; its ranges are labelled guesses where they are guesses) --------------------------------------
+S8_STRAIN = (0.03, 0.5)          # the felt's strain at 10 N, shared by the grades, log-uniform (a guess: the upper
+                                 # edge is half the thickness, the lower is felt as dense as a piano's)
+S8_THICKNESS_MM = ((3.0, 8.0), (2.5, 5.0), (2.0, 3.5))  # crown felt thickness, bass / middle / treble, log-uniform;
+                                 # the order bass >= middle >= treble is sourced (US 2,942,512), the ranges are guesses
+S8_MATERIAL = 1.15               # per-grade material factor, log-uniform within this factor each way (a guess)
+S8_P = (1.5, 3.5)                # felt exponent per grade, uniform: published used and unused hammers together
+S8_MASS_KG = (1e-3, 5e-3)        # shared hammer mass, log-uniform (no 200A mass is held)
+S8_MASS_FACTOR = 1.25            # per-grade mass factor, log-uniform within this factor each way, no order
+S8_ACCEPT_QUAD = 3               # Gauss-Legendre points per segment: exact for the piecewise-quadratic integrand
+S8_PRIOR_MEAN_DRAWS = 1_000_000  # prior draws for the bookkeeping check's prior means (the truncated order has no
+S8_PRIOR_MEAN_SEED = 0           # closed-form means here)
+
 LNZ = (np.log(PRIORS["z_star"][1]), np.log(PRIORS["z_star"][2]))
 P_RANGE = (PRIORS["p"][1], PRIORS["p"][2])
 LNM = (np.log(PRIORS["m_h"][1]), np.log(PRIORS["m_h"][2]))
@@ -117,7 +138,23 @@ LNV = (np.log(PRIORS["v_ff"][1]), np.log(PRIORS["v_ff"][2]))
 LNT = (np.log(TAU_D_PRIOR_S[0]), np.log(TAU_D_PRIOR_S[1]))
 UNIT = (0.0, 1.0)
 ORDERED_GROUP_FRACTION = 1.0 / 6.0  # an ordered triple fills 1/3! of its cube
+SORTED_UNIFORM_MEANS = (0.75, 0.5, 0.25)  # means of three sorted uniforms, largest first, as fractions of the range
+MM_TO_M = 1e-3
 SPLIT_NAMES = tuple(sorted(SPLITS))
+
+
+def order_fraction(ranges):
+    """P(a >= b >= c) for independent uniforms on the three ranges (rows of `ranges`: lo, hi), exactly:
+    the integral over b of P(a >= b) P(c <= b), piecewise quadratic between the ranges' edges."""
+    (a_lo, a_hi), (b_lo, b_hi), (c_lo, c_hi) = ranges
+    nodes, weights = np.polynomial.legendre.leggauss(S8_ACCEPT_QUAD)
+    edges = sorted({float(b_lo), float(b_hi)} | {float(e) for e in (a_lo, a_hi, c_lo, c_hi) if b_lo < e < b_hi})
+    total = 0.0
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        b = 0.5 * (hi - lo) * nodes + 0.5 * (hi + lo)
+        f = np.clip((a_hi - b) / (a_hi - a_lo), 0.0, 1.0) * np.clip((b - c_lo) / (c_hi - c_lo), 0.0, 1.0)
+        total += 0.5 * (hi - lo) * float(weights @ f)
+    return total / (b_hi - b_lo)
 
 
 class Layout:
@@ -136,14 +173,26 @@ class Layout:
             self.names = ("ln z*_b", "ln z*_m", "ln z*_t", "p_b", "p_m", "p_t", "ln m_h_b", "ln m_h_m", "ln m_h_t",
                           "u_vmax", "k", "t_bass") + (("ln tau_d",) if stage == 6 else ())
             self.ordered = ((0, 1, 2), (6, 7, 8))
+        elif stage == 8:
+            ln_c, ln_cm = np.log(S8_MATERIAL), np.log(S8_MASS_FACTOR)
+            self.box = np.array([np.log(S8_STRAIN)] + [np.log(r) for r in S8_THICKNESS_MM] + [(-ln_c, ln_c)] * 3
+                                + [S8_P] * 3 + [np.log(S8_MASS_KG)] + [(-ln_cm, ln_cm)] * 3
+                                + [UNIT, SMC_K_RANGE, BASS_BLANKS_IN, LNT])
+            self.names = ("ln s", "ln h_b", "ln h_m", "ln h_t", "ln c_b", "ln c_m", "ln c_t", "p_b", "p_m", "p_t",
+                          "ln m0", "ln c'_b", "ln c'_m", "ln c'_t", "u_vmax", "k", "t_bass", "ln tau_d")
+            self.ordered = ()
         else:
             sys.exit(f"unknown stage {stage}")
+        # Triples whose order (first >= second >= third) is imposed by rejection on their own, different ranges: the
+        # product density truncated to the ordered region. Sorting would fold the unordered draws onto it instead.
+        self.rejected = ((1, 2, 3),) if stage == 8 else ()
         self.log_vol = float(np.sum(np.log(self.box[:, 1] - self.box[:, 0]))
-                             + len(self.ordered) * np.log(ORDERED_GROUP_FRACTION))
+                             + len(self.ordered) * np.log(ORDERED_GROUP_FRACTION)
+                             + sum(np.log(order_fraction(self.box[list(g)])) for g in self.rejected))
 
     def in_support(self, x):
         ok = np.all((x >= self.box[:, 0]) & (x <= self.box[:, 1]), axis=1)
-        for a, b, c in self.ordered:
+        for a, b, c in self.ordered + self.rejected:
             ok &= (x[:, a] >= x[:, b]) & (x[:, b] >= x[:, c])
         return ok
 
@@ -151,9 +200,27 @@ class Layout:
         x = rng.uniform(self.box[:, 0], self.box[:, 1], (n, len(self.box)))
         for g in self.ordered:
             x[:, list(g)] = np.sort(x[:, list(g)], axis=1)[:, ::-1]  # uniform on the ordered region
+        if self.rejected:
+            bad = ~self.in_support(x)
+            while bad.any():  # whole rows redrawn until every rejected triple is in order
+                x[bad] = rng.uniform(self.box[:, 0], self.box[:, 1], (int(bad.sum()), len(self.box)))
+                bad = ~self.in_support(x)
         return x
 
+    def prior_mean(self):
+        """The prior's mean per coordinate: closed form for the box and the sorted triples, Monte Carlo where a triple
+        is ordered by rejection."""
+        if self.rejected:
+            return self.prior_draw(np.random.default_rng(S8_PRIOR_MEAN_SEED), S8_PRIOR_MEAN_DRAWS).mean(axis=0)
+        mean = self.box.mean(axis=1)
+        span = self.box[:, 1] - self.box[:, 0]
+        for g in self.ordered:
+            mean[list(g)] = self.box[list(g), 0] + np.array(SORTED_UNIFORM_MEANS) * span[list(g)]
+        return mean
+
     def to_x(self, inst):
+        if self.stage == 8:
+            sys.exit("stage 8: an instrument's z* and mass do not fix its coordinates (strain, thickness and factors)")
         z, p = np.log(np.asarray(inst["z_star"])), np.asarray(inst["p"])
         if self.stage == 4:
             v = np.asarray(inst["v"])
@@ -173,6 +240,12 @@ class Layout:
             return dict(z_star=np.exp(x[:, 0:3]), p=x[:, 3:6], m_h=np.exp(x[:, 6]), v=v,
                         v_max=v * np.exp(x[:, 8] * np.log(V_MAX_CEIL / v)), k=x[:, 9], t_bass_in=x[:, 10])
         v = np.full(len(x), V_FF_STAGE5)
+        if self.stage == 8:
+            h_mm = np.exp(x[:, 1:4])
+            return dict(z_star=np.exp(x[:, 0:1] + x[:, 4:7]) * h_mm * MM_TO_M, p=x[:, 7:10],
+                        m_h=np.exp(x[:, 10:11] + x[:, 11:14]), v=v,
+                        v_max=v * np.exp(x[:, 14] * np.log(V_MAX_CEIL / v)), k=x[:, 15], t_bass_in=x[:, 16],
+                        tau_d=np.exp(x[:, 17]), h_mm=h_mm, strain=np.exp(x[:, 0]))
         inst = dict(z_star=np.exp(x[:, 0:3]), p=x[:, 3:6], m_h=np.exp(x[:, 6:9]), v=v,
                     v_max=v * np.exp(x[:, 9] * np.log(V_MAX_CEIL / v)), k=x[:, 10], t_bass_in=x[:, 11])
         if self.stage == 6:
@@ -180,7 +253,7 @@ class Layout:
         return inst
 
 
-LAYOUTS = {s: Layout(s) for s in (4, 5, 6)}
+LAYOUTS = {s: Layout(s) for s in (4, 5, 6, 8)}
 # Stage-4 names kept at module level (earlier checks import them).
 BOX, NAMES, LOG_VOL = LAYOUTS[4].box, LAYOUTS[4].names, LAYOUTS[4].log_vol
 in_support, prior_draw, to_x, to_inst = (LAYOUTS[4].in_support, LAYOUTS[4].prior_draw, LAYOUTS[4].to_x,
@@ -399,6 +472,23 @@ def cmd_propose(args):
           f"{g['ess_in']:.0f} -> {g['ess_kernel']:.0f})")
 
 
+def cmd_prior(args):
+    """Generation 1 as prior draws alone (stage 8: the new prior's support is not inside the old one's, so no stored
+    posterior seeds it). The proposal density is the prior's, so a scored draw's weight is its pass probability."""
+    lay = LAYOUTS[args.stage]
+    if not lay.rejected:
+        sys.exit(f"stage {args.stage}: generation 1 from the prior is registered for stage 8 only")
+    x = lay.prior_draw(np.random.default_rng(args.seed), args.n)
+    for i, idx in enumerate(np.array_split(np.arange(args.n), args.chunks)):
+        inst = {k: v.tolist() for k, v in lay.to_inst(x[idx]).items()}
+        json.dump(dict(instruments=inst), open(f"{args.prefix}_c{i}.inst.json", "w"))
+    json.dump(dict(gen=1, stage=lay.stage, n=args.n, chunks=args.chunks, seed=args.seed, x=x.tolist(),
+                   log_q=np.full(args.n, -lay.log_vol).tolist(), z=None, z_mc_accept=None, fresh=args.n,
+                   kernel_alpha=1.0, is_fresh=[True] * args.n, from_prior=True),
+              open(f"{args.prefix}.meta.json", "w"))
+    print(f"generation 1 (stage {lay.stage}): {args.n} prior draws in {args.chunks} chunks")
+
+
 def cmd_replay(args):
     """Recover a stored generation's prior-draw mask: `propose` replayed from the particles and seed it was made
     from. Known answer: the stored rows and their proposal densities are reproduced exactly."""
@@ -425,7 +515,6 @@ def cmd_bookkeeping(args):
     """The sampler's bookkeeping check on stored generations: with an always-pass likelihood a proposal's weight is
     prior / q, so its mean is 1 and the weighted proposals reproduce the prior means. Per generation, and for the
     generations pooled under their own weights."""
-    ordered_mean = (0.75, 0.5, 0.25)   # means of three sorted uniforms, largest first, as fractions of the range
     xs, ws = [], []
     for path in args.meta:
         meta = json.load(open(path))
@@ -433,9 +522,7 @@ def cmd_bookkeeping(args):
         xs.append(np.asarray(meta["x"]))
         ws.append(np.exp(-lay.log_vol - np.asarray(meta["log_q"])))
     span = lay.box[:, 1] - lay.box[:, 0]
-    prior_mean = lay.box.mean(axis=1)
-    for g in lay.ordered:
-        prior_mean[list(g)] = lay.box[list(g), 0] + np.array(ordered_mean) * span[list(g)]
+    prior_mean = lay.prior_mean()
     for name, x, w in [(os.path.basename(p), x, w) for p, x, w in zip(args.meta, xs, ws)] + [
             ("pooled", np.vstack(xs), np.concatenate(ws))]:
         mean = w @ x / w.sum()
@@ -505,7 +592,7 @@ def load_gen(prefix, fits, rec, f4_level_paths=None, f1_skip=()):
             kb = json.load(open(f"{prefix}_c{i}_{sp}.json"))
             if kb["n"] != len(idx) or kb["split"] != sp:
                 sys.exit(f"chunk {i} {sp}: n {kb['n']} split {kb['split']}, expected {len(idx)} {sp}")
-            for key in ("m_h", "tau_d"):
+            for key in ("m_h", "tau_d", "z_star", "h_mm"):
                 if (key in want) != (key in kb["instruments"]) or \
                         (key in want and not np.allclose(kb["instruments"][key], want[key])):
                     sys.exit(f"chunk {i} {sp}: instruments differ from the proposal ({key})")
@@ -579,6 +666,9 @@ def cmd_weigh(args):
              ("bass blank mil", inst["t_bass_in"] * 1e3), ("A1 strike d_s/L", a1_frac[keep])]
     if "tau_d" in inst:
         rows += [("tau_d ms", inst["tau_d"] * 1e3)]
+    if "strain" in inst:  # stage 8's own coordinates
+        rows += [("strain s", inst["strain"])]
+        rows += [(f"h_{g} mm", inst["h_mm"][:, gi]) for gi, g in enumerate(("bass", "middle", "treble"))]
     for name, a in rows:
         print(f"  {name:18s} p10/50/90 " + "/".join(f"{v:.2f}" for v in wquant(a, W)))
     k_lo, k_hi = SMC_K_RANGE
@@ -591,7 +681,7 @@ def cmd_weigh(args):
     else:
         f4_margin = f"F4 margin < {MARGINAL_F4_DB} dB: {np.sum(W[f4_db[keep] < MARGINAL_F4_DB]):.2f}"
     print(f"  A1 struck beyond {A1_HALFWAY_FRAC} L: {np.sum(W[a1_frac[keep] > A1_HALFWAY_FRAC]):.2f}; {f4_margin}")
-    if inst["m_h"].ndim == 2:
+    if inst["m_h"].ndim == 2 and lay.ordered:  # the sorted mass prior of stages 5 and 6
         ceil = PRIORS["m_h"][2]
         print(f"  m_h_bass within {M_H_EDGE_FRAC:.0%} of its {ceil * 1e3:.0f} g ceiling: "
               f"{np.sum(W[inst['m_h'][:, 0] >= ceil * (1 - M_H_EDGE_FRAC)]):.2f} "
@@ -602,9 +692,14 @@ def cmd_weigh(args):
         inst_all = lay.to_inst(x)
         base = np.exp(log_base - log_base.max())
         shares = []
-        named = [(f"{lo:g}-{hi:g} mm", L, A1_EXPECT[r], r < A1_TAU_ROWS_SCORED)
+        # The A1 expectations and the felt-loss rule are stage 6's registered quantities; a later stage reports them.
+        named = [(f"{lo:g}-{hi:g} mm", L, A1_EXPECT[r] if lay.stage == 6 else None,
+                  lay.stage == 6 and r < A1_TAU_ROWS_SCORED)
                  for r, ((lo, hi), L) in enumerate(zip(SHIELD_ROWS_MM, row_L))]
         named.append(("no F3 (report only)", row_lik(None), None, False))
+        if lay.stage != 6:
+            print(f"  stage {lay.stage}: the rows' A1 shares and felt-loss verdict words below are stage 6's registered "
+                  f"quantities, reported here and registered for nothing")
         for r, (name, L, expect, scored_tau) in enumerate(named):
             ws = base[:, None] * L / len(SPLIT_NAMES)
             wr = ws.sum(axis=1)
@@ -612,7 +707,7 @@ def cmd_weigh(args):
             Wr = wr[sel] / wr[sel].sum()
             shares.append(report_row(name, Wr, {k: v[sel] for k, v in inst_all.items()}, a1_frac[sel], c4_tc[sel],
                                      c4_first[sel], ws[sel], expect, scored_tau, rng))
-            if expect is not None:
+            if r < len(SHIELD_ROWS_MM):
                 rows_out.append(dict(band=list(SHIELD_ROWS_MM[r]), W=(wr[keep] / wr[keep].sum()).tolist(),
                                      ess=float(1.0 / np.sum(Wr ** 2))))
         if f4_fn is not None:
@@ -772,6 +867,10 @@ def main():
     s.add_argument("--stage", type=int, default=4, choices=(4, 5))
     s.add_argument("--vff-window", type=float, nargs=2, default=None, metavar=("LO", "HI"),
                    help="stage 5 seeding: keep instruments with v_ff in [LO, HI) m/s")
+    pr = sub.add_parser("prior")
+    pr.add_argument("--stage", type=int, required=True, choices=(8,))
+    pr.add_argument("--n", type=int, required=True), pr.add_argument("--chunks", type=int, required=True)
+    pr.add_argument("--seed", type=int, required=True), pr.add_argument("--prefix", required=True)
     p = sub.add_parser("propose")
     p.add_argument("particles"), p.add_argument("--n", type=int, required=True)
     p.add_argument("--chunks", type=int, required=True), p.add_argument("--seed", type=int, required=True)
@@ -808,7 +907,8 @@ def main():
                    help="g7 amendment: blend in the registered row with the lowest ESS among the mixed files (by rule)")
     x.add_argument("--toward-share", type=float, default=0.5, help="kernel weight share given to that row (registered 0.5)")
     a = ap.parse_args()
-    {"seed": cmd_seed, "lift": cmd_lift, "propose": cmd_propose, "weigh": cmd_weigh, "pool": cmd_pool,
+    {"seed": cmd_seed, "lift": cmd_lift, "prior": cmd_prior, "propose": cmd_propose, "weigh": cmd_weigh,
+     "pool": cmd_pool,
      "precheck": cmd_precheck, "mix": cmd_mix, "replay": cmd_replay,
      "bookkeeping": cmd_bookkeeping}[a.cmd](a)
 

@@ -36,6 +36,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
+| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. Its first generation waits on the methods reviewer's read of the registration. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -891,6 +892,9 @@ before stage 8 is registered; `tools/contact_bound_window.py`,
   it answers. This work's view, for the reviewers: a constraint whose support is located by
   conventions and by the grade count should not select the felt; reported per note beside the
   posterior, it is information.
+- **Answered the same day: the physics review withdrew the bound.** No constraint on the stiff
+  end is registered; the contact time is reported per note. Its reasons, its check of these
+  windows and its two corrections are recorded with stage 8's registration (A7).
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
@@ -1791,19 +1795,120 @@ review).**
     needed, not what ships.
   - The stored strikes are at v_ff, so v_ref is not varied here.
 
-**A7. A new sampling stage (stage 8).**
-- Stage 6 as registered (§5n: priors, shield rows, let-off grid, validity flag, verdict corners,
-  the stopping rule of ESS 300 per row at both corners or eight generations, and the binding-row
-  kernel rule as hardened), with three changes:
-  - F1 under the corrected statistic and A5's calibrations;
-  - the level-based F4 on the current law;
-  - v_ref per ruling 2.
-- Generation 0 is the re-weighed generation 8 together with the prior draws that pass. It seeds the
-  proposal only.
-- The contact does not depend on the pickup law or on the decay law, so the stored generations can
-  seed it. With v_ref varied, F1's strikes are new integrations.
-- Registered before generation 1 is weighed: A6's expectations carried over, and the reports of
-  §5n (split posterior, A1 strike share, F4 margin).
+**A7. Stage 8: a new sampling stage under the physics review's prior.**
+
+*As first planned (2026-11-25), superseded:* stage 6 re-run with the corrected mode-2 statistic,
+the level-based F4 on the current law and the reference-velocity nuisance, seeded from the
+re-weighed generation 8. Decision 6 removed the mode-2 term and with it that nuisance, and the
+new prior's support is not inside the old one, so nothing stored can seed it.
+
+**Registered 2026-11-26, before any draw, on the maintainer's go (decision 7).**
+- **Seen before this registration.**
+  - The stored stage-6 posterior and A6's three weighings, all under the old prior.
+  - The new prior's own percentiles, which follow from its construction.
+  - The contact-time windows on the shipped instrument (§2, model only).
+  - A dry run of the code path on 45 throwaway prior draws (seed 99). It ran to the end; its
+    smallest row effective sample size (11) and the first lines of its per-note table were on
+    screen. Its numbers are not used.
+  - No draw of the registered generation has been struck or scored.
+- **The target:** the prior, times the mean over the three pairs of grade boundaries of the
+  probability of passing.
+  - *The prior* is the physics review's, exactly as written in §2 under decision 6
+    (`tools/hammer_contact_smc.py`, stage 8): a shared strain, a crown thickness and a material
+    factor per grade, with the thicknesses alone ordered, by rejection; a shared hammer mass and
+    a factor per grade, unordered; p per grade on 1.5 to 3.5; the felt loss, k, v_max and the
+    bass blank as in stage 6. z* is supported on 0.052 to 4.6 mm and the mass on 0.8 to 6.25 g.
+    (The review's "0.047 to 5.2 mm" belonged to another run of its own and is corrected by it.)
+  - *The terms,* each as stage 6 scored it unless stated:
+    1. validity: the peak felt compression is at most half the note's own grade's thickness, at
+       every note, at each check's own speed (in place of the flat 2.5 mm);
+    2. the level-based F4 on the current law with the technician's side gaps: no top note more
+       than 20 dB under C4 at best voicing;
+    3. the let-off and the shield: the let-off grid's nine points equally likely, and the four
+       shield rows pooled under a uniform prior on the rows.
+  - *Not in the target:* the mode-2 term (decision 6), the reference-velocity nuisance that
+    belonged to it, and any constraint on the stiff end (below).
+  - The ff speed stays 2.9 m/s. The note list, the strike origin and the per-note nuisances are
+    stage 6's. One input is named: at reeds 21 and up, a note with a line in the survey takes
+    the reed variant nearest its recorded mode-2 frequency ratio. That is a frequency and not
+    the dropped level term.
+- **No constraint on the stiff end is registered.** The physics review withdrew the inventor's
+  contact time as a bound (2026-11-26), after the windows in §2:
+  - the sentence reads in full "The hammer's mass and velocity are so proportioned that it
+    remains in impulsive contact with the reed for only three fourths to one cycle": one mass
+    and one velocity, a design strike, and no note;
+  - "at every note" was the review's own assumption, that production kept the patent's figure
+    note by note. Production's hammer is felt on maple in three part numbers, against the
+    patent's graded foam pads, and the shipped model misses the figure at both ends;
+  - the computation showed that assumption deciding the answer, and no other form has a basis
+    that fixes the note and the strike the sentence leaves out.
+  - So it is reported per note beside the posterior and selects nothing. The stiff end stays
+    open on the documents and the prior, until a measurement.
+  - The review checked the windows' ceiling cells with its own copy of the integrator, and adds
+    one refinement: on the reed the contact at the softest strike is 2.1 to 2.5 times the ff
+    contact at p 2.85 and 2.3 to 2.9 times at p 3.5, less than the rigid figure used in §2's
+    "why", because the reed gives. That narrows the windows further. It also corrects one
+    phrase: the number of grades is documented (three hammer part numbers); the boundaries and
+    the two speeds are not.
+- **The sampler.**
+  - Generation 1 is 12,000 draws from the prior itself (seed 8001), in three chunks (strike
+    seeds 8101 to 8103), each struck under the three boundary pairs. A draw's weight under a
+    row is its probability of passing, at most 1.
+  - *The stopping rule is stage 6's:* an effective sample size of 300 for every shield row at
+    both verdict corners. The corners are the -12 mm plane and the -120 mm plane on the current
+    law; with the mode-2 term gone they differ in F4's C4 table alone.
+  - If generation 1 does not meet it, further generations follow stage 6's kernel as hardened
+    (the corners' weights mixed, the strictest and loosest rows equally as the sampling target,
+    a fifth of each generation fresh prior draws, the binding-row blend), to eight at most. The
+    estimator is then the own-weight pool of every generation, and the bookkeeping check runs
+    on each new generation before it is weighed.
+- **The statistic and the read** (`tools/stage8_weigh.py`), per corner:
+  - each row's and the pool's effective sample size, and each row's share of the evidence;
+  - what each term cuts on its own under the prior: its pass share, and the shared strain's
+    percentiles under that term alone;
+  - the weighted 10th, 50th and 90th percentile, with the prior's beside each, of the shared
+    strain, each grade's thickness, z*, p and hammer mass, the felt loss, k, v_max and the bass
+    blank; each grade's ff contact time and C4's; the share of ff strikes with more than one
+    contact; the worst F4 note against C4 and the shares off F4's tables; the share striking A1
+    beyond 0.6 of its length; the posterior over the boundary pairs;
+  - report only: the inventor's contact time per note, at all 26 notes and at MIDI 53, 73 and
+    75 (struck for their contact times alone, so that each grade's end notes are covered under
+    every boundary pair). Per note, the pool's share with at least three quarters of a period
+    of contact at the softest strike (0.25 m/s), with at most one period at ff, and with both.
+- **Known answers, all passed before this registration.**
+  - *The prior:* the order's acceptance is 0.6638 by exact quadrature (0.6636 by Monte Carlo;
+    the review's 0.664). A million draws give z* medians of 0.66, 0.43 and 0.31 mm with 10th to
+    90th percentiles of 0.21 to 2.08, 0.14 to 1.34 and 0.10 to 0.97; the order of z* broken in
+    12.3 %; strain percentiles of 0.040, 0.12 and 0.38; each mass median 2.24 g. All are the
+    review's figures.
+  - *Nothing registered for stage 6 moved.* With the new options off, the strike run is
+    byte-identical to the code before the change on a 24-instrument batch; with them on, every
+    earlier column is unchanged. The sampler replays stored generation 8 exactly (0 of 12,000
+    rows differ) and reproduces its weighing's print and particle file byte for byte.
+  - *The report tool:* on stored generations 4 to 8 its pool reproduces A6's third weighing at
+    both corners (effective sample sizes of 2360.4 and 2357.9, every z* percentile equal).
+- **Expectations, registered as guesses.**
+  - The physics review's, read on the pooled rows at each corner: the strain's 90th percentile
+    lies below the prior's 0.378, and its 10th within a factor of 1.5 of the prior's 0.040.
+  - Its account of why, read in the term table: the cap, and F4 beside it, trim the soft end of
+    the strain; no term cuts the stiff end.
+  - No expectation is registered for p, the masses, the thicknesses or the boundary pairs.
+- **What the result is.** It measures what the remaining physics leaves of the prior. Whatever
+  it returns, the felt is "not identified by recordings or measurement" in every grade, and the
+  release record says so in the methods ruling's words. No figure in it is evidence that the
+  felt is stiff or soft: the soft end is trimmed and the stiff end is not.
+- **Step 3 on this posterior** follows the rules registered with A6 (§2, decision 6): the rows
+  pooled, one candidate by the centre rule voiced at the 11 mm edge, the two corners at the
+  pool's 10th and 90th percentile of ff contact time, the blocking checks, and the contact
+  counts reported beside them. Three consequences of the new prior are stated now:
+  - the centre rule sets p to the prior's median, which is now 2.5 in every grade;
+  - the difference table's two p corners are 1.5 and 3.5;
+  - wherever those rules name the validity flag, it is the cap at half the candidate's own
+    thickness for the note's grade.
+  - The ear follows decision 8.
+- **Cost.** About an hour to an hour and a half for a generation, on nine processes at low
+  priority, as a resumable user service (`tools/stage8_strikes.sh`; each chunk's output is its
+  checkpoint).
 
 **A8. Step 3 on the new posterior, with two amendments to its rules (§5o).**
 1. **Rule 7, the re-check, runs every registered falsifier before any listening:** the corrected

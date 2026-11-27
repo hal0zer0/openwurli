@@ -674,11 +674,21 @@ BASS_BLANK_LEVELS_IN = (0.020, 0.022, 0.024, 0.026)
 VOICED_OFFSETS_MM = np.arange(-1.5, 1.5001, 0.5)
 VOICED_MAX_MIDI = 60
 V_MAX_CEIL = 5.0
+# The registered velocity map's softest strike, m/s (plan §5r: MIDI velocity 1, a hammer falling under gravity).
+V_PP_MS = 0.25
+# Stage 8 (correction plan, A7): the stream that draws the per-note nuisances of the contact-only notes, kept apart
+# so the scored notes' draws are the same with and without them.
+CONTACT_STREAM = 8
 
 
-def keyboard3b(notes, n, seed, out, split, survey, origin, instruments=""):
+def keyboard3b(notes, n, seed, out, split, survey, origin, instruments="", pp_contact=False, contact_notes=()):
     """`instruments`: a JSON of given instrument parameters (tools/hammer_contact_smc.py proposals) in place of prior
-    draws; the per-note nuisances (FE variant, strike scatter) are still drawn from `seed`."""
+    draws; the per-note nuisances (FE variant, strike scatter) are still drawn from `seed`.
+
+    Stage 8 (correction plan, A7), both off by default and neither changing any other column: `pp_contact` also
+    strikes every note at the velocity map's softest speed, at the same random offset, and stores its contact time
+    and count; `contact_notes` are struck at that speed and at v_ff for their contact times alone (they enter no
+    check), with their nuisances drawn from a stream of their own."""
     rng = np.random.default_rng(seed)
     if instruments:
         inst = {k: np.asarray(v, dtype=float) for k, v in json.load(open(instruments))["instruments"].items()}
@@ -718,6 +728,7 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments=""):
         voiced_end = np.full((n, nv), np.nan)
         voiced_dpeak = np.full((n, nv), np.nan)
         contacts = np.zeros(n, int)
+        t_pp, contacts_pp = np.zeros(n), np.zeros(n, int)
         for kv, rd in enumerate(rds):
             sel = np.where(pick == kv)[0]
             if sel.size == 0:
@@ -747,6 +758,10 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments=""):
             cols["t_contact_T1"][sel] = r["t_contact_T1"]
             cols["t_first_T1"][sel] = r["t_first_T1"]
             contacts[sel] = r["n_contacts"]
+            if pp_contact:  # the same strike at the velocity map's softest speed: contact time and count alone
+                rp = strike_w_chunked(rd, mh, np.full(sel.size, V_PP_MS), zs, pp, d_s, tau_d=td,
+                                      keys=("n_contacts", "t_contact_T1"))
+                t_pp[sel], contacts_pp[sel] = rp["t_contact_T1"], rp["n_contacts"]
             # (B) F2/F3 at v_max: voiced offsets at MIDI <= 60, the random offset above.
             if midi <= VOICED_MAX_MIDI:
                 for j, off in enumerate(VOICED_OFFSETS_MM):
@@ -764,10 +779,50 @@ def keyboard3b(notes, n, seed, out, split, survey, origin, instruments=""):
         if midi <= VOICED_MAX_MIDI:
             res[midi].update(voiced_tip_mm=voiced_tip.tolist(), voiced_crown_end_mm=voiced_end.tolist(),
                              voiced_d_peak_mm=voiced_dpeak.tolist())
+        if pp_contact:
+            res[midi].update(t_contact_pp_T1=t_pp.tolist(), contacts_pp=contacts_pp.tolist())
         print(f"MIDI {midi} (grade {g}) done", flush=True)
+    extra = {}
+    if contact_notes:
+        rng_c = np.random.default_rng([seed, CONTACT_STREAM])
+        cres = {}
+        for midi in contact_notes:
+            if midi in notes:
+                sys.exit(f"contact note {midi} is already a scored note")
+            if midi - (MIDI_LOWEST - 1) <= BASS_REEDS:
+                sys.exit(f"contact note {midi} is a bass blank; the contact-only notes are tapered reeds")
+            g = grade_of(midi, split)
+            vs = variants(midi)
+            pick = rng_c.integers(0, len(vs), n)
+            rds = [reed_data(midi, t_tip, t_root) for _, t_tip, t_root in vs]
+            if midi in measured:
+                ratios = [r["om"][1] / r["om"][0] for r in rds]
+                pick[:] = int(np.argmin([abs(r - measured[midi]) for r in ratios]))
+            scatter = rng_c.uniform(-STRIKE_SCATTER_MM, STRIKE_SCATTER_MM, n)
+            t = {k: np.zeros(n) for k in ("t_contact_T1", "t_contact_pp_T1")}
+            c = {k: np.zeros(n, int) for k in ("contacts", "contacts_pp")}
+            for kv, rd in enumerate(rds):
+                sel = np.where(pick == kv)[0]
+                if sel.size == 0:
+                    continue
+                L_mm = rd["L"] * MM_PER_M
+                d_s = np.clip(d_ref * (L_mm / L_ref) ** inst["k"][sel] + scatter[sel], floor_mm, L_mm - CROWN_MM / 2)
+                mh = inst["m_h"][sel, g] if inst["m_h"].ndim == 2 else inst["m_h"][sel]
+                td = inst["tau_d"][sel] if "tau_d" in inst else None
+                for speed, tk, ck in ((inst["v"][sel], "t_contact_T1", "contacts"),
+                                      (np.full(sel.size, V_PP_MS), "t_contact_pp_T1", "contacts_pp")):
+                    r = strike_w_chunked(rd, mh, speed, inst["z_star"][sel, g], inst["p"][sel, g], d_s, tau_d=td,
+                                         keys=("n_contacts", "t_contact_T1"))
+                    t[tk][sel], c[ck][sel] = r["t_contact_T1"], r["n_contacts"]
+            cres[midi] = dict(grade=g, L_mm=float(rds[0]["L"] * MM_PER_M), **{k: v.tolist() for k, v in t.items()},
+                              **{k: v.tolist() for k, v in c.items()})
+            print(f"MIDI {midi} (grade {g}, contact only) done", flush=True)
+        extra["contact_notes"] = cres
+    if pp_contact:
+        extra["v_pp_ms"] = V_PP_MS
     with open(out, "w") as fh:
         json.dump(dict(split=split, origin=origin, seed=seed, n=n, priors=PRIORS, pass_="3b",
-                       instruments={k: np.asarray(v).tolist() for k, v in inst.items()}, notes=res), fh)
+                       instruments={k: np.asarray(v).tolist() for k, v in inst.items()}, notes=res, **extra), fh)
 
 
 
@@ -801,6 +856,10 @@ if __name__ == "__main__":
     ap.add_argument("--workdir", default="")
     ap.add_argument("--survey", default="")
     ap.add_argument("--instruments", default="", help="keyboard3b: given instrument parameters (SMC proposals)")
+    ap.add_argument("--pp-contact", action="store_true",
+                    help="keyboard3b: also store each note's contact at the velocity map's softest strike")
+    ap.add_argument("--contact-notes", default="",
+                    help="keyboard3b: notes struck for their soft and ff contact times alone, comma-separated")
     ap.add_argument("--split", choices=tuple(SPLITS), default="code")
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--notes", default="33,42,48,52,55,60,66,72,78,84,90,96")
@@ -813,7 +872,8 @@ if __name__ == "__main__":
     elif a.cmd == "calibrate":
         calibrate([int(x) for x in a.notes.split(",")], a.n, a.seed, a.bench, a.sensor, a.workdir, a.out)
     elif a.cmd == "keyboard3b":
-        keyboard3b([int(x) for x in a.notes.split(",")], a.n, a.seed, a.out, a.split, a.survey, a.origin, a.instruments)
+        keyboard3b([int(x) for x in a.notes.split(",")], a.n, a.seed, a.out, a.split, a.survey, a.origin, a.instruments,
+                   a.pp_contact, tuple(int(x) for x in a.contact_notes.split(",") if x))
     elif a.cmd == "keyboard3":
         keyboard3([int(x) for x in a.notes.split(",")], a.n, a.seed, a.out, a.split, a.survey, a.origin)
     elif a.cmd == "keyboard":

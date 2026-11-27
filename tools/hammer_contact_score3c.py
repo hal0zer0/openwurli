@@ -11,7 +11,8 @@ plan (§5i): pass 3b's, with the felt-compression validity flag extended to ever
   (MIDI 84, 90, 96), the lenient end of the 20 dB bound. 6 and 10 dB are reported.
 - Validity flag (all grades, from the hammer-pitch geometry): peak felt compression <= 2.5 mm at every note, at
   each check's own speed: v_ff for the random strike, v_max for the voiced offsets (a voiced offset counts only
-  if it satisfies the flag) and for the above-60 shield strike.
+  if it satisfies the flag) and for the above-60 shield strike. Where a run's instruments carry a crown thickness
+  per grade (stage 8), the cap is half the note's own grade's thickness instead.
 
 Usage:
     python tools/hammer_contact_score3c.py KB3C.json CALIBRATION.json SURVEY.json
@@ -29,6 +30,9 @@ from hammer_contact_score import ALLOW_DB, MAX_FAIL_FRACTION, SCORED, offsets, q
 
 SHIELD_MM = 12.0           # grounded RF shield ~1/2" above the comb: tip swing limit (plan §5f, F3)
 DPEAK_MAX_MM = 2.5  # validity, every grade: half of the <= ~5 mm felt a hammer at the reed pitch can carry (plan §5i)
+# Stage 8 (correction plan, A7): the crown thickness is a coordinate per grade, and the validity cap is this fraction
+# of the note's own grade's thickness (the physics review: half the felt), in place of the flat DPEAK_MAX_MM.
+DPEAK_MAX_FRACTION = 0.5
 F4_NOTES = (84, 90, 96)    # top-grade sample notes for the treble voicing check (plan §5h)
 F4_MIN_SWING_MM = 0.012    # 20 dB within C4 at best voicing, lenient end of 0.012-0.015 mm (operator-approved)
 # Minimum top-treble pickup swing within 6 / 10 / 20 dB of C4: midpoints of the physics review's bands.
@@ -41,22 +45,33 @@ PRIMARY = (10, 3.2)        # the registered primary point of the grid
 
 
 
-def shield_need(notes, n, n_b, gap):
+def dpeak_caps(notes, inst):
+    """Each note's cap on the peak felt compression, mm: the flat DPEAK_MAX_MM, or, where the instruments carry a
+    crown thickness per grade (`h_mm`, stage 8), DPEAK_MAX_FRACTION of the note's own grade's, per instrument."""
+    if "h_mm" not in inst:
+        return {m: DPEAK_MAX_MM for m in notes}
+    h = np.asarray(inst["h_mm"], dtype=float)
+    return {m: DPEAK_MAX_FRACTION * h[:, v["grade"]] for m, v in notes.items()}
+
+
+def shield_need(notes, n, n_b, gap, caps=None):
     """The smallest shield clearance (mm) at which each instrument passes F2 + F3 at one let-off grid point; inf where
     no clearance would do. F3 is a threshold on tip swing and never enters the dynamics, so an instrument passes at
     clearance S exactly when S >= this. At MIDI <= 60 a note needs its lowest tip among the voiced offsets that satisfy
-    the validity flag and, for the lowest n_b reeds, reach the let-off gap; above 60, its tip at v_max."""
+    the validity flag and, for the lowest n_b reeds, reach the let-off gap; above 60, its tip at v_max. `caps`: each
+    note's validity cap (dpeak_caps); None is the flat DPEAK_MAX_MM."""
     need = np.full(n, -np.inf)
     for m, v in notes.items():
+        cap = DPEAK_MAX_MM if caps is None else caps[m]
         if v["voiced"]:
             tip = v["voiced_tip_mm"]
-            ok = (v["voiced_d_peak_mm"] <= DPEAK_MAX_MM) & np.isfinite(tip)
+            ok = (v["voiced_d_peak_mm"] <= np.reshape(cap, (-1, 1))) & np.isfinite(tip)
             if m - (MIDI_LOWEST - 1) <= n_b:
                 ok &= v["voiced_crown_end_mm"] >= gap
             note = np.where(ok, tip, np.inf).min(axis=1)
         else:
             tip = v["tip_vmax_mm"]
-            note = np.where((v["d_peak_vmax_mm"] <= DPEAK_MAX_MM) & np.isfinite(tip), tip, np.inf)
+            note = np.where((v["d_peak_vmax_mm"] <= cap) & np.isfinite(tip), tip, np.inf)
         need = np.maximum(need, note)
     return need
 
@@ -99,8 +114,10 @@ def score(kb, fits, rec, f4_fn=None, f1_skip=()):
     for g_pass in f1_by_grade(notes, n, fits, rec, f1_skip).values():
         f1 &= g_pass
 
+    caps = dpeak_caps(notes, inst)
+
     def f23(n_b, gap):
-        return shield_need(notes, n, n_b, gap) <= SHIELD_MM
+        return shield_need(notes, n, n_b, gap, caps) <= SHIELD_MM
 
     f3_only = f23(0, 0.0)  # shield alone: no reed carries the let-off bound
     f4 = np.ones(n, bool)
@@ -112,7 +129,7 @@ def score(kb, fits, rec, f4_fn=None, f1_skip=()):
                 f4 &= notes[m]["swing_mm"] >= F4_MIN_SWING_MM
     valid = np.ones(n, bool)
     for m, v in notes.items():
-        valid &= v["d_peak_mm"] <= DPEAK_MAX_MM
+        valid &= v["d_peak_mm"] <= caps[m]
     return notes, inst, f1, f23, f3_only, f4, valid
 
 
@@ -125,8 +142,9 @@ def survivors(kb, fits, rec):
 def shield_inputs(kb, fits, rec, f4_fn=None, f1_skip=()):
     """Stage 6 (plan §5n): what every shield row needs, computed once per run. Returns (ok, needs): ok is F1, F4 and
     the validity flag together; needs[j] is the smallest passing clearance at the j-th let-off grid point."""
-    notes, _, f1, _, _, f4, valid = score(kb, fits, rec, f4_fn, f1_skip)
-    needs = np.array([shield_need(notes, kb["n"], nb, gap) for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
+    notes, inst, f1, _, _, f4, valid = score(kb, fits, rec, f4_fn, f1_skip)
+    caps = dpeak_caps(notes, inst)
+    needs = np.array([shield_need(notes, kb["n"], nb, gap, caps) for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
     return f1 & f4 & valid, needs
 
 
