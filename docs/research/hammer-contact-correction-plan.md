@@ -2708,6 +2708,50 @@ it is the bass of the branch's instrument again: an early fold and a large swell
     added to the asks held for the technician.
   - The treble's improvement over the branch does not depend on k: both instruments have it.
 
+**Toward the next run: the methods rulings of 2026-11-27 on its design (nothing is drawn, and
+whether it runs is the maintainer's).**
+- **New draws.** The rule the next run would register, the centre with the strain and k pinned,
+  has in large part already been carried out on stage 8's draws: the median-k instrument is the
+  centre rule with a k pin. On the same draws its output would very likely be that pair or a
+  neighbour, already built, scored and about to be heard, so the rule would be registered with
+  its result largely known. The draws themselves are clean; this is about the rule.
+  - New draws also give a known answer: stage 8's registered target, re-weighed on the new
+    draws, must reproduce stage 8's pool within Monte Carlo error. The comparison and its
+    tolerance are registered with the run.
+- **Criterion 2 enters the target through a proxy at C4: a ceiling on C4's ff swing.** It cannot
+  be scored in the engine for every draw. The bar calibrates a proxy for a check that stays in
+  force on every built instrument, so reading it off a sample of the same pool is acceptable.
+  - *Calibrated on the swing as the target will compute it* (each draw's stored C4 swing, at
+    its own random offset, its own p and z*; `local-docs/pickup-rev/stage8/sample/`). Against
+    the built instrument's swing the stored one ranks at 0.978, and the margin ranks with it at
+    -0.978 (-0.999 with the built swing).
+  - *At the -120 mm plane the stored swing separates the verdicts:* the largest that passes is
+    3.669 mm and the smallest that fails 3.779, midpoint 3.724.
+  - *At the -12 mm plane it does not:* the verdicts overlap between 3.324 and 3.669 mm, with
+    eight of the 60 instruments inside. The overlap comes from the build: the engine scores
+    the built instrument (voiced offset, the pool's p, the re-solved z*) and the proxy reads
+    the draw as drawn.
+  - **The bar is 3.72 mm, one bar at both corners.** It makes the fewest errors in the sample
+    (three of 60, all false passes; a bar in the middle of the overlap makes four, the largest
+    bar with no false pass five). It is the gap's midpoint where there is a gap, and at the
+    -12 mm plane it is the smallest bar that blocks nothing the engine passed. The change from
+    "the midpoint of the gap at the stricter plane" is forced by the data.
+  - *A false pass is not free for the pool.* A built instrument is still blocked by the
+    engine, but a draw that criterion 2 would block keeps its weight, so the pool's centre
+    leans toward heavier hammers by as much as the pool's weight inside the overlap. That
+    share is reported under the final target, beside the proxy's table of verdicts against the
+    engine's on everything built.
+  - The proxy covers C4 only. At C2 criterion 2 stays an engine block alone.
+  - The term bounds C4's swing at the conventional ff speed of 2.9 m/s: in effect the hammer's
+    mass given that convention, and not the felt.
+- **The centre rule pins the strain and k beside what the checks pin,** every built instrument
+  reports its pool percentile in every coordinate and its first-contact durations, and a
+  per-pin drift guard is registered with its bar and reason.
+- **Order.** The next run is registered before the maintainer listens to the present set, so
+  that what is heard cannot shape its rules. If he listens first, that is his call, and the
+  registration records that he did and what he said, and labels any choice made after it. The
+  present set stays a hearing of stage 8's candidate; a new candidate gets a set of its own.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
