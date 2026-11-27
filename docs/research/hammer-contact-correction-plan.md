@@ -3299,6 +3299,24 @@ the maintainer's go, which is not yet given.**
     - *Open, not needed before the weighing:* the reader is asked whether the two reed
       spacings were taken on a frame with both reeds at rest. If not, the sign of the
       one-sided term is uncertain too, and the row with the term left out covers that.
+  - **The reader withdraws the one-sided term's figure (2026-11-27, before the weighing).**
+    The two spacings had no recorded frame, so the reader measured them again on two rest
+    frames (both dampers down, both reeds still, the frames agreeing within 0.5 px).
+    - Near the clamp: 21.1 to 21.6 px, as before. Near the tip: 25.3 to 26.6 px, not 22.8, and
+      the upper line there may be the second reed near its pickup slot and not its shank.
+    - So the direction is the same in both measurements (the clamp end farther from the
+      camera), but the size does not reproduce: a ratio of 1.06 then, 1.20 now. A relative
+      tilt between the two reeds would give the same gradient, so the spacing is not a clean
+      measure of perspective.
+    - **The reader withdraws +0.025 as a number:** the term's sign is likely but not
+      established, and its size is unknown. The crown's fractions as read, linear in pixels,
+      stand (centre 0.496).
+    - *What this does to the band* is put to both reviewers before the weighing. Until they
+      rule, the band stands as fixed. This work's read, sent with the question: the physics
+      review's refit bounds the term from the other side, since at the smaller ratio the
+      refitted clamp line already lands outboard of the bar face seen in the frame, and a
+      larger term would push it further from a face that is visible. The rows with the term
+      left out and with it whole are weighed beside the target either way.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
