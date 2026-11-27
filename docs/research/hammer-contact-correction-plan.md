@@ -2305,6 +2305,75 @@ engine falsifier cuts the pool's long-contact end.**
   and 3.5); both top-reed geometries; the keyboard balance; checks 10a and 10b, which wait for
   the built at-strike reading.
 
+**The methods reviewer's ruling on step 3's result (2026-11-26, late), and what it registers.**
+- *The nearest crossing in rule 4's re-solve:* accepted as registered after the draw and before
+  the read. It was found by a known answer failing on throwaway pairs, and it is the only choice
+  under which that known answer can hold. The crossing count stays in the report.
+- **Finding 1 is accepted, as the reviewer's own miss.** It had given ff contact time as the
+  example of "one felt scalar" and accepted the three grades taken together. Contact joins z*,
+  the hammer mass and p, and under a shared mass its joint direction is the mass.
+  - *The two corners stand as registered and are named contact-time corners.* They span the
+    hammer's mass, about 1 to 3 g, and hardly the felt. An ear conclusion that holds at both
+    holds across mass and not across felt. They are the registered rule's output and are not
+    replaced.
+  - *Their effective-strain spreads* (1.80 and 1.72) exceed the 1.32 the prior's structure can
+    produce. That follows from pinning p and is harmless in instruments that never ship. The
+    candidate's 1.23 is inside.
+  - **Three felt instruments are added, report-only and never shipped.** Each is the centre
+    rule, unchanged, on a part of the pool cut by the shared strain:
+    - at or above 0.06, and at or above 0.12: the two re-weightings registered before the draw,
+      showing the centre if the guessed floor were two or four times higher;
+    - **below 0.06, the stiff one:** the complement of the first cut, about 0.31 of the pool's
+      weight. It is defined after the pool's percentiles were read, from a number registered
+      before the draw, and before anything is built from it. Without it nothing built expresses
+      the stiff end, the end no term cuts, and the mapping's clause on a click heard there has
+      no instrument to act on. If 25 pairs give none that passes, that is reported as the
+      finding that the stiff side cannot be built at the pool's p.
+    - Each takes p from its own part's weighted median, is voiced at the 11 mm edge and is
+      scored by the engine falsifier as the candidate was.
+  - *Added to the difference table:* each instrument's first-contact duration beside its summed
+    contact. The summed figure jumps when a re-strike comes or goes, which is how the
+    long-contact corner lost half its middle contact.
+- **Finding 2: the long-contact corner stands, labelled; the candidate stands; criterion 2 is
+  measured on the pool, report-only.**
+  - Pair 10395 is the registered output and is not replaced after the fact. Its label: "long in
+    the bass and treble only as built; middle 0.35 periods as built against 0.70 as drawn".
+  - The candidate did not get where it is by surviving criterion 2: its two passed-over pairs
+    failed on A1's voicing, and its own margins at C4 are +1.16 and +1.35 dB.
+  - **What criterion 2 does to the pool is measured by a pool-weighted random sample,
+    registered here before any of it is scored.** Seventeen of eighteen failing near one target
+    is a local fact and not a share of the pool.
+    - *The sample:* pool pairs in the order of a seeded draw without replacement, each with
+      probability in proportion to its pool weight (seed 20261127), taken until 60 are built.
+      A pair that steps 4 to 6 reject is recorded with its reason and passed over.
+    - *The build:* steps 4 to 6 as for the candidate (p at the pool's median, the re-solve, the
+      voicing at the 11 mm edge). Step 7's re-check is recorded and filters nothing.
+    - *The score:* criterion 2 at C2 and C4 at ff, at both planes, by the same pipeline.
+    - *The report:* the pass share at each plane and at both, with its 95 % interval; the
+      margins at C2 and at C4 against the instrument's ff contact per grade (summed and first),
+      its z*, its hammer mass and its count of re-struck notes; and how many steps 4 to 6
+      rejected.
+    - It is report-only for this release. Criterion 2's registered role is a block on one
+      instrument, and a role does not change after the fact.
+    - If the share is well below one, the record says the candidate is the centre of a pool
+      that a registered falsifier cuts, and a next stage would carry criterion 2 in its target,
+      registered then.
+    - *What this is:* criterion 2 compares the ff output's envelope with recorded behaviour, so
+      it is the first recording-side term to act on the contact since the mode-2 rule became a
+      report. It acts on contact, which joins felt and mass, so it does not identify the felt.
+- **The drift guard is kept for this run.** Tightening it now would knowingly remove a pair
+  whose effect has been seen. Its defect is also not only the corner's limit: the distance sums
+  the pins, so one pin halving is diluted by the others, and 10395's 0.69 would pass even the
+  candidate's limit. **For the next run a per-pin guard is to be registered:** no pinned
+  quantity moves in the build by more than a stated fraction of its pool span, the bar and its
+  reason fixed before that run.
+- **The listening set is amended** (below): the stiff felt instrument and the 0.12 instrument
+  are added as the two ends of the felt, the pieces are matched on integrated loudness, and
+  each response is recorded per trial in the maintainer's words, with whether he said
+  "certain", before any key is opened.
+- *For the mode-2 report, when it runs:* at A1 and C2, which the candidate strikes four times,
+  the last ff contact must end before the 5 ms skip, or those notes' readings are refused.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -2326,6 +2395,22 @@ is picked by ear.
   maintainer says he is certain. The corners span the hammer's mass and contact time and not
   the felt's stiffness (finding 1 above), so a response about a corner is read that way.
 - The methods reviewer has been asked to amend this before anything is heard.
+- **Amended by the methods reviewer the same night, before anything is heard.**
+  - *Instruments:* six at each plane. The four above, with the two contact-time corners so
+    named, and the two ends of the felt: the stiff felt instrument and the instrument at a
+    strain floor of 0.12. The instrument at 0.06 stays in the table. The mapping applies to
+    the felt instruments too: a certain "worse" on the candidate against one of them is the
+    reject, a finding that the guessed floor can be heard. It never sets the floor and never
+    ships that instrument.
+  - *Planes:* the labels are shuffled within each plane's block (as rendered), so every
+    comparison inside a block differs in one factor. A certain statement between renders that
+    differ in both plane and instrument is a note only. A preference between planes within one
+    instrument is a voicing choice, labelled so and never cited as geometry.
+  - *Level:* the single notes keep the re-held anchor, since each instrument's balance is part
+    of what is heard. The two pieces are matched on integrated loudness (the Sensor's
+    BS.1770 reading), and the matched figure is stated, so that "better" cannot be "louder".
+  - *Responses* are recorded per trial in his words, with whether he said "certain", before the
+    key is opened.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
