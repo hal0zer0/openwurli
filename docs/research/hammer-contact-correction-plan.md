@@ -819,6 +819,58 @@ review).**
           MIDI 60 the file coded 69, with the 7e beside it), at the set's tuning of A = 439 Hz.
           It reads their opening waveforms and no line's level.
         - It is read only after the methods reviewer has seen this registration.
+      - **The methods reviewer's ruling on the check (2026-11-26): not cleared. No opening is
+        read until it is amended.** The reviewer ran the check itself on engine strikes cut
+        4 to 35 ms after the strike, with processing applied after the edit point, which this
+        plan's known answers lacked. A false pass on a cut file is the dangerous direction,
+        and anything added after an edit lands only in the opening.
+        - *Linear filters after the cut* (a high-pass at 10 to 40 Hz, a cheap resampler): no
+          false pass in 100 files; the worst reaches 0.12 of the bar.
+        - **A lossy codec and then a trim at the first sample over 5 LSB, which is how the
+          audit describes the files' starts: 107 of 120 cut files pass falsely,** at figures
+          up to 135 times the bar (MP3, AAC and Vorbis at 64 to 128 kbit/s). The trim keeps 4
+          to 10 ms of the codec's pre-echo ahead of the note, and the check reads that noise
+          as a forced stretch.
+        - *A codec applied after the edit:* clean for MP3; two of eighteen false passes for
+          AAC.
+        - **The bar's basis is accepted for what the model contains.** What it cannot cover is
+          content in the opening that the model lacks, and the codec is such a case.
+        - **Required before any opening is read:**
+          1. the files' format history, asked of the source holder;
+          2. a registered test of the files for a lossy codec's signature (a low-pass shelf,
+             spectral holes), read above the members' band at each note. Like the modulation
+             it is a fact about the chain and outside the seal;
+          3. a second condition on a pass, whatever that test finds. The physics supplies
+             one: the push has one sign within a note, so a forced stretch's wrong-sign
+             samples all carry that sign, in runs a fair part of a period long. A codec's
+             noise gives short runs of both signs. Its design and bar are this plan's;
+          4. codec cases in the known answers: several codecs and bit rates, in both orders
+             (coded before the trim, and after the edit), at both sample rates;
+          5. a fresh held-out set for the amended check. The present one has been seen.
+        - **If the set proves to have been through a lossy codec, the problem is wider than
+          the onset.** Members 45 to 68 dB under H1 and 44 to 122 Hz from a harmonic are what
+          a perceptual coder is built to discard or to replace with noise, and property 8's
+          renders never passed through one. It then becomes a condition on reading any member
+          at all, and goes to the Sensor's maintainers.
+        - *Asked of the physics review:* whether a real action's hammer can touch the reed a
+          second time within the opening stretch. If it can, a forced stretch bounds the lead
+          from the last contact and not from the strike.
+      - **What happens to a file the check leaves unresolved (registered 2026-11-26 on the
+        same ruling, before any file is read).**
+        - The onset term can only rescue a note. So a note that passes with no lead at all
+          passes at every lead, and that pass stands.
+        - On an unresolved file, a note that fails with no lead is reported as "cannot fail",
+          with its rescue lead: the smallest lead at which the onset term lifts the
+          recording's corner to the model's. A rescue lead of half a millisecond and one of
+          300 ms tell a reader different things, and neither is a fail. No assumed lead is
+          registered in its place: nothing on the set could test one.
+        - **Only notes whose lead the check has bounded count toward a grade's hard term.**
+          That selection is made on the attack and does not depend on the outcome. If
+          unresolved notes counted, a grade's counted notes could only ever pass.
+        - **With the check's recorded power, most grades are expected to have fewer than four
+          such notes. The mode-2 rule is then not a hard term on this set. That is an
+          acceptable outcome and is registered as one now; it is not a reason to loosen the
+          check after the read.**
     - **The 9.40 Hz modulation, in the seal's terms.** Its depth and phase on a file are
       measurements of the recording chain and not of the sealed statistic, so reading them is
       outside the seal.
