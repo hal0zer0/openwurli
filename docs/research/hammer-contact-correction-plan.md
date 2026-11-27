@@ -4269,6 +4269,45 @@ draw has been weighed and no strike output read.
      it moves the identification's binding checks with it. If the maintainer ever changes
      it, the stage is run again with its checks, and never the map alone.**
 
+**A numerical fault in rule 4's re-solve, found on throwaway draws before stage 10's builds, and
+corrected (2026-11-27; no draw of stage 10 had been weighed).**
+- **How it was found.** The tool's known answer (a pair re-solved at its own p returns its own
+  z*) was run on the throwaway draws to exercise the pooling of two blocks. One pair was
+  rejected at its own p, which cannot be: at its own p and z* it holds its own contact by
+  construction.
+- **The fault.** The re-solve makes two passes over z*: a coarse grid over the whole range,
+  then a fine grid inside the coarse bracket that holds the crossing. Each pass strikes its
+  grid as one batch, and a batch's integration step is set by its stiffest member, so the two
+  passes differ by the integrator's step error. When the crossing lies within that error of a
+  coarse grid point, the first pass can bracket it on the wrong side of the point, and the
+  second pass then finds no crossing in the bracket and reports the contact as "not reached".
+  On that pair the two passes differed by 0.00002 periods at the grid point, and its own z*
+  lay 0.0002 in the log from it.
+- **The correction.** When the second pass finds no crossing, the bracket is widened by one
+  coarse step each way and struck once more. A pair that solved before is untouched, and a
+  grade where the retry was needed is marked in the report.
+  - *Known answers:* under stage 9's options the tool still returns stage 9's stored
+    candidate report exactly; the throwaway pair is re-solved to its own z*.
+- **What it had done to earlier results** (every pair that stage 8's and stage 9's step 3
+  passed over at step 4, fifteen in all, built again on its own stage's pool):
+  - *Stage 8's short-contact corner, seven pairs: all seven are still rejected.* The record's
+    reading stands: they cannot hold so short a contact at the pool's p inside the strain's
+    range.
+  - *Stage 8's pool sample, seven pairs: three were this fault* and now build (pairs 156, 8226
+    and 7261). So the sample of 60 built instruments is the first 60 of 99 drawn that built
+    under the faulty pass. Under the corrected one, those three would have been among the
+    built, and the sample would have closed three pairs earlier. The proxy's bar and the
+    pass share of 37 in 60 were read on a sample that lacks them. The three are built and
+    scored below as a check of the bar, report-only; the bar is not moved by it.
+  - *Stage 9's lower k corner, one pair:* it now passes step 4 and fails at step 5 like the
+    other 24 (no voicing of A1 at the 11 mm edge). The corner's failure stands.
+  - *Nothing that stage 9 built is affected:* no pair was passed over at step 4 on the way to
+    any of its instruments. *Nor is the sizing of the C2 block:* its two pairs that "cannot
+    hold a contact" are among the four of the sample that are still rejected, and the three
+    that were the fault lie outside stage 9's target (k 2.16 to 2.46).
+- The fault can only pass a pair over, never build a wrong instrument: a pair that solves is
+  solved on the fine grid as before.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
