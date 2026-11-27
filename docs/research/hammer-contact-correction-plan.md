@@ -2500,6 +2500,30 @@ durations are each grade's median over all its notes, in periods):
     companion need, would separate these instruments by tens of decibels. That is the treble
     felt's best available test, and it is among the asks held for the technician.
 
+- **The keyboard balance** (the attack level of A1 / C2 / C7 against the instrument's own C4,
+  dB, full chain, -12 mm plane), and how even the bass is to the ear (the step in attack level
+  between neighbouring keys over MIDI 33 to 46 at velocity 127, dB rms):
+
+  | | At velocity 64 | At velocity 127 | Bass step |
+  |---|---|---|---|
+  | candidate | -13.4 / -13.6 / -21.8 | -9.0 / -10.4 / -9.1 | 0.78 |
+  | short-contact corner | -6.0 / -4.7 / -15.0 | -5.5 / -4.4 / -6.6 | 0.31 |
+  | long-contact corner | -13.3 / -9.3 / -24.0 | -9.0 / -8.1 / -10.8 | 0.54 |
+  | felt, stiff | -11.1 / -9.0 / -18.2 | -10.5 / -6.3 / -8.0 | 0.94 |
+  | felt, floor 0.06 | -13.0 / -13.8 / -32.7 | -10.6 / -8.0 / -14.7 | 1.26 |
+  | felt, floor 0.12 | -8.0 / -7.1 / -37.6 | -7.1 / -6.1 / -21.0 | 0.30 |
+  | the branch's instrument | -4.9 / -3.9 / -40.4 | -6.2 / -5.3 / -22.2 | 0.29 |
+  | v0.9.0 | -2.4 / -1.3 / -5.5 | -3.5 / -2.5 / -3.7 | 0.64 |
+
+  - **The candidate's bass is quiet against its middle:** A1 and C2 stand 9 to 14 dB under C4,
+    against 4 to 6 dB on the branch and 1 to 4 dB in v0.9.0. Its smaller bass swing, from the
+    repeated strikes, is where that comes from. The two instruments that strike the bass near
+    mid-reed stand 4 to 8 dB under.
+  - Its top note is where the branch's was weakest: C7 stands 9 dB under C4 at velocity 127,
+    against 22 dB on the branch.
+  - To the ear the candidate's bass is about as uneven from key to key as v0.9.0's (0.78
+    against 0.64 dB rms) and less even than the branch's (0.29).
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
