@@ -63,9 +63,11 @@ def read_wav16(path):
     return np.frombuffer(raw, dtype="<i2").astype(np.float64) / FULL_SCALE_16, float(sr)
 
 
-def tail_psd(x, sr, segment_s=SEGMENT_S, beta=KAISER_BETA):
-    """(frequencies, power per Hz) of the file's last TAIL_S: windows of segment_s, half overlapped, averaged."""
-    x = x[-int(TAIL_S * sr):]
+def tail_psd(x, sr, segment_s=SEGMENT_S, beta=KAISER_BETA, end_skip_s=0.0):
+    """(frequencies, power per Hz) of the file's last TAIL_S (ending end_skip_s before its last sample): windows of
+    segment_s, half overlapped, averaged."""
+    end = len(x) - int(end_skip_s * sr)
+    x = x[end - int(TAIL_S * sr):end]
     n = int(segment_s * sr)
     win = np.hanning(n) if beta is None else np.kaiser(n, beta)
     segs = [x[i:i + n] for i in range(0, len(x) - n + 1, n // 2)]
@@ -78,16 +80,16 @@ def own_floor(f, p, sr):
     return np.percentile(p[band], FLOOR_PERCENTILE)
 
 
-def shape(files, segment_s=SEGMENT_S, beta=KAISER_BETA):
+def shape(files, segment_s=SEGMENT_S, beta=KAISER_BETA, end_skip_s=0.0):
     """({rate: (f, {percentile: dB})}, {rate: [each file's own floor, dBFS per Hz]}, files skipped)."""
     by_rate, floors, skipped = {}, {}, 0
     for item in files:
         got = read_wav16(item) if isinstance(item, str) else item
-        if got is None or len(got[0]) < int(TAIL_S * got[1]):
+        if got is None or len(got[0]) < int((TAIL_S + end_skip_s) * got[1]):
             skipped += 1
             continue
         x, sr = got
-        f, p = tail_psd(x, sr, segment_s, beta)
+        f, p = tail_psd(x, sr, segment_s, beta, end_skip_s)
         level = own_floor(f, p, sr)
         by_rate.setdefault(sr, []).append(p / level)
         floors.setdefault(sr, []).append(10 * np.log10(level))
@@ -180,6 +182,8 @@ def main():
     ap.add_argument("out", nargs="?", help="output prefix")
     ap.add_argument("--samples", help="the directory of the set's .wav files")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--end-skip-s", type=float, default=0.0,
+                    help="end the tail this long before the file's last sample (to keep clear of a sustain loop)")
     ap.add_argument("--first-form", action="store_true",
                     help="the read as first registered (Hann, 0.25 s), for the record; it need not pass")
     a = ap.parse_args()
@@ -191,10 +195,10 @@ def main():
     if not (a.out and a.samples):
         ap.error("OUT_PREFIX and --samples are needed for a run")
     files = sorted(glob.glob(os.path.join(a.samples, "*.wav")))
-    out, floors, skipped = shape(files, **form)
+    out, floors, skipped = shape(files, end_skip_s=a.end_skip_s, **form)
     one = form["segment_s"] >= TAIL_S
-    summary = dict(files=len(files), skipped=skipped, tail_s=TAIL_S, floor_percentile=FLOOR_PERCENTILE, rates={},
-                   **form)
+    summary = dict(files=len(files), skipped=skipped, tail_s=TAIL_S, end_skip_s=a.end_skip_s,
+                   floor_percentile=FLOOR_PERCENTILE, rates={}, **form)
     for sr, (f, pct) in sorted(out.items()):
         lv = np.array(floors[sr])
         rms_lsb = np.sqrt(10 ** (lv / 10) * sr / 2) * FULL_SCALE_16

@@ -971,6 +971,48 @@ review).**
           such notes. The mode-2 rule is then not a hard term on this set. That is an
           acceptable outcome and is registered as one now; it is not a reason to loosen the
           check after the read.**
+      - **A position offered to the maintainer, 2026-11-26: build no onset check, and read
+        the set as a report.** Every note's lead is then unbounded, no note counts toward a
+        hard term, and the mode-2 rule is report-only on this set.
+        - *Why it is offered.* The check's recorded power already made "fewer than four
+          bounded notes in a grade" the expected outcome. Its amendment (a one-sign condition,
+          coder cases in both orders and at both rates, a fresh held-out set, and the admitted
+          instruments' last-contact end) would buy two or three treble notes by the model's
+          power. That figure is an expectation and not a bound; the real power is unknown.
+        - **The methods reviewer accepts it as a registered position** and does not require
+          the amended check before the set is read. It cannot make a false fail, and it
+          reports no hard pass. Whether to forgo the check is a question of effort, and what
+          then identifies the felt is a question of direction. Both are the maintainer's, and
+          neither is decided.
+        - **Registered now, whichever the maintainer chooses:**
+          1. *The position at the unseal is final for this set.* If the check is built, it is
+             registered with its known answers before the levels are unsealed. A check built
+             after the unseal bounds a note's lead only because the levels prompted it: its
+             verdicts on this set stay reports and are labelled post hoc. A hard mode-2 term
+             otherwise needs a set whose onset is measured.
+          2. *The rescue lead.* It is the lead at which the reading's own fit of the summed
+             power, carried back before sample 0, lifts the recording's corner (its bound
+             included) to the model's.
+             - Property 8 validates that extrapolation over the 5 ms skip and no further. A
+               rescue lead up to 5 ms is printed as a number; beyond that it is printed as
+               "at least 5 ms".
+             - Two scales are printed beside it, and no verdict is drawn from the comparison:
+               the physics review's lossless-onset time at that note, and the last contact's
+               end among the admitted instruments. Both are still to compute per note.
+          3. *The coder test's limits are named conditions on every member read:*
+             - (a) nothing is established for the 22.05 kHz files, which hold the scored notes
+               at MIDI 47, 48, 50 and 59;
+             - (b) a coder that keeps the whole band or leaves no edge is not seen;
+             - (c) it rests on the files' noise above the rounding floor having been recorded;
+             - (d) a median across 246 files cannot see a coded subset, so it does not clear
+               the scored files one by one.
+             - The reviewer checked that the known answers' floors match the set's, so the
+               coders the test sees, it sees at the set's own floor level.
+        - **The sustain loop, checked.** The floor read and the coder test were run again with
+          each file's tail ending 250 ms before its last sample, clear of the longest loop.
+          From 250 Hz up no third-octave mean moves by more than 0.7 dB, and the coder test's
+          largest drop is 0.29 dB against 0.32. Any other reading that uses a file's end
+          leaves the loop out, or shows it does not matter.
     - **The 9.40 Hz modulation, in the seal's terms.** Its depth and phase on a file are
       measurements of the recording chain and not of the sealed statistic, so reading them is
       outside the seal.
