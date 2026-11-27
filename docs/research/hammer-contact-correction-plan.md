@@ -3171,8 +3171,9 @@ the maintainer's go, which is not yet given.**
       the treble, so the law's anchor and its floor stay untested by video.
   - **So stage 9 runs as registered, in the measurement branch, on the one read.** Its primary
     target: the ceiling, k inside the band, and the let-off term. The band was first fixed
-    here at k 1.447 to 1.911; the physics review then re-stated the allowance, before any pool
-    figure, and **the target's band is k 1.416 to 1.934** (below).
+    here at k 1.447 to 1.911. It was changed twice before any pool figure, on the allowance
+    and on the perspective term, and **the target's band as weighed is k 1.372 to 1.897**
+    (the last block below).
   - **The methods reviewer's read of this (2026-11-27, before any pool is read): no objection;
     weigh as written.** It re-derived the three bands, and the reader's 0.04 is at or above its
     parts in quadrature (0.034).
@@ -3361,6 +3362,41 @@ the maintainer's go, which is not yet given.**
         whole.
       - *Put to the methods reviewer at once.* The target stays as ruled unless it rules
         again before the weighing.
+    - **The methods reviewer rules again, before the weighing: the target's band is the row
+      with the term left out.** Centre 0.496, allowance 0.07: **0.415 to 0.577 of the free
+      length, k 1.372 to 1.897.** No pool figure exists.
+      - *Its own miss, as it states it:* the "keep" rested on 0 to +0.015 being a bound from
+        the frame, when +0.015 was the net at a ratio at which the refitted clamp already sat
+        past the visible face. The range was accepted without being checked against its own
+        premise.
+      - *Why the change:* on the corrected bound the kept centre (+0.0125) lies above the
+        whole consistent range on either reading, and a band centred outside the values its
+        own term allows is mis-centred, however small the shift. The row with the term left
+        out is closer on both readings, carries the term as zero, which is inside the
+        consistent range, and needs no new number: it was registered and is weighed anyway.
+        The spread it leaves out, at most 0.0055 in quadrature, moves the half-width from
+        0.0806 to 0.0808. The switch is driven by a correction to the measurement, before any
+        pool figure.
+      - *The rows, as they now stand:*
+
+        | | Band in k | Standing |
+        |---|---|---|
+        | **The term left out, allowance 0.07** | **1.372 to 1.897** | **The target** |
+        | The term as a halved range, allowance 0.07 | 1.416 to 1.934 | Report: "centre above the frame-consistent range" |
+        | The term whole, allowance 0.07 | 1.466 to 1.965 | Report: "beyond what the frame allows" |
+        | The term left out, allowance 0.06 | 1.405 to 1.873 | Report: the allowance before its re-statement |
+        | The term as a halved range, allowance 0.06 | 1.447 to 1.911 | Report: the band first fixed |
+        | The term whole, allowance 0.06 | 1.496 to 1.942 | Report: "beyond what the frame allows" |
+
+      - *The lower-edge label condition moves with the band:* it applies if the primary
+        target's 10th percentile of k lies within 0.05 of 1.372.
+      - The finding rule is not triggered: 0.415 to 0.577 is neither wholly below 0.4 nor
+        wholly past 0.6.
+  - **Stage 9's primary target, as weighed: the ceiling, k inside 1.372 to 1.897, and the
+    let-off term.** Three bands were fixed in turn that morning, each before any pool figure
+    and each on a change to the measurement or its allowance, never on a result: 1.447 to
+    1.911 (as first fixed), 1.416 to 1.934 (the allowance re-stated), 1.372 to 1.897 (the
+    perspective term bounded by the frame). All three are weighed.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
