@@ -72,6 +72,38 @@ SELF_CHECK_PAIRS = 5                  # pairs the known answer re-solves at thei
 SELF_CHECK_TOL = 0.02
 PIN_NAMES = ("contact bass T1", "contact middle T1", "contact treble T1", "bass reach mm", "F4 level margin dB",
              "ln tau_d")
+# The methods ruling of 2026-11-27: a report-only instrument with k as one more pin, in the same form as the others.
+PIN_K = False
+
+
+def pin_names():
+    return PIN_NAMES + (("k",) if PIN_K else ())
+
+
+def pool_pins(pool):
+    """The pool's pinned vectors, (proposal, split, pin), with k appended when it is pinned."""
+    if not PIN_K:
+        return pool["pins"]
+    k = pool["lay"].to_inst(pool["x"])["k"]
+    return np.concatenate([pool["pins"], np.repeat(k[:, None, None], pool["pins"].shape[1], axis=1)], axis=2)
+
+
+def pool_percentiles(pool, i, cand):
+    """Where one pair sits in the pool, coordinate by coordinate: the pool's weighted share at or below the pair's own
+    drawn value, and for z* the share at or below the built (re-solved) value as well."""
+    ii, _, pw = pool_weights(pool)
+    inst = pool["lay"].to_inst(pool["x"])
+    share = lambda a, v: float(np.sum(pw[np.asarray(a)[ii] <= v]) / pw.sum())  # noqa: E731
+    out = dict(strain=share(inst["strain"], inst["strain"][i]), k=share(inst["k"], inst["k"][i]),
+               tau_d=share(inst["tau_d"], inst["tau_d"][i]), v_max=share(inst["v_max"], inst["v_max"][i]),
+               bass_blank=share(inst["t_bass_in"], inst["t_bass_in"][i]))
+    for gi, g in enumerate(GRADES):
+        out[f"thickness {g}"] = share(inst["h_mm"][:, gi], inst["h_mm"][i, gi])
+        out[f"hammer mass {g}"] = share(inst["m_h"][:, gi], inst["m_h"][i, gi])
+        out[f"p {g}, as drawn"] = share(inst["p"][:, gi], inst["p"][i, gi])
+        out[f"z* {g}, as drawn"] = share(inst["z_star"][:, gi], inst["z_star"][i, gi])
+        out[f"z* {g}, as built"] = share(inst["z_star"][:, gi], float(np.asarray(cand["z_star"])[gi]))
+    return out
 
 
 def caps_of(h_mm, notes):
@@ -177,7 +209,7 @@ def ranked(pool, quantile):
     """The pool's pairs nearest the target first. The target holds the contact pins at the pool's weighted
     `quantile` and the other pins at their medians; distances are scaled by each pin's p10-p90 spread."""
     ii, ss, pw = pool_weights(pool)
-    P = pool["pins"][ii, ss]
+    P = pool_pins(pool)[ii, ss]
     med = np.array([H.wquant(P[:, k], pw, (0.5,))[0] for k in range(P.shape[1])])
     spread = np.array([np.subtract(*H.wquant(P[:, k], pw, (0.9, 0.1))) for k in range(P.shape[1])])
     target = med.copy()
@@ -346,13 +378,16 @@ def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured):
     run_notes = set(int(m) for m in kb["notes"])
     caps_c = caps_of(cand["h_mm"], notes_c)
     pin_after = pinned(notes_c, 0, cand["tau_d"], caps_c, run_notes, float(S3.level_margin(notes_c, pool["tabs"])[0]))
+    if PIN_K:
+        pin_after = np.append(pin_after, float(cand["k"]))   # the build does not move k
     d2_after = float(np.sum(((pin_after - target) / spread) ** 2))
     ok = all(c["passes"] for c in checks) and d2_after <= d2_med
     notes_pair = S3.note_arrays(kb)
     before = [margins(notes_pair, j, caps_of(cand["h_mm"], notes_pair), t) for t in pool["tabs"]]
     entry = dict(rep, distance_before=d2, distance_after=d2_after, distance_limit=d2_med,
-                 pinned_before=dict(zip(PIN_NAMES, pool["pins"][i, s].tolist())),
-                 pinned_after=dict(zip(PIN_NAMES, pin_after.tolist())), checks=checks, margins_before=before)
+                 pinned_before=dict(zip(pin_names(), pool_pins(pool)[i, s].tolist())),
+                 pinned_after=dict(zip(pin_names(), pin_after.tolist())), checks=checks, margins_before=before,
+                 pool_percentile=pool_percentiles(pool, i, cand))
     return ok, entry, cand
 
 
@@ -371,6 +406,11 @@ def main():
     ap.add_argument("--strain-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
                     help="the felt instruments: keep only the pool's proposals whose shared strain is in [LO, HI)")
     ap.add_argument("--label", default="", help="with one --only target: the name its outputs take")
+    ap.add_argument("--pin-k", action="store_true",
+                    help="report-only (the methods ruling of 2026-11-27): k is one more pin of the centre rule")
+    ap.add_argument("--percentiles", nargs=3, action="append", default=[], metavar=("NAME", "INDEX", "CAND.json"),
+                    help="report where this pool pair sits in the pool (as cut by --strain-range), coordinate by "
+                         "coordinate, with its built z* read from CAND.json; nothing is built")
     ap.add_argument("--sample", nargs=2, type=int, default=None, metavar=("N", "SEED"),
                     help="the pool sample: build pool pairs in the order of a seeded draw without replacement, by "
                          "pool weight, until N are built; nothing is ranked or chosen")
@@ -381,6 +421,8 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
+    global PIN_K
+    PIN_K = a.pin_k
     if len(a.corner) != 2:
         sys.exit("two verdict corners are registered")
     os.makedirs(a.out_dir, exist_ok=True)
@@ -394,6 +436,15 @@ def main():
         pool["L"] = pool["L"] * keep[None, :, None]
         print(f"the pool is cut to a shared strain in [{a.strain_range[0]:g}, {a.strain_range[1]:g}): "
               f"{int(keep.sum())} of {len(keep)} proposals", flush=True)
+    if a.percentiles:
+        out = {}
+        for name, idx, cand_path in a.percentiles:
+            cand = next(iter(json.load(open(cand_path)).values()))["candidate"]
+            out[name] = pool_percentiles(pool, int(idx), cand)
+            print(f"== {name} (pair {idx}): pool percentile per coordinate: "
+                  + ", ".join(f"{k} {v:.2f}" for k, v in out[name].items()), flush=True)
+        json.dump(out, open(os.path.join(a.out_dir, a.out_name), "w"), indent=1)
+        return
     if a.sample:
         n_want, seed = a.sample
         ii, ss, pw = pool_weights(pool)
@@ -405,7 +456,7 @@ def main():
         for o in order:
             i, sp = int(ii[o]), int(ss[o])
             split = H.SPLIT_NAMES[sp]
-            d2 = float(np.sum(((pool["pins"][i, sp] - target) / spread) ** 2))
+            d2 = float(np.sum(((pool_pins(pool)[i, sp] - target) / spread) ** 2))
             ok, entry, cand = evaluate(pool, i, sp, d2, target, spread, d2_med, p_med, measured)
             if cand is None:
                 rows.append(dict(pair=[i, split], rejected=entry["rejected"]))
@@ -451,7 +502,7 @@ def main():
         report = {}
         for name, idx, split, p_val in a.pair_p:
             i, sp = int(idx), H.SPLIT_NAMES.index(split)
-            d2 = float(np.sum(((pool["pins"][i, sp] - target) / spread) ** 2))
+            d2 = float(np.sum(((pool_pins(pool)[i, sp] - target) / spread) ** 2))
             ok, entry, cand = evaluate(pool, i, sp, d2, target, spread, d2_med, np.full(3, float(p_val)), measured)
             if cand is None:
                 print(f"== {name}: pair {i}/{split} at p {p_val}: OUTSIDE THE MODEL: {entry['rejected']}", flush=True)
@@ -481,7 +532,7 @@ def main():
             continue
         name = a.label or target_name
         order, target, spread, d2_med, n_pool = ranked(pool, quantile)
-        print(f"== {name}: pool {n_pool} pairs; target {dict(zip(PIN_NAMES, np.round(target, 3).tolist()))}; "
+        print(f"== {name}: pool {n_pool} pairs; target {dict(zip(pin_names(), np.round(target, 3).tolist()))}; "
               f"weighted median distance {d2_med:.3f}", flush=True)
         tried, built = [], 0
         for (i, s, d2) in order:
@@ -503,7 +554,7 @@ def main():
                   f"checks {[c['passes'] for c in entry['checks']]} -> {'ACCEPTED' if ok else 'next'}", flush=True)
             if ok:
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
-                report[name] = dict(entry, target=dict(zip(PIN_NAMES, target.tolist())), tried=tried, pool_pairs=n_pool)
+                report[name] = dict(entry, target=dict(zip(pin_names(), target.tolist())), tried=tried, pool_pairs=n_pool)
                 slug = name.replace(" ", "_")
                 json.dump({slug: dict(candidate=entry["candidate"])},
                           open(os.path.join(a.out_dir, f"{slug}.cand.json"), "w"), indent=1, default=float)
