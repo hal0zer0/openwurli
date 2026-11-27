@@ -58,7 +58,10 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 7. the new sampling stage (stage 8, the physics review's prior) runs: registered and reviewed
    before any draw;
 8. an ear response counts only when the maintainer says he is certain one is better or worse;
-   nothing is picked by ear.
+   nothing is picked by ear;
+9. (2026-11-27) stage 9 runs, with the technician's "about halfway" reported in both of its
+   branches, the rest of the held video asked for, and its runs made so that they can be
+   paused and resumed.
 
 *Held:* every ask of the technician, new and pending, until he has answered the request already
 with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
@@ -876,6 +879,19 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        words to it on this mapping were "yes that reading is fine". The mapping stands. The
        first reading above is superseded where the two differ: a certain "worse" on a corner
        alone is not the reject.
+9. **Stage 9 runs (2026-11-27).** The maintainer's words: "Go ahead but remember Doc said the
+   hammer typically hit about half way. Also ensure this can be paused and resumed." And in the
+   same exchange: "we also have a bunch of video of hammers striking reeds right?"
+   - *The technician's statement* is what stage 9's judgement bound rests on: 0.6 is the physics
+     review's margin over "about halfway". As registered, it dropped out of the read whenever
+     the frame read was usable. It is now reported in both branches (the amendment under stage
+     9's registration, A8).
+   - *The video.* One frame had been put to the source holder. The rest of what is held is now
+     asked for as an inventory first, and how several reads enter is the methods reviewer's to
+     rule before any is read.
+   - *Pause and resume.* The strike runs go as a user unit that can be frozen and thawed, or
+     stopped and started again from its per-note checkpoints. This was tested on the throwaway
+     draws before the registered run started (A8).
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
 before stage 8 is registered; `tools/contact_bound_window.py`,
@@ -2995,6 +3011,31 @@ the maintainer's go, which is not yet given.**
   - *On the order of listening:* with stage 9 registered, stage 8's sealed set may be heard
     whenever the maintainer chooses without touching stage 9. An amendment to stage 9 proposed
     after he has listened records what he heard and said.
+- **Amended 2026-11-27 on the maintainer's go (decision 9), before any draw and before any read
+  is back.** Nothing has been heard by him.
+  - *The technician's "about halfway" in both branches.* In the measurement branch, the
+    judgement branch's target (the ceiling, the bound at k 1.96, the let-off term) is weighed
+    as a fifth re-weighting of the same draws and reported with its pool percentiles and one
+    centre instrument, report-only. Every instrument's report gives where it strikes A1 beside
+    0.5 and beside the bound.
+  - *If the read's band lies wholly past 0.6 of the free length,* the measurement and the
+    technician's statement disagree: a finding. The candidate stands as the registered output,
+    labelled so, and goes to both reviewers and to the maintainer with the judgement branch's
+    instrument beside it before anything is said about a port. One unit at one strike against
+    a practitioner's general statement is not settled by this run.
+  - *Further reads from held video.* More video of hammers on reeds is held than the one frame
+    (the technician's and a restorer's). The source holder is asked for an inventory: which
+    views allow a strike point to be measured, on which model and reed, and how closely. No
+    measured figure is asked for yet. How several reads enter (other reeds, other units) is
+    the methods reviewer's to rule, with the physics review's mapping for each reed, before
+    any is read. Until that rule is registered they are no part of any stage-9 target. The
+    read of A1's frame stays as registered.
+  - *None of this changes a draw:* each is a re-weighting of, or a report on, the same 12,000.
+  - *Pause and resume, tested before the run.* The strike runs go as a user unit, launched by
+    one script that is safe to run again after a stop or a reboot. On the 45 throwaway draws
+    the unit was stopped with its nine runs 4 to 6 notes in, started again by the same
+    command, and frozen and thawed once on the way: all nine outputs are byte for byte those
+    of the uninterrupted run. A stop loses at most the note in progress in each run.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
