@@ -2930,6 +2930,11 @@ the maintainer's go, which is not yet given.**
     strike lies within the read plus or minus the square root of (the read's uncertainty
     squared plus 0.06 squared), in the fraction; both edges are mapped to k as above and cut
     at the prior's range for k.
+    - *The read's uncertainty is a half-width* (added on the methods reviewer's read of this
+      registration, before the frame read is back), of the same kind as the allowance, so the
+      two add like with like. If the reader gives a full range, it is halved. If the reader
+      gives a standard error, it is doubled: the allowance's parts are half-widths of ranges
+      meant to hold nearly every case, about two standard errors.
   - *The strike information, judgement branch.* It applies otherwise. A1 is struck at or under
     0.6 of its length: k at or under 1.96. The pool's percentiles and the candidate's k are
     also reported with the bound at 1.82 and at 2.09.
@@ -2981,6 +2986,15 @@ the maintainer's go, which is not yet given.**
   identified by recordings or measurement.
 - **Cost.** About 100 minutes for the draws, then one to two hours for the instruments and
   their engine scores.
+- **The methods reviewer's read of this registration (2026-11-27): kept as written,** with the
+  clarification on the read's uncertainty above. It checked the allowance (0.056 in quadrature,
+  above its floor of 0.05, and the one hammer's offset is not counted twice: the band
+  constrains the law's position and the read is one hammer's strike) and the mapping (it gives
+  1.96 at 0.60, 2.40 at 0.79, the stage-8 candidate's k and strike, and 2.01 at 0.62, the
+  median-k instrument's).
+  - *On the order of listening:* with stage 9 registered, stage 8's sealed set may be heard
+    whenever the maintainer chooses without touching stage 9. An amendment to stage 9 proposed
+    after he has listened records what he heard and said.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
