@@ -342,7 +342,7 @@ def show(title, res, prior):
         cut = res["v_max_cut_prior"]
         moved = [x / y - 1.0 for x, y in zip(r["v_max"], cut)]
         res["v_max_unmoved"] = bool(max(abs(m) for m in moved) <= V_MAX_UNMOVED)
-        print(f"    v_max against the cut prior's on these draws ({res['v_max_cut_keeps']:.3f} of the prior kept): "
+        print(f"    v_max against the cut prior's on these draws (the cut keeps {res['v_max_cut_keeps']:.3f} of them): "
               f"{t(r['v_max'])} against {t(cut)}, " + "/".join(f"{m:+.1%}" for m in moved)
               + f" -> {'unmoved: the pin is set by the prior' if res['v_max_unmoved'] else 'MOVED by the target'}")
     print("    ff contact, periods  " + " ".join(f"{g[0]} {t(r['contact_T1'][g])}" for g in GRADES)
