@@ -3036,6 +3036,76 @@ the maintainer's go, which is not yet given.**
     the unit was stopped with its nine runs 4 to 6 notes in, started again by the same
     command, and frozen and thawed once on the way: all nine outputs are byte for byte those
     of the uninterrupted run. A stop loses at most the note in progress in each run.
+- **The methods reviewer's ruling on that amendment and on several reads (2026-11-27, while the
+  draws run). No figure beyond A1's frame has been asked for or read.**
+  - *The amendment is kept, and its second part made two-sided.* A band wholly below 0.4 of the
+    free length is a finding too, handled like a band wholly past 0.6. "About halfway" is
+    two-sided; only the bound is one-sided. The 0.4 is the mirror of the review's 0.6 margin
+    and is labelled so; the physics review may set it otherwise before the read.
+  - *The fifth target falls under the top-up rule* ("any row of any target"), like the other
+    report-only targets.
+  - *What it checked* (and this work confirmed in `tools/hammer_contact.py`): the strike law is
+    13.2 mm times (L / 40.1 mm) to the power k from the fillet, with a per-hammer scatter of
+    1.5 mm and a floor of 11.5 mm. Its anchor is one photographed hammer on a 206A, at reed 38
+    or 39.
+    - A read's leverage on k is the log of L over 40.1 mm. It is 0.625 at A1, where a read to
+      0.05 gives k to 0.13. It is under 0.1 from about MIDI 64 to 76. In the treble the floor
+      sets the strike over most of the prior: it binds from k 1.68 at MIDI 76, 0.64 at 84 and
+      0.30 at 96.
+    - So a mid read tests the anchor and a treble read the floor, and neither measures k.
+      Converting a read on another reed to A1 carries the anchor's error, multiplied, and
+      widens the read. At k 2 the half-width is multiplied by 1.15, 1.42, 1.97 and 7.2 at MIDI
+      36, 40, 45 and 60, and a 10 % error in the anchor moves the A1 equivalent by 0.006,
+      0.016, 0.036 and 0.25. A read of A1 is free of the anchor.
+    - The rule this work had proposed (each read mapped to a k of its own, then averaged)
+      would have tested mostly the anchor and the floor. It was not registered.
+  - *Ruled, and registered here before any figure beyond A1's frame is read:*
+    1. The term stays on A1's strike. Each admitted read, with its two edges, goes through its
+       own reed's law to k and then to A1's fraction. One read of A1 reduces to the term as
+       registered.
+    2. Admission is decided on the inventory, before any figure. A read enters if its expected
+       half-width, converted, in quadrature with the anchor's term at its reed, is 0.1 or less
+       at the worst k in 0 to 2.5. It is checked again on the actual half-width at the read,
+       by the same bar. Expected to enter: A1 and the bass a few semitones above it.
+    3. A read not admitted is reported at its own reed against the law, as a residual in mm at
+       the pool's median k. One at MIDI 64 to 76 is a test of the anchor and one in the treble
+       a test of the floor; both go to the physics review. A unit with an admitted bass read
+       and an anchor-region read gets a two-parameter fit of its own (its own anchor distance
+       and k), report-only.
+    4. Within one unit: the inverse-variance mean of the A1 equivalents.
+       - The weights come from each read's converted half-width in quadrature with the
+         per-hammer 1.5 mm at its reed, converted. That part sets the weights only; in the
+         band it is carried once, inside the allowance.
+       - The anchor's term is one error shared by every converted read: it adds linearly over
+         the reads, with their weights.
+       - Reads from one view share scale, parallax and the placement of the clamp line. Unless
+         the reader splits each half-width into a shared and a per-read part, a view's reads
+         combine to their mean with the mean of their half-widths.
+    5. Between units: the equal-weight mean of the units' equivalents. The band's half-width is
+       the square root of (u squared plus A squared).
+       - u is the units' half-widths in quadrature over the number of units, plus the shared
+         anchor term added linearly.
+       - A is 0.06 for one unit, as registered, and 0.05, the registered floor, for two or
+         more. There is no further division by the root of the number of units: the
+         allowance's two largest parts are labelled guesses, and two or three units cannot
+         check them.
+       - With two or more units, if the observed half-width of the mean is larger (twice the
+         standard deviation of the units' equivalents over the root of their number; for two
+         units, their difference), it replaces the band's. That is a finding: the allowance
+         under-called the spread between units.
+    6. The type gate is the 200-series family. A unit of unstated 200-series type enters, with
+       the model part already in the allowance; one confirmed outside the family is
+       report-only. The physics review names the family's boundary before any read.
+    7. The technician's "about halfway" is a report beside the band and is not averaged in.
+    8. Before any further figure is read the physics review supplies three labelled
+       judgements: the anchor's uncertainty, as a half-width on the log of its distance;
+       whether the equal-fraction mapping holds at each admitted reed (it was checked at A1
+       only); and the family's boundary. Without the first, no read other than of A1 is
+       admitted. Reads of A1 on other units still enter.
+    9. The inventory gives for each read, without figures: the unit, the model if known, the
+       reed, the view, the expected half-width, and whether that half-width can be split into
+       a shared and a per-read part.
+  - If only A1's frame comes back usable, stage 9 runs exactly as registered.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
