@@ -3272,6 +3272,33 @@ the maintainer's go, which is not yet given.**
         9.2 mm. Against the 5.3 mm seen that is 0.06 of A1's length, small for mode 1.
     - *The 0.4 edge of the finding rule stays the mirror of 0.6:* setting it otherwise now
       would be done with the read in sight.
+  - **The methods reviewer on the re-statement (2026-11-27, before the weighing): it enters; no
+    objection.** It was made before any pool figure, on the family evidence and not on the
+    value; the widening is symmetric about the read; and the band at 0.06 is weighed beside
+    it. All four rows of the table reproduce.
+    - *Two corrections of its own.*
+      - Its +0.015 for the perspective term took the reader's two spacings as if read at the
+        reed's ends. Carried along the whole reed they give +0.025 on the earlier study's
+        clamp line, and +0.015 only once that line is refitted. The halved range stands on
+        the result: every consistent value lies in 0 to 0.025.
+      - **The ground on which the read enters is corrected.** It had let the read in on its
+        reed's "independent consistency with the 200A's table". Neither item it cited carries
+        family evidence: the clamp fit is nearly blind to the reed's length, and 54.5 Hz is A1
+        on every 64-note model. The read enters instead because the allowance's model part
+        was re-stated, before any pool figure, to cover every family the frame cannot
+        exclude; a case it cannot exclude that is one-sided is reported through the edge it
+        touches. The outcome is unchanged. The result's record calls the unit **"a Wurlitzer
+        of unestablished model"**, with this ground, and not a unit whose reed fits the
+        200A's table.
+    - *One label condition, registered before the weighing: the lower edge.* A unit of the
+      120's generation is the one-sided case, and it touches the band's lower edge. If the
+      primary target's 10th percentile of k lies within 0.05 of 1.416, the result's label says
+      that the lower edge rests on an assumption about the family that the frame cannot
+      settle, and gives the fifth target's 10th percentile (no lower edge) beside it. If it
+      is well clear, one line saying so is enough.
+    - *Open, not needed before the weighing:* the reader is asked whether the two reed
+      spacings were taken on a frame with both reeds at rest. If not, the sign of the
+      one-sided term is uncertain too, and the row with the term left out covers that.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
