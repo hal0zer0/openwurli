@@ -665,6 +665,52 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        for byte), and the level-based F4's tables are built on the current law with the
        technician's gaps at both planes (`local-docs/pickup-rev/a6/`; their held-out points
        agree with direct renders within 0.08 dB).
+     - **Result (2026-11-26; `local-docs/pickup-rev/a6/a6_reweigh.json`). The mode-2 term was
+       doing nearly all of the work that set the felt. Without it the felt is two to four times
+       stiffer at the median and spread over a wide range.** It selects nothing and ships
+       nothing.
+       - **z\* per grade, the rows pooled, 10th / 50th / 90th percentile, mm** (the two corners
+         agree to the printed digit once the term is dropped):
+
+         | Weighing | Bass | Middle | Treble |
+         |---|---|---|---|
+         | 1, as stored (-12 mm plane) | 1.22 / 1.67 / 2.22 | 0.96 / 1.30 / 1.74 | 0.52 / 0.65 / 0.83 |
+         | 1, as stored (far plane) | 1.28 / 1.72 / 2.26 | 0.99 / 1.34 / 1.77 | 0.52 / 0.65 / 0.83 |
+         | 2, term dropped | 0.38 / 0.99 / 1.80 | 0.17 / 0.43 / 1.03 | 0.11 / 0.17 / 0.43 |
+         | 3, and F4 on the current law | 0.38 / 0.99 / 1.80 | 0.17 / 0.43 / 1.03 | 0.11 / 0.18 / 0.43 |
+
+       - **The physics review's expectation holds:** with the term dropped the median z* falls
+         by 67 % in the middle and 74 % in the treble. The bass falls too, by 41 %. The middle
+         and treble medians end below the sort's own (0.71 and 0.22 mm).
+       - **The shipped felt sits at the soft end of what is left.** Its z* is 2.24, 1.44 and
+         0.71 mm: above the 90th percentile of the term-dropped pool in every grade.
+       - *Contact time,* the grade's median in periods: the middle goes from 0.81 to 0.35, the
+         treble from 1.09 to 0.59, C4 from 0.47 to 0.27. The bass goes from 0.35 to 0.45, with
+         a heavier bass hammer (3.06 to 3.46 g at the median).
+       - **The level term no longer binds.** The worst F4 note stands 3.0 dB under C4 at the
+         median with the term dropped, against 14.0 dB under with it (the rule is 20). So the
+         weak top treble of the stored candidates came with the soft felt the mode-2 term
+         selected.
+       - *The grade split is not identified without the term:* its posterior goes from 0.43 /
+         0.19 / 0.38 to a third each.
+       - *F4's change of law* moves no felt figure at the printed digit, and the worst F4 note
+         by +0.8 dB.
+       - *p, the hammer mass in the middle and treble, k and the felt loss* move little. p sits
+         on its prior's median in every weighing, as it always has.
+       - *Effective sample sizes with the term dropped:* 1775 to 2660 per row in the pool at
+         both corners, and 357 to 535 per row in generation 8 alone. Each generation's fifth of
+         fresh prior draws is what covers the region the term had cut. Stage 6's rule of 300 per
+         row is met, which decides nothing here: the new target needs new draws.
+       - *Row shares of the evidence,* strictest to loosest: 0.20, 0.23, 0.27 and 0.31 (0.17,
+         0.21, 0.28 and 0.34 as stored).
+     - **Read.**
+       - This is the measure the methods reviewer asked for, and it is large. The felt the
+         branch carries was identified by a rule that cannot bind on the recording it used, and
+         that rule's own bias ran toward soft felt (§1 A). With it gone, the felt is not
+         identified by anything held.
+       - Nothing here is a candidate. The old prior's sort still shapes weighings 2 and 3, which
+         is why the new target is registered beside them.
+       - What would identify the felt is unchanged: the drop test first. Those asks are held.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
