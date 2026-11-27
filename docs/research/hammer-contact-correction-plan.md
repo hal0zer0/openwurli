@@ -3430,6 +3430,14 @@ the maintainer's go, which is not yet given.**
     grade is lower on the new draws, by 0.6 to 5 %. So it is a shift across the felt's
     distribution toward the stiff side, and not only in its soft tail. It is consistent
     with one correlated fluctuation and is inside the bar as registered.
+  - *Re-stated 2026-11-27 under the corrected statistic* (stage 10 found that the contact
+    rows' standard errors resampled boundary pairs as independent; stage 8's pool and this
+    one were weighed again with the corrected tool, into new files). The largest of the 48
+    is 2.74, the bass z*'s 10th percentile, where 3.06 had been the bass contact's 90th on
+    an understated error. Five of the 48 lie at or beyond 2, not ten: the strain's 90th and
+    the bass z*'s 10th at both corners, and the bass contact's 90th at one (2.0 and 1.7).
+    The middle contact's median and 90th, counted above, read 1.5 and 1.4. The shift across
+    z* rests on the unchanged statistic and stands.
 - **The stopping rule is met by every target, so there is no top-up.** The smallest row at
   either corner is 709 for the primary target and 643 over all ten weighings.
 - **The pools** (rows pooled, at the -12 mm plane; the far plane agrees to within 0.001 in
@@ -4397,8 +4405,9 @@ statistic, on the same draws, the largest is 2.12.**
 - **Stage 9's known answer, re-stated.** Its largest difference, 3.06, was a contact row
   too, so it was overstated in the same way, and its pass stands a fortiori. Its disclosure
   of ten results at or beyond 2 standard errors counted three contact quantities on the
-  understated errors; it is re-stated under stage 9's weighing above once stage 8's pool has
-  been weighed again with the corrected tool.
+  understated errors. With stage 8's pool and stage 9's weighed again by the corrected tool
+  (new files; the stored ones untouched), its largest is 2.74 and five lie at or beyond 2;
+  the re-statement is under stage 9's weighing above.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
