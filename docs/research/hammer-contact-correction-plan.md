@@ -3398,6 +3398,76 @@ the maintainer's go, which is not yet given.**
     1.911 (as first fixed), 1.416 to 1.934 (the allowance re-stated), 1.372 to 1.897 (the
     perspective term bounded by the frame). All three are weighed.
 
+**Stage 9: the run and the weighing (2026-11-27; `local-docs/pickup-rev/stage9/`,
+`weigh_*.json` and `.log`).**
+- **The draws.** 12,000 from stage 8's prior, as registered (seed 9001, strike seeds 9101 to
+  9103), struck in 98 minutes. A first start was stopped five minutes in at the maintainer's
+  request, before any note had been saved, and the run was started again on the same draw
+  files and seeds.
+- **The known answer passes.** Stage 8's registered target on the new draws against stage 8's
+  pool: effective sample sizes 3425 against 3414 and 3422 against 3410 at the two corners, and
+  the largest of the 48 percentile differences is 3.06 combined standard errors, against the
+  bar of 4.
+  - *Disclosed:* ten of the 48 lie at or beyond 2 standard errors, all in one direction and
+    all on quantities that move together: the soft tail of the strain (its 90th percentile
+    0.214 against 0.222) and the z* and contact times that follow it, at both corners. It is
+    one fluctuation of the soft tail and not ten independent ones, and it is inside the bar
+    as registered.
+- **The stopping rule is met by every target, so there is no top-up.** The smallest row at
+  either corner is 709 for the primary target and 643 over all ten weighings.
+- **The pools** (rows pooled, at the -12 mm plane; the far plane agrees to within 0.001 in
+  every figure shown). "A1 at" is the strike as a fraction of the reed's length.
+
+  | Target | Smallest row ESS | k, p10/50/90 | A1 at, p10/50/90 | Median hammer mass, g (b/m/t) | Bass ff strikes with more than one contact |
+  |---|---|---|---|---|---|
+  | **Primary: ceiling, band 1.372 to 1.897, let-off** | 709 | **1.45 / 1.70 / 1.86** | **0.44 / 0.51 / 0.56** | 2.03 / 2.01 / 2.01 | 0.25 |
+  | Ceiling and band, no let-off | 1054 | 1.42 / 1.64 / 1.85 | 0.43 / 0.49 / 0.56 | 1.66 / 1.68 / 1.67 | 0.18 |
+  | Ceiling and let-off, no band | 2339 | 1.33 / 1.98 / 2.39 | 0.41 / 0.61 / 0.79 | 2.02 / 2.02 / 2.00 | 0.52 |
+  | Ceiling alone | 7337 | 0.21 / 1.05 / 2.23 | 0.20 / 0.34 / 0.71 | 1.88 / 1.88 / 1.87 | 0.24 |
+  | Fifth: ceiling, the judgement bound k 1.96, let-off | 1155 | 1.17 / 1.66 / 1.91 | 0.37 / 0.50 / 0.58 | 2.19 / 2.18 / 2.18 | 0.24 |
+  | Report, band 1.416 to 1.934 ("centre above the frame-consistent range") | 727 | 1.49 / 1.74 / 1.90 | 0.45 / 0.52 / 0.58 | 2.03 / 2.02 / 2.00 | 0.30 |
+  | Report, band 1.466 to 1.965 ("beyond what the frame allows") | 729 | 1.55 / 1.78 / 1.93 | 0.46 / 0.54 / 0.59 | 2.01 / 2.00 / 1.98 | 0.34 |
+  | Report, band 1.405 to 1.873 (allowance 0.06) | 643 | 1.47 / 1.69 / 1.85 | 0.44 / 0.51 / 0.56 | 2.03 / 2.02 / 2.00 | 0.24 |
+  | Report, band 1.447 to 1.911 (the band first fixed) | 645 | 1.52 / 1.73 / 1.88 | 0.46 / 0.52 / 0.57 | 2.02 / 2.00 / 1.99 | 0.29 |
+  | Report, band 1.496 to 1.942 ("beyond what the frame allows") | 650 | 1.57 / 1.77 / 1.91 | 0.47 / 0.53 / 0.58 | 2.02 / 2.00 / 2.00 | 0.34 |
+
+  - The primary pool's standard errors on k are 0.007, 0.007 and 0.002.
+  - *The band's history moves little:* across the six bands the pool's median strike at A1
+    is 0.51 to 0.54 of the reed, and across the four the frame allows, 0.51 to 0.52.
+- **The primary pool.** A1 is struck at 0.44 to 0.56 of its length, median 0.51, and no weight
+  lies past 0.6. The shared strain is 0.038 / 0.091 / 0.229 (the prior's 0.040 / 0.122 /
+  0.378); the median z* is 0.48 / 0.32 / 0.24 mm in the bass, middle and treble. Under the
+  ceiling, 0.070 of its weight has a C4 swing where the proxy's calibration overlaps.
+- **The felt is still not identified.** The strain's percentiles are the same to the second
+  digit in every one of the ten pools, band or no band, let-off or none. With the strain's
+  floor at 0.06 the primary pool's median z* is 0.72 / 0.48 / 0.35 mm (0.68 of the weight
+  kept), and at 0.12 it is 1.04 / 0.67 / 0.49 mm (0.39 kept): the centre leans on the guessed
+  floor exactly as it did in stage 8.
+- **What each term moves** (the registered read between the targets).
+  - *The strike information* takes the far-out bass away and nothing else. With the let-off
+    on, the median k goes from 1.98 to 1.70 and its 90th percentile from 2.39 to 1.86; the
+    share of bass ff strikes with more than one contact halves, 0.52 to 0.25; the hammer's
+    mass and the felt do not move.
+  - *The let-off term*, inside the band, moves k by 0.06 (1.64 to 1.70), raises the median
+    hammer mass by a third of a gram (1.67 to 2.03 g) and the bass re-strike share from 0.18
+    to 0.25. Without the band it is what puts the strike far out (1.05 to 1.98).
+- **The lower edge of the band** (the label condition). The primary pool's 10th percentile
+  of k is 1.448, which is 0.076 above the edge: outside the 0.05 that would trigger the
+  label. It is stated all the same that the edge does cut: with no lower edge (the fifth
+  target) the 10th percentile is 1.167, A1 at 0.37, while the medians agree (1.70 and 1.66).
+  So the pool's centre does not rest on the family assumption, and its low-k tail does.
+- **The registered expectations.**
+  - The physics review's two on the strain, on the primary pool: both hold (the 90th
+    percentile 0.229, under the prior's 0.378; the 10th 0.038, within a factor of 1.5 of the
+    prior's 0.040).
+  - *Under the judgement bound the pool piles against it:* holds, narrowly. The fifth
+    target's 90th percentile of k is 1.912, 0.048 under the bound, with a standard error of
+    0.004.
+  - *The ceiling lowers the hammers:* holds. The median mass in C4's grade is 2.31 g under
+    stage 8's target on these draws and 2.02 g with the ceiling added (2.01 in the primary).
+  - *The let-off term raises the median k:* holds, by 0.06 inside the band and by 0.92
+    without it.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
