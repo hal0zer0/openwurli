@@ -34,6 +34,8 @@ For the next run (the methods rulings of 2026-11-27), all off by default:
                        swing, as drawn, is at or under the bar. It joins the term table, and the pool's weight share
                        with a C4 swing inside the calibration sample's overlap (PROXY_OVERLAP_MM) is reported: how
                        much of the pool the proxy is unsure of.
+  --k-range LO HI      the strike information: a proposal passes only with its k in [LO, HI]. It joins the term table.
+  --no-letoff          a report-only target without the let-off term: the shield alone.
   --bootstrap          standard errors of the pooled rows' percentiles of the strain, z*, k and the contact times
                        (a weighted bootstrap, each resample the size of the effective sample).
   --compare-to OTHER   the known answer for new draws: this run's percentiles against OTHER's (a result file made
@@ -100,7 +102,8 @@ def extras(prefix, fits, rec, f4_paths):
     n, ns = meta["n"], len(H.SPLIT_NAMES)
     f4_fn = f4_level.mask_fn(f4_level.load(*f4_paths))
     out = dict(valid=np.zeros((n, ns), bool), f4=np.zeros((n, ns), bool), letoff=np.zeros((n, ns)),
-               rows=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)), tc=np.full((n, ns, len(GRADES)), np.nan),
+               rows=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)), rows0=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)),
+               tc=np.full((n, ns, len(GRADES)), np.nan),
                multi=np.full((n, ns, len(GRADES)), np.nan), c4_multi=np.full((n, ns), np.nan),
                c4_swing=np.full((n, ns), np.nan), notes={})
     for i, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
@@ -112,8 +115,10 @@ def extras(prefix, fits, rec, f4_paths):
             always = np.ones(kb["n"], bool)
             out["valid"][idx, s], out["f4"][idx, s] = valid, f4
             out["letoff"][idx, s] = band_pass(always, needs, None)
+            need0 = shield_need(notes, kb["n"], 0, 0.0, caps)[None, :]   # the shield alone: no reed must reach the gap
             for r, band in enumerate(H.SHIELD_ROWS_MM):
                 out["rows"][r, idx, s] = band_pass(always, needs, band)
+                out["rows0"][r, idx, s] = band_pass(always, need0, band)
             out["c4_multi"][idx, s] = notes[C4_MIDI]["contacts"] > 1
             out["c4_swing"][idx, s] = notes[C4_MIDI]["swing_mm"]
             for g in range(len(GRADES)):
@@ -154,9 +159,10 @@ def boot_se(values, weights, rng):
     return [float(x) for x in draws.std(axis=0, ddof=1)]
 
 
-def weigh(gens, ex, c4_max=None, bootstrap=False):
+def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False):
     """The own-weight pool of `gens` at one corner: per-row and row-pooled reports. `c4_max`: the C4-swing ceiling
-    as one more term. `bootstrap`: standard errors of the pooled rows' main percentiles."""
+    as one more term. `k_range`: the strike information. `no_letoff`: the shield alone in place of the let-off and
+    the shield. `bootstrap`: standard errors of the pooled rows' main percentiles."""
     lay = gens[0]["lay"]
     log_base = np.concatenate([-g["lay"].log_vol - g["log_q"] for g in gens])   # no per-generation shift
     base = np.exp(log_base - log_base.max())
@@ -174,10 +180,20 @@ def weigh(gens, ex, c4_max=None, bootstrap=False):
         return np.concatenate([np.column_stack([band_pass(g["ok_all"][:, k], g["needs_all"][:, k].T, band)
                                                 for k in range(ns)]) for g in gens])
     liks = [row_lik(b) for b in H.SHIELD_ROWS_MM]
+    # The same likelihood rebuilt from this tool's own pass over the runs: it must agree with the sampler's.
+    passes = (cat("valid") & cat("f4")).astype(float)
+    mine = [passes * np.concatenate([e["rows"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))]
+    if not all(np.allclose(a_, b_) for a_, b_ in zip(liks, mine)):
+        sys.exit("the row likelihoods rebuilt here disagree with the sampler's own")
+    if no_letoff:
+        liks = [passes * np.concatenate([e["rows0"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))]
     c4_swing = cat("c4_swing")
     ceiling = None if c4_max is None else (c4_swing <= c4_max).astype(float)
     if ceiling is not None:
         liks = [L * ceiling for L in liks]
+    strike = None if k_range is None else ((inst["k"] >= k_range[0]) & (inst["k"] <= k_range[1])).astype(float)
+    if strike is not None:
+        liks = [L * strike[:, None] for L in liks]
     named = [(f"{lo:g}-{hi:g} mm", L) for (lo, hi), L in zip(H.SHIELD_ROWS_MM, liks)]
     named.append(("rows pooled", np.mean(liks, axis=0)))
     evidence = [float((base[:, None] * L).sum()) for L in liks]
@@ -192,6 +208,11 @@ def weigh(gens, ex, c4_max=None, bootstrap=False):
               for r, (lo, hi) in enumerate(H.SHIELD_ROWS_MM)]
     if ceiling is not None:
         terms.append((f"the C4 swing ceiling at {c4_max:g} mm", ceiling))
+    if strike is not None:
+        terms.append((f"the strike information, k in {k_range[0]:g} to {k_range[1]:g}", np.repeat(strike[:, None], ns, axis=1)))
+    if no_letoff:
+        terms.append(("the shield alone, rows pooled (the let-off off)",
+                      np.mean([np.concatenate([e["rows0"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))], axis=0)))
     out["terms"] = {name: dict(pass_share=wshare(L.ravel(), prior_w.ravel()),
                                strain=None if strain_pair is None else wq(strain_pair.ravel(), (prior_w * L).ravel()))
                     for name, L in terms}
@@ -334,6 +355,8 @@ def main():
     ap.add_argument("--known-answer", default="", metavar="A6.json",
                     help="check the pool against a6_reweigh's stored third weighing, and stop")
     ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM")
+    ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"))
+    ap.add_argument("--no-letoff", action="store_true")
     ap.add_argument("--bootstrap", action="store_true")
     ap.add_argument("--compare-to", default="", metavar="OTHER.json")
     a = ap.parse_args()
@@ -345,7 +368,7 @@ def main():
             sys.exit("generations of one stage only")
         lay = gens[0]["lay"]
         res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes], a.c4_swing_max,
-                    a.bootstrap or bool(a.compare_to))
+                    a.bootstrap or bool(a.compare_to), a.k_range, a.no_letoff)
         if a.known_answer:
             want = json.load(open(a.known_answer))["result"][f"{name} | {KNOWN_WEIGHING}"]["pool"]["rows"]["rows pooled"]
             got = res["rows"]["rows pooled"]
@@ -373,12 +396,14 @@ def main():
     print(f"\nstopping rule (ESS >= {H.ESS_TARGET} for every row at every corner): smallest row ESS {min(stop):.0f} -> "
           f"{'MET' if met else 'not met'}")
     json.dump(dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
-                   c4_swing_max=a.c4_swing_max, prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
+                   c4_swing_max=a.c4_swing_max, k_range=a.k_range, no_letoff=a.no_letoff,
+                   prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
     print(f"wrote {a.out}")
     if a.compare_to:
         other = json.load(open(a.compare_to))
-        if other.get("c4_swing_max") != a.c4_swing_max:
-            sys.exit(f"{a.compare_to} was weighed under another target (its C4 ceiling is {other.get('c4_swing_max')})")
+        if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff"))) != \
+                (a.c4_swing_max, a.k_range, a.no_letoff):
+            sys.exit(f"{a.compare_to} was weighed under another target")
         worst, ok = 0.0, True
         print(f"\nknown answer for new draws: this run against {a.compare_to}, rows pooled, in combined standard errors")
         for corner in result:
