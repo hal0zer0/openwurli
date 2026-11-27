@@ -81,8 +81,16 @@ PIN_NAMES = ("contact bass T1", "contact middle T1", "contact treble T1", "bass 
 # the strike-law exponent. "ln strain" is the felt's mean strain at 10 N as the instrument has it, the mean over the
 # grades of ln(z* / thickness): the shared strain times the material factors as drawn, and the same quantity after
 # rule 4's re-solve, so the pin means the same thing before and after a build.
+# "ln v_max" (the methods ruling on stage 9's result) is the fastest-key speed, in the log because its prior is
+# log-uniform. Nothing identifies it, so its pin is set by the prior; the build never moves it.
 EXTRA_PINS = ()
-EXTRA_PIN_CHOICES = {"strain": "ln strain", "k": "k"}
+EXTRA_PIN_CHOICES = {"strain": "ln strain", "k": "k", "v_max": "ln v_max"}
+# Pins that every instrument of a run, centre and corners alike, must hold near the pool's centre: nearer the pool's
+# median than either its 10th or its 90th percentile value (the centre's form of the drift guard). Only pins the
+# build never moves may be named, so the test is made on the pair as drawn, before it is built: a pair outside is
+# passed over, counted and reported, and does not count toward the limit of built pairs.
+CENTRAL_PINS = ()
+CENTRAL_PIN_CHOICES = {"v_max": "ln v_max"}
 # The next run's per-pin drift guard (the methods ruling of 2026-11-27), enforced only when asked: an instrument built
 # for a corner must end nearer its own target than the centre's value in each pin that defines the corner, and the
 # centre instrument nearer the median than either corner value in every pin that has corners. The bass-reach pin has
@@ -102,7 +110,10 @@ def mean_ln_strain(z_star_m, h_mm):
 
 def extra_pin_values(inst):
     """Each extra pin's value for instruments given by their parameters (arrays over instruments, or one)."""
-    return {"ln strain": mean_ln_strain(inst["z_star"], inst["h_mm"]), "k": np.asarray(inst["k"], float)}
+    out = {"ln strain": mean_ln_strain(inst["z_star"], inst["h_mm"]), "k": np.asarray(inst["k"], float)}
+    if "v_max" in inst:
+        out["ln v_max"] = np.log(np.asarray(inst["v_max"], float))
+    return out
 
 
 def pool_pins(pool):
@@ -293,6 +304,17 @@ def pin_guard(pool, spec, target, pin_after):
     return out
 
 
+def central(pool, pins_is):
+    """Whether a pair's pinned vector as drawn holds every pin of CENTRAL_PINS nearer the pool's median than either
+    its 10th or its 90th percentile value (`ranked` must have run: it sets the pool's quantiles)."""
+    names, q = pin_names(), pool["pin_q"]
+    for name in CENTRAL_PINS:
+        k = names.index(name)
+        if abs(pins_is[k] - q[k, 1]) > min(abs(pins_is[k] - q[k, 0]), abs(pins_is[k] - q[k, 2])):
+            return False
+    return True
+
+
 def pool_p_median(pool):
     """Rule 4 as amended: the pool's weighted median of p in each grade."""
     ii, _, pw = pool_weights(pool)
@@ -452,7 +474,7 @@ def evaluate(pool, i, s, d2, target, spread, d2_med, p_med, measured, spec=None)
     caps_c = caps_of(cand["h_mm"], notes_c)
     pin_after = pinned(notes_c, 0, cand["tau_d"], caps_c, run_notes, float(S3.level_margin(notes_c, pool["tabs"])[0]))
     if EXTRA_PINS:   # as built: the build does not move k; the mean strain moves with the re-solved z*
-        built = extra_pin_values(dict(z_star=cand["z_star"], h_mm=cand["h_mm"], k=cand["k"]))
+        built = extra_pin_values(dict(z_star=cand["z_star"], h_mm=cand["h_mm"], k=cand["k"], v_max=cand["v_max"]))
         pin_after = np.append(pin_after, [float(built[name]) for name in EXTRA_PINS])
     d2_after = float(np.sum(((pin_after - target) / spread) ** 2))
     ok = all(c["passes"] for c in checks) and d2_after <= d2_med
@@ -490,6 +512,9 @@ def main():
     ap.add_argument("--pin", nargs="+", choices=tuple(EXTRA_PIN_CHOICES), default=[],
                     help="pins beyond what the checks pin (the next run: the strain and k)")
     ap.add_argument("--pin-guard", action="store_true", help="enforce the per-pin drift guard (the next run)")
+    ap.add_argument("--central", nargs="+", choices=tuple(CENTRAL_PIN_CHOICES), default=[],
+                    help="pins every instrument must hold near the pool's centre (each must also be given to --pin); "
+                         "a pair outside is passed over before it is built")
     ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
                     help="the strike information: keep only the proposals whose k lies in [LO, HI]")
     ap.add_argument("--no-letoff", action="store_true",
@@ -511,9 +536,12 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
-    global EXTRA_PINS, PIN_GUARD, NO_LETOFF
+    global EXTRA_PINS, PIN_GUARD, NO_LETOFF, CENTRAL_PINS
     PIN_GUARD, NO_LETOFF = a.pin_guard, a.no_letoff
     EXTRA_PINS = tuple(EXTRA_PIN_CHOICES[n] for n in dict.fromkeys(a.pin + (["k"] if a.pin_k else [])))
+    CENTRAL_PINS = tuple(CENTRAL_PIN_CHOICES[n] for n in dict.fromkeys(a.central))
+    if not set(CENTRAL_PINS) <= set(EXTRA_PINS):
+        sys.exit("--central names a pin that --pin does not give")
     if len(a.corner) != 2:
         sys.exit("two verdict corners are registered")
     os.makedirs(a.out_dir, exist_ok=True)
@@ -643,10 +671,14 @@ def main():
         order, target, spread, d2_med, n_pool = ranked(pool, spec)
         print(f"== {name}: pool {n_pool} pairs; target {dict(zip(pin_names(), np.round(target, 3).tolist()))}; "
               f"weighted median distance {d2_med:.3f}", flush=True)
-        tried, built = [], 0
+        tried, built, outside = [], 0, []
+        pins_all = pool_pins(pool) if CENTRAL_PINS else None
         for (i, s, d2) in order:
             if built >= S3.MAX_TRIES:
                 break
+            if CENTRAL_PINS and not central(pool, pins_all[i, s]):
+                outside.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2))   # not built, and not counted
+                continue
             built += 1   # a pair passed over was built in an earlier run, so it counts toward the limit
             if (i, H.SPLIT_NAMES[s]) in skips.get(name, ()):
                 tried.append(dict(pair=[i, H.SPLIT_NAMES[s]], distance=d2, blocked_by_engine_falsifier=True))
@@ -663,13 +695,17 @@ def main():
                   f"checks {[c['passes'] for c in entry['checks']]} -> {'ACCEPTED' if ok else 'next'}", flush=True)
             if ok:
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
-                report[name] = dict(entry, target=dict(zip(pin_names(), target.tolist())), tried=tried, pool_pairs=n_pool)
+                report[name] = dict(entry, target=dict(zip(pin_names(), target.tolist())), tried=tried, pool_pairs=n_pool,
+                                    outside_central=outside)
                 slug = name.replace(" ", "_")
                 json.dump({slug: dict(candidate=entry["candidate"])},
                           open(os.path.join(a.out_dir, f"{slug}.cand.json"), "w"), indent=1, default=float)
                 break
         if name not in report:
-            report[name] = dict(failed=True, tried=tried)
+            report[name] = dict(failed=True, tried=tried, outside_central=outside)
+        if CENTRAL_PINS:
+            print(f"  passed over before building, outside the centre in {list(CENTRAL_PINS)}: {len(outside)} nearer pairs",
+                  flush=True)
         json.dump(dict(p_median=p_med.tolist(), targets=report), open(os.path.join(a.out_dir, a.out_name), "w"),
                   indent=1, default=float)
     print(f"wrote {os.path.join(a.out_dir, a.out_name)}")
