@@ -355,6 +355,9 @@ def main():
     ap.add_argument("--out-name", default="step3.json", help="the report's file name inside --out-dir")
     ap.add_argument("--pool-cache", default="", metavar="FILE.npz",
                     help="keep the pool's arrays here and reuse them (the same prefixes and corners only)")
+    ap.add_argument("--pair-p", nargs=4, action="append", default=[], metavar=("NAME", "INDEX", "SPLIT", "P"),
+                    help="rule 8's p corners: build this pool pair with p set to P in every grade (the same re-solve "
+                         "and re-check, measured from the candidate's target), under NAME; nothing is ranked")
     ap.add_argument("--self-check", action="store_true",
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
@@ -384,6 +387,26 @@ def main():
         print(f"self-check: {done} pairs re-solved at their own p; the largest change of z* is {worst:.2e} "
               f"(allowed {SELF_CHECK_TOL:g})  {'pass' if ok else 'FAIL'}")
         sys.exit(0 if ok else 1)
+    if a.pair_p:
+        _, target, spread, d2_med, _ = ranked(pool, TARGETS["candidate"])
+        report = {}
+        for name, idx, split, p_val in a.pair_p:
+            i, sp = int(idx), H.SPLIT_NAMES.index(split)
+            d2 = float(np.sum(((pool["pins"][i, sp] - target) / spread) ** 2))
+            ok, entry, cand = evaluate(pool, i, sp, d2, target, spread, d2_med, np.full(3, float(p_val)), measured)
+            if cand is None:
+                print(f"== {name}: pair {i}/{split} at p {p_val}: OUTSIDE THE MODEL: {entry['rejected']}", flush=True)
+                report[name] = dict(entry, outside_the_model=True)
+                continue
+            print(f"== {name}: pair {i}/{split} at p {p_val}: distance {d2:.3f} -> {entry['distance_after']:.3f} "
+                  f"(limit {d2_med:.3f}); checks {[c['passes'] for c in entry['checks']]}", flush=True)
+            entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
+            report[name] = dict(entry, passes_recheck=bool(ok))
+            json.dump({name: dict(candidate=entry["candidate"])},
+                      open(os.path.join(a.out_dir, f"{name}.cand.json"), "w"), indent=1, default=float)
+        json.dump(dict(pair_p=report), open(os.path.join(a.out_dir, a.out_name), "w"), indent=1, default=float)
+        print(f"wrote {os.path.join(a.out_dir, a.out_name)}")
+        return
     p_med = pool_p_median(pool)
     print(f"rule 4: the pool's weighted median p per grade {np.round(p_med, 3).tolist()} "
           f"(the prior's {np.mean(H.S8_P):g})", flush=True)

@@ -2305,6 +2305,28 @@ engine falsifier cuts the pool's long-contact end.**
   and 3.5); both top-reed geometries; the keyboard balance; checks 10a and 10b, which wait for
   the built at-strike reading.
 
+**The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
+reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
+is picked by ear.
+- **What is heard:** four instruments, each its own engine build with the hammer contact played
+  by the engine, all on the same pickup law (the technician's side gaps), at each plane: the
+  candidate, the short-contact corner, the long-contact corner, and the instrument now on the
+  branch as the reference.
+- **Material,** per instrument and plane: step 3's ten ear-gate notes (MIDI 33, 36, 41, 45, 48,
+  53, 60, 72, 84 and 96), two seconds each, at MIDI velocities 127, 96, 64 and 32, one file per
+  velocity; and the first 45 seconds of two MIDI pieces from the repository's own folder,
+  rendered through the full chain at the bench's defaults, the MLP off.
+- **Level:** each build's level anchor is re-held (C4 at velocity 100 at the preamp tap), so the
+  four are level-matched there by construction. Nothing else is normalised. As rendered, the
+  pieces' levels agree within 0.9 dB between the four and nothing clips.
+- **Blind:** the labels W, X, Y and Z are assigned by a seeded shuffle, separately at each plane.
+  The key is in a sealed file beside the renders and is resolved only after the responses are
+  recorded.
+- **What a response means** is the mapping under decision 8. A response counts only when the
+  maintainer says he is certain. The corners span the hammer's mass and contact time and not
+  the felt's stiffness (finding 1 above), so a response about a corner is read that way.
+- The methods reviewer has been asked to amend this before anything is heard.
+
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
 porters' section, and an independent review of the diff. Then the MLP retrain and the release.
