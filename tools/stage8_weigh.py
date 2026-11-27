@@ -29,6 +29,18 @@ Reported per verdict corner:
     whose contact at the softest strike lasts at least FLOOR_T1 periods, whose ff contact lasts at most CEILING_T1,
     and both, with the median of each contact time.
 
+For the next run (the methods rulings of 2026-11-27), all off by default:
+  --c4-swing-max MM    one more term of the target, the proxy for criterion 2 at C4: a pair passes only if its C4 ff
+                       swing, as drawn, is at or under the bar. It joins the term table, and the pool's weight share
+                       with a C4 swing inside the calibration sample's overlap (PROXY_OVERLAP_MM) is reported: how
+                       much of the pool the proxy is unsure of.
+  --bootstrap          standard errors of the pooled rows' percentiles of the strain, z*, k and the contact times
+                       (a weighted bootstrap, each resample the size of the effective sample).
+  --compare-to OTHER   the known answer for new draws: this run's percentiles against OTHER's (a result file made
+                       with --bootstrap under the same target), each difference in combined standard errors. It
+                       passes if none exceeds COMPARE_MAX_SE and the effective sample sizes agree within
+                       COMPARE_ESS_TOL.
+
 Known answer (`--known-answer A6.json`): on stored stage-6 generations, this tool's pool reproduces the figures
 `tools/a6_reweigh.py` recorded under its third weighing (the term dropped, F4 on the current law), at each corner:
 the pool's effective sample size and its z* percentiles.
@@ -62,6 +74,17 @@ C4_MIDI = 60
 STRAIN_P10_FACTOR = 1.5
 # The methods reviewer's probes of the strain's floor (the prior's 0.03 is a labelled guess): twice and four times it.
 STRAIN_FLOOR_PROBES = (0.06, 0.12)
+# The C4-swing proxy's calibration (stage 8's sample of 60 built instruments): between these stored swings the
+# engine's verdicts at C4 overlap at the -12 mm plane.
+PROXY_OVERLAP_MM = (3.32, 3.67)
+BOOTSTRAP_DRAWS = 400     # resamples for the percentiles' standard errors
+BOOTSTRAP_SEED = 0
+# The new-draws known answer. 48 percentiles are compared; under equality the chance that any of 48 independent
+# differences exceeds four standard errors is about 0.3 %. The effective sample size follows the pass share, whose
+# relative standard error at 12,000 draws and a share near 0.2 is about 2 %, so two independent runs differ by more
+# than 10 % with negligible probability.
+COMPARE_MAX_SE = 4.0
+COMPARE_ESS_TOL = 0.10
 PRIOR_DRAWS = 1_000_000   # prior draws for the prior's own percentiles
 PRIOR_SEED = 0
 KNOWN_WEIGHING = "3 term dropped, F4 on the current law"   # a6_reweigh's label for this tool's target
@@ -78,7 +101,8 @@ def extras(prefix, fits, rec, f4_paths):
     f4_fn = f4_level.mask_fn(f4_level.load(*f4_paths))
     out = dict(valid=np.zeros((n, ns), bool), f4=np.zeros((n, ns), bool), letoff=np.zeros((n, ns)),
                rows=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)), tc=np.full((n, ns, len(GRADES)), np.nan),
-               multi=np.full((n, ns, len(GRADES)), np.nan), c4_multi=np.full((n, ns), np.nan), notes={})
+               multi=np.full((n, ns, len(GRADES)), np.nan), c4_multi=np.full((n, ns), np.nan),
+               c4_swing=np.full((n, ns), np.nan), notes={})
     for i, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
         for s, sp in enumerate(H.SPLIT_NAMES):
             kb = json.load(open(f"{prefix}_c{i}_{sp}.json"))
@@ -91,6 +115,7 @@ def extras(prefix, fits, rec, f4_paths):
             for r, band in enumerate(H.SHIELD_ROWS_MM):
                 out["rows"][r, idx, s] = band_pass(always, needs, band)
             out["c4_multi"][idx, s] = notes[C4_MIDI]["contacts"] > 1
+            out["c4_swing"][idx, s] = notes[C4_MIDI]["swing_mm"]
             for g in range(len(GRADES)):
                 in_grade = [v for v in notes.values() if v["grade"] == g]
                 if in_grade:
@@ -119,8 +144,19 @@ def wshare(a, w):
     return float(np.sum(w[ok] * a[ok]) / w[ok].sum()) if ok.any() else None
 
 
-def weigh(gens, ex):
-    """The own-weight pool of `gens` at one corner: per-row and row-pooled reports."""
+def boot_se(values, weights, rng):
+    """Standard errors of the weighted 10th, 50th and 90th percentile: resamples by weight, each the size of the
+    effective sample."""
+    ok = (weights > 0) & np.isfinite(values)
+    v, w = np.asarray(values)[ok], weights[ok] / weights[ok].sum()
+    m = max(int(round(1.0 / np.sum(w ** 2))), 2)
+    draws = np.array([np.quantile(v[rng.choice(len(v), size=m, p=w)], QS) for _ in range(BOOTSTRAP_DRAWS)])
+    return [float(x) for x in draws.std(axis=0, ddof=1)]
+
+
+def weigh(gens, ex, c4_max=None, bootstrap=False):
+    """The own-weight pool of `gens` at one corner: per-row and row-pooled reports. `c4_max`: the C4-swing ceiling
+    as one more term. `bootstrap`: standard errors of the pooled rows' main percentiles."""
     lay = gens[0]["lay"]
     log_base = np.concatenate([-g["lay"].log_vol - g["log_q"] for g in gens])   # no per-generation shift
     base = np.exp(log_base - log_base.max())
@@ -138,6 +174,10 @@ def weigh(gens, ex):
         return np.concatenate([np.column_stack([band_pass(g["ok_all"][:, k], g["needs_all"][:, k].T, band)
                                                 for k in range(ns)]) for g in gens])
     liks = [row_lik(b) for b in H.SHIELD_ROWS_MM]
+    c4_swing = cat("c4_swing")
+    ceiling = None if c4_max is None else (c4_swing <= c4_max).astype(float)
+    if ceiling is not None:
+        liks = [L * ceiling for L in liks]
     named = [(f"{lo:g}-{hi:g} mm", L) for (lo, hi), L in zip(H.SHIELD_ROWS_MM, liks)]
     named.append(("rows pooled", np.mean(liks, axis=0)))
     evidence = [float((base[:, None] * L).sum()) for L in liks]
@@ -150,6 +190,8 @@ def weigh(gens, ex):
              ("the let-off, with the cap at v_max", cat("letoff"))]
     terms += [(f"the let-off and the shield at {lo:g}-{hi:g} mm", np.concatenate([e["rows"][r] for e in ex]))
               for r, (lo, hi) in enumerate(H.SHIELD_ROWS_MM)]
+    if ceiling is not None:
+        terms.append((f"the C4 swing ceiling at {c4_max:g} mm", ceiling))
     out["terms"] = {name: dict(pass_share=wshare(L.ravel(), prior_w.ravel()),
                                strain=None if strain_pair is None else wq(strain_pair.ravel(), (prior_w * L).ravel()))
                     for name, L in terms}
@@ -183,6 +225,17 @@ def weigh(gens, ex):
         row["contact_T1"] = {g: wq(tc[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
         row["struck_more_than_once"] = {g: wshare(multi[:, :, gi].ravel(), pw) for gi, g in enumerate(GRADES)}
         row["c4_struck_more_than_once"] = wshare(c4_multi.ravel(), pw)
+        if name == "rows pooled":
+            lo_mm, hi_mm = PROXY_OVERLAP_MM
+            row["weight_in_proxy_overlap"] = wshare(((c4_swing >= lo_mm) & (c4_swing <= hi_mm)).astype(float).ravel(), pw)
+            if bootstrap:
+                rng = np.random.default_rng(BOOTSTRAP_SEED)
+                se = dict(z_mm={g: boot_se(inst["z_star"][:, gi] * 1e3, wr, rng) for gi, g in enumerate(GRADES)},
+                          k=boot_se(inst["k"], wr, rng),
+                          contact_T1={g: boot_se(tc[:, :, gi].ravel(), pw, rng) for gi, g in enumerate(GRADES)})
+                if "strain" in inst:
+                    se["strain"] = boot_se(inst["strain"], wr, rng)
+                row["se"] = se
         if name == "rows pooled":   # the inventor's stated contact time, per note: report only
             statement = {}
             for m in sorted(ex[0]["notes"]):
@@ -254,6 +307,8 @@ def show(title, res, prior):
           + f" | C4 {t(r['c4_contact_T1'])}")
     print("    struck more than once at ff: " + " ".join(f"{g[0]} {r['struck_more_than_once'][g]:.2f}" for g in GRADES)
           + f" | C4 {r['c4_struck_more_than_once']:.2f}")
+    print(f"    pool weight with a C4 ff swing of {PROXY_OVERLAP_MM[0]:g} to {PROXY_OVERLAP_MM[1]:g} mm (where the "
+          f"C4 proxy's calibration overlaps): {r['weight_in_proxy_overlap']:.3f}")
     print(f"    worst F4 note re C4, dB {t(r['f4_delta_db'], '.1f')} | A1 struck beyond {H.A1_HALFWAY_FRAC} L "
           f"{r['a1_beyond']:.2f} | F4 off its tables: " + ", ".join(f"{k} {v:.3f}" for k, v in r["f4_off_grid"].items()))
 
@@ -278,6 +333,9 @@ def main():
     ap.add_argument("--corner", nargs=5, action="append", required=True, metavar=("NAME", "CAL", "TOP", "TOP0", "C4"))
     ap.add_argument("--known-answer", default="", metavar="A6.json",
                     help="check the pool against a6_reweigh's stored third weighing, and stop")
+    ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM")
+    ap.add_argument("--bootstrap", action="store_true")
+    ap.add_argument("--compare-to", default="", metavar="OTHER.json")
     a = ap.parse_args()
     result, stop, lay = {}, [], None
     for name, cal, top, top0, c4 in a.corner:
@@ -286,7 +344,8 @@ def main():
         if len({g["lay"].stage for g in gens}) != 1:
             sys.exit("generations of one stage only")
         lay = gens[0]["lay"]
-        res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes])
+        res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes], a.c4_swing_max,
+                    a.bootstrap or bool(a.compare_to))
         if a.known_answer:
             want = json.load(open(a.known_answer))["result"][f"{name} | {KNOWN_WEIGHING}"]["pool"]["rows"]["rows pooled"]
             got = res["rows"]["rows pooled"]
@@ -314,8 +373,36 @@ def main():
     print(f"\nstopping rule (ESS >= {H.ESS_TARGET} for every row at every corner): smallest row ESS {min(stop):.0f} -> "
           f"{'MET' if met else 'not met'}")
     json.dump(dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
-                   prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
+                   c4_swing_max=a.c4_swing_max, prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
     print(f"wrote {a.out}")
+    if a.compare_to:
+        other = json.load(open(a.compare_to))
+        if other.get("c4_swing_max") != a.c4_swing_max:
+            sys.exit(f"{a.compare_to} was weighed under another target (its C4 ceiling is {other.get('c4_swing_max')})")
+        worst, ok = 0.0, True
+        print(f"\nknown answer for new draws: this run against {a.compare_to}, rows pooled, in combined standard errors")
+        for corner in result:
+            mine, theirs = result[corner]["rows"]["rows pooled"], other["result"][corner]["rows"]["rows pooled"]
+            ratio = mine["ess"] / theirs["ess"]
+            ess_ok = abs(ratio - 1.0) <= COMPARE_ESS_TOL
+            ok &= ess_ok
+            print(f"  {corner}: effective sample size {mine['ess']:.0f} against {theirs['ess']:.0f} (ratio {ratio:.3f})  "
+                  f"{'pass' if ess_ok else 'FAIL'}")
+            items = [("strain", mine.get("strain"), theirs.get("strain"), mine["se"].get("strain"), theirs["se"].get("strain")),
+                     ("k", mine["k"], theirs["k"], mine["se"]["k"], theirs["se"]["k"])]
+            for g in GRADES:
+                items.append((f"z* {g}", mine["z_mm"][g], theirs["z_mm"][g], mine["se"]["z_mm"][g], theirs["se"]["z_mm"][g]))
+                items.append((f"contact {g}", mine["contact_T1"][g], theirs["contact_T1"][g],
+                              mine["se"]["contact_T1"][g], theirs["se"]["contact_T1"][g]))
+            for label, x, y, sx, sy in items:
+                if x is None or y is None:
+                    continue
+                z = [(xi - yi) / max(np.hypot(si, sj), 1e-300) for xi, yi, si, sj in zip(x, y, sx, sy)]
+                worst = max(worst, max(abs(v) for v in z))
+                print(f"    {label:16s} p10/50/90 {t(x, '.3f')} against {t(y, '.3f')}: " + " ".join(f"{v:+.1f}" for v in z))
+        ok &= worst <= COMPARE_MAX_SE
+        print(f"  largest difference {worst:.2f} standard errors (allowed {COMPARE_MAX_SE:g})  {'pass' if ok else 'FAIL'}")
+        sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
