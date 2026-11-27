@@ -522,6 +522,76 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        coordinate layout and the compression cap tied to each grade's thickness. That is hours
        of computing and waits for the maintainer's go. With no measurement of the felt it would
        mostly return these priors, labelled "not identified".
+     - **The new prior, exactly (the physics review, for the registration).** One set of
+       coordinates per instrument, independent unless stated:
+       - the shared strain s, log-uniform on 0.03 to 0.5;
+       - the thicknesses of bass, middle and treble, log-uniform on 3 to 8, 2.5 to 5 and 2 to
+         3.5 mm, drawn independently, with the order imposed by rejection: a draw is kept only
+         if bass ≥ middle ≥ treble (about two thirds are). They are not sorted: sorting folds
+         every unordered draw onto the ordered region, which is the defect being removed;
+       - the material factors, log-uniform on 1/1.15 to 1.15, one per grade;
+       - z* of a grade is the product of the three, with no order of its own (support about
+         0.047 to 5.2 mm);
+       - the shared mass, log-uniform on 1 to 5 g, and a factor per grade, log-uniform on 1/1.25
+         to 1.25, with no order (support 0.8 to 6.25 g);
+       - p per grade, uniform on 1.5 to 3.5, independent, with no order;
+       - the felt loss, k, v_max, the bass blank, the splits and the strike-point terms as
+         they are.
+       - *The compression cap* becomes half the grade's own thickness at every note of that
+         grade, at the speed the flag already uses, in place of the flat 2.5 mm. The split
+         nuisance decides which thickness a boundary note takes.
+       - *Its expectations, offered for registration (guesses):* no hard cut. The cap binds in
+         the treble and trims the soft end of the strain by up to about a third of its log
+         range; the level term also trims the soft end; nothing cuts the stiff end with the
+         mode-2 term gone. Checkable: the posterior's 90th percentile of s lies below the
+         prior's 0.38, and its 10th within a factor of 1.5 of the prior's 0.040.
+       - Because s is shared, a trim made in the treble reaches the bass and middle. That
+         transfer rests on the grades being the same felt, and the record says so.
+       - *Timing, the maintainer's call:* a stage run after the calipers and the drop test turns
+         the thickness and the strain into measurements. A run before them mostly returns these
+         priors.
+   - **The measurements, as the physics review would ask them of a technician (2026-11-26). All
+     optional, in order of worth. If only one is done: B and C on one middle hammer (key 30),
+     since nothing else constrains that grade.**
+     - *A. Calipers (already asked):* crown felt thickness at the crown's centre, uncompressed,
+       on the adjacent pairs 14/15, 20/21, 40/41, 42/43 and 51/52, and on keys 1, 30 and 64.
+     - *B. Three removed hammers, one per section (keys 7, 30 and 58, say), the part that swings
+       on the centre pin:* its mass; its balance point from the centre-pin axis, on a knife
+       edge; the distance from that axis to the middle of the crown felt; and its swing period,
+       hung on its centre pin with the flange in a vise, a few degrees, timed over 20 swings.
+       The effective mass at the felt is m·g·r_cm·T² / (4π²·r²).
+     - *C. A drop test on the same three hammers.*
+       1. The wooden head is clamped on a heavy block, crown up, so the shank cannot flex.
+       2. The striker is a flat steel piece about a reed's width and about 2 g (a spare reed
+          blank and a small weight), weighed. It lands flat along the crown, as a reed lies. A
+          ball or a pin will not do.
+       3. A small foil patch is glued on the crown, not stretched. A cell feeds the foil
+          through 10 kΩ; the striker goes by a thin slack wire to the cell's other side; the
+          voltage across the gap is recorded on one input at low gain. It reads near zero
+          while they touch.
+       4. The striker is dropped flat through a vertical tube a little wider than itself, from
+          1.3, 5, 20 and 46 cm above the crown (0.5, 1, 2 and 3 m/s). Ten drops at each height,
+          each left to bounce out, recorded at 48 kHz or more.
+       5. Reported: the striker's mass, the heights and the recordings. The contact time is how
+          long the circuit stays closed; the restitution is the ratio of successive bounce
+          intervals.
+     - *D. Optional, in the instrument:* the same foil patch on the C4 and C7 hammers, with the
+       reed as the other contact (it is grounded). It can be done powered, beside the direct
+       take, only with the foil and its lead clear of the pickup: the pickup sits at 147 V
+       behind 1 MΩ, and a touch there dumps its charge into the preamp as a pop. Otherwise
+       unplugged, contact times only, several light and several firm strikes.
+     - **Its predictions for C on the shipped felt, registered before any test** (the felt law
+       at the shipped loss, a rigid 2 g striker, uniform compression over the crown): contact
+       time at 0.5, 1 and 3 m/s, with the restitution:
+       - bass (z* 2.24 mm): 5.14, 3.66 and 2.13 ms (0.90, 0.87 and 0.79);
+       - middle (1.44 mm): 3.69, 2.62 and 1.51 ms (0.87, 0.82 and 0.72);
+       - treble (0.71 mm): 2.15, 1.52 and 0.87 ms (0.79, 0.72 and 0.59);
+       - the contact time goes as the speed to the power -0.50 between 1 and 3 m/s.
+     - *What C identifies, per section, in the model's own form:* p from the slope of log contact
+       time against log speed; z* from its level, given p and the striker's mass; the felt loss
+       from the restitution. A bent line tests the power law itself. At ten drops a height: p to
+       about ±0.15 and z* to about 5 %. Drag and tube friction take a few percent of the speed
+       at 46 cm, and the felt is this unit's as it is now.
    - **Ready for A6, 2026-11-26; nothing weighed under any new target.** The sampler can drop
      the mode-2 term (its default weighing is unchanged, byte for byte), and the level-based
      F4's tables are built on the current law with the technician's gaps at both planes
