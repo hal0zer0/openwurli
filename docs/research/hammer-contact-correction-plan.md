@@ -855,6 +855,38 @@ review).**
         - *Asked of the physics review:* whether a real action's hammer can touch the reed a
           second time within the opening stretch. If it can, a forced stretch bounds the lead
           from the last contact and not from the strike.
+        - **The physics review's answer (2026-11-26): not on the shipped instrument; possible
+          on a real action. Either way a pass bounds the lead by the end of the last
+          contact.**
+          - *The shipped instrument* (its evaluation, on this plan's integrator with a contact
+            log): one contact in all 768 strikes, 64 notes at 0.25 to 3.61 m/s. By the end of
+            the opening stretch the hammer is 1.5 mm or more under the reed's rest.
+          - *A real unit can touch twice, by three routes the shipped model lacks:* a heavier
+            hammer or stiffer felt (the admitted set may hold such instruments); a shank or
+            blade that flexes and springs the head forward after separation (unsized; no 200A
+            data); and a bounce off the back-check, which needs a lively catcher, a
+            regulation fault.
+          - A re-strike onto a reed that is still sounding is not a start from rest at all.
+            Whether every note of the set was struck from a damped, silent reed is asked of
+            the source holder.
+          - *What a pass bounds.* Forcing exists only before the last contact ends, so a pass
+            shows the lead is under the last contact's end, timed from the strike. The
+            one-sign condition narrows the case of a cut between two contacts and does not
+            close it: a cut within about half a period before a later contact can still pass.
+          - **This plan's 4 ms sits below that physical ceiling wherever the contact lasts
+            over 4 ms:** soft strikes up to MIDI 72 (at 0.25 m/s the shipped contact is 5.45 ms
+            at C4, 8.3 at A1 and 10.4 at F#2), and MIDI 33 to 46 up to 1 m/s. There the 4 ms
+            rests on the late contact force being too small to flip a sign, which is a property
+            of the felt law and its loss. The physical ceiling is registered beside it: the
+            bound on a passing file's lead is the larger of the two.
+          - *Still to compute, before the bound is used:* the admitted instruments' contact
+            count and last-contact end per note, at v_ref's lower edge and at v_ff. Neither
+            figure the integrator returns today is that number (the first contact's time, and
+            the summed contact time).
+          - *A caution on the one-sign condition.* It is a property of the reed's
+            displacement. Below the pickup's 880 Hz corner the output is near the rate of
+            change, and it changes sign at the reed's first peak; in the bass at a hard strike
+            the push runs through that band. The known answers will show what that costs.
       - **What happens to a file the check leaves unresolved (registered 2026-11-26 on the
         same ruling, before any file is read).**
         - The onset term can only rescue a note. So a note that passes with no lead at all
