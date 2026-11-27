@@ -62,7 +62,10 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
    nothing is picked by ear;
 9. (2026-11-27) stage 9 runs, with the technician's "about halfway" reported in both of its
    branches, the rest of the held video asked for, and its runs made so that they can be
-   paused and resumed.
+   paused and resumed;
+10. (2026-11-27) the next stage runs, once it is ready: the fastest-key speed pinned in the
+    centre rule, under the physics review's prior for it, registered and reviewed before any
+    draw.
 
 *Held:* every ask of the technician, new and pending, until he has answered the request already
 with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
@@ -893,6 +896,16 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
    - *Pause and resume.* The strike runs go as a user unit that can be frozen and thawed, or
      stopped and started again from its per-note checkpoints. This was tested on the throwaway
      draws before the registered run started (A8).
+10. **The next stage runs (2026-11-27, after stage 9's result and both reviews of it).** The
+    maintainer's words: "go ahead on next stage iof ready".
+    - What he had been told it is: the fastest-key speed pinned to the pool's centre in the
+      centre rule, so that the builds can no longer drift to slow instruments; new draws; and
+      the physics review's prior on that speed first. Also that two unmeasured quantities
+      decide the bass (the shield's clearance and the hardest hammer speed), and that this
+      work recommended against porting stage 9's candidate yet.
+    - *It was not ready when he said so.* The prior on v_max is asked of the physics review
+      and the registration goes to the methods reviewer; nothing is drawn before both.
+    - Nothing in this decision ports or ships anything.
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
 before stage 8 is registered; `tools/contact_bound_window.py`,
@@ -4042,6 +4055,136 @@ maintainer's.**
   - The reviewer confirms this work's reading of the second bound, which is now moot, and
     has no objection to the order as disclosed.
   - **So no held source gives a hammer speed, and v_max stays set by its prior.**
+
+**Stage 10: registered 2026-11-27 on the maintainer's go (decision 10), before any draw. Both
+reviewers have read the design; their additions are in it.**
+- **Seen before this registration.** All of stage 9: its pools' percentiles, the twelve
+  proposals built and their scores, the difference table, and both reviews. The physics
+  review's evaluations of v_max on stage 8's sample and on stage 9's builds (the pool's median
+  "about 3.8 m/s" and the built pairs' values). Not seen: any other pool statistic of v_max
+  under stage 9's target; any draw of stage 10; stage 8's or stage 9's pool under a centre
+  rule that pins v_max. The option that pins it was exercised on the 45 throwaway draws
+  alone, and those numbers are not used; under stage 9's options the changed tool returns
+  stage 9's candidate report exactly.
+- **The prior on v_max, the physics review's (2026-11-27): log-uniform on 3.3 to 5.0 m/s. No
+  number in it is measured.**
+  - *Form:* log-uniform, unchanged (a guess; over a range of 1.5 to 1 its median is within
+    2 % of a uniform prior's).
+  - *Floor: 3.3 m/s, not 2.9* (a judgement). v_max is the margin of guarantee above MIDI
+    127. A floor at the ff speed admits no margin at all, and stage 9's builds came from
+    that low end. Check A4, registered before stage 8 was drawn, already admits a real
+    top-layer take of up to 3.3 m/s (forte plus one width of the hard-strike scatter of
+    15 %). An instrument should stay consistent at a strike that a real unit is admitted to
+    make, so the margin starts there.
+  - *Ceiling: 5.0 m/s, kept* (a guess). The figure of about 4.9 m/s is a fastest-key figure,
+    reconstructed by the physics review as a published forte ratio of hammer speed to key
+    speed at a key speed of 1 m/s, scaled by blow distance. It is an edge and not a centre,
+    so it moves neither the range nor the form.
+    - Whether that key speed is in the paper is being checked by the source holder. If it
+      is not, the physics review sends a corrected ceiling **before any weighing of the cut
+      pool is read**. A lower ceiling is a truncation too, so the draws need not wait.
+  - The ff speed stays at 2.9 m/s, the velocity map's top.
+  - *Its consequences, stated before any draw:* the cut prior's median is about 4.06 m/s
+    (10th percentile 3.44, 90th 4.80); the guard below admits about 3.74 to 4.41 m/s; stage
+    9's candidate (3.26 m/s) falls outside the support by the floor alone; the pin sits
+    about 25 % above that candidate's speed, so the 11 mm edge gets harder and criterion 2
+    at C2 easier.
+  - *Nothing else in the prior changes.* Stage 9 brought no new evidence on the felt, the
+    masses, p, the felt loss or the bass blank, and changing one of them on its result
+    would be tuning.
+- **The draws:** 12,000 from stage 8's prior, unchanged (seed 10001), in three chunks (strike
+  seeds 10101 to 10103), with stage 8's notes and options, on the runner that saves after
+  every note.
+  - *Drawn under the present prior and then cut* (the physics review). The draw keeps v_max
+    on 2.9 to 5 m/s, so the known answer against stage 9 is like for like. The cut at
+    3.3 m/s, and at the ceiling if it is lowered, is an exact re-weighting; at 3.3 it drops
+    0.24 of the draws.
+- **Known answers, in this order.**
+  1. *The draw tool* (the methods reviewer's addition): with seed 9001 it reproduces stage
+     9's draw files byte for byte. **Run before this registration was committed: all four
+     files are identical.** The runner was shown identical in stage 9.
+  2. *The new draws:* stage 9's primary target, uncut, on the new draws against stage 9's
+     pool: the 48 percentiles each within four combined bootstrap standard errors, and the
+     effective sample sizes within 10 %. If it fails, nothing further is read until the
+     cause is found.
+  3. *Step 3's two* (the tool on the pool's five nearest pairs; the engine pipeline on the
+     branch's instrument), before the builds this time.
+- **The targets,** all exact re-weightings of the same draws.
+  - *Primary:* stage 9's primary target (the ceiling on C4's ff swing at 3.72 mm, k inside
+    1.372 to 1.897, the let-off term), with v_max inside 3.3 m/s to the ceiling.
+  - *Reports:* the fifth target (the judgement bound, k at or under 1.96, in place of the
+    band) with the same cut; and stage 9's primary target uncut, which is the known
+    answer's weighing, to show what the cut moves.
+  - *Topping up* as in stage 9: if any row of any target has an effective sample size under
+    300 at either corner, further blocks of 12,000 are added (seeds 10002 and 10003; strike
+    seeds 10201 to 10203 and 10301 to 10303), to 36,000 at most. If the primary target is
+    still under 300 then, it is reported as it stands and goes back to the reviewers.
+- **The read:** stage 9's, for each target, and beside it the pool's percentiles of v_max
+  against the cut prior's on the same draws.
+  - The pin is labelled "set by the prior" only if the target leaves them unmoved: each of
+    the 10th, 50th and 90th within 5 % of the cut prior's (half the guard's half-width). If
+    not, the record says by how much the target moves them.
+- **Step 3 on the primary target's pool** (`tools/hammer_step3_s8.py`).
+  - *The pins:* stage 9's (the three contact times, the bass reach, the level margin, the
+    felt loss, the strain and k) and the log of v_max, at the pool's weighted median and
+    scaled by its 10th-to-90th span like the others.
+  - *The guard on v_max, on every instrument, centre and corners alike* (the methods
+    ruling): in the log of v_max, the pair must lie nearer its own pool's weighted median
+    than either the 10th or the 90th percentile value. The build never moves v_max, so the
+    guard is applied before a pair is built: a pair outside the window is passed over,
+    counted and reported, and does not count toward the 25. Each instrument's report gives
+    the number filtered and the rank depth reached, so that a failure reads "none of the 25
+    nearest pairs inside the window builds".
+    - *Why on every instrument:* the build's filters pull v_max slow for all of them (stage
+      9's six sat at its 15th to 48th percentiles). A corner bought with a slow v_max would
+      differ from the candidate in whatever came with it.
+  - *The instruments:* the same seven (the candidate; the two contact-time corners; the two
+    strain corners; the two k corners), and the fifth target's centre, report-only. The
+    three other report-only centres of stage 9 are not built again.
+  - Rule 4, the voicing at the 11 mm edge, the re-check, criterion 2 in the engine at both
+    planes on everything built, the per-pin drift guard, the labels, the per-instrument
+    report and the proxy's table against the engine: as in stage 9. Each margin of
+    criterion 2 at C2 is reported beside its bar's uncertainty (the drag band alone moved
+    it by -0.3 to +1.2 dB). No proxy for C2 is built.
+  - The tried pairs' v_max and their outcomes at the edge are reported descriptively, with
+    nothing scored. The physics review's four checks are held for a later sample drawn by
+    pool weight: on pairs that the guard confines to about 8 % either way, a null would be
+    produced by the design.
+- **If no candidate stands,** that is, none of the 25 nearest pairs inside the window builds
+  at the 11 mm edge (registered now, on the methods reviewer's addition, so that the
+  response to the stage's most informative outcome is not chosen after seeing it):
+  - the failure and the 11 mm row's share of the pool are reported;
+  - one centre is built at the next row's edge (12 mm), report-only and labelled "not valid
+    at 11 mm";
+  - nothing is picked anew. What the branch then carries is the maintainer's call, and a
+    photo of the shield with a rule decides between the rows.
+  - The physics review reads that outcome as a finding against the 11 mm row, and not as a
+    reason to revisit this prior.
+- **Expectations, registered as guesses.**
+  - *This work's:* a candidate stands with a central v_max at the 11 mm edge; its margin on
+    criterion 2 at C2 exceeds stage 9's +0.30 dB and its A1 ff swing is under 8.7 mm; the
+    lower k corner fails again.
+  - *The physics review's:* if a candidate builds, its margin on criterion 2 at C2 at the
+    -12 mm plane is at least +0.6 dB. Among the pairs tried for the candidate and the five
+    corners that stood in stage 9, the share passed over at the 11 mm edge exceeds stage
+    9's 14 of 27.
+- **The listening set** is registered after the instruments stand and before anything is
+  rendered: the candidate, the k and strain corners that stand, the branch's instrument, and
+  stage 9's candidate as a second reference.
+  - *A mapping line registered now* (the methods ruling). The two candidates differ mainly
+    in v_max and in what the build's filters brought with it, and v_max is unsourced and not
+    playable. A certain preference between them is a finding that the effect of the prior
+    on v_max can be heard, which raises the priority of a measurement of hammer speed. It is
+    never a pick between them: the ear does not set an unsourced input. The rule that a
+    finding is attributed to all of an instrument's differences as built carries over.
+  - Three sets will then be pending (stage 8's, stage 9's and this one). Which of them is
+    heard is the maintainer's.
+- **What the result will be.** Either a candidate that is consistent at a central
+  fastest-key speed under a guessed prior, or the finding that nothing near the pool's centre
+  can be voiced at 11 mm at such a speed. In both cases the felt is still not identified,
+  and the shield's clearance and the hardest hammer speed are still not measured.
+- **Cost.** About 100 minutes for the draws, then one to two hours for the instruments and
+  their engine scores, as user units that can be paused and resumed.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
