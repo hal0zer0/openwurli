@@ -566,6 +566,11 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      since nothing else constrains that grade.**
      - *A. Calipers (already asked):* crown felt thickness at the crown's centre, uncompressed,
        on the adjacent pairs 14/15, 20/21, 40/41, 42/43 and 51/52, and on keys 1, 30 and 64.
+       - *Added 2026-11-27 after step 3 on stage 8's pool, held with the rest:* where the
+         hammers land. On keys 1, 4, 8, 12, 16 and 20, and on 28, 40 and 64 for comparison: the
+         distance along the reed from the clamp screw's edge to the middle of the hammer's
+         mark, and the reed's free length, with a rule in the photo. The bass's level, evenness
+         and fold all turn on it (A8, the median-k instrument), and nothing held measures it.
        - *Added by the physics review after the document sweep (a guess, held with the rest):*
          the manual draws the bass head with a dark inner layer, and a piano hammer's inner
          layers are stiffer. If the bass head carries a separate underfelt, the outer felt and
@@ -2662,6 +2667,47 @@ coordinate is one draw from the pool given those.
 - The long-contact corner's hammers sit only at the 55th to 68th percentile: the heavier part
   of the pool is what criterion 2 blocked on the way to it.
 
+**The median-k instrument, built 2026-11-27 by the rule registered above (report-only, never
+shipped by this method). With k near the pool's median the bass is strong and even again, and
+it is the bass of the branch's instrument again: an early fold and a large swell.**
+- **It is pool pair 3322, blank-pickup boundaries,** the third pair tried. The two nearer (one
+  proposal under two boundary pairs) pass the build and are blocked by criterion 2 at C2, by
+  0.17 and 0.09 dB at the two planes.
+- *What it is:* k 2.01, at the pool's 51st percentile, A1 struck at 0.62 of its length; z*
+  0.67 / 0.50 / 0.30 mm (66th, 71st and 64th percentiles; strain at the 76th); hammers of
+  1.44 / 1.18 / 1.48 g (19th, 9th and 21st). Distance from the target 0.02 before the build and
+  0.02 after, against a limit of 0.89.
+- *Criterion 2:* +0.55 / +0.66 dB at C2 and +1.70 / +1.77 at C4 (-12 / -120 mm plane).
+- **Beside the candidate** (-12 mm plane):
+
+  | | Median-k | Candidate | Branch |
+  |---|---|---|---|
+  | k, and where A1 is struck | 2.01, 0.62 | 2.40, 0.79 | 1.69, 0.51 |
+  | bass notes struck more than once at ff | 8 of 20 | 14 of 14 | none |
+  | bass ff swing, mm | 6.0 to 8.3 | 2.5 to 4.9 | 4.8 to 9.1 |
+  | bass swing step between neighbours, dB rms | 0.32 | 1.09 | 0.30 |
+  | A1 / C2 against C4 at velocity 127, dB | -5.1 / -4.3 | -9.0 / -10.4 | -6.2 / -5.3 |
+  | A1 / C2 against C4 at velocity 64 | -3.5 / -2.6 | -13.4 / -13.6 | -4.9 / -3.9 |
+  | velocity at which the fundamental peaks, A1 and C2 | 16, 32 | 80, 96 | 32, 32 |
+  | the fundamental at 127 against its peak, A1 and C2, dB | -15.9, -14.1 | -8.6, -3.1 | -17.1, -16.1 |
+  | criterion 6's rise at C2 / C3, dB (the line is 6) | 10.9 / 13.2 | 3.7 / 11.7 | 9.8 / 12.7 |
+  | criterion 2's margin at C2, dB | +0.55 | +2.68 | -0.11 |
+  | F#6 / C7 against C4 at velocity 32, dB | -16.9 / -32.1 | -13.3 / -40.7 | -49.5 / -57.9 |
+  | treble's velocity span, 127 minus 32, dB | 20.3 | 17.9 | 34.2 |
+
+- **Read.** The strike point trades two things against each other in the bass.
+  - *Struck near mid-reed* (the median-k instrument, the branch): a large, even bass swing,
+    level with the middle, whose fundamental stops growing at a soft touch and swells by 10 dB
+    and more after the strike, and which passes criterion 2 at C2 narrowly or not at all.
+  - *Struck far out* (the candidate): repeated strikes, a small and uneven bass swing 9 to 14 dB
+    under the middle, whose fundamental keeps growing to a firm touch and which passes
+    criterion 2 at C2 with room.
+  - The felt does not decide this, and nothing held measures where the bass hammers land on a
+    200A. The documents say "about halfway" and "between the fixed end and the middle". **A
+    ruler on a few bass reeds, from the clamp to the hammer's mark, would settle it.** It is
+    added to the asks held for the technician.
+  - The treble's improvement over the branch does not depend on k: both instruments have it.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -2699,11 +2745,16 @@ is picked by ear.
     BS.1770 reading), and the matched figure is stated, so that "better" cannot be "louder".
   - *Responses* are recorded per trial in his words, with whether he said "certain", before the
     key is opened.
-- **As rendered, 2026-11-27.** Six instruments at each plane, labelled U to Z by a separate
-  shuffle per plane (`local-docs/pickup-rev/stage8/listen/p12/` and `p120/`; the first render
-  of four was discarded unheard). The two pieces are matched at -45.5 and -41.6 LUFS integrated
-  at the -12 mm plane and -45.5 and -41.6 at the -120 mm plane; the largest gain applied is
-  0.46 dB. The single notes are untouched.
+- **Registered again 2026-11-27 with the median-k instrument added, and rendered; nothing has
+  been heard.** Seven instruments at each plane, labelled T to Z by a new seeded shuffle per
+  plane (`local-docs/pickup-rev/stage8/listen/p12/` and `p120/`): the candidate, the two
+  contact-time corners, the branch's instrument, the stiff felt instrument, the instrument at a
+  strain floor of 0.12, and the median-k instrument. The earlier renders of four and of six
+  were discarded unheard and their keys retired unread.
+  - The two pieces are matched at -45.4 and -41.6 LUFS integrated at each plane; the largest
+    gain applied is 0.57 dB. The single notes are untouched.
+  - A certain "worse" on the candidate against the median-k instrument is the reject under the
+    mapping: a finding that a coordinate the rule left free can be heard.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
