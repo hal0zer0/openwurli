@@ -3171,6 +3171,42 @@ the maintainer's go, which is not yet given.**
       the treble, so the law's anchor and its floor stay untested by video.
   - **So stage 9 runs as registered, in the measurement branch, on the one read.** Its primary
     target: the ceiling, k inside 1.447 to 1.911, and the let-off term.
+  - **The methods reviewer's read of this (2026-11-27, before any pool is read): no objection;
+    weigh as written.** It re-derived the three bands, and the reader's 0.04 is at or above its
+    parts in quadrature (0.034).
+    - *The one-sided term as a halved range: accepted.* Its own check, from the reader's two
+      spacings: a depth ratio of 1.060 between the clamp end and the tip end, and under
+      projection a point imaged at 0.496 lies at 0.511, so **+0.015**. The reader's 0.025 would
+      need a ratio near 1.105, about one pixel of error on the spacings: a plausible outer
+      edge. The halved range holds the projective value near its middle; a point correction
+      would move the centre by 0.0025.
+    - *A unit whose family is not established* (the ruling's item 6, extended): it enters only
+      if the read reed's geometry is independently consistent with the 200A's reed table;
+      otherwise it is report-only. Here it is: the earlier study's clamp fit was made on the
+      200A's A1 length (rms 0.66 px), and the end reed swings at 54.5 Hz. Neither names the
+      model, so the result's record calls it **"a Wurlitzer of unestablished model whose A1
+      reed fits the 200A's table"**.
+      - The branch is not switched: family was never a condition of the branch, only a part
+        of the allowance, and switching after the read would be a choice made with the value
+        in sight. The fifth target is the sensitivity. For scale, doubling the allowance's
+        model part (0.03 to 0.06) gives k 1.396 to 1.948.
+      - Added to the report: the pool's 10th percentile of k under the primary and under the
+        fifth target, to show whether the band's lower edge binds.
+      - If the physics review re-states the model part, that is before any pool figure is
+        read, or it is a report.
+    - *One report-only check, for the physics review with the family question.* The crown's
+      read edges span 0.084 of the free length, 5.3 mm on the fitted 63.6 mm. The crown's
+      contact width along the reed was measured at 8.9 to 9.4 mm on a 200 and a 206A (the
+      model uses 9.2). So the read edges are not the crown's full contact width, or the
+      fitted length scale is off, or this is not a 200-series hammer. None of these moves the
+      centre beyond the read's half-width. It is the only evidence in the frame that bears on
+      the family, and it stands beside that caveat, not in the band.
+      - *Beside it, from the reader's own figures:* the edges read are those of the flat the
+        felt makes against the reed, and the reader gives the head's outline separately, 99 px
+        across its felt sides. At the view's 0.106 to 0.118 mm per px that is 10.5 to 11.7 mm,
+        against 10.2 to 11.6 mm read from photos for the widest 200-series felts. This is
+        this work's arithmetic on the reader's figures, put to the physics review with the
+        rest.
 
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
