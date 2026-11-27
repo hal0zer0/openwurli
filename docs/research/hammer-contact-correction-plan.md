@@ -36,7 +36,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | Item | Waits on |
 |---|---|
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
-| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. Generation 1 runs next. |
+| A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. Step 3 on the pool is next. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -2019,6 +2019,106 @@ under, with two additions, both registered here before the draw.**
   - *The validity flag at the candidate's own thickness, per grade (confirmed).* The first
     drift guard's "largest peak compression against 2.5 mm" becomes "against half the grade's
     thickness". The two felt corners are other pairs and are checked at their own thicknesses.
+
+**Stage 8's result (2026-11-26; generation 1, `local-docs/pickup-rev/stage8/g1_weigh.json`). The
+stopping rule is met on the first generation, both expectations hold, and the pool is the prior
+with its soft end trimmed. The felt is not identified by recordings or measurement in any grade.**
+- **Effective sample sizes:** 2809, 3068, 3423 and 3672 for the four rows at the -12 mm plane and
+  2804, 3064, 3418 and 3667 at the -120 mm plane, against 300. The rows pooled: 3414 and 3410.
+  No further generation runs. The two corners agree to the printed digit in everything below
+  except the worst F4 note (-3.3 and -3.5 dB).
+- *Row shares of the evidence,* strictest to loosest: 0.21, 0.23, 0.27 and 0.29. *The boundary
+  pairs:* a third each.
+- **What each term cuts on its own, under the prior** (a report and not an attribution: the cuts
+  overlap and do not add):
+
+  | Term | Pass share | Strain, 10th / 50th / 90th |
+  |---|---|---|
+  | the prior | 1 | 0.040 / 0.122 / 0.378 |
+  | the cap at the ff strike | 0.885 | 0.039 / 0.103 / 0.290 |
+  | F4 | 0.850 | 0.038 / 0.099 / 0.268 |
+  | the let-off, with the cap at v_max | 0.288 | 0.038 / 0.091 / 0.231 |
+  | the let-off and the shield, per row | 0.174 to 0.241 | 0.038 / 0.090 to 0.092 / 0.237 to 0.242 |
+  | every term, rows pooled | 0.199 | 0.038 / 0.087 / 0.222 |
+
+  - **"No term cuts the stiff end" holds by its statistic:** under every term alone the strain's
+    10th percentile is 0.038 or 0.039, within a factor of 1.5 of the prior's 0.040.
+  - The let-off is the term that cuts most, by a wide margin, and it is what moves the strike
+    exponent (below).
+- **The expectations, on the pooled rows at both corners: both hold.** The strain's 90th
+  percentile is 0.222, below the prior's 0.378; its 10th is 0.038, within a factor of 1.5 of the
+  prior's 0.040.
+- **The pool against the prior,** rows pooled, 10th / 50th / 90th percentile:
+
+  | | Pool | Prior |
+  |---|---|---|
+  | shared strain | 0.038 / 0.087 / 0.222 | 0.040 / 0.122 / 0.378 |
+  | z*, bass, mm | 0.20 / 0.47 / 1.28 | 0.21 / 0.66 / 2.08 |
+  | z*, middle, mm | 0.13 / 0.31 / 0.81 | 0.14 / 0.43 / 1.34 |
+  | z*, treble, mm | 0.09 / 0.23 / 0.57 | 0.10 / 0.31 / 0.96 |
+  | thickness, bass / middle / treble, mm (medians) | 5.47 / 3.51 / 2.51 | 5.47 / 3.52 / 2.52 |
+  | p, bass / middle / treble (medians) | 2.48 / 2.51 / 2.53 | 2.50 |
+  | hammer mass, each grade, g | 1.2 / 2.31 / 4.3 | 1.17 / 2.24 / 4.28 |
+  | felt loss, ms | 0.015 / 0.057 / 0.21 | 0.014 / 0.055 / 0.21 |
+  | strike exponent k | 1.36 / 2.00 / 2.42 | 0.25 / 1.25 / 2.25 |
+  | v_max, m/s | 3.06 / 3.85 / 4.74 | 3.06 / 3.81 / 4.74 |
+  | bass blank, thousandths of an inch | 20.5 / 22.8 / 25.3 | 20.6 / 23.0 / 25.4 |
+
+  - Only the strain and k move. The thicknesses, p, the masses, the felt loss, v_max and the
+    bass blank come back as they went in. p is not identified, as under every earlier stage.
+  - *k is pushed up by the let-off:* the bass crown has to reach the let-off gap, which a strike
+    further out along the reed does. The share striking A1 beyond 0.6 of its length is 0.54.
+- **How far the centre leans on the guessed floor (report only).** The pool's median z* per
+  grade, bass / middle / treble, mm:
+
+  | Strain's floor | Pool weight kept | Median z* |
+  |---|---|---|
+  | 0.03, as registered | 1 | 0.47 / 0.31 / 0.23 |
+  | 0.06 | 0.69 | 0.68 / 0.44 / 0.32 |
+  | 0.12 | 0.36 | 0.99 / 0.65 / 0.45 |
+
+  - Doubling the guessed floor raises every median by about 45 %; quadrupling it doubles them.
+    The centre rule's candidate leans on that guess to this degree. A floor below 0.03 cannot be
+    shown without new draws.
+  - For scale, the instrument on the branch has 2.24 / 1.44 / 0.71 mm: softer than this pool's
+    90th percentile in the bass and middle, and softer than its median at any of these floors.
+- **Contact, rows pooled.** The grades' ff contact times, in periods: bass 0.16 / 0.26 / 0.55,
+  middle 0.20 / 0.33 / 0.83, treble 0.40 / 0.94 / 1.15; C4 0.18 / 0.26 / 0.41.
+  - Share of ff strikes with more than one contact: bass 0.57, middle 0.16, treble 0.15, C4
+    0.06. The bass's share is kinematic (the methods ruling); the others are reported as a
+    labelled judgement and select nothing.
+  - The worst F4 note stands 3.3 dB under C4 at the median (12.6 at the 10th percentile; the
+    rule is 20). No strike falls off F4's tables.
+- **Report only: the inventor's contact time, per note.** The share of the pool with at least
+  three quarters of a period at the softest strike ("floor"), at most one period at ff
+  ("ceiling"), and both:
+
+  | MIDI | Soft strike, median periods | ff, median periods | Floor | Ceiling | Both |
+  |---|---|---|---|---|---|
+  | 33 (A1) | 0.31 | 0.20 | 0.07 | 1.00 | 0.07 |
+  | 45 | 0.52 | 0.27 | 0.30 | 1.00 | 0.30 |
+  | 50 | 0.72 | 0.31 | 0.47 | 1.00 | 0.47 |
+  | 53 | 0.33 | 0.19 | 0.09 | 1.00 | 0.09 |
+  | 60 (C4) | 0.55 | 0.26 | 0.34 | 1.00 | 0.34 |
+  | 65 | 0.89 | 0.30 | 0.60 | 0.99 | 0.59 |
+  | 72 | 1.09 | 0.45 | 0.83 | 0.92 | 0.75 |
+  | 77 | 1.12 | 0.51 | 0.88 | 0.92 | 0.80 |
+  | 84 | 1.44 | 0.96 | 1.00 | 0.60 | 0.60 |
+  | 90 | 1.93 | 1.06 | 1.00 | 0.40 | 0.40 |
+  | 96 (C7) | 2.66 | 1.31 | 1.00 | 0.15 | 0.15 |
+
+  - Below about MIDI 60 most of the pool's contact is shorter than the sentence's three
+    quarters even at the softest strike; at the top most of it is longer than one period even
+    at ff. Between MIDI 67 and 81 two thirds to four fifths of the pool meets both. All 29
+    notes are in the result file. It selects nothing.
+- **Read, as registered.**
+  - This is what the remaining physics leaves of the prior: a trim of the soft end of the
+    strain, and a strike further out in the bass. No figure here is evidence that the felt is
+    stiff or soft.
+  - The release record's wording, in every grade: "felt not identified by recordings or
+    measurement; posterior median under priors, the remaining terms and validity".
+  - What would identify it is unchanged and held: the drop test on the felt, the hammers'
+    effective mass, and the calipers.
 
 **A8. Step 3 on the new posterior, with two amendments to its rules (§5o).**
 1. **Rule 7, the re-check, runs every registered falsifier before any listening:** the corrected
