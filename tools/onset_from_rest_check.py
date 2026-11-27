@@ -2,6 +2,13 @@
 """Does a file of one struck note open on the strike, or was it cut into the note? (hammer-contact-correction-plan.md,
 A3 item 8: the bound on the lead from the strike to sample 0, for files that keep nothing before it.)
 
+NOT CLEARED, AND NOT USED. The methods review found that a lossy coder ahead of a threshold trim makes this check pass
+cut files (the coder's pre-echo reads as a forced stretch), and the physics review that a pass bounds the lead by the
+end of the LAST contact. The maintainer chose on 2026-11-26 to read the reference set as a report and build no onset
+check. The file is kept as the record of what was registered and why it fell short; `--read-reference` refuses to run.
+To revive it: a one-sign condition on the wrong-sign runs, coder cases in the known answers (both orders, both sample
+rates), a fresh held-out set, and the admitted instruments' last-contact end. See the plan.
+
 The physics review's discriminator: during the contact the reed is forced, not free. A free decay cut and faded in by
 any gain that is never negative keeps the running note's zero crossings, so its opening has the sign of the later free
 waveform carried back to sample 0. A start from rest does not: through the push the signs disagree.
@@ -301,9 +308,8 @@ def main():
     if a.known_answers:
         which = "held-out" if a.held_out else "calibration"
         sys.exit(0 if known_answers(os.path.abspath(a.bench), a.out, a.workers, which) else 1)
-    if not a.samples:
-        ap.error("--read-reference needs --samples")
-    read_reference(a.samples, a.out)
+    ap.error("--read-reference is withdrawn: the check was not cleared and the reference set is read as a report "
+             "(hammer-contact-correction-plan.md, A3 item 8). No reference file is read with it.")
 
 
 if __name__ == "__main__":

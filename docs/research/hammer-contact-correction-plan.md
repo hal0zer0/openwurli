@@ -35,7 +35,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 
 | Item | Waits on |
 |---|---|
-| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). A5 is built on the technician's gaps for reeds 21-64. |
+| A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -51,7 +51,9 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 2. the corrected mode-2 statistic waits for the Sensor's at-strike level; no fallback;
 3. the 2026-11-24 call that criterion 2 does not block does not cover the choice of a candidate;
 4. the mode-2 rule is a bounded exception to the September ruling on the layered set;
-5. the layered set's velocity layers are not read for decay shape.
+5. the layered set's velocity layers are not read for decay shape;
+6. the layered set is read as a report: no onset check is built, and the mode-2 rule does not
+   bind on it. What then identifies the felt is asked of the reviewers.
 
 *For the maintainer, outside this repo:* the technician asks to forward (the two bass-gap
 questions, and three light strikes of C4 in the DI recording).
@@ -318,6 +320,26 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
 5. **The layered set's velocity layers are not read for decay shape.** The maintainer's rule,
    restated: the reference recordings are guidelines, with amplifiers, drive and possibly room
    reverb in them, and physics, research, modelling and provable mathematics come first (C3).
+6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
+   anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
+   bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
+   the check out or reading the set as a report, the maintainer chose the report.
+   - **On this set the mode-2 rule binds in no grade.** A pass with no lead stands; a fail is
+     reported as "cannot fail" with its rescue lead; the coder test's limits travel with every
+     member read. The position is final for this set once its levels are unsealed.
+   - Decision 4 stands as the rule's status in principle: a one-sided bound that may bind on a
+     set whose onset is measured. The technician's direct takes, asked with silence before each
+     strike, would be such a set at the notes they cover.
+   - **What it changes.** A5 to A9 were written for a mode-2 rule that binds. With it report-only
+     everywhere, the felt rests on its priors and the other terms. The methods ruling's warning
+     applies: the ear gate must not end up choosing a physical input. Two questions follow, and
+     neither is the maintainer's:
+     - to the physics review: what physics or obtainable measurement can constrain the felt in
+       the rule's place, and what the technician should be asked for;
+     - to the methods reviewer: how the re-weighing and step 3 are registered with the rule
+       report-only, so that no listening test selects the felt.
+   - The at-strike level is still built and validated (property 8). It now serves the report
+     and any later set with a measured onset, and gates neither the re-weighing nor the port.
 
 **A note on the seal (A3).** The physics review read recording-side levels under candidate
 statistics before the sealing rule reached it. Those outputs are kept sealed and hashed outside
@@ -971,9 +993,10 @@ review).**
           such notes. The mode-2 rule is then not a hard term on this set. That is an
           acceptable outcome and is registered as one now; it is not a reason to loosen the
           check after the read.**
-      - **A position offered to the maintainer, 2026-11-26: build no onset check, and read
-        the set as a report.** Every note's lead is then unbounded, no note counts toward a
-        hard term, and the mode-2 rule is report-only on this set.
+      - **Chosen by the maintainer, 2026-11-26: build no onset check, and read the set as a
+        report.** Every note's lead is then unbounded, no note counts toward a hard term, and
+        the mode-2 rule is report-only on this set. The check registered above is not cleared
+        and is not used; its tool refuses to read the reference files.
         - *Why it is offered.* The check's recorded power already made "fewer than four
           bounded notes in a grade" the expected outcome. Its amendment (a one-sign condition,
           coder cases in both orders and at both rates, a fresh held-out set, and the admitted
@@ -982,8 +1005,8 @@ review).**
         - **The methods reviewer accepts it as a registered position** and does not require
           the amended check before the set is read. It cannot make a false fail, and it
           reports no hard pass. Whether to forgo the check is a question of effort, and what
-          then identifies the felt is a question of direction. Both are the maintainer's, and
-          neither is decided.
+          then identifies the felt is a question of direction. Both were the maintainer's.
+          The first is decided here; the second is taken up in §2.
         - **Registered now, whichever the maintainer chooses:**
           1. *The position at the unseal is final for this set.* If the check is built, it is
              registered with its known answers before the levels are unsealed. A check built
