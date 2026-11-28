@@ -36,6 +36,8 @@ For the next run (the methods rulings of 2026-11-27), all off by default:
                        much of the pool the proxy is unsure of.
   --k-range LO HI      the strike information: a proposal passes only with its k in [LO, HI]. It joins the term table.
   --no-letoff          a report-only target without the let-off term: the shield alone.
+  --no-shield          the shield term removed (the physics ruling of 2026-11-27): the let-off with the cap alone, in
+                       place of the four rows. One pool, named "no shield".
   --bootstrap          standard errors of the pooled rows' percentiles of the strain, z*, k and the contact times
                        (a weighted bootstrap, each resample the size of the effective sample).
   --compare-to OTHER   the known answer for new draws: this run's percentiles against OTHER's (a result file made
@@ -78,6 +80,7 @@ STRAIN_P10_FACTOR = 1.5
 STRAIN_FLOOR_PROBES = (0.06, 0.12)
 # The C4-swing proxy's calibration (stage 8's sample of 60 built instruments): between these stored swings the
 # engine's verdicts at C4 overlap at the -12 mm plane.
+NO_SHIELD_ROW = "no shield"   # the one pool's name once the shield term is removed
 PROXY_OVERLAP_MM = (3.32, 3.67)
 BOOTSTRAP_DRAWS = 400     # resamples for the percentiles' standard errors
 BOOTSTRAP_SEED = 0
@@ -106,6 +109,7 @@ def extras(prefix, fits, rec, f4_paths):
     n, ns = meta["n"], len(H.SPLIT_NAMES)
     f4_fn = f4_level.mask_fn(f4_level.load(*f4_paths))
     out = dict(valid=np.zeros((n, ns), bool), f4=np.zeros((n, ns), bool), letoff=np.zeros((n, ns)),
+               letoff_nocap=np.zeros((n, ns)),
                rows=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)), rows0=np.zeros((len(H.SHIELD_ROWS_MM), n, ns)),
                tc=np.full((n, ns, len(GRADES)), np.nan),
                multi=np.full((n, ns, len(GRADES)), np.nan), c4_multi=np.full((n, ns), np.nan),
@@ -119,6 +123,10 @@ def extras(prefix, fits, rec, f4_paths):
             always = np.ones(kb["n"], bool)
             out["valid"][idx, s], out["f4"][idx, s] = valid, f4
             out["letoff"][idx, s] = band_pass(always, needs, None)
+            # The same with no validity cap at v_max: what the cap removes is reported once the shield is removed.
+            nocap = {m: np.inf for m in notes}
+            out["letoff_nocap"][idx, s] = band_pass(always, np.array(
+                [shield_need(notes, kb["n"], nb, gap, nocap) for nb in LETOFF_NB for gap in LETOFF_GAP_MM]), None)
             need0 = shield_need(notes, kb["n"], 0, 0.0, caps)[None, :]   # the shield alone: no reed must reach the gap
             for r, band in enumerate(H.SHIELD_ROWS_MM):
                 out["rows"][r, idx, s] = band_pass(always, needs, band)
@@ -181,7 +189,7 @@ def boot_se_by_proposal(values, weights, rng):
     return [float(x) for x in np.array(draws).std(axis=0, ddof=1)]
 
 
-def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False, v_max_range=None):
+def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False, v_max_range=None, no_shield=False):
     """The own-weight pool of `gens` at one corner: per-row and row-pooled reports. `c4_max`: the C4-swing ceiling
     as one more term. `k_range`: the strike information. `no_letoff`: the shield alone in place of the let-off and
     the shield. `bootstrap`: standard errors of the pooled rows' main percentiles. `v_max_range`: the prior on the
@@ -210,6 +218,11 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False,
         sys.exit("the row likelihoods rebuilt here disagree with the sampler's own")
     if no_letoff:
         liks = [passes * np.concatenate([e["rows0"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))]
+    row_names = [f"{lo:g}-{hi:g} mm" for lo, hi in H.SHIELD_ROWS_MM]
+    if no_shield:   # the shield term removed: one pool, the let-off with the cap alone
+        liks, row_names = [row_lik(None)], [NO_SHIELD_ROW]
+        if not np.allclose(liks[0], passes * cat("letoff")):
+            sys.exit("the likelihood without the shield rebuilt here disagrees with the sampler's own")
     c4_swing = cat("c4_swing")
     ceiling = None if c4_max is None else (c4_swing <= c4_max).astype(float)
     if ceiling is not None:
@@ -221,10 +234,12 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False,
         ((inst["v_max"] >= v_max_range[0]) & (inst["v_max"] <= v_max_range[1])).astype(float)
     if speed is not None:
         liks = [L * speed[:, None] for L in liks]
-    named = [(f"{lo:g}-{hi:g} mm", L) for (lo, hi), L in zip(H.SHIELD_ROWS_MM, liks)]
+    named = list(zip(row_names, liks))
     named.append(("rows pooled", np.mean(liks, axis=0)))
     evidence = [float((base[:, None] * L).sum()) for L in liks]
     out = dict(n=int(len(base)), row_share=[e / sum(evidence) for e in evidence], rows={})
+    if no_shield:
+        out["row_names"] = row_names
     if speed is not None:   # the cut prior's own percentiles of v_max on these draws, for the pin's label
         out["v_max_cut_prior"] = wq(inst["v_max"], base * speed)
         out["v_max_cut_keeps"] = wshare(speed, base)
@@ -243,6 +258,8 @@ def weigh(gens, ex, c4_max=None, bootstrap=False, k_range=None, no_letoff=False,
     if speed is not None:
         terms.append((f"the fastest-key speed, v_max in {v_max_range[0]:g} to {v_max_range[1]:g} m/s",
                       np.repeat(speed[:, None], ns, axis=1)))
+    if no_shield:   # what the validity cap at v_max removes, now that nothing else bounds the bass from above
+        terms.append(("the let-off, without the cap at v_max", cat("letoff_nocap")))
     if no_letoff:
         terms.append(("the shield alone, rows pooled (the let-off off)",
                       np.mean([np.concatenate([e["rows0"][r] for e in ex]) for r in range(len(H.SHIELD_ROWS_MM))], axis=0)))
@@ -332,8 +349,8 @@ def t(v, f=".2f"):
 
 def show(title, res, prior):
     print(f"\n{title}: {res['n']} proposals")
-    print("  row shares of the evidence: " + ", ".join(f"{lo:g}-{hi:g} mm {s:.2f}"
-                                                        for (lo, hi), s in zip(H.SHIELD_ROWS_MM, res["row_share"])))
+    names = res.get("row_names", [f"{lo:g}-{hi:g} mm" for lo, hi in H.SHIELD_ROWS_MM])
+    print("  row shares of the evidence: " + ", ".join(f"{n} {s:.2f}" for n, s in zip(names, res["row_share"])))
     print("  what each term cuts on its own (pass share under the prior; the shared strain's p10/50/90 under it). "
           "A report, not an attribution: the cuts overlap and do not add.")
     for name, d in res["terms"].items():
@@ -402,6 +419,8 @@ def main():
     ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM")
     ap.add_argument("--k-range", nargs=2, type=float, default=None, metavar=("LO", "HI"))
     ap.add_argument("--no-letoff", action="store_true")
+    ap.add_argument("--no-shield", action="store_true",
+                    help="the shield term removed: the let-off with the cap alone, in place of the four rows")
     ap.add_argument("--v-max-range", nargs=2, type=float, default=None, metavar=("LO", "HI"),
                     help="the prior on the fastest-key speed cut to LO..HI m/s (an exact re-weighting)")
     ap.add_argument("--bootstrap", action="store_true")
@@ -418,7 +437,7 @@ def main():
             sys.exit("generations of one stage only")
         lay = gens[0]["lay"]
         res = weigh(gens, [extras(p, fits, rec, [top, top0, c4]) for p in a.prefixes], a.c4_swing_max,
-                    a.bootstrap or bool(a.compare_to), a.k_range, a.no_letoff, a.v_max_range)
+                    a.bootstrap or bool(a.compare_to), a.k_range, a.no_letoff, a.v_max_range, a.no_shield)
         if a.known_answer:
             want = json.load(open(a.known_answer))["result"][f"{name} | {KNOWN_WEIGHING}"]["pool"]["rows"]["rows pooled"]
             got = res["rows"]["rows pooled"]
@@ -445,14 +464,17 @@ def main():
     met = min(stop) >= H.ESS_TARGET
     print(f"\nstopping rule (ESS >= {H.ESS_TARGET} for every row at every corner): smallest row ESS {min(stop):.0f} -> "
           f"{'MET' if met else 'not met'}")
-    json.dump(dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
-                   c4_swing_max=a.c4_swing_max, k_range=a.k_range, no_letoff=a.no_letoff, v_max_range=a.v_max_range,
-                   prior=prior_quantiles(lay), result=result), open(a.out, "w"), indent=1)
+    doc = dict(prefixes=a.prefixes, corners=[c[0] for c in a.corner], stopping_rule_met=bool(met),
+               c4_swing_max=a.c4_swing_max, k_range=a.k_range, no_letoff=a.no_letoff, v_max_range=a.v_max_range,
+               prior=prior_quantiles(lay), result=result)
+    if a.no_shield:   # written only when set, so a weighing with the term stays byte for byte what it was
+        doc["no_shield"] = True
+    json.dump(doc, open(a.out, "w"), indent=1)
     print(f"wrote {a.out}")
     if a.compare_to:
         other = json.load(open(a.compare_to))
-        if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff")), other.get("v_max_range")) != \
-                (a.c4_swing_max, a.k_range, a.no_letoff, a.v_max_range):
+        if (other.get("c4_swing_max"), other.get("k_range"), bool(other.get("no_letoff")), other.get("v_max_range"),
+                bool(other.get("no_shield"))) != (a.c4_swing_max, a.k_range, a.no_letoff, a.v_max_range, a.no_shield):
             sys.exit(f"{a.compare_to} was weighed under another target")
         for corner in other["result"]:   # an older file holds the contact times' pairwise errors under the new name
             if "contact_T1_pairwise" not in other["result"][corner]["rows"]["rows pooled"].get("se", {}):

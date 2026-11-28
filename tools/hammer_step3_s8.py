@@ -58,6 +58,18 @@ from hammer_contact_score3c import (DPEAK_MAX_FRACTION, F4_NOTES, LETOFF_GAP_MM,
 
 GRADES = S3.GRADES
 EDGE_MM = H.SHIELD_ROWS_MM[0][0]      # the strictest shield edge: a voicing valid at every admitted clearance
+NO_SHIELD = False                     # --no-shield: the shield term removed (the physics ruling of 2026-11-27)
+
+
+def inside_edge(tip_mm):
+    """A tip against the shield edge of the build; with the shield term removed, any finite tip passes (a need that is
+    not finite still fails: no voicing met the cap and the reach)."""
+    return np.isfinite(tip_mm) if NO_SHIELD else tip_mm <= EDGE_MM
+
+
+def report_edge():
+    """The edge a report names: None once the shield term is removed."""
+    return None if NO_SHIELD else EDGE_MM
 # The prior's range of one grade's effective strain, z* over thickness: the shared strain's range widened by the
 # material factor each way (the methods ruling's support check for the re-solved z*).
 EFFECTIVE_STRAIN = (H.S8_STRAIN[0] / H.S8_MATERIAL, H.S8_STRAIN[1] * H.S8_MATERIAL)
@@ -181,7 +193,7 @@ def load_pool(prefixes, cals, survey, tabs_list):
     where each pair's run is. Proposals are indexed along the generations in the order given."""
     refs = [load_refs(c, survey) for c in cals]
     skip = tuple(SCORED)
-    L, L0, pins, base, xs, c4, where, lay, offset = [], [], [], [], [], [], {}, None, 0
+    L, L0, Ls, pins, base, xs, c4, where, lay, offset = [], [], [], [], [], [], [], {}, None, 0
     ns = len(H.SPLIT_NAMES)
     for prefix in prefixes:
         meta = json.load(open(f"{prefix}.meta.json"))
@@ -192,6 +204,7 @@ def load_pool(prefixes, cals, survey, tabs_list):
         Lg, pg = np.zeros((len(cals), n, ns)), np.full((n, ns, len(PIN_NAMES)), np.nan)
         c4g = np.full((n, ns), np.nan)
         L0g = np.zeros((len(cals), n, ns))
+        Lsg = np.zeros((len(cals), n, ns))   # the shield term removed: the let-off with the cap alone
         for ci, idx in enumerate(np.array_split(np.arange(n), meta["chunks"])):
             for s, sp in enumerate(H.SPLIT_NAMES):
                 path = f"{prefix}_c{ci}_{sp}.json"
@@ -207,19 +220,20 @@ def load_pool(prefixes, cals, survey, tabs_list):
                     need0 = shield_need(sc_notes, kb["n"], 0, 0.0, caps)[None, :]
                     Lg[c, idx, s] = np.mean([band_pass(ok, needs, band) for band in H.SHIELD_ROWS_MM], axis=0)
                     L0g[c, idx, s] = np.mean([band_pass(ok, need0, band) for band in H.SHIELD_ROWS_MM], axis=0)
+                    Lsg[c, idx, s] = band_pass(ok, needs, None)
                 c4g[idx, s] = notes[f4_level.C4_MIDI]["swing_mm"]
                 lvl = S3.level_margin(notes, tabs_list)
                 for j, i in enumerate(idx):
                     pg[i, s] = pinned(notes, j, inst["tau_d"][i], caps_of(inst["h_mm"][i], notes), f4_pin=float(lvl[j]))
                     where[(offset + int(i), s)] = (path, j)
                 print(f"  pool: {os.path.basename(path)} read", flush=True)
-        L.append(Lg), pins.append(pg), xs.append(x), c4.append(c4g), L0.append(L0g)
+        L.append(Lg), pins.append(pg), xs.append(x), c4.append(c4g), L0.append(L0g), Ls.append(Lsg)
         base.append(-lay.log_vol - log_q)   # on one common scale: no per-generation shift
         offset += n
     log_base = np.concatenate(base)
     return dict(lay=lay, x=np.vstack(xs), L=np.concatenate(L, axis=1), pins=np.concatenate(pins), where=where,
                 base=np.exp(log_base - log_base.max()), refs=refs, tabs=tabs_list, c4_swing=np.concatenate(c4),
-                L_no_letoff=np.concatenate(L0, axis=1))
+                L_no_letoff=np.concatenate(L0, axis=1), L_no_shield=np.concatenate(Ls, axis=1))
 
 
 def cached_pool(a, tabs_list):
@@ -234,14 +248,17 @@ def cached_pool(a, tabs_list):
         if "c4_swing" not in z.files or "L_no_letoff" not in z.files:
             sys.exit(f"{a.pool_cache} predates the next run's terms; remove it and it is made again")
         meta = json.load(open(f"{a.prefixes[0]}.meta.json"))
-        return dict(lay=H.layout_of(meta), x=z["x"], L=z["L"], pins=z["pins"], where=where, base=z["base"],
-                    refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list, c4_swing=z["c4_swing"],
-                    L_no_letoff=z["L_no_letoff"])
+        out = dict(lay=H.layout_of(meta), x=z["x"], L=z["L"], pins=z["pins"], where=where, base=z["base"],
+                   refs=[load_refs(c[0], a.survey) for c in a.corner], tabs=tabs_list, c4_swing=z["c4_swing"],
+                   L_no_letoff=z["L_no_letoff"])
+        if "L_no_shield" in z.files:   # a cache made before the shield's removal serves every run that keeps the term
+            out["L_no_shield"] = z["L_no_shield"]
+        return out
     pool = load_pool(a.prefixes, [c[0] for c in a.corner], a.survey, tabs_list)
     if a.pool_cache:
         keys = sorted(pool["where"])
         np.savez(a.pool_cache, key=key, x=pool["x"], L=pool["L"], pins=pool["pins"], base=pool["base"],
-                 c4_swing=pool["c4_swing"], L_no_letoff=pool["L_no_letoff"],
+                 c4_swing=pool["c4_swing"], L_no_letoff=pool["L_no_letoff"], L_no_shield=pool["L_no_shield"],
                  where_i=[k[0] for k in keys], where_s=[k[1] for k in keys],
                  where_path=[pool["where"][k][0] for k in keys], where_j=[pool["where"][k][1] for k in keys])
     return pool
@@ -408,7 +425,7 @@ def build(pool, i, s, p_med, measured):
             offs = np.asarray(VOICED_OFFSETS_MM)
             rv = S3.strike(rd, np.full(len(offs), args[0]), args[1], args[2], inst["v_max"],
                            S3.place(rd, inst["k"], offs), inst["tau_d"])
-            ok = (rv["d_peak_mm"] <= cap) & (rv["tip_mm"][:, 0] <= EDGE_MM)
+            ok = (rv["d_peak_mm"] <= cap) & inside_edge(rv["tip_mm"][:, 0])
             if midi - (MIDI_LOWEST - 1) <= PRIMARY[0] and not NO_LETOFF:
                 ok &= rv["crown_end_swing_mm"] >= PRIMARY[1]
             if not ok.any():
@@ -471,12 +488,13 @@ def recheck(cand, pool):
         notes, inst, _, _, _, f4, valid = score(kb, fits, rec, f4_level.mask_fn(tabs), tuple(SCORED))
         caps = dpeak_caps(notes, inst)
         s_prim = float(shield_need(notes, 1, *((0, 0.0) if NO_LETOFF else PRIMARY), caps)[0])
-        grid = np.mean([shield_need(notes, 1, nb, gap, caps)[0] <= EDGE_MM for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
+        grid = np.mean([inside_edge(shield_need(notes, 1, nb, gap, caps)[0])
+                        for nb in LETOFF_NB for gap in LETOFF_GAP_MM])
         out.append(dict(f4=bool(f4[0]), valid=bool(valid[0]), s_star_primary_mm=s_prim,
-                        f2f3_primary=bool(s_prim <= EDGE_MM), letoff_grid_share=float(grid),
+                        f2f3_primary=bool(inside_edge(s_prim)), letoff_grid_share=float(grid),
                         margins=margins(notes, 0, {m: float(np.ravel(v)[0]) for m, v in caps.items()}, tabs),
                         f4_level_delta_db=float(f4_level.deltas(notes, tabs)["delta"][0]),
-                        passes=bool(f4[0] and valid[0] and s_prim <= EDGE_MM)))
+                        passes=bool(f4[0] and valid[0] and inside_edge(s_prim))))
     return out, notes
 
 
@@ -542,6 +560,9 @@ def main():
     ap.add_argument("--no-letoff", action="store_true",
                     help="a report-only target without the let-off term (the shield alone), at the pool, the build "
                          "and the re-check")
+    ap.add_argument("--no-shield", action="store_true",
+                    help="the shield term removed (the physics ruling of 2026-11-27): the pool takes the let-off "
+                         "with the cap alone, and the build's voicing and re-check have no edge")
     ap.add_argument("--c4-swing-max", type=float, default=None, metavar="MM",
                     help="the target's proxy for criterion 2 at C4: keep only the pairs whose C4 ff swing, as drawn, "
                          "is at or under this")
@@ -558,8 +579,10 @@ def main():
                     help="known answer: at each pair's OWN p the re-solve returns its own z* (the pairs nearest the "
                          "candidate target), and stop")
     a = ap.parse_args()
-    global EXTRA_PINS, PIN_GUARD, NO_LETOFF, CENTRAL_PINS, EDGE_MM
-    PIN_GUARD, NO_LETOFF = a.pin_guard, a.no_letoff
+    global EXTRA_PINS, PIN_GUARD, NO_LETOFF, CENTRAL_PINS, EDGE_MM, NO_SHIELD
+    PIN_GUARD, NO_LETOFF, NO_SHIELD = a.pin_guard, a.no_letoff, a.no_shield
+    if a.no_shield and (a.no_letoff or a.edge_row):
+        sys.exit("--no-shield removes the shield term: it goes with neither --no-letoff nor --edge-row")
     EDGE_MM = H.SHIELD_ROWS_MM[a.edge_row][0]
     if a.edge_row:
         print(f"REPORT ONLY: voiced and re-checked at the {EDGE_MM:g} mm edge, not valid at "
@@ -578,6 +601,12 @@ def main():
     if a.no_letoff:
         pool["L"] = pool["L_no_letoff"].copy()
         print("the let-off term is OFF: the shield alone (a report-only target)", flush=True)
+    if a.no_shield:
+        if "L_no_shield" not in pool:
+            sys.exit(f"{a.pool_cache} predates the shield's removal; remove it and it is made again")
+        pool["L"] = pool["L_no_shield"].copy()
+        print("the shield term is REMOVED: the let-off with the cap alone at the pool, and no edge in the build",
+              flush=True)
     if a.k_range:
         k = pool["lay"].to_inst(pool["x"])["k"]
         keep_k = (k >= a.k_range[0]) & (k <= a.k_range[1])
@@ -729,13 +758,13 @@ def main():
             if ok:
                 entry["candidate"] = {k: (np.asarray(v).tolist() if k != "notes" else v) for k, v in cand.items()}
                 report[name] = dict(entry, target=dict(zip(pin_names(), target.tolist())), tried=tried, pool_pairs=n_pool,
-                                    outside_central=outside, rank_depth=depth, edge_mm=EDGE_MM)
+                                    outside_central=outside, rank_depth=depth, edge_mm=report_edge())
                 slug = name.replace(" ", "_")
                 json.dump({slug: dict(candidate=entry["candidate"])},
                           open(os.path.join(a.out_dir, f"{slug}.cand.json"), "w"), indent=1, default=float)
                 break
         if name not in report:
-            report[name] = dict(failed=True, tried=tried, outside_central=outside, rank_depth=depth, edge_mm=EDGE_MM,
+            report[name] = dict(failed=True, tried=tried, outside_central=outside, rank_depth=depth, edge_mm=report_edge(),
                                 pool_pairs=n_pool)
         if CENTRAL_PINS:
             print(f"  passed over before building, outside the centre in {list(CENTRAL_PINS)}: {len(outside)} nearer pairs; "

@@ -21,8 +21,11 @@ of the shield's edge at each bound of the registered rows (the physics ruling un
 cell, and no cell is picked). A cell is "shut" when no speed on the grid meets both terms, and "covers the prior" when
 its window holds the whole of PRIOR_V_MS.
 
+With --no-edge (the shield term removed, 2026-11-27) the grid has no shield edge: a window's upper end is the
+compression cap's alone, and is None where the cap never binds on the grid.
+
 Usage, from the repository root:
-    python3 -I tools/speed_window.py [--grid] OUT.json NAME=CAND.json [NAME=CAND.json ...]
+    python3 -I tools/speed_window.py [--grid [--no-edge]] OUT.json NAME=CAND.json [NAME=CAND.json ...]
 """
 import json
 import os
@@ -130,28 +133,33 @@ def check(cand):
     return worst
 
 
-def grid(cand):
+def grid(cand, edges=GRID_EDGES_MM):
     """The window at every cell of the let-off's grid and the shield rows' bounds, from one sweep. A window's lower end
-    at the grid's first speed means "at or under it", and an upper end of None "past the grid's last speed"."""
+    at the grid's first speed means "at or under it", and an upper end of None "past the grid's last speed". `edges`
+    of (None,) is no shield edge at all."""
     notes = sweep(cand, V_GRID_MS)
     cells = []
     for n_b in LETOFF_NB:
         for gap in LETOFF_GAP_MM:
-            for edge_mm in GRID_EDGES_MM:
-                w = window_at(cand, notes, n_b, gap, edge_mm)
+            for edge_mm in edges:
+                w = window_at(cand, notes, n_b, gap, np.inf if edge_mm is None else edge_mm)
                 lo, hi = w["window_ms"]
                 top = float(V_GRID_MS[-1]) if hi is None else hi
                 shut = lo is None or lo > top
                 covers = (not shut) and lo <= PRIOR_V_MS[0] and top >= PRIOR_V_MS[1] and w["letoff_holds_through_window"]
                 cells.append(dict(n_b=n_b, gap_mm=gap, edge_mm=edge_mm, window_ms=[lo, hi], shut=bool(shut),
                                   covers_prior=bool(covers), letoff_binding_midi=w["letoff_binding_midi"],
-                                  edge_binding_midi=w["edge_binding_midi"]))
+                                  edge_binding_midi=w["edge_binding_midi"], v_cap_ms=w["v_cap_ms"],
+                                  cap_binding_midi=w["cap_binding_midi"]))
     return cells
 
 
 def main():
-    argv = [a for a in sys.argv[1:] if a != "--grid"]
-    as_grid = len(argv) != len(sys.argv) - 1
+    flags = {"--grid", "--no-edge"}
+    argv = [a for a in sys.argv[1:] if a not in flags]
+    as_grid, no_edge = "--grid" in sys.argv[1:], "--no-edge" in sys.argv[1:]
+    if no_edge and not as_grid:
+        sys.exit("--no-edge goes with --grid")
     if len(argv) < 2:
         sys.exit(__doc__)
     out_path, items = argv[0], [a.split("=", 1) for a in argv[1:]]
@@ -163,7 +171,7 @@ def main():
             sys.exit(f"{name}: known answer FAILS: at its own v_max the tool is {worst:.2%} from the build's stored "
                      f"values (allowed {CHECK_TOL:.0%})")
         if as_grid:
-            cells = grid(cand)
+            cells = grid(cand, (None,) if no_edge else GRID_EDGES_MM)
             out[name] = dict(cells=cells, v_max_ms=float(np.ravel(cand["v_max"])[0]), known_answer_worst=worst,
                              grid_ms=[float(V_GRID_MS[0]), float(V_GRID_MS[-1])], prior_ms=list(PRIOR_V_MS))
             print(f"{name}: {len(cells)} cells; {sum(c['covers_prior'] for c in cells)} cover {PRIOR_V_MS[0]} to "

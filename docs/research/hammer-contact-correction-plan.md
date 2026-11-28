@@ -39,6 +39,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. **Step 3 run the same night:** a candidate and two corners stand and pass criterion 2 at both planes; the corners differ in hammer mass and hardly in felt, and criterion 2 cuts the pool's long-contact end. Both are put to the reviewers. |
 | A8, stage 9 (the bass strike point brought in) | Registered and run 2026-11-27 on the maintainer's go: 12,000 new draws, the known answer against stage 8 passed, no top-up. A frame of video measures A1's strike at 0.50 of its length on one Wurlitzer of unestablished model, and the primary pool strikes A1 at 0.44 to 0.56. **Step 3 the same day:** a candidate (pool pair 110) and five of the six corners stand; the lower k corner cannot be built. The technician's "about halfway" gives the same pair. Its bass is the branch's again and criterion 2 at C2 binds; the soft-treble collapse is largely gone and follows the felt, which is still not identified. The methods reviewer ruled that the candidate stands, labelled as the pool's centre before criterion 2 at C2. A listening set is rendered and unheard. Nothing is ported. |
 | A8, stage 10 (the fastest-key speed pinned) | Registered and run 2026-11-27 on the maintainer's go (decision 10), under the physics review's prior on v_max of 3.3 to 3.8 m/s. Its known answer failed as coded; the cause was the comparison statistic, which is corrected, and a blind test on the top-up block passed. Two blocks pooled. **Step 3 the same day:** a candidate (pool pair 9917) and five of the six corners stand at a central speed; the lower k corner cannot be built. The candidate passes criterion 2 at C2 by 0.07 dB, less than stage 9's; both expectations of a larger margin failed. Each instrument is consistent at the 11 mm edge only in a band of 1 to 16 % of hammer speed about its own. The bass fold is the branch's for the third stage running, and the felt is still not identified. The methods reviewer ruled on the candidate's label (the two bass terms bind at once; nothing measured chooses it over stage 9's candidate) and found no methods reason against pausing: **no further stage under the same terms** until a hammer speed, the shield's clearance or a physics ruling on the two bass terms arrives. The physics review ruled that the narrow bands are a ratio of the two terms' assumed points (a 3.2 mm gap and the 11 mm floor of an unsourced clearance) and not a finding about a 200A, that the shield's clearance decides between the cells while a hammer speed decides between the candidates, and that it agrees with the pause. The candidate's label is stated per cell, in the methods reviewer's wording. A listening set is rendered and unheard. Nothing is ported. |
+| A8, stage 11 (the shield term removed) | The plan-view read the maintainer allowed (2026-11-27) found open notches over the tips of the two lowest reeds on the technician's 200A; the methods reviewer admitted the unit, and the physics review ruled that the shield term does not apply to a lined-up reed and that nothing replaces it. The methods reviewer signed off the removal. **Registered 2026-11-27 on the maintainer's go (decision 11):** an exact re-weighting of stage 10's draws with the term removed and everything else frozen but the proxy's bar, calibrated again on 64 builds. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -67,6 +68,9 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 10. (2026-11-27) the next stage runs, once it is ready: the fastest-key speed pinned in the
     centre rule, under the physics review's prior for it, registered and reviewed before any
     draw.
+11. (2026-11-27) the plan-view read of the bass end is allowed, and then the stage with the
+    shield term removed runs: an exact re-weighting of stage 10's draws, with everything else
+    frozen.
 
 *Held:* every ask of the technician, new and pending, until he has answered the request already
 with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
@@ -452,6 +456,8 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        named.** Where A6 leaves a grade near its prior, that grade's felt is not identified by
        anything held, and the record says so. Measurement 1 is what would identify it.
    - **The methods reviewer's second ruling (2026-11-26), on the shield row and on the prior.**
+     - *(Superseded 2026-11-27 as to the shield row: the shield term is removed; see "Stage 11:
+       registered", A8.)*
      - **The row is marginalised, not picked.** The plan's §5o builds one candidate per shield
        row by a registered centre rule, and the ear then chose among the rows' candidates. A
        row's choice moves the felt (2026-11-02: a bass z* of 1.63 mm in one row's candidate
@@ -906,6 +912,21 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
       work recommended against porting stage 9's candidate yet.
     - *It was not ready when he said so.* The prior on v_max is asked of the physics review
       and the registration goes to the methods reviewer; nothing is drawn before both.
+    - Nothing in this decision ports or ships anything.
+11. **The plan-view read, and the stage with the shield term removed (2026-11-27, evening).**
+    Three sayings of the maintainer's, in order.
+    - After stage 10's result and the physics ruling on the two bass terms: "I was worried some
+      of our limits might be slightly too tight, in the sense that if we hit a wall we might
+      want to consider analog manufacturing's inherent imperfections", and then "continue as
+      you se fit". A steer and a free hand, not a decision on any limit; the centre per shield
+      row was run under it.
+    - On the observational read of what lies over the bass reeds' tips: "yes do the read".
+    - On the stage with the shield term removed, after both reviewers' rulings: "go ahead".
+      What he had been told it is: a re-weighting of the 24,000 stored draws with the shield
+      limit taken out, then the same builds and bass checks as stage 10, with everything else
+      frozen but the proxy's calibration; that this work and the physics review both expect
+      no improvement in the bass; and that the instrument on the branch carries no voicing
+      from the shield term.
     - Nothing in this decision ports or ships anything.
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
@@ -3861,6 +3882,7 @@ maintainer's.**
   - The edge is a consistency requirement on the explanation: this felt, hammer and voicing
     would not hit an 11 mm shield at the hardest playing. It holds only at the instrument's
     own v_max.
+  - *(Superseded 2026-11-27: the shield term is removed; see "Stage 11: registered".)*
   - The distinction from criterion 2 survives in that form. The edge is a robustness
     requirement, so the nearest qualifying pair is the right pick; criterion 2 is a
     plausibility check, so its blocked weight comes out of the pool. But the physics review
@@ -5660,6 +5682,108 @@ blocked by criterion 2 at C2 by 0.014 dB at one plane.**
     range's end (the bound's doing) or flip between two neighbouring offsets (the grid's
     doing). Only the second kind could be admitted by a finer grid. Optional, and not under
     the pause.
+
+**Stage 11: registered 2026-11-27 on the maintainer's go (decision 11), before any weighing. The
+shield term is removed; everything else is stage 10's. No draw is made: it is an exact
+re-weighting of stage 10's 24,000 stored draws.**
+- **Its ground** is the four blocks above: the plan-view read, the methods reviewer's admission
+  of the unit, the physics review's ruling on the term's content, and the methods reviewer's
+  sign-off of the removal. The term's base is labelled as ruled: "one 200A, on the
+  technician's word, mid-repair; the two lowest reeds sure".
+- **Seen before this registration.**
+  - All of stage 10, with its windows per cell and the centre per shield row (pair 9917 at
+    every edge; pair 19652 building from 12 mm up and blocked by criterion 2 at C2 by
+    0.014 dB at one plane).
+  - The early stage weighed without the shield, long before this prior (A1 struck at 0.46 to
+    0.48 of its length, bass hammers of 3.2 to 3.7 g).
+  - The pass share of the let-off with the cap alone under the prior, 0.281, against 0.183
+    to 0.243 for the four rows, which every weighing since stage 8 has printed.
+  - Stage 9's report-only centres without the let-off term.
+  - Not seen: any weighing or build of stage 10's draws without the shield term. The new
+    options were exercised on throwaway draws alone, and those numbers are not used.
+- **Frozen, as the methods reviewer requires:** the draws; every prior, with the cut on v_max
+  to 3.3 to 3.8 m/s; the primary target's other terms (the ceiling on C4's ff swing, k inside
+  1.372 to 1.897, the let-off with the cap at v_max, the level-based F4, validity); the fifth
+  target's bound on k; the centre rule's pins and their guards, with the guard on v_max on
+  every instrument; rule 4; the limit of 25 pairs; the drift limits; criterion 2 in the engine
+  at both planes on everything built; the numerical band.
+  - *The one other change: the proxy's bar,* calibrated again on the 64 builds by its rule as
+    first registered, which is: one bar for both corners; a build is wrong when the proxy
+    passes it and the engine fails criterion 2 at C4 at either plane, or the proxy blocks it
+    and the engine passes it at both; the bar is the midpoint of the gap between two
+    neighbouring stored swings where the fewest builds are wrong, and of several such gaps
+    the highest (`local-docs/pickup-rev/stage11/proxy_recal.py`).
+    - *Disclosed:* its outcome can be foreseen from the record. The largest stored swing
+      that passes at both planes is 3.669 mm and the 64th build fails at 3.671 mm, so the
+      rule is expected to give 3.670 mm. It is run, and its result recorded, before the
+      weighing is read.
+- **What changes in the tools** (`tools/stage8_weigh.py`, `tools/hammer_step3_s8.py`,
+  `tools/speed_window.py`; one option each, with the term's own path kept behind it).
+  - The pool takes each pair's pass with the let-off's grid marginalised and no shield, in
+    place of the four rows. It is one pool, named "no shield".
+  - The build's voicing and re-check have no edge: a note is voiced against the validity cap
+    and, on the reach reeds, the reach. A pair with no voicing that meets those still fails.
+  - The windows are computed per let-off cell with no edge.
+  - **Known answers, run before this registration: with the option off, each tool returns
+    its stored output exactly.** The weigh tool reproduces stage 10's two stored weighings
+    byte for byte; the build tool the candidate's stored report; the window tool the stored
+    windows, plain and per cell. The weigh tool also checks, on every run, that the
+    likelihood without the shield rebuilt from its own pass over the runs equals the
+    sampler's.
+- **The stopping rule,** restated for one pool: an effective sample size of 300 at both
+  corners, for the primary target and for the fifth. No top-up is expected; if one were
+  needed it would be drawn from the cut prior by the registered seeds.
+- **The read.** Stage 10's, for each target, beside stage 10's own weighing. And, as the
+  methods reviewer requires, what now bounds the bass from above:
+  - *The validity cap at v_max:* the share of the prior's weight that the let-off passes
+    without the cap and with it. Where a window's upper end is the cap, the label is
+    "bounded by the model's validity, not by the instrument".
+  - *The prior's edges, by a rule registered now:* a coordinate whose pool 90th percentile
+    exceeds the prior's 95th, or whose 10th falls under the prior's 5th, is labelled "at the
+    prior's edge" (`local-docs/pickup-rev/stage11/s11_edges.py`; the prior's percentiles
+    are read off the block drawn from the cut prior). The hammer's mass and v_max are
+    watched in particular; the test for "set by the prior" on v_max stays beside it.
+  - *Criterion 2 in the build:* how many pairs it blocks, each with its margins and its
+    label under the drag band, and whether the instrument that stands is selected by a
+    sourced limit.
+- **Step 3:** the same seven instruments and the fifth target's centre, by the same rule. The
+  two known answers come before any build (the tool on the pool's five nearest pairs; the
+  engine pipeline on the branch's instrument). Each instrument's report carries the shield as
+  a line and not a check: its bass tips' swing at v_max, beside the plate spacing read by
+  eye. The difference table follows, as in stages 9 and 10.
+- **No pick.** The new centre is reported beside stage 10's candidate and pair 19652, with no
+  preference. Stage 10's candidate is from here "the candidate under the shield term, since
+  removed". What ships stays the maintainer's.
+- **No listening set is rendered for this stage** unless the maintainer asks for one: three
+  are unheard.
+- **Expectations, registered as guesses.**
+  - *The physics review's:* the bass fold does not improve. A1's fundamental at velocity 127
+    stays at least 14 dB under its own peak at the -12 mm plane.
+  - *This work's:*
+    1. the pool strikes the bass nearer the clamp: its median k is under stage 10's 1.69 and
+       at or over 1.55;
+    2. its bass hammers are heavier: the median bass hammer mass is over stage 10's 2.08 g;
+    3. no coordinate is at the prior's edge by the rule above;
+    4. the lower k corner, which the edge stopped in stages 9 and 10, now stands;
+    5. the candidate's A1 tip swings more than 11 mm at its v_max;
+    6. the candidate's margin on criterion 2 at C2 at the -12 mm plane is under +0.3 dB, or
+       criterion 2 blocks the nearest pair;
+    7. the bass fold does not improve, as the physics review guesses.
+- **Superseded by the removal, with pointers** (the methods reviewer's condition; nothing is
+  deleted).
+  - *The ruling that pooled the shield rows* (§2, under the guard on choices by ear: "The row
+    is marginalised, not picked", with "What ships is voiced at the strictest edge, 11 mm").
+    The rows no longer enter the pool, and nothing is voiced against an edge.
+  - *The ruling that the edge is a robustness requirement* (under "The methods reviewer on
+    the physics review's finding", stage 9). The edge is no longer a requirement of any
+    kind.
+  - *The edge's part of the labels per cell* (stage 10's label and its windows). The let-off's
+    part stands: a window's lower end per cell of the count and the gap.
+  - *The voicing offsets of every instrument built in stages 8 to 10,* which were made
+    against the 11 mm edge (or, for the centres per row, the 12 to 14 mm edges). Those
+    instruments stand as built and labelled; none of them is this stage's.
+  - The earlier text is left as written. A reader who meets the shield term anywhere above
+    reads it as since removed, by this block.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
