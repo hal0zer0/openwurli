@@ -4753,6 +4753,11 @@ is picked by ear.
   corner of this set has fourteen middle reeds, F3 to F#4, past the solved pickup law at ff
   (up to 3.72 mm against 2.915 mm).** At the hardest strikes its middle register is heard
   through a held law. The other six instruments are inside on every note.
+- **Label added 2026-11-28 (the engine's range check, recorded under stage 11): the same
+  corner has thirteen bass reeds, A1 to B2, past ±12 mm while the hammer is on the reed
+  (up to 15.6 mm), at ff.** That is the onset of its hardest bass strikes. Its C4 reading
+  passes through the wider middle law. The other six instruments are inside on every note by
+  the engine's own computation.
 
 **Stage 9's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage9/listen/`). Listening is optional,
@@ -6905,6 +6910,245 @@ bound had hidden.
     made for free reaches of 12.3 and 12.7 mm.
 - **Guesses.** Every stage's long-contact corner shows it. No stage's candidate does. Stage
   10's listening set stays clear.
+
+**The wider middle pickup law: result (2026-11-28; `local-docs/pickup-rev/widemid/`). No
+verdict at the -12 mm plane changes, the proxy's bar does not move, and stage 11 is not
+reopened. The hold's bias has the direction the physics review gave and, near the bar, a
+fourteenth to a fortieth of the size.**
+- **The run.** 180 flank knots took 62 minutes at the -12 mm plane and 75 at the -120 mm
+  plane, and their 0.005 mm companion 10, at two solves at a time. The 58 builds took about
+  22 seconds each at each plane.
+  - *Two slips in this work's scripts, both caught before any reading.* The range report's
+    first line was lost behind the test runner's own output, and the first build stopped on
+    the missing line. The table assembly merged the flank's chunks in an order the merge tool
+    refuses, and stopped before any table was written. Both were fixed and the stream run
+    again.
+- **The known answers: all six hold.**
+  1. *The knot step:* recorded above.
+  2. *The chain:* exact at both planes.
+  3. *The law inside ±3 mm.* The solved values there are the stored ones exactly. The
+     smoothed law differs from the stored one by 1.5e-8 and 1.7e-8 of range (the -12 and
+     -120 mm planes) within 2.5 mm of the slot, and by 7.0e-5 and 7.7e-5 from 2.5 to 3 mm,
+     where the stored spline ends.
+     - The unit grows by 1.230 and 1.232, so a level reads 1.80 and 1.81 dB lower until the
+       anchor is re-held.
+     - *What the old edge cut off.* At -3 mm the law still stands 0.19 of its full swing
+       above its value at -12 mm. At +3 mm it stands 0.28 above at the -12 mm plane and 0.21
+       at the -120 mm plane. At +12 mm it is 0.02 above at the -12 mm plane and 0.11 below
+       at the -120 mm plane.
+  4. *The pipeline:* exact at both planes.
+  5. *Builds that never leave ±3 mm:* the three builds' C4 margins move by +0.0010 to
+     +0.0012 dB and their C2 margins by +0.0002 to +0.0006 dB, at both planes.
+  6. *The grid in the flank.* The build nearest the bar at the -12 mm plane is pair
+     9587/code, at +0.0028 dB. On the table whose middle section is on the 0.005 mm grid it
+     reads the same to 0.00002 dB. C4's band stays 0.02 dB. The two grids' laws differ past
+     ±3 mm by 5.1e-4 of range as solved, and by 1.6e-4 once a common scale and offset are
+     taken out, which the unit and the anchor absorb.
+- **The range check by the engine's own computation, on the 55 builds.**
+  - No C4 reading is excluded. C4's reach at the map's top is 3.0 to 5.3 mm, inside the
+    wider law.
+  - One treble reed passes its ±3 mm law on one build (D#5, 2.94 mm, pair 4410/code), as
+    the free bound had shown.
+  - **In the bass the engine's reach is far past the free bound.** On 38 of the 55 builds
+    (31 of the 36 calibration builds) bass reeds pass ±12 mm at the map's top, by up to
+    11 mm. By the second ruling they carry the bass label and are not excluded. The block
+    registered above follows this up, and its result is below.
+  - At the fastest key 54 of the 55 have a note past its law. That is a report line.
+- **The 36 calibration builds, criterion 2's margin at C4 in dB, by rising C4 bound:**
+
+  | Pair | C4 bound, mm | Held, -12 mm | Wider, -12 mm | Change | Held, -120 mm | Wider, -120 mm | Change |
+  |---|---|---|---|---|---|---|---|
+  | 7261/code | 3.00 | +0.542 | +0.543 | +0.001 | +0.776 | +0.777 | +0.001 |
+  | 7757/code | 3.00 | +0.544 | +0.545 | +0.001 | +0.778 | +0.778 | +0.001 |
+  | 4730/damper-felt | 3.05 | +0.491 | +0.492 | +0.001 | +0.727 | +0.728 | +0.001 |
+  | 4343/code | 3.15 | +0.390 | +0.391 | +0.001 | +0.631 | +0.631 | +0.001 |
+  | 1701/code | 3.19 | +0.355 | +0.356 | +0.001 | +0.598 | +0.599 | +0.001 |
+  | 3978/code | 3.20 | +0.334 | +0.335 | +0.001 | +0.578 | +0.579 | +0.001 |
+  | 6834/code | 3.28 | +0.260 | +0.261 | +0.001 | +0.506 | +0.506 | +0.001 |
+  | 1441/damper-felt | 3.31 | +0.235 | +0.236 | +0.001 | +0.484 | +0.485 | +0.001 |
+  | 5254/blank-pickup | 3.34 | +0.200 | +0.201 | +0.001 | +0.451 | +0.451 | +0.001 |
+  | 1193/code | 3.38 | +0.160 | +0.160 | +0.001 | +0.412 | +0.412 | +0.001 |
+  | 6052/blank-pickup | 3.39 | +0.154 | +0.155 | +0.001 | +0.405 | +0.406 | +0.001 |
+  | 8139/code | 3.45 | +0.091 | +0.092 | +0.001 | +0.345 | +0.346 | +0.001 |
+  | 9587/code | 3.55 | +0.001 | +0.003 | +0.002 | +0.259 | +0.261 | +0.002 |
+  | 4009/damper-felt | 3.66 | -0.106 | -0.101 | +0.005 | +0.157 | +0.162 | +0.004 |
+  | 10888/damper-felt | 3.76 | -0.202 | -0.192 | +0.010 | +0.065 | +0.075 | +0.009 |
+  | 5482/code | 3.81 | -0.259 | -0.243 | +0.016 | +0.008 | +0.023 | +0.016 |
+  | 3848/code | 3.84 | -0.279 | -0.262 | +0.018 | -0.012 | +0.006 | +0.018 |
+  | 5378/damper-felt | 3.87 | -0.317 | -0.296 | +0.020 | -0.047 | -0.026 | +0.020 |
+  | 4410/code | 3.95 | -0.386 | -0.358 | +0.028 | -0.114 | -0.085 | +0.029 |
+  | 12269/damper-felt | 3.98 | -0.420 | -0.387 | +0.033 | -0.148 | -0.114 | +0.034 |
+  | 6766/code | 4.03 | -0.472 | -0.432 | +0.040 | -0.199 | -0.157 | +0.042 |
+  | 2497/code | 4.08 | -0.515 | -0.470 | +0.045 | -0.240 | -0.193 | +0.047 |
+  | 530/blank-pickup | 4.17 | -0.615 | -0.552 | +0.063 | -0.340 | -0.274 | +0.066 |
+  | 5961/blank-pickup | 4.18 | -0.620 | -0.559 | +0.061 | -0.342 | -0.278 | +0.064 |
+  | 7424/code | 4.35 | -0.806 | -0.711 | +0.095 | -0.528 | -0.427 | +0.101 |
+  | 2773/blank-pickup | 4.38 | -0.839 | -0.739 | +0.100 | -0.559 | -0.452 | +0.107 |
+  | 2847/code | 4.43 | -0.860 | -0.756 | +0.104 | -0.580 | -0.469 | +0.111 |
+  | 1057/blank-pickup | 4.56 | -1.008 | -0.875 | +0.133 | -0.727 | -0.584 | +0.142 |
+  | 8309/damper-felt | 4.57 | -1.012 | -0.878 | +0.134 | -0.731 | -0.588 | +0.144 |
+  | 156/code | 4.57 | -1.019 | -0.884 | +0.135 | -0.738 | -0.593 | +0.145 |
+  | 9767/damper-felt | 4.59 | -1.040 | -0.900 | +0.140 | -0.759 | -0.610 | +0.150 |
+  | 9767/code | 4.60 | -1.041 | -0.901 | +0.140 | -0.760 | -0.610 | +0.150 |
+  | 5592/damper-felt | 4.69 | -1.126 | -0.970 | +0.156 | -0.843 | -0.675 | +0.168 |
+  | 10816/code | 4.88 | -1.292 | -1.103 | +0.189 | -1.007 | -0.803 | +0.204 |
+  | 5897/code | 4.91 | -1.347 | -1.146 | +0.201 | -1.062 | -0.845 | +0.217 |
+  | 1925/damper-felt | 4.93 | -1.348 | -1.146 | +0.202 | -1.064 | -0.846 | +0.218 |
+
+  - *Every margin rises,* by +0.001 to +0.202 dB at the -12 mm plane and by +0.001 to
+    +0.218 dB at the -120 mm plane. Up to a bound of 3.55 mm the change is +0.002 dB or
+    less. It is +0.005 to +0.020 dB from 3.66 to 3.87 mm, and it reaches +0.2 dB only at
+    4.9 mm.
+  - *Against the physics review's sizing:* 0.08 dB at 3.5 mm, 0.11 at 3.65 and 0.14 at 3.77;
+    measured, +0.002 dB at 3.55 mm, +0.005 at 3.66 and +0.010 at 3.76.
+  - *Why the size differs, as far as this work can say.* A fact: criterion 2's first window
+    starts 100 ms after the strike. The sizing passed a steady sinusoid at the ff swing
+    through the law. An estimate, not a measurement: the reed's mode 1 falls by about 1 dB
+    per 100 ms at first (1.08 dB between the first two windows on pair 4009/damper-felt), so
+    a reed that starts at 3.6 mm is near the old edge by the first window. That is put to
+    the physics review.
+- **The verdicts.**
+  - *At the -12 mm plane none changes:* the 23 failures and the 13 passes stay.
+  - *At the -120 mm plane one failure becomes a pass by the tool:* pair 3848/code, from
+    -0.012 to +0.006 dB. It is inside the band, so that plane is undecided for it. Its
+    verdict at both planes is still a failure, by -0.262 dB at the -12 mm plane.
+  - *One build's verdict at both planes is undecided:* pair 9587/code, at +0.003 dB at the
+    -12 mm plane and +0.261 dB at the -120 mm plane.
+- **The proxy's bar is unchanged: 3.670 mm,** in the same gap (3.669 to 3.671 mm).
+  - *By the governing variant, with the undecided build dropped:* 3 wrong of 63, the same
+    three false passes as before (stored swings of 3.32, 3.43 and 3.63 mm). By the rule on
+    the tool's verdicts the bar is the same.
+  - *Its label as a range, by how the undecided build is counted:* 3.39 to 3.67 mm.
+  - *"Rests on readings past the solved law" falls away.* The physics review's "sits low by
+    roughly 0.1 mm" is not borne out.
+  - **Stage 11 is not reopened:** the gap is the same, by the ruling given before the result.
+  - *A slip in the read script, found on its first run.* It counted a build as undecided when
+    a margin at either plane lay inside the band, which dropped pair 3848/code too, though
+    its failure at the -12 mm plane is clear. Corrected: a clear failure at either plane
+    decides a build. The bar and its gap are the same either way (3 wrong of 62, or of 63).
+    The first run's output is kept beside the second.
+- **Stage 11's pairs and the earlier stages' corners: nothing changes.**
+
+  | Build | C4 reach, mm | Held, -12 / -120 mm | Wider, -12 / -120 mm | Through the wider law |
+  |---|---|---|---|---|
+  | stage 11: 23595/code (soft corner) | 2.99 | +0.547 / +0.779 | +0.548 / +0.780 | passes / passes |
+  | stage 11: 23595/damper-felt (soft corner) | 2.99 | +0.547 / +0.779 | +0.548 / +0.780 | passes / passes |
+  | stage 11: 19461/damper-felt (k low corner) | 3.14 | +0.493 / +0.729 | +0.494 / +0.729 | passes / passes |
+  | stage 11: 19461/damper-felt (centre judgement) | 3.14 | +0.493 / +0.728 | +0.494 / +0.729 | passes / passes |
+  | stage 11: 14197/damper-felt (soft corner) | 3.11 | +0.428 / +0.666 | +0.429 / +0.667 | passes / passes |
+  | stage 11: 17963/blank-pickup (candidate) | 3.48 | +0.222 / +0.470 | +0.222 / +0.471 | passes / passes |
+  | stage 11: 17963/code (candidate) | 3.48 | +0.221 / +0.470 | +0.222 / +0.471 | passes / passes |
+  | stage 11: 21294/code (strain low corner) | 3.99 | -0.089 / +0.173 | -0.085 / +0.177 | fails / passes |
+  | stage 11: 4196/blank-pickup (k low corner) | 3.94 | -0.124 / +0.139 | -0.118 / +0.145 | fails / passes |
+  | stage 11: 4196/code (k low corner) | 3.94 | -0.124 / +0.139 | -0.118 / +0.145 | fails / passes |
+  | stage 11: 4196/blank-pickup (centre judgement) | 3.94 | -0.125 / +0.139 | -0.119 / +0.144 | fails / passes |
+  | stage 11: 4196/code (centre judgement) | 3.94 | -0.125 / +0.139 | -0.119 / +0.144 | fails / passes |
+  | stage 11: 4196/damper-felt (k low corner) | 3.94 | -0.128 / +0.136 | -0.122 / +0.141 | fails / passes |
+  | stage 11: 4196/damper-felt (centre judgement) | 3.94 | -0.129 / +0.135 | -0.122 / +0.141 | fails / passes |
+  | stage 11: 15799/damper-felt (k low corner) | 4.02 | -0.207 / +0.060 | -0.196 / +0.070 | fails / passes |
+  | stage 11: 15799/code (k low corner) | 4.03 | -0.210 / +0.057 | -0.199 / +0.068 | fails / passes |
+  | stage 8's long-contact corner: 10395/code (soft corner) | 3.58 | +0.074 / +0.330 | +0.076 / +0.331 | passes / passes |
+  | stage 9's upper k corner: 1132/code (k high corner) | 3.31 | +0.487 / +0.724 | +0.488 / +0.725 | passes / passes |
+  | stage 10's long-contact corner: 14197/damper-felt (soft corner) | 3.11 | +0.428 / +0.666 | +0.429 / +0.667 | passes / passes |
+
+  - *The three proposals fail at C4 through the wider law as they did through the held one.*
+    Their margins rise by 0.004 to 0.011 dB.
+  - *The long-contact corners and stage 9's upper k corner pass at C4 through the wider law.*
+    They lose "pending the engine check" for that reading.
+  - *C2 as a known answer:* the largest change over all 55 builds is 0.0006 dB, and no C2
+    verdict differs.
+- **The guesses.**
+  - *The physics review's:* 21294 passes at C4 at the -12 mm plane: **fails** (-0.085 dB).
+    15799 still fails: **holds**. The bar rises, by under 0.3 mm: **fails**, since it does
+    not move.
+  - *This work's:* no stored pass becomes a failure: **holds**. Every margin is at least the
+    held one less the band: **holds** (every margin rose). At most three failures become
+    passes at the -12 mm plane and at most four at the -120 mm plane: **holds** (none, and
+    one). The bar lies between 3.67 and 3.90 mm: **holds at its lower edge alone**. The bar
+    is the same 3.66995 mm that this record writes as 3.67; this work expected it to rise
+    and it did not. Every known answer holds and the knot step passes as it is: **holds**.
+- **What this changes, and what it does not.**
+  - The verdict of criterion 2 at C4 for these 55 builds is the one through the wider law.
+    The reading in three parts is not needed for them.
+  - *The ceiling on C4's swing is the model's own.* It does not come from the table's edge.
+  - Nothing is weighed or built again, no instrument is picked and nothing is ported. The
+    wider table is not in the engine: the branch's own table still ends at ±3 mm in the
+    middle, and the branch's instrument stays inside it.
+  - *The selection stands where it stood.* Stage 11's candidate is still selected by
+    criterion 2 at C2, whose inputs have no source.
+
+**The engine's range check on the standing instruments and the unheard listening sets: result
+(2026-11-28; `local-docs/pickup-rev/widemid/reach/`). Finding 2 falls away for stage 11's
+candidate. Stage 10's listening set stays clear. The long-contact corners carry bass reeds
+past ±12 mm while the hammer is on the reed.**
+- **Per instrument, at the map's top with the felt as shipped:**
+
+  | Instrument | A1 during the contact / free bound, mm | Bass reeds past ±12 mm | Reeds past ±3 mm on the stored table |
+  |---|---|---|---|
+  | Stage 11's candidate | 10.9 / 10.9 | none | none |
+  | Stage 11's short-contact corner | 10.5 / 10.5 | none | none |
+  | Stage 11's long-contact corner | 15.4 / 7.1 | 9 (A1 to F2, to 15.4 mm) | 9 (F3 to C#4, to 3.24 mm) |
+  | Stage 11's stiff-felt corner | 10.6 / 10.6 | none | none |
+  | Stage 11's soft-felt corner | 9.4 / 9.4 | none | none |
+  | Stage 11's lower k corner | 10.2 / 10.2 | none | none |
+  | Stage 11's upper k corner | 9.6 / 9.6 | none | none |
+  | Stage 11's fifth centre | 8.3 / 8.4 | none | none |
+  | Stage 10's candidate | 8.2 / 8.2 | none | none |
+  | Stage 10's upper k corner | 8.2 / 8.2 | none | none |
+  | Stage 10's stiff-felt corner | 7.9 / 7.9 | none | none |
+  | Stage 10's soft-felt corner | 8.2 / 8.2 | none | none |
+  | Stage 10's long-contact corner (in no set) | 15.4 / 7.1 | 9 (A1 to F2, to 15.4 mm) | 9 (F3 to C#4, to 3.24 mm) |
+  | Stage 9's candidate | 8.8 / 8.8 | none | none |
+  | Stage 9's upper k corner | 7.3 / 7.3 | none | 11 (F3 to E4, to 3.11 mm) |
+  | Stage 9's stiff-felt corner | 8.7 / 8.7 | none | none |
+  | Stage 9's soft-felt corner | 7.8 / 7.8 | none | none |
+  | Stage 8's candidate | 6.4 / 4.3 | none | none |
+  | Stage 8's short-contact corner | 6.7 / 6.8 | none | none |
+  | Stage 8's long-contact corner | 15.6 / 5.4 | 13 (A1 to B2, to 15.6 mm) | 14 (F3 to F#4, to 3.72 mm) |
+  | Stage 8's stiff felt instrument | 9.5 / 3.0 | none | none |
+  | Stage 8's instrument at a strain floor of 0.12 | 6.4 / 6.4 | none | none |
+  | Stage 8's median-k instrument | 8.9 / 8.4 | none | none |
+  | The branch's instrument | 9.1 / 9.1 | none | none |
+
+- **Stage 11: seven of the eight standing instruments are inside on every note,** with the
+  felt as shipped and over the felt's whole range, which is what the engine's test covers.
+  - *Finding 2 falls away for the candidate,* by the second ruling's condition: the engine's
+    own computation, with the motion during the contact, passes at the map's top. Its
+    largest reach over the felt's range is 10.96 mm in the bass (of 11.915) and 1.91 mm
+    elsewhere (of 2.915). The same holds for the short-contact, stiff-felt, soft-felt, lower
+    k and upper k corners and for the fifth centre.
+  - At its fastest key the candidate's bass still passes the law, which is a report line.
+- **The long-contact corners are a different kind of strike.**
+  - On the pair that is stage 10's and stage 11's corner, the hammer carries A1 to 15.4 mm
+    at the pickup and the reed is left with a free bound of 7.1 mm. Nine bass reeds, A1 to
+    F2, pass ±12 mm that way. On stage 8's corner thirteen do, A1 to B2, to 15.6 mm.
+  - *The probe of three builds, at A1:* on the corner the hammer leaves for good at 13.5 ms
+    and the excursion peaks at 6.0 ms. On a hard-hitting calibration build (pair 5482/code)
+    it leaves at 21.3 ms, with a peak of 23.4 mm at 9.6 ms and a free bound of 7.2 mm. On
+    stage 11's candidate it leaves at 7.4 ms and the two parts agree. The felt setting
+    moves these by under 0.7 mm.
+  - *What reads it.* Criterion 2's first window starts 100 ms after the strike, and on every
+    build probed the hammer has left by 21 ms. So criterion 2 does not read the excursion.
+    The onset as heard does, and so does anything read from the onset (criteria 3 and 6,
+    which are reported and block nothing).
+- **The listening sets.**
+  - *Stage 10's stays clear:* all six instruments are inside on every note with the felt as
+    shipped. At one end of the felt's range its candidate passes ±3 mm on the stored table
+    by 0.05 mm (2.97 mm), so a port of that candidate would need the wider table or it
+    would fail the engine's test. The set was rendered with the felt as shipped.
+  - *Stage 9's is as labelled:* the upper k corner's eleven middle reeds, and nothing new.
+  - *Stage 8's long-contact corner gains a label,* added to its set's registration: thirteen
+    bass reeds pass ±12 mm during the contact.
+- **The guesses.** Every stage's long-contact corner shows it: **holds** (stages 8, 10 and
+  11; stage 9 has none). No stage's candidate does: **holds**. Stage 10's listening set
+  stays clear: **holds**.
+- **Put to the reviewers.**
+  - *The methods reviewer:* whether a bass reading on a build whose reed passes ±12 mm
+    during the contact keeps the label "the hold's effect sized under 0.001 dB", given that
+    criterion 2 reads nothing before 100 ms.
+  - *The physics review:* whether the strike model holds for a hammer that stays on the
+    reed for most of a period and carries it to 15 to 23 mm at the pickup; and why the
+    hold's bias at C4 came out so much smaller than sized.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
