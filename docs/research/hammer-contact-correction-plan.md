@@ -7773,6 +7773,30 @@ registration made before any read is back (2026-11-28).**
   established 200A below the reeds: the install video first. What is fetched is reported
   and recorded here.
 
+**The read below the bass reeds' tips: what was fetched (2026-11-28, under decision 13).** The
+source holder's requests carried a generic browser's identification, no login and no personal
+detail of anyone's. The material is third-party: it is read and not republished.
+- **A restoration shop's video of a 200A being taken apart for evaluation** (published 2025;
+  a 200A by its title and narration). Fetched: the stretch from 11:40 to 14:20, kept as 62
+  stills two seconds apart. The hum shield and the amplifier rail are off; the reed bar and
+  the dampers are in place.
+  - In view, by identification alone: one end of the action through its end bracket; the
+    reed bar on the bracket with its screws on grommets and the damper levers above it; the
+    hammers, butts and rails side-on beneath it; leads running along the bottom by the case.
+    The narration there begins "Down here at the cross-section of the action".
+  - Which end of the keyboard it is has not been established; the key pattern beside the
+    bracket or the reeds' lengths should tell.
+- **A published article on the 200A with photographs** (2026): an end view through the end
+  bracket with the action in place and a hammer head side-on under the reed bar; a view low
+  along the reed bar with the dampers down; and one with the damper rail taken off, which
+  does not count as assembled. Which end is not stated.
+- **Not fetched.** The install video: its captions describe an early 200 without the reed
+  bar shield, with the dampers off and the work done from above, so it is unlikely to show
+  below the reeds. Two further stretches of the first video (a ground cable being traced;
+  keys taken out for a look underneath) are held back unless the end views do not settle
+  the question.
+- The reader has the files. Nothing has been read yet.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
