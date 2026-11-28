@@ -5522,6 +5522,53 @@ maintainer's go.**
 6. *The label's base:* "one 200A, on the technician's word, mid-repair; the two lowest reeds
    sure".
 
+**The methods reviewer signs off the removal (2026-11-27), and what a stage under it must carry.
+The stage itself is the maintainer's go; nothing is registered or run.**
+- **Signed off as a revised term that may be registered.** The trigger was registered before
+  the read. The content is ruled by the physics review on evidence the methods reviewer
+  admitted. The term's number had no object. Nothing is put in its place, so there is no knob
+  to tune; removing it, and not replacing it with a renamed unsourced height, is the honest
+  form.
+  - It checked the tool: the pass without the shield is the let-off with the validity cap,
+    averaged over the nine let-off points, and stage 10's pool is one generation from the
+    prior, so the removal is an exact re-weighting.
+- **What the stage must carry,** beyond this work's list, which it accepts (the same pins and
+  guards; the prior on v_max and its guard unchanged; the build's voicing against the cap and
+  the reach alone; the shield as a report line; the speed windows per let-off cell, with no
+  upper end from an edge; both reviewers' registered guesses).
+  1. *Everything is frozen but the removal:* the pins, the guards, every prior with the cut on
+     v_max and its guard, the limit of 25 pairs, the drift limits and the top-up seeds. The
+     stopping rule is restated for one pool: an effective sample size of 300 at both
+     corners. The one other change allowed is the proxy's calibration on the 64 builds, by a
+     rule fixed before it is run and with its result recorded before the stage's weighing is
+     read. Any other change is a separate amendment with its own grounds.
+  2. *What now bounds the bass from above is reported.* This is the guard that matters most.
+     - The validity cap at v_max: the share of the prior's weight it removes in the pool
+       without the shield; and where a window's upper end is the cap, the label "bounded by
+       the model's validity, not by the instrument".
+     - The prior's edges, by a rule registered now: any coordinate whose pool 90th percentile
+       exceeds the prior's 95th, or whose 10th falls under its 5th, is labelled "at the
+       prior's edge". The hammer's mass is watched in particular, and v_max too: the let-off
+       is easier at speed, so the pool may press on the ceiling of 3.8 m/s, which is a
+       judgement. The existing test for "set by the prior" stays beside it.
+     - Criterion 2 in the build: how many pairs it blocks, with their margins and the label
+       under the drag band, and whether the instrument that stands is selected by a sourced
+       limit.
+  3. *The list of what was seen, and no pick.* It names the early stage weighed without the
+     shield (A1 struck at 0.46 to 0.48 of its length, bass hammers of 3.2 to 3.7 g), the
+     centre per shield row, and stage 10 in full. The new centre is reported beside stage
+     10's candidate and pair 19652, with no preference. Stage 10's candidate becomes "the
+     candidate under the shield term, since removed". What ships stays the maintainer's.
+  4. *Superseded in the record, not deleted.* Every statement that rests on the shield term
+     is marked as superseded, with a pointer: the ruling that pooled the rows, the ruling
+     that the edge is a robustness requirement, the edge's part of the labels per cell, and
+     the voicing offsets of the instruments built in stages 8 to 10, which were made against
+     it. The term's path stays in the code behind an option, which the known answers need.
+  5. *Expectations* are registered before any weighing: both reviewers' and this work's.
+- **A note for the maintainer, asked for by the reviewer:** the instrument now on the branch
+  carries no voicing offset on any note, so none of its voicing came from the shield term.
+  Its pick did come from a stage weighed with the term.
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
