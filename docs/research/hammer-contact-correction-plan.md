@@ -7203,6 +7203,38 @@ with no back-reaction, and that the pickup's network is a one-pole high-pass nea
 - **Guess:** C2's margin and the first window's level each change by under 0.01 dB at both
   planes.
 
+**The contact check at C2: result (2026-11-28; `local-docs/pickup-rev/widemid/contact_check.json`).
+C2's margin does not move, at either plane. The label stands.**
+- **The known answer holds:** stage 11's candidate reads exactly the same with every law
+  continued at its end slope as with the hold, at both planes.
+- **The check, on calibration pair 5482/code** (C2 carried to 21.3 mm in the contact):
+
+  | Plane | C2's margin, held | C2's margin, continued | Change | First window's level |
+  |---|---|---|---|---|
+  | -12 mm | +1.4909 dB | +1.4909 dB | under 0.00001 dB | under 0.00001 dB |
+  | -120 mm | +1.6784 dB | +1.6784 dB | under 0.00001 dB | under 0.00001 dB |
+
+  - No window's level changes by 0.00001 dB. The anchors are identical.
+- **The two renders do differ, where they should** (C2 at the -12 mm plane, 24-bit files,
+  compared sample by sample, since a change of exactly nothing had to be shown to be a
+  measurement).
+  - *At the pickup:* they differ from 2.9 to 13.9 ms alone, by up to 34 dB under the peak,
+    and are identical to the bit from 25 ms on.
+  - *After the preamp:* the difference outlasts the contact. Its largest value is 34 dB
+    under the peak during the contact, 48 dB under the note's level from 25 to 100 ms, and
+    one step of the 24-bit file (77 dB under the note's level) from 100 ms until it ends at
+    257 ms.
+  - So the chain's memory of the onset is real and is measured, and it has decayed to the
+    file's last bit by the time criterion 2's first window opens.
+- **By the acceptance registered above,** a bass reading whose reed passes ±12 mm during
+  the contact alone carries the label "past ±12 mm during the contact, before criterion 2's
+  first window", and its C2 verdict stands. Readings taken from the onset on such builds
+  keep "read past ±12 mm during the contact; not sized".
+- **The guess** (under 0.01 dB at both planes, margin and first window): **holds**.
+- **Still open, with the physics review:** whether a straight tail brackets the true law past
+  ±12 mm, and whether the strike model holds for a hammer that stays on the reed for most
+  of a period.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
