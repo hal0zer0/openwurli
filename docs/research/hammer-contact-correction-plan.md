@@ -4758,6 +4758,16 @@ is picked by ear.
   (up to 15.6 mm), at ff.** That is the onset of its hardest bass strikes. Its C4 reading
   passes through the wider middle law. The other six instruments are inside on every note by
   the engine's own computation.
+- **Label added 2026-11-28 (the methods ruling on strikes with more than one contact, recorded
+  under stage 11): four of this set's seven instruments make more than one contact at C2 at
+  ff, which the model does not resolve.** They are the candidate (four contacts; A1 to C#3
+  and A#5 are such notes), the long-contact corner (four; A1 to E3, A4, F5, F#5), the stiff
+  felt instrument (four; A1 to E3, B5, C6) and the median-k instrument (two; A1 to E2, G#5,
+  A5). On those notes the hardest strikes are heard through a free swing the model leaves
+  open by roughly 10 to 20 %. The long-contact corner stands on a C2 reading the model does
+  not resolve, and under the one-contact limit it would not stand. The short-contact corner
+  (A1, C#2, B5, C6) and the instrument at a strain floor of 0.12 (E5) have a few such notes;
+  the branch's instrument has none.
 
 **Stage 9's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage9/listen/`). Listening is optional,
@@ -4808,6 +4818,12 @@ and nothing is picked by ear. No response to stage 8's set has been recorded.
   corner of this set has eleven middle reeds, between F3 and E4, past the solved pickup law
   at ff (up to 3.11 mm against 2.915 mm).** At the hardest strikes its middle register is
   heard through a held law. The other four instruments are inside on every note.
+- **Label added 2026-11-28 (the methods ruling on strikes with more than one contact, recorded
+  under stage 11): every instrument of this set makes one contact at C2 and at C4 at ff.**
+  A few notes on each make more than one, and at the hardest strikes those are strikes the
+  model does not resolve: the candidate's G#5 and A5; the upper k corner's A1 to B1 and G#5
+  to A#5; the stiff-felt corner's A1, A5 and A#5. The soft-felt corner and the branch's
+  instrument have none.
 
 **Stage 10's difference table (2026-11-27; `local-docs/pickup-rev/stage10/table/`; stage 9's
 candidate and the branch are stage 9's rows, on the same law).**
@@ -7498,6 +7514,64 @@ and where the line falls, at "more than one contact", is the physics review's to
     speed the candidate's ten lowest reeds make one contact each, and the long-contact
     corner's do not.
 
+**The list of gating readings by contact count: result (2026-11-28;
+`local-docs/pickup-rev/widemid/gating_contacts.json`). The candidate has none on a strike
+with more than one contact. Three of the corners have one.**
+- **The known answer holds:** every re-struck swing at the crown equals the build's stored
+  one.
+- **Stage 11's eight standing instruments:**
+
+  | Instrument | Level-based F4 at ff: contacts at C4; C6, F#6, C7 | Let-off at the fastest key: contacts at A1 to F#2 | Notes with more than one contact at ff |
+  |---|---|---|---|
+  | Candidate | 1; 1, 1, 1 | one each | A#5 (two) |
+  | Short-contact corner | 1; **3**, 1, 1 | one each | A#5 to D#6 (up to four) |
+  | Long-contact corner | 1; 1, 1, 1 | **two each, all ten** | A1 to E3 and E4 (two each) |
+  | Stiff-felt corner | 1; 1, 1, 1 | one each | A#5, B5 |
+  | Soft-felt corner | 1; 1, 1, 1 | one each | D#5, E5 |
+  | Lower k corner | 1; 1, 1, 1 | one each | D#5 to F#5 (up to three) |
+  | Upper k corner | 1; 1, 1, 1 | **two at A#1, B1 and C2** | G#5, A5 |
+  | Fifth centre | 1; 1, 1, 1 | one each | F#5, G5 |
+
+  - *The candidate, the stiff-felt, soft-felt and lower k corners and the fifth centre:* no
+    gating reading falls on a strike with more than one contact.
+  - *The short-contact corner:* the level-based F4 reads C6 on a strike of three contacts.
+    C6 does not decide that check. C7, a single contact, does, by 19.2 dB; C6 reads 28 dB
+    above the bar.
+  - *The upper k corner:* the let-off reads A#1, B1 and C2 on strikes of two contacts at its
+    fastest key. Their swings at the crown clear the gap by 2.35 mm or more. The note that
+    decides the check is a single contact and clears it by 1.00 mm.
+  - *The long-contact corner:* all ten let-off readings are on strikes of two contacts, and
+    the deciding one clears the gap by 0.06 mm.
+- **The guesses.** C4 and the three top notes make one contact on all eight: **fails** (the
+  short-contact corner's C6). The candidate's ten lowest reeds make one contact each at its
+  fastest key: **holds**. The long-contact corner's do not: **holds**.
+- **Labels applied, by the ruling.**
+  - *Proposal 23595* (two builds) is "unresolved at C2 (two contacts)" and no longer
+    "blocked". It is passed over either way.
+  - *The long-contact corners* (stage 8's; the pair that is stage 10's and stage 11's):
+    "stands on a C2 reading the model does not resolve (four contacts at ff on stage 8's,
+    two on the other); under the one-contact limit it would not stand. The long-contact
+    side of the bracket lies where the model does not resolve the bass."
+  - *Report-only readings* on the notes in the table's last column are "a strike the model
+    does not resolve (n contacts)": in the difference table, in criteria 3 and 6, and where
+    a listening file plays them at ff.
+- **The listening sets, from the builds' stored counts at ff.** The branch's instrument has
+  no build record with counts, so it was struck again as shipped: it makes one contact at
+  every note. This read was not registered apart from the list; it decides nothing and is
+  the label the ruling asks for.
+
+  | Set | Contacts at C2 and C4 at ff | Notes with more than one contact at ff |
+  |---|---|---|
+  | Stage 10's | one at both, on all six instruments | candidate: G#4 to B4, C#5, D5; upper k corner: A1, A#1, A#5; stiff-felt corner: D5, F5 to B5 (up to four); soft-felt corner: C5, E5, F5; stage 9's candidate: G#5, A5; the branch's instrument: none |
+  | Stage 9's | one at both, on all five | candidate: G#5, A5; upper k corner: A1 to B1, G#5 to A#5; stiff-felt corner: A1, A5, A#5; soft-felt corner: none; the branch's instrument: none |
+  | Stage 8's | **more than one at C2 on four of the seven** | candidate: A1 to C#3 and A#5 (**four at C2**); long-contact corner: A1 to E3, A4, F5, F#5 (four at C2); stiff felt instrument: A1 to E3, B5, C6 (up to eight; four at C2); median-k instrument: A1 to E2, G#5, A5 (two at C2); short-contact corner: A1, C#2, B5, C6; the instrument at a strain floor of 0.12: E5; the branch's instrument: none |
+
+  - *Stage 8's candidate makes four contacts at C2 at ff.* By the ruling its C2 reading is
+    unresolved, and under the one-contact limit it would not have stood. Stage 8 is
+    superseded by stages 9 to 11, whose candidates make one contact at C2 and at C4. That
+    is put to the methods reviewer as a fact; the ruling named the corners alone.
+  - Each set's registration carries its label below.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
@@ -7546,6 +7620,13 @@ recorded.
   are matched at -45.2 and -41.4 LUFS integrated at the -12 mm plane and at -45.1 and -41.3
   at the -120 mm plane; the largest gain applied is 0.21 dB. Nothing clips: the largest peak
   in the set is -25.0 dBFS. The files are quiet, as the earlier sets are.
+- **Label added 2026-11-28 (the methods ruling on strikes with more than one contact, recorded
+  under stage 11): every instrument of this set makes one contact at C2 and at C4 at ff, and
+  every note is inside its solved pickup law by the engine's own computation.** A few notes
+  on each make more than one contact, and at the hardest strikes those are strikes the model
+  does not resolve: the candidate's G#4 to B4, C#5 and D5; the upper k corner's A1, A#1 and
+  A#5; the stiff-felt corner's D5 and F5 to B5; the soft-felt corner's C5, E5 and F5; stage
+  9's candidate's G#5 and A5. The branch's instrument has none.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
