@@ -7150,6 +7150,59 @@ past ±12 mm while the hammer is on the reed.**
     reed for most of a period and carries it to 15 to 23 mm at the pickup; and why the
     hold's bias at C4 came out so much smaller than sized.
 
+**The methods reviewer on the wider law's result (2026-11-28), and the contact check at C2:
+registered before it is run.** It read the two result blocks above and verified for itself
+that criterion 2 reads from 100 ms, that the reed renders first and the pickup then reads it
+with no back-reaction, and that the pickup's network is a one-pole high-pass near 880 Hz
+(a time constant of about 0.18 ms).
+- **The wider law's result is accepted as recorded.** The bar is in the same gap, so stage 11
+  is not reopened. The read script's slip was disclosed and corrected and changes nothing.
+  - *Its note on the sizing:* near the bar the hold's real bias was ten to twenty times
+    smaller than sized. Its direction held and its size did not, which is why the engine
+    condition was worth having. No action follows, since the wider law replaces the reading
+    in three parts for reeds 21 to 42.
+- **The label for a bass reading whose reed passes ±12 mm during the contact alone: accepted,
+  on one check.** The label is "past ±12 mm during the contact, before criterion 2's first
+  window", with no verdict changed.
+  - *Why a check:* "before the first window" is a fact about the reading window. "Nothing of
+    it reaches the window" is a fact about the chain, and nobody has measured it. The
+    difference between a held and a true law is confined to the contact, but the preamp,
+    the power amp and the speaker come after the pickup, and what a large onset leaves in
+    them is unmeasured. The corners' reeds past the range include C2, where criterion 2 is
+    read.
+  - *Readings taken from the onset on such builds* (criteria 3 and 6, the attack level in
+    the velocity span, the listening sets) are labelled "read past ±12 mm during the
+    contact; not sized". Stage 8's corner label stands as written.
+  - *The long-contact corners need no other treatment for the pickup law.* Whether the
+    strike model holds for a hammer that stays on A1 for 0.75 to 1.2 of a period is the
+    physics review's. If it does not, that is a validity question for every reading of
+    those notes, criterion 2 included, since the contact sets the free swing that criterion
+    2 reads; it then returns to the methods reviewer.
+- **The check, as the reviewer set it.**
+  - *The build:* the one whose C2 itself reaches farthest past ±12 mm in the contact. Of the
+    58 builds with a range report that is calibration pair 5482/code: 21.3 mm at C2, the
+    next being 19.4 mm.
+  - *Two renders of C2 at MIDI 127 at each plane,* scored with the criterion tool,
+    unchanged: once with the bass law held at its end knot, as shipped (the build already
+    scored above), and once with every law continued past its last knot in a straight line
+    at the spline's end slope. That is the tail the physics review used for its sizing.
+    - The continued law is a change to the law's evaluation in a scratch tree. Nothing is
+      ported.
+    - If the law keeps flattening past ±12 mm, the straight tail overstates the difference
+      and the check is conservative. The physics review is asked to confirm that bracket.
+  - *Known answer first:* stage 11's candidate, whose every note is inside at the map's top,
+    reads exactly the same with the continued law as with the held one, at both planes.
+  - *Acceptance:* C2's margin changes by under 0.01 dB (C2's band) at both planes. The label
+    then stands for every C2 reading of this kind. If it moves by more, the measured change
+    is the band for such readings, and a C2 verdict within it is undecided.
+  - *Reported beside it:* the change in the first window's level, the window most exposed,
+    and the largest change in any window.
+- **Seen before this registration:** the build's C2 reach and A1 probe above; its stored
+  readings through the held law as part of the 36 (its C4 margins; its C2 margin was not
+  looked at, beyond the count that no C2 verdict differed between the tables).
+- **Guess:** C2's margin and the first window's level each change by under 0.01 dB at both
+  planes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
