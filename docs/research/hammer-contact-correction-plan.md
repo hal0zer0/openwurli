@@ -38,7 +38,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
 | A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. **Step 3 run the same night:** a candidate and two corners stand and pass criterion 2 at both planes; the corners differ in hammer mass and hardly in felt, and criterion 2 cuts the pool's long-contact end. Both are put to the reviewers. |
 | A8, stage 9 (the bass strike point brought in) | Registered and run 2026-11-27 on the maintainer's go: 12,000 new draws, the known answer against stage 8 passed, no top-up. A frame of video measures A1's strike at 0.50 of its length on one Wurlitzer of unestablished model, and the primary pool strikes A1 at 0.44 to 0.56. **Step 3 the same day:** a candidate (pool pair 110) and five of the six corners stand; the lower k corner cannot be built. The technician's "about halfway" gives the same pair. Its bass is the branch's again and criterion 2 at C2 binds; the soft-treble collapse is largely gone and follows the felt, which is still not identified. The methods reviewer ruled that the candidate stands, labelled as the pool's centre before criterion 2 at C2. A listening set is rendered and unheard. Nothing is ported. |
-| A8, stage 10 (the fastest-key speed pinned) | Registered and run 2026-11-27 on the maintainer's go (decision 10), under the physics review's prior on v_max of 3.3 to 3.8 m/s. Its known answer failed as coded; the cause was the comparison statistic, which is corrected, and a blind test on the top-up block passed. Two blocks pooled. **Step 3 the same day:** a candidate (pool pair 9917) and five of the six corners stand at a central speed; the lower k corner cannot be built. The candidate passes criterion 2 at C2 by 0.07 dB, less than stage 9's; both expectations of a larger margin failed. Each instrument is consistent at the 11 mm edge only in a band of 1 to 16 % of hammer speed about its own. The bass fold is the branch's for the third stage running, and the felt is still not identified. The two findings on the bass terms are put to the reviewers. A listening set is rendered and unheard. Nothing is ported. |
+| A8, stage 10 (the fastest-key speed pinned) | Registered and run 2026-11-27 on the maintainer's go (decision 10), under the physics review's prior on v_max of 3.3 to 3.8 m/s. Its known answer failed as coded; the cause was the comparison statistic, which is corrected, and a blind test on the top-up block passed. Two blocks pooled. **Step 3 the same day:** a candidate (pool pair 9917) and five of the six corners stand at a central speed; the lower k corner cannot be built. The candidate passes criterion 2 at C2 by 0.07 dB, less than stage 9's; both expectations of a larger margin failed. Each instrument is consistent at the 11 mm edge only in a band of 1 to 16 % of hammer speed about its own. The bass fold is the branch's for the third stage running, and the felt is still not identified. The methods reviewer ruled on the candidate's label (the two bass terms bind at once; nothing measured chooses it over stage 9's candidate) and found no methods reason against pausing: **no further stage under the same terms** until a hammer speed, the shield's clearance or a physics ruling on the two bass terms arrives. The physics review has that question. A listening set is rendered and unheard. Nothing is ported. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -4827,6 +4827,78 @@ candidate and the branch are stage 9's rows, on the same law).**
   and the velocity spans within 0.5 dB. The -120 mm plane deepens the bass fold, as before.
 - **Not in the table:** both top-reed geometries; the keyboard balance; checks 10a and 10b;
   check T2.
+
+**The methods reviewer's ruling on stage 10's result (2026-11-27), and what it registers.** It
+read the record at the commit that holds the result, and the speed-window tool.
+- **The candidate's label. The reviewer's wording governs:**
+
+  > Stage 10's candidate: the nearest pair that builds (the eighth nearest) to the pool's
+  > median in every pin, v_max included; it sits at the 38th to 69th percentiles of the
+  > pinned coordinates. At its built voicing, the let-off at its primary point and the 11 mm
+  > edge both hold only from 3.50 to 3.53 m/s, a band within the tools' resolution: both
+  > terms bind at once. Its own 3.53 m/s is the top of that band because the build voices A1
+  > to the edge there. It passes criterion 2 at C2 by +0.07 dB (+0.16 dB at -120 mm), inside
+  > that bar's own uncertainty (the drag band alone moves the bar by -0.3 to +1.2 dB), and
+  > both registered expectations of a larger margin failed. Its p 1.5 corner is outside the
+  > model. Nothing measured chooses it over stage 9's candidate.
+
+  - *Three things were wrong in the label this work proposed.* "The pool's median in every
+    pin" is false: it is the nearest pair that builds to that median. "Consistent at the
+    11 mm edge from 3.50 to 3.53" puts both ends on the edge, and only the top end is the
+    edge; the band is where both bass terms hold. And "1 %" is not a measured width: the
+    tools' own tolerance on a tip or a reach is 1 %, and a tip moves roughly in proportion
+    to speed, so a window of 1 % reads as both terms binding at once.
+  - *Construction and information are kept apart.* That v_max sits at the top of the band is
+    construction: the target cannot be built as it stands, so the nearest pair that builds
+    lands on the active constraint, and the build voices A1 to the edge at v_max. The band's
+    width is the information: at the pool's centre the two bass terms leave almost no room
+    in speed.
+  - *A fact beside the third point (this work's):* the build's stored margins at the
+    candidate's own v_max give the same band without the speed grid. The reach is 0.03 mm
+    over its 3.2 mm gap (0.9 %) and the tip 0.01 mm inside the 11 mm edge (0.1 %).
+- **The registered label test is reported as passed as written, with the finding beside it;
+  the finding governs the labels' words.** Every window ends under 4.37 m/s, which is true.
+  - A registered result is never withdrawn by a later finding. But this test was report-only
+    and decides nothing, and the finding shows that it asked the wrong question. Six of the
+    seven bands end under 3.8 m/s, so a higher ceiling is not what threatens these
+    instruments; any v_max off an instrument's own band does.
+  - Each instrument's label carries its band and names the reeds that set its two ends (the
+    speed windows' table above).
+  - *The reviewer's own miss, as it states it:* it set the label's condition at the upper end
+    alone, on the unstated premise that a window would span most of the prior. Asking for the
+    lower end in the report is what exposed it.
+- **Pausing: no methods reason against it, and reasons for it.**
+  - *Three facts fit together and describe a ridge; the ridge is the reviewer's inference.*
+    The posterior on v_max equals the prior, cut and uncut alike. Each instrument is
+    consistent only in a narrow band of speed, and where that band sits depends on its other
+    coordinates. The candidates moved when the prior on v_max moved (hammers 1.3 to 1.7
+    times, z* 1.4 to 1.7 times).
+  - On that ridge v_max trades against the hammer, the felt and the voicing, and the prior
+    picks the position along it. More draws under the same terms express the prior again; no
+    number of draws resolves it.
+  - The bass fold and the narrow bass span are the same in every instrument over three
+    stages, so they are not sampling questions either.
+- **Registered with the pause** (the reviewer's conditions on this work's recommendation).
+  1. *The wording:* no further stage **under the same terms**. A stage under a revised term
+     is a different stage.
+  2. *What restarts it, each with what it replaces:*
+     - a measurement of hammer speed replaces the prior on v_max (its floor and ceiling are
+       judgements);
+     - a measurement of the shield's clearance replaces the 11 mm row and the pooling of the
+       rows;
+     - a physics ruling on the let-off's primary point or on the 11 mm row replaces that
+       term.
+  3. *The proxy's bar* is known to pass falsely at 3.671 mm. Any later stage that uses it
+     calibrates it again first, on the 64 builds.
+  4. *How the two candidates differ* is stated in Finding 2's words: through the prior on
+     v_max, a judgement, and the pairs that the edge lets through at each speed.
+  5. *The pause leaves what ships exactly where it is:* the maintainer's open call. Nothing
+     in stage 10 moves it toward either candidate or away from the branch.
+  - Whether to pause is the maintainer's call, as a matter of timing. From the methods side
+    the pause is the correct state to leave this in.
+- **This work's recommendation, as conditioned:** no further stage under the same terms until
+  one of the three inputs above arrives. The physics review has the question on the two bass
+  terms; its answer is not yet back.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
