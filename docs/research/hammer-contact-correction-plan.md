@@ -7235,6 +7235,102 @@ C2's margin does not move, at either plane. The label stands.**
   ±12 mm, and whether the strike model holds for a hammer that stays on the reed for most
   of a period.
 
+**The physics review on the wider law's result and the long contacts (2026-11-28), and the
+read of the builds' contact counts: registered before it is run.** It read the record
+through the contact check's result. Its checks are model evaluations of its own, each guess
+registered before its run.
+- **The hold's bias: this work's estimate is right and the sizing's error was the swing, not
+  the law.**
+  - Criterion 2's fall is the first window less the last, so the hold enters through the
+    first window alone, at the swing the reed has decayed to by 0.1 to 0.2 s. It had sized
+    the bias at the ff swing.
+  - *Its check:* each build's own reed windows put the first window's peak at 0.80 to 0.83
+    of the ff swing (pair 4009: 3.00 mm from 3.64 mm). That swing through the wider law,
+    held at ±3 mm against whole, reproduces the measured change within 0.99 to 1.05 on
+    every build whose change exceeds 0.01 dB, at both planes. Below 3.5 mm the measured
+    change is a flat +0.001 dB that its model lacks, which is known answer 5's floor.
+  - A steady sinusoid at the ff swing through the wider law gives 0.127 dB at 3.66 mm,
+    against its 0.113 from the earlier solve. Two of its guesses failed on the swing, and
+    "sits low by 0.1 mm" is withdrawn.
+- **The straight tail: a bound where a law exists, and past about 14 mm no law exists.**
+  - A straight tail at the end slope bounds the difference between the true and the held
+    law wherever the law's slope past the edge never exceeds its end value. The law need
+    not keep flattening; it need only not steepen.
+  - Only the hammer's side enters: these are upswings past the fingers, and the free bounds
+    afterwards stay inside 12 mm. So the far closure does not enter, nor the regrowth at
+    the -120 mm plane.
+  - On that side the bass tables' slope falls steadily, with one sign, from 0.06 to 0.09 of
+    the peak at 6 mm to 0.014 to 0.021 at 12 mm, at both planes. It expects the fall to
+    continue (an inference).
+  - **The solve's grounded top boundary sits at 13.975 mm,** at both planes. Reaches of 15.4
+    to 23.4 mm put the reed past it, where there is no solved law for either the hold or
+    the tail to stand in for. The tail bounds a reed rising into open space. If metal lies
+    over the tip, the case is a collision and not a law. It would keep "not sized" for the
+    onset and not call it bounded. The contact check's residue stands either way.
+- **Whether the strike model holds there: the beam holds; the contact does not, and the free
+  swing it leaves is ill-conditioned.**
+  - *A correction to this record's wording, which the build records confirm.* Stage 10's
+    and 11's long-contact corner (pair 14197) is not a ride: at A1 it makes two contacts
+    totalling 6.5 ms, the first 3.4 ms, before the integrator's stop at 13.5 ms. Stage 11's
+    candidate makes one contact of 2.8 ms and stops at 7.4 ms. Calibration pair 5482/code
+    does ride: its first contact is 2.4 ms and its second about 13.7 ms, three quarters of
+    a period. The blocks above say that the hammer "stays on the reed for 13 to 21 ms" and
+    "leaves for good"; those times are the integrator's stop, and the contact itself is as
+    given here. The reaches are as recorded.
+  - *The beam:* an inextensible elastica under a point load at the strike point gives an
+    excursion 2.8 % under the linear one at 23.4 mm (a tip swing of 0.31 of the length) and
+    1.1 % under at 15.4 mm.
+  - *The contact:* at pair 5482's peak the reed slopes 24 degrees under the felt and the
+    struck point draws back 2.5 mm (pair 14197: 15 degrees, 0.8 mm). The model keeps a
+    vertical force on one material point. Gripping at 24 degrees needs a friction of at
+    least 0.45, and no felt-on-steel figure is held. The strain at the clamp is 0.0043, 1.6
+    to 2.4 times the free swings' extremes; no limit is compared.
+  - **With two or more contacts the free swing is set by when the returning reed meets the
+    following hammer, and that is ill-conditioned.** With this work's integrator and the
+    strike point moved by ±1 mm, the free swing changes by -4 to +4 % on the candidate (one
+    contact); by -4 to +18 % at A1 and -8 to +55 % at C2 on pair 5482; and by -30 to +30 %
+    at A1 and -36 to +41 % at C2 on pair 14197. Its registered guess was under 10 %, and it
+    failed.
+  - *An omitted force of known size does the same.* The integrator has no weight on the
+    hammer, and neither has the engine. With the hammer's weight added, the candidate moves
+    by -0.5 %; pair 5482 by -3.1 % at A1 and +9.6 % at C2; pair 14197 by +11.3 % and
+    +11.0 %. That guess held.
+  - **So on notes with more than one contact the model does not resolve the free swing to
+    better than roughly 10 to 20 %,** for effects it omits: the weight, slip or felt shear,
+    and the hammer's arc (unsized). Every reading of those notes carries this, criterion 2
+    included. Its earlier statement that the strike holds covers single-contact strikes.
+- **Whether that regime is physical: it is ordinary impact mechanics, and its output is
+  what the model does not resolve. That is a validity limit with a mechanism.**
+  - A hammer heavier than the reed's effective mass at the struck point cannot leave on its
+    first contact. At A1 the reed's mode-1 effective mass at the patch against the hammer's
+    is 2.50 g against 5.58 g on pair 5482, 4.37 g against 3.32 g on pair 14197 (on soft
+    felt), and 8.15 g against 3.18 g on pair 17963, which makes one contact.
+  - Whether a 200A sits in this regime depends on the bass hammer mass and the strike line,
+    and neither is held. So the draws are not outside the physics.
+  - **The limit it proposes: one contact at ff.** A note whose ff strike makes more than one
+    contact has a free swing the model does not resolve. The integrator already counts
+    contacts. Its evidence is four multi-contact notes on two builds against two
+    single-contact builds, a small sample. Whether to label or to exclude is the methods
+    reviewer's.
+- **The read of the contact counts, registered here before it is run**
+  (`local-docs/pickup-rev/widemid/contacts_read.py`). It reads stored build records and
+  computes nothing: every build's record holds each note's number of contacts at ff.
+  - *Why:* the methods reviewer will need to know what a limit of one contact at ff would
+    touch before it rules on label against exclusion.
+  - *Seen before this registration:* the counts at A1 and C2 of three builds (pair 14197:
+    two and two; stage 11's candidate: one and one; pair 5482: two and three), which agree
+    with the physics review's own. Earlier stages reported contact counts as report lines;
+    this session has not looked at them.
+  - *What is read.* For stage 11's 38 built pairs and two p corners, and for the 64
+    calibration builds: the contacts at C2 and at C4, and how many of the 64 notes make more
+    than one. Beside them, criterion 2's stored verdict at that note at the -12 mm plane
+    (through the wider law at C4, for the builds read through it).
+  - *What it decides:* nothing. It is put to the methods reviewer with the physics review's
+    limit.
+  - *Guesses.* Of stage 11's eight standing instruments, all but the long-contact corner
+    make one contact at C2 and at C4. Of the 30 pairs blocked at C2 in stage 11, at least 25
+    make one contact at C2, so their blocks are resolved readings.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
