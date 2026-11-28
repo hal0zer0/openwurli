@@ -4749,6 +4749,10 @@ is picked by ear.
     gain applied is 0.57 dB. The single notes are untouched.
   - A certain "worse" on the candidate against the median-k instrument is the reject under the
     mapping: a finding that a coordinate the rule left free can be heard.
+- **Label added 2026-11-27 (the range check at ff, recorded under stage 11): the long-contact
+  corner of this set has fourteen middle reeds, F3 to F#4, past the solved pickup law at ff
+  (up to 3.72 mm against 2.915 mm).** At the hardest strikes its middle register is heard
+  through a held law. The other six instruments are inside on every note.
 
 **Stage 9's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage9/listen/`). Listening is optional,
@@ -4795,6 +4799,10 @@ and nothing is picked by ear. No response to stage 8's set has been recorded.
   are matched at -45.2 and -41.5 LUFS integrated at the -12 mm plane and at -45.1 and -41.4
   at the -120 mm plane; the largest gain applied is 0.47 dB. Nothing clips: the largest peak
   in the set is -25.1 dBFS. The files are quiet, as stage 8's are.
+- **Label added 2026-11-27 (the range check at ff, recorded under stage 11): the upper k
+  corner of this set has eleven middle reeds, between F3 and E4, past the solved pickup law
+  at ff (up to 3.11 mm against 2.915 mm).** At the hardest strikes its middle register is
+  heard through a held law. The other four instruments are inside on every note.
 
 **Stage 10's difference table (2026-11-27; `local-docs/pickup-rev/stage10/table/`; stage 9's
 candidate and the branch are stage 9's rows, on the same law).**
@@ -6499,6 +6507,140 @@ registered 2026-11-27 before it is run** (`local-docs/pickup-rev/stage11/range_c
 - **Guesses.** No build of the 64 fails criterion 2 at C4 with C4 inside its range. Stage 8's
   long-contact corner has middle reeds past their range at ff, and no candidate in any set
   does.
+
+**The range check at ff: result (2026-11-27; `local-docs/pickup-rev/stage11/range_check_64.json`
+and `range_check_listen.json`). On the 64 calibration builds criterion 2 at C4 has never failed
+with C4 inside its solved law. Two of the three unheard listening sets hold one instrument
+each whose middle reeds pass the law at ff.**
+- **The known answers pass.** On every note of every instrument the re-struck mode-1 swing
+  equals the stored one. The calibration file's C4 swing as built equals the re-struck one on
+  all 60 sample builds. The engine's own range test, run in the branch's tree, passes for the
+  branch's instrument at its v_max.
+- **The 64 builds, C4 at ff against criterion 2's stored verdict at C4:**
+
+  | | Passes at the -12 mm plane | Fails at the -12 mm plane | Passes at the -120 mm plane | Fails at the -120 mm plane |
+  |---|---|---|---|---|
+  | C4 inside its range (28 builds; bound 1.43 to 2.91 mm) | 28 (+0.63 to +1.74 dB) | 0 | 28 (+0.86 to +1.77 dB) | 0 |
+  | C4 past its range (36 builds; bound 3.00 to 4.93 mm) | 13 (+0.001 to +0.54 dB; to 3.55 mm) | 23 (-0.11 to -1.35 dB; from 3.66 mm) | 16 (+0.008 to +0.78 dB; to 3.81 mm) | 20 (-0.012 to -1.06 dB; from 3.84 mm) |
+
+  - **No failure lies inside the range.** The 23 builds that fail at either plane have a C4
+    bound of 3.66 mm or more, 0.74 mm past the limit of 2.915 mm. The 41 that pass at both
+    reach 3.55 mm.
+  - 40 of the 64 have some note past its range at ff, all in the middle register: reeds 21
+    to 42, and on one build reed 43 by 0.02 mm. The largest bound is 5.67 mm. No bass reed
+    passes its range on any of them (the largest bass bound is 9.57 mm of 11.915). The 24
+    with every note inside all pass at C4 at both planes.
+  - *Of the 60 that are a weighted sample of stage 8's pool, 36 have a note past its range at
+    ff.* So about three fifths of what that pool weighs lies outside the solved law in the
+    middle register at ff. The rule registered above would exclude them as "outside the
+    model's solved range".
+- **By the ruling, the ceiling on C4's swing is labelled "rests on readings past the solved
+  law" in every stage that used it:** stages 8 to 11, at 3.72 mm and then at 3.67 mm.
+  Nothing is weighed or built again.
+- **The listening sets, per instrument, at ff:**
+
+  | Set | Inside on every note | A note past its range |
+  |---|---|---|
+  | Stage 8's (seven instruments) | the candidate; the short-contact corner; the stiff felt instrument; the instrument at a strain floor of 0.12; the median-k instrument; the branch's instrument | **the long-contact corner:** fourteen reeds, F3 to F#4, up to 3.72 mm of 2.915 |
+  | Stage 9's | the candidate; the stiff-felt and soft-felt corners; the branch's instrument | **the upper k corner:** eleven reeds between F3 and E4, up to 3.11 mm |
+  | Stage 10's | the candidate; the upper k, stiff-felt and soft-felt corners; the branch's instrument; stage 9's candidate | none |
+
+  - Those two corners are labelled so in their sets: at the hardest strikes their middle
+    register is heard through a held law. Stage 10's set is clear of it. Stage 10's
+    candidate comes within 0.07 mm at C4 (2.85 mm).
+  - Three of stage 8's seven (the two felt instruments and the median-k instrument) were
+    checked in a second run, after that set's amended list was read again
+    (`range_check_listen_s8_added.json`).
+- **The guesses.** No build of the 64 fails criterion 2 at C4 with C4 inside its range:
+  **holds**. Stage 8's long-contact corner has middle reeds past their range at ff, and no
+  candidate in any set does: **holds**. Stage 9's upper k corner was not foreseen.
+- **A correction to the ruling's block above:** v_max is struck in three tests and not two
+  (the port's velocity ladder, a timing probe of the contact integrator, and the range test).
+  None of the three renders through the pickup, so the answer given there stands.
+
+**The physics review on stage 11's result and the range limit (2026-11-27).** It read the record
+through the ruling above, and checked the stored pickup tables read-only by its own model
+evaluation: quasi-static, mode 1 alone, a sinusoid through the law, weighted by the engine's
+pickup network and not by the full chain.
+- **The shallower fold at the -120 mm plane: this work's inference holds, and the model does
+  not resolve the fold's depth at ff swings.**
+  - The fundamental against swing, through the bass law at the technician's gaps: at the
+    -120 mm plane it has a null at 7.2 mm and grows again beyond it (28 dB under the law's
+    own peak at 8.2 mm, 20 dB under at 10.8 mm). At the -12 mm plane there is no null up to
+    13 mm (17 dB under at 8.2 mm, 20 dB under at 10.8 mm). The renders show the same
+    pattern: stage 10's candidate, with A1 at 8.2 mm, reads 31.2 / 15.8 dB under, and
+    stage 11's, at 10.8 mm, 21.0 / 18.7 dB.
+  - *Why:* past the slot the fundamental is what is left when the law's two flanks cancel,
+    and the far tails decide that remainder. The far-side closure sets those tails, and
+    neither closure is a conductor in evidence. The two closures differ by 11.5 dB at
+    8.2 mm.
+  - "Deepened" is true at the -12 mm plane, where its registered guess held. That plane is a
+    closure and not a 200A. What lies below a 200A's bass tips, and how far down, is an
+    observational read, and whether to allow one is the maintainer's call.
+- **Whether the strike model holds at these swings: the reed and the strike hold; the law's
+  tails do not.** By a one-mode treatment of the inextensible cantilever to quartic order, at
+  a tip swing of 0.16 to 0.19 of the length:
+  - the pitch moves by under 0.1 % (hardening from curvature and softening from axial
+    inertia nearly cancel), so the hammer meets a reed within 3 % of linear;
+  - the linear model omits a tip that draws back 1.1 to 1.6 mm and tilts 13 to 16 degrees at
+    the extremes. Within ±3 mm, where the law is steep, both are under 0.07 mm and 4
+    degrees. They belong to the tails, with the closure;
+  - the surface strain at the clamp is 0.0018 to 0.0022 at ff and 0.0021 to 0.0027 at v_max.
+    The steel's grade is not held, so no limit is compared;
+  - nothing new is in reach: above, no sourced object; below, the hammer at the strike line,
+    which the strike model already follows as a second contact.
+- **The bass law held beyond ±12 mm is harmless on content.** The tables end with a slope of
+  0.015 to 0.022 of the peak. Against a linear tail at the end slope the weighted level
+  moves by under 0.001 dB at 12.3 and 12.7 mm. The four blocks read there are by 0.79 to
+  0.98 dB and would stand on a wider law. Relabelling them is a validity label and the
+  methods reviewer's.
+- **Criterion 2 at C4 past ±3 mm: the mechanism is physics; the number rests partly on the
+  hold, and the hold's direction is known.**
+  - The middle law is not flat at ±3 mm: its slope is 0.08 to 0.15 of the peak there.
+  - The solve of 2026-11-23 cannot settle a verdict, but its slopes at ±3 mm match the
+    present table's, so it sizes the hold: the held law reads low by 0.03 dB at 3.24 mm,
+    0.08 dB at 3.5 mm, 0.11 dB at 3.65 mm and 0.14 dB at 3.77 mm.
+  - The hold lowers the early windows alone, so it can only shorten criterion 2's fall. **A
+    pass at C4 read past ±3 mm stands. A failure by less than the bias is undecided.** Of
+    this stage's three: 21294 (-0.09 dB) lies inside the bias, 4196 (-0.13 dB) at its edge,
+    and 15799 (-0.21 dB) outside it. The long-contact corner's +0.43 dB does not rest on
+    the hold. The step in its waveform at the crossing is a separate matter, for listening.
+  - *The ceiling is physical,* since the whole law flattens by ±12 mm. But the proxy's bar
+    was calibrated on verdicts biased toward failure across its overlap, so it sits low, by
+    roughly a tenth of a millimetre.
+  - *Its guesses, registered for a whole middle law at the technician's gap at both planes:*
+    21294 passes at C4 at the -12 mm plane; 15799 still fails; the recalibrated bar rises,
+    by under 0.3 mm.
+- **The range test's speed: on content it binds at the velocity map's top, tied to the map**
+  (an inference). A law's edge matters only where output is read through it, and no render
+  through the pickup above 2.9 m/s is named. The real instrument does reach v_max; the
+  product does not render it. If the map's top is ever raised, the wider law comes first.
+  The reach at v_max stays as a report line.
+  - This goes to the methods reviewer for its sign-off, as its ruling requires. Until then
+    the test is unchanged and Finding 2 stands as written.
+- **What criterion 2 at C2 measures at these swings** (for Finding 1; no advice on the bar).
+  - The weighted level's slope against swing is 1.0 at 2 mm, 0.50 at 4 mm, 0.36 at 6 mm,
+    0.22 at 10 mm and 0.19 at 11.5 mm.
+  - The criterion passes when the output falls at least half as fast as the reed. From an ff
+    swing of 8 to 12 mm it passes only if the later windows get below about 4 mm.
+  - So it is a ceiling on the ff swing, set by the law near the slot, the two seconds of
+    decay (the drag and the floor) and the bar of one half. That is why the margins cluster
+    at zero. Unlike the fold, it hardly depends on the closure.
+- **This work's reading of the two reviews together, for the maintainer; nothing is decided
+  here.**
+  - *The smallest of the 64 calibration failures equals the hold's bias as the physics review
+    sizes it:* it fails by 0.11 dB at a C4 bound of 3.66 mm, where the bias is 0.11 dB. The
+    next fails by 0.20 dB at 3.76 mm, against a bias of 0.14 dB.
+  - *The two rulings pull apart on the middle register.* The methods rule excludes a pair
+    whose ff strike passes the law. The physics review finds a pass read there sound and a
+    failure biased by 0.03 to 0.14 dB. Three fifths of the pool's sample pass the law at
+    ff, so which reading governs decides most of the pool. That is put to the methods
+    reviewer.
+  - *A whole middle law would remove the question:* reeds 21 to 42 solved past ±3 mm at the
+    technician's gap at both planes. It would also settle the proxy's bar and clear the two
+    listening-set corners. It is field solves, which are the maintainer's go; the two
+    ±3 mm solves of that section took 19 and 25 minutes, and the wider one is not yet
+    sized.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
