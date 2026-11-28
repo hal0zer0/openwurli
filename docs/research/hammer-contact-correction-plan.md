@@ -6712,6 +6712,116 @@ and that criterion 2 reads the full chain's level in windows of 100 ms.
     so the solve is sized first and put to the maintainer; the check is run only if he
     declines the solve.
 
+**The wider middle pickup law: registered 2026-11-28 before any solve, on the maintainer's go**
+(`local-docs/pickup-rev/widemid/`). By the second ruling it replaces the engine check. It is
+solved at the shipped settings, so the table could ship. Nothing is ported by this registration.
+- **Seen before this registration.**
+  - Everything in the blocks above: the 64 builds' stored margins and C4 bounds, stage 11's
+    result, the physics review's sizing of the hold and its three guesses.
+  - Of the solve of 2026-11-23: its settings and its knot spacing. This work has read none of
+    its values.
+  - Nothing of this section past ±3 mm has been solved at the technician's gap.
+- **The solve.** Reeds 21 to 42 at the technician's side gap of 0.203 mm, the fingers' total
+  charge, a grid of 0.0025 mm, the direct solver: the settings of the table the builds are read
+  through.
+  - Knots every 0.1 mm from 3.1 to 12 mm on both sides of the slot, as the bass sections'
+    flanks were solved: 180 knots at each plane (-12 mm and -120 mm).
+  - The same 180 knots on a grid of 0.005 mm at the -12 mm plane, for known answer 6.
+  - Never more than two solves at once, in a resumable unit, niced.
+  - The end correction needs no solve: its 51 knots at this gap already span ±12 mm at both
+    planes.
+  - The flank is merged into the stored section and the four end corrections are chained on, as
+    the stored table was built. The engine's table is sampled every 0.025 mm from the
+    smoothing spline at the section's registered strength.
+- **Known answers, before any build is read through the wider law.**
+  1. *The knot step, before the solve starts.* The stored section, thinned to 0.1 mm beyond
+     ±1.5 mm and smoothed the same way, reproduces the full section's law from 2 to 3 mm on
+     each side within 1e-4 of the law's range, the size of the smoothing's own largest
+     residual. If it does not, the first 1.5 mm of each flank is solved every 0.05 mm.
+  2. *The chain.* The same chain on the stored sections reproduces the stored table exactly, at
+     each plane.
+  3. *The law inside ±3 mm.* The wider section's smoothed law is compared with the stored one
+     knot by knot, before normalising. Reported: the largest difference within 2.5 mm of the
+     slot and from 2.5 to 3 mm, as fractions of the stored range. The stored spline ends at
+     ±3 mm, so a difference near its ends is expected and is the stored table's.
+     - *The unit moves.* Every section is normalised by this section's full swing, which grows
+       with its range. The pipeline re-holds the level anchor, as it always has, and criterion
+       2 is a fall within one note.
+  4. *The pipeline.* A tree made from the present commit, on the stored table, reproduces the
+     stored criterion-2 readings and anchor of stage 11's candidate exactly at both planes.
+     The trees until now were made from an earlier commit; the crates differ from it by one
+     test and by comments.
+  5. *Builds that never leave ±3 mm.* On the wider table, stage 11's candidate and the two
+     calibration builds with the largest C4 bound among those with every note inside
+     (2.52 and 2.53 mm) reproduce their stored margins within the numerical band: 0.02 dB at
+     C4 and 0.01 dB at C2.
+  6. *The grid in the flank.* The build of the 36 whose margin through the wider law at the
+     -12 mm plane is nearest the bar is scored again on a table whose middle section is solved
+     on the 0.005 mm grid throughout. Its C4 margin moves by less than C4's band. If it moves
+     by more, the band for a C4 reading past ±3 mm is the measured change. The largest
+     difference between the two grids' laws past ±3 mm is reported.
+- **C4's numerical band, stated as the first ruling asked: 0.02 dB.** It is the one measured
+  change of a C4 margin between grids (the end correction's two grids, on stage 11's
+  candidate). C2's stays 0.01 dB. A C4 margin within 0.02 dB of the bar is undecided on this
+  grid: it is reported so and counts neither way. No finer grid is solved for it here.
+- **The range check, in the pipeline from this run on** (the first ruling's requirement, under
+  the second's conditions).
+  - It is the engine's own computation. The range test's reach (the motion during the contact
+    and the free reed's bound, at the ends of the contact scale) is factored into a helper
+    that the gate and a report share. The report prints each note's reach at the velocity
+    map's top and at the instrument's fastest key, beside its law's range. The change is to
+    the engine's tests alone and changes no sound.
+  - It runs in the build's own tree on the build's own tables, before criterion 2 is read. A
+    build with any note past its law at the map's top is not read: it is excluded as "outside
+    the model's solved range". Every reading of the criterion tool is a strike at the map's
+    top, so the swing read is the swing checked.
+  - The reach at the fastest key is a report line and blocks nothing.
+  - *Known answers:* the branch's instrument passes. The gate passes after the refactor as
+    before it. On the stored table, stage 11's long-contact corner is flagged on at least the
+    reeds the free bound flagged (F3 to C#4).
+- **What is built and read.** The pipeline is stage 11's, unchanged but for the tree's commit,
+  the wider table and the range check.
+  - *The 36 calibration builds whose C4 bound passes ±3 mm at ff:* criterion 2 at C4 at both
+    planes.
+  - *Stage 11's built pairs whose C4 bound passes ±3 mm at ff,* among them proposals 21294,
+    4196 and 15799 and the long-contact corner.
+  - *The standing corners of earlier stages that rest on such a reading:* stage 8's
+    long-contact corner, stage 9's upper k corner and stage 10's long-contact corner.
+  - The 28 calibration builds with C4 inside ±3 mm keep their stored verdicts, since their
+    readings never left the solved law. Known answer 5 tests that on three builds.
+  - No C2 verdict is read again. The bass law is unchanged, so a C2 reading on the wider table
+    is a known answer and nothing more.
+- **The read.**
+  - Per build and plane: the margin through the wider law beside the stored margin through
+    the held law, and their difference against the C4 bound, beside the physics review's
+    sizing (0.03 dB at 3.24 mm, 0.08 at 3.5, 0.11 at 3.65, 0.14 at 3.77).
+  - The verdicts that change, each way, at each plane.
+  - The proxy's bar, calibrated again by its registered rule, unchanged, on the 28 stored and
+    the 36 re-read verdicts.
+  - The physics review's three guesses, scored.
+- **What it decides, and what it does not.**
+  - The verdict of criterion 2 at C4 for each build read is the one through the wider law.
+    For those builds the reading in three parts and the label "rests on readings past the
+    solved law" fall away.
+  - The bar's recalibrated value is recorded as the ceiling on C4's swing for any later
+    stage. *No stage is weighed or built again by this registration.* Whether a changed bar
+    reopens stage 11's weighing is put to the methods reviewer with the result.
+  - A standing corner that fails through the wider law is labelled so in its stage and in its
+    listening set's registration. One that passes loses "pending the engine check". The
+    listening files stay as rendered, through the held law, and keep that label until they
+    are rendered again.
+  - Nothing is ported and no instrument is picked.
+- **Guesses.**
+  - *The physics review's, registered by it:* 21294 passes at C4 at the -12 mm plane; 15799
+    still fails; the bar rises, by under 0.3 mm.
+  - *This work's:* no stored pass becomes a failure at either plane. Every margin through the
+    wider law is at least the held one less the band. At most three of the 23 failures at the
+    -12 mm plane and at most four of the 20 at the -120 mm plane become passes. The
+    recalibrated bar lies between 3.67 and 3.90 mm. Every known answer holds, and the knot
+    step passes as it is.
+- **Cost, as sized:** about three hours of field solves at two at a time, then about three
+  hours of builds (some 45 instruments at both planes).
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
