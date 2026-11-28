@@ -3944,6 +3944,14 @@ physics review agrees on the principle).**
     a dim band is the spine's face. Otherwise at least 5.3 / 2.4 mm.
   - A Model 200's stock comb (unscaled) has its treble-side fingers ending near the solder's near
     end, so its overlap may be shorter.
+  - **Corrected by the reader, 2026-11-27** (found during a later read of the bass end; the
+    correction plan, "The plan-view read: result"). Nothing shipped changes.
+    - The "otherwise at least 5.3 / 2.4 mm" above mixed plan and image: a vertical face sits in
+      plan at its bottom edge. If the dim band is any part of the pickup's spine, its top face or
+      its front face, the gap is the first reading (3.5-3.9 and 1.7-2.5 mm), which is the one the
+      shipped corners use. The larger gap survives only if the band is not the pickup at all.
+      Still not settled; a top-down view of a 200A favours the first reading.
+    - The unit called "a Model 200" in the bullet above is a 214.
 - **Why a new set.** G's spine corners ended the fingers at or before the tip, with a detached
   spine 1.0 mm beyond it. That is not this shape. G's scores stand for its own bracket; this set
   adds the measured shape.

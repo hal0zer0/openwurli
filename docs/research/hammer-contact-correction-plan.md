@@ -5346,6 +5346,66 @@ by this work against the project's own notes).**
   technician's word. A 200A owner's description (2002) has a comb-shaped shield on the bass
   bar only, insulated from the pickup by grommets.
 
+**The plan-view read: result (the drawing reader, 2026-11-27; held material alone; nothing
+measured). On the one held unit that shows the three lowest reeds from above with a comb in
+place, open notches lie over the tips of the two lowest, and probably the third. Whether that
+unit counts toward the term is put to the methods reviewer, and the term's content to the
+physics review.**
+- **Only one held unit shows reeds 1 to 3 from above with a comb in place: the
+  technician's.** He calls it "a dissembled 200A". That is not established independently,
+  nor is it established that his two videos show one unit.
+  - *Reed 1: a notch, open in both combs.* Sure. Looking down the reed: the pickup's spine
+    face, a dark void, then the reed's end.
+  - *Reed 2: a notch.* Sure. The same sequence, in two frames.
+  - *Reed 3: a notch, probably.* Not sure: a faint lit end in the same place as reed 2's, in
+    the same two frames, and a third frame shows no edge. No tooth crosses the reed anywhere
+    in its notch, so a tooth is excluded as far as the reed is seen.
+  - *Not the end flange:* the shield's bass end piece, a turned-down corner, lies outboard of
+    the first notch, beside reed 1 and not over it.
+  - *The state of the unit.* The upper comb is screwed down with its notches over the
+    pickup's. The unit is mid-repair, with a hand on the reeds, so "undisturbed" cannot be
+    asserted. No top hum shield is in any frame; the damper rods stand uncovered behind the
+    bar.
+  - *Which plate.* The comb in view is the upper of two, the one the technician calls "just
+    an RF shield". By its position, directly over the pickup comb and screwed down, it is the
+    reed bar shield and not the top hum shield.
+- **The other units, reports only.**
+  - *The 206A:* the three tips cannot be seen. The flange in that view is the plate's end
+    face, square to the bar, and it is in the line of sight; it is not shown over the tip.
+  - *The clip that gave A1's strike point* (model not established): the three tips are behind
+    the plate stack's end face and cannot be seen.
+  - *A 214 with a retrofitted aluminium comb:* each of the three reeds runs into a narrow
+    notch and is seen up to its end with no void, so its tip lies under the plate's solid
+    spine: neither a tooth nor a notch (moderately sure).
+- **The "half inch":** its upper comb is this same upper combed plate, the reed bar shield,
+  and not a top hum shield. No height was read.
+- **No held view shows a 200A's bass end from above with a top hum shield in place.** If that
+  configuration matters, the install video's frames are the next route, which needs its own
+  go from the maintainer.
+- **Against the registration.**
+  - *Does the technician's unit count?* The registered condition is a unit established as a
+    200A, with its reed bar shield in place and nothing visibly disturbed at the bass end.
+    The shield is screwed in place with its notches over the pickup's. The model rests on
+    the technician's word, and the unit is disassembled and mid-repair. This work does not
+    interpret its own condition after the answer: it is put to the methods reviewer.
+  - *If it counts,* the outcome is the registered second one for the two lowest reeds: a
+    notch on a 200A, so the term as a height over the tip is put back to the physics review
+    as possibly not applying.
+  - *This work's guess fails:* the top-down view does reach the three reeds, and it answers
+    for two of them.
+- **The reader's corrections to its earlier comb read, found while doing this** (they concern
+  the pickup's measured shape, in the revision record's study G2; a note is entered there).
+  - Its statement that the pickup fingers step out 2.5 to 3 mm beyond the shield's tooth line
+    is withdrawn: it was parallax between two combs at different heights that share one
+    outline in plan. The bass comb's overlap and gap stand; both were read in the pickup's
+    own plane.
+  - On the middle's dim band: if the band is any part of the pickup's spine, the gap is the
+    black lengths (3.5 to 3.9 mm at reeds 41 and 42, 1.7 to 2.5 mm at 44 to 47), which are
+    the shipped corners' reading. Its "at least 5.3 and 2.4 mm" mixed plan and image, and
+    survives only if the band is not the pickup at all. Still not settled, but the
+    technician's footage favours the shipped reading.
+  - The unit it called a Model 200 is a 214.
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
