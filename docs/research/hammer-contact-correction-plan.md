@@ -7424,6 +7424,80 @@ one contact at C2 at ff. This work's inference from stage 8's sample does not ca
   stopped by the drift guard were never built and this work has no ready list of them. The
   38 built pairs are in the block above.
 
+**The methods reviewer's ruling on strikes with more than one contact (2026-11-28), and the
+list it asks for: registered before it is run.** It read the three blocks above. The physics
+review's content is accepted as physics; its evidence is small (four notes on two builds),
+and where the line falls, at "more than one contact", is the physics review's to revise.
+- **A C2 or C4 reading on a strike with more than one contact at ff is unresolved. It counts
+  neither way, and it is not a label on a verdict.**
+  - *Why not a label:* the amendment for readings past the solved law turned on a bound with
+    a basis. None exists here: ±1 mm of strike point alone moves C2's free swing by -36 to
+    +55 %, the strike point's own range is not held, and slip and the arc are unsized.
+    Without a bound neither a pass nor a failure is a reading of the instrument.
+  - *In a loop* a pair cannot stand on such a reading and is not blocked by it. It is passed
+    over, labelled "unresolved at C2 (n contacts at ff)".
+  - *Stage 11:* proposal 23595 is relabelled from "blocked" to "unresolved at C2 (two
+    contacts)"; it is passed over either way. The 29 single-contact blocks are resolved
+    readings and stand. The candidate is untouched at C2 and at C4.
+  - *The way out* is the one for readings past the law: if the physics review gives a range
+    for the free swing with a basis, the margin's change across that range is measured at a
+    stated swing, and a reading in three parts follows.
+  - **It covers every gating reading, not criterion 2 alone:** the level-based F4 at its
+    velocities and the let-off at its speeds, each by the contact count at the reading's own
+    speed. The reviewer asks for a list, for stage 11's eight standing instruments, of
+    whether any gating reading other than criterion 2 falls on such a strike. If none does,
+    nothing more is needed.
+  - *Report-only readings on such notes* are labelled "a strike the model does not resolve
+    (n contacts)": the difference table, criteria 3 and 6, and the listening sets. That
+    includes the candidate's one such note.
+- **The long-contact corners: a label, and no rebuild now.**
+  - Stage 8's, and the pair that is stage 10's and stage 11's, are labelled "stands on a C2
+    reading the model does not resolve (n contacts at ff); under the one-contact limit it
+    would not stand. The long-contact side of the bracket lies where the model does not
+    resolve the bass."
+  - Stage 8's goes into its listening set's registration, and the maintainer is told before
+    he listens.
+  - In any later stage the corner loops run under the limit like every loop. Where a
+    corner's target lies in the unresolved region its label says "the nearest pair the model
+    resolves; its target lies where it does not", so that the corner is not read as
+    bracketing the pool's long-contact side.
+- **The pool's 0.28 at C2, in any later stage.**
+  - Criterion 2 is not a weighing term, so for it the 0.28 is a report line and the loop rule
+    above.
+  - A weighing term that reads such a strike is different. A later registration lists, per
+    term, the notes and speeds it reads and the share of weight whose strike there makes
+    more than one contact. The default is the validity cap's precedent: the unresolved
+    draws do not pass that term, and the share removed is reported and labelled "the
+    model's validity, not the instrument".
+  - The limit selects on the bass hammer's mass against the reed's effective mass and on the
+    strike line, and neither is held. So the edge rule and the pool's hammer-mass and k
+    percentiles are reported with the limit and without it. A validity limit must not read
+    as a finding that a 200A's hammers are light.
+  - Any departure from that default is argued in the registration, before weighing.
+- *Apart from this ruling:* the hammer's weight is omitted by both the integrator and the
+  engine. Whether to add it is a model default for the two reviewers. It would not lift
+  this limit, since slip and the arc remain.
+- No stage is running or proposed, and nothing in the ruling asks for one.
+- **The list, registered before it is run** (`local-docs/pickup-rev/widemid/gating_contacts.py`).
+  - *The gating readings of stage 11's re-check other than criterion 2, from the step-3
+    tool itself:* the level-based F4 reads the ff swings of C4 and of the three top notes
+    (C6, F#6 and C7); the let-off at the primary point reads the swing at the hammer's
+    crown of the ten lowest reeds (A1 to F#2) at the fastest-key speed, each at its voiced
+    strike offset. The validity cap reads the felt's peak compression, not the free swing,
+    and is not on the reviewer's list.
+  - *What is read and what is struck.* The ff counts of C4 and the top notes are in the build
+    records. The fastest-key strikes of the ten lowest reeds are struck again, as built,
+    for their contact counts; nothing is rendered.
+  - *Known answer:* each re-struck swing at the crown equals the build's stored one.
+  - *Seen before this registration:* the eight instruments' counts at C2 and C4 at ff, and
+    how many of each one's 64 notes make more than one contact (the candidate: one). Not
+    seen: which notes those are, or any count at the fastest-key speed.
+  - *Beside it, for the report-only label:* each standing instrument's notes with more than
+    one contact at ff, by name.
+  - *Guess:* C4 and the three top notes make one contact on all eight. At the fastest-key
+    speed the candidate's ten lowest reeds make one contact each, and the long-contact
+    corner's do not.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
