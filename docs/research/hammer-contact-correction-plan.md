@@ -38,7 +38,7 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | A3, then A5, A6, A7, A8 and A9 | The at-strike cluster level. The maintainer chose to wait for it (2026-11-26); the fallback is not taken. The Sensor's maintainers started that day. A3 is amended on the methods reviewer's ruling (a joint fit read sum-first, an accuracy known answer on the held-still strike, one member set on both sides). Since decision 6 the at-strike level serves the report on the layered set and no longer gates A5 to A9; how those steps run with the mode-2 rule report-only is asked of the reviewers. A5 is built on the technician's gaps for reeds 21-64. |
 | A7, stage 8 (the new sampling stage) | Registered 2026-11-26 under the physics review's prior, with no mode-2 term and no constraint on the stiff end; tooling built and its known answers passed. The methods reviewer ruled it sound to draw under, with two report lines added and step 3's rule 4 amended, all registered before the draw. **Run 2026-11-26:** the stopping rule is met on the first generation and both expectations hold; the pool is the prior with the soft end of the strain trimmed, and the felt is not identified. **Step 3 run the same night:** a candidate and two corners stand and pass criterion 2 at both planes; the corners differ in hammer mass and hardly in felt, and criterion 2 cuts the pool's long-contact end. Both are put to the reviewers. |
 | A8, stage 9 (the bass strike point brought in) | Registered and run 2026-11-27 on the maintainer's go: 12,000 new draws, the known answer against stage 8 passed, no top-up. A frame of video measures A1's strike at 0.50 of its length on one Wurlitzer of unestablished model, and the primary pool strikes A1 at 0.44 to 0.56. **Step 3 the same day:** a candidate (pool pair 110) and five of the six corners stand; the lower k corner cannot be built. The technician's "about halfway" gives the same pair. Its bass is the branch's again and criterion 2 at C2 binds; the soft-treble collapse is largely gone and follows the felt, which is still not identified. The methods reviewer ruled that the candidate stands, labelled as the pool's centre before criterion 2 at C2. A listening set is rendered and unheard. Nothing is ported. |
-| A8, stage 10 (the fastest-key speed pinned) | Registered and run 2026-11-27 on the maintainer's go (decision 10), under the physics review's prior on v_max of 3.3 to 3.8 m/s. Its known answer failed as coded; the cause was the comparison statistic, which is corrected, and a blind test on the top-up block passed. Two blocks pooled. **Step 3 the same day:** a candidate (pool pair 9917) and five of the six corners stand at a central speed; the lower k corner cannot be built. The candidate passes criterion 2 at C2 by 0.07 dB, less than stage 9's; both expectations of a larger margin failed. Each instrument is consistent at the 11 mm edge only in a band of 1 to 16 % of hammer speed about its own. The bass fold is the branch's for the third stage running, and the felt is still not identified. The methods reviewer ruled on the candidate's label (the two bass terms bind at once; nothing measured chooses it over stage 9's candidate) and found no methods reason against pausing: **no further stage under the same terms** until a hammer speed, the shield's clearance or a physics ruling on the two bass terms arrives. The physics review has that question. A listening set is rendered and unheard. Nothing is ported. |
+| A8, stage 10 (the fastest-key speed pinned) | Registered and run 2026-11-27 on the maintainer's go (decision 10), under the physics review's prior on v_max of 3.3 to 3.8 m/s. Its known answer failed as coded; the cause was the comparison statistic, which is corrected, and a blind test on the top-up block passed. Two blocks pooled. **Step 3 the same day:** a candidate (pool pair 9917) and five of the six corners stand at a central speed; the lower k corner cannot be built. The candidate passes criterion 2 at C2 by 0.07 dB, less than stage 9's; both expectations of a larger margin failed. Each instrument is consistent at the 11 mm edge only in a band of 1 to 16 % of hammer speed about its own. The bass fold is the branch's for the third stage running, and the felt is still not identified. The methods reviewer ruled on the candidate's label (the two bass terms bind at once; nothing measured chooses it over stage 9's candidate) and found no methods reason against pausing: **no further stage under the same terms** until a hammer speed, the shield's clearance or a physics ruling on the two bass terms arrives. The physics review ruled that the narrow bands are a ratio of the two terms' assumed points (a 3.2 mm gap and the 11 mm floor of an unsourced clearance) and not a finding about a 200A, that the shield's clearance is the measurement that decides it, and that it agrees with the pause. A listening set is rendered and unheard. Nothing is ported. |
 | A4, the reference-velocity nuisance | Its first precondition is met (the source holder's listing, 2026-11-26: MIDI 60 alone needs another file). The nuisance enters with stage 8. The tap's tilt is run (the plan's study A4a, 2026-11-26): no scored note is tap-conditional at f2, and MIDI 88 is at the bar. |
 | A8's registrations | Written 2026-11-26 (the plan's §6 step 6) and confirmed by the methods reviewer, with one amendment and one condition on C1's repeat. |
 | B1 and B2, the soft treble as a falsifier | Registered and run on the shipped instrument 2026-11-26. Scoring waits on a recording with C4 and a top note at a soft touch. T2b's pair rule is to be registered anew: the methods reviewer has set its conditions, and the physics review's separation and bar are asked. |
@@ -4897,8 +4897,126 @@ read the record at the commit that holds the result, and the speed-window tool.
   - Whether to pause is the maintainer's call, as a matter of timing. From the methods side
     the pause is the correct state to leave this in.
 - **This work's recommendation, as conditioned:** no further stage under the same terms until
-  one of the three inputs above arrives. The physics review has the question on the two bass
-  terms; its answer is not yet back.
+  one of the three inputs above arrives. The physics review's answer on the two bass terms
+  is the next block.
+
+**The physics review on stage 10's result (2026-11-27; evaluations on its own copy of the
+strike model, with its checks registered there before they were run), and what it registers.**
+It agrees with the pause under the same terms.
+- **The pinch is a ratio and not a speed** (a model evaluation).
+  - Over 3.0 to 4.5 m/s, A1's tip and the reach reed's crown both grow as the speed to the
+    power 0.97 to 1.04, and their ratio R holds within 0.3 to 1.2 % in all seven instruments.
+    So a window's width is (S / g) / R - 1 at any speed, with S the shield's edge and g the
+    let-off's gap. As built R is 2.93 to 3.41, against 11 / 3.2 = 3.44. The speed only places
+    the window.
+  - Across the record's own grid (the let-off's count of reeds 7, 10 and 13, its gap 2.4, 3.2
+    and 4.0 mm, and edges of 11 to 16 mm) the lower end moves as g / 3.2 and the upper end as
+    S / 11, within 1.4 %.
+    - With the count at 7 or 10 and the gap at 2.4 mm, every stage 10 instrument covers 3.3
+      to 3.8 m/s from the 12 mm edge up.
+    - With the count at 10 and the gap at 4.0 mm, at 11 mm, every one is shut.
+    - The candidate's window passes 3.8 m/s at an edge of 11.8 mm, and 4.37 at 13.6 mm.
+    - Per instrument, 8 to 20 of the 45 cells cover the prior and 7 to 13 are shut.
+  - *The count behaves as the source says* (report-only). At 11 mm and 3.2 mm no instrument
+    lets A2, the thirteenth reed, reach the gap inside its window, and the seven lowest reeds
+    reach it 3 to 13 % below the tenth reed's end. So the model puts the boundary between
+    the seventh and the thirteenth reed without the upper side being imposed: "the last 10
+    bass notes or so".
+- **Its ruling: the width is not a finding about a 200A.**
+  - Each end is read at one point inside a band that is wider than every window. The gap is
+    1/8 in plus or minus 1/32 in (the service manual; 25 % either way). The clearance is
+    unsourced (the rows span 11 to 18 mm).
+  - Neither term is wrong in content. A real unit may sit near both limits: the source puts
+    about the tenth reed at the boundary, and voicing by ear for volume works toward the
+    shield (an inference). The held evidence cannot say how near.
+  - What is too strict is reading each at one point: 3.2 mm is the centre of a documented
+    band, and 11 mm is the floor of an unsourced one.
+  - **So any window, margin or label of consistency is stated per cell of the gap and the
+    row, as the pool already marginalises them, with no cell picked after seeing them.** The
+    build's voicing at 11 mm is then the strictest cell, and not the reading.
+- **Which measurement decides it: the clearance. A hammer speed does not.**
+  - A speed moves both ends together. Stage 10 was that experiment: 8 % faster, and the
+    widths are still 1 to 16 %.
+  - The clearance enters the width directly and has no source. The gap has the same leverage
+    but already has a documented band.
+  - A unit's bass let-off as set is not the gap of the let-off term: the same source implies
+    that it is opened in the bass to avoid the choke, so it bounds the reach only on a unit
+    seen not to choke.
+  - A hammer speed answers another question: where an instrument sits along the ridge the
+    methods reviewer describes, and not whether the ridge's width is physical.
+  - Nothing held gives the clearance.
+- **Its four held checks on v_max are dropped; the windows supersede them.** They asked
+  indirectly whether the edge and C2 select on v_max. Both bass terms scale with speed, they
+  bracket R, and the build sets them at v_max. On a prior 15 % wide the checks would measure
+  the design.
+- **Why its first expectation failed, as it states it (after the fact, on two instruments).**
+  C2 is not the let-off's binding reed. With the reach at the gap, C2's ff swing is C2's
+  swing over the reach reed's (at one speed), times the gap, times the ff speed over v_max.
+  It took that first ratio as fixed. It rose 8.4 % (with the reach reed moving from F2 to
+  F#2) against v_max's 8.3 %, so the swing held. Its own registered check of that ratio
+  failed as registered. The fall of 0.23 dB at equal swing lies outside any channel that
+  works through the swing.
+
+**The windows per cell: registered 2026-11-27 before this work computes any (report-only; the
+physics review's ruling).**
+- **Seen before this registration:** the windows at the primary cell (above), and the physics
+  review's summary of its own grid, quoted above. So this is a reproduction with this work's
+  tool, and not a blind result.
+- **What is computed** (`tools/speed_window.py --grid`): for each of the seven instruments at
+  its built voicing, the window at every cell of the let-off's count of reeds (7, 10, 13),
+  its gap (2.4, 3.2, 4.0 mm) and the shield's edge at each bound of the registered rows (11,
+  12, 13, 14, 16 and 18 mm): 54 cells. One sweep of speeds serves every cell.
+- **Known answers.** At the primary cell (ten reeds, 3.2 mm, 11 mm) the grid returns the
+  stored windows exactly. And the physics review's four figures, as an outside check: the
+  candidate's window reaches 3.8 m/s at an edge of 11.8 mm and 4.37 m/s at 13.6 mm (read by
+  linear interpolation between the grid's edges, within 0.1 mm); at ten reeds and 4.0 mm at
+  the 11 mm edge every instrument is shut; at 7 or 10 reeds and 2.4 mm every stage 10
+  instrument covers 3.3 to 3.8 m/s from the 12 mm edge up.
+- **The read:** per instrument, the number of cells whose window covers the prior's 3.3 to
+  3.8 m/s, the number shut (no speed on the grid meets both terms), and the window at each
+  cell of the primary let-off point. The grid's floor is 2.5 m/s; a lower end there is
+  reported as "at or under 2.5".
+- **What it changes:** the instruments' labels state their windows per cell. Nothing is
+  picked, no cell is preferred, and nothing is built.
+
+**The windows per cell: result (2026-11-27; `local-docs/pickup-rev/stage10/speed_windows_grid.json`).
+Every known answer passes, and this work's tool reproduces the physics review's figures. At the
+strictest cell the two bass terms bind at once; one row wider, every instrument has room.**
+- **Known answers.** At the primary cell the grid returns the stored window exactly, for all
+  seven instruments. Against the physics review's figures: the candidate's upper end reaches
+  3.8 m/s at an edge of 11.81 mm (its 11.8) and 4.37 m/s at 13.55 mm (its 13.6); at ten reeds
+  and 4.0 mm at the 11 mm edge all seven are shut; at 7 or 10 reeds and 2.4 mm every stage 10
+  instrument covers 3.3 to 3.8 m/s at every edge from 12 mm up. On its 45 cells (those here
+  without the 18 mm edge) the counts are 8 to 20 covering and 7 to 13 shut, as it reported.
+- **Each instrument over the 54 cells** (three counts of reeds, three gaps, six edges):
+
+  | Instrument | Cells that cover 3.3 to 3.8 m/s | Cells shut | Lower end at 10 reeds by the gap, 2.4 / 3.2 / 4.0 mm, m/s | Upper end by the edge, 11 / 12 / 13 / 14 mm, m/s |
+  |---|---|---|---|---|
+  | Candidate | 20 | 11 | 2.60 / 3.50 / 4.40 | 3.53 / 3.86 / 4.19 / 4.52 |
+  | Short-contact corner | 20 | 9 | 2.51 / 3.35 / 4.20 | 3.60 / 3.93 / 4.27 / 4.61 |
+  | Long-contact corner | 12 | 8 | 2.66 / 3.51 / 4.36 | 4.09 / 4.46 / 4.82 / 5.17 |
+  | Stiff-felt corner | 10 | 13 | 2.64 / 3.55 / 4.46 | 3.71 / 4.05 / 4.40 / 4.74 |
+  | Soft-felt corner | 20 | 11 | 2.57 / 3.46 / 4.36 | 3.56 / 3.89 / 4.22 / 4.55 |
+  | Upper k corner | 25 | 7 | 2.50 or under / 3.25 / 4.08 | 3.54 / 3.87 / 4.20 / 4.54 |
+  | Stage 9's candidate | 20 | 12 | 2.50 or under / 3.20 / 4.02 | 3.30 / 3.61 / 3.91 / 4.22 |
+
+  - The upper end does not depend on the let-off's cell, nor the lower end on the edge. The
+    lower end moves in proportion to the gap and the upper end to the edge, as the physics
+    review found.
+  - *The count of reeds moves the lower end as well:* for the candidate at 3.2 mm it is 3.11,
+    3.50 and 3.99 m/s at 7, 10 and 13 reeds.
+- **The candidate at the primary let-off point, edge by edge:** 3.50 to 3.53 m/s at 11 mm;
+  3.50 to 3.86 at 12 mm; 3.50 to 4.19 at 13 mm; 3.50 to 4.52 at 14 mm.
+  - So the band "within the tools' resolution" belongs to the strictest cell. At the next
+    row's edge the candidate has 9 % of room above its own speed, and at 13 mm 19 %.
+  - No cell at that let-off point covers the prior's low end: the candidate's let-off is met
+    from 3.50 m/s at any edge. It covers 3.3 to 3.8 m/s only where the gap is 2.4 mm, or the
+    count is seven at 3.2 mm, and the edge is 12 mm or more.
+- **What it changes in the findings above.** The speed windows' finding, that no instrument
+  is consistent over the speeds the prior admits, holds at the strictest cell and is not a
+  statement about a 200A. Stated per cell, as ruled: each instrument is consistent over the
+  prior's speeds in 10 to 25 of the 54 cells and at no speed in 7 to 13. No cell is picked.
+  The clearance decides between them, and it is not measured.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is

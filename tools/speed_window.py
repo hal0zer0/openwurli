@@ -16,8 +16,13 @@ speeds, and the note that sets it is named.
 Known answer (--check, run by default): at the instrument's own v_max the tool returns the tips and crown reaches the
 build stored, within CHECK_TOL.
 
+With --grid the same sweep is read at every cell of the let-off's registered grid (its count of reeds and its gap) and
+of the shield's edge at each bound of the registered rows (the physics ruling under stage 10: a window is stated per
+cell, and no cell is picked). A cell is "shut" when no speed on the grid meets both terms, and "covers the prior" when
+its window holds the whole of PRIOR_V_MS.
+
 Usage, from the repository root:
-    python3 -I tools/speed_window.py OUT.json NAME=CAND.json [NAME=CAND.json ...]
+    python3 -I tools/speed_window.py [--grid] OUT.json NAME=CAND.json [NAME=CAND.json ...]
 """
 import json
 import os
@@ -29,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hammer_contact_smc as H  # noqa: E402
 import hammer_step3 as S3  # noqa: E402
 from hammer_contact import MIDI_LOWEST, strike_w_chunked  # noqa: E402
-from hammer_contact_score3c import DPEAK_MAX_FRACTION, PRIMARY  # noqa: E402
+from hammer_contact_score3c import DPEAK_MAX_FRACTION, LETOFF_GAP_MM, LETOFF_NB, PRIMARY  # noqa: E402
 
 EDGE_MM = H.SHIELD_ROWS_MM[0][0]        # the strictest shield edge, where every instrument is voiced
 V_GRID_MS = np.arange(2.5, 6.0001, 0.05)   # hammer speeds struck: from under the ff speed to past the old ceiling
@@ -37,6 +42,8 @@ V_GRID_MS = np.arange(2.5, 6.0001, 0.05)   # hammer speeds struck: from under th
 # tool strikes a note's speeds in one batch. The two differ by the integrator's step error (0.5 % of z* was measured
 # on the step-3 tool's own known answer); the tolerance is twice that, on a tip or a reach.
 CHECK_TOL = 0.01
+GRID_EDGES_MM = tuple(sorted({b for row in H.SHIELD_ROWS_MM for b in row}))   # every bound of the registered shield rows
+PRIOR_V_MS = (3.3, 3.8)   # the physics review's prior on the fastest-key speed (stage 10), which a cell may cover
 STRIKE_KEYS = ("tip_mm", "crown_end_swing_mm", "d_peak_mm")
 
 
@@ -79,15 +86,19 @@ def first_crossing(speeds, values, level, rising):
 
 
 def window(cand):
-    notes = sweep(cand, V_GRID_MS)
-    n_b, gap = PRIMARY
+    """The window at the registered primary point of the let-off and the strictest shield edge."""
+    return window_at(cand, sweep(cand, V_GRID_MS), PRIMARY[0], PRIMARY[1], EDGE_MM)
+
+
+def window_at(cand, notes, n_b, gap, edge_mm):
+    """The window at one cell: the let-off's reach of `gap` on the `n_b` lowest reeds, and every tip inside `edge_mm`."""
     low = [m for m in notes if m - (MIDI_LOWEST - 1) <= n_b]
     # The let-off: every one of the lowest reeds reaches the gap. The binding reed is the last to reach it.
     reach = {m: first_crossing(V_GRID_MS, notes[m]["crown"], gap, rising=True) for m in low}
     never = [m for m, v in reach.items() if v is None]
     v_letoff = None if never else max(reach.values())
     # The shield and the cap: the first speed at which any note's tip leaves the edge, or its compression its cap.
-    edge = {m: first_crossing(V_GRID_MS, EDGE_MM - d["tip"], 0.0, rising=False) for m, d in notes.items()}
+    edge = {m: first_crossing(V_GRID_MS, edge_mm - d["tip"], 0.0, rising=False) for m, d in notes.items()}
     capx = {m: first_crossing(V_GRID_MS, d["cap"] - d["d_peak"], 0.0, rising=False) for m, d in notes.items()}
     pick = lambda d: min(((v, m) for m, v in d.items() if v is not None), default=(None, None))  # noqa: E731
     (v_edge, m_edge), (v_cap, m_cap) = pick(edge), pick(capx)
@@ -119,10 +130,31 @@ def check(cand):
     return worst
 
 
+def grid(cand):
+    """The window at every cell of the let-off's grid and the shield rows' bounds, from one sweep. A window's lower end
+    at the grid's first speed means "at or under it", and an upper end of None "past the grid's last speed"."""
+    notes = sweep(cand, V_GRID_MS)
+    cells = []
+    for n_b in LETOFF_NB:
+        for gap in LETOFF_GAP_MM:
+            for edge_mm in GRID_EDGES_MM:
+                w = window_at(cand, notes, n_b, gap, edge_mm)
+                lo, hi = w["window_ms"]
+                top = float(V_GRID_MS[-1]) if hi is None else hi
+                shut = lo is None or lo > top
+                covers = (not shut) and lo <= PRIOR_V_MS[0] and top >= PRIOR_V_MS[1] and w["letoff_holds_through_window"]
+                cells.append(dict(n_b=n_b, gap_mm=gap, edge_mm=edge_mm, window_ms=[lo, hi], shut=bool(shut),
+                                  covers_prior=bool(covers), letoff_binding_midi=w["letoff_binding_midi"],
+                                  edge_binding_midi=w["edge_binding_midi"]))
+    return cells
+
+
 def main():
-    out_path, items = sys.argv[1], [a.split("=", 1) for a in sys.argv[2:]]
-    if not items:
+    argv = [a for a in sys.argv[1:] if a != "--grid"]
+    as_grid = len(argv) != len(sys.argv) - 1
+    if len(argv) < 2:
         sys.exit(__doc__)
+    out_path, items = argv[0], [a.split("=", 1) for a in argv[1:]]
     out = {}
     for name, path in items:
         cand = next(iter(json.load(open(path)).values()))["candidate"]
@@ -130,6 +162,13 @@ def main():
         if worst > CHECK_TOL:
             sys.exit(f"{name}: known answer FAILS: at its own v_max the tool is {worst:.2%} from the build's stored "
                      f"values (allowed {CHECK_TOL:.0%})")
+        if as_grid:
+            cells = grid(cand)
+            out[name] = dict(cells=cells, v_max_ms=float(np.ravel(cand["v_max"])[0]), known_answer_worst=worst,
+                             grid_ms=[float(V_GRID_MS[0]), float(V_GRID_MS[-1])], prior_ms=list(PRIOR_V_MS))
+            print(f"{name}: {len(cells)} cells; {sum(c['covers_prior'] for c in cells)} cover {PRIOR_V_MS[0]} to "
+                  f"{PRIOR_V_MS[1]} m/s; {sum(c['shut'] for c in cells)} shut; known answer {worst:.2%}", flush=True)
+            continue
         w = window(cand)
         w["known_answer_worst"] = worst
         out[name] = w
