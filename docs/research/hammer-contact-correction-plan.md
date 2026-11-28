@@ -7393,6 +7393,37 @@ registered before it is run.**
   - *Guess:* more than half of the pool's weight makes more than one contact at C2, and
     under a tenth at C4.
 
+**The read of the contact counts on stage 11's pool: result (2026-11-28;
+`local-docs/pickup-rev/widemid/contacts_pool.json`). Seven tenths of the pool's weight makes
+one contact at C2 at ff. This work's inference from stage 8's sample does not carry over.**
+- **The known answers hold.** The weights reproduce the step-3 tool's own log for the primary
+  target (5065 proposals in the strike band, 15058 in the fastest-key window, 0.770 of the
+  weight under the ceiling). The stored draws' counts agree with the builds' own on 37 of
+  the 38 built pairs at C2 and on all 38 at C4; the one that differs is the upper k corner
+  (two contacts as drawn, one as built).
+- **Under stage 11's primary target** (5349 pairs carry weight; an effective number of 4446):
+
+  | Note | One contact at ff | More than one |
+  |---|---|---|
+  | C2 | 0.719 of the weight | 0.280 (two: 0.192; three: 0.058; four or more: 0.031) |
+  | C4 | 0.995 | 0.004 |
+
+  - 0.716 of the weight makes one contact at both notes.
+- **The guesses.** More than half of the weight makes more than one contact at C2: **fails**
+  (0.28). Under a tenth at C4: **holds** (0.004).
+- **So the inference drawn above from stage 8's sample is withdrawn for stage 11.** Stage 8's
+  sample is mostly multi-contact at C2 (59 of 64); stage 11's pool is mostly single-contact.
+  The two pools were weighed under different targets, the shield term among the differences.
+- **What a limit of one contact at ff, at the notes criterion 2 reads, would touch in stage
+  11:** 0.28 of the pool's weight at C2 and next to nothing at C4; of the standing
+  instruments, the long-contact corner alone; of the 31 blocked builds, two. It would not
+  move the candidate or the pairs blocked near the centre, which are single-contact
+  strikes on the bar's far side by readings the model resolves. That goes to the methods
+  reviewer with the physics review's limit.
+- *Not delivered as registered:* the shares among the 66 pairs the loops tried. The 28
+  stopped by the drift guard were never built and this work has no ready list of them. The
+  38 built pairs are in the block above.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
