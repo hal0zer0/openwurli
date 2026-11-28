@@ -4486,6 +4486,192 @@ cut prior puts it, so the pin is set by the prior.**
 - **Seen at this point, before step 3:** the weighings above and nothing of any build. Step 3
   was started after them, with its two known answers ahead of the builds.
 
+**Stage 10, step 3: result (2026-11-27; `local-docs/pickup-rev/stage10/step3/` and `engine/`). A
+candidate and five of the six corners stand at a central fastest-key speed, each passing every
+check that can be scored. The lower k corner cannot be built, as in stage 9. The candidate
+passes criterion 2 at C2 by 0.07 dB, which is less than stage 9's and not more. Every
+instrument is consistent at the 11 mm edge only inside a narrow band of hammer speeds about its
+own: the candidate from 3.50 to 3.53 m/s.**
+- **Both known answers pass, and both were run before any build.** The tool, on the pool's
+  five nearest pairs: a pair re-solved at its own p returns its own z* within 0.22 % (2 %
+  allowed). The engine pipeline: the branch's instrument through this run's script reproduces
+  stage 8's stored criterion-2 windows exactly at both planes.
+- **Rule 4's p** is the pool's weighted median, 2.49 / 2.54 / 2.48 (the prior's 2.5). **The
+  pin on v_max** is 3.54 m/s, and its guard admits 3.44 to 3.64 m/s.
+- **The instruments** (bass / middle / treble where three figures are given; the names are
+  stage 9's):
+
+  | | Candidate | Short-contact corner | Long-contact corner | Stiff-felt corner (strain at the 10th) | Soft-felt corner (strain at the 90th) | Upper k corner |
+  |---|---|---|---|---|---|---|
+  | pool pair, boundaries | 9917, damper-felt | 2685, damper-felt | 14197, damper-felt | 7543, blank-pickup | 12794, damper-felt | 14048, code |
+  | pairs tried (the limit is 25) | 8 | 1 | 9 | 25 | 4 | 1 |
+  | nearer pairs passed over by the guard on v_max; rank depth reached | 0; 8 | 0; 1 | 4; 13 | 6; 31 | 0; 4 | 0; 1 |
+  | fastest-key speed, m/s (its pool percentile) | 3.53 (0.47) | 3.57 (0.56) | 3.58 (0.58) | 3.59 (0.59) | 3.47 (0.34) | 3.54 (0.49) |
+  | z*, mm | 0.73 / 0.45 / 0.33 | 0.36 / 0.31 / 0.12 | 1.02 / 0.85 / 0.43 | 0.35 / 0.25 / 0.18 | 1.23 / 0.67 / 0.38 | 0.45 / 0.39 / 0.21 |
+  | thickness, mm | 6.3 / 4.1 / 3.0 | 5.3 / 3.8 / 2.2 | 5.8 / 4.8 / 2.7 | 6.9 / 4.9 / 2.9 | 6.3 / 3.4 / 2.0 | 4.7 / 3.9 / 2.5 |
+  | effective strain | 0.115 / 0.108 / 0.111 | 0.068 / 0.083 / 0.055 | 0.175 / 0.175 / 0.156 | 0.051 / 0.051 / 0.060 | 0.195 / 0.199 / 0.186 | 0.095 / 0.101 / 0.083 |
+  | hammer mass, g | 2.28 / 2.66 / 2.67 | 1.49 / 1.45 / 1.57 | 3.32 / 2.79 / 2.79 | 1.63 / 2.27 / 2.15 | 2.06 / 2.12 / 2.07 | 1.51 / 1.53 / 1.52 |
+  | strike exponent k | 1.63 | 1.80 | 1.84 | 1.65 | 1.65 | 1.81 |
+  | A1 struck at, as voiced (0.5 is "halfway"; the band is 0.415 to 0.577) | 0.47 | 0.53 | 0.56 | 0.49 | 0.49 | 0.53 |
+  | felt loss, ms | 0.106 | 0.035 | 0.114 | 0.165 | 0.066 | 0.054 |
+  | ff contact as drawn, periods | 0.18 / 0.31 / 0.99 | 0.16 / 0.23 / 0.35 | 0.45 / 0.75 / 1.05 | 0.17 / 0.25 / 0.81 | 0.20 / 0.38 / 1.02 | 0.18 / 0.29 / 0.92 |
+  | ff contact as built, summed | 0.18 / 0.27 / 1.01 | 0.16 / 0.21 / 0.56 | 0.46 / 0.55 / 1.08 | 0.17 / 0.22 / 0.85 | 0.20 / 0.31 / 1.04 | 0.18 / 0.24 / 0.92 |
+  | ff contact as built, first contact | the same | 0.16 / 0.21 / 0.39 | 0.23 / 0.38 / 1.08 | the same | the same | the same |
+  | distance from target, before to after (limit) | 0.12 to 0.18 (1.13) | 0.23 to 0.23 (1.42) | 0.62 to 0.80 (2.23) | 0.28 to 0.36 (1.29) | 0.17 to 0.35 (1.44) | 0.05 to 0.04 (1.36) |
+  | notes struck more than once at ff | 0 of 14 / 4 of 26 / 2 of 24 | 4 of 14 / 0 of 26 / 3 of 24 | 14 of 14 / 7 of 26 / 0 of 24 | 0 of 20 / 1 of 22 / 7 of 22 | 0 of 14 / 1 of 26 / 2 of 24 | 2 of 20 / 0 of 20 / 1 of 24 |
+  | bass ff swing at the pickup, mm | 6.1 to 8.2 | 5.5 to 8.0 | 4.6 to 7.0 | 4.7 to 7.8 | 5.9 to 8.1 | 5.0 to 8.2 |
+  | bass swing step between neighbours, dB rms (largest) | 0.22 (0.31) | 0.26 (0.32) | 1.05 (3.13) | 0.38 (0.91) | 0.24 (0.42) | 0.35 (0.85) |
+  | shield A1 needs at the let-off's primary point, mm (the edge is 11) | 10.99 | 10.93 | 9.62 | 10.64 | 10.73 | 10.98 |
+  | the let-off's reach over its 3.2 mm gap at the primary point, mm | +0.03 | +0.21 | +0.06 | +0.03 | +0.01 | +0.28 |
+  | worst F4 note re C4, dB | -5.8 | -0.5 | -8.5 | -2.1 | -8.4 | -2.2 |
+  | C4 ff swing, as drawn and as built, mm (the proxy's bar is 3.72) | 3.08, 2.84 | 1.73, 1.84 | 3.03, 3.11 | 2.13, 2.28 | 2.77, 2.50 | 1.79, 1.92 |
+  | C2 ff swing as built, mm | 8.10 | 7.64 | 5.59 | 7.31 | 7.71 | 7.78 |
+  | criterion 2 at C2, margin dB (-12 / -120 mm) | +0.07 / +0.16 | +0.50 / +0.62 | +1.51 / +1.70 | +0.67 / +0.79 | +0.23 / +0.33 | +0.45 / +0.56 |
+  | criterion 2 at C4, margin dB | +0.70 / +0.93 | +1.62 / +1.74 | +0.43 / +0.67 | +1.26 / +1.44 | +1.06 / +1.26 | +1.57 / +1.71 |
+  | hammer speeds at which it is consistent at its built voicing, m/s | 3.50 to 3.53 | 3.35 to 3.60 | 3.51 to 4.09 | 3.55 to 3.71 | 3.46 to 3.56 | 3.25 to 3.54 |
+
+  - Every re-check passes at both corners for all six (the level-based F4, validity, the
+    let-off and the shield against the 11 mm edge), and the drift guard passes in every pin
+    that defines each instrument.
+  - *The spread between the grades' effective strains* is 1.07, 1.51, 1.13, 1.19, 1.07 and
+    1.21 times (the prior's structure allows 1.32, and is not re-imposed).
+  - *The stiff-felt corner stands on the last pair the limit allows:* its 25th.
+  - *Labels, as registered.* The stiff-felt corner is set by the prior's floor: its target
+    strain is 0.038 against the prior's 10th percentile of 0.040, and it is built at 0.054.
+    The upper k corner is set by the band's upper edge: its target, the pool's 90th
+    percentile of k (1.862), lies 0.035 under the edge (1.897); it is built at 1.81.
+  - *Each margin of criterion 2 at C2 stands beside its bar's own uncertainty:* the drag band
+    alone moved the bar by -0.3 to +1.2 dB. The candidate's 0.07 dB and the soft-felt
+    corner's 0.23 dB are inside that; so was stage 9's 0.30 dB.
+- **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn):
+
+  | Coordinate | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Upper k |
+  |---|---|---|---|---|---|---|
+  | strain | 0.59 | 0.38 | 0.77 | 0.24 | 0.86 | 0.49 |
+  | k | 0.38 | 0.71 | 0.83 | 0.41 | 0.41 | 0.75 |
+  | felt loss | 0.63 | 0.33 | 0.66 | 0.79 | 0.50 | 0.45 |
+  | fastest-key speed | 0.47 | 0.56 | 0.58 | 0.59 | 0.34 | 0.49 |
+  | bass blank | 0.64 | 0.27 | 0.29 | 0.31 | 0.86 | 0.24 |
+  | z*, b / m / t | 0.69 / 0.65 / 0.65 | 0.36 / 0.47 / 0.18 | 0.82 / 0.90 / 0.77 | 0.34 / 0.38 / 0.36 | 0.88 / 0.83 / 0.72 | 0.46 / 0.58 / 0.45 |
+  | thickness | 0.71 / 0.78 / 0.80 | 0.47 / 0.62 / 0.18 | 0.59 / 0.97 / 0.65 | 0.81 / 0.97 / 0.78 | 0.71 / 0.40 / 0.02 | 0.30 / 0.65 / 0.50 |
+  | hammer mass | 0.60 / 0.74 / 0.73 | 0.19 / 0.19 / 0.25 | 0.88 / 0.77 / 0.77 | 0.27 / 0.60 / 0.53 | 0.48 / 0.53 / 0.50 | 0.21 / 0.24 / 0.23 |
+  | p | 0.39 / 0.69 / 0.52 | 0.39 / 0.13 / 1.00 | 0.30 / 0.44 / 0.74 | 0.60 / 0.75 / 0.47 | 0.19 / 0.31 / 0.95 | 0.28 / 0.42 / 0.55 |
+
+  - **The candidate is less central than stage 9's.** It is the eighth nearest pair. In what
+    the rule pins it sits at the 38th to 69th percentiles (stage 9's: the 41st to 56th), and
+    in what the rule leaves free its felts are thick (the 71st to 80th) and its hammers heavy
+    (the 60th to 74th).
+- **Why pairs were passed over.**
+  - *Candidate:* the four nearest pairs (proposal 19652 under each of its three boundary
+    pairs, and 16309) have no voicing of A1 that passes at the 11 mm edge. Three more (14048
+    under two boundary pairs, and 17090) pass the re-check and are stopped by the drift
+    guard. None was passed over for its v_max.
+  - *Long-contact corner:* four pairs lie outside the window in v_max (3.41, 3.41, 3.65 and
+    3.67 m/s); six pass the re-check and are stopped by the drift guard; one has no voicing
+    of F#2; and one (12269) is blocked by criterion 2 at C4 at both planes, by 0.42 and
+    0.15 dB.
+  - *Stiff-felt corner:* six pairs lie outside the window (3.42, 3.42, 3.65, 3.65, 3.65 and
+    3.66 m/s). Of the 24 built before the one that stands, 20 have no voicing of A1 at the
+    11 mm edge, three (one proposal under its three boundary pairs) are stopped by the drift
+    guard, and one cannot hold its middle contact at the pool's p.
+  - *Soft-felt corner:* the three nearest pairs (one proposal under its three boundary pairs)
+    have no voicing of A1 at the 11 mm edge.
+- **The lower k corner fails again: reported as failed, as registered.** Its target is k at
+  the pool's 10th percentile (1.451, A1 struck at 0.44) with every other pin at its median. Of
+  the 25 nearest pairs inside the window, 23 have no voicing of A1 that passes, one none of
+  F#2, and one is stopped by the drift guard; three nearer pairs lie outside the window (one
+  proposal, at 3.65 m/s).
+- **The fifth target's centre is the candidate's own pair again** (9917, damper-felt; the
+  third of its list, after proposal 19652 under two boundary pairs, which has no voicing of
+  A1). So the measurement branch and the technician's "about halfway" give the same instrument
+  at a pinned speed too. Rule 4's p differs in the third digit, and the built instrument and
+  its engine scores are the candidate's to 0.001 dB.
+- **The proxy against the engine, out of sample** (criterion 2 at C4; the seven proposals
+  built and scored in this step).
+  - Six have a C4 swing as drawn of 1.7 to 3.1 mm, under the calibration's overlap, and all
+    six pass in the engine at both planes.
+  - **One (12269) is a false pass at both planes.** Its C4 swing is 3.67 mm as drawn and
+    3.97 mm as built. The proxy's bar (3.72 mm) passes it; the engine fails it by 0.42 dB at
+    the -12 mm plane and by 0.15 dB at the -120 mm plane, and blocked it.
+    - On the calibration's 63 the bar made no error at the -120 mm plane, where the verdicts
+      separated between stored swings of 3.669 and 3.779 mm. This pair, at 3.671 mm, fails
+      there. So at that plane the gap's failing side now begins at 3.671 mm, and the bar's
+      midpoint (3.72) sits above it. The bar is not moved by this: the engine blocks, as
+      registered.
+- **The speed windows** (`tools/speed_window.py`; report-only, the methods reviewer's
+  addition; `local-docs/pickup-rev/stage10/speed_windows.json`). For each instrument at its
+  built voicing: the slowest hammer speed at which the let-off's reach is met on each of the
+  ten lowest reeds, and the fastest at which every tip stays inside 11 mm. The tool's known
+  answer passes on all eight (at each instrument's own v_max it returns the build's stored
+  tips and reaches to 0.00 %).
+
+  | Instrument | Its v_max, m/s | Let-off met from (the reed that sets it) | Tips inside 11 mm up to (the reed) | The window's width |
+  |---|---|---|---|---|
+  | Candidate | 3.53 | 3.50 (F#2) | 3.53 (A1) | 1.0 % |
+  | Short-contact corner | 3.57 | 3.35 (F#2) | 3.60 (A#1) | 7.3 % |
+  | Long-contact corner | 3.58 | 3.51 (E2) | 4.09 (A1) | 16.4 % |
+  | Stiff-felt corner | 3.59 | 3.55 (E2) | 3.71 (A1) | 4.6 % |
+  | Soft-felt corner | 3.47 | 3.46 (F2) | 3.56 (A1) | 2.9 % |
+  | Upper k corner | 3.54 | 3.25 (F#2) | 3.54 (A#1) | 9.1 % |
+  | Stage 9's candidate | 3.26 | 3.20 (F2) | 3.30 (A1) | 3.3 % |
+
+  - The compression cap binds on no instrument anywhere on the grid (2.5 to 6 m/s), and the
+    let-off, once met, holds through each window.
+  - **The labels, as registered: every instrument's consistency at 11 mm rests on the
+    ceiling's judgement.** Every window ends under 4.37 m/s. Stage 9's candidate lies outside
+    the new prior by the floor, as its label already says.
+  - **Finding: the windows are far narrower than the label's test supposed.** Six of the
+    seven end under the prior's own ceiling of 3.8 m/s, and six are narrower than the
+    prior's range (15 %). No instrument is consistent over the range of fastest-key speeds
+    that the prior admits. Each is consistent about its own v_max and hardly elsewhere,
+    because the build voices it there: the candidate and the upper k corner are voiced to
+    the edge exactly (their windows end at their own v_max), and the short-contact corner
+    within 1 %.
+  - *What sets a window.* Its lower end is the reach of the eighth, ninth or tenth lowest
+    reed (E2 to F#2) at the let-off's primary point. Its upper end is the tip of the lowest
+    or the second lowest reed at the 11 mm edge. So the let-off term's primary point and the
+    strictest shield row leave a band of 1 to 16 % in hammer speed between them, on reeds
+    seven to nine semitones apart.
+  - This is put to both reviewers. Either a real instrument sits that close to both limits,
+    or one of the two terms, as read here, is too strict.
+- **The tried pairs' v_max and their outcomes at the edge** (descriptive; nothing scored).
+  Among the 48 pairs tried for the candidate and the five corners that stand, 28 have no
+  voicing at the 11 mm edge (27 of A1, one of F#2). Those 28 have a v_max of 3.45 to 3.61 m/s
+  (median 3.57) and a k of 1.57 to 1.75 (median 1.71). The other 20 have 3.47 to 3.61 m/s
+  (median 3.53) and a k of 1.62 to 1.85 (median 1.80). The 48 pairs are 25 proposals.
+  - Inside the window the edge's outcome goes with k and hardly with v_max, as the guard's
+    design leads one to expect.
+- **The registered expectations.**
+  - *This work's:* a candidate stands with a central v_max at the 11 mm edge: **holds** (the
+    47th percentile). Its margin on criterion 2 at C2 exceeds stage 9's +0.30 dB: **fails**
+    (+0.07). Its A1 ff swing is under 8.7 mm: **holds** (8.18 mm). The lower k corner fails
+    again: **holds**.
+  - *The physics review's:* the candidate's margin on criterion 2 at C2 at the -12 mm plane
+    is at least +0.45 dB: **fails** (+0.07). Among the pairs tried for the candidate and the
+    five corners, the share passed over at the 11 mm edge exceeds stage 9's 14 of 27:
+    **holds** (28 of 48, 0.58 against 0.52).
+- **Finding 1: pinning the speed did not ease criterion 2 at C2; the candidate is nearer its
+  bar than stage 9's was.** Both expectations of a larger margin failed.
+  - *What the pinned speed changed in the bass is the voicing of the three lowest reeds and
+    nothing above them.* Against stage 9's candidate, A1, A#1 and B1 swing 0.6, 0.4 and
+    0.2 dB less at ff, by voicing offsets of -1.5, -1.0 and -0.5 mm. From C2 to A#2 the two
+    candidates' ff swings agree within 0.11 dB (C2: 8.10 mm against 8.16).
+  - Criterion 2 is read at C2, whose voicing offset is zero in both candidates: its tip is
+    inside the edge without being moved. So the edge, applied at v_max, does not reach the
+    note the criterion reads.
+  - With C2's swing the same, the margin still fell by 0.23 dB. The two differ there in the
+    felt (z* in the bass 0.73 mm against 0.48) and the hammer (2.28 g against 1.71).
+- **Finding 2: the candidate's middle register swings 4 dB more at ff than stage 9's.** C4
+  swings 2.84 mm against 1.82, with middle hammers of 2.66 g against 1.55, and its margin on
+  criterion 2 at C4 is +0.70 dB against +1.62. Both candidates are the centre of a pool under
+  the same rule. What differs between the pools is the prior on v_max, and the pairs that
+  the edge lets through at each speed.
+- **Finding 3: the two candidates differ by more than the prior on v_max would suggest, and
+  nothing in hand chooses between them.** A speed 8 % higher comes with hammers 1.3 to 1.7
+  times heavier and a felt 1.4 to 1.7 times softer in z*. The corners span more still (z* by
+  3.5, 2.7 and 2.1 times between the two felt corners). The felt is not identified, as
+  before.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
@@ -4579,6 +4765,51 @@ and nothing is picked by ear. No response to stage 8's set has been recorded.
   are matched at -45.2 and -41.5 LUFS integrated at the -12 mm plane and at -45.1 and -41.4
   at the -120 mm plane; the largest gain applied is 0.47 dB. Nothing clips: the largest peak
   in the set is -25.1 dBFS. The files are quiet, as stage 8's are.
+
+**Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
+anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
+optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
+recorded.
+- **What is heard:** six instruments at each plane, each its own engine build on the same
+  pickup law with the hammer contact played by the engine: stage 10's candidate; its upper k
+  corner; its stiff-felt and soft-felt corners; the instrument now on the branch as the
+  reference; and stage 9's candidate as a second reference (stage 9's own build, made by the
+  same script from the same engine tree).
+  - The lower k corner is absent again: it could not be built. The set hears k on one side.
+- **Material, level and blinding** are those of stage 9's set: the ten ear-gate notes for two
+  seconds each at MIDI velocities 127, 96, 64 and 32; the first 45 seconds of the same two
+  pieces through the full chain at the bench's defaults, the MLP off, matched on integrated
+  loudness within each plane's block; the single notes on each build's re-held anchor and
+  otherwise untouched. The labels are C to H, by a new seeded shuffle at each plane. The key
+  is sealed beside the renders and opened only after the responses are recorded, per trial,
+  in the maintainer's words, with whether he said "certain".
+- **What a response means** is the mapping under decision 8, with stage 9's amendment (a
+  finding on an instrument is attributed to everything in which it differs from the
+  candidate as built) and the line registered with stage 10.
+  - *Between the two candidates* (the line registered with the stage): a certain preference
+    is a finding that the effect of the prior on v_max can be heard, which raises the
+    priority of a measurement of hammer speed. It is never a pick between them.
+    - As built they differ in more than the speed, which is not playable (3.53 m/s against
+      3.26). Stage 10's has hammers of 2.28 / 2.66 / 2.67 g against 1.71 / 1.55 / 1.77, a z*
+      of 0.73 / 0.45 / 0.33 mm against 0.48 / 0.26 / 0.24, strikes A1 at 0.47 of its length
+      against 0.51, and swings 4 dB more at ff through the middle register.
+  - A certain "worse" on stage 10's candidate, against a corner or against either reference,
+    is the reject: a finding and a re-examination, never a pick.
+  - A certain "worse" on a felt corner alone, or a certain preference between the two, is the
+    finding that the remaining uncertainty can be heard. The two corners differ in z* by 3.5,
+    2.7 and 2.1 times, in the felt loss (0.165 ms at the stiff end, 0.066 at the soft) and in
+    the grade boundaries. Their hammers are within 8 % of each other in the middle and the
+    treble (the bass: 1.63 g against 2.06). So this time their contrast is mostly the felt.
+  - A certain "worse" on the upper k corner alone is a finding of the same kind. That corner
+    differs from the candidate by 0.18 in k (A1 struck at 0.53 against 0.47). It also carries
+    0.57 to 0.66 of the candidate's hammer (1.51 / 1.53 / 1.52 g) and a bass z* of 0.45 mm
+    against 0.73. So it is not a finding about the strike point alone.
+  - A certain "better" on the candidate counts as an accept only if it holds against all
+    three corners heard, and an accept is labelled "k heard on the upper side only".
+  - *Against the branch:* the candidate strikes the bass a little nearer the clamp (k 1.63
+    against 1.69). A certain difference between them in the bass is heard across the felt
+    and the hammer far more than across the strike point.
+- A statement between the planes, or between this set and the earlier two, is a note only.
 
 **A9. Port.** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (with `--oracle`),
 the exactness tests, the anchor re-hold, every registered check re-scored, the changelog and its
