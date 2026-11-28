@@ -7331,6 +7331,68 @@ registered before its run.
     make one contact at C2 and at C4. Of the 30 pairs blocked at C2 in stage 11, at least 25
     make one contact at C2, so their blocks are resolved readings.
 
+**The read of the contact counts: result on the builds (2026-11-28;
+`local-docs/pickup-rev/widemid/contacts_read.json`), and the same read on stage 11's pool:
+registered before it is run.**
+- **Stage 11's built pairs: a limit of one contact at ff, taken at the notes criterion 2
+  reads, would touch the long-contact corner and one blocked proposal, and nothing else.**
+  - *The eight standing instruments.* Seven make one contact at C2 and at C4: the candidate,
+    the short-contact, stiff-felt, soft-felt, lower k and upper k corners, and the fifth
+    centre. Of their 64 notes one to six make more than one contact (the candidate: one).
+    The long-contact corner makes two contacts at C2 and one at C4, and 21 of its notes make
+    more than one.
+  - *The 31 builds blocked at C2* (30 pairs and the row at p 1.5): 29 make one contact at
+    C2, so their blocks are readings the model resolves. The two that do not are proposal
+    23595's, at two contacts, blocked by 0.87 dB.
+  - *Every C4 failure among the built pairs* (proposals 4196, 15799 and 21294) is a
+    single-contact strike at C4.
+- **The 64 calibration builds, a weighted sample of stage 8's pool, are the other way round
+  in the bass.**
+
+  | Note | Contacts at ff | Criterion 2 passes at -12 mm | Fails |
+  |---|---|---|---|
+  | C2 | one | 4 | 1 |
+  | C2 | more than one | 57 | 2 |
+  | C4 | one | 40 | 21 |
+  | C4 | more than one | 1 | 2 |
+
+  - *59 of the 64 make more than one contact at C2 at ff, and 57 of those pass criterion 2
+    at C2.* Of the five that make one contact, four pass.
+  - *At C4 it is the reverse:* 61 of the 64 make one contact. The proxy's bar is calibrated
+    on single-contact strikes, bar three.
+  - Across the keyboard a build of that sample has a median of 23 notes of 64 with more
+    than one contact. One build has none, and the largest count is 37.
+- **The guesses hold:** seven of stage 11's eight standing instruments make one contact at
+  both notes, and 29 of the 31 blocked builds make one contact at C2 (at least 25 was
+  guessed).
+- **What this work reads in it, for the reviewers and the maintainer; nothing is decided
+  here.**
+  - In stage 8's sample the builds that pass criterion 2 at C2 are, almost all, builds whose
+    C2 strike makes more than one contact: the later contacts take swing back out of the
+    reed, and criterion 2 at C2 is in effect a ceiling on the ff swing. By the physics
+    review that free swing is the one the model does not resolve.
+  - Stage 11's standing instruments pass the same check with a single contact, and its
+    candidate sits on the bar. The pairs nearer the pool's centre that the check blocked
+    are single-contact strikes too.
+  - *An inference, not a result:* the pool may be satisfying the bass check mostly through
+    strikes the model does not resolve, while the centre rule builds the few single-contact
+    instruments at the bar. The sample is stage 8's pool, not stage 11's, so the read below
+    asks stage 11's pool directly.
+- **The same read on stage 11's pool, registered before it is run.** It reads the stored
+  draws and computes no strike.
+  - *What is read.* Under stage 11's registered primary target (the weights the step-3
+    tool forms: the shield term removed, the strike information's band, the fastest-key
+    window and the ceiling on C4's swing), the share of the pool's weight whose stored ff
+    strike makes more than one contact at C2, and at C4; and the same shares among the 66
+    pairs the loops tried.
+  - *Its limit.* A stored draw is struck at the draw's own p, and a build is re-solved at
+    the pool's. *Known answer:* on the 38 built pairs the stored draw's count at C2 and at
+    C4 is compared with the build's own, and the agreement is reported.
+  - *What it decides:* nothing. It goes to the methods reviewer with the physics review's
+    limit.
+  - *Guess:* more than half of the pool's weight makes more than one contact at C2, and
+    under a tenth at C4.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
