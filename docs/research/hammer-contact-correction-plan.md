@@ -5795,6 +5795,62 @@ re-weighting of stage 10's 24,000 stored draws.**
   earlier bar of 3.72 mm makes four wrong on the 64.
 - The stage's targets carry the ceiling on C4's ff swing at 3.67 mm.
 
+**Stage 11: the weighing (2026-11-27; `local-docs/pickup-rev/stage11/weigh_primary.log` and
+`weigh_judgement.log`). Both targets meet the stopping rule. Without the shield term the pool
+carries heavier hammers and strikes the bass a little nearer the clamp; no coordinate sits at
+the prior's edge.**
+- The weigh tool's own check passed on both runs: the likelihood without the shield rebuilt
+  from its pass over the runs equals the sampler's.
+
+  | Target | Share of the 24,000 draws passing every term (stage 10's) | Effective sample size at the -12 mm and the far plane | Stopping rule |
+  |---|---|---|---|
+  | Primary | 0.050 (0.033) | 1482, 1480 | met |
+  | The fifth (judgement bound on k) | 0.073 (0.050) | 2285, 2280 | met |
+
+- **The pools' percentiles** (10th, 50th and 90th; at the -12 mm plane):
+
+  | Quantity | The prior | Stage 10's primary (with the shield) | Primary, the shield removed | The fifth, the shield removed |
+  |---|---|---|---|---|
+  | Shared strain | 0.040 / 0.122 / 0.378 | 0.038 / 0.090 / 0.232 | 0.038 / 0.087 / 0.222 | 0.038 / 0.090 / 0.222 |
+  | k | 0.25 / 1.25 / 2.25 | 1.45 / 1.69 / 1.86 | 1.44 / 1.66 / 1.85 | 1.16 / 1.60 / 1.88 |
+  | v_max, m/s | 3.06 / 3.81 / 4.74 | 3.35 / 3.54 / 3.74 | 3.35 / 3.55 / 3.75 | 3.35 / 3.55 / 3.75 |
+  | z*, bass, mm | 0.21 / 0.66 / 2.08 | 0.20 / 0.49 / 1.33 | 0.19 / 0.48 / 1.29 | 0.19 / 0.49 / 1.28 |
+  | z*, middle, mm | 0.14 / 0.43 / 1.34 | 0.13 / 0.33 / 0.84 | 0.13 / 0.32 / 0.81 | 0.13 / 0.32 / 0.80 |
+  | z*, treble, mm | 0.10 / 0.31 / 0.96 | 0.10 / 0.24 / 0.59 | 0.09 / 0.23 / 0.57 | 0.10 / 0.23 / 0.56 |
+  | Hammer mass, bass, g | 1.17 / 2.24 / 4.27 | 1.28 / 2.08 / 3.46 | 1.39 / 2.37 / 3.85 | 1.42 / 2.54 / 4.17 |
+  | Hammer mass, middle, g | 1.17 / 2.24 / 4.28 | 1.23 / 2.08 / 3.38 | 1.33 / 2.33 / 3.58 | 1.39 / 2.48 / 3.76 |
+  | Hammer mass, treble, g | 1.17 / 2.24 / 4.28 | 1.23 / 2.07 / 3.47 | 1.34 / 2.35 / 3.80 | 1.38 / 2.49 / 4.01 |
+  | Felt loss, ms | 0.01 / 0.05 / 0.21 | 0.02 / 0.07 / 0.23 | 0.02 / 0.06 / 0.22 | 0.01 / 0.06 / 0.22 |
+  | ff contact, bass, periods | not given | 0.15 / 0.19 / 0.37 | 0.16 / 0.20 / 0.37 | 0.16 / 0.20 / 0.35 |
+  | ff contact, middle | not given | 0.19 / 0.29 / 0.64 | 0.20 / 0.30 / 0.68 | 0.21 / 0.31 / 0.72 |
+  | ff contact, treble | not given | 0.40 / 0.93 / 1.15 | 0.45 / 0.94 / 1.16 | 0.48 / 0.95 / 1.17 |
+  | ff contact, C4 | not given | 0.18 / 0.24 / 0.35 | 0.18 / 0.25 / 0.36 | 0.18 / 0.25 / 0.36 |
+
+  - **What the removal moves is the hammer.** Its median rises by 0.25 to 0.29 g in each
+    grade (to 2.33 to 2.37 g) and its 90th percentile by 0.2 to 0.4 g. The strike point's
+    median moves from k 1.69 to 1.66. The felt, its loss and the contact times hardly move.
+  - p, the thicknesses and the bass blank stay at the prior, as before.
+- **What bounds the bass from above, at the weighing.**
+  - *The validity cap at v_max.* The let-off passes 0.359 of the prior's weight without the
+    cap and 0.281 with it. So the cap removes 0.078 of the prior's weight, a fifth of what
+    the let-off alone would pass. That is a bound by the model's validity and not by the
+    instrument.
+  - *The prior's edges.* No coordinate is at the prior's edge by the registered rule, in
+    either target at either corner. The hammer's 90th percentile is 3.58 to 3.85 g in the
+    primary pool and 3.76 to 4.17 g in the fifth, against the prior's 95th of 4.8 g. The
+    pool's v_max runs from 3.35 to 3.75 m/s against the prior's 3.32 and 3.77.
+  - *v_max* is set by the prior, as before: within 0.3 % of the cut prior's percentiles in
+    both targets.
+- *More of the pool sits where the proxy cannot tell.* The weight with a C4 swing of 3.32 to
+  3.67 mm, the range in which the proxy's calibration overlaps, is 0.134 of the primary pool
+  (0.081 in stage 10's). All of it is under the new bar.
+- **The expectations that the weighing answers.** The pool strikes the bass nearer the clamp,
+  with a median k under 1.69 and at or over 1.55: **holds** (1.66). Its bass hammers are
+  heavier than stage 10's median of 2.08 g: **holds** (2.37 g). No coordinate is at the
+  prior's edge: **holds**.
+- **Seen at this point, before step 3:** the weighings above and nothing of any build. Step 3
+  was started after them, with its two known answers ahead of the builds.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
