@@ -6821,6 +6821,25 @@ solved at the shipped settings, so the table could ship. Nothing is ported by th
     step passes as it is.
 - **Cost, as sized:** about three hours of field solves at two at a time, then about three
   hours of builds (some 45 instruments at both planes).
+- **Corrected the same day, before any build on the wider table exists** (the solves were in
+  their first hour; no wider table had been assembled).
+  - *The range check is per reading, as the second ruling has it.* The sentence above
+    excludes a build with any note past its law. That over-reaches the ruling, which keys the
+    check on the swing each reading is taken at and makes the bass a label. So: a C4 reading
+    is read when C4's own reach is inside its law at the map's top. A build with a bass reed
+    past ±12 mm is not excluded: it carries the ruling's label, "read past ±12 mm; the
+    hold's effect sized under 0.001 dB". Any other note past its law is reported.
+    - *Why now:* four of stage 11's builds on the list (proposals 23595 and 15799, two
+      builds each) have bass reeds past ±12 mm at ff, which the record above already says.
+      As first written the rule would have left the physics review's guess on 15799 unread.
+  - *Known answer 1 passed:* the thinned section reproduces the full one within 1.1e-5 to
+    3.1e-5 of range on the four stretches, against 1e-4 allowed. The flank is solved every
+    0.1 mm.
+  - *Known answer 4 passed* at both planes: exact.
+  - *The builds are quicker than sized.* One instrument at one plane takes about 20 seconds,
+    not minutes; the earlier stages' minutes per pair were their weighing loops. The list is
+    55 builds: the 36, sixteen of stage 11's built pairs, and the three corners. The solves
+    are on pace: the first ten knots, the largest, took five minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
