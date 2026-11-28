@@ -7742,6 +7742,37 @@ it). Observational. It is the evidence step of D2, the far closure.**
 - **Expectation, as a guess (this work's):** the held material shows local objects, the
   damper arms nearest, and no plane; and it gives no distance with a scale.
 
+**The read below the bass reeds' tips: the source holder's list, and a correction to the
+registration made before any read is back (2026-11-28).**
+- **A correction to the registration's premise.** It lists the damper arms and their rail
+  among the objects that might lie below the reeds, and this work's guess names the damper
+  arms as the nearest. Every held source puts the dampers above the bass reeds, on the
+  pickup's side: the technician's own words on the 200A (the bass solder faces down so that
+  a hard-struck reed does not come up and hit the dampers above), the service manual's
+  section of the action, and three further accounts. So the dampers are not candidates for
+  the far side unless a source shows otherwise, and that part of the guess fails on its
+  premise. The reader has been told the same by the source holder.
+- **No held frame shows an established 200A from below the reeds or from the end.** The
+  technician's footage is all from above, sampled every three seconds. What is held instead:
+  - *The service manual's section of the action* (its Fig. 2), a drawing of the series'
+    action and not a unit. It draws the damper and its lever above the reed and the hammer
+    below. The reed bar's hatched section is drawn under the reed and runs on past the
+    reed's free end, and the hammer's strike outline crosses it. Whether that section cuts
+    a rib or an opening, and whether the drawing is to scale, is the reader's to say; the
+    manual says neither. Its only dimensions are the blow distance and the key height.
+  - *A 200A owner's account of the ground straps* (text): every strap named is behind or
+    above the reeds, and none names anything under the tips.
+  - *Side, end or under views of other units,* as reports: one of an unstated model with an
+    opening under the reeds at the bar's end face, two screws, a rail and a lead; a 1971
+    Model 200 through its bass-end bracket; a 206A with a hammer seen under its reed and a
+    view under the reed bar from the front; a 214 and a 206 from the side.
+  - *Five patent drawings* of the maker's designs, as sections.
+  - *Scale:* no rule appears in any of those frames. The blow distance is the one known
+    size that lies in the plane of a side view.
+- **Fetching has begun, under the allowance of decision 13,** since nothing held shows an
+  established 200A below the reeds: the install video first. What is fetched is reported
+  and recorded here.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
