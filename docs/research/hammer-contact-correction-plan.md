@@ -2366,6 +2366,13 @@ engine falsifier cuts the pool's long-contact end.**
   and 3.5); both top-reed geometries; the keyboard balance; checks 10a and 10b, which wait for
   the built at-strike reading.
 
+- **Label added 2026-11-28 (the methods ruling on strikes with more than one contact, recorded
+  under stage 11).** The candidate's C2 reading is on a four-contact strike, unresolved; under
+  the one-contact limit it would not have stood. The same holds for the long-contact corner
+  (four contacts at C2), and for the stiff felt instrument (four) and the median-k instrument
+  (two) built after this block. The short-contact corner makes one contact at C2. Stage 8 is
+  superseded by stages 9 to 11, whose candidates make one contact at C2 and at C4.
+
 **The methods reviewer's ruling on step 3's result (2026-11-26, late), and what it registers.**
 - *The nearest crossing in rule 4's re-solve:* accepted as registered after the draw and before
   the read. It was found by a known answer failing on throwaway pairs, and it is the only choice
@@ -2642,6 +2649,11 @@ pass, and what fails is the heavy hammers: at C4 the criterion is a ceiling on t
     capacitance tails, the air drag and the ff speed). No input band excuses a fail near the
     ceiling: the one the review first suggested is withdrawn (above).
   - It says nothing about the felt. The felt stays unidentified.
+
+- **Label added 2026-11-28 (the methods ruling on strikes with more than one contact, recorded
+  under stage 11).** Of the 57 passes at C2, 53 are read on strikes of more than one contact,
+  which the model does not resolve. Of the five builds that make one contact at C2, four pass
+  at both planes. The shares at C4 stand on single-contact strikes, bar three builds.
 
 **The methods reviewer's ruling on the candidate's k (2026-11-27), and the median-k instrument,
 registered here before it is built.**
@@ -7571,6 +7583,60 @@ with more than one contact. Three of the corners have one.**
     superseded by stages 9 to 11, whose candidates make one contact at C2 and at C4. That
     is put to the methods reviewer as a fact; the ruling named the corners alone.
   - Each set's registration carries its label below.
+
+**The methods reviewer on the list (2026-11-28): labels for two more corners and for stage 8's
+candidate, and a search of what leaned on stage 8's verdicts.** It checked that the swing at
+the crown is the amplitude after the strike, so the let-off and the level-based F4 both read
+a free swing and lie inside the limit's reach.
+- **The rule behind the labels, so that it does not drift.** Both checks are conjunctions:
+  every note read must pass. A failure on a resolved note is resolved. A pass that needs an
+  unresolved note to pass is itself unresolved, whatever that note's margin: until the
+  physics review gives a range with a basis, a margin is not a bound. That covers 28 dB as
+  well as 2.35 mm.
+  - In a later stage's loops the rule applies as written: such a pass cannot stand until a
+    sourced range turns it into a reading in three parts. If that proves too strict, the
+    remedy is the range and not a margin chosen by eye.
+- **Stage 11's short-contact and upper k corners: a label, and no rebuild.** Report corners
+  are not rebuilt in a finished stage.
+  - *Short-contact corner:* "F4 passes on its resolved notes; C6 is read on a three-contact
+    strike, unresolved, 28 dB clear; the deciding note (C7) is single-contact."
+  - *Upper k corner:* "the let-off passes on its resolved notes; A#1, B1 and C2 are read on
+    two-contact strikes, unresolved, at least 2.35 mm clear; the deciding note (F#2) is
+    single-contact." This work checked that the deciding note is F#2.
+- **Stage 8's candidate, stiff felt instrument and median-k instrument: a label in stage 8's
+  own block,** added there today: each one's C2 reading is on a strike of more than one
+  contact, unresolved, and under the one-contact limit it would not have stood.
+- **The search the reviewer asked for: every registered result or ruling that leaned on a
+  stage-8 verdict read on such a strike at a gating note.** Each carries the label. Nothing
+  is re-run, because nothing live rests on one.
+  1. *Step 3 on stage 8's pool:* the candidate and the long-contact corner stand on C2
+     readings of four contacts. All fourteen notes of the candidate's bass grade are struck
+     more than once at ff, the let-off's reeds among them; at the fastest key they were not
+     struck again for a count. The short-contact corner makes one contact at C2, and two of
+     its let-off reeds (A1, C#2) make more than one at ff.
+     - Its second finding says that of 18 pairs near the long-contact target, 17 fail
+       criterion 2 at C4 and eight also fail at C2. The C2 failures were not counted for
+       contacts.
+  2. *The three felt instruments and the median-k instrument* (report-only): the stiff felt
+     instrument makes four contacts at C2 and the median-k instrument two. The instrument at
+     a strain floor of 0.12 makes one.
+  3. *"What criterion 2 does to the pool":* the share that passes at C2, 57 of 60, rests on
+     53 passes read on strikes of more than one contact. Of the five sample builds that make
+     one contact at C2, four pass at both planes and one fails by 0.13 dB. The shares for
+     "both notes" inherit this. At C4 three of the 60 make more than one contact (one
+     passes, two fail).
+  4. *The branch rule's predicate, "some admitted instrument passes criterion 2"* (check
+     C1's repeat on stage 8's posterior, which the sample's share is): **it still holds on
+     resolved readings.** Four single-contact sample builds pass at both planes, and the
+     candidates of stages 9, 10 and 11 pass at C2 on single-contact strikes. So criterion 2
+     keeps its role as a block. This is the one live rule in the list, and it does not move.
+  5. *The proxy's bar,* calibrated on stage 8's sample at C4: three of its builds make more
+     than one contact at C4. With them dropped the bar keeps its gap in both calibrations
+     (3.72 mm on the 60 as first calibrated; 3.670 mm on the 64 through the wider law, with
+     or without the undecided build). Nothing reopens.
+  6. *Stage 8's difference table and listening set* are report-only and labelled.
+  - *Not searched:* check C1's first run (on an earlier stage's instruments) and the stages
+    before stage 8. The branch's own instrument makes one contact at every note.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
