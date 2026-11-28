@@ -5323,6 +5323,29 @@ and it makes no ruling on the term's content now.**
   because the one top-down 200A view was read for the comb and the bass end's last reeds may
   lie outside it or under the flange.
 
+**Where the "half inch" came from (the source holder, 2026-11-27, for the plan-view read; checked
+by this work against the project's own notes).**
+- **It is not a narration and not a measurement. It is the maintainer's visual read of one of
+  the technician's videos, entered on 2026-09-25:** "BOTH the pickup (lower plate) and the
+  noise/RF plate (upper, ~1/2" above) are combed". No timestamp or frame is attached to it,
+  and no transcript of the technician says "half" or "inch" of that plate.
+- **As worded it is the spacing between two plates** (the upper combed plate over the lower
+  pickup comb), **and not a height above the reed tips.** The shield term has read it as a
+  bound on a bass tip's upward swing.
+- The upper plate is the one the technician names in another of his videos as "just an RF
+  shield".
+- In the same notes the maintainer withdrew a neighbouring read the next day (a judgement of
+  how far a reed swings: "purely a guess based on visual observation of a video, and should
+  NOT be weighed heavily"). The half-inch line was not withdrawn; it is a read of the same
+  kind.
+- **What it changes:** nothing registered. It goes to the physics review with the plan-view
+  read. The four rows of 11 to 18 mm were set as that figure's uncertainty; whether a figure
+  for the spacing of two plates bounds a tip at all is the question the plan view answers.
+- *Pointers for the plan-view read:* the technician's top-down footage has a frame over the
+  bass end with the toothed plate in place; that the unit is a 200A rests on the
+  technician's word. A 200A owner's description (2002) has a comb-shaped shield on the bass
+  bar only, insulated from the pickup by grommets.
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
