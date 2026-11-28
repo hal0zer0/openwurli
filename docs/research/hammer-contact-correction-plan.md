@@ -5237,10 +5237,55 @@ not settled.**
   position and not height; no height is spoken.
   - **So before any frame is admitted, it must be settled which plate the "half inch" of the
     shield term refers to.** This is put to the physics review: it bears on the term's
-    content, and a ruling on content is one of the registered restart conditions.
+    content, and a ruling on content is one of the registered restart conditions. (Its answer
+    is the next block.)
 - **Routes it names:** frames from that install video (captions are held, frames are not);
   more segments of the practitioner's videos; a measurement on an instrument. The first two
   are the maintainer's to allow.
+
+**The physics review on the two plates (2026-11-27): the shield term's object is not identified,
+and it makes no ruling on the term's content now.**
+- **Which plate the "half inch" meant.** By its origin it is "the upper comb, about half an
+  inch above the pickup comb, a grounded shield", from video with no datum (the pickup
+  record, 2026-09-25). The held descriptions call a comb-shaped plate over the pickup the
+  reed bar shield and not the top hum shield (an inference): a 200A owner's description of
+  an upper part that "looks like the pickup with its comb shape", on plastic grommets, as a
+  noise shield; a patent's shield that "overlies the pick-up and also extends along the back
+  and ends" (whether production followed it is not verified); and the install video, where
+  the reed bar shields sit under the hum shield and under the dampers. Practitioners report
+  the dampers, and not the reeds, hitting the hum shield.
+  - Which video gave the half inch, and which plate it shows, has to be seen; it is not
+    inferred.
+- **The content: for a correctly assembled 200A the held evidence does not establish what
+  lies over a bass tip, and at A1 it points both ways.**
+  - *Against metal over the tips.* The install video's caution is about lateral position. The
+    top-down read of a 200A that gave the bass comb sees the pickup's slot ends through the
+    shield's notches, so there at least open notches sit over the slot ends, and a lined-up
+    reed rises into a notch. On that geometry the term, read as a height over the tip, is too
+    strict or does not apply; the next object up is unsized (the hum shield, or a lifted
+    damper arm at the damper's position).
+  - *For metal over the tips.* At the bass end of a 206A the shield's bent-down end flange
+    sits over the lowest reed's tip, and the patent's "ends" says the same. A flange reaches
+    lower than the plate. So at A1, the reed that binds, the term may be right in content
+    and too lenient in height.
+  - *Practitioners (reports):* "Longer reeds may hit that [the reed bar shield] on the
+    upswing", and the reeds "get pretty close to the reedbar shield on 200A's". With the
+    lateral caution, that says a hard blow carries the bass upswing close to the shield: a
+    statement of reach and not a bound (an inference).
+- **Its ruling: none on content now.** The evidence cuts both ways at the binding reed, so a
+  ruling either way would be a pick.
+  - **What decides it comes before any height: a plan view of a correctly assembled 200A's
+    bass end, showing what lies directly over the tips of the three lowest reeds.** A tooth,
+    a notch, the end flange, or nothing below the hum shield.
+  - Only then comes that part's height over the tip at rest. A clearance taken without the
+    plan view can belong to the wrong plate.
+  - The read is observational, on the install video's frames, the 206A clip and the source
+    of the half inch. It is the maintainer's to allow.
+- On the centre per shield row it has no comment: the choice made by 0.014 dB lies inside
+  the drag band's undecided range, as labelled.
+- **What this does to the restart list.** A measurement of the shield's clearance now has a
+  step before it: the plan view. The shield term stands as registered until then, with its
+  object marked as not identified.
 
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
