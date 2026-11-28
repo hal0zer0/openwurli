@@ -4860,6 +4860,16 @@ read the record at the commit that holds the result, and the speed-window tool.
   > It passes criterion 2 at C2 by +0.07 dB (+0.16 dB at -120 mm), inside that bar's own
   > uncertainty, and both registered expectations of a larger margin failed. Its p 1.5 corner
   > is outside the model. Nothing measured chooses it over stage 9's candidate.
+  >
+  > At no edge is it selected by a sourced limit.
+
+  - *The last sentence was added by the reviewer after the centre per shield row* (its
+    result is below), which makes it true at every edge. At 11 mm the nearer pairs are
+    excluded by the assumed voicing range and by the drift guard. From 12 mm up they are
+    excluded by the drift guard, and the nearest pair by criterion 2 at C2 at -0.014 dB at
+    one plane, which is undecided under the drag band alone. The drift guard is a legitimate
+    methods rule; the point is that no physical limit with a source decides between this
+    pair and the pair nearer the centre.
 
   - *The clause on criterion 2, as the reviewer later worded it for a label* (after
     correcting the direction of the drag band; under the remark on tolerance below): "passes
@@ -4930,6 +4940,10 @@ read the record at the commit that holds the result, and the speed-window tool.
        later ruling on a term's content would still restart: for example, whether the gap's
        band bounds the bass reach at all, given that the bass let-off is opened against the
        choke.
+     - *Added by the reviewer after the centre per shield row:* a source for the drag's
+       magnitude or for the bass decay floor replaces criterion 2's inputs, carried
+       model-wide as ruled on 2026-11-26. The record already names it as the evidence that
+       would settle criterion 2 at C2 ("a source for either magnitude, not another run").
      - *The hammer speed stays a restart condition.* A speed does not decide a band's width,
        but it decides where an instrument sits along the ridge, and that is the gap behind
        "nothing measured chooses between the two candidates". Two measurements answer two
@@ -5297,7 +5311,28 @@ blocked by criterion 2 at C2 by 0.014 dB at one plane.**
   blocks it: the exception happened; the pair builds and is blocked. That the same proposal
   (19652) stands at 13 and 14 mm: fails, as meant. That the margin at C2 at the -12 mm plane
   is under +0.5 dB: holds.
-- **Nothing is picked,** and no row is preferred. The candidate's label is unchanged.
+- **Nothing is picked,** and no row is preferred.
+- **The methods reviewer's read of this result (2026-11-27).** No objection to the run or its
+  known answer; a pass is required at both planes, so the block on 19652 at one plane is as
+  registered.
+  - *The candidate's label gains a sentence:* "At no edge is it selected by a sourced limit."
+    It is entered under the label above, with its grounds.
+  - *The restart list gains an item:* a source for the drag's magnitude or the bass decay
+    floor, entered above.
+  - **What this result ranks, as a fact for the maintainer's priorities and not a change to
+    anything registered: for which instrument is built, criterion 2's inputs now matter more
+    than the clearance.** From 12 mm up, a shift of about 0.02 dB at C2 moves the centre to
+    pair 19652, with middle hammers of 1.7 g in place of 2.66 g and a felt 1.3 to 2 times
+    stiffer. The clearance decides only the voicing of the three lowest reeds and the
+    windows' labels.
+  - *A finer voicing grid is not needed.* For the candidate this result settles it: from
+    12 mm up the edge does not select it, and at 11 mm a finer grid could at most let 19652
+    build, where it would meet the same margin at C2 and be blocked. For the corners the
+    label is honest as it stands. If it is ever to be sharpened, a classification is cheaper
+    than a grid: for each rejected note, whether its seven strikes fail steadily toward the
+    range's end (the bound's doing) or flip between two neighbouring offsets (the grid's
+    doing). Only the second kind could be admitted by a finer grid. Optional, and not under
+    the pause.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
