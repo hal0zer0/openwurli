@@ -5851,6 +5851,25 @@ the prior's edge.**
 - **Seen at this point, before step 3:** the weighings above and nothing of any build. Step 3
   was started after them, with its two known answers ahead of the builds.
 
+**Stage 11, step 3: under way; an interim note at a change of session (2026-11-27, 21:07). Not a
+result: the step's report is written when its unit has finished.**
+- **Both known answers passed before any build.** The tool, on the pool's five nearest pairs: a
+  pair re-solved at its own p returns its own z* within 0.08 % (2 % allowed). The engine
+  pipeline: the branch's instrument reproduces stage 8's stored criterion-2 windows exactly at
+  both planes.
+- **The builds run as a user unit** (`local-docs/pickup-rev/stage11/step3_run.sh`, its log
+  beside it); finished instruments are kept if it is stopped and started again.
+- **So far, on the candidate:** its three nearest pairs build, pass the re-check and the
+  guards, and are blocked by criterion 2 at C2. Pair 17963 under two boundary pairs fails by
+  0.73 dB at the -12 mm plane and 0.65 dB at the -120 mm plane; pair 13617 by 0.24 and
+  0.14 dB. All three pass at C4. The loop goes on down the list, to the limit of 25.
+  - By the label registered for such margins, all three are blocked at the registered inputs
+    and undecided under the drag band alone (-1.2 to +0.3 dB).
+- **What remains for the step,** in the registered order: the seven instruments and the fifth
+  target's centre; each instrument's report with the shield as a line and not a check; the
+  windows per let-off cell with no edge; the difference table; the registered guesses scored;
+  the new centre beside stage 10's candidate and pair 19652, with no pick.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
