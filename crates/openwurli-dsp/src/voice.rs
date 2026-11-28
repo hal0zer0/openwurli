@@ -701,25 +701,31 @@ mod tests {
         }
     }
 
-    /// How far one strike carries the reed from rest at the pickup, mm: its excursion during the
-    /// contact, and the free reed's bound after it (mode 1's swing times the modes' summed
-    /// relative amplitudes; decay and air drag only shrink it).
-    fn strike_reach_mm(midi: u8, speed_ms: f64, contact_scale: f64) -> f64 {
+    /// The two parts of one strike's reach at the pickup, mm from rest: the reed's largest
+    /// excursion until the hammer has left for good, and the free reed's bound after that (mode
+    /// 1's swing times the modes' summed relative amplitudes; decay and air drag only shrink it).
+    fn strike_reach_parts_mm(midi: u8, speed_ms: f64, contact_scale: f64) -> (f64, f64) {
         use crate::hammer_tables::TAU_D_S;
         let detune = variation::freq_detune(midi);
         let mut strike = Contact::new(hammer_note(midi), speed_ms, contact_scale, detune, TAU_D_S);
-        let mut reach = 0.0f64;
+        let mut during_contact = 0.0f64;
         loop {
             let over = strike.step();
             let u = strike.pickup_displacement_mm(strike.time_s(), &ALL_MODES);
-            reach = reach.max(u.abs());
+            during_contact = during_contact.max(u.abs());
             if over {
                 break;
             }
         }
         let free = strike.free_modes(0.0);
         let modes: f64 = free.amplitudes.iter().map(|a| a.abs()).sum();
-        reach.max(free.swing_mm * modes)
+        (during_contact, free.swing_mm * modes)
+    }
+
+    /// How far one strike carries the reed from rest at the pickup, mm: the larger of its parts.
+    fn strike_reach_mm(midi: u8, speed_ms: f64, contact_scale: f64) -> f64 {
+        let (during_contact, free_bound) = strike_reach_parts_mm(midi, speed_ms, contact_scale);
+        during_contact.max(free_bound)
     }
 
     /// Whether a reach of `reach_mm` to either side of rest leaves `law`'s solved range.
@@ -769,8 +775,11 @@ mod tests {
     fn strike_reach_report() {
         // Not a gate. One line per note: its reach (the largest over the felt's contact-time
         // range) at the top of the velocity map and at the instrument's fastest key, whether
-        // each leaves the law, and the law's solved range. The instrument-search pipeline runs
-        // it on every build before a level is read through the law (correction plan A8).
+        // each leaves the law, and the law's solved range; then, at the map's top with the felt
+        // as shipped (how the bench renders), the reach's two parts and whether it leaves the
+        // law. The instrument-search pipeline runs it on every build before a level is read
+        // through the law (correction plan A8).
+        const SHIPPED_FELT: f64 = 1.0;
         use crate::engine::HAMMER_CONTACT_SCALE_RANGE;
         use crate::hammer_tables::{V_FF_MS, V_MAX_MS};
         use crate::pickup::pickup_law_for;
@@ -784,12 +793,14 @@ mod tests {
                     .fold(0.0, f64::max)
             };
             let (ff, fastest) = (reach(V_FF_MS), reach(V_MAX_MS));
+            let (during_contact, free_bound) = strike_reach_parts_mm(midi, V_FF_MS, SHIPPED_FELT);
             println!(
-                "REACH midi {midi} ff_mm {ff:.6} ff_outside {} fastest_mm {fastest:.6} fastest_outside {} law_mm {:.3} {:.3}",
+                "REACH midi {midi} ff_mm {ff:.6} ff_outside {} fastest_mm {fastest:.6} fastest_outside {} law_mm {:.3} {:.3} ff_contact_mm {during_contact:.6} ff_free_mm {free_bound:.6} ff_shipped_felt_outside {}",
                 leaves_the_solved_law(law, ff),
                 leaves_the_solved_law(law, fastest),
                 law.u0,
-                law.u_max()
+                law.u_max(),
+                leaves_the_solved_law(law, during_contact.max(free_bound))
             );
         }
     }

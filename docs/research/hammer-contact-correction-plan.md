@@ -6870,6 +6870,42 @@ solved at the shipped settings, so the table could ship. Nothing is ported by th
     builds dropped; the guesses about the bar are scored on it. Before this ruling the read
     said the rule's bar on the tool's verdicts.
 
+**The engine's range check on the standing instruments and the unheard listening sets:
+registered 2026-11-28 before it is run.** The wider law's read is done and its result block
+follows this one; this check is registered first because the read found something the free
+bound had hidden.
+- **Why.** The read ran the engine's own range check for the first time, and in the bass it
+  differs from the free reed's bound by far more than expected.
+  - On 31 of the 36 calibration builds read, on the long-contact corners of stages 8, 10 and
+    11, and on proposals 23595 and 15799, bass reeds pass ±12 mm at the map's top by up to
+    11 mm. The free bound of the same reeds is 6 to 9.5 mm.
+  - *A probe on three builds shows where: during the contact.* On a hard-hitting calibration
+    build and on stage 11's long-contact corner the hammer stays on the reed for 13 to 21 ms
+    at A1 and carries it to two or three times its later free swing (23.4 mm against 7.2 mm,
+    and 15.4 mm against 7.1 mm), at every felt setting alike. Stage 11's candidate is not
+    like that: its contact at A1 ends within 7.5 ms and the two parts agree at 10.9 mm.
+- **Seen before this registration:** the above; the reach of the 55 builds read and of the
+  three known-answer builds (stage 11's candidate has every note inside at the map's top);
+  the branch's instrument (inside).
+- **Not seen:** the engine's reach of stage 11's six other standing instruments, of stage 10's
+  candidate, or of any listening-set instrument but stage 8's long-contact corner and stage
+  9's upper k corner, which were on the list read.
+- **What is run.** The report now also prints, at the map's top with the felt as shipped (how
+  the bench renders), the reach's two parts: during the contact, and the free bound. It is
+  run on stage 11's eight standing instruments, on stage 10's candidate and on every
+  instrument of the three unheard listening sets. The engine re-strikes; nothing is rendered.
+- **What it decides,** by rules already registered.
+  - Finding 2 falls away for an instrument whose every note is inside at the map's top by
+    the engine's computation (the second ruling).
+  - A listening-set instrument with a note past the law it was rendered through, at the
+    map's top with the felt as shipped, is labelled so in its set's registration, and the
+    maintainer is told before he listens.
+  - Whether a bass reading taken with the reed past ±12 mm during the contact may keep the
+    label "the hold's effect sized under 0.001 dB" is put to the reviewers. That sizing was
+    made for free reaches of 12.3 and 12.7 mm.
+- **Guesses.** Every stage's long-contact corner shows it. No stage's candidate does. Stage
+  10's listening set stays clear.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
