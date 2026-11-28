@@ -5146,7 +5146,8 @@ strictest cell the two bass terms bind at once; one row wider, every instrument 
     stage 10, the lower k corner in both stages, and the candidate's p 1.5 corner.
   - **Those rejections are labelled "no voicing within the assumed 1.5 mm either way".** The
     physics review is asked whether the range has a source. If it has, it enters at the next
-    stage. If not, the bound stays; it is not moved after seeing 28 of 48.
+    stage. If not, the bound stays; it is not moved after seeing 28 of 48. (Its answer is two
+    blocks below: no source, and the label names the step of the offsets.)
 - **Refused on any ground.**
   - The validity cap on the compression: it is the model's domain and not a tolerance of the
     instrument.
@@ -5163,6 +5164,69 @@ strictest cell the two bass terms bind at once; one row wider, every instrument 
   addition): it can stop the build from excluding plausible instruments at a knife edge; it
   cannot identify the felt, nor change the bass fold by itself; and it may tighten, since a
   scatter model of a limit that every unit meets moves the average inside it.
+
+**The voicing range has no source (the physics review, 2026-11-27, asked by the methods ruling
+above).** It is an assumption, and the physics review's own.
+- **Where it came from.** It set 1.5 mm either way on 2026-10-29 as the per-hammer scatter of
+  the strike point (uniform, a guess, standing for the crown's tilt too). The same set was
+  then reused as the range over which a hammer may be voiced. Those are two quantities: where
+  an unadjusted hammer lands, and how far an adjustment reaches. One number serves both, with
+  no source for either. They are to be labelled apart in the record, with no value changed.
+- **What the held sources say** (documents unless marked).
+  - The 200A service manual: "The striking point is properly set at the factory and should
+    require little or no adjustment in the field." To reset one, the glue line is heated and
+    the hammer moved; the bar is first slid back and forth to find which way it needs to go.
+    Neither passage gives a distance, a slot length or a tolerance.
+  - The technician's voice note (a report): on some reed lengths good and bad points are
+    "extremely close to each other", and hammers are repositioned by softening the glue. No
+    distance. Two repair videos show the same operation, with no distance.
+  - Other models: one manual puts the strike point 1 11/16 in from the bar's front edge, with
+    no tolerance; a drawing's 1/64 in is the general tolerance on a hammer part's own
+    dimensions and not on a strike line.
+  - The one distance anywhere (a report, another model): a treble bar shifted in transit,
+    where "an eighth or quarter inch ... can make a world of difference". That is a whole
+    bar's error of 3 to 6 mm, and not the voicing of one hammer.
+  - A technician's report that most models were designed with the hammers at the edge of the
+    strike line's tolerance about the 21st reed: no figure, and not the reach reeds.
+- **So the bound stays at 1.5 mm either way,** and it is not moved after seeing 28 of 48. The
+  manual's sentence does not size the range, and it reads either way: a smooth factory line
+  that needs no adjustment, or a line set hammer by hammer at the factory.
+- **The label, with the physics review's precision: "no voicing among seven offsets 0.5 mm
+  apart within the assumed 1.5 mm either way".** Step 5 tries seven offsets. In the let-off
+  regime a tip can change several-fold within 2.5 mm, and the technician says that good and
+  bad points can lie very close. So a pass between two steps is not excluded.
+  - Whether the rejected notes are checked again on a finer grid, report-only, is the methods
+    reviewer's call. Such a check can only admit.
+
+**The source holder on the shield's clearance (2026-11-27, asked by this work): no held frame
+or photo can give it. And two plates are in play, so which one the "half inch" refers to is
+not settled.**
+- **What was asked:** whether any held frame shows, in one roughly side-on view, the shield's
+  underside over the bass end with a bass reed at rest, and an in-plane datum of known size.
+  Yes or no and which file; no figure. Nothing was measured.
+- **The answer is no,** over every held run of frames, the stills, the technician's videos,
+  the photo albums, the manual's photo page and the factory drawings held (none is of the
+  shield). The comb photo that gave the bass comb is top-down throughout.
+- **Three near misses,** each lacking something.
+  - The clip that gave A1's strike point (a unit of unestablished model): side-on at the
+    bar's end, but a plate stack's end face reaches below the reed's level and hides the
+    underside over the tip, the reed's tip is hidden, and nothing in plane has a known size.
+  - A bass-end view of a 206A: the shield's bent-down end flange sits over the lowest reed's
+    tip, but the view is oblique from the end and from above, the flange hides the underside,
+    and the frames with a steel rule come after a cut, from another camera position.
+  - A front view of a 207VA with an aftermarket pickup board: the screw pitch is in plane but
+    unsourced, and the pickup hides the underside and the tips.
+- **Which shield.** A held install video's captions separate two plates: a top hum shield,
+  lifted off first, and separate reed bar shields under it and under the dampers, which early
+  200s lacked. Its caution about the bass reeds is about lining a reed bar shield up so that
+  reeds swinging up do not hit it ("if it was over enough they could hit it"). That is about
+  position and not height; no height is spoken.
+  - **So before any frame is admitted, it must be settled which plate the "half inch" of the
+    shield term refers to.** This is put to the physics review: it bears on the term's
+    content, and a ruling on content is one of the registered restart conditions.
+- **Routes it names:** frames from that install video (captions are held, frames are not);
+  more segments of the practitioner's videos; a measurement on an instrument. The first two
+  are the maintainer's to allow.
 
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
@@ -5190,6 +5254,50 @@ about half an hour of builds and engine scores.**
 - **What it changes:** nothing is picked, no row is preferred, and every instrument is
   labelled "not valid at 11 mm". It shows how much the unmeasured clearance moves the
   instrument that the rule builds.
+
+**The centre per shield row: result (2026-11-27; `local-docs/pickup-rev/stage10/step3/`, the
+reports named `centre_edge12`, `13` and `14`). At every wider edge the rule builds the
+candidate's own pair again, unvoiced. The pair nearest the pool's centre now builds, and is
+blocked by criterion 2 at C2 by 0.014 dB at one plane.**
+- **The known answer passes:** with the option at the first row the tool returns the
+  candidate's stored report exactly.
+- **At 12, 13 and 14 mm the centre is pair 9917, damper-felt: the candidate's.** The three
+  are one instrument as built. It differs from the 11 mm candidate in the three lowest reeds
+  alone, which need no voicing offset here: A1 swings 8.63 mm at ff where the candidate's
+  swings 8.18 mm, and its tip needs 11.59 mm of clearance at v_max. Its margins on criterion
+  2 are the candidate's (+0.07 / +0.16 dB at C2, +0.70 / +0.93 at C4), since neither note
+  read is voiced.
+- **What the wider edge changed is which pairs build, and not which one stands.**
+  - *The nearest pair (19652, blank-pickup) builds at 12 mm* with A1 voiced by -1.0 mm, and
+    passes the re-check and every guard. The engine then blocks it: criterion 2 at C2 fails
+    by 0.014 dB at the -12 mm plane and passes by 0.077 dB at the -120 mm plane. The
+    numerical band is 0.01 dB, so the block is as registered. At C4 it passes by 1.55 and
+    1.69 dB.
+    - *Its label, by the ruling above:* blocked at the registered inputs; undecided under
+      the drag band alone (-1.2 to +0.3 dB).
+    - As built it is nearer stage 9's candidate than stage 10's: z* 0.57 / 0.23 / 0.19 mm,
+      hammers of 2.20 / 1.70 / 2.00 g, k 1.71 (A1 struck at 0.51), v_max 3.59 m/s, a C4
+      swing of 1.94 mm and a C2 swing of 8.32 mm.
+  - *The six pairs between it and 9917* (the other two boundary pairs of 19652, then 16309,
+    14048 under two boundary pairs, and 17090) all build and pass the re-check at 12 mm, and
+    all six are stopped by the drift guard. At 11 mm three of them, and the nearest pair
+    itself, had no voicing of A1.
+  - No pair is passed over for its v_max at any edge.
+- **So the unmeasured clearance moves the built instrument very little under this rule,** and
+  for a reason that is not the clearance: at every edge from 12 mm up the choice between the
+  nearest pair and the candidate's is made by 0.014 dB at C2 at one plane. Had that pair
+  passed, the centre at 12 mm and beyond would be an instrument with middle hammers of 1.7 g
+  in place of 2.66 g, a felt 1.3 to 2 times stiffer in z*, and about 0.8 dB more margin at
+  C4.
+- **Its windows per cell** (the unvoiced 9917): at ten reeds and 3.2 mm the tips stay inside
+  12, 13 and 14 mm up to 3.66, 3.97 and 4.28 m/s, with the let-off met from 3.50 m/s as
+  before. At 11 mm it is shut, as its label says (not valid at 11 mm). Of the 54 cells, 16
+  cover the prior's 3.3 to 3.8 m/s and 15 are shut; a count of cells and not a probability.
+- **The expectations.** That the centre at 12 mm is the nearest pair unless criterion 2
+  blocks it: the exception happened; the pair builds and is blocked. That the same proposal
+  (19652) stands at 13 and 14 mm: fails, as meant. That the margin at C2 at the -12 mm plane
+  is under +0.5 dB: holds.
+- **Nothing is picked,** and no row is preferred. The candidate's label is unchanged.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
