@@ -5785,6 +5785,16 @@ re-weighting of stage 10's 24,000 stored draws.**
   - The earlier text is left as written. A reader who meets the shield term anywhere above
     reads it as since removed, by this block.
 
+**Stage 11: the proxy's bar, calibrated again before any weighing is read (2026-11-27;
+`local-docs/pickup-rev/stage11/proxy_recal.json`). The bar is 3.67 mm, as foreseen.**
+- 64 builds; 41 pass criterion 2 at C4 at both planes.
+- The fewest wrong builds is three, reached in one gap alone: between stored swings of 3.669
+  and 3.671 mm. Its midpoint is 3.670 mm.
+- At that bar the three wrong builds are false passes (stored swings of 3.32, 3.43 and
+  3.63 mm, the three of the first calibration), and nothing the engine passes is blocked. The
+  earlier bar of 3.72 mm makes four wrong on the 64.
+- The stage's targets carry the ceiling on C4's ff swing at 3.67 mm.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
