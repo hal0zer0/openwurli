@@ -5287,6 +5287,42 @@ and it makes no ruling on the term's content now.**
   step before it: the plan view. The shield term stands as registered until then, with its
   object marked as not identified.
 
+**The plan-view read: registered 2026-11-27 before it is asked (the maintainer allowed it:
+"yes do the read"). Observational; nothing is measured and no height is taken.**
+- **The question,** as the physics review put it: on a correctly assembled 200A, what lies
+  directly over the tips of the three lowest reeds. A tooth of the comb-shaped plate, a
+  notch, the plate's bent-down end flange, or nothing below the top hum shield. And beside
+  it: which plate the "half inch" of the shield term was read from.
+- **Who reads:** the drawing reader, on files the source holder points to. This work does
+  not read the frames.
+- **Material, in the order allowed.** First what is held, with no download: the technician's
+  top-down footage of a 200A (the one that gave the bass comb), the bass-end view of a 206A
+  with its frames looking down on the shield's top face, the clip that gave A1's strike
+  point, and whichever video gave the half inch. Frames of the install video are asked for
+  only if the held material does not settle the question.
+- **Seen before this registration:** the source holder's description of the near misses and
+  the physics review's summary of the evidence, both recorded above. No frame has been
+  opened by this work for this question.
+- **What counts.**
+  - An observation counts toward the term on a 200A only from a unit established as a 200A
+    with its reed bar shield in place and nothing visibly disturbed at the bass end. One
+    from another model, or from a unit whose model is not established, is recorded as a
+    report on that unit.
+  - The reader says for each of the three reeds what is over its tip, how sure it is, and
+    what cannot be seen. "Cannot be seen" is an answer.
+- **What each outcome would mean. The read decides nothing by itself:** it goes to the
+  physics review for a ruling on the term's content, and then to the methods reviewer.
+  - *Metal over the tips on a 200A* (a tooth or the end flange): the term's content stands,
+    its object is that part, and its height over the tip at rest is the measurement to get.
+  - *A notch, or nothing below the hum shield, on a 200A:* the term as a height over the tip
+    is put back to the physics review as possibly not applying. That would be a change of
+    content, which is a registered restart condition.
+  - *Mixed between the three reeds, between units, or not visible:* the object stays
+    unidentified and the term stands as registered.
+- **Expectation, as a guess (this work's):** the held material does not settle it for a 200A,
+  because the one top-down 200A view was read for the comb and the bass end's last reeds may
+  lie outside it or under the flange.
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
