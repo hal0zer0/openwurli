@@ -5871,7 +5871,7 @@ result: the step's report is written when its unit has finished.**
   the new centre beside stage 10's candidate and pair 19652, with no pick.
 
 **Stage 11, step 3: the candidate's loop stops on a margin inside the numerical band; its
-re-score on the finer grid, written down before it is run (2026-11-27, 21:30).**
+re-score on the finer grid, written down before it is run (2026-11-27, 21:13).**
 - **Seen before this note:** the candidate's loop in the unit's log and its tool report, and
   nothing else of step 3. The corners are still building and none of their output has been
   read.
@@ -5911,6 +5911,32 @@ re-score on the finer grid, written down before it is run (2026-11-27, 21:30).**
     plane is treated the same way. At the -120 mm plane the finer grid needs field solves,
     which wait for the maintainer, as registered.
 - **No guess is offered on the sign.** +0.001 dB is a tenth of the measure's repeatability.
+
+**Stage 11, step 3: the finer grid's score of the candidate's pair (2026-11-27;
+`local-docs/pickup-rev/stage11/fine/`). The sign is positive: +0.006 dB. By the registered rule
+the pair stands as the candidate.**
+- **Both known answers pass, and both came before the finer table's score.** The chain on the
+  h 0.1 solves reproduces the stored table exactly. The script's own tree on that table gives
+  a bench that is byte for byte the unit's stored one for this pair, and so the same
+  criterion-2 readings and anchor.
+- **The finer table** differs from the registered one by at most 0.02 to 0.03 dB in the law,
+  section by section. The anchor re-held lands on the same level setting (-31.09).
+
+  | Criterion 2 at the -12 mm plane, margin dB | Registered grid (h 0.1) | Finer grid (h 0.05) |
+  |---|---|---|
+  | C2 | +0.0008 | +0.0061 |
+  | C4 | +1.6445 | +1.6246 |
+
+- **The pair's label, as written down before the run:** undecided on the registered grid
+  (+0.001 dB); passes on the finer grid (+0.006 dB). Under the drag band alone it is
+  undecided, like every margin from -1.2 to +0.3 dB.
+- **Two facts beside the sign, for the methods reviewer.**
+  - The finer grid's margin is itself under 0.01 dB. The rule as registered reads its sign and
+    sets no band on the finer grid, so it is applied as written.
+  - At C4 the two grids differ by 0.020 dB, twice the numerical band. The band's 0.01 dB is
+    what C2's fall moved between these grids in study G2; C4's was not measured there. At C2
+    the two grids differ here by 0.005 dB, inside it. No verdict hangs on C4 (it passes by
+    1.6 dB).
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
