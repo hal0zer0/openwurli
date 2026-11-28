@@ -6338,6 +6338,168 @@ pick is made, and none is offered.** What ships stays the maintainer's.
     reed, and whether the strike model holds there; the -120 mm plane's shallower fold; and
     Finding 2, with the speed at which the range test should strike.
 
+**The methods reviewer's ruling on stage 11's result (2026-11-27), and what it registers.** It
+read the record at the commit that holds the result, the engine's range test and the pickup
+law's hold, the velocity map, and the revision record's check E and "Level-based F4 results".
+It finds the registration carrying every guard of its sign-off, and the proxy's recalibration
+and the weighing clean.
+- **Its own miss, as it states it:** it reviewed step 3's rules at least four times and never
+  asked whether a build stays inside the law it is read through, though check E had already
+  measured the flat hold as a numerical artefact (0.7 to 1.3 dB on A1's and C2's partials
+  crossing the old ±4.5 mm edge).
+- **The candidate's label. This work's read is confirmed: no sourced limit selects it. The
+  reviewer's wording governs:**
+
+  > Stage 11's candidate (16652/blank-pickup, the 12th nearest pair): the nearest pair that
+  > builds, passes the re-checks and the drift guard, and clears criterion 2 at C2 at the
+  > registered inputs. It sits on criterion 2's bar: +0.001 dB on the registered grid, inside
+  > the numerical band; +0.006 dB on the finer grid, which decides by the registered
+  > tie-break. Across the prior's p its margin runs from -0.010 to +0.016 dB. No sourced
+  > limit selects it: of the eleven nearer pairs, eight are excluded by the drift guard, a
+  > methods rule, and three by criterion 2 at C2 at the registered inputs, all inside the
+  > drag band's undecided range. The pool's centre fails criterion 2 at the registered
+  > inputs, so the rule builds at the bar by construction, and which pair stands moves with
+  > the bar's unsourced inputs (drag magnitude, decay floor). Its unpinned coordinates sit
+  > at the pool's edge: felts at the 1st-7th percentiles, hammers at the 14th-24th. At ff
+  > every note is inside the solved pickup law; at its v_max five bass reeds swing past it.
+
+  - *The fifth target's centre takes the same form with its own numbers* (the ruling). Filled
+    in by this work: pair 17090/code, the 14th of its list. It sits on the bar: +0.006 dB on
+    the registered grid, inside the numerical band, and +0.009 dB on the finer grid, by the
+    tie-break. Its p corners were not built. Of the eleven pairs built before it, five are
+    excluded by the drift guard and six by criterion 2 at C2, all inside the drag band's
+    undecided range; two more lay outside the window in v_max. Its bass felt is at the 2nd
+    percentile of thickness and its bass blank at the 94th. At ff every note is inside the
+    solved law; at its v_max eight middle reeds swing past it.
+- **The finer grid.** The rule ("the sign there decides") assumed that the finer grid would
+  resolve a margin the registered grid could not. On these three it does not: each finer
+  margin is smaller than the grids' own difference.
+  - *Applied as written, it stands.* Changing it now would be a rule chosen after its
+    outcome, which the reviewer refuses. The candidate and the fifth centre stand, and the
+    row at p 1.5 is blocked.
+  - *A label, registered:* a margin decided this way, where the finer margin is smaller than
+    the change between the grids, is "decided by the registered tie-break, not resolved by
+    the tools". All three carry it.
+  - *The reviewer's inference, not a result:* all three moved the same way, by +0.003 to
+    +0.005 dB. If convergence is monotone the two that stand stay positive; the converged
+    sign at p 1.5 is unresolved.
+  - *No third grid.* Every one of these margins is already undecided under the drag band,
+    which is a hundred times wider, so a third grid would decide nothing.
+  - *C4's band:* the 0.01 dB band is sourced at C2 alone. The one measurement at C4 is
+    0.020 dB, so the next registration states C4's band or says why it has none.
+  - The row at p 1.5, re-scored with no note first: the rule fixed the action in advance and
+    the row selects nothing. The disclosure is enough.
+- **The range limit.**
+  - *Labels, registered.* A reading taken where any note's bound, at the speed read, crosses
+    the solved range is not a reading of the model. A pair whose ff strike crosses the law
+    is excluded as "outside the model's solved range, not the instrument", like the validity
+    cap. It is not blocked by criterion 2.
+    - *For this stage:* proposals 23595 and 15799 are relabelled so. They are excluded either
+      way, and nothing moves. Proposals 4196 and 21294 stay blocked at C2, which reads
+      inside the law; only their C4 failures are relabelled.
+    - *The long-contact corner* is labelled "stands on a C4 reading 0.2 mm past the solved
+      law; the range check at ff would exclude it". That applies to stage 10's build of it
+      too. It is not re-run: it is a report corner and nothing ships from it. Any rebuild,
+      and any listening set that includes it, carries the check first.
+  - *The pipeline runs the check from now on,* as a validity re-check on every build before
+    criterion 2 is read.
+    - It uses the engine's own computation (the motion during the contact and the free
+      reed's bound, at the ends of the contact scale), not the free bound alone.
+    - Its known answer: the branch's instrument passes it.
+    - It is run at two speeds: at ff, because that is where the readings are taken, which is
+      the reading's validity and not a choice; and at the port gate's speed, as a separate
+      line.
+  - *The port gate's speed* is the physics review's to rule on content. The methods view,
+    for it to weigh:
+    - the law must be valid at every speed at which anything renders through it;
+    - the product's top is the velocity map's top (MIDI 127 strikes at 2.9 m/s, and anything
+      beyond is clamped to it);
+    - unless a render through the pickup law above that speed can be named, the test at
+      v_max guards a speed nothing renders. Its speed should then follow the map's top,
+      which is the maintainer's call: if he raises it the test rises with it, and six of
+      the eight would then need a wider law;
+    - the speed is set by what renders and not by which instruments pass. Lowering it
+      loosens a guard, so it comes past the methods reviewer with the physics ruling. Until
+      then Finding 2 stands as written.
+    - *This work's answer to the question that puts:* no such render can be named. The
+      engine clamps the map at MIDI 127. The bench's option for a hammer speed refuses any
+      speed outside the map. v_max is struck in two unit tests alone (the port's velocity
+      ladder and the range test), and neither renders through the pickup.
+  - *The 64 calibration builds: the range check at ff comes before criterion 2 at C4 or the
+    proxy is leaned on again.* It needs re-strikes and no engine run. If C4 has never failed
+    inside the law on them, the primary target's ceiling on C4's swing rests on readings
+    past the solved law, and is labelled so in every stage that used it. Settling it needs
+    C4 read through a wider law.
+    - *Whether the solve of reeds 21 to 42 to ±12 mm made on 2026-11-23 can settle it* (the
+      reviewer's question): it cannot. That solve is the mutual capacitance at a side gap of
+      0.229 mm on a grid of 0.005 mm, with no end correction. The law the builds are read
+      through is the pickup's total charge at each plane, at the technician's 0.203 mm on a
+      grid of 0.0025 mm, with the end correction. So a wider law for C4 needs field solves
+      of that section past ±3 mm at both planes, which are the maintainer's go.
+- **Finding 1, registered before any next stage.**
+  - A standing instrument's C2 margin is reported as "the first pair to clear the bar in
+    distance order". It is never aggregated into a statement about instruments' margins.
+  - What is measured is each loop's table of every built pair's C2 margin, at both planes,
+    against its distance rank.
+  - *Not now:* moving criterion 2 into the weighing through a proxy. It would make the
+    centre an interior point, but it would carry unsourced inputs into every coordinate of
+    the pool and not only into the last filter. Its trigger is the restart condition
+    already registered: a source for the drag's magnitude or the decay floor.
+- **The drift guard's miss by 0.008 periods:** no remark beyond the record. The line moved
+  from about 0.24 to 0.252 because the pool moved, as a guard relative to the pool is meant
+  to. No band is set after seeing it, since a band would admit pair 19652, a seen outcome.
+  A band drawn beforehand from the line's own standard error, by a bootstrap over
+  proposals, is optional and would be registered before use.
+- **The state, as the reviewer reads it.** Removing the shield term deepened the bass fold
+  and did not fix it, and it moved the selection onto criterion 2 at C2, whose inputs have
+  no source. Another stage under these terms would only build on the same bar again, so the
+  restart conditions stand unchanged. What would move this now is a source (the drag, the
+  decay floor, the hammer speed), the maintainer's ear on the unheard sets, or the
+  maintainer's calls on the velocity map's top and a wider law.
+
+**The range check at ff on the 64 calibration builds and on the unheard listening sets:
+registered 2026-11-27 before it is run** (`local-docs/pickup-rev/stage11/range_check.py`).
+- **Why the listening sets are added:** the ruling requires the check of any listening set
+  that holds the long-contact corner, and stage 8's set holds stage 8's. All three sets are
+  unheard, and a set heard through a held law would be heard through the artefact. So every
+  instrument of the three sets is checked.
+- **Seen before this registration.**
+  - Stage 11's builds and stage 10's candidate at ff and at v_max (the result above).
+  - Of the 64: the record's own figures (41 pass criterion 2 at C4 at both planes; the three
+    false passes at stored swings of 3.32, 3.43 and 3.63 mm; the bar's gap at 3.669 to
+    3.671 mm); one row of the calibration file, which carries each build's C4 swing as
+    drawn and as built with its margins (the first: 3.33 and 3.17 mm, passing); and the
+    eighteen lowest stored swings, to 2.37 mm, all passing.
+  - Not seen: any other build's swing as built, or any bound on the 64 or on the listening
+    sets' other instruments.
+  - *Disclosed:* the outcome at C4 can be foreseen. No build of the 64 fails under a stored
+    swing of 3.32 mm, the limit is 2.915 mm, and a swing moves by a few tenths of a
+    millimetre between drawn and built.
+- **What is computed:** each note of each instrument as built, re-struck at ff, and the
+  engine's bound for the free reed (mode 1's swing at the pickup times the modes' summed
+  relative amplitudes) against the solved range less the rest offset: 11.915 mm for reeds 1
+  to 20 and 2.915 mm for reeds 21 to 64.
+  - *Its limit:* it does not follow the motion during the contact, which the engine's test
+    also does. The ruling allows re-strikes for this check.
+- **Known answers.** On every note the re-struck mode-1 swing equals the build's stored one.
+  For the branch's instrument, which is in all three sets, the engine's own test is run in
+  the branch's tree: it strikes at v_max, above ff.
+- **The read.**
+  - *The 64:* the builds with C4 past its range, split by criterion 2's verdict at C4 at each
+    plane; the largest C4 bound among the builds that pass at both and the smallest among
+    those that fail at either; whether any failure lies inside the range; and how many of
+    the 64 have any note past its range at ff.
+  - *The listening sets:* per instrument, the notes past their range at ff.
+- **What it decides,** by the ruling and nothing more.
+  - If no build fails criterion 2 at C4 with C4 inside its range, the ceiling on C4's swing
+    is labelled "rests on readings past the solved law" in every stage that used it (stages
+    8 to 11). Nothing is weighed or built again.
+  - A listening-set instrument with a note past its range at ff is labelled so in that set's
+    registration, and the maintainer is told before he listens.
+- **Guesses.** No build of the 64 fails criterion 2 at C4 with C4 inside its range. Stage 8's
+  long-contact corner has middle reeds past their range at ff, and no candidate in any set
+  does.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
