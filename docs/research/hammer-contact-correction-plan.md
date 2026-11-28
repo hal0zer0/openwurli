@@ -5454,6 +5454,74 @@ a stage under a revised shield term would need.**
   - The install video is not otherwise a precondition. Fetching it is the maintainer's
     separate go.
 
+**The physics review's ruling on the shield term's content (2026-11-27): on a lined-up reed the
+term does not apply, and nothing replaces it in the pool.** It rules on the unit the methods
+reviewer admits (one 200A, on the technician's word, mid-repair; the two lowest reeds sure).
+- **The term, as "tip swing no greater than the upper comb's height", does not apply** (an
+  inference).
+  - The plate is a comb whose notches lie over the pickup's, with one outline in plan. A reed
+    rising from the pickup's slot enters the shield's notch. A grounded plate cut to the
+    pickup's comb is made to let the reeds through; a plate meant to lie over the tips would
+    need no notches.
+  - Three sources agree: the plan read (notches over the two lowest reeds, the end piece
+    outboard); the install video's caution, which is lateral; and a 200A owner's description
+    of a plate that looks like the pickup with its comb shape. Against it stand a 214's
+    retrofitted comb, which is not a factory part, and a 206A view that does not show the
+    tips.
+  - *The shield's real hazard is lateral.* With its notches matching the pickup's, a rising
+    reed clears the teeth by about the pickup's side gap. Lining the shield up is what keeps
+    it clear.
+  - *The notch's far end does not bound the tip either.* The two lowest reeds end 2.0 and
+    1.5 mm short of the spine's face, and a rising cantilever's tip draws back toward the
+    clamp: about 1 mm at a swing of 11 mm on A1 (arithmetic).
+- **What bounds a bass tip's upswing on a lined-up unit: nothing sourced.**
+  - The practitioners' nearest object is a lifted damper arm (reports): the bass solder
+    faces down so that the tips would not hit the damper arms, and a reed flipped solder-up
+    clanks on one. Above that is the top hum shield, which the dampers, and not the reeds,
+    are reported to hit. Neither is sized, and whether a damper arm lies over the tip is not
+    established.
+  - The half inch is a spacing of two plates read by eye and not a clearance over a tip. **So
+    the rows of 11 to 18 mm have no object.**
+- **In the pool nothing replaces the term.**
+  - Not a lateral condition: the strike model has no lateral motion to test, and alignment is
+    a property of a correctly assembled unit, which the model is.
+  - Not a new height: no object is identified, and renaming one unsourced number as another
+    would be a pick.
+  - The shield stays as a report: each instrument's bass tip swing at v_max, beside the plate
+    spacing read by eye. A misaligned shield can be hit, which is a reach and not a bound.
+  - *One documented statement bears on how far the bass swings, and it is not a stop.* A
+    1955 patent for the comb pickup says of its upturned fingers that they "are sufficiently
+    high that the reed never passes beyond them", which keeps the bass fundamental. That is
+    the fold that the branch already shows (criterion 6). It describes another pickup; its
+    fit to the 200A is not verified and the finger height is not sized. It belongs to that
+    criterion and not to a stop term.
+- **So this is a removal, chosen on the geometry alone.** What follows from it is already on
+  record and is not a ground for it: the let-off term loses its upper partner and the windows
+  their upper end; nothing physical holds the bass swing from above; and an early stage
+  weighed without the shield moved A1's strike to 0.46 to 0.48 of its length with bass
+  hammers of 3.2 to 3.7 g.
+- **Its expectation, registered now as a guess:** in a build without the term the bass fold
+  does not improve. A1's fundamental at velocity 127 stays at least 14 dB under its own peak
+  at the -12 mm plane.
+
+**The removal against the methods reviewer's six preconditions (this work, 2026-11-27). Nothing
+is registered or run: a removal goes past the methods reviewer first, and a stage is the
+maintainer's go.**
+1. *The new object and its numbers:* there is none. The term is removed and its rows with it.
+2. *A view with the hum shield in place:* not needed by the removal, since no object above the
+   reed bar shield is put in the term's place.
+3. *A removal comes past the methods reviewer:* asked.
+4. *It is an exact re-weighting of the stored runs, and needs no new draw.* The weighing
+   already computes each pair's pass with the let-off's grid marginalised and no shield (the
+   line of its report that reads "the let-off, with the cap at v_max"). The pool without the
+   term takes that in place of the four rows. The weigh tool needs an option for it, whose
+   known answer is the present rows reproduced exactly with the option off. The build needs
+   the edge switched off in its voicing and its re-check, with the same known answer.
+5. *The proxy calibrated again on the 64 builds:* owed before any such stage, since its target
+   would still carry the ceiling on C4's swing.
+6. *The label's base:* "one 200A, on the technician's word, mid-repair; the two lowest reeds
+   sure".
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
