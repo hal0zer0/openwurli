@@ -5938,6 +5938,406 @@ the pair stands as the candidate.**
     the two grids differ here by 0.005 dB, inside it. No verdict hangs on C4 (it passes by
     1.6 dB).
 
+**Stage 11, step 3: result (2026-11-27; `local-docs/pickup-rev/stage11/step3/`, `engine/` and
+`fine/`). A candidate, all six corners and the fifth target's centre stand, each passing every
+check that can be scored. The lower k corner stands for the first time, on the seventeenth pair
+built. With the edge gone, criterion 2 at C2 is what passes pairs over: it blocked 30 builds of
+12 proposals, and seven of the eight instruments that stand pass it by less than 0.25 dB at the
+-12 mm plane. The candidate passes by 0.001 dB (0.006 dB on the finer grid), and its A1 tip
+rises 14.3 mm at its fastest-key speed.**
+- **Both known answers passed before any build** (the interim note above). The unit ran from
+  20:42 to 22:41.
+- **Rule 4's p** is the pool's weighted median, 2.48 / 2.54 / 2.50 (the prior's 2.5); the fifth
+  target's is 2.49 / 2.53 / 2.52. **The pin on v_max** is 3.55 m/s, and its guard admits 3.45
+  to 3.65 m/s.
+- **The instruments** (bass / middle / treble where three figures are given; the names are
+  stage 9's):
+
+  | | Candidate | Short-contact corner | Long-contact corner | Stiff-felt corner (strain at the 10th) | Soft-felt corner (strain at the 90th) | Lower k corner | Upper k corner | The fifth target's centre |
+  |---|---|---|---|---|---|---|---|---|
+  | pool pair, boundaries | 16652, blank-pickup | 16391, damper-felt | 14197, damper-felt | 17635, blank-pickup | 6575, code | 15223, blank-pickup | 16826, blank-pickup | 17090, code |
+  | pairs tried (the limit is 25) | 12 | 1 | 18 | 4 | 1 | 17 | 1 | 12 |
+  | of those: stopped by the drift guard; blocked by criterion 2 in the engine | 8; 3 | 0; 0 | 15; 2 | 0; 3 | 0; 0 | 0; 16 | 0; 0 | 5; 6 |
+  | nearer pairs passed over by the guard on v_max; rank depth reached | 0; 12 | 0; 1 | 9; 27 | 0; 4 | 0; 1 | 6; 23 | 0; 1 | 2; 14 |
+  | fastest-key speed, m/s (its pool percentile) | 3.49 (0.38) | 3.59 (0.57) | 3.58 (0.56) | 3.60 (0.59) | 3.61 (0.61) | 3.60 (0.58) | 3.56 (0.52) | 3.61 (0.60) |
+  | z*, mm | 0.44 / 0.30 / 0.24 | 0.40 / 0.17 / 0.14 | 1.02 / 0.85 / 0.43 | 0.32 / 0.25 / 0.14 | 0.96 / 0.41 / 0.36 | 0.34 / 0.18 / 0.20 | 0.50 / 0.44 / 0.26 | 0.40 / 0.44 / 0.31 |
+  | thickness, mm | 3.6 / 2.6 / 2.0 | 6.5 / 2.8 / 2.4 | 5.8 / 4.8 / 2.7 | 6.2 / 4.3 / 3.3 | 5.8 / 3.3 / 2.6 | 6.1 / 2.9 / 2.6 | 4.5 / 3.7 / 2.6 | 3.2 / 3.2 / 2.2 |
+  | effective strain | 0.124 / 0.116 / 0.122 | 0.061 / 0.062 / 0.058 | 0.175 / 0.175 / 0.157 | 0.051 / 0.058 / 0.042 | 0.166 / 0.125 / 0.137 | 0.055 / 0.063 / 0.078 | 0.111 / 0.119 / 0.098 | 0.122 / 0.138 / 0.142 |
+  | hammer mass, g | 1.75 / 1.46 / 1.67 | 1.71 / 1.61 / 1.40 | 3.32 / 2.79 / 2.79 | 1.78 / 2.08 / 1.86 | 1.82 / 1.81 / 2.21 | 1.99 / 2.61 / 2.98 | 1.68 / 1.50 / 1.42 | 2.68 / 2.10 / 1.91 |
+  | strike exponent k | 1.62 | 1.64 | 1.84 | 1.59 | 1.70 | 1.45 | 1.89 | 1.68 |
+  | A1 struck at, as built (0.5 is "halfway"; the band is 0.415 to 0.577) | 0.48 | 0.49 | 0.56 | 0.48 | 0.51 | 0.44 | 0.57 | 0.50 |
+  | felt loss, ms | 0.032 | 0.107 | 0.114 | 0.049 | 0.084 | 0.129 | 0.076 | 0.063 |
+  | ff contact as drawn, periods | 0.20 / 0.27 / 0.97 | 0.17 / 0.19 / 0.50 | 0.45 / 0.75 / 1.05 | 0.19 / 0.28 / 0.78 | 0.21 / 0.29 / 1.00 | 0.19 / 0.25 / 0.90 | 0.20 / 0.30 / 0.91 | 0.18 / 0.36 / 0.97 |
+  | ff contact as built, summed | 0.20 / 0.23 / 1.00 | 0.17 / 0.19 / 0.65 | 0.46 / 0.55 / 1.08 | 0.19 / 0.24 / 0.90 | 0.21 / 0.25 / 1.02 | 0.19 / 0.22 / 0.92 | 0.18 / 0.26 / 0.92 | 0.18 / 0.28 / 0.99 |
+  | ff contact as built, first contact | the same | 0.17 / 0.19 / 0.30 | 0.23 / 0.38 / 1.08 | the same | the same | the same | the same | the same |
+  | distance from target, before to after (limit) | 0.14 to 0.15 (1.07) | 0.16 to 0.18 (1.38) | 0.68 to 0.97 (2.17) | 0.13 to 0.17 (1.26) | 0.12 to 0.21 (1.40) | 0.18 to 0.27 (1.39) | 0.05 to 0.05 (1.37) | 0.13 to 0.20 (1.09) |
+  | notes struck more than once at ff | 0 of 20 / 0 of 22 / 1 of 22 | 0 of 14 / 0 of 26 / 6 of 24 | 14 of 14 / 7 of 26 / 0 of 24 | 0 of 20 / 0 of 22 / 2 of 22 | 0 of 20 / 0 of 20 / 2 of 24 | 0 of 20 / 0 of 22 / 4 of 22 | 0 of 20 / 0 of 22 / 2 of 22 | 0 of 20 / 0 of 20 / 2 of 24 |
+  | bass ff swing at the pickup, mm | 6.4 to 10.8 | 7.2 to 10.3 | 4.6 to 7.0 | 6.2 to 10.5 | 5.7 to 9.3 | 6.3 to 9.9 | 5.5 to 9.5 | 5.0 to 8.3 |
+  | bass swing step between neighbours, dB rms (largest) | 0.36 (0.86) | 0.25 (0.31) | 1.05 (3.13) | 0.37 (0.87) | 0.34 (0.79) | 0.35 (0.89) | 0.36 (0.77) | 0.35 (0.86) |
+  | **the shield, as a report line:** A1's tip at v_max, mm (the plate spacing read by eye is half an inch, 12.7 mm) | 14.27 | 14.10 | 9.62 | 14.28 | 12.79 | 13.52 | 12.81 | 11.41 |
+  | bass reeds whose tip at v_max exceeds that spacing | 5 (A1 to C#2) | 5 (A1 to C#2) | none | 6 (A1 to D2) | 1 (A1) | 4 (A1 to C2) | 1 (A1) | none |
+  | A1's tip at ff (2.9 m/s), mm | 11.90 | 11.43 | 7.79 | 11.58 | 10.30 | 10.98 | 10.47 | 9.23 |
+  | voicing offsets (against the cap and the reach alone) | none | none | C#2 to E2 -0.5 mm, F2 and F#2 -1.0 mm | none | none | none | none | none |
+  | the let-off's reach over its 3.2 mm gap at the primary point, mm | +0.72 | +0.77 | +0.06 | +0.70 | +0.56 | +0.30 | +1.00 | +0.03 |
+  | share of the let-off's nine points it meets | 0.78 | 0.78 | 0.56 | 0.78 | 0.78 | 0.56 | 0.89 | 0.56 |
+  | worst F4 note re C4, dB | -3.6 | -0.9 | -8.6 | -1.8 | -6.7 | -2.7 | -2.9 | -6.1 |
+  | C4 ff swing as built, mm (the proxy's bar, on the swing as drawn, is 3.67) | 1.78 | 1.70 | 3.11 | 2.28 | 2.11 | 2.41 | 1.89 | 2.44 |
+  | C2 ff swing as built, mm | 9.99 | 9.66 | 5.59 | 9.78 | 8.72 | 9.41 | 8.80 | 7.83 |
+  | A1 ff swing as built, mm | 10.76 | 10.34 | 7.04 | 10.47 | 9.31 | 9.93 | 9.46 | 8.34 |
+  | criterion 2 at C2, margin dB (-12 / -120 mm) | +0.001 (finer grid +0.006) / +0.13 | +0.12 / +0.25 | +1.51 / +1.70 | +0.08 / +0.21 | +0.08 / +0.18 | +0.23 / +0.36 | +0.034 / +0.13 | +0.006 (finer grid +0.009) / +0.09 |
+  | criterion 2 at C4, margin dB | +1.64 / +1.75 | +1.66 / +1.75 | +0.43 / +0.67 | +1.26 / +1.44 | +1.43 / +1.59 | +1.13 / +1.32 | +1.59 / +1.72 | +1.11 / +1.31 |
+  | let-off met from, m/s, at the primary point (the reed that sets it) | 2.84 (F#2) | 2.88 (F#2) | 3.51 (E2) | 2.93 (F#2) | 3.06 (F#2) | 3.28 (F#2) | 2.70 (F#2) | 3.57 (F#2) |
+  | let-off cells, of nine, that cover the prior's 3.3 to 3.8 m/s | 7 | 7 | 2 | 6 | 5 | 5 | 7 | 4 |
+
+  - Every re-check passes at both corners for all eight (the level-based F4, validity and the
+    let-off; there is no edge), and the drift guard passes in every pin that defines each
+    instrument. No pair tried, of 66, lacks a voicing: 8 stand, 28 pass the re-check and are
+    stopped by the drift guard, and 30 are blocked by criterion 2 in the engine.
+  - *The long-contact corner is stage 10's pair again,* under the same boundaries, built at
+    this pool's p. It differs from stage 10's build in the third digit of z* and by under
+    0.002 mm in any note's swing, and its engine margins agree to 0.01 dB. Its voicing
+    offsets are the same with the edge and without it, so the edge did not set them.
+  - *The spread between the grades' effective strains* is 1.07, 1.06, 1.12, 1.39, 1.33, 1.41,
+    1.21 and 1.16 times (the prior's structure allows 1.32, and is not re-imposed).
+  - *Labels, as registered.* The stiff-felt corner is set by the prior's floor: its target
+    strain is 0.037 against the prior's 10th percentile of 0.040, and it is built at 0.050.
+    The upper k corner is set by the band's upper edge: its target, the pool's 90th
+    percentile of k (1.847), lies 0.050 under the edge (1.897), and it is built at 1.891, the
+    pool's 99th percentile.
+  - *The fifth target's centre is no longer the candidate's pair.* In stage 10 the two
+    targets gave one instrument. Here they give two that differ most in the bass: hammers of
+    2.68 g against 1.75 g, an A1 swing of 8.3 mm against 10.8 mm, and an A1 tip at v_max of
+    11.4 mm against 14.3 mm.
+- **The finer grid, where a margin fell inside the numerical band** (the rule and the script
+  of the two blocks above; both known answers passed on each run before the finer score was
+  read):
+
+  | Criterion 2 at C2 at the -12 mm plane, margin dB | Registered grid (h 0.1) | Finer grid (h 0.05) | By the rule |
+  |---|---|---|---|
+  | The candidate (16652, blank-pickup) | +0.0008 | +0.0061 | stands |
+  | The fifth target's centre (17090, code) | +0.0057 | +0.0090 | stands |
+  | The candidate's pair at p 1.5 (a row of the difference table below) | -0.0096 | -0.0043 | blocked |
+
+  - The fifth centre's label: undecided on the registered grid (+0.006 dB); passes on the
+    finer grid (+0.009 dB). Its C4 margin moves by 0.004 dB between the grids.
+  - The row at p 1.5 was re-scored by the same rule after its margin was seen, with no note
+    written first. It selects nothing: it is a report row.
+- **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn; the
+  fifth centre in its own pool):
+
+  | Coordinate | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Lower k | Upper k | The fifth centre |
+  |---|---|---|---|---|---|---|---|---|
+  | strain | 0.68 | 0.36 | 0.78 | 0.17 | 0.75 | 0.31 | 0.58 | 0.64 |
+  | k | 0.41 | 0.46 | 0.88 | 0.37 | 0.60 | 0.12 | 0.99 | 0.61 |
+  | felt loss | 0.32 | 0.66 | 0.67 | 0.45 | 0.59 | 0.71 | 0.57 | 0.52 |
+  | fastest-key speed | 0.38 | 0.57 | 0.56 | 0.59 | 0.61 | 0.58 | 0.52 | 0.60 |
+  | bass blank | 0.12 | 0.11 | 0.32 | 0.17 | 0.38 | 0.12 | 0.37 | 0.94 |
+  | z*, b / m / t | 0.47 / 0.48 / 0.54 | 0.41 / 0.22 / 0.27 | 0.82 / 0.91 / 0.78 | 0.31 / 0.39 / 0.27 | 0.80 / 0.61 / 0.71 | 0.34 / 0.25 / 0.44 | 0.52 / 0.64 / 0.56 | 0.41 / 0.64 / 0.63 |
+  | thickness | 0.07 / 0.04 / 0.01 | 0.73 / 0.12 / 0.40 | 0.59 / 0.96 / 0.66 | 0.67 / 0.80 / 0.94 | 0.58 / 0.35 / 0.59 | 0.65 / 0.18 / 0.56 | 0.26 / 0.55 / 0.58 | 0.02 / 0.30 / 0.21 |
+  | hammer mass | 0.24 / 0.14 / 0.22 | 0.22 / 0.22 / 0.12 | 0.81 / 0.68 / 0.67 | 0.25 / 0.39 / 0.30 | 0.26 / 0.29 / 0.45 | 0.34 / 0.62 / 0.73 | 0.21 / 0.16 / 0.13 | 0.55 / 0.35 / 0.28 |
+  | p | 0.71 / 0.85 / 0.33 | 0.40 / 0.67 / 0.58 | 0.29 / 0.44 / 0.74 | 0.32 / 0.07 / 0.50 | 0.81 / 0.84 / 0.83 | 0.27 / 0.47 / 0.06 | 0.82 / 0.18 / 0.36 | 0.17 / 0.08 / 0.48 |
+
+  - **The candidate is central in what the rule pins and at the pool's edge in what it leaves
+    free.** It is the twelfth nearest pair. Its strain, k, felt loss, speed and z* sit at the
+    32nd to 68th percentiles. Its felts are the pool's thinnest (the 1st to 7th percentiles) and its
+    hammers light (the 14th to 24th), where stage 10's candidate had thick felts and heavy
+    hammers. The pool's hammers grew heavier with the removal; the instrument the rule builds
+    from it has lighter ones than stage 10's.
+- **Why pairs were passed over.** The tool stores the drift guard's verdict per pin for the
+  pair that stands alone. For the candidate and the fifth centre it was read back by running
+  the tool again, unchanged, in a scratch directory with each pair's verdict printed; that run
+  reproduces both instruments exactly.
+  - *Candidate.* The nearest pair, proposal 19652, passes the re-check unvoiced under each of
+    its three boundary pairs and is stopped by the guard on the middle contact: 0.244, 0.236
+    and 0.210 periods as built, where the guard needs more than 0.252 (halfway from the
+    pool's 10th percentile, 0.203, to its median, 0.301). Stage 10's pool put that line near
+    0.24, and the same build passed it there. Proposal 17963 is blocked by criterion 2 under
+    two boundary pairs and stopped by the guard on the bass contact under the third.
+    Proposal 13617 is blocked by criterion 2. Proposals 21294 (two boundary pairs) and 12066
+    (two) are stopped by the guard, on the strain and on the bass contact.
+  - *Long-contact corner:* nine pairs lie outside the window in v_max; fifteen pass the
+    re-check and are stopped by the drift guard; proposal 23595 is blocked by criterion 2
+    under two boundary pairs.
+  - *Stiff-felt corner:* proposal 6964 (two boundary pairs) and 21294 are blocked by
+    criterion 2.
+  - *Lower k corner:* six pairs lie outside the window. The sixteen built before the one that
+    stands are seven proposals (8336, 4196, 15799, 14026, 19461, 5655 and 10591), every one
+    blocked by criterion 2 at C2 at both planes.
+  - *The fifth target's centre:* two pairs lie outside the window. Proposal 19652 is stopped
+    by the same guard on the middle contact; 14048 (two boundary pairs) by the guard on k
+    (1.81, nearer that pool's 90th percentile than its median). Proposals 4196 (three
+    boundary pairs), 13617 (two) and 19461 are blocked by criterion 2.
+- **Criterion 2 in the build** (the methods reviewer's third item).
+  - *What it blocks:* 30 builds, of 12 proposals, all at C2 and all at both planes.
+
+    | Proposal (builds; in which loops) | C2 ff swing, mm | C2 margin, dB (-12 / -120 mm) | C4 margin, dB |
+    |---|---|---|---|
+    | 13617 (3; candidate, fifth centre) | 9.62 | -0.24 / -0.14 | +1.00 / +1.21 |
+    | 21294 (1; stiff-felt) | 9.19 | -0.31 / -0.22 | -0.09 / +0.17 |
+    | 14026 (3; lower k) | 10.00 | -0.35 / -0.26 | +1.17 / +1.36 |
+    | 8336 (3; lower k) | 11.40 | -0.45 / -0.34 | +1.48 / +1.63 |
+    | 5655 (2; lower k) | 10.50 | -0.51 / -0.42 | +0.97 / +1.17 |
+    | 6964 (2; stiff-felt) | 10.65 | -0.56 / -0.47 | +0.70 / +0.92 |
+    | 10591 (2; lower k) | 10.92 | -0.63 / -0.55 | +0.70 / +0.92 |
+    | 4196 (6; lower k, fifth centre) | 10.34 | -0.64 / -0.56 | -0.13 / +0.14 |
+    | 17963 (2; candidate) | 10.64 | -0.73 / -0.65 | +0.22 / +0.47 |
+    | 19461 (2; lower k, fifth centre) | 10.72 | -0.74 / -0.66 | +0.49 / +0.73 |
+    | 23595 (2; long-contact) | 12.16 | -0.87 / -0.79 | +0.55 / +0.78 |
+    | 15799 (2; lower k) | 12.64 | -0.98 / -0.90 | -0.21 / +0.06 |
+
+    - A proposal's builds, under its boundary pairs and for two targets, agree within
+      0.006 dB in every margin; the row gives their mean.
+  - *The label under the drag band,* by the ruling under stage 10: every one of the 30 is
+    blocked at the registered inputs and undecided under the drag band alone (-1.2 to
+    +0.3 dB). None falls below -1.2 dB.
+  - *What stands, under the same band:* seven of the eight pass at C2 at the -12 mm plane by
+    +0.001 to +0.23 dB, so they pass at the registered inputs and are undecided under the
+    drag band alone. One, the long-contact corner, passes clear of it (+1.51 dB). At C4 all
+    eight pass by +0.43 to +1.66 dB.
+  - **Is the instrument that stands selected by a sourced limit? This work's read is no, and
+    the label is the methods reviewer's to word.** Eleven pairs lie nearer the centre than
+    the candidate. Eight are excluded by the drift guard, which is a methods rule; the
+    nearest of all misses it by 0.008 periods of middle contact. Three are excluded by
+    criterion 2 at C2, by 0.24 to 0.73 dB, inside the range that the drag band alone leaves
+    undecided. The candidate itself passes by 0.001 dB. Its own pair at p 1.5 fails by
+    0.010 dB (0.004 dB on the finer grid) and at p 3.5 passes by 0.016 dB. No physical limit
+    with a source decides between this pair and those nearer the centre.
+  - **Finding 1: the rule now builds each instrument at criterion 2's bar.** The loop takes
+    the nearest pair that passes. Near the pool's centre most pairs now fail at C2, so the
+    pair that stands is the first to clear the bar, and it clears it by little. Seven
+    margins under +0.25 dB are that selection and not seven measurements of an instrument's
+    margin. Under the shield term the edge passed pairs over before the engine saw them:
+    for stage 10's candidate and the five corners that stood, 28 of 48 tried pairs had no
+    voicing at the edge and one build was blocked by criterion 2. For the same six here,
+    none of 37 lacks a voicing and criterion 2 blocks eight; over all eight instruments it
+    blocks 30 of 66.
+- **What bounds the bass from above, in the build** (the methods reviewer's second item; the
+  weighing's part is above).
+  - *The validity cap binds on no instrument* at any hammer speed on the window tool's grid
+    (2.5 to 6 m/s). So no window has an upper end, and the label "bounded by the model's
+    validity, not by the instrument" attaches to no window of this stage.
+  - *The prior's edges:* none, as weighed.
+  - *What is left is criterion 2 at C2.* It is the only term that passed over a pair for
+    swinging the bass too far, and it does so inside its own undecided range.
+  - *The bass now swings a quarter to a third more.* The candidate's A1 swings 10.8 mm at ff
+    and its C2 10.0 mm, against 8.2 and 8.1 mm for stage 10's candidate. Six of the eight
+    have an A1 tip over half an inch at v_max, the candidate's by 1.6 mm, and on five of its
+    reeds. By the physics ruling that spacing bounds nothing on a lined-up unit: the line is
+    a report.
+- **The speed windows** (`tools/speed_window.py --grid --no-edge`;
+  `local-docs/pickup-rev/stage11/speed_windows_grid.json`; report-only). For each instrument
+  at its built voicing, per cell of the let-off's count of reeds and gap: the slowest hammer
+  speed at which the reach is met. The tool's known answer passes on all eight (0.00 %).
+
+  | Instrument | Its v_max | 7 reeds, 2.4 mm | 7 reeds, 3.2 mm | 7 reeds, 4.0 mm | 10 reeds, 2.4 mm | 10 reeds, 3.2 mm | 10 reeds, 4.0 mm | 13 reeds, 2.4 mm | 13 reeds, 3.2 mm | 13 reeds, 4.0 mm |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Candidate | 3.49 | under 2.50 | 2.53 (D#2) | 3.17 (D#2) | under 2.50 | 2.84 (F#2) | 3.56 (F#2) | under 2.50 | 3.21 (A2) | 4.04 (A2) |
+  | Short-contact | 3.59 | under 2.50 | 2.55 (D#2) | 3.21 (D#2) | under 2.50 | 2.88 (F#2) | 3.62 (F#2) | under 2.50 | 3.28 (A2) | 4.13 (A2) |
+  | Long-contact | 3.58 | 2.56 (D#2) | 3.39 (D#2) | 4.21 (C2) | 2.66 (E2) | 3.51 (E2) | 4.36 (E2) | 3.48 (A2) | 4.54 (A2) | 5.57 (A2) |
+  | Stiff-felt | 3.60 | under 2.50 | 2.62 (D#2) | 3.29 (D#2) | under 2.50 | 2.93 (F#2) | 3.69 (F#2) | under 2.50 | 3.32 (A2) | 4.19 (A2) |
+  | Soft-felt | 3.61 | under 2.50 | 2.70 (D#2) | 3.40 (D#2) | under 2.50 | 3.06 (F#2) | 3.85 (F#2) | 2.61 (A2) | 3.51 (A2) | 4.42 (A2) |
+  | Lower k | 3.60 | under 2.50 | 3.00 (D#2) | 3.79 (D#2) | under 2.50 | 3.28 (F#2) | 4.13 (F#2) | 2.68 (A2) | 3.62 (A2) | 4.57 (A2) |
+  | Upper k | 3.56 | under 2.50 | under 2.50 | 2.92 (D#2) | under 2.50 | 2.70 (F#2) | 3.39 (F#2) | under 2.50 | 3.19 (A2) | 4.01 (A2) |
+  | The fifth centre | 3.61 | under 2.50 | 3.13 (D#2) | 3.94 (D#2) | 2.65 (F#2) | 3.57 (F#2) | 4.49 (F#2) | 3.06 (A2) | 4.13 (A2) | 5.20 (A2) |
+
+  - No cell is shut on any instrument. Of the nine cells, 7, 7, 2, 6, 5, 5, 7 and 4 cover the
+    prior's 3.3 to 3.8 m/s; a count of cells and not a probability. No cell is picked.
+  - At the primary point (ten reeds, 3.2 mm) the candidate's let-off is met from 2.84 m/s,
+    0.65 m/s under its own v_max. Under the edge it was met from 3.50 m/s on stage 10's
+    candidate, 0.03 m/s under. The long-contact corner and the fifth centre still sit within
+    0.07 m/s of theirs.
+- **The proxy against the engine, out of sample** (criterion 2 at C4; the twenty proposals
+  built and scored in this step).
+  - Seventeen pass at C4 at both planes, with C4 swings as drawn of 1.6 to 3.2 mm.
+  - **Three are false passes at the -12 mm plane,** and pass at the -120 mm plane: 21294
+    (3.14 mm as drawn, 3.62 mm as built; -0.09 dB), 15799 (3.31 and 3.75 mm; -0.21 dB) and
+    4196 (3.63 and 3.66 mm; -0.13 dB). Two of them lie under 3.32 mm as drawn, the bottom of
+    the calibration's overlap. All three were blocked at C2 in any case. The bar is not
+    moved: the engine blocks, as registered.
+- **A limit of the engine's readings in this step: some were taken beyond the range the pickup
+  law is solved over. Found while this block was being written, after every result above had
+  been read; nothing was re-scored for it.**
+  - The engine holds the pickup law at its end knot outside the solved range: ±12 mm for
+    reeds 1 to 20 and ±3 mm for reeds 21 to 64. Its own test names what that does to a reed
+    that crosses the edge: "a numerical step at every crossing, not physics". The step-3
+    pipeline builds a bench and scores it; it does not run that test. No stage of this plan
+    has checked a build against it.
+  - *The check made here* re-strikes each note as built and takes the engine's own bound (mode
+    1's swing at the pickup times the modes' summed relative amplitudes, against the range
+    less the rest offset). Its known answer is exact: the re-struck mode-1 swing equals the
+    stored one on every note. It is the free reed's bound alone; the motion during the
+    contact, which the engine's test also follows, is not computed again.
+  - *At ff, where criterion 2 is read:*
+    - Every instrument that stands is inside the range on every note, but for the
+      long-contact corner, whose nine reeds from F3 to C#4 swing up to 3.24 mm against
+      2.915 mm. Its C4 reading (+0.43 / +0.67 dB) is taken 0.2 mm past the range. It was so
+      in stage 10, where it is the same pair built alike.
+    - At C2, four of the 30 blocked builds are outside: proposals 23595 (the long-contact
+      loop) and 15799 (the lower k loop), at 12.3 and 12.7 mm against 11.915 mm. Their
+      blocks, by 0.87 and 0.98 dB, are labelled "read past the solved law". The
+      long-contact corner stands behind the first of them, so which pair that corner is
+      rests on such a reading. The other 26 blocks are read inside the range.
+    - At C4, every build that fails criterion 2 is outside the range (4196, 15799 and
+      21294, at 3.65 to 3.77 mm against 2.915 mm), and so are four more proposals that pass,
+      the long-contact corner among them. An earlier study found
+      the held law within 0.3 to 0.4 dB of one solved to ±12 mm for C4's level up to a 5 mm
+      swing (the revision record, "Level-based F4 results"). These C4 failures are by 0.09
+      to 0.21 dB. No verdict of this step hangs on C4 alone.
+    - The proxy's bar and its calibration's overlap, 3.32 to 3.67 mm as drawn, both lie
+      past that range. Whether criterion 2 at C4 has ever failed inside the solved law has
+      not been checked on the 64 calibration builds.
+  - *At each instrument's own v_max, which is the speed the engine's test strikes at and
+    which no MIDI velocity reaches:* by this bound six of the eight would fail that test.
+    The candidate's
+    five lowest reeds pass the bass range (up to 13.1 mm), as do four or five on the
+    short-contact, stiff-felt and lower k corners. The long-contact corner, the lower k
+    corner and the fifth centre pass the ±3 mm range on six to sixteen middle reeds. The
+    soft-felt and upper k corners stay inside. Stage 10's candidate would fail it too, on
+    sixteen middle reeds (up to 3.48 mm).
+  - **Finding 2: the candidate, and five of the other seven, could not be ported as they
+    stand without either a pickup law solved further out or a ruling on the test's speed.**
+    For the candidate that is the bass law past ±12 mm. Solving further is a pickup-law
+    change with field solves, which is the maintainer's go. The same holds for stage 10's
+    candidate in the middle sections. This is put to both reviewers; nothing is changed.
+- **The registered expectations.**
+  - *This work's fourth:* the lower k corner now stands: **holds**, on the seventeenth pair.
+  - *The fifth:* the candidate's A1 tip swings more than 11 mm at its v_max: **holds**
+    (14.27 mm).
+  - *The sixth:* the candidate's margin on criterion 2 at C2 at the -12 mm plane is under
+    +0.3 dB, or criterion 2 blocks the nearest pair: **holds** by its first part (+0.001 dB).
+    The nearest pair was stopped by the drift guard and never reached the engine; the
+    nearest pair that did reach it was blocked.
+  - The seventh and the physics review's are read off the difference table below.
+
+**Stage 11's difference table (2026-11-27; `local-docs/pickup-rev/stage11/table/`; stage 10's
+candidate and the branch are stage 10's rows, on the same law). Stage 10's candidate is from
+here "the candidate under the shield term, since removed".**
+- *Soft treble:* a top note's tone level against the instrument's own C4 at the same MIDI
+  velocity, dB, at velocities 32 / 64 / 100 / 127, at the -12 mm plane.
+
+  | Note | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Lower k | Upper k | The fifth centre | Under the shield term (stage 10's) | Branch |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | C5 | +1.4 / +2.1 / +4.1 / +7.4 | +1.4 / +2.0 / +3.8 / +7.2 | -7.7 / -2.0 / +7.3 / +11.9 | +1.4 / +2.4 / +5.7 / +9.0 | +0.1 / +1.5 / +4.8 / +8.8 | +1.0 / +2.3 / +6.1 / +9.2 | -0.2 / +1.1 / +3.8 / +8.1 | -0.3 / +1.6 / +5.9 / +9.6 | -1.5 / +1.3 / +7.2 / +10.5 | -14.4 / -5.6 / +2.8 / +9.7 |
+  | C6 | -0.5 / +2.5 / +6.7 / +13.0 | -0.6 / +0.7 / +4.1 / +11.1 | -23.4 / -9.2 / +4.5 / +14.9 | -0.3 / +1.8 / +7.6 / +15.2 | -9.7 / -3.2 / +4.2 / +12.7 | -6.3 / -2.5 / +4.8 / +13.2 | -2.5 / +0.2 / +4.7 / +11.7 | -6.6 / -1.7 / +6.2 / +14.8 | -12.6 / -5.1 / +5.5 / +14.9 | -20.3 / -9.2 / +0.9 / +11.3 |
+  | F#6 | -13.3 / -6.8 / -0.3 / +7.5 | -7.7 / -5.8 / -2.1 / +4.5 | -31.4 / -25.3 / -8.2 / +5.9 | -9.7 / -6.3 / +0.6 / +9.3 | -29.9 / -20.8 / -6.4 / +4.7 | -18.6 / -11.7 / -2.5 / +7.0 | -13.9 / -8.3 / -2.0 / +6.2 | -30.1 / -14.4 / -2.6 / +8.0 | -27.8 / -21.0 / -4.8 / +7.0 | -49.5 / -31.6 / -10.4 / +3.7 |
+  | C7 | -29.3 / -28.4 / -15.0 / -4.3 | -18.8 / -14.5 / -9.5 / -2.1 | -44.2 / -38.8 / -17.0 / -2.7 | -25.0 / -18.2 / -9.0 / +0.8 | -45.5 / -29.4 / -17.9 / -5.2 | -27.6 / -20.1 / -9.8 / +0.5 | -35.3 / -24.6 / -12.9 / -2.8 | -37.2 / -28.6 / -16.2 / -2.8 | -42.8 / -29.1 / -13.8 / -1.0 | -57.9 / -53.5 / -39.7 / -14.1 |
+
+  - **This candidate's soft treble is stage 9's again.** At velocity 32 its F#6 stands 13 dB
+    under its C4 and its C7 29 dB under (stage 9's candidate: 15 and 29; the candidate under
+    the shield term: 28 and 43; the branch: 50 and 58).
+  - **It follows the treble felt, as before.** With a treble z* of 0.14 to 0.26 mm (five
+    instruments, this candidate among them) F#6 stands 8 to 19 dB under C4 at velocity 32;
+    at 0.31 to 0.43 mm (three) 30 to 31 dB.
+- *Velocity span* (attack level at MIDI 127 minus at 32, full chain, median over each grade's
+  keys, dB; v0.9.0 gives 16.4 / 17.6 / 19.9, the branch 10.2 / 13.0 / 34.2 and the candidate
+  under the shield term 10.0 / 9.2 / 25.7): candidate 9.2 / 10.5 / 18.7; short-contact 9.4 /
+  10.5 / 16.7; long-contact 10.4 / 9.9 / 31.9; stiff-felt 9.3 / 9.2 / 16.0; soft-felt 9.8 /
+  10.4 / 25.4; lower k 9.3 / 9.0 / 19.0; upper k 9.7 / 10.9 / 18.6; the fifth centre 10.1 /
+  9.8 / 21.7. The bass and middle stay 6 to 9 dB narrower than v0.9.0's in every instrument
+  built, as in stages 9 and 10.
+- *Where the fundamental stops growing* (the MIDI velocity at which it peaks at the -12 mm
+  plane, and its level at 127 against each plane's own peak, dB, at the -12 / -120 mm plane;
+  the lowest velocity struck is 16, as in stage 10):
+
+  | Note | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Lower k | Upper k | The fifth centre | Under the shield term (stage 10's) | Branch |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | A1 | 16, -18.7 / -21.0 | 16, -18.2 / -21.8 | 32, -14.0 / -28.3 | 16, -18.4 / -21.5 | 16, -17.2 / -24.8 | 16, -17.8 / -22.7 | 16, -17.5 / -24.1 | 32, -16.1 / -29.9 | 32, -15.8 / -31.2 | 32, -17.1 / -25.7 |
+  | C2 | 16, -17.5 / -23.2 | 16, -17.2 / -24.3 | 48, -11.1 / -17.8 | 16, -17.3 / -23.9 | 32, -16.3 / -28.6 | 16, -16.8 / -24.8 | 32, -16.4 / -28.1 | 32, -15.2 / -35.0 | 32, -15.5 / -32.7 | 32, -16.1 / -29.8 |
+  | C3 | 32, -14.3 / -25.7 | 32, -13.0 / -21.2 | 64, -10.1 / -14.3 | 32, -14.1 / -25.0 | 48, -13.5 / -23.2 | 32, -14.2 / -25.3 | 48, -13.2 / -22.2 | 48, -12.7 / -21.0 | 32, -14.0 / -25.8 | 48, -11.8 / -18.7 |
+  | C4 | 96, -2.7 / -3.2 | 96, -2.2 / -2.7 | 64, -7.7 / -10.1 | 80, -4.9 / -6.1 | 80, -4.1 / -5.0 | 80, -5.5 / -6.8 | 96, -3.2 / -3.9 | 80, -5.6 / -7.0 | 64, -6.9 / -8.8 | 80, -4.6 / -5.6 |
+
+  - **The bass fold does not improve; at the -12 mm plane it deepens.** The candidate's A1
+    peaks at the lowest velocity struck and reads 18.7 dB under that peak at velocity 127
+    (under the shield term: 15.8 dB, peaking at 32), and its C2 17.5 dB under (15.5 dB). In
+    all eight instruments A1 reads 14.0 to 18.7 dB under its peak at this plane. On the
+    candidate's A1 a harmonic first exceeds the fundamental at velocity 48 (under the shield
+    term: 64).
+  - *At the -120 mm plane the same notes read less far under their peak than under the shield
+    term:* the candidate's A1 21.0 dB against 31.2, and its C2 23.2 against 32.7. This is
+    not read as an improvement. The peak comes at a lower velocity, and a deeper swing can
+    carry a fundamental through its null and back up (an inference, not tested). It is put
+    to the physics review as a fact.
+  - **The candidate's middle register folds later than under the shield term.** Its C4 peaks
+    at velocity 96 and reads 2.7 dB under that peak at 127 (under the shield term: at 64,
+    6.9 dB under). This goes with its lighter middle hammers (1.46 g against 2.66 g) and its
+    C4 swing of 1.78 mm against 2.84 mm.
+- *Criterion 6 (report):* the fundamental's rise at C2 / C3, dB, at the -12 mm plane and then
+  at the -120 mm: candidate 12.3 / 14.7 and 11.9 / 17.6; short-contact 12.3 / 13.8 and 12.5 /
+  17.8; long-contact 9.6 / 10.9 and 11.6 / 13.6; stiff-felt 12.3 / 14.6 and 12.3 / 17.7;
+  soft-felt 10.9 / 13.9 and 12.8 / 17.8; lower k 12.2 / 14.6 and 12.9 / 17.6; upper k 11.0 /
+  13.7 and 12.8 / 17.9; the fifth centre 9.2 / 12.6 and 12.6 / 16.8. The line it reads is
+  6 dB.
+- **The candidate's two p corners: both build, and one is blocked.** Under the shield term,
+  stage 10's candidate could not be built at p 1.5.
+  - *At p 1.5* it passes the re-check. Criterion 2 at C2 reads -0.010 dB at the -12 mm plane,
+    inside the numerical band, and -0.004 dB on the finer grid: blocked, by the rule. It
+    passes at the -120 mm plane (+0.12 dB) and at C4 (+1.62 / +1.74 dB). The treble's span
+    is 16.3 dB.
+  - *At p 3.5* it passes the re-check and criterion 2 at both planes (+0.016 / +0.14 dB at
+    C2, +1.66 / +1.76 dB at C4). The treble's span is 19.1 dB (18.7 at the pool's p).
+  - The fold does not move with p (A1 18.7 dB under its peak at all three). The row that
+    moves is C7: at velocity 32 it stands 21.9, 29.3 and 39.0 dB under C4 at p 1.5, the
+    pool's p and p 3.5, and at 127, 10.7, 4.3 and 2.8 dB under.
+  - So across the prior's range of p the candidate's margin at C2 at the -12 mm plane runs
+    from -0.010 to +0.016 dB. The pair sits on the bar, and p decides its side.
+- *The planes:* the soft-treble rows agree between the planes within 0.2 dB at a soft touch
+  and the velocity spans within 0.5 dB.
+- **Not in the table:** both top-reed geometries; the keyboard balance; checks 10a and 10b;
+  check T2.
+- **The registered expectations that the table answers.**
+  - *The physics review's:* the bass fold does not improve; A1's fundamental at velocity 127
+    stays at least 14 dB under its own peak at the -12 mm plane: **holds** (18.7 dB on the
+    candidate; 14.0 to 18.7 dB over the eight).
+  - *This work's seventh:* the bass fold does not improve: **holds**.
+  - With the three scored at the weighing and the three scored under the result above, all
+    eight registered expectations of this stage hold.
+
+**Stage 11's centre beside the candidate under the shield term and pair 19652 (2026-11-27). No
+pick is made, and none is offered.** What ships stays the maintainer's.
+
+  | | Stage 11's candidate | The candidate under the shield term, since removed (stage 10's) | Pair 19652 |
+  |---|---|---|---|
+  | pool pair, boundaries | 16652, blank-pickup | 9917, damper-felt | 19652, blank-pickup |
+  | rank by distance in stage 11's primary pool, of 5349 | 12th (0.143) | 29th (0.176) | 1st (0.058) |
+  | in stage 11's loop | stands | not reached | passes the re-check; stopped by the drift guard on the middle contact, by 0.008 periods |
+  | the build shown | stage 11's | stage 10's, voiced at the 11 mm edge (unvoiced in brackets) | stage 10's at 13 mm and beyond, unvoiced; stage 11's build agrees to the digits shown |
+  | fastest-key speed, m/s | 3.49 | 3.53 | 3.59 |
+  | z*, mm | 0.44 / 0.30 / 0.24 | 0.73 / 0.45 / 0.33 | 0.57 / 0.23 / 0.19 |
+  | thickness, mm | 3.6 / 2.6 / 2.0 | 6.3 / 4.1 / 3.0 | 6.5 / 3.1 / 2.6 |
+  | hammer mass, g | 1.75 / 1.46 / 1.67 | 2.28 / 2.66 / 2.67 | 2.20 / 1.70 / 2.00 |
+  | k; A1 struck at | 1.62; 0.48 | 1.63; 0.47 (0.49) | 1.71; 0.51 |
+  | felt loss, ms | 0.032 | 0.106 | 0.052 |
+  | A1 ff swing, mm | 10.76 | 8.18 (8.63) | 8.92 |
+  | A1's tip at v_max, mm | 14.27 | 10.99 (11.59) | 12.17 |
+  | C2 ff swing, mm | 9.99 | 8.10 | 8.32 |
+  | C4 ff swing, mm | 1.78 | 2.84 | 1.94 |
+  | criterion 2 at C2, margin dB (-12 / -120 mm) | +0.001 (finer grid +0.006) / +0.13 | +0.07 / +0.16 | -0.014 / +0.08 (stage 10's score) |
+  | criterion 2 at C4, margin dB | +1.64 / +1.75 | +0.70 / +0.93 | +1.55 / +1.69 |
+  | by the registered rule, at the registered inputs | undecided on the registered grid; passes on the finer grid | passes | blocked at one plane |
+  | under the drag band alone (-1.2 to +0.3 dB) | undecided | undecided | undecided |
+  | notes past the pickup law's solved range, at ff; at its v_max | none; five bass reeds | none; sixteen middle reeds | none; none |
+
+- *What they share and where they differ.* All three strike A1 at 0.47 to 0.51 of its length,
+  at 3.5 to 3.6 m/s. They differ in the felt: a bass z* of 0.44, 0.73 and 0.57 mm, and
+  stage 11's candidate has felts about half as thick as the other two. They differ in the
+  middle hammer: 1.5, 2.7 and 1.7 g, with C4 swings of 1.8, 2.8 and 1.9 mm.
+- *What separates them at criterion 2 is under 0.1 dB at C2 at the -12 mm plane:* +0.001,
+  +0.07 and -0.014 dB. All three are undecided under the drag band alone.
+- *Stage 11's candidate swings the bass farthest:* A1 by 10.8 mm at ff against 8.2 to 8.9 mm,
+  with its tip at 14.3 mm at v_max against 11.0 to 12.2 mm.
+- **Put to the reviewers with this result, and not decided here:**
+  - *To the methods reviewer:* the candidate's label and whether a sourced limit selects it
+    (this work reads no); that the loop now stops each instrument at criterion 2's bar
+    (Finding 1); the two facts about the finer grid recorded with the candidate's score,
+    and a third, that the p 1.5 row was re-scored without a note written first; that the
+    step-3 pipeline never ran the engine's own range test, with what this stage's readings
+    owe to that (four blocks at C2, every C4 failure, and which pair the long-contact
+    corner is); and whether a 0.008-period miss of the drift guard by the nearest pair
+    wants any remark.
+  - *To the physics review:* an A1 tip of 14.3 mm at v_max and 11.9 mm at ff on a 74.9 mm
+    reed, and whether the strike model holds there; the -120 mm plane's shallower fold; and
+    Finding 2, with the speed at which the range test should strike.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
