@@ -933,6 +933,29 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
       no improvement in the bass; and that the instrument on the branch carries no voicing
       from the shield term.
     - Nothing in this decision ports or ships anything.
+12. **The wider middle pickup law (2026-11-28, morning).** After the solve was sized (about
+    three hours of field solves and, as then thought, three of builds), the maintainer's
+    words: "its still insane to me that we need that many hours of compute on a modern
+    multicore machine to answer these questions, but if that seems best option, proceed".
+    It was run that day and is recorded in A8. The builds took twenty minutes a plane and
+    not three hours.
+13. **Five calls, put one at a time with this work's recommendation beside each (2026-11-28,
+    evening).**
+    - *Porting:* no instrument is ported now. Taken on the recommendation.
+    - *The read of what lies below the bass reeds' tips* (the far closure's evidence, D2):
+      allowed, and with new material fetched if what is held does not settle it. The
+      recommendation was held material alone; the maintainer chose the wider allowance.
+    - *The angled bass fingers* (closed 2026-09-27 "unless it fixes a problem"): not reopened
+      now. Taken on the recommendation, which was to wait for that read, and which said that
+      choosing a geometry because it passes a check would be tuning unless the era modelled
+      is decided on its own grounds.
+    - *MIDI 127 at 2.9 m/s:* left as it is. Taken on the recommendation.
+    - *Listening:* the maintainer chose to hear stage 10's set. No recommendation was given;
+      listening stays optional and picks nothing.
+    - *Two earlier calls were not asked, having fallen away:* how lightly to weigh the "half
+      inch", since the term that used it is removed; and the install video's frames for that
+      term, which now come under the read's allowance should they be needed.
+    - Nothing in these decisions ports or ships anything.
 
 **The inventor's contact time as a two-sided bound: what it admits (2026-11-26, model only,
 before stage 8 is registered; `tools/contact_bound_window.py`,
@@ -7665,6 +7688,59 @@ a free swing and lie inside the limit's reach.
     - Candidates 1 and 2, which the summary at the head of this plan says pass, pass at C2
       on two-contact strikes. They are labelled there. Both are superseded.
   - Nothing live rests on an unresolved reading from before stage 8.
+
+**The read of what lies below the bass reeds' tips: registered 2026-11-28 before it is asked
+(decision 13; the maintainer allowed it, with fetching if the held material does not settle
+it). Observational. It is the evidence step of D2, the far closure.**
+- **Why.** In the bass the pickup sits above the reeds and the hammers strike from below, so
+  "below" is the reed's far side from the pickup. The field solve closes that side with a
+  grounded plane, 12 mm below in one version and 120 mm in the other. Neither is a part of a
+  200A. Past the slot the bass fundamental is what is left when the law's two flanks cancel,
+  and the far side decides that remainder: the two versions differ by 11.5 dB at an 8.2 mm
+  swing. Every bass result is reported at both.
+- **The question,** in D2's words and the physics review's: on a correctly assembled 200A,
+  which conductors lie on the far side of the bass reeds from the pickup, within the tips'
+  reach and somewhat beyond (say 25 mm below the reeds' rest plane, under reeds 1 to 20 and
+  for a few millimetres past their tips), and for each:
+  - what it is (the damper arms or their rail, the hammer rail or frame, the reed bar's
+    support, a shield, a bracket, wiring, or nothing);
+  - whether it is metal, and whether it is plainly tied to the chassis;
+  - where it lies along the reed (under the tip, inboard of it, past it) and across the
+    section (under every bass reed, or local);
+  - how far below the reed it sits, but only where the frame holds a scale: a rule, or a
+    part of known size such as the reed's width or the reed pitch. Without a scale the
+    reader says "nearer than a reed's width", "about a reed's length", "far", or "cannot be
+    told".
+- **Who reads:** the drawing reader, on files the source holder points to. This work does not
+  read the frames.
+- **Material, in the order allowed.** First what is held: the technician's footage of a 200A,
+  the service manual's action drawings, the restoration videos and photos already held, and
+  the 206A bass-end clip as a report on another model. If that does not settle the question
+  the source holder may fetch more, the install video's frames among it. Fetching uses no
+  personal details of anyone's in any request.
+- **Seen before this registration:** D2's list of candidate objects; the physics review's
+  judgement that a plane 12 mm below would put metal about 0.1 mm under A1's tip at its
+  fastest-key swing, which a factory avoids; practitioners' reports that a bass reed
+  flipped solder-up clanks on a damper arm. No frame has been opened by this work for this
+  question.
+- **What counts.** An observation counts for a 200A only from a unit established as a 200A,
+  assembled, with its action in place. One from another model, or from a unit with its
+  action or dampers out, is recorded as a report on that unit. "Cannot be seen" is an
+  answer.
+- **What each outcome would mean. The read decides nothing by itself:** it goes to the
+  physics review, and to the methods reviewer if a default changes.
+  - *Nothing conductive within about 25 mm below the tips:* the far version of the closure is
+    the nearer in kind, and the physics review's default stands with a source in place of a
+    judgement.
+  - *A conductor across the section within reach of the tips:* the near version is the
+    nearer in kind, its distance is the measurement to get, and the bass results at that
+    version gain weight.
+  - *Local conductors* (damper arms under some reeds, a rail inboard of the tips): neither
+    plane describes it. That is D2's second step, a 3D solve with the objects at their read
+    positions, which is field solves and needs the maintainer's go.
+  - *Not visible, or mixed between units:* the two versions stay an unresolved bracket.
+- **Expectation, as a guess (this work's):** the held material shows local objects, the
+  damper arms nearest, and no plane; and it gives no distance with a scale.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
