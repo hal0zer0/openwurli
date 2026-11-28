@@ -18,6 +18,11 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 - The first corrected mode-2 statistic fails its decay property at every scored note (A3).
 - The C2 criterion-2 failure belongs to the pick. The shipped instrument fails rule 7 at the
   registered floor by 0.11 dB; two other candidates pass (C1, A8).
+  - *Label added 2026-11-28 (A8, the methods ruling on strikes with more than one contact):*
+    those two candidates pass at C2 on two-contact strikes, which the model does not resolve.
+    The shipped instrument's failure is a single-contact reading and stands. "Belongs to the
+    pick" still holds on resolved readings (A8, the search of what leaned on stage 8's
+    verdicts).
 - Seven of criterion 1's thirteen reference notes have a bent fall, where its verdict is not
   evidence about decay. As decay evidence only MIDI 70, 74, 82 and 86 count, and the model
   passes two of the four. The registered 8 of 13 stays in the record beside it (C3d).
@@ -7635,8 +7640,31 @@ a free swing and lie inside the limit's reach.
      (3.72 mm on the 60 as first calibrated; 3.670 mm on the 64 through the wider law, with
      or without the undecided build). Nothing reopens.
   6. *Stage 8's difference table and listening set* are report-only and labelled.
-  - *Not searched:* check C1's first run (on an earlier stage's instruments) and the stages
-    before stage 8. The branch's own instrument makes one contact at every note.
+  - *Not searched at first:* check C1's first run (on an earlier stage's instruments) and the
+    stages before stage 8. The branch's own instrument makes one contact at every note.
+- **The reviewer accepted the search as recorded (2026-11-28) and asked for the reason behind
+  "not searched", or for the search if anything live rests there.** Its note on item 4: the
+  predicate is established by stage 8's four single-contact sample builds alone; the later
+  candidates support it but come from other posteriors.
+  - *The reason:* the stages before stage 8 are superseded by stages 9 to 11, and check C1's
+    first run by its repeat on stage 8. Two things there are still cited or still in use,
+    so they were searched after all, from stored records and ten re-strikes.
+  - *The branch's instrument,* which is an earlier stage's pair and is what the branch
+    carries: one contact at every note at ff, and one at each of the ten let-off reeds at
+    its fastest key, whose swings at the crown clear the gap by 0.39 to 1.81 mm. Its
+    failure of criterion 2 at C2 by 0.11 dB is a single-contact reading. Nothing about it
+    is unresolved.
+  - *Check C1's first run,* 43 builds: 32 make more than one contact at C2 at ff.
+    - Its branch predicate rested on seven of the seventeen governing instruments passing.
+      Six of those seven pass on strikes of more than one contact. One passes on a single
+      contact, and so does one build outside the seventeen. So the predicate held on
+      resolved readings there too, by one instrument, and stage 8's sample has since
+      established it.
+    - The worst miss this record cites from that run, 0.84 dB, is a single-contact strike
+      and stands as cited.
+    - Candidates 1 and 2, which the summary at the head of this plan says pass, pass at C2
+      on two-contact strikes. They are labelled there. Both are superseded.
+  - Nothing live rests on an unresolved reading from before stage 8.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
