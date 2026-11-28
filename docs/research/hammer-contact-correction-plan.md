@@ -4541,9 +4541,16 @@ own: the candidate from 3.50 to 3.53 m/s.**
     strain is 0.038 against the prior's 10th percentile of 0.040, and it is built at 0.054.
     The upper k corner is set by the band's upper edge: its target, the pool's 90th
     percentile of k (1.862), lies 0.035 under the edge (1.897); it is built at 1.81.
-  - *Each margin of criterion 2 at C2 stands beside its bar's own uncertainty:* the drag band
-    alone moved the bar by -0.3 to +1.2 dB. The candidate's 0.07 dB and the soft-felt
-    corner's 0.23 dB are inside that; so was stage 9's 0.30 dB.
+  - *Each margin of criterion 2 at C2 stands beside the drag band's effect on it.* On one
+    instrument (2026-11-24) the drag band alone moved the margin from -0.24 dB to -0.52 and
+    +0.99 dB at its two ends: a shift of -0.3 to +1.2 dB about the nominal margin. So under
+    the drag band alone a margin is a pass only above +0.3 dB and a fail only below -1.2 dB.
+    The candidate's +0.07 dB and the soft-felt corner's +0.23 dB are undecided on that
+    reading, and stage 9's +0.30 dB sits at its edge.
+    - *Corrected 2026-11-27 on the methods reviewer's note.* This bullet first said that the
+      band "moved the bar by -0.3 to +1.2 dB" and that margins inside that range were inside
+      the bar's uncertainty. The band shifts the margin, and the range of margins it leaves
+      undecided is -1.2 to +0.3 dB.
 - **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn):
 
   | Coordinate | Candidate | Short-contact | Long-contact | Stiff-felt | Soft-felt | Upper k |
@@ -4854,6 +4861,9 @@ read the record at the commit that holds the result, and the speed-window tool.
   > uncertainty, and both registered expectations of a larger margin failed. Its p 1.5 corner
   > is outside the model. Nothing measured chooses it over stage 9's candidate.
 
+  - *The clause on criterion 2, as the reviewer later worded it for a label* (after
+    correcting the direction of the drag band; under the remark on tolerance below): "passes
+    at the registered inputs; undecided under the drag band alone (-1.2 to +0.3 dB)".
   - *Why each part is there (the reviewer's).*
     - "Builds at the strictest cell": the four nearer pairs were passed over at 11 mm, so the
       selection is conditional on that cell.
@@ -5055,6 +5065,131 @@ strictest cell the two bass terms bind at once; one row wider, every instrument 
   statement about a 200A. Stated per cell, as ruled: each instrument is consistent over the
   prior's speeds in 10 to 25 of the 54 cells and at no speed in 7 to 13. No cell is picked.
   The clearance decides between them, and it is not measured.
+
+**The maintainer's remark on tolerance, and the methods reviewer's ruling on it (2026-11-27).**
+- **The remark,** after reading the result and the physics ruling: "I was worried some of our
+  limits might be slightly too tight, in the sense that if we hit a wall we might want to
+  consider analog manufacturing's inherent imperfections". It is a steer and not a decision.
+  Nothing was run on it before the ruling below.
+- **This work's inventory of where the build reads a limit with no slack,** as put to the
+  reviewer: the voicing and the re-check at the strictest edge, for every tip; the let-off's
+  re-check at its primary point, for every one of the ten lowest reeds (the candidate passes
+  by 0.03 mm, where the manual's band is 0.8 mm either way); criterion 2 as an engine block
+  at a bar read to 0.01 dB; and "no voicing offset passes" as a rejection.
+- **The premise first: no wall has been hit.** A candidate stands. The apparent pinch was a
+  reading at the strictest cell, which the per-cell ruling has removed. The pause waits on a
+  measurement and is not stuck on a limit. So nothing needs loosening now; what follows is
+  which forms could be registered for a later stage.
+- **Manufacturing scatter does not loosen everything. It enters in two ways.**
+  - *Where a limit is unknown* (the unsourced clearance, the gap's band, a bar's own
+    uncertainty). That is our ignorance, handled by marginalising and by reading per cell.
+    The pool does so already, and the labels now do. On this the maintainer is right, and it
+    is fixed.
+  - *Scatter from unit to unit about the average,* and the model is the average. Its
+    direction depends on the kind of limit.
+    - A limit that every shipped unit meets (a reed on the shield is a fault a technician
+      fixes): if units scatter and all pass, the average sits inside the limit by about the
+      scatter. Reading the average at the edge with no slack is already lenient, and a model
+      of the scatter makes it stricter.
+    - A setting made to a nominal with a tolerance (the gap): the average sits at the
+      nominal, and the band describes the units and not the average.
+    - Neither kind lets the average break a limit.
+  - **So a form of this that can be registered must be able to exclude as well as admit.** A
+    form that can only admit cannot be told from a search for a wanted answer.
+- **The three forms this work offered.**
+  1. *The centre rule built once per shield row, at its edge (11, 12, 13 and 14 mm), with the
+     let-off reported per cell: registrable.* The rows and the let-off's grid were fixed
+     long before any output, and the pool already marginalises them. It is the build's side
+     of the per-cell ruling and not a new term. The let-off is not voiced, so no build per
+     let-off cell is needed. A clearance measurement makes it moot, since that needs one
+     row; running it before then is a matter of cost and timing, the maintainer's.
+  2. *A share of reeds allowed outside a band: refused in that form.* It applies to the
+     average instrument's reeds a rule that describes one scattered unit. The average's bass
+     reeds differ systematically (A1 is not F#2), so letting some sit outside a limit is a
+     systematic breach by the average unit. No source gives a share: the gap's 1/32 in is a
+     setting's tolerance. If a source showed that real units ship with bass reeds touching
+     the shield at the hardest blow, that would change the term's content, with its share
+     taken from that source.
+  3. *The engine block at criterion 2 applied only outside its bar's uncertainty, with
+     margins inside it reported as undecided: refused as a block rule.* The reviewer first
+     called it registrable and withdrew that the same day, before anything was built on it.
+     - It had already refused this reading on 2026-11-26: a reading that excuses a fail
+       inside an input's band degenerates, and an input's uncertainty belongs in the input
+       itself, model-wide, and not as a band on one check. With the failing side at
+       -1.2 dB, and no instrument of the 43 built for check C1 missing by more than
+       0.84 dB, it would block nothing: criterion 2 would stay on the books and do no work.
+     - *What stays.* The block reads at the registered inputs, as now. The three-way wording
+       is allowed as a label, which changes no block: "passes at the registered inputs;
+       undecided under the drag band alone (-1.2 to +0.3 dB)". If the drag band is to count,
+       it enters model-wide, as that input's own band or corners, and only from a source for
+       the drag's size.
+     - Never applied backward, and kept apart from the remark: it is uncertainty in an input
+       and not manufacturing scatter.
+     - *The reviewer's two misses, as it states them:* it set down the drag band's range of
+       shifts as the range of margins without opening its source, and it ruled on a form it
+       had already refused without searching its own rulings on that check.
+- **Criterion 2 at C2 under the drag band alone, on the corrected reading** (a label; the
+  reviewer's first statement, that every margin but the long-contact corner's lay inside
+  the band, is withdrawn). At the -12 mm plane: the short-contact, stiff-felt, upper k and
+  long-contact corners (+0.50, +0.67, +0.45 and +1.51 dB) are decided passes. The candidate
+  (+0.07), the soft-felt corner (+0.23) and stage 9's blocked pair 8507 (-0.20) are
+  undecided. Stage 9's candidate (+0.30) sits at the edge.
+- **What the inventory missed, and the item that maps onto the remark: the voicing range is
+  an assumption.**
+  - The voicing offsets run from -1.5 to +1.5 mm in steps of 0.5 mm. That range is the
+    per-hammer scatter of the strike point, 1.5 mm either way, which the code records as
+    assumed.
+  - Step 5 voices every note up to C4 inside it, against the validity cap, the edge and, on
+    the reach reeds, the reach.
+  - So "no voicing offset passes" is not a limit of its own. It is a rejection inside an
+    assumed range, and it inherits the edge and the let-off: 28 of the 48 pairs tried in
+    stage 10, the lower k corner in both stages, and the candidate's p 1.5 corner.
+  - **Those rejections are labelled "no voicing within the assumed 1.5 mm either way".** The
+    physics review is asked whether the range has a source. If it has, it enters at the next
+    stage. If not, the bound stays; it is not moved after seeing 28 of 48.
+- **Refused on any ground.**
+  - The validity cap on the compression: it is the model's domain and not a tolerance of the
+    instrument.
+  - The drift guard and the guard on v_max: they protect the pin rule and are not physical
+    limits.
+  - Admitting an instrument that no voicing makes consistent. With the edge and the let-off
+    read per cell, that rejection follows from them.
+  - Any limit moved to a value chosen from the pairs it would admit.
+- **Order.** The first form waits on the clearance. The second is refused unless a source
+  changes the term's content. The third is refused as a block. The voicing range does not
+  depend on the clearance: it needs the physics review first, and then applies at the next
+  build stage. Nothing here ends the pause.
+- **What loosening can and cannot do** (this work's list, confirmed, with the reviewer's
+  addition): it can stop the build from excluding plausible instruments at a knife edge; it
+  cannot identify the felt, nor change the bass fold by itself; and it may tighten, since a
+  scatter model of a limit that every unit meets moves the average inside it.
+
+**The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
+form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
+about half an hour of builds and engine scores.**
+- **Seen before this registration:** all of stage 10 above, among it which pairs the 11 mm
+  edge passed over and why, and the candidate's windows per cell. Not seen: any build at
+  another edge, on this pool or any other (the tool's option was exercised on throwaway draws
+  alone).
+- **What is built:** the candidate's rule, unchanged (the primary target on stage 10's pool,
+  the same pins and guards, the same limit of 25 pairs), voiced and re-checked at each
+  row's lower edge in turn: 12, 13 and 14 mm. The 11 mm centre is the candidate. Each is
+  scored on criterion 2 in the engine at both planes, as everything built is, and its windows
+  are computed per cell.
+  - The pool and its weights are not changed: this is the build's side alone. A pool
+    re-weighted to one row is what a measured clearance would call for, and is not this.
+- **Known answer:** with the option at the first row the tool returns the candidate's stored
+  report exactly.
+- **The read:** per edge, the pair, the pairs tried and why they were passed over, the built
+  instrument's felt, hammer, k and strike point, its bass and C4 swings, its margins on
+  criterion 2, and its windows per cell; and how far the four centres lie apart, beside the
+  corners' spread.
+- **Expectations, as guesses (this work's).** At 12 mm the centre is the nearest pair
+  (proposal 19652), unless criterion 2 blocks it. The same proposal stands at 13 and 14 mm.
+  Its margin on criterion 2 at C2 at the -12 mm plane is under +0.5 dB.
+- **What it changes:** nothing is picked, no row is preferred, and every instrument is
+  labelled "not valid at 11 mm". It shows how much the unmeasured clearance moves the
+  instrument that the rule builds.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
