@@ -6642,6 +6642,76 @@ pickup network and not by the full chain.
     ±3 mm solves of that section took 19 and 25 minutes, and the wider one is not yet
     sized.
 
+**The methods reviewer's second ruling (2026-11-27), on the range check's result and the physics
+review's reply.** It read both, and verified for itself that the three tests that strike at
+v_max use the contact alone with no pickup, that the bench refuses a speed outside the map,
+and that criterion 2 reads the full chain's level in windows of 100 ms.
+- **Its correction of its own first ruling:** that the removal "deepened the bass fold" holds
+  at the -12 mm plane alone, which is a closure and not a 200A. The model does not resolve the
+  fold's depth at ff swings. The sentence in the block above is read that way.
+- **The range test's speed: signed off. It binds at the velocity map's top.** Conditions:
+  - the test strikes at the map's ff speed by name and not by a number, so that raising the
+    map raises the test. It keeps the ends of the contact scale, the motion during the
+    contact and the free reed's bound;
+  - the comments that say otherwise are brought up to date (the law's hold, and the note on
+    v_max, which still names the shield), and the changelog attributes the change as a guard
+    tied to the map's top;
+  - the reach at v_max stays a report line per instrument and blocks nothing;
+  - the test's comment says that raising the map's top needs a law wide enough first. The
+    reviewer tells the maintainer, who owns the map's top;
+  - **Finding 2 falls away for the candidate only when the engine's own computation, with the
+    motion during the contact, passes at the ff speed on it.** The free bound is not enough.
+    That means at a port, and in the pipeline from now on;
+  - the pipeline's check keys on the swing each reading is taken at, so a bench render at a
+    stated swing is covered as well as a strike.
+- **The rule for a reading past the solved law is amended, from an exclusion to a reading in
+  three parts, on one condition.**
+  - *Why it changes:* the exclusion rested on the error past the edge being unknown. The
+    physics review has sized it and given its direction, and a reading with a bounded,
+    signed error is information. The ground is the sizing and not the share of the pool; the
+    reviewer would rule the same if exclusion removed nothing.
+  - *Bass (reeds 1 to 20): a label, not an exclusion.* The four blocks of this stage read
+    past ±12 mm stand as blocks, labelled "read past ±12 mm; the hold's effect sized under
+    0.001 dB". This replaces their relabelling in the first ruling.
+  - *Middle and treble (reeds 21 to 64):*
+    - a pass read past ±3 mm stands;
+    - a failure by more than the sized bias at its swing stands;
+    - a failure within the bias is undecided. In a loop it cannot stand: the pair is passed
+      over, labelled "undecided past the solved law", and reported.
+  - **The condition, before the reading in three parts decides any verdict.** The bias's
+    sign and size come from a quasi-static model of mode 1 weighted by the pickup network,
+    with the tail of the 2026-11-23 solve matched in slope. Criterion 2 reads the full
+    chain. The record's one engine measurement of a held edge, check E in the bass, moved
+    partials both ways by 0.7 to 1.3 dB. So one engine check is required:
+    - builds from the 64 spanning C4 bounds of about 3.0 to 4.9 mm, each rendered twice:
+      once with the middle table continued past ±3 mm by the physics review's tail and once
+      held. Criterion 2 at C4 is read with the unchanged tool at both planes. The fall is
+      within one note, so the normalising section's change of unit cancels; the anchor is
+      re-held anyway;
+    - *acceptance, registered before it runs:* on every build the extended margin is at
+      least the held margin. The undecided zone at each swing is the larger of the physics
+      review's bias and the engine's change;
+    - if any build moves the other way, passes read past ±3 mm are undecided too, and the
+      exclusion stays for the middle until a wider law exists.
+  - **A wider middle law, on the maintainer's go, replaces that check.** It settles this
+    question, the proxy's bar, the two listening-set corners and the physics review's
+    registered guesses at once. The solve is sized before the go is asked.
+  - *Until then* the proxy's bar keeps its label, with the physics review's estimate added:
+    "rests on readings past the solved law; sits low by roughly 0.1 mm". It is not
+    calibrated again on verdicts read through a held law, which would fit the bias again.
+  - *Stage 11's long-contact corner* is relabelled from "the range check at ff would exclude
+    it" to "a pass read past ±3 mm; stands by the physics review's sizing, pending the
+    engine check". Stage 8's and stage 9's corners keep their listening labels: the step at
+    the crossing is for listening.
+- Nothing else in the physics review's reply needs a methods ruling. Its reading of criterion
+  2 at C2 as a ceiling on the ff swing explains Finding 1 and changes nothing registered.
+- **What this work does with it.**
+  - The test's change is made in the engine's tree as signed off, with the comments and the
+    changelog (the next commit). It changes no sound.
+  - Neither the engine check nor the wider solve is run. The wider solve replaces the check,
+    so the solve is sized first and put to the maintainer; the check is run only if he
+    declines the solve.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
