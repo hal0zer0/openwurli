@@ -44,8 +44,8 @@ pub const V_FF_MS: f64 = 2.8999999999999999e+00;
 /// Velocity map: the MIDI velocities the map's ends sit at.
 pub const VEL_MIDI_MIN: f64 = 1.0000000000000000e+00;
 pub const VEL_MIDI_MAX: f64 = 1.2700000000000000e+02;
-/// The instrument's fastest key, m/s: the speed at which the let-off and shield checks hold. Outside the
-/// velocity map (a margin above MIDI 127).
+/// The instrument's fastest key, m/s: the speed at which the let-off check holds. Outside the velocity
+/// map (a margin above MIDI 127): nothing renders at it, and its reach at the pickup is a report line.
 pub const V_MAX_MS: f64 = 3.6119260657164403e+00;
 
 /// High-mode decay law `constant_q` (physics default, 2026-11-25; anchor unsourced):

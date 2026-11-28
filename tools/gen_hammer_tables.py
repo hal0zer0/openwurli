@@ -143,8 +143,8 @@ pub const V_FF_MS: f64 = {fmt(vm['v_ff_ms'])};
 /// Velocity map: the MIDI velocities the map's ends sit at.
 pub const VEL_MIDI_MIN: f64 = {fmt(vm['midi_min'])};
 pub const VEL_MIDI_MAX: f64 = {fmt(vm['midi_max'])};
-/// The instrument's fastest key, m/s: the speed at which the let-off and shield checks hold. Outside the
-/// velocity map (a margin above MIDI 127).
+/// The instrument's fastest key, m/s: the speed at which the let-off check holds. Outside the velocity
+/// map (a margin above MIDI 127): nothing renders at it, and its reach at the pickup is a report line.
 pub const V_MAX_MS: f64 = {fmt(d['speeds']['v_max_ms'])};
 
 /// High-mode decay law `{d['high_mode_decay']['law']}` ({d['high_mode_decay']['status']}):

@@ -32,7 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   integrated strike swings the low reeds up to about 9 mm from rest at
   velocity 127, past the 4.5 mm the bass capacitance tables used to cover.
   Both bass sections are now field-solved to 12 mm, so every strike at any
-  felt setting stays on solved data (a test checks it). The in-range bass data
+  felt setting stays on solved data. A test checks it at the fastest strike
+  the velocity map allows (MIDI 127); the guard is tied to the map's top, so
+  raising that top would need wider tables first. The in-range bass data
   picks up the pickup solver's grid fix at the same time (at most 0.33 % of
   the law's range, about 0.1 dB). The middle and treble tables are unchanged.
 - **The pickup law now follows the fingers' own charge.** The pickup's signal

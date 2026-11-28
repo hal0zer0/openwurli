@@ -706,12 +706,18 @@ mod tests {
         // Outside its section's field solve the pickup law is held at the end knot, so a reed that
         // swings past the table's edge meets a flat law: a numerical step at every crossing, not
         // physics (docs/research/hammer-contact-revision.md §5s, check E). Every note at the top
-        // hammer speed the bench can ask for (v_max, above the velocity map's v_ff), at both ends
-        // of the felt's contact-time range: the reed's excursion at the pickup during the contact,
-        // and the free reed's bound after it (mode 1's swing times the modes' summed relative
-        // amplitudes; decay and air drag only shrink it), stay inside on both sides of rest.
+        // of the velocity map (V_FF_MS, the fastest strike anything renders: the engine clamps
+        // there and the bench refuses a speed outside the map), at both ends of the felt's
+        // contact-time range: the reed's excursion at the pickup during the contact, and the free
+        // reed's bound after it (mode 1's swing times the modes' summed relative amplitudes;
+        // decay and air drag only shrink it), stay inside on both sides of rest.
+        //
+        // The guard is tied to the map's top by name (correction plan A8, the range limit under
+        // stage 11). Raising the map's top raises this test with it, and needs a pickup law
+        // solved wide enough first. The instrument's fastest key (V_MAX_MS) lies above the map
+        // and is not rendered; its reach is a report line and not a gate.
         use crate::engine::HAMMER_CONTACT_SCALE_RANGE;
-        use crate::hammer_tables::{TAU_D_S, V_MAX_MS};
+        use crate::hammer_tables::{TAU_D_S, V_FF_MS};
         use crate::pickup::{PICKUP_REST_OFFSET_MM, pickup_law_for};
         let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
         let mut outside = Vec::new();
@@ -719,7 +725,7 @@ mod tests {
             let law = pickup_law_for(midi);
             for scale in [lo, 1.0, hi] {
                 let detune = variation::freq_detune(midi);
-                let mut strike = Contact::new(hammer_note(midi), V_MAX_MS, scale, detune, TAU_D_S);
+                let mut strike = Contact::new(hammer_note(midi), V_FF_MS, scale, detune, TAU_D_S);
                 let mut reach = 0.0f64;
                 loop {
                     let over = strike.step();

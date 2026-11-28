@@ -245,8 +245,8 @@ impl PickupLawTable {
     }
 
     /// Normalised capacitance at penetration `u` (mm). Outside the solved range the value is held
-    /// at the end knot; every strike up to v_max stays inside it (checked by the voice's
-    /// `test_every_strike_stays_inside_the_solved_law`).
+    /// at the end knot; every strike up to the velocity map's top stays inside it (checked by the
+    /// voice's `test_every_strike_stays_inside_the_solved_law`).
     #[inline]
     pub fn eval(&self, u: f64) -> f64 {
         let last = self.y.len() - 2;
