@@ -701,6 +701,34 @@ mod tests {
         }
     }
 
+    /// How far one strike carries the reed from rest at the pickup, mm: its excursion during the
+    /// contact, and the free reed's bound after it (mode 1's swing times the modes' summed
+    /// relative amplitudes; decay and air drag only shrink it).
+    fn strike_reach_mm(midi: u8, speed_ms: f64, contact_scale: f64) -> f64 {
+        use crate::hammer_tables::TAU_D_S;
+        let detune = variation::freq_detune(midi);
+        let mut strike = Contact::new(hammer_note(midi), speed_ms, contact_scale, detune, TAU_D_S);
+        let mut reach = 0.0f64;
+        loop {
+            let over = strike.step();
+            let u = strike.pickup_displacement_mm(strike.time_s(), &ALL_MODES);
+            reach = reach.max(u.abs());
+            if over {
+                break;
+            }
+        }
+        let free = strike.free_modes(0.0);
+        let modes: f64 = free.amplitudes.iter().map(|a| a.abs()).sum();
+        reach.max(free.swing_mm * modes)
+    }
+
+    /// Whether a reach of `reach_mm` to either side of rest leaves `law`'s solved range.
+    fn leaves_the_solved_law(law: &crate::pickup::PickupLawTable, reach_mm: f64) -> bool {
+        use crate::pickup::PICKUP_REST_OFFSET_MM;
+        reach_mm - PICKUP_REST_OFFSET_MM >= law.u_max()
+            || -reach_mm - PICKUP_REST_OFFSET_MM <= law.u0
+    }
+
     #[test]
     fn test_every_strike_stays_inside_the_solved_law() {
         // Outside its section's field solve the pickup law is held at the end knot, so a reed that
@@ -709,38 +737,22 @@ mod tests {
         // of the velocity map (V_FF_MS, the fastest strike anything renders: the engine clamps
         // there and the bench refuses a speed outside the map), at both ends of the felt's
         // contact-time range: the reed's excursion at the pickup during the contact, and the free
-        // reed's bound after it (mode 1's swing times the modes' summed relative amplitudes;
-        // decay and air drag only shrink it), stay inside on both sides of rest.
+        // reed's bound after it, stay inside on both sides of rest.
         //
         // The guard is tied to the map's top by name (correction plan A8, the range limit under
         // stage 11). Raising the map's top raises this test with it, and needs a pickup law
         // solved wide enough first. The instrument's fastest key (V_MAX_MS) lies above the map
         // and is not rendered; its reach is a report line and not a gate.
         use crate::engine::HAMMER_CONTACT_SCALE_RANGE;
-        use crate::hammer_tables::{TAU_D_S, V_FF_MS};
-        use crate::pickup::{PICKUP_REST_OFFSET_MM, pickup_law_for};
+        use crate::hammer_tables::V_FF_MS;
+        use crate::pickup::pickup_law_for;
         let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
         let mut outside = Vec::new();
         for midi in tables::MIDI_LO..=tables::MIDI_HI {
             let law = pickup_law_for(midi);
             for scale in [lo, 1.0, hi] {
-                let detune = variation::freq_detune(midi);
-                let mut strike = Contact::new(hammer_note(midi), V_FF_MS, scale, detune, TAU_D_S);
-                let mut reach = 0.0f64;
-                loop {
-                    let over = strike.step();
-                    let u = strike.pickup_displacement_mm(strike.time_s(), &ALL_MODES);
-                    reach = reach.max(u.abs());
-                    if over {
-                        break;
-                    }
-                }
-                let free = strike.free_modes(0.0);
-                let modes: f64 = free.amplitudes.iter().map(|a| a.abs()).sum();
-                reach = reach.max(free.swing_mm * modes);
-                if reach - PICKUP_REST_OFFSET_MM >= law.u_max()
-                    || -reach - PICKUP_REST_OFFSET_MM <= law.u0
-                {
+                let reach = strike_reach_mm(midi, V_FF_MS, scale);
+                if leaves_the_solved_law(law, reach) {
                     outside.push(format!(
                         "MIDI {midi} at contact scale {scale}: reach {reach:.2} mm, law {:.2}..{:.2}",
                         law.u0,
@@ -750,5 +762,35 @@ mod tests {
             }
         }
         assert!(outside.is_empty(), "past the solved law: {outside:#?}");
+    }
+
+    #[test]
+    #[ignore = "report: each note's reach at the pickup beside its law's solved range"]
+    fn strike_reach_report() {
+        // Not a gate. One line per note: its reach (the largest over the felt's contact-time
+        // range) at the top of the velocity map and at the instrument's fastest key, whether
+        // each leaves the law, and the law's solved range. The instrument-search pipeline runs
+        // it on every build before a level is read through the law (correction plan A8).
+        use crate::engine::HAMMER_CONTACT_SCALE_RANGE;
+        use crate::hammer_tables::{V_FF_MS, V_MAX_MS};
+        use crate::pickup::pickup_law_for;
+        let (lo, hi) = HAMMER_CONTACT_SCALE_RANGE;
+        for midi in tables::MIDI_LO..=tables::MIDI_HI {
+            let law = pickup_law_for(midi);
+            let reach = |speed_ms: f64| {
+                [lo, 1.0, hi]
+                    .into_iter()
+                    .map(|scale| strike_reach_mm(midi, speed_ms, scale))
+                    .fold(0.0, f64::max)
+            };
+            let (ff, fastest) = (reach(V_FF_MS), reach(V_MAX_MS));
+            println!(
+                "REACH midi {midi} ff_mm {ff:.6} ff_outside {} fastest_mm {fastest:.6} fastest_outside {} law_mm {:.3} {:.3}",
+                leaves_the_solved_law(law, ff),
+                leaves_the_solved_law(law, fastest),
+                law.u0,
+                law.u_max()
+            );
+        }
     }
 }
