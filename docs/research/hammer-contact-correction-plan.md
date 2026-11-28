@@ -5870,6 +5870,48 @@ result: the step's report is written when its unit has finished.**
   windows per let-off cell with no edge; the difference table; the registered guesses scored;
   the new centre beside stage 10's candidate and pair 19652, with no pick.
 
+**Stage 11, step 3: the candidate's loop stops on a margin inside the numerical band; its
+re-score on the finer grid, written down before it is run (2026-11-27, 21:30).**
+- **Seen before this note:** the candidate's loop in the unit's log and its tool report, and
+  nothing else of step 3. The corners are still building and none of their output has been
+  read.
+  - Twelve pairs were tried. Eight pass the re-check and are not accepted by the tool
+    (proposal 19652 under its three boundary pairs, 17963 under one, 21294 and 12066 under two
+    each). Three are blocked by criterion 2 at C2 (the interim note above).
+  - The twelfth (16652, blank-pickup) is accepted by the tool. Its margins on criterion 2 are
+    +0.001 dB at C2 and +1.645 dB at C4 at the -12 mm plane, and +0.128 and +1.752 dB at the
+    -120 mm plane. The first is inside the 0.01 dB numerical band, so the loop stopped on the
+    pair as undecided, as coded.
+- **The rule is the one registered on 2026-11-26** (rule 7's numerical band; "Step 3 on stage
+  8's pool: the run" above, and the revision record). A margin within 0.01 dB of the bar counts
+  neither way until it is re-scored on the finer grid, and its sign there decides. The finer
+  grid is the same build with the end correction's ratios taken from the h 0.05 solves at the
+  51 knots, the anchor re-held. At the -12 mm plane those solves are held for all four
+  sections, so nothing is solved.
+- **What is run** (`local-docs/pickup-rev/stage11/fine_rescore.sh`), for this pair at the
+  -12 mm plane alone:
+  - the pickup table at the technician's side gaps, with the four end corrections chained from
+    the h 0.05 solves in place of the h 0.1 ones (the two bass sections' corners as shipped; the
+    two side-gap sections' own 51 knots);
+  - a bench built on that table in a scratch tree of the same commit, with the pair's own
+    hammer and air-drag tables and the level anchor re-held, scored with the criterion tool,
+    unchanged.
+- **Known answers, before the finer table's score is read:**
+  1. the same chain on the h 0.1 solves reproduces the stored table exactly;
+  2. the script's tree on that table reproduces the pair's stored criterion-2 readings at the
+     -12 mm plane exactly.
+- **What it decides** is the sign of the one margin inside the band: C2 at the -12 mm plane.
+  The other three margins stand as read on the registered grid. The finer grid's reading at C4
+  is reported beside them.
+  - *Positive:* the pair stands as the candidate, labelled "undecided on the registered grid
+    (+0.001 dB); passes on the finer grid", with its margin there.
+  - *Negative:* the pair is blocked, and the loop takes the next nearest pair, up to the limit
+    of 25, as registered.
+  - Any other instrument of this step that stops on a margin inside the band at the -12 mm
+    plane is treated the same way. At the -120 mm plane the finer grid needs field solves,
+    which wait for the maintainer, as registered.
+- **No guess is offered on the sign.** +0.001 dB is a tenth of the measure's repeatability.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
