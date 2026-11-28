@@ -6840,6 +6840,35 @@ solved at the shipped settings, so the table could ship. Nothing is ported by th
     not minutes; the earlier stages' minutes per pair were their weighing loops. The list is
     55 builds: the 36, sixteen of stage 11's built pairs, and the three corners. The solves
     are on pace: the first ten knots, the largest, took five minutes.
+- **The methods reviewer on this registration (2026-11-28, with two of eighteen flank chunks
+  solved and no wider table assembled): no veto.** It read the block through the correction
+  above. Every position stands as registered, the per-reading correction with them.
+  - *C4's band of 0.02 dB is accepted.* Known answer 6 can only raise it. That answer
+    compares against a coarser grid than the shipped one, so its change is an upper estimate
+    of the shipped grid's error if convergence is monotone: conservative as a band.
+  - *A wording point, answered here:* "on the 0.005 mm grid throughout" means the whole
+    section. Inside ±3 mm it is the 241 knots the side-gap study already solved on that grid
+    at the -12 mm plane, as its grid check; past ±3 mm it is this run's 180 knots. No new
+    solve inside ±3 mm is needed.
+  - **Two rulings given now, so that they cannot depend on the result.**
+    - *The proxy's bar, if its variants disagree:* the variant with the undecided builds
+      dropped governs. The band rule says such a margin counts neither way, and the proxy's
+      rule counts a build by its verdict, which an undecided build does not have. The
+      variants that count them as passes and as failures give the bar's label as a range.
+    - *A changed bar reopens stage 11, on any change in its value.* Reopening is an exact
+      re-weighting of stage 11's stored draws under the recalibrated bar, with the stopping
+      rule checked, and then step 3 by its registered rule with the range check in the
+      pipeline. It is recorded as "stage 11, corrected" beside stage 11, which is superseded
+      and not deleted, and labelled "weighed under a bar calibrated on held-law verdicts".
+      - *Why:* stage 11 permitted one change, the bar by its registered rule, and that rule
+        was fed verdicts now known to be biased. Running it on corrected verdicts is the
+        stage its registration describes and not a new stage. It sits within stage 11's go,
+        and the maintainer is told.
+      - If the bar comes out unchanged (the same gap), nothing reopens and only the labels
+        change. Either way there is no pick and no port.
+  - *What this work changes in the read:* the governing bar is the one with the undecided
+    builds dropped; the guesses about the bar are scored on it. Before this ruling the read
+    said the rule's bar on the tool's verdicts.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
