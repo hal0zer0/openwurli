@@ -5406,6 +5406,54 @@ physics review.**
     technician's footage favours the shipped reading.
   - The unit it called a Model 200 is a 214.
 
+**The methods reviewer on the plan-view read (2026-11-27): the technician's unit counts, and what
+a stage under a revised shield term would need.**
+- **It counts.** Each clause of the registered condition is tested against what the record had
+  already settled before the answer, and not against the answer.
+  - *"Established as a 200A."* The record already uses this unit as a 200A on the
+    technician's word: its top-down footage gave the bass pickup's measured shape, which
+    replaced the assumed one. That is the standard the record applies to this unit, and
+    holding it to a stricter one after a result would be reading after the answer. It runs
+    both ways: if this unit's identity is ever judged insufficient, those two pickup corners
+    fall with it. The label carries "a 200A on the technician's word", as the comb read
+    should.
+  - *"Reed bar shield in place."* It is screwed down with its notches over the pickup's. That
+    lateral alignment is also the visible check on the very fault the install video warns of.
+  - *"Nothing visibly disturbed at the bass end."* The condition says "visibly", and the
+    reader reports nothing visibly out of place there. "Undisturbed cannot be asserted" is a
+    stronger standard than was registered. A hand on the reeds and the missing hum shield do
+    not change what lies over the tips in plan, and "disassembled" was accepted for this unit
+    when the comb was read.
+  - *Neutrality:* the reviewer would rule the same had the unit shown a tooth. Every ground
+    is about the unit and not about what it showed.
+- **The scope of the outcome.** The registered second outcome (a notch on a 200A) applies to
+  the two lowest reeds, which are sure and are the binding reeds: A1 and A#1 set the upper
+  ends of the windows. The third reed is reported as probable. It is one unit: it counts
+  toward the term and does not settle it. The content is the physics review's.
+- **This work's failed guess is recorded as failed.**
+- **Before a stage under a revised shield term may be registered,** should the physics review
+  change the term's content:
+  1. *The new object and every number come from a source or a band, registered before any
+     weighing.* The object (the hum shield, the pickup spine's edge inboard of the tip, a
+     lifted damper arm, or none) is chosen on physics grounds without computing its effect on
+     the pool. Which pairs each edge admits has been seen, and the precedent of the
+     half-inch rows governs.
+  2. *If the new object is the top hum shield,* the install video's frames, or another view
+     of a 200A with the hum shield in place, come first: no held view shows it. If the new
+     object needs no view above the reed bar shield, no second unit is required. The revision
+     would rest on a framed read of one unit, and what it replaces rests on an unframed read
+     by eye of the spacing of two plates; it needs no more than that bar.
+  3. *If the revision drops the tip's bound and puts nothing in its place,* that is a removal,
+     and it comes past the methods reviewer before registration.
+  4. *Whether the revised term can be computed on the stored runs* (an exact re-weighting of
+     stages 8 to 10) or needs new draws is stated. If it is a re-weighting, its known answer
+     is the present rows reproduced exactly when the new object is set to the old one.
+  5. *The proxy is calibrated again on the 64 builds first,* if the target still uses it.
+  6. *The new term's label states its base:* "one 200A, on the technician's word, mid-repair;
+     the two lowest reeds sure".
+  - The install video is not otherwise a precondition. Fetching it is the maintainer's
+    separate go.
+
 **The centre per shield row: registered 2026-11-27 before any is built (report-only; the first
 form above). The maintainer gave this work its head ("continue as you se fit"), and the run is
 about half an hour of builds and engine scores.**
