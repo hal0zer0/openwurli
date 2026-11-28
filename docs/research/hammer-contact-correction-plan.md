@@ -4409,6 +4409,83 @@ statistic, on the same draws, the largest is 2.12.**
   (new files; the stored ones untouched), its largest is 2.74 and five lie at or beyond 2;
   the re-statement is under stage 9's weighing above.
 
+**Stage 10: the top-up block, the blind test and the pooled weighing (2026-11-27). The blind
+test passes: the largest of its 48 differences is 2.27 standard errors, against the bar of 4.
+Two blocks pooled meet the stopping rule for both targets. The target leaves v_max where the
+cut prior puts it, so the pin is set by the prior.**
+- **The first block under the cut is too small.** The cut keeps 0.255 of its draws. Under the
+  primary target its rows' effective sample sizes are 218, 232, 271 and 288 (rows pooled, 279)
+  at both corners, against the 300 of the stopping rule. The fifth target meets the rule on
+  that block alone (326 at the smallest). By the registered rule one block was added.
+- **The top-up block:** 12,000 draws from the cut prior directly, as amended (seed 10002,
+  strike seeds 10201 to 10203), struck in 97 minutes.
+- **The blind test, run before the block was pooled and before anything else of it was read.**
+  The top-up block alone under the primary target, against the first block's draws kept by the
+  cut, under the corrected statistic.
+  - *The largest of the 48 differences is 2.27 combined standard errors.* It is the 10th
+    percentile of the bass's z*, 0.202 mm against 0.178, at both corners. Nothing else is
+    beyond 1.4, and the contact rows are all within 1.2.
+  - *The corrected errors behave as the methods reviewer bounded them:* by proposal they are
+    1.3 to 1.8 times the pairwise ones on both blocks, under the 2.1 that would mark a defect
+    in the new code.
+  - The effective sample sizes are 1072 against 279, as the design makes them, and were not
+    compared.
+  - *What its power is.* The combined errors are set by the smaller side, the first block's
+    kept draws. The test would catch a gross fault in the correction or in the pooling, and
+    not a small one.
+- **The pooled weighing** (24,000 proposals: the first block's kept draws and all of the
+  second, at equal base weight; `local-docs/pickup-rev/stage10/weigh_primary.log` and
+  `weigh_judgement.log`).
+
+  | Target | Share of the draws passing every term | Rows' effective sample sizes at 11-13, 12-14, 13-16 and 14-18 mm (rows pooled) | Stopping rule |
+  |---|---|---|---|
+  | Primary, under the cut | 0.033 of the 24,000 (0.013 of the first block, 0.053 of the second) | 1033, 1124, 1309, 1401 (1349) | met |
+  | The fifth (judgement bound on k), under the cut | 0.050 of the 24,000 (0.020 of the first block) | 1600, 1784, 2064, 2199 (2108) | met |
+  | Stage 9's primary, uncut (the known answer's weighing; first block alone) | 0.050 of the 12,000 | 754, 834, 969, 1053 (1002) | met |
+
+  - The two blocks were drawn under different priors on v_max, so a share of the 24,000 is a
+    count of draws and not a share of one prior.
+  - The sample sizes are the far plane's, the smaller of the two corners by at most 5.
+  - Pooling adds as it should: the 11 to 13 mm row has 218 from the first block and 815 from
+    the second, and 1033 pooled.
+- **The pools' percentiles** (10th, 50th and 90th; rows pooled, at the -12 mm plane; the far
+  plane agrees to 0.01 in every figure).
+
+  | Quantity | The prior | Stage 9's primary, uncut (first block) | Primary, under the cut | The fifth, under the cut |
+  |---|---|---|---|---|
+  | Shared strain | 0.040 / 0.122 / 0.378 | 0.036 / 0.086 / 0.233 | 0.038 / 0.090 / 0.232 | 0.038 / 0.093 / 0.229 |
+  | k | 0.25 / 1.25 / 2.25 | 1.45 / 1.70 / 1.87 | 1.45 / 1.69 / 1.86 | 1.18 / 1.65 / 1.90 |
+  | v_max, m/s | 3.06 / 3.81 / 4.74 | 3.08 / 3.81 / 4.70 | 3.35 / 3.54 / 3.74 | 3.35 / 3.55 / 3.74 |
+  | z*, bass, mm | 0.21 / 0.66 / 2.08 | 0.18 / 0.45 / 1.29 | 0.20 / 0.49 / 1.33 | 0.20 / 0.50 / 1.32 |
+  | z*, middle, mm | 0.14 / 0.43 / 1.34 | 0.13 / 0.30 / 0.83 | 0.13 / 0.33 / 0.84 | 0.13 / 0.34 / 0.83 |
+  | z*, treble, mm | 0.10 / 0.31 / 0.96 | 0.09 / 0.22 / 0.58 | 0.10 / 0.24 / 0.59 | 0.10 / 0.24 / 0.58 |
+  | Hammer mass, bass, g | 1.17 / 2.24 / 4.27 | 1.26 / 2.02 / 3.36 | 1.28 / 2.08 / 3.46 | 1.31 / 2.23 / 3.68 |
+  | Hammer mass, middle, g | 1.17 / 2.24 / 4.28 | 1.22 / 2.06 / 3.27 | 1.23 / 2.08 / 3.38 | 1.29 / 2.21 / 3.55 |
+  | Hammer mass, treble, g | 1.17 / 2.24 / 4.28 | 1.22 / 2.04 / 3.28 | 1.23 / 2.07 / 3.47 | 1.25 / 2.22 / 3.71 |
+  | Felt loss, ms | 0.01 / 0.05 / 0.21 | 0.01 / 0.06 / 0.22 | 0.02 / 0.07 / 0.23 | 0.02 / 0.06 / 0.23 |
+  | ff contact, bass, periods | not given | 0.15 / 0.19 / 0.38 | 0.15 / 0.19 / 0.37 | 0.15 / 0.19 / 0.35 |
+  | ff contact, middle | not given | 0.19 / 0.28 / 0.60 | 0.19 / 0.29 / 0.64 | 0.20 / 0.30 / 0.67 |
+  | ff contact, treble | not given | 0.35 / 0.91 / 1.13 | 0.40 / 0.93 / 1.15 | 0.42 / 0.94 / 1.16 |
+  | ff contact, C4 | not given | 0.17 / 0.24 / 0.34 | 0.18 / 0.24 / 0.35 | 0.18 / 0.24 / 0.35 |
+
+  - p, the thicknesses and the bass blank stay at the prior under every target, as in stage 9.
+- **The read on v_max: the pin is set by the prior.** Under the primary target the pool's
+  percentiles of v_max are 3.35, 3.54 and 3.74 m/s against the cut prior's 3.35, 3.55 and 3.75
+  on the same draws: each within 0.2 %, against the registered 5 %. The fifth target's are
+  within 0.1 %.
+  - *The uncut weighing shows the same thing:* stage 9's target leaves v_max at the present
+    prior (3.08, 3.81 and 4.70 against 3.06, 3.81 and 4.74). So the weighing carries no
+    information on the fastest-key speed. What put stage 9's instruments at slow speeds was
+    the build's filters, as the physics review found, and not the pool.
+- **What the cut moves besides v_max: nothing that can be told from sampling error.** On the
+  first block's own draws the cut leaves the medians where they were (z* in the bass 0.45 mm
+  before and after it; the strain 0.086 both ways; k 1.70 and 1.69). The pooled columns differ
+  from the uncut one by the second block's draws, by the sizes the blind test shows.
+- The standing expectations on the strain hold (its 90th percentile 0.232, under the prior's
+  0.378; its 10th within a factor of 1.5 of the prior's).
+- **Seen at this point, before step 3:** the weighings above and nothing of any build. Step 3
+  was started after them, with its two known answers ahead of the builds.
+
 **The listening set, registered 2026-11-26 before anything is heard** (decision 8 and the methods
 reviewer's mapping; `local-docs/pickup-rev/stage8/listen/`). Listening is optional, and nothing
 is picked by ear.
