@@ -8451,6 +8451,52 @@ any run (2026-11-29).** The maintainer gave the go. Nothing below has seen a rim
 - **The scoring** (`local-docs/pickup-rev/rim/score.py`) was written before any run, with the
   registered bars. The known answers run as one stage; the arms run only after they pass.
 
+**The rim sizing study's known answers, first run (2026-11-29): two fail on the totals bar. By
+the registered rule the study stopped, and no arm was run.**
+- **1, the default path: passes.** The stored near and far points re-solve with a difference
+  of zero.
+- **2, the multigrid solve: passes** at every stored knot (far 1.2e-12, near 3.2e-14, against
+  1e-9).
+- **The ends:** A is −6.370 pF/m at the far end and +3.200 at the near end, a span of 9.570.
+- **3, the rim's grid without the rim: fails on the totals and passes on A.**
+
+  | Grid | Worst total, 2D | Worst total, 3D | A's shift, as a fraction of the span |
+  |---|---|---|---|
+  | R1 | 0.18 % | 0.13 % | 0.0000 |
+  | R2 | 0.40 % | 0.30 % | 0.0001 |
+  | R3 | 0.18 % | 0.12 % | 0.0001 |
+  | R1′ | 0.18 % | 0.13 % | 0.0000 |
+  | Bar | 0.1 % | 0.1 % | 0.02 |
+
+- **4, a block that is the near plane: fails on the totals.** They differ from the stored
+  near run's by 0.38 % (2D) and 0.28 % (3D) at the worst stored knot, u = +1.5 mm, where the
+  block stands at −12 mm exactly. At ±8 mm they differ by 0.018 %. Its A is 1.0002 of the
+  span.
+- **Where the differences sit:** every one over the bar is at a knot from 0 to +2 mm, where
+  the reed is in the slot or just above it. At 3 mm and beyond, R1, R3 and R1′ differ by
+  0.002 to 0.012 %, and R2 and the block by 0.01 to 0.05 %.
+- **The cause, as this work reads it (the second run tests it):** the rim's grid as built did
+  not leave the default grid alone near the conductors. Its thin-cell rule dropped default
+  grid lines lying 0.01 to 0.025 mm from the reed's and the fingers' faces, and the totals at
+  h 0.1 mm are sensitive to those lines.
+- **The bar was set without looking at what the totals can hold at h 0.1 mm. That is this
+  work's error.** The stored runs' own totals change by 0.1 to 1.3 % from h 0.1 to h 0.05 mm,
+  most from 0 to +1.5 mm. A 0.1 % bar between two different grids at h 0.1 mm asks for more
+  than the grid resolves there, unless the grids share their lines near the conductors. The
+  bar is not changed.
+- **What is done about it.** The rim's grid is rebuilt as the default grid refined: every
+  default line stays, except a free one closer than a quarter of h to one of the rim's own
+  lines; cells within 0.6 mm of the rim's top face and of its face are split until none is
+  wider than h; the rim's own lines are added. All four known answers run again at the
+  registered bars, and the arms run only if all pass. The methods reviewer is told, since
+  the registered rule was to stop.
+- **Seen so far:** the known answers' outputs above, and the stored runs' totals at both grid
+  steps. No rim solve.
+- **Compute, a waste to own.** The stage took 18 minutes but 4.7 core-hours, because the
+  multigrid interpreter's linear-algebra library kept idle threads spinning on every core.
+  One thread per solve gives the same answer in the same time (a stored point: 11 s of CPU
+  against 133 s). Later stages are capped at one thread per solve.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
