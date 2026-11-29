@@ -9417,6 +9417,42 @@ The report bounds the set of rims, at report grade.**
   with no step needed. That rests on the tip-to-edge distance governing, which is unscored.
   If it does not, the 200A's stepped comb over a straight rail brings the steps back.
 
+**The methods reviewer on a set known only from a report (2026-11-29).**
+- **Such a set may carry the definition, as a conditional verdict with its grade in its
+  name.** The bound came after the definition was written, so the timing is clean, and a
+  conditional claim is honest when its condition travels with it.
+  - *The name, in every citation and never shortened:* "effective for the law", or "for the
+    verdicts", "on the report-grade set (a 200-series bass bar not established as the
+    200A's)". It is never cited as an effective closure for the 200A, so read 2's rule
+    stands: nothing becomes a 200A claim on other evidence.
+  - *The way up, by nesting:* a pass on this set carries to any later 200A set lying inside
+    it. A fail does not carry; it is read again on the 200A set.
+  - The physics review widened the set's lower end (3.3 to 2.5 mm) after seeing solved
+    values. That is harmless, since widening can only make a pass harder. Any later
+    narrowing needs its basis recorded before it is applied.
+- **A gap to close before the definition reads this set: R1 and the corner are not members
+  of it.** They bracket the set in charge. The readouts are harmonics, and bounding the
+  charge from both sides at every reed position does not bound a harmonic. So a verdict
+  read off those two would be a bracket under an assumption.
+  - *The remedy, at no extra cost,* since both would be re-solved in the converged domain
+    anyway: solve the set's own extremes on the study's comb, the edge 0.5 mm past the slot
+    end with its top 0.6 mm down, and the edge 3.3 mm past with its top 6.0 mm down, and one
+    member at the centre to check that its readouts lie between the extremes' at every
+    swing.
+  - If they do, the extremes stand for the set, labelled "checked at one interior member".
+    If they do not, the set needs a grid before the definition can read it.
+- **For the near plane the two tiers differ.**
+  - *The first tier is a description:* its failure against R1 was seen before the
+    definition was written, and the set reaches R1's neighbourhood. It is computed,
+    reported and labelled so.
+  - *The second tier is a criterion:* no verdict has yet been read again under any rim's
+    law, and the near plane was fixed long before any solved value of the set. It is the
+    reading in this chain that bears most on what ships: whether any verdict the shipped
+    closure stands on flips under the bounded rims.
+- **Every registration that carries a bar or an outcome's meaning goes to the methods
+  reviewer before it runs.** Three defects in registrations surfaced today only after
+  their runs. Arms or knots added under an existing registration need no such review.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
