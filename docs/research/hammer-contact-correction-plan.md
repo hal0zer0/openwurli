@@ -8920,6 +8920,33 @@ own.**
 - **This work's guesses were wrong on size:** it gave R1 under 0.005 (0.014), R3 under 0.03
   (0.055), and the 24-to-36 change under a third of the whole (0.38 to 0.47).
 
+**The third read: what is held (the source holder, 2026-11-29). No fetch is asked yet.**
+- **Not held:** a parts drawing or dimensioned figure of the pickup plate; a photo of a 200A
+  bass pickup plate off the instrument, flat-on. The service manual's parts list gives part
+  numbers only.
+- **Held, nearest:**
+  - *A design drawing, not a 200A and not to scale:* the 1962 rigidized-reed-bar patent. Its
+    plan of the bass bar draws the pickup at the low end with two cap screws behind its
+    notches, and tapped bores along the rear member behind the open space; its text says
+    the pickup is fixed to that member by cap screws through insulating bushings and a pad.
+  - *The technician's 200A, already in this work's own frames:* screw seats with round
+    washers behind the slot ends of the toothed plate, at the bass end, one view from above.
+  - *A 200A owner's photo* where the middle and treble bars meet: two seats with washers
+    just behind the slot ends. Not the bass bar.
+  - *The vendor's used 200-series harps,* without reeds: toothed plates with screws and
+    washers. Which harp is the bass and which plate is on top are not established.
+- **A caveat the source holder raises:** on the bass bar the lit toothed plate in the
+  technician's frames is the shield, with the pickup the band under it, and an owner's
+  account says the shield does not touch the pickup but sits on plastic grommets. So
+  whether the seats in view hold the shield, the pickup or both is not established.
+  - *What that does and does not change, as this work reads it:* either way a screw ends in
+    a tapped hole in the bar's rear member, so a seat still shows where that member's metal
+    is. Which plate it holds matters to the plate's geometry, not to that bound. The
+    reader is asked to say which plate each seat belongs to where a frame shows it.
+- **A fetch looks possible, not assured:** vendor listings of used pickups and restoration
+  galleries, which rarely say the range or which plate. It is asked only if the reader's
+  frames do not answer.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
