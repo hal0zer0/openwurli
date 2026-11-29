@@ -10145,6 +10145,39 @@ computed.**
 - **The label** goes at the standing caveat and where the convention of reporting at both
   planes is defined.
 
+**The removal of the −120 mm gate: its effect, listed (2026-11-29, computed after the revision
+was registered; from the stored scores and the tools' own descriptions, nothing re-run).**
+- **Criterion 2 in the engine, rule 7, stages 8 to 11.** Of the 164 builds scored at both
+  planes, none is blocked at −120 mm alone:
+
+  | Stage | Builds | Blocked at both planes | Blocked at −12 mm alone | Blocked at −120 mm alone |
+  |---|---|---|---|---|
+  | 8 | 89 | 40 | 3 | 0 |
+  | 9 | 18 | 4 | 2 | 0 |
+  | 10 | 16 | 2 | 3 | 0 |
+  | 11 | 41 | 31 | 0 | 0 |
+
+  - Read by the stage loop's own states (fail, undecided inside the band, pass), every
+    build's verdict under the near plane alone is its verdict under both planes. So no
+    pass, block or selection in those stages stood on the far reading, and the revised gate
+    changes none of them.
+- **Before stage 8,** step 3's amended rules: the candidates' scores at −120 mm were not known
+  when candidate 3 was blocked, at the near plane. Not decisive.
+- **Where the far plane is read other than through criterion 2** (found in the stage tools'
+  descriptions; these are not gates of their own, and how each is to be treated is the
+  methods reviewer's):
+  - *The weighing's second verdict corner.* Every weighing is made at two corners, the
+    −12 mm plane and the far plane. The stopping rule asks for the effective sample size at
+    every corner, and the far corner's is the smaller, by at most 5. The pools' percentiles
+    are read at the near corner; the far corner agrees to 0.01 in every figure.
+  - *Step 3's pool and weights.* The pool is the pairs with positive weight at both corners,
+    and a pair's weight is its mean over the corners.
+  - *Rule 7's re-check* (the level-based F4, validity, the let-off and the shield) is made
+    at both corners.
+  - *Study C1's repeat* reads its branch predicate at the same two planes.
+  - *Reports at both planes:* the keyboard balance; the mode-2 rule's rows at MIDI 47 and 48;
+    the stages' difference tables; and the listening sets, each built at both planes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
