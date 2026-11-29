@@ -6127,6 +6127,9 @@ rises 14.3 mm at its fastest-key speed.**
     again. If the finer grid moves by as much, the tie-break reverses (the reviewer's
     estimate, about −0.004 dB; not measured). The other rows inside the band have not been
     re-read either.
+  - **A second label (2026-11-29, after step 3):** the pickup comb's spine width joins C2's
+    unsourced inputs. The model's is 1 mm; a 10 mm one moves the near law's tail asymmetry by
+    13 %. This candidate's identity moves with it.
 - **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn; the
   fifth centre in its own pool):
 
@@ -9918,6 +9921,60 @@ width fails its bar by an order of magnitude, for the arms and for the near plan
   yes; the near end's own change under 0.05, wrong (0.38); the far end's over 0.3, yes
   (1.74).
 - **Compute:** 7 minutes.
+
+**The methods reviewer on step 3 (2026-11-29), after recomputing it.** The registered meanings
+were applied correctly.
+- **Holding step 4 for the physics review is agreed:** putting the registered question before
+  an hour of solves orders the work and changes no bar or meaning.
+  - *If the width's dependence is sized first,* the rule that picks the width from those
+    points is registered before they are seen, and it may never use step 4's or the second
+    tier's outcomes. The width rests on the real strip, which is a report (the holes 9.6 to
+    14.8 mm behind the notch ends).
+  - *If A still moves materially across the range of widths the reports allow,* the width is
+    unread and it matters. It then becomes a dimension of the set, like the edge and the
+    top, with its extremes ordered by nesting, and not one chosen value.
+- **The shipped law: nothing is put to the maintainer as a re-derivation until the physics
+  review rules on the shipped comb's spine.** Then the faces and the spine are sized
+  together, by step 2's method, under a fresh registration seen by the methods reviewer
+  first. Its earlier view is amended:
+  - The faces' error is still a numerical error and is still to be fixed, but in one table
+    change with the spine and the planned side gaps, each sized and attributed separately.
+  - The faces' fix is described as correcting the solution of the stated model, not as
+    moving the shipped law toward the instrument. Which way the whole change moves it
+    depends on the spine.
+  - If evidence cannot fix the shipped comb's width, the shipped law has no single correct
+    width, and the honest form is a representative width with its spread stated: the
+    reviews' to recommend, the maintainer's to choose.
+  - Stage 11's step-3 loop is re-run once, on the final table.
+  - *Its own miss, stated:* it had recommended re-deriving on the 7.2 % alone while step 3
+    was still to run.
+- **Two labels.** Stage 11's candidate: the spine's width joins C2's unsourced inputs, with
+  which its identity moves. The question of what the −120 mm verdicts mean: the physics
+  review's answer has to cover the spine too, since the far end moved by 68 % with it.
+
+**Step 5, the pair at one tip-to-edge distance: the result (2026-11-29; the shipped comb's
+overlap, the 10 mm spine, both faces at 108 mm).**
+
+| | Tip short of the slot end | Edge against the slot end | A, pF/m | Its near end's A | A less its near end's |
+|---|---|---|---|---|---|
+| First | 2.0 mm | 1.5 mm past | +2.678 | +3.341 | −0.663 |
+| Second | 4.0 mm | 0.5 mm in front | +2.265 | +2.820 | −0.554 |
+
+- **The pair's difference is 0.109 pF/m,** just into the middle band: the tip-to-edge distance
+  governs roughly at this readout, and the difference is the error of using the distance
+  alone. By the methods reviewer's amendment that error is carried, converted by the physics
+  review's arithmetic and labelled, into any reading for reed 4 that relies on the distance.
+  "Governs" is not claimed.
+- **Seen in the same output, not registered:** the near end's own A differs by 0.52 pF/m
+  between the two combs. So with the near plane too, the tail asymmetry depends on how far
+  short of the slot end the tip sits, and the shipped bass law uses 2.0 mm for every reed
+  where the technician's unit reads 1.5 to 3.9 mm.
+- **With steps 3 and 5 together,** the edge's cost at the 10 mm spine is about 0.45 pF/m for
+  each millimetre: 0.009 above the near end at the slot end, 0.66 below it 1.5 mm out, 1.85
+  below it 4 mm out.
+- **The guesses:** the physics review's (under 0.5 pF/m) and this work's (0.1 to 0.4) both
+  hold.
+- **Compute:** 2 minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
