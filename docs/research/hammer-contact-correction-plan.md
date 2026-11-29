@@ -7949,6 +7949,28 @@ decision 13 and the maintainer's word to continue the frame work as needed). Obs
   weight's underside is about 2.4 mm above the slab, and in this model a bass tip swings
   several millimetres, so a slab under the tips would be struck. How far past: no guess.
 
+**The window's far edge: what is held (2026-11-28, the source holder's list; identification
+only, nothing read).** Nothing held shows a 200A's bass bar from above with the pickup and
+shield off, an assembled 200A from behind the bar, the underside of a bass bar lifted out,
+or a bare 200A casting. Two held items come near, and the reader has them:
+- **A 200A's treble end,** in an owner's photographs (a 200A on the owner's word): the last
+  reeds, mounted, run past the end of the pickup comb, and their tips lie over a rectangular
+  opening in the bar with a wooden hammer showing through it. Shield off. It is the other
+  bar, so by the registration it is not the bass bar's window.
+- **A patent's drawings of a reed bar split into a bass and a treble bar** (a design, filed
+  1962, not a unit): a bottom perspective and a top plan of the bass bar, drawn with long
+  openings divided by cross-webs, five reeds at one end and part of a pickup over their
+  tips, with front and end elevations and a section. Whether the 200A's bass bar follows
+  this design is not established. No scale.
+- **Also held, as reports or context:** two older patents' top views of a reed bar with its
+  reeds and pickups; the frames of other models in the series, every one with the pickup
+  comb on; the service manual, which has no section or exploded view of the bar and no bar
+  dimension.
+- **Fetching has begun** under the same allowance and rules: three restoration videos'
+  reed-bar-off stretches (one a 200A, two of other models), the shield stretch of the first
+  video, and parts listings or write-ups showing a 200A bass bar. What is fetched is
+  recorded here when it is reported.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
