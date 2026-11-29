@@ -8875,6 +8875,51 @@ any run (the physics review's design). A sizing; it ships nothing.**
     for that criterion get a pointer to the caveat.
   - Nothing is re-run. The second tier is where those verdicts are read again.
 
+**The far-face check: the result (2026-11-29). Every fraction moves by more than 0.005, so the
+study's table is restated from the 36 mm domain. Nearly all of the movement is the far end's
+own.**
+- **Known answers:** the default path re-solves stored points with a difference of zero, and
+  the option at 12 mm reproduces the stored far run (1.2e-12).
+- **A at ±8 mm, pF/m, with the fraction of the way from far to near in brackets:**
+
+  | Far face past the spine | Far end | Near end | R1 | R2 | R1′ | R3 |
+  |---|---|---|---|---|---|---|
+  | 12 mm (the study) | −6.370 | +3.200 | +2.256 (0.901) | +2.015 (0.876) | +1.978 (0.872) | +0.214 (0.688) |
+  | 24 mm | −5.252 | +3.151 | +2.262 (0.894) | +1.984 (0.861) | +1.988 (0.862) | +0.258 (0.656) |
+  | 36 mm | −4.684 | +3.148 | +2.268 (0.888) | +1.990 (0.852) | +1.995 (0.853) | +0.276 (0.633) |
+
+- **By the registered bands,** each fraction's change from 12 to 36 mm is over 0.005 (R1
+  −0.014, R2 −0.024, R1′ −0.020, R3 −0.055), and each change from 24 to 36 mm is under half
+  of it (0.47, 0.38, 0.45 and 0.41 of it). So the table is restated from the 36 mm domain:
+
+  | Arm | The rim | Fraction, restated | Its error (the 24-to-36 change) |
+  |---|---|---|---|
+  | R1 | edge at the slot end, top at the reed's underside | 0.89 | 0.007 |
+  | R2 | edge at the slot end, top 6 mm down | 0.85 | 0.009 |
+  | R1′ | R1 with its face drawn back | 0.85 | 0.009 |
+  | R3 | edge 4 mm past the slot end | 0.63 | 0.022 |
+
+- **The convergence test passes only just, and the fractions are still falling at 36 mm.** A
+  steady drift gives a ratio of exactly one half, and R1's is 0.47: its two steps are −0.0071
+  and −0.0065. The rule is not re-worded; this is put to the methods reviewer.
+- **Where the movement comes from,** read from the same output:
+  - *The far end's A has not settled.* It runs −6.37, −5.25, −4.68 as the face recedes, a
+    change of 1.69 pF/m in steps of 1.12 and 0.57.
+  - *The near end's has:* it moves by 0.05.
+  - *The arms' own A barely move:* by 0.01 to 0.06, though their blocks grew by 24 mm.
+  - So what drifts is the fraction's zero point. With an open far side, the tail in 3D
+    depends on how long the domain is; a grounded rim or a near plane screens that.
+- **The registered reading for this band, that the rim's depth behind its edge matters, is
+  not what the numbers show:** the arms' own A is nearly indifferent to 24 mm more block.
+  It goes back to the physics review as registered.
+- **The outcome as qualified is unchanged in kind.** Every arm stays over half way, and the
+  near plane stays the nearer of the two for each. In size, the study's fractions were
+  high by 0.01 to 0.06.
+- **A consequence beyond this study, not sized:** study G's far-plane runs were made with the
+  face at 12 mm. Whatever rests on the far version's tail in 3D carries this dependence.
+- **This work's guesses were wrong on size:** it gave R1 under 0.005 (0.014), R3 under 0.03
+  (0.055), and the 24-to-36 change under a third of the whole (0.38 to 0.47).
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
