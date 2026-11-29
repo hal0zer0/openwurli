@@ -10257,6 +10257,60 @@ readings, and the revision's own effect on stage 11 under the old table (2026-11
 - **The listening sets:** the maintainer has been told, before listening, that the −120 mm
   builds of stage 10's set are history and not a candidate's sound.
 
+**The fifth read, the shield over the bass pickup: the reader's report (2026-11-29). On the
+technician's 200A the shield's underside is about 4.4 mm above the pickup's top face, not
+12.7 mm, and it is notched over the reeds.**
+- **Units:** the technician's unit counts for the 200A. The 214 and the 200-series bar with
+  its plates off are reports.
+- **Method, new for this read:** a pinhole pose. A seat ring's ellipse and the focal length
+  give the shield's plane, the camera's height and the point below it; the scale is the
+  slot pitch. The focal length is carried as a range (700 to 1000 px at the frame's width),
+  and the pose reproduces the third read's seat positions.
+- **The height, the main read,** from the slope of the sideways parallax across the notches,
+  in which a difference of widths, a sideways offset and the choice of edge drop out:
+  - *Shield top face over pickup top face:* 4.87, 6.16 and 5.32 mm in three frames, mean
+    5.45 mm. The focal length moves all three together, from 4.80 to 6.11 mm.
+  - *The shield's own thickness on this unit:* 0.9 to 1.2 mm. The pickup's front face: 1.15
+    to 1.5 mm.
+  - **So the shield's underside is about 4.4 mm above the pickup's top face:** 3.8 to 5.1
+    across the frames, 2.8 to 6.0 over the focal length and the thickness. The ±1 mm sought
+    is met only if the focal length's uncertainty is set aside.
+  - *The physics review's suggested route* (the imaged band over the tilt) reads about 1 mm
+    higher and is not a bound: the band is only the along-slot part of the parallax, and an
+    offset in plan of either sign adds to it. Under that reading top-to-top is 6 to 7 mm.
+  - No frame held shows the stack edge-on.
+- **Notch against slot.** The shield's notches are 0.38 to 0.40 pitch wide, 5.3 to 5.6 mm.
+  The pickup's slots never show both edges, so the evidence is indirect: the shield's
+  notches read wider by about 0.5 to 1 mm in all. Not settled.
+  - *Reports:* on the 214 the shield's notch is 6.23 mm against a pickup slot of 3.94 to
+    3.97 mm, wider by 2.3 mm. On the 200-series bar's plates the shield-shaped comb's slots
+    are 0.36 to 0.41 pitch and the lower comb's 0.26 to 0.33. (The reader corrects its
+    earlier word: the lower comb's slots are narrower, not wider.)
+- **The 214, the stack seen directly (a report):** if the two plates' slot ends coincide, the
+  gap is 3.6 mm and top-to-top 4.6 mm. The frame cannot separate a gap from an offset.
+- **Back edges.**
+  - *The technician's shield:* 18.6 to 20.5 mm behind the slot ends of reeds 1 to 7.
+  - *The technician's pickup:* not seen. Where the backdrop shows directly behind the
+    shield's edge, a pickup strip standing out more than about 5.5 mm would show, and none
+    does. So its back edge is at most about 26 mm behind the slot ends; the joint's screw,
+    8.2 mm behind them, bounds it from below.
+  - *The 200-series bar's plates (a report):* the shield-shaped comb's back edge 21.2 to
+    26.2 mm behind its slot ends; the lower comb's 20.0 to 21.9 mm.
+- **Outlines in plan.** The shield's back strip covers the pickup's where it can be seen. The
+  slot ends coincide within about 1 mm. The pickup's tooth tips stand 0.3 to 1.6 mm further
+  toward the clamp. The pickup's slots sit inside the shield's notches.
+- **Against the registration and the model.**
+  - The model closes the upper side of every section with a solid grounded plate 12.7 mm
+    above the fingers. On the one 200A read, the bass pickup has a grounded plate about a
+    third of that distance above it, and that plate is notched over the reeds.
+  - The strip's width is bounded on both sides at last, loosely: more than the seats need,
+    at most about 26 mm; the reports put it at 20 to 22 mm.
+  - *This work's guesses:* the shield 3 to 8 mm up, yes; notches at least as wide as the
+    slots, yes as far as it is settled; the pickup's back edge at 15 to 25 mm, not seen on
+    the 200A, and the reports fall inside.
+- **It goes to the physics review,** for the comb and shield that step 4 and the shipped law
+  should carry. A change of any 2D table is the maintainer's go.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
