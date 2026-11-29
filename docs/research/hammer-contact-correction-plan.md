@@ -10073,6 +10073,22 @@ it runs.**
   by 0.05 to 0.15 pF/m from 10 to 30 mm, so the width becomes a dimension; R3's moves by
   less than R1's; the near end's own A rises by under 0.05 from 10 to 30 mm.
 - **Cost:** twenty-four points, the largest with about 11 million unknowns; about 12 minutes.
+- **Amended at the methods reviewer's pre-run review (2026-11-29), before any point is
+  solved.**
+  - *30 mm as the upper extreme is earned by measurement, not by the slab estimate.* It
+    stands for "any wider strip" only if, in each of R1 and R3 less the near end, the change
+    from 20 to 30 mm is under 0.01 pF/m (a fifth of the bar; the noise is about 0.001 and
+    the domain's tail about 0.002). If not, 30 mm is a sample, and the upper extreme waits
+    on the fifth read's back edge.
+  - *In the branch where the width is not a dimension,* the change from 10 to 30 mm is
+    carried into step 4's readouts as the width's error, converted by the physics review's
+    arithmetic and labelled. Under the bar does not mean zero.
+  - *The decision is labelled "under the model's solid plate at 12.7 mm" and is not carried
+    to step 4 until the shield's height is read.* By the physics review's mechanism the
+    spine's effect is set by that height. Once the fifth read gives it, the same rule is
+    applied again at the read height, or at the extremes of its range, before step 4 runs.
+  - *Why run it now:* it tests the physics review's saturation estimate, which the analysis
+    of the shield will lean on.
 
 **The shield over the bass pickup: a fifth read, registered 2026-11-29 before it is asked (the
 physics review's list). Frames already held; no fetch.**
