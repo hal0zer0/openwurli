@@ -8164,6 +8164,63 @@ not republished.
   the rule. The reader reads what there is, as reports. This work expects "cannot be seen on
   a 200A", and by the registration the bracket then stays.
 
+**The window's far edge: the reader's report (2026-11-28). Observational. No frame counts; a
+derived placement puts the edge past the tips.**
+- **Disclosed by the reader:** it opened the held items (the split-bar patent's figures and
+  the owner's treble-end photographs) before the additions and the counting wording arrived,
+  and changed nothing afterwards to fit them. Neither item counts under the rule.
+- **No counting frame.** Nothing held or fetched shows a 200A's bass bar with its reeds
+  mounted and the window's far edge.
+- **A derived placement, joining two units and labelled so:** the edge lies at least about
+  2 mm past the tips of reeds 1 and 2, and at least about 4 mm past reed 14's. These are
+  lower bounds, each to about ±1 mm. How far beyond is not seen.
+  - *From the vendor's bare bass casting,* a report, since the model is the vendor's "200
+    series". It is told as the bass one by its taper: the span from the row of screw seats
+    to the comb is longest at one end. In every bass-end notch of the comb the bar's top
+    face is not seen; the notches are black right up to the comb's spine. So in plan the
+    edge is at or beyond the slot ends, to about ±1 mm, and the edge itself is hidden under
+    the spine. Confidence moderate: part of the black could be the comb's shadow, though
+    bar metal under an open notch would be lit.
+  - *From the technician's 200A,* by the bass comb read already on record, in the pickup's
+    plane: the tips stop short of the slot end by 2.0 mm at reed 1, 1.5 mm at reed 2 and
+    3.9 mm at reed 14, each ±0.5 mm.
+  - *The assumption that joins them:* both castings put the comb in the same place.
+  - The bound differs between reed 1 and reed 14 because the tips sit at different depths in
+    their slots. The casting's edge was seen at neither.
+- **The comb's mounting:** screwed to the casting's rear rim through round washers at
+  intervals, on the vendor's castings and on the 1971 Model 206 alike. So the casting runs
+  on under the comb's spine, past the slot ends. Its level there is not seen.
+- **Depth of the top face at the edge:** no frame holds a scale in that plane. No figure.
+- **A step down past the window:** drawn in the patent's section, where the rear rim's top
+  sits below the reed seat. Seen in no unit.
+- **The reeds' origin on the technician's unit:** not stated by the source. Reed 14's tip runs
+  with those of reeds 15 to 19 within the ±2 mm, so the test is met there. Reed 1's runs
+  with reed 2's, but reeds 3 and 4 are unreadable in shadow, so it is not met for reed 1.
+- **The patent's plan of the bass bar,** a design and not counted: the far edge is drawn
+  dashed under the pickup plate, about 0.7 to 2.1 mm past the end reeds' tips at a 14 mm
+  pitch. But its tips run on under the plate's solid part, where the 200A's stop inside the
+  slot, so the 200A does not follow the drawing in that respect.
+- **Excluded frames, reported as the methods reviewer required. None disagrees with the
+  derived result.**
+  - The owner's 200A, treble end (the other bar; the reeds' origin not shown): the window is
+    open past the end reed's tip by at least 1.1 tongue widths, and about 2.7 widths by
+    straight extension, which is derived. It agrees in direction.
+  - The restorer's own 200A: the end in view is the treble; comb on; no edge.
+  - The 1971 Model 206: the comb's fixing as above; no edge or step can be resolved.
+  - The 206A and the 1973 Model 200: no edge.
+- **Against the registered outcomes.**
+  - By the rule the answer is *cannot be seen:* no frame counts, and the bracket stays.
+  - The derived placement and every report point one way: the edge is past the tips, and the
+    casting's rear rim lies under the comb's spine a few millimetres beyond them. By the
+    physics review's reading that is not the far version confirmed. It is the case that
+    neither plane describes.
+  - **This work's guess,** that the edge lies past the tips, is not confirmed on a counting
+    frame. The derived placement agrees with it.
+- **What would count,** in the reader's words: a top view of a 200A's bass bar with the comb
+  off and the reeds on, or a level end or section view of a bare bass casting carrying a
+  scale.
+- The report goes to the physics review. No default has changed.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
