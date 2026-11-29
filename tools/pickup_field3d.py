@@ -45,6 +45,9 @@ Faster options, off by default so that a default run is unchanged:
     --z-beyond MM     the open space past the tip (or the spine) before the zero-flux far face along the reed
                       (12 mm as shipped). A sizing option: a rim's block runs to that face, so a longer domain
                       also lengthens the block (hammer-contact plan, "The far face along the reed").
+    --spine-t MM      the spine's own length along the reed (1 mm as shipped). A sizing option: a real back strip
+                      runs about 10 mm behind the slot ends (hammer-contact plan, the spine's width). The far face
+                      stays --z-beyond past the spine's far side.
     --z-root MM       the reed's run inboard of the fingers' free ends before the zero-flux root face (12 mm as
                       shipped). A sizing option (hammer-contact plan, "Both faces along the reed").
     --rim EDGE TOP    a sizing option (hammer-contact plan, "D2's second step"): the grounded rim, its face EDGE mm
@@ -98,6 +101,7 @@ Z_BEYOND_MM = 12.0        # open space past the tip (or the spine) before the ze
 Z_BEYOND_DEFAULT_MM = Z_BEYOND_MM   # every stored run's; --z-beyond changes Z_BEYOND_MM for a sizing run
 Z_ROOT_DEFAULT_MM = Z_ROOT_MM       # likewise; --z-root changes Z_ROOT_MM for a sizing run
 SPINE_T_MM = 1.0          # the spine's own length along z (a plate; its far side barely matters)
+SPINE_T_DEFAULT_MM = SPINE_T_MM     # every stored run's; --spine-t changes SPINE_T_MM for a sizing run
 EXTRUDED_LZ_MM = 1.0      # z span of the extruded known answer (any span: the solution is z-invariant)
 CG_RTOL = 1e-10           # relative residual of the iterative solve
 CG_MAXITER = 200000
@@ -111,10 +115,10 @@ AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
 
 
-def configure(precond, far_h_max, z_beyond=None, z_root=None):
+def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None):
     """Set the solve options for this process and the workers it forks."""
-    global PRECONDITIONER, FAR_H_MAX_MM, Z_BEYOND_MM, Z_ROOT_MM
-    if precond != "jacobi" or far_h_max is not None or z_beyond is not None or z_root is not None:
+    global PRECONDITIONER, FAR_H_MAX_MM, Z_BEYOND_MM, Z_ROOT_MM, SPINE_T_MM
+    if precond != "jacobi" or any(v is not None for v in (far_h_max, z_beyond, z_root, spine_t)):
         import multiprocessing
         assert multiprocessing.get_start_method() == "fork", "non-default options reach workers only by fork"
     PRECONDITIONER, FAR_H_MAX_MM = precond, far_h_max
@@ -122,6 +126,8 @@ def configure(precond, far_h_max, z_beyond=None, z_root=None):
         Z_BEYOND_MM = z_beyond
     if z_root is not None:
         Z_ROOT_MM = z_root
+    if spine_t is not None:
+        SPINE_T_MM = spine_t
 
 
 def far_cap():
@@ -360,6 +366,7 @@ def verify(stored_path, jobs):
     assert stored.get("far_h_max") == FAR_H_MAX_MM, "--verify compares like for like: the far cap must match the stored run's"
     assert stored.get("z_beyond", Z_BEYOND_DEFAULT_MM) == Z_BEYOND_MM, "--verify compares like for like: the far face must match the stored run's"
     assert stored.get("z_root", Z_ROOT_DEFAULT_MM) == Z_ROOT_MM, "--verify compares like for like: the root face must match the stored run's"
+    assert stored.get("spine_t", SPINE_T_DEFAULT_MM) == SPINE_T_MM, "--verify compares like for like: the spine must match the stored run's"
     rows = stored["rows"]
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
@@ -463,6 +470,8 @@ def main():
                     help="largest cell far from the conductors, mm (shipped: 0.5); a different discretisation")
     ap.add_argument("--z-beyond", type=float, default=None,
                     help="open space past the tip or spine before the far face along the reed, mm (shipped: 12)")
+    ap.add_argument("--spine-t", type=float, default=None,
+                    help="the spine's length along the reed, mm (shipped: 1)")
     ap.add_argument("--z-root", type=float, default=None,
                     help="the reed's run inboard of the fingers before the root face along the reed, mm (shipped: 12)")
     ap.add_argument("--rim", nargs=2, metavar=("EDGE", "TOP"),
@@ -481,7 +490,7 @@ def main():
     if a.apply:
         return apply_corner(*a.apply)
     if a.verify:
-        configure(a.precond, a.far_h_max, a.z_beyond, a.z_root)
+        configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t)
         return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
@@ -505,7 +514,9 @@ def main():
         config["z_beyond"] = a.z_beyond
     if a.z_root is not None:
         config["z_root"] = a.z_root
-    configure(a.precond, a.far_h_max, a.z_beyond, a.z_root)
+    if a.spine_t is not None:
+        config["spine_t"] = a.spine_t
+    configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
