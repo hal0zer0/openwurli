@@ -9776,6 +9776,34 @@ outcomes are decided as recorded.
   has converged at 41 % of the A every stored −120 mm figure was made at. It comes back
   with the physics review's view.
 
+**Steps 3, 4 and 5 as they now stand, on the shipped bass comb (2026-11-29, before any of them
+runs).** The comb is the shipped law's: fingers 10.9 mm, the tip 8.9 mm along them, the spine
+2.0 mm past the tip. Everything is at h 0.1 mm with the multigrid solve; bars and outcome
+meanings are those already registered and amended.
+- **Step 3, the spine's width, with the face check inside it.**
+  - *Baselines, the 1 mm spine:* the near end, R1 and R3 at ±8 mm with both faces at 84 mm
+    and at 108 mm; the far end at 108 mm.
+  - *The face check:* each step from 84 to 108 mm times 0.27/(1 − 0.27), step 1's ratio, is
+    the change still to come. Under 0.05 pF/m in each A and in each arm less the near end:
+    108 mm carries to this comb. Otherwise it goes back to the methods reviewer before
+    step 4.
+  - *The wide spine, 10 mm:* the near end, the far end, R1 and R3 at ±8 mm with both faces
+    at 108 mm.
+  - *The spine check:* R1's and R3's A less the near end's, wide less narrow, against
+    0.05 pF/m. The near end's own change over 0.05 goes to the physics review as an item on
+    the shipped law.
+- **Step 5, the pair,** both with the top 0.6 mm down and the tip 3.5 mm from the edge, at
+  ±8 mm with both faces at 108 mm: on the shipped comb with the edge 1.5 mm past the slot
+  end; and on the same fingers' overlap with the tip 4.0 mm short of the slot end (fingers
+  12.9 mm) and the edge 0.5 mm in front of it, against that comb's own near end.
+- **Step 4, the set's members,** mapped by tip gap and edge position: the near extreme (edge
+  0.5 mm out, top 0.6 mm down), the far extreme (3.3 mm out, 6.0 mm down), the centre
+  (1.9 mm out, 3.3 mm down) and the near end, at the shipped corner's 51 knots with both
+  faces at 108 mm and the spine step 3 leaves. Each solve gives the 3D charge and the
+  coarse 2D charge on its own lines, which the second tier's law construction needs.
+- **The order:** step 2's solves and tables; step 2's engine scores; step 3; step 5; step 4;
+  then the second tier. One job at a time.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
