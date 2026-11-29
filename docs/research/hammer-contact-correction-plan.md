@@ -6120,6 +6120,13 @@ rises 14.3 mm at its fastest-key speed.**
     finer grid (+0.009 dB). Its C4 margin moves by 0.004 dB between the grids.
   - The row at p 1.5 was re-scored by the same rule after its margin was seen, with no note
     written first. It selects nothing: it is a report row.
+  - **A label on these readings (2026-11-29, the methods reviewer, after the rim sequence's
+    step 2):** they were read through the law whose end correction was made with the solve's
+    faces at 12 mm. With the faces converged, the candidate's margin at C2 on the registered
+    grid is −0.0094 dB, still undecided; the tie-break on the finer grid has not been read
+    again. If the finer grid moves by as much, the tie-break reverses (the reviewer's
+    estimate, about −0.004 dB; not measured). The other rows inside the band have not been
+    re-read either.
 - **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn; the
   fifth centre in its own pool):
 
@@ -9850,6 +9857,32 @@ meanings are those already registered and amended.
   ±8 mm, up to 1.7 % of range in the law), whatever criterion 2 does. This result sizes it:
   0.007 to 0.010 dB on criterion 2's margins, no flip.
 - **Compute:** about 20 minutes of solves and 1 minute of engine builds and scores.
+
+**The methods reviewer on step 2 (2026-11-29), after its own audit.**
+- **The audit.** It regenerated both scratch trees' tables from the table files the trees
+  name; each matches byte for byte, and the two differ. The engine library was rebuilt on
+  each run, and the bench's whole build is small, so the short build time is real. The
+  margins recomputed from the stored scores match.
+  - *A hazard it found, not triggered here:* the pipeline copy's guard checks a tree's table
+    by its path and not by its content. The table's hash is stored and checked from here
+    on, before the second tier reuses the script.
+- **The outcome stands as recorded:** over the band, no flip, with 0.0102 dB not rounded
+  under.
+- **A consequence for stage 11's candidate.** It stood on the registered tie-break at the
+  finer grid, +0.0061 dB, read through the 12 mm-face law. Under the converged law its
+  margin on the registered grid moves to −0.0094 dB.
+  - *If the tables are re-derived,* stage 11's step-3 loop is run again under the table that
+    will actually ship, by its registered rule, unchanged, and recorded as "stage 11,
+    corrected (converged faces)", superseding and not deleting. The weighing is untouched,
+    since criterion 2 is not in it. It may change which instrument stage 11 selects.
+  - *The maintainer hears this with the re-derivation decision, not after it.*
+  - *Until then* stage 11's candidate carries the label now written beside its readings.
+    Stage 10's candidate (+0.060 dB) and the branch's instrument (−0.120 dB) need only the
+    change as a label.
+- **Timing.** Folding the re-derivation into the one table change already planned, the
+  technician's side gaps, meets no objection and is the maintainer's call, on two
+  conditions: the changelog attributes the two changes separately, each with its own sized
+  effect; and stage 11's re-run is done on the table that will ship.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
