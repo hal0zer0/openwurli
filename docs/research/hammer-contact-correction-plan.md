@@ -10257,6 +10257,41 @@ readings, and the revision's own effect on stage 11 under the old table (2026-11
 - **The listening sets:** the maintainer has been told, before listening, that the −120 mm
   builds of stage 10's set are history and not a candidate's sound.
 
+**The removal of the −120 mm gate: its own effect on stage 11's other instruments, the old
+table (2026-11-29; the methods reviewer asked for these before the combined re-run, so that a
+later change can be put down to the table or to the gate).** Each is stage 11's own selection
+run again with near-only weights and its stored skips, set against its stored last attempt.
+
+| Instrument | Stored pair | Under near-only weights | Trial order |
+|---|---|---|---|
+| The candidate | 16652, blank-pickup | the same | the candidate overtakes one pair already tried |
+| Stiff corner | 16391, damper-felt | the same | identical |
+| Soft corner | 14197, damper-felt | **none accepted within the limit of built pairs** | the first 8 identical; the stored pair is tried 18th and not accepted |
+| Strain low corner | 17635, blank-pickup | the same | differs from the 3rd; no new pair |
+| Strain high corner | 6575, code | the same | identical |
+| k low corner | 15223, blank-pickup | the same | differs from the 7th; no new pair |
+| k high corner | 16826, blank-pickup | the same | identical |
+| The fifth target's centre (a report) | 17090, code | **9917, code** | one untried pair moves ahead and is accepted |
+
+- **Six of the eight are unchanged.** The pool gains six pairs (fifteen for the fifth target)
+  and each target's figures move by at most 0.55 %.
+- **The soft corner changes: under near-only weights it cannot be built.** The stored pair is
+  no longer accepted, and no other is within the registered limit of 25 built pairs.
+  - The stored acceptance stood on a hair: the guard asks each of the corner's contact pins
+    to end nearer its own target than the pool's median, and the treble contact passed it
+    by 0.0018 (0.1075 against 0.1093). The near-only weights move the medians and targets by
+    a few ten-thousandths. The tool's log does not name which guard rejected the pair; this
+    is the only one with so thin a margin.
+- **The fifth target's centre changes, from pair 17090 to pair 9917** (both the code split).
+  The new pair had not been tried for this target, so it was built and scored on the old
+  table at the near plane, as the reviewer's rule requires: criterion 2 passes at C2 by
+  0.068 dB and at C4 by 0.702 dB. The loop would stop there. It is the proposal behind
+  stage 10's candidate, in another split. The stored centre sat at +0.006 dB, undecided.
+- **So the revision's own effect on stage 11 is not nil:** nothing for the candidate and five
+  corners, the loss of the soft corner, and a different centre for the report-only fifth
+  target. These are effects of the weights going to the near corner, not of any verdict at
+  −120 mm, and they are small shifts tipping margins that were already thin.
+
 **The fifth read, the shield over the bass pickup: the reader's report (2026-11-29). On the
 technician's 200A the shield's underside is about 4.4 mm above the pickup's top face, not
 12.7 mm, and it is notched over the reeds.**
@@ -10419,6 +10454,21 @@ stands over every reed, 1 to 64. The upper closure is an open item in every sect
   height: there is one, about 1.5 mm higher on the one frame read; the treble's has a
   shield, with its height not settled, as guessed.
 - It goes to the physics review with the bass read.
+- **The physics review's framing, for when the middle's section is registered (2026-11-29).**
+  From reed 21 up the solver's frame is mirrored. The engine's own note says the pickup
+  sits above the bass reeds and below the reeds from 21 up, and it flips the swing's sign;
+  each section's table is solved with the fingers on one side and the reed resting just
+  under them.
+  - So in the sections of reeds 21 to 42 and 43 to 64, the solver's closure on the reed's
+    side, the −12 or −120 mm plane, stands for what lies above the real reed, and that is
+    now the shield: a notched grounded plate about 6 mm from the pickup's top on the middle
+    bar. The middle's up-swing, 4 mm at most, stops about 1.3 mm short of it, so the shield
+    shapes that law's tail as a near closure and not as a crossing. C4 reads that section.
+  - The solver's plate on the fingers' side, 12.7 mm away, stands in those sections for
+    what lies below the real pickup: the rail under its strip and the window under its
+    fingers. Nothing is in evidence there. For reeds 21 to 64 that is now the open closure.
+  - In short: for reeds 21 to 64 the shield settles the reed-side closure on better
+    evidence than the bass ever had, and moves the open question to the other face.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
