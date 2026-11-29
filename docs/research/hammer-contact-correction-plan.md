@@ -7839,6 +7839,116 @@ same video from 8:50 to 10:22 as 116 stills, one a second, and two a second over
   been found.
 - The reader has the pointers. Nothing has been read yet.
 
+**The read below the bass reeds' tips: the reader's report (2026-11-28). Observational; the
+reader draws no physics. It decides nothing by itself and goes to the physics review.**
+- **The units.**
+  - *The restoration shop's 200A counts.* Its end views are established as the bass end by
+    two tests: the numbers on the key levers rise away from the bracket, and the front of
+    the action (keys, hammer heads) is on the camera's right in every end view. Action and
+    dampers in place; hum shield and amplifier rail off.
+  - *The technician's 200A is a report,* labelled dampers out: the reeds are uncovered in
+    every top view and the damper levers are seen apart. Its hammers are in place. Every
+    view is from above, checked at one frame a second.
+  - *The article's 200A* is probably the bass end by the same front-on-the-right test, and
+    that is not established. Its photograph with the damper rail off is excluded.
+- **The premise correction stands:** the reader agrees that the dampers sit above the reeds.
+- **What lies below, object by object.**
+  - *The reed bar itself,* an aluminium casting. It is at the reeds' potential, by the
+    manual's text and by a patent's ("electrically connected to the support structure").
+    Its tie to the chassis is not plainly seen: its mounts sit on grommet-like sleeves, a
+    strap with a lead joins the two bars at the split, and where either lead lands is not
+    followed.
+    - Under the clamped part of each reed: a solid front strip.
+    - Under the reeds' outer span: **one long window, open, with no rib between reeds,** and
+      the hammer heads showing through it. High confidence for reeds 1 to about 10 in the
+      technician's top view; the same appearance along the whole bass bar there; the same in
+      the article's low photograph, with a hammer's felt under it. So directly below the
+      reeds' outer span there is an opening and not metal.
+    - **Under the tips: cannot be seen.** The window's far edge is hidden by the pickup's and
+      the shield's combs. Whether the bar's far rim lies under the tips or past them is the
+      open item. In the article's low view a grey grainy surface lies under and past the end
+      reed's tip; by its texture it is the bar, and it cannot be placed in depth.
+    - Distance below the reed: no frame gives one.
+  - *The hammer heads,* wood with felt tips and not metal: one under every reed, below the
+    window, at rest just under the bar's underside. The manual's blow distance, 1 5/64 in
+    (27.4 mm) from hammer tip to the reed's underside, is a specification and not a
+    measurement on a unit; it puts the bar's underside less than that below the reeds.
+  - *The reed bar shield's bent end piece,* metal: outboard of reed 1, beside it and under
+    no reed, reaching below the reed plane. Its distance and its chassis tie are not seen.
+  - *The end bracket,* a metal strap under the bar's end: outboard of reed 1 and below the
+    bar. No scale.
+  - *Leads:* low at the bracket end, near the case floor. Far.
+  - Nothing else metal is seen under the bass reeds.
+- **The drawings,** which are designs and not units. The manual's section draws the bar's
+  slab under the reed and on past its weighted tip. It also draws the hammer dashed inside
+  that slab at the strike, that is, hidden behind solid section where every unit has the
+  window. So the slab under the tip is most likely the bar's end profile, or schematic, and
+  not a section under a reed: the reader's inference.
+  - As drawn, with the figure's own two dimensions agreeing within 3 %: reed underside to
+    slab top about 5.4 mm; the bass weight's underside to slab top about 2.4 mm; the slab
+    10.5 to 10.9 mm thick; line weight about 0.6 mm. Drawing values only.
+  - A patent's section uses the same drafting pattern and draws one long slot per half-bar,
+    without dimensions.
+- **Other units, as reports:** a 1971 Model 200 and a 206A show the same order: the bar's
+  slab, the hammer heads just under it, the end bracket, and leads at the end.
+- **Against the registered outcomes.**
+  - *Directly below the reeds' outer span,* on the one unit that counts and on the reports:
+    an opening, then wood and felt. No conductor across the section there, and no plane.
+  - *Under the tips,* which is where the pickup reads: not visible. By the registration the
+    two versions of the closure stay an unresolved bracket.
+  - *One local conductor is named as a candidate:* the bar's own far rim, at the reeds'
+    potential. Neither plane describes a rim. Whether it matters is the physics review's.
+  - No default changes on this read, so nothing goes to the methods reviewer.
+- **This work's guess** was "local objects, the damper arms nearest, and no plane; and no
+  distance with a scale". The damper part failed on its premise before the read. The rest
+  held: the one object found is local (the bar's frame around a window), there is no plane,
+  and no frame gives a distance.
+- **What would settle the open item,** in the reader's words: where the window's far edge
+  sits relative to the tips. Nothing held shows it on a 200A. A top view with the pickup and
+  shield off, or a view from behind the bar, would.
+
+**The window's far edge: a second read, registered 2026-11-28 before it is asked (under
+decision 13 and the maintainer's word to continue the frame work as needed). Observational.**
+- **The question.** On a 200A's bass reed bar, where does the far edge of the window under
+  the reeds lie relative to the reeds' tips: under them or past them, and by how much, in a
+  unit the frame carries (a reed's width, the reed pitch, a rule)? And, only where the frame
+  carries a scale in that plane: how far below the reeds' rest plane the bar's top face lies
+  at that edge.
+- **Who reads:** the drawing reader, on files the source holder points to, held material
+  first and fetched material after. This work opens no frame.
+- **What would show it:** a bass bar seen from above with the pickup and shield off and its
+  reeds mounted; an assembled unit seen from behind the bar; the underside of a bar lifted
+  out with its reeds on; or a bare casting with a scale, which gives the window alone and
+  needs the reeds' lengths and the screw line to place the tips (a derived placement, and
+  labelled so).
+- **What counts, stated before any such frame is opened.** The first read's rule is not
+  changed and its verdict stands as recorded above. This question is about a part, the
+  casting and the reeds screwed to it, so it has a rule of its own:
+  - a bar established as a 200A's bass bar with its reeds mounted counts for where the tips
+    lie against the window, on the piano or off it;
+  - a bar of another model in the series is a report on that model;
+  - a bar without its reeds gives the window alone;
+  - how far a reed's seat under its screw lets it shift along its length is not sourced
+    here, so a placement finer than about a millimetre is not claimed.
+  - **Disclosed:** this rule differs from the first read's and was written after the first
+    read's result was seen. The physics review is asked whether a part's geometry off the
+    piano stands for the assembled instrument.
+- **Seen before this registration:** the first read's report in full, its drawing values
+  among it.
+- **What each outcome would mean. The read decides nothing by itself.**
+  - *The edge past the tips:* nothing of the bar lies under the tips' travel. The rim is
+    then a conductor beside the tips' path, and its distance from them is the figure the
+    physics review needs.
+  - *The edge under the tips:* the bar is a surface at the reeds' potential under the tips,
+    the near version of the closure gains weight in kind, and its depth becomes the
+    measurement to get.
+  - *Cannot be seen:* the bracket stays.
+  - The positions feed D2's second step, which is field solves and needs the maintainer's
+    go, only if the physics review says the rim matters.
+- **Expectation, as a guess (this work's):** the edge lies past the tips. As drawn, the
+  weight's underside is about 2.4 mm above the slab, and in this model a bass tip swings
+  several millimetres, so a slab under the tips would be struck. How far past: no guess.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
