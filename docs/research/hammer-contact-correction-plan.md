@@ -9804,6 +9804,53 @@ meanings are those already registered and amended.
 - **The order:** step 2's solves and tables; step 2's engine scores; step 3; step 5; step 4;
   then the second tier. One job at a time.
 
+**Step 2, the shipped near law's end correction with both faces at 84 mm: the result
+(2026-11-29). No verdict flips. One of three margins at C2 moves by just over the band.**
+- **Known answers, all three pass.** The multigrid solve reproduces each of the six stored
+  corners (totals within 1.3e-13). Chaining the stored corners reproduces both stored tables
+  exactly, and the shipped table emits the tree's tables byte for byte. This work's copy of
+  the stage pipeline reproduces the stored score of the branch's instrument to all six
+  stored decimals.
+- **Each section's largest change in its law,** as a share of the law's range:
+
+  | Section | The tree's shipped set | The technician's-gaps set | Where |
+  |---|---|---|---|
+  | Reeds 1 to 14 | 1.68 % | 1.68 % | u = −12 mm |
+  | Reeds 15 to 20 | 1.62 % | 1.62 % | u = −12 mm |
+  | Reeds 21 to 42 | 0.60 % | 0.56 % | u = −3 mm |
+  | Reeds 43 to 64 | 0.61 % | 0.57 % | u = −3 mm; +1.05 mm |
+
+  - The ratio at rest rises by 0.8 to 1.0 % in every section; the law is normalised there.
+  - No section outside the bass changes more than the bass does, so the physics review's
+    no-cost check holds and no section is re-solved at the next length.
+- **Criterion 2 on the standing instruments, the near plane, the unchanged tool:**
+
+  | Instrument | C2 fall margin, stored | With faces at 84 mm | Change | State |
+  |---|---|---|---|---|
+  | The branch's | −0.1123 dB | −0.1202 dB | −0.0078 | fail, as before |
+  | Stage 10's candidate | +0.0675 dB | +0.0602 dB | −0.0073 | pass, as before |
+  | Stage 11's candidate | +0.0008 dB | −0.0094 dB | −0.0102 | undecided, as before |
+
+  - C2's largest rise changes by 0.001 dB or less. At C4 the margins change by 0.0000 to
+    0.0020 dB against that note's 0.02 dB band, with no change of state.
+  - The level anchor's setting moves by 0.01 dB on the branch's instrument and not at all,
+    to two decimals, on the other two.
+- **Against the registered outcomes:** over the band and no verdict flips. One margin moves by
+  0.0102 dB, 0.0002 over C2's band; the other two by 0.007 to 0.008 dB. So the margins carry
+  the change as a label, and re-deriving the shipped tables is a separate step on the
+  maintainer's go, with its attribution in the changelog.
+  - Stage 11's candidate crosses zero inside the band. It was undecided and stays so; that
+    is listed, and is not a flip.
+- **The guesses.** This work's: the largest change at C2 between 0.005 and 0.03 dB, yes; no
+  flip on the branch's instrument or stage 10's, yes. The physics review's: no section
+  outside the bass changing more than the bass, yes.
+- **For the maintainer, with this result:** the methods reviewer's view, recorded before the
+  result, is that the shipped tables should be re-derived at converged faces because the
+  12 mm faces are a numerical error in shipped output (7 % in the bass law's odd part at
+  ±8 mm, up to 1.7 % of range in the law), whatever criterion 2 does. This result sizes it:
+  0.007 to 0.010 dB on criterion 2's margins, no flip.
+- **Compute:** about 20 minutes of solves and 1 minute of engine builds and scores.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
