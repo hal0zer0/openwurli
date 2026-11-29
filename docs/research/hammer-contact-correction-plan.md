@@ -8591,6 +8591,9 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
   - *R1, R2 and R3 all over a half:* yes. In the registration's words, wherever the rim lies
     in the bracket the tail is the near version's in effect, and the shipped plane stands as
     an effective closure with the rim as its reason.
+    - **Superseded the same day by "The outcome, as qualified" below.** The trigger is met.
+      The registered meaning reaches further than the result, and this work applied it in
+      full.
   - *R1 and R2 both under a tenth:* no. The far version does not gain a source.
   - *The arms spread by more than 0.25:* no. The spread is 0.21, and nearly all of it is the
     edge's position (R1 to R3). The top's level moves A by 0.03 (R1 to R2), and the draw-back
@@ -8611,6 +8614,25 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
   - *Any change of a table.* That is a further registered step at shipped settings, with
     the maintainer's go.
 - **It goes to the physics review.** The interim plane is not moved by this work.
+- **The outcome, as qualified (the methods reviewer's finding, 2026-11-29, after it
+  recomputed every figure from the stored outputs).** The trigger is met at the registered
+  readout, A at ±8 mm:
+  - 0.88 to 0.90 of the way for a rim at the slot end, its top anywhere from the reed's
+    underside to 6 mm down;
+  - 0.69 for an edge 4 mm out with its top at the reed's underside.
+  - *Not shown:* an edge 4 mm out and 6 mm down, a corner that was not run; and an edge
+    further out, which nesting bounds only by no rim, at 0.
+  - *What can be said:* at this readout, for rims in the arms' range, the near plane stands
+    nearer the rim than the far plane does. Whether it is an effective closure for the law
+    is not shown; the reports read after the result show that the shapes differ.
+  - *Why the registered meaning over-reached:* the registration defines the bracket by
+    nesting, from no rim up to R1, and the arms sample only its near part; and A is one
+    point of the law. Neither this work nor the methods reviewer flagged that before the
+    result. Narrowing a registered meaning toward caution after the result is admissible;
+    widening it would not be.
+  - *Two questions go to the physics review:* whether the comb's mounting (the casting runs
+    on under the spine) bounds the edge inside the arms' range; and what "effective
+    closure" should mean.
 - **Compute.** About 56 minutes of wall time and 5.9 core-hours across four stages, against
   the "about half an hour" registered. The known answers ran twice, a point at h 0.05 mm
   took 46 to 49 s where 32 s was assumed, and 4.7 of the core-hours were the first stage's
