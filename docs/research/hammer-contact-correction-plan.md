@@ -8123,6 +8123,47 @@ reading just above.
     reeds: the factory length carried from the seat, and labelled so;
   - what the frame shows of the tips, as a report labelled "the reeds' origin not shown".
 
+**The window's far edge: what was fetched (2026-11-28, the source holder's report;
+identification only, nothing read).** The rules were those of the earlier fetches: a generic
+client, no login, no personal detail of anyone's. The material is third-party: it is read and
+not republished.
+- **No 200A bass bar was found** from above with the pickup off, from behind, from below, or
+  bare with a scale. No side or end section of a bare bar was found either.
+- **What was fetched.**
+  - *A parts vendor's photograph of two bare harps for the "200 series",* a bass and a treble
+    one, not labelled which. They are off the piano, without reeds (the screw holes are
+    empty), with the pickup combs mounted along one edge by screws and round washers. The
+    long window is open through, with cross-webs, between the row of screw holes and the
+    comb. Oblique from above; no rule. The model is the vendor's "200 series" and no more,
+    so neither is established as a 200A's.
+  - *A 1971 Model 206 on a bench,* a report: one end of the reed bar on its bracket, seen
+    obliquely from above and from the end. In view are the bar's end and its thickness, its
+    mounting screw on a grommet, the comb's own end screw with a round white washer, the
+    last reeds, and a dark opening under the comb near the end. Which end is not
+    established. Reeds mounted, pickup on, shield off.
+  - *A 206A,* a report: the bar lifted out with its reeds and pickup on, seen obliquely from
+    the front and not from underneath.
+  - *A restorer's own 200A:* a fixed camera from the front and above, with the dampers and
+    the comb on. At one end the last reeds run past the comb's end; which end is not
+    established. The stretch its narration calls the bar "fully naked" is not shown.
+  - *A 1973 Model 200,* a report: both harps off the piano with their reeds on, from above
+    and small in frame. The article's larger images are lost; their captions survive.
+- **Fetched and not kept:** the first video's shield stretch, which is all from above or the
+  front with the dampers and the pickup on.
+- **Not fetched: the technician's public site.** Its robots file disallows automated clients
+  of this kind. This work had named the site as a candidate. The source holder stopped on
+  reading the file, after four search queries made before it was read; those turned up other
+  models' reed bars only. Nothing was asked of the technician.
+- **Searches** found no public 200A video or photograph with the comb off a bass bar, and no
+  listing of a used bass bar but the vendor's.
+- **On the registration's items, by the source holder's identification alone:** whether the
+  reeds are the factory's cannot be judged in any of these; no view is established as near
+  reed 1 or near reed 14; for the top face past the window, the 206's end view and the bare
+  harps are the only candidates, and neither is a true section.
+- **Where this leaves the second read:** nothing held or fetched is a 200A's bass bar under
+  the rule. The reader reads what there is, as reports. This work expects "cannot be seen on
+  a 200A", and by the registration the bracket then stays.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
