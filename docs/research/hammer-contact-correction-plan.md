@@ -6130,6 +6130,8 @@ rises 14.3 mm at its fastest-key speed.**
   - **A second label (2026-11-29, after step 3):** the pickup comb's spine width joins C2's
     unsourced inputs. The model's is 1 mm; a 10 mm one moves the near law's tail asymmetry by
     13 %. This candidate's identity moves with it.
+  - **A third (2026-11-29, after step 5):** so does reed 4's own tip gap, which is unread. At
+    about 8 % of the tail asymmetry for each millimetre, it moves C2 by more than the band.
 - **Each instrument's pool percentile, coordinate by coordinate** (z* as built; p as drawn; the
   fifth centre in its own pool):
 
@@ -9975,6 +9977,18 @@ overlap, the 10 mm spine, both faces at 108 mm).**
 - **The guesses:** the physics review's (under 0.5 pF/m) and this work's (0.1 to 0.4) both
   hold.
 - **Compute:** 2 minutes.
+- **The methods reviewer, after recomputing it (2026-11-29).** The figures match, and the band
+  is resolved: 0.009 over the bar is several times the grid's noise and the domain's tail.
+  - *The error term carries a label:* "at the 10 mm spine; width unsettled". If the spine's
+    width becomes a dimension of the set, the pair is run again at the width's extremes
+    before the term enters any reading for reed 4.
+  - *The near ends' 0.52 pF/m is a report, admissible as one,* and an item on the shipped
+    law's geometry of the same kind as the spine: the shipped law's single 2.0 mm tip gap
+    across reeds 1 to 14, against the technician's 1.5 to 3.9 mm, is worth about 8 % of A
+    for each millimetre. It joins the fresh registration on the shipped law beside the
+    faces (−7 %), the spine (+13 %) and the side gaps, each sized and attributed
+    separately. Which geometry the shipped law carries, reed by reed or by slot group, is
+    the physics review's to propose.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
