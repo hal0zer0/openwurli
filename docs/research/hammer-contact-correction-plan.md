@@ -8814,6 +8814,49 @@ any run (the physics review's design). A sizing; it ships nothing.**
   edge at the seats comes out within 4 mm of the slot end, weakly; whether the edge is
   straight between seats will not be settled on the frames held.
 
+**The methods reviewer on the follow-on items (2026-11-29, before the far-face check runs).**
+- **The far-face check: the middle band is admissible as registered.** It was set before any
+  run and changes a meaning, not data. Two additions, recorded here before the run:
+  - *R2 and R1′ are added to the runs* (eight more points), so that each arm carries its own
+    change and none borrows R1's. Chosen before R1's change is seen.
+  - *The over-0.005 branch restates the table only if the 36 mm domain is shown nearly
+    converged.* If the 24-to-36 change is half or more of the 12-to-36 change, the record
+    says "not converged in domain length", gives both changes, and restates no value.
+- **"Effective closure" can be registered as a criterion only for what does not exist yet.**
+  - *For the two planes on R1 to R3 it is a description.* Its verdict was known when it was
+    written: the near plane fails the first tier at 10 and 11.9 mm on all three arms. The
+    reviewer would rule the same had the values shown a pass.
+  - *As a criterion* it holds for closures not yet built, scored on a set bounded by a read
+    not yet made (the third read), so the values already seen cannot steer the outcome.
+  - *A closure fitted to the set's solved values* (a representative rim that minimises the
+    worst error) is not shown effective by its worst error over that same set. That error
+    is the spread, and is reported as the spread. A pass counts only for a closure fixed
+    without the set's solved values: a plane, a law from another source, or a rim at a read
+    position fixed before its solve.
+  - *First tier, the physics review's:* H1 within 1 dB and each ratio within 2 dB. The
+    reviewer does not tighten them, having no basis. They are registered as an unsourced
+    rule of thumb, and a pass is called "effective for the law (rule of thumb)".
+  - *The swing range is fixed by rule:* the whole span of swings that every second-tier
+    reading crosses, from its first window to its last, on the instruments in scope.
+    Single-contact strikes only.
+  - *Second tier, "effective for the verdicts":* every registered gating verdict that reads
+    a bass reed (1 to 20) through the pickup law, which today is criterion 2 at C2; on the
+    instruments the record stands on when the definition is applied, at their registered
+    speeds; re-read under each solved member of the bounded set with the unchanged tool. One
+    resolved verdict landing on the other side fails the tier. A reading inside its band
+    counts neither way and is listed.
+  - Which closure ships, with both tiers reported, is the maintainer's call.
+- **The report that a slot-end rim lies outside the two planes at 4 to 6 mm** is carried as
+  a standing caveat, labelled post hoc, in the limits list and where the record defines the
+  convention of reporting every bass result at both planes. With it:
+  - one search for live claims that use the two planes as a bracket, not just as two
+    reports, at swings that include 4 to 6 mm;
+  - criterion 2 at C2 reads windows from 0.1 to 2.1 s, so as the note decays it reads at
+    swings below the ff swing. The span those windows cross on the candidate is to be
+    recorded. If it reaches 6 mm or less, the citations that treat the planes as a bracket
+    for that criterion get a pointer to the caveat.
+  - Nothing is re-run. The second tier is where those verdicts are read again.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
