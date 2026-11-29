@@ -8221,6 +8221,52 @@ derived placement puts the edge past the tips.**
   scale.
 - The report goes to the physics review. No default has changed.
 
+**The frame holder's new stills, and the reads asked of them: registered 2026-11-28 before they
+are asked. Observational. None of the units is a 200A.**
+- **The material.** Twelve new stills from four restoration videos, at full resolution: a
+  206, a 207VA, a 214 and a 206A by their narration. Identified by the frame holder alone;
+  nothing measured. Not determined: which of two stacked plates is the pickup and which the
+  shield, which end a bar-end view shows, and any reed's number. Four frames held from an
+  earlier request are named with them.
+  - *On the plates' edges:* a close view with the cut edge faces of two stacked plates lit
+    along every notch; two views of a plate's end bent down at the bar's end with its cut
+    edge showing; two of a bar off the instrument with one plate's end over a second plate;
+    one of the teeth from the front, nearly edge-on.
+  - *Near top-down:* reed tips and their solder seen through the notches, a joint between
+    plates, and a bar's end; one oblique view along about forty tips.
+  - *End views of an assembled action,* a 206 and a 207VA, taken to be the bass end by the
+    frame holder's inference from where the keyboard runs.
+- **Read 1, the pickup plate's thickness.**
+  - *Why:* the fingers' thickness is an input of the pickup law in every section, and its
+    absolute values are guesses; no measurement exists. In force: 1.275 mm for reeds 1 to
+    20, 0.6 mm for 21 to 42 and 1.425 mm for 43 to 64, inside bands of 0.85 to 1.7, 0.4 to
+    0.8 and 0.85 to 2.0 mm. Only the ordering (thick, thin, thick) and one ratio at the
+    break between bass and middle (1.8 to 2.4) rest on evidence.
+  - *The question, per frame:* the pickup plate's thickness at a finger's cut edge, in a
+    unit the frame carries in the same plane and at the same depth: the reed's thickness or
+    width beside it, the other plate's thickness as a ratio, a screw's head. Which plate is
+    the pickup, and how that is told. The section, where it can be told. "Cannot be told"
+    is an answer.
+- **Read 2, riding along:** the tips against the slot ends wherever tips show through the
+  notches, which is the bass comb read's quantity on other models; and the end reed at its
+  clamp at a bar's end.
+- **A supplement to the far-edge read,** under that read's rule: the bar-off views and the two
+  end views are read for the window's far edge, the rim's level under the comb's spine, and
+  any step down.
+- **Who reads:** the drawing reader. This work opens no frame.
+- **What counts:** nothing here counts for the 200A. Each observation is a report on its
+  model. Whether the series shares its pickup plates or its castings is not established, and
+  the reads do not assume it.
+- **What they can do.** They decide nothing. A report inside a band leaves the value in
+  force. Reports that fall together outside a band go to the physics review; any change of
+  a table is field solves and the maintainer's go.
+- **Seen before this registration:** the frame holder's identification, as above; the values
+  and bands in force; the far-edge read's result.
+- **Expectation, as a guess (this work's):** ratios between the plates, and against the
+  reed's thickness, can be read in two or three frames; absolute values fall inside the
+  bands, to no better than ±0.3 mm; the section cannot be told in most frames; the
+  supplement adds no depth figure.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
