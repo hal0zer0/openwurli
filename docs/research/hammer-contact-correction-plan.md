@@ -7814,6 +7814,31 @@ frame work as needed, and is starting the reader's session now.
   and fetched only if it is plainly on the question.
 - This work has opened no frame. What is fetched is recorded here when it is reported.
 
+**The read below the bass reeds' tips: what the two stretches hold (2026-11-28, the source
+holder's report; identification only, nothing read).** Fetched under the same rules as the
+first: a generic client, no login, no personal detail of anyone's. Kept: the stretch of the
+same video from 8:50 to 10:22 as 116 stills, one a second, and two a second over 9:08.5 to
+9:24.5 and 10:04.5 to 10:09.5.
+- **The ground cable (9:00 to 9:05).** A lead is handled at the camera's end, and the
+  amplifier rail is then unscrewed at the end bracket and lifted out (9:09.5 to 9:20). Where
+  the cable's far end lands is not established: the camera does not follow it.
+- **A second end view (9:20 to 9:26):** the action at its end bracket, in place, with the hum
+  shield and the amplifier rail off and leads at the end. The key pattern beside the bracket
+  is in frame, which should tell bass from treble for this view.
+- **"A look underneath" (9:46 to 10:22) is not a look under the reeds.** It is the keybed
+  under removed keys, seen from above; nothing in it is under or level with the reed bar.
+  10:04.5 to 10:10 is a close-up from above on the reed screws. This work asked for the
+  stretch as a possible view from below, and it is not one.
+- **Which end the first fetch shows** (11:44 to 13:46) is still not established. Nothing the
+  source holder saw while identifying settles it; it is the reader's to say.
+- **Listed and not fetched,** since the captions do not put them plainly on the question:
+  the reed bar shield (3:57 to 4:15); the amplifier rail's side screws, without narration
+  (7:36 to 8:27); the preamp cable, "the line and the shield" (14:45 to 15:18).
+- **Where that leaves the material for an established 200A:** two end views of one unit
+  (9:20 to 9:26 and 11:44 to 13:46) and the article's photographs. No view from below has
+  been found.
+- The reader has the pointers. Nothing has been read yet.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
