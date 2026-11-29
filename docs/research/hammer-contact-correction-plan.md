@@ -9453,6 +9453,17 @@ The report bounds the set of rims, at report grade.**
   reviewer before it runs.** Three defects in registrations surfaced today only after
   their runs. Arms or knots added under an existing registration need no such review.
 
+**The maintainer's go for the sequence (2026-11-29): the convergence run, the shipped-law
+check, the spine-width check, the set's extremes at all knots, and the optional pair.** Each
+later step is registered, and seen by the methods reviewer, before it runs; each reports at
+its own juncture.
+- **For the convergence run** the tool gains the root face's option (`--z-root`), off by
+  default. From the grid builder alone: the default lines along the reed are bit-identical
+  to the tool's before any of today's options; both options at 12 mm give the default lines
+  exactly; and each longer domain keeps every interior default line.
+- **The scoring** of the registered test was written before the run and tried on made-up
+  sequences only.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
