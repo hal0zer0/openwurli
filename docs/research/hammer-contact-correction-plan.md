@@ -8066,6 +8066,44 @@ them; this work has opened none.
   judgement for the far version and no move of the shipped plane. A solve with the rim is
   D2's second step; it waits on the second read's positions and on the maintainer's go.
 
+**The methods reviewer on the second read's timing (2026-11-28): the rule stands as registered
+and the additions stand. Two gaps are closed here, before the reader reports.**
+- **The rule stands, and the disclosure already written is its label.** The reasons given:
+  - it is a new question, about the casting and its reeds. The first read's verdict is
+    untouched, and the second read's answer enters as its own line and never re-grades it;
+  - a rule written after a result is a problem when its author could know which frames it
+    admits and what they show. Nothing held for the question was listed until after the
+    rule, and by that list nothing held counts under it;
+  - it admits by provenance, which is symmetric in outcome: a bar off the piano shows an edge
+    under the tips or past them equally well;
+  - the one view already seen that bears on the question, the article's low view, is on the
+    piano and is admitted on the same terms under either rule.
+- **The additions stand.** Nothing the reader could have opened counts under the rule. The
+  added items ask for more and cannot move a verdict. The correction of meaning moves toward
+  caution. The physics review's prediction is conditional on where the edge lies, so no
+  frame can bias it.
+- **The two tightenings are the direction to watch,** since a tightening can exclude an
+  unwelcome frame. So every frame they exclude is still reported, with the reason and what it
+  shows. If an excluded frame disagrees with the counting ones the result says so, and it
+  goes to the methods reviewer if the read's answer would differ with that frame in.
+- **A condition, confirmed:** no fetched material for the second read had been pointed to the
+  reader or to the physics review when the amendment was recorded. The source holder's fetch
+  report had not arrived when this was written.
+- **Gap (a), closed: how a bar off the piano is established as a 200A's bass bar.** The first
+  read's tests need the action, so they do not serve.
+  - *The model:* the source's own identification of the instrument or the part as a 200A's,
+    which is the standard the first read accepted for the shop's unit. Who the source is and
+    what it rests on (a title, narration, a caption, a listing's text, a part number) are
+    recorded for each frame. A bar whose source names no model is a report on an
+    unidentified bar.
+  - *Bass against treble:* by the reeds' lengths where reeds are mounted, or else by the
+    source's own word, with the basis recorded for each frame.
+- **Gap (b), put to the physics review: how a frame shows that the reeds are the bar's own,
+  and what a frame that cannot show it carries.** The wording is the review's to choose, and
+  it is asked before the reader reports. Until it answers, the strict reading holds: such a
+  frame is reported with what it shows, labelled "the reeds' origin not shown", and does not
+  count for where the tips lie.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
