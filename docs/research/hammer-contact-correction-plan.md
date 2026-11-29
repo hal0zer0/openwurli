@@ -9571,6 +9571,48 @@ and before its output is read. Each goes to the methods reviewer before it runs.
 - **Guesses.** The physics review's, on its own side: under 0.5 pF/m. This work's: between
   0.1 and 0.4.
 
+**The later steps amended at the methods reviewer's pre-run review (2026-11-29), still before
+the convergence run's output is read.**
+- **Step 2.**
+  - *The face distance is fixed section by section.* Step 1 fixes it on the bass section's
+    near end only, and the six corners include the middle and the treble. Before step 2
+    runs, the physics review states for each section whether the bass-fixed distance
+    suffices, from that section's slab height and predicted step ratio. A section it cannot
+    say that for is re-solved at the run's next length as well.
+  - *C4 is judged at its own band,* 0.02 dB. The 0.01 dB band is C2's.
+- **Step 3: the bar is 0.05 pF/m, not 0.1.** By the physics review's own arithmetic, 1 pF/m
+  of A is about 2 dB of first harmonic at the top of criterion 2's span, so 0.1 pF/m would
+  be 0.2 dB, twice what step 4 quotes. 0.05 is still about fifty times the grid's noise.
+  - If the near end's own A changes by more than the bar with the wide spine, that goes to
+    the physics review as an item on the shipped law, whose comb has the 1 mm spine.
+- **Step 4.**
+  - *The interior check's slack is at least each readout's own resolution.* Before the check
+    is read, each readout at each swing is computed from all 51 knots and from every other
+    knot, on the near end and both extremes. The slack is the larger of 0.1 dB and that
+    change, and a readout coarser than 0.1 dB at a swing is quoted to its resolution there.
+  - *Which reed the set stands for.* The set is on the study's comb, which carries reed 1's
+    tip gap. Criterion 2's reed is reed 4, whose tip gap is unread. The set's range of
+    tip-to-edge distance covers reed 4's report only if that distance governs. So step 4's
+    members stand for C2's reed only through step 5.
+- **Step 5 is not optional for any use at C2.** Without it, every reading at C2 on step 4's
+  members carries "on reed 1's geometry; reed 4's tip gap unread". Its bands stand.
+  "Governs" is claimed only under 0.1 pF/m and only at ±8 mm. In the middle band the
+  difference is carried, converted by the review's arithmetic and labelled, as an error
+  term into any reading for reed 4 that relies on the distance.
+- **The second tier's skeleton, registered now,** before step 4's output is read. It is the
+  one unseen criterion reading in this chain, and step 4's differences at C2's swings will
+  hint at its outcome, so every choice still open in it is fixed before those are seen, or
+  by a rule that takes it from steps 1, 3 and 5.
+  - *Members:* both extremes and the centre.
+  - *Instruments:* step 2's three.
+  - *Notes:* C2, both parts, with C4 reported.
+  - *States, flips and bands:* step 2's.
+  - *How a rim member's solve becomes a law for reeds 1 to 14:* stated by the physics review
+    before any member is solved. The rim is an end effect, and without the plane the 2D
+    section is the far version's in kind.
+  - *Settings:* the length from step 1, the spine from step 3, the geometry and its label
+    from step 5.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
