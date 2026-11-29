@@ -10215,6 +10215,48 @@ was registered; from the stored scores and the tools' own descriptions, nothing 
   - *Reports at both planes:* the keyboard balance; the mode-2 rule's rows at MIDI 47 and 48;
     the stages' difference tables; and the listening sets, each built at both planes.
 
+**The removal of the −120 mm gate: the methods reviewer's ruling on the other far-plane
+readings, and the revision's own effect on stage 11 under the old table (2026-11-29).**
+- **The ruling.** The reviewer checked the 164-build table independently with its own states;
+  it stands. The weighing's corner, step 3's pool and weights, rule 7's re-check and study
+  C1's predicate go to the near corner only, by the same revision. The reports keep their
+  far half as history, labelled.
+  - *For attribution:* stage 11's one re-run will change the table and the gate together, so
+    the revision's own effect is computed first, from stored data under the old table.
+- **Was any stopping or top-up decision decided by the far corner's sample size alone? None.**
+  In every stored weighing of stages 8 to 11 the two corners fall on the same side of the
+  stopping rule's 300 in every row. The one top-up, stage 10's, followed a first block with
+  218 at both corners.
+- **Was any re-check outcome decided at the far corner alone? None.** Of the 310 tried pairs in
+  the stages' stored selections with a re-check result at each corner, none differs between
+  the corners.
+- **Stage 11's candidate under near-only weights, the old table.** The selection tool takes
+  exactly two corners; the near corner given twice is the near corner alone. The run is
+  stage 11's own otherwise, with the three pairs its engine loop passed over skipped as in
+  its last attempt.
+
+  | | Both corners, as stored | The near corner alone |
+  |---|---|---|
+  | Pool pairs | 5349 | 5355 |
+  | The accepted pair | 16652, blank-pickup | 16652, blank-pickup |
+  | Its rank among the nearest | 12th | 11th |
+  | Its distance from the target, before and after | 0.1427, 0.1471 | 0.1425, 0.1476 |
+
+  - The pool gains six pairs, those with weight at the near corner and none at the far.
+  - The target's nine figures move by at most 0.55 % (the level-F4 margin from 16.26 to
+    16.34 dB, the bass reach from 5.057 to 5.066 mm).
+  - The first ten pairs tried are the same, in the same order. The candidate then overtakes
+    one pair (12066, code), which the tool had already tried and passed over. No untried
+    pair moves ahead of the candidate.
+  - **So the revision's own effect on stage 11's candidate, under the old table, is nil:**
+    the same pair is accepted, and its verdict under the near plane alone is its verdict
+    under both planes.
+  - Only the candidate's target was run again. The six corner instruments and the fifth
+    target's centre were not.
+- **Study C1's predicate:** a predicate that held at both planes holds at the near plane alone.
+- **The listening sets:** the maintainer has been told, before listening, that the −120 mm
+  builds of stage 10's set are history and not a candidate's sound.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
