@@ -9294,6 +9294,29 @@ be measured on the frames held.**
   and no tip gap.
 - The first part waits on the fetch.
 
+**The fourth read: what was fetched (the source holder, 2026-11-29). No view that its source
+calls a 200A; one report comes close.**
+- **Found:** a UK restoration shop's photos of 200-series bars, captioned with the series'
+  UK name and never as a 200A, so by the rule they are reports. All are 640 px wide with no
+  scale, and none says bass or treble.
+  - *The main one:* a bar stood up and seen obliquely from the front and above, with the
+    reeds on, screwed along one long rail with their tongues across the open window, and
+    the pickup plates off and laid in front of it. The far rail is in view along its
+    length with small holes at intervals, and a cross-web divides the window. Which rail is
+    which, and whether it is the bass bar, are for the reader.
+  - *Two more:* pickup plates off the instrument, with their mounting holes behind the slot
+    ends; and two context views with reeds and plates on.
+  - The shop's site reserves its pictures. The copies are held for this read only, are not
+    published, and go when the read closes. Nothing from them is reproduced here.
+- **Tried and empty:** eleven web searches for a 200 or 200A reed bar with the pickup off; a
+  vendor's parts diagrams (not in the static page); two restoration shops' galleries
+  (finished instruments only); twelve videos by title, captions or contact sheets (the
+  plates never come off).
+- **Not fetched:** one forum whose robots file disallows AI crawlers; one archive whose
+  robots file could not be reached; the technician's site, excluded.
+- **Against this work's guess:** no view found is of a 200A, as guessed. The rest waits on
+  the reader.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
