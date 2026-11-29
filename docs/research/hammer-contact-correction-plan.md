@@ -9206,6 +9206,73 @@ solved.**
 - **It goes to the physics review,** to say what bounded set of rims follows and where the
   further arms go. No fetch is asked now.
 
+**The physics review on the third read (2026-11-29; no solve run; the grades are its own).**
+- **The rim is bounded at the seats, on two premises, and not bounded between them.**
+  - *Premise A:* the four shield screws end in the bar. Not seen. Supported by inference:
+    the manual's wording that the plates are screwed over the reed bars, and the 1962
+    patent's cap screws into the rear member.
+  - *Premise B:* the rear rail runs on without a break between the seats.
+  - *The set, per reed, given both:* the edge lies from the reed's own slot end to about
+    1.5 mm short of the seat line (a least thread radius for a 7 mm head, an inference).
+    That is up to 7 to 8 mm past the slot end where a slot group is deep (slots 7, 13 to
+    14, 19) and 10 to 11.4 mm where it is shallow (2, 8, 15), with up to 4 mm more by the
+    plane caveat.
+  - If the edge is straight and parallel to the seat line it must clear every slot, which
+    gives the shallow-end reeds a lower bound of about 3 mm.
+  - *The top's level:* still 0.6 to 6.0 mm down. The read does not reach it; the spacer
+    stack under the pickup sets it, and that is unread.
+  - *"Relieved between seats" stays in the set unless a read excludes it.* With it in, the
+    set reaches toward no rim, and the definition of effective closure has no bounded set
+    to work on. The seats are 79 mm apart, comparable to the open slab's reach, so one
+    reed's cell cannot stand for bosses; that would need a domain several pitches wide.
+- **What would close both premises:** a 200-series bass bar with the comb off, showing the
+  rear rail, straight or relieved, with its holes at the seats. A 200A counts; anything
+  else is a report. It asks for the fetch now.
+- **Further arms, after the convergence run and at the length it fixes:** the corner (edge
+  4 mm out, top 6 mm down); edges 8 and 12 mm out with the top at the reed's underside; the
+  set's far corner (12 mm out, 6 mm down), and 16 mm out only if the plane caveat stays
+  open; and one arm on reed 14's comb (its tip 3.9 mm short of the slot end, with both ends
+  re-solved on that comb), which tests whether the face's distance from the tip is what
+  governs. A stepped slot end needs no arm of its own: over the block the sideways reach
+  is under one pitch, so each reed sees mostly its own local edge.
+  - *Its guesses, registered on its own side,* as fractions against the converged far end:
+    12 mm out and 6 mm down, 0.28 to 0.52; 16 mm out and 6 mm down, 0.20 to 0.45; reed 14's
+    arm, in A against its own near end, between R1's and R3's at the same length. Its
+    earlier three stand.
+- **The variation from reed to reed matters at first order.**
+  - At ±8 mm the edge costs about 0.5 pF/m for each millimetre over the first four.
+  - The tip gap differs by 1.9 mm between reed 1 and reed 14, and the slot ends step by 3.2
+    to 4 mm. Each is of the order of the whole spread between R1 and R3, which is 4 dB in
+    the first harmonic at 8.2 mm and 10 dB at 11.9 mm.
+  - **So under a rim, reeds 1 to 14 cannot share one section law within the definition's
+    tolerance.** A rim law would be per reed or per slot group, set by each reed's own tip
+    gap and edge. The near plane's sameness across the section belongs to the stand-in.
+  - For criterion 2 at C2, which is reed 4, the set needed is reed 4's own: its tip gap is
+    unread, and its seat distance is only interpolated (10 to 11.5 mm).
+
+**The rear rail with the comb off, and reed 4's tip: a fourth read, registered 2026-11-29
+before anything is fetched or asked (the physics review's request).**
+- **Why:** the two premises above. Without them the rim has no bounded set.
+- **Asked of the source holder, a fetch:** photos of a 200-series bass reed bar with the
+  pickup and shield off, showing the rear rail along its length. Restoration galleries and
+  vendors' part photos are the likely places. The fetch rules stand: each site's robots
+  file is read before its first request, a generic client name, no personal identifier in
+  any request, and the technician's own site is not a target.
+- **Asked of the drawing reader.**
+  1. *On what is fetched:* whether the rear rail runs on between the seats or is relieved;
+     the tapped holes' centres behind the window's far edge; the edge against the slot ends
+     or the tips where reeds are mounted; the rail's top against the reed seat where a view
+     allows.
+  2. *On the technician's frames already held:* the tip gaps of reeds 3 to 8, as reeds 1, 2
+     and 14 were read, and reed 4's seat distance directly if a frame gives it.
+- **What counts:** read 2's rule. A 200A's part counts; another model's is a report.
+- **What it can do:** close the two premises, and give criterion 2's reed its own figures.
+  It decides nothing.
+- **Seen before this registration:** all three reads and the reviews on them.
+- **Guesses (this work's):** the rail runs on between seats; the holes sit 4 to 7 mm behind
+  the edge; no view found is of a 200A, so the answer comes as a report; reed 4's tip gap
+  is between 1.5 and 2.5 mm.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
