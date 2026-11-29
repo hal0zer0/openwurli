@@ -9990,6 +9990,120 @@ overlap, the 10 mm spine, both faces at 108 mm).**
     separately. Which geometry the shipped law carries, reed by reed or by slot group, is
     the physics review's to propose.
 
+**The physics review on steps 3 and 5 (2026-11-29; no solve run; the grades are its own). The
+upper closure now matters as much as the lower. Step 4 is held for reads of the shield.**
+- **Its errors first.** Its guess on the spine failed, and so did the reasoning: it had
+  looked only at the strip's underside, where the strip's top face carries the effect. The
+  tool's note that the spine's far side barely matters is falsified and is to be corrected.
+- **The mechanism, by ordering (an inference).** The change in A with the wide spine runs R1
+  +1.04, R3 +0.83, the near end +0.38, the far end −1.74. That is the order of how much of
+  the strip's underside the lower closure screens from a reed at −8 mm: all of it under
+  R1's rail, all but the first 4 mm under R3's, part of it by a plane 12 mm down, none of
+  it at the far end. The gain at +8 mm is common to all: the reed intercepts the flux from
+  the strip's top to the plate above.
+- **So the upper closure matters, in two places.**
+  - *Over the back strip.* The gain at +8 mm is set by how high the shield sits over the
+    strip. The model has a plate 12.7 mm up. If the real shield's strip sits on grommets a
+    few millimetres above the pickup's, it screens that flux as the rail screens the
+    underside, and most of the +13 % goes. The height is unread.
+  - *Over the reeds, in the section itself.* By the third read the shield's notch ends
+    coincide in plan with the slot ends, so over each reed there is probably a notch where
+    the model has solid metal. At +8 to +12 mm the reed rises to within 6 to 2 mm of the
+    model's plate. This is the up-swing's counterpart of the near plane's tail; it sits in
+    the 2D table of every section, and nothing has been done on it. A notched shield is a
+    subset of the solid plate at the same height, so by nesting the model's plate is the
+    near end of a bracket in charge. A 2D section with the notch is cheap to solve; it
+    changes the 2D table, so its go is the maintainer's.
+- **The spine's width: a second width is needed.**
+  - *Nesting:* the spine is part of the pickup conductor, so a wider one raises every
+    induced charge at each reed position. The charges are ordered; A and the harmonics are
+    not (the far end's A fell).
+  - *Saturation:* the slab over the strip's top is 12.7 mm high, so the reed's reach along
+    the strip decays over 4.0 mm. Widths of 1, 5, 10 and 20 mm capture about 0.22, 0.71,
+    0.92 and 0.99 of the effect. From 10 mm to the full effect is then about 0.08 pF/m on
+    R1 less the near end, which is over the bar.
+  - *The allowed range:* the strip must carry the seats, which puts it at 10 mm at least
+    with only a screw's shank through the pickup and 15 mm with the 13 mm ring through it
+    (an inference). Its upper bound is the plate's back edge, unread.
+  - *Its rule, to be registered before any point is solved:* below.
+- **Then step 4 is held for reads of the shield,** since the width's effect is the flux from
+  the strip's top, and the shield's height over the strip sets its size. The spine moved
+  R1 less the near end from −0.66 to +0.01 pF/m, as much as the rim's position does,
+  through a closure nobody has read.
+- **The shipped comb.** The 1 mm spine is not a 200A's strip. But a re-derivation with a
+  wide spine alone is not yet the right comb either: the right one has the wide strip and
+  the real shield over it, and changing one without the other moves the law by an amount
+  whose size, and perhaps sign, depends on the other. The spine and the shield are one
+  geometric item. The faces' fix is numerical and goes into the one table change, sized
+  and attributed separately.
+- **The tip gap, from step 5 (not registered).** The near end's A moves about 0.26 pF/m for
+  each millimetre of tip gap. Across the 1.5 to 3.9 mm read on the technician's unit that
+  is about 0.6 pF/m, roughly 1.2 dB in the first harmonic at the top of criterion 2's span.
+  So the one-section-law point applies to the shipped closure too, and reed 4's unread tip
+  gap is an item on the shipped law: over a guess of 1.5 to 2.5 mm it is of the order of
+  0.1 to 0.3 dB, not small against criterion 2's margins.
+  - *Which geometry the shipped law should carry, its proposal:* reed by reed, as a family in
+    the tip gap, solved at a few gaps on the final comb after the spine and the shield are
+    settled. Not by slot group, since the comb steps by group while the tips run on. Until
+    the gaps are read, the single shipped gap stands with the family's spread stated as
+    its uncertainty.
+- **The verdicts read at −120 mm, its view (the ruling is the methods reviewer's):** they say
+  nothing about a 200A. The far version is not the end of any bracket, since rims lie
+  outside the planes; it is not a 200A, since the report shows a continuous rail past the
+  tips; and its own A moved 42 % with the faces and 68 % with the spine, two choices of the
+  model. It would stop reading verdicts at −120 mm as evidence and keep them as history,
+  labelled.
+
+**The spine's width: a sizing, registered 2026-11-29 before any point is solved (the physics
+review's rule, with the methods reviewer's condition). It goes to the methods reviewer before
+it runs.**
+- **The runs:** the near end, the far end, R1 and R3 on the shipped comb at u = ±8 mm, both
+  faces at 108 mm, with spines of 5, 20 and 30 mm. The 10 mm runs are step 3's.
+- **The rule that picks the width,** fixed now and never to use step 4's or the second tier's
+  outcomes:
+  - if R1's and R3's A less the near end's each differ by under 0.05 pF/m between the 10 mm
+    and the 30 mm spine, step 4 uses 20 mm and the width is not a dimension of the set;
+  - otherwise the width is a dimension of the set, with extremes 10 and 30 mm, ordered by
+    nesting in charge, and the interior check as for the rims. The lower extreme rises if
+    a read lifts the lower bound.
+  - The 5 mm run serves the review's guess about the shape of the saturation and never
+    enters the rule.
+- **Also reported:** the near end's own A at each width, for the shipped-law item.
+- **Guesses.** The physics review's, on its own side. This work's: R1 less the near end moves
+  by 0.05 to 0.15 pF/m from 10 to 30 mm, so the width becomes a dimension; R3's moves by
+  less than R1's; the near end's own A rises by under 0.05 from 10 to 30 mm.
+- **Cost:** twenty-four points, the largest with about 11 million unknowns; about 12 minutes.
+
+**The shield over the bass pickup: a fifth read, registered 2026-11-29 before it is asked (the
+physics review's list). Frames already held; no fetch.**
+- **Why:** the model closes the pickup's upper side with a solid grounded plate 12.7 mm
+  above the fingers. The real shield is a toothed plate stacked over the pickup. How high
+  it sits over the pickup's back strip sets the size of the spine's effect, and whether it
+  is notched over the reeds changes every section's law on the up-swing.
+- **Asked of the drawing reader.**
+  1. *The shield's notch width over the bass reeds* against the pickup's slot width, on the
+     technician's 200A, with the slot pitch as scale.
+  2. *The shield's height over the pickup at the bass,* on the technician's 200A: from the
+     imaged band between the two plates' outlines in the third read and each frame's tilt
+     (its seat's ellipse). Frame by frame the gap is at most the band over the tangent of
+     the tilt, and equal to it if the outlines coincide in plan.
+  3. *The gap between the plates seen directly,* on the near-level front frame of the 214
+     that gave both plates' thicknesses. A report.
+  4. *The pickup plate's back edge behind the slot ends,* which bounds the strip's width
+     from above: on the plates-off frame (a report), and on the technician's unit if any
+     frame shows it.
+  5. *Whether the shield's back strip covers the pickup's* in plan, and whether the shield's
+     notch ends coincide with the pickup's slot ends, said per frame.
+- **What counts:** read 2's rule. The technician's unit counts for the 200A; the others are
+  reports.
+- **What it can do:** bound the strip's width from above, give the shield's height over the
+  strip, and say whether the upper closure over the reeds is notched. It decides nothing;
+  a change of any 2D table is the maintainer's go.
+- **Seen before this registration:** all four reads, and steps 1, 2, 3 and 5.
+- **Guesses (this work's):** the shield sits 3 to 8 mm above the pickup at the bass, not
+  12.7 mm; its notches are at least as wide as the pickup's slots; the pickup's back edge
+  lies 15 to 25 mm behind the slot ends.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
