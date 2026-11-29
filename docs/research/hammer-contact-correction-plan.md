@@ -8365,6 +8365,54 @@ the maintainer's go. It is a sizing study: it ships nothing and changes no table
 - **Cost:** six arms of nineteen knots at h 0.1 and two at h 0.05, two solves at a time and
   niced: about half an hour. The 3D tool gains one option, off by default.
 
+**The reads of the frame holder's new stills: the reader's report (2026-11-28). Every unit is
+another model in the series, so every figure is a report.**
+- **Which plate is the pickup:** the lower of the two stacked plates. The basis is the
+  restorer's own narration on two units (the shields "go on top of the large pickup bar"),
+  and a view of one bar before its shield went on.
+- **Read 1, the plate's thickness. One frame was read to absolute figures, a 214's teeth seen
+  from the front and nearly level.**
+  - *The section, told within the frame:* a joint between pickup plates sits under the
+    shield's window. The reeds to one side show no top solder, so they are bass reeds (1 to
+    20); those to the other side carry top solder, so they are reeds 21 and up.
+  - *The scale:* across, the shield's tooth pitch taken as the reed pitch (14.06 mm by the
+    reader's earlier measurement on another unit, or 13.75 mm, the key pitch); vertically,
+    the view's tilt from a flat washer's ellipse.
+  - *The shield:* 1.05 mm (0.99 to 1.08), perhaps low by its edge's rollover.
+  - *The pickup at the bass reeds:* between 1.25 mm (1.19 to 1.29) and 1.55 mm (1.47 to
+    1.59).
+  - *The pickup at reeds 21 and up:* between 0.45 mm (0.42 to 0.46) and 0.88 mm (0.83 to
+    0.91).
+  - *Why two figures each:* a bright line along each cut face, most likely the stamped
+    edge's rollover. It is part of the thickness, but its height in the image mixes
+    horizontal and vertical extent, so the true value lies between the figure without it
+    and the figure with it.
+  - *A cross-check on a 206,* probably at its bass reeds, without an absolute scale: the
+    pickup is 1.2 to 1.3 times the shield. The 214's bass ratio is 1.20 to 1.48.
+  - *Not read to a figure:* two frames where no scale could be set in the plane or the
+    finger's face could not be separated; five frames not measured.
+- **Read 2, the tips against the slot ends, was not done to a measuring standard.** One look
+  shows tips with top solder sitting inside the shield's notches, short of their ends. No
+  figure. It is not asked for again now.
+- **The supplement to the far-edge read shows nothing** on the edge, the rim's level or a
+  step: the window is open under the shield at one bar's end, and the edge is hidden under
+  the pickup plate in the bar-off views.
+- **Against the registration.**
+  - *Bass:* the report, 1.19 to 1.59 mm, lies inside the band (0.85 to 1.7), and the value in
+    force, 1.275 mm, lies inside the report at its lower end.
+  - *Reeds 21 to 42:* the report, 0.42 to 0.91 mm, lies inside the band (0.4 to 0.8) except
+    for its upper end, and the value in force, 0.6 mm, lies inside the report.
+  - *The ratio of the two* is 1.4 to 3.4 on this frame; in force, 2.1.
+  - *The treble plate (43 to 64)* was not read.
+  - So by the registration the values in force stand, and nothing goes to the physics review
+    on this account. What changes is the grade's wording: one scaled read on another model
+    now exists where there was none, and the pickup law's record says so.
+- **This work's guesses.** Ratios against the shield were read in two frames, as guessed;
+  none against the reed's thickness. The absolute values fall inside the bands but for the
+  middle's upper end. They came out finer than guessed, about ±0.15 to ±0.2 mm where this
+  work said no better than ±0.3. The section could be told in one frame and probably in a
+  second. The supplement added no depth figure.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
