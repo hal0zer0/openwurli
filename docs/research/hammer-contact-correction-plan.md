@@ -10390,6 +10390,36 @@ is asked (the physics review's request). Frames already held; no fetch.**
 - **Guesses (this work's):** a shield stands over the middle bar at about the bass's height;
   the treble bar's is not settled on the frames held.
 
+**The sixth read: the reader's report (2026-11-29). On the technician's 200A a notched shield
+stands over every reed, 1 to 64. The upper closure is an open item in every section.**
+- **The layout on this unit** (reed numbers within one): the reed bar is two castings, split
+  at about 32|33; the pickup's joints are at 20|21 and about 42|43; the seats found match the
+  third read and the fetched bar's rail holes.
+- **A shield over every reed, in three pieces:** reeds 1 to about 32 under one plate, with an
+  oval window over the pickup's joint; about 33 to 42, where the technician's own words name
+  the upper plate the shield and the lower one the pickup; and about 43 to 64, run to the
+  last notch. Two plates, the shield's teeth with the pickup's fingers below, are seen in
+  the middle and in the treble. Over the last four reeds or so only one toothed plate
+  shows, and whether the pickup's fingers hide under it cannot be seen.
+  - An owner's account of no shield on the treble bar does not describe this unit.
+  - It is notched over the reeds in every section: the tips show inside the notches.
+- **The height.**
+  - *Middle, one frame and three notches:* top-to-top 7.05 mm (5.8 to 8.3 over the focal
+    length), so the shield's underside is about 6 mm above the pickup's top face. The bass,
+    in the same video at the same focal length, reads 4.87 mm top-to-top.
+  - *Treble:* not measured to the fifth read's standard; the tips' solder fills the narrow
+    notches. An unvalidated indication gives 3.0 to 4.5 mm top-to-top.
+- **Notch against slot.** Middle: the shield's notches are 5.3 to 5.5 mm, and the pickup's
+  slots read about 1.4 mm narrower if neither plate is shifted sideways; not settled.
+  Treble: not separable.
+- **Nothing else stands above:** no top hum shield appears in any frame, and the dampers stand
+  behind the bar, not over the pickup.
+- **Against the model and this work's guess.** The solid plate at 12.7 mm stands for no
+  section of this 200A. This work guessed a shield over the middle bar at about the bass's
+  height: there is one, about 1.5 mm higher on the one frame read; the treble's has a
+  shield, with its height not settled, as guessed.
+- It goes to the physics review with the bass read.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
