@@ -9884,6 +9884,41 @@ meanings are those already registered and amended.
   conditions: the changelog attributes the two changes separately, each with its own sized
   effect; and stage 11's re-run is done on the table that will ship.
 
+**Step 3 on the shipped comb: the result (2026-11-29). The face distance carries. The spine's
+width fails its bar by an order of magnitude, for the arms and for the near plane itself.**
+- **Known answers:** the default path re-solves stored points with a difference of zero, and
+  the spine option at 1 mm reproduces the stored far run (1.2e-12).
+- **The face check, 84 to 108 mm, the 1 mm spine:** the near end's A does not move; R1's and
+  R3's move by 0.003 and 0.005 pF/m, leaving 0.001 and 0.002 still to come, in A and in A
+  less the near end's. Under the 0.05 bar: 108 mm carries to the shipped comb.
+- **The spine's width, both faces at 108 mm, A at ±8 mm in pF/m:**
+
+  | | 1 mm spine | 10 mm spine | Change |
+  |---|---|---|---|
+  | The near end | +2.963 | +3.341 | +0.378 |
+  | The far end | −2.560 | −4.298 | −1.738 |
+  | R1 | +2.306 | +3.350 | +1.044 |
+  | R3 | +0.667 | +1.493 | +0.826 |
+  | R1 less the near end | −0.657 | +0.009 | +0.666 |
+  | R3 less the near end | −2.296 | −1.848 | +0.448 |
+
+- **Against the registered bar (0.05 pF/m):** both arms are over it, by 9 and 13 times. So by
+  the registration steps 5 and 4 are solved with the 10 mm spine, and the physics review is
+  asked whether a second width is needed, since the real strip's width is known only from
+  reports.
+- **The near end's own A rises by 0.378 pF/m, 13 %, with the wide spine.** That is over the
+  bar and goes to the physics review as an item on the shipped law, whose comb has the 1 mm
+  spine. It is of the opposite sign to the faces' effect (−7 %) and larger.
+- **What it does to the rim result:** with the 10 mm spine a rim at the slot end has the near
+  plane's A to within 0.01 pF/m, and the rim 4 mm out sits 1.8 pF/m below. With the 1 mm
+  spine those were 0.7 and 2.3 below. So the spine's width moves the result by about as
+  much as the rim's position does.
+- **The guesses.** The physics review's: R1's change under 0.1 pF/m and R3's more. Neither:
+  R1's is 0.67 and R3's 0.45. This work's: R1 under 0.05, wrong; R3 between 0.1 and 0.6,
+  yes; the near end's own change under 0.05, wrong (0.38); the far end's over 0.3, yes
+  (1.74).
+- **Compute:** 7 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
