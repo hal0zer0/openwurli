@@ -178,8 +178,10 @@ def with_rim_lines(grid, fixed, rim_lines, h):
 
     Every default line stays, but a free one nearer a rim line than RIM_MIN_CELL_FRACTION * h, which moves onto it.
     Fixed lines (conductor faces, the domain's faces) never move. Around a face with a core, the cells within
-    CORE_MARGIN_MM are split evenly until none is wider than h. So the rim's grid is the default grid refined, and
-    the default grid's lines beside the conductors are untouched."""
+    CORE_MARGIN_MM are split evenly until none is wider than h. So the rim's grid is the default grid refined. A
+    free line inside a conductor's fine band can still move, by under a quarter of h, when a rim line falls beside
+    it: for the bass section with the rim's top at -0.6 mm that happens at u from -1 to +0.5 mm (hammer-contact
+    plan, "the known answers' second run")."""
     fixed = np.concatenate([np.asarray(fixed, dtype=float), grid[[0, -1]]])
     for at, _ in rim_lines:
         i = int(np.argmin(np.abs(grid - at)))

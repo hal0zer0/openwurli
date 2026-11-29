@@ -8618,6 +8618,46 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
 - **Seen with the result, beyond the registered number:** the scoring's table of raw totals at
   all nineteen knots for every arm, printed with A.
 
+**Read after the registered result was recorded, and not registered (2026-11-29). Reports
+only: none of it was a criterion, and it decides nothing.**
+- **The odd part at the other knot pairs,** Q(+a) − Q(−a), as the fraction of the way from the
+  far end to the near one:
+
+  | Arm | ±0.5 | ±1 | ±3 | ±5 | ±7 | ±8 | ±9 | ±12 mm |
+  |---|---|---|---|---|---|---|---|---|
+  | R3 | 0.96 | 0.93 | 0.82 | 0.75 | 0.70 | 0.69 | 0.67 | 0.62 |
+  | R1′ | 1.88 | 1.81 | 1.38 | 1.09 | 0.93 | 0.87 | 0.83 | 0.71 |
+  | R2 | 1.19 | 1.17 | 1.09 | 1.00 | 0.92 | 0.88 | 0.84 | 0.73 |
+  | R1 | 1.88 | 1.81 | 1.40 | 1.12 | 0.95 | 0.90 | 0.86 | 0.75 |
+
+  - So a rim's law is not the near plane's in shape. A rim at the slot end does more than the
+    near plane inside about ±6 mm and less beyond. The registered number, at ±8 mm, sits on
+    the falling side.
+  - The span itself is small near rest (1.6 pF/m at ±0.5 mm against 9.6 at ±8 mm), so the
+    large fractions there are small charges.
+- **The first harmonic of the raw charge for a sine swing about rest** (the signed sine
+  coefficient, from a natural cubic spline through the nineteen knots):
+
+  | Swing, mm | Far, pF/m | Near, pF/m | R3, fraction | R2, fraction | R1, fraction |
+  |---|---|---|---|---|---|
+  | 4.0 | +7.13 | +11.22 | 0.81 | 1.07 | 1.34 |
+  | 6.0 | +1.73 | +6.65 | 0.76 | 1.01 | 1.14 |
+  | 8.2 | −1.17 | +4.36 | 0.71 | 0.93 | 1.00 |
+  | 10.0 | −2.58 | +3.30 | 0.69 | 0.87 | 0.92 |
+  | 11.9 | −3.56 | +2.64 | 0.66 | 0.82 | 0.85 |
+
+  - *A check on the method:* the two ends differ by 11.5 dB at 8.2 mm, the figure this plan
+    carries for the two planes.
+  - The far end's first harmonic passes through zero between 6 and 8.2 mm of swing. No arm's
+    does within 11.9 mm.
+  - H2 and H4 differ from the far end's by at most 1.5 dB on R1, R2 and R3. H3 differs by up
+    to 5.3 dB at 11.9 mm, where the near end's differs by 3.8 dB.
+- **R1′'s even part is an artefact, and is not read.** Moving the rim's face out with u² takes
+  it from under the spine, which lowers the static charge by an even function of u. A real
+  tip draws back while the rim stays. A cancels this; the raw totals and the even harmonics
+  do not.
+- **Limits:** nineteen knots, a rigid reed, and the raw charge with no network after it.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
