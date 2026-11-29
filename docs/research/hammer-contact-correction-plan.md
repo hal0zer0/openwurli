@@ -10322,13 +10322,51 @@ run again with near-only weights and its stored skips, set against its stored la
       further.
     - The new pair for the fifth target is to have its contact counts recorded at the
       gating notes.
-    - **Owed, not started:** this third layer's listing.
+    - **Owed, not started:** this third layer's listing. *(Done the same day; see "The
+      one-contact rule's own effect" below.)*
   - *Owed to the maintainer before stage 10's set is heard,* two lines: its soft corner
     stands on a C2 reading made on a two-contact strike, which the model does not resolve,
     and would not stand under the one-contact limit; and every build in the set uses
     today's shipped bass law, whose geometry is under revision, so bass impressions are of
     today's law and comparisons within the set share it. Stage 11's lost soft corner does
     not touch stage 10's set.
+
+**The one-contact rule's own effect on stage 11, the old table (2026-11-29; the third layer of
+attribution, after the gate's). Near-only weights, criterion 2 at the near plane alone, and
+the ruling on strikes of more than one contact applied in the loop.**
+- **How it was run.** For each corner whose stored pair rests on a gating reading from a
+  strike of more than one contact, stage 11's loop was run again with that pair passed over
+  first. Each pair the tool then accepts is read for its contact counts at every gating
+  reading, by the method of the earlier list: criterion 2's notes and the level check's
+  notes at ff from the build's record, and the let-off's ten lowest reeds struck again at
+  the fastest key. A pair with any such reading on more than one contact is passed over as
+  unresolved; one with none is built and scored on the old table at the near plane.
+  - *Known answers:* every re-struck swing at the crown equals the build's stored one, and
+    the counts reproduce the earlier list on three stored builds (the upper k corner's two
+    contacts at A#1, B1 and C2; the short-contact corner's three at C6; none on the
+    candidate).
+- **The result.**
+
+  | Instrument | Stored pair | Under the rule | How |
+  |---|---|---|---|
+  | Short-contact corner | 16391, damper-felt | **17635, damper-felt** | the stored pair and the next six are unresolved; the seventh makes one contact everywhere and passes criterion 2 (C2 +0.078 dB, C4 +1.265 dB) |
+  | Upper k corner | 16826, blank-pickup | **none within the limit of built pairs** | the stored pair and the next 21 are all unresolved, each with two contacts at the let-off's lowest reeds |
+  | Long-contact corner | 14197, damper-felt | none, as under the gate alone | already lost to the weights |
+  | The candidate; the stiff-felt, soft-felt and lower k corners | as stored | unchanged | no gating reading on more than one contact, by the earlier list |
+  | The fifth target's centre | 9917, code (after the gate) | unchanged | one contact at every gating reading |
+
+  - The short-contact corner's new pair lies at a distance of 0.303 from its target where the
+    stored one lay at 0.158. It is the proposal behind the stiff-felt corner, in another
+    split. By the ruling its label is "the nearest pair the model resolves; its target lies
+    where it does not".
+  - Around the upper k corner's target every near pair makes two contacts at the lowest
+    reeds at its fastest key. That corner lies where the model does not resolve the
+    let-off's reading.
+- **So, on the old table, the three layers so far:** the gate alone changes the soft corner and
+  the report-only centre; the one-contact rule then changes the short-contact corner and
+  removes the upper k corner; the candidate and three corners come through both unchanged.
+  The table's own effect waits on the final table.
+- **Compute:** 63 minutes, most of it the upper k corner's 22 attempts.
 
 **The fifth read, the shield over the bass pickup: the reader's report (2026-11-29). On the
 technician's 200A the shield's underside is about 4.4 mm above the pickup's top face, not
