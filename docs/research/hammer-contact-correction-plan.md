@@ -8497,6 +8497,76 @@ the registered rule the study stopped, and no arm was run.**
   One thread per solve gives the same answer in the same time (a stored point: 11 s of CPU
   against 133 s). Later stages are capped at one thread per solve.
 
+**The rim sizing study: the methods reviewer's ruling, and the known answers' second run
+(2026-11-29). All four pass at the registered bars.**
+- **The ruling,** given before either side had seen the second run: if all four known answers
+  pass at the unchanged bars on the rebuilt grid, the arms run under the existing
+  registration.
+  - *Its reasons:* the known answers certify the tool, and stopping did its job, since no arm
+    ran; the bars are unchanged; the fix was recorded before the re-run and is a rule, not an
+    adjustment knot by knot; the rebuilt grid restores what the registration already asked,
+    like for like with G's stored runs.
+  - *Its finding on the first grid:* the thin-cell pass ran over the whole of both axes, and
+    the rim's core was merged into the conductors' cores, so that grid was not the default
+    grid refined. Every over-bar difference moved away from the stored h 0.05 value, which
+    fits lines having been dropped.
+  - *Its conditions:* one retry, and no third grid design under this registration whatever
+    the outcome; a record, from the grid builder alone, of what the rebuilt grid changes; the
+    sign of each totals difference against the stored h 0.05 value, as a report; the label
+    below.
+  - *Committed in advance for a second failure, and not used:* had the totals failed again
+    by no more than each knot's own stored change from h 0.1 to h 0.05 mm, with A inside its
+    bar, the bar would have been registered anew per knot at the larger of 0.1 % and that
+    change. Anything beyond was a fault, and the study stayed stopped.
+  - *A figure of this work's corrected:* the stored runs' totals change by 0.02 to 1.4 % from
+    h 0.1 to h 0.05 mm (2D and 3D, both planes), not "0.1 to 1.3 %".
+- **What the rebuilt grid changes against the default grid, from the grid builder alone**
+  (h 0.1 mm, the nineteen knots).
+  - *R1, R3 and R1′ (the top at −0.6 mm):* 2 to 7 lines added in y at each knot. At u = −1,
+    −0.5, 0 and +0.5 mm one free default line, at −0.61 mm, moves 0.01 mm onto the rim's top.
+    That line lies inside the reed's fine band; at u = 0 it is one cell below the reed's
+    underside. So at those four knots the grid beside a conductor is not untouched.
+  - *R2 (the top at −6.0 mm):* 6 to 18 lines added in y. A free line moves onto the top at
+    u = −7 mm (by 0.0007 mm, outside any fine band) and at u = −5 mm (by 0.01 mm, inside the
+    reed's fine band, 0.5 mm below its underside).
+  - *R3:* 16 lines added along the reed around its face, all beyond the uniform run.
+  - *R1′:* its face lies inside the uniform run by the spine wherever it is drawn back. 1 to
+    3 lines are added along the reed, and at ±5, ±7 and ±12 mm a free line moves 0.006 to
+    0.008 mm onto the face.
+  - *The block:* 7 to 18 lines added in y; none moved.
+  - No conductor's own line moves, and the conductors' extents on the grid are the default
+    run's at every knot.
+- **The second run.**
+
+  | Known answer | Result | Bar |
+  |---|---|---|
+  | 1, the default path | pass: the stored points re-solve with a difference of zero | 1e-9 |
+  | 2, the multigrid solve | pass at every stored knot: 1.2e-12 (far), 3.2e-14 (near) | 1e-9 |
+  | 3, R1's grid, worst total | pass: 0.022 % (2D), 0.019 % (3D) | 0.1 % |
+  | 3, R2's grid, worst total | pass: 0.003 % (2D), 0.003 % (3D) | 0.1 % |
+  | 3, R3's grid, worst total | pass: 0.022 % (2D), 0.020 % (3D) | 0.1 % |
+  | 3, R1′'s grid, worst total | pass: 0.022 % (2D), 0.019 % (3D) | 0.1 % |
+  | 3, A's shift on any grid | pass: at most 0.0001 of the span | 0.02 |
+  | 4, the block as the near plane | pass: 0.0004 % (2D), 0.0003 % (3D); its A is 1.0000 of the span | 0.1 % |
+
+  - The largest differences on R1's, R3's and R1′'s grids are at u = 0, the knot where a line
+    moved beside the reed.
+- **The sign of the differences, a report.** On the arms' grids every difference, at every
+  stored knot, in 2D and in 3D, moves toward the stored h 0.05 value, by at most 0.04 of that
+  knot's stored change. The block's differences are under 4 parts in a million. On the first
+  grid most moved away (all of R2's and the block's), by up to 0.29 of the stored change.
+- **The label, as ruled:** the known answers passed at the second attempt, on the default
+  grid refined; the first grid failed the totals bar at u 0 to +2 mm, with A unaffected (at
+  most 0.0001 of the span). The first run's outputs are kept
+  (`local-docs/pickup-rev/rim/first_run/`).
+- **Known answer 3's residual,** the second term of the stated error: 0.0001 of the span.
+- **A note in the tool to correct:** it says the default lines beside the conductors are
+  untouched, and a free line within a quarter of h of a rim line can move, as above. The
+  note is corrected after the study's runs, so that every run is on the code the known
+  answers certified.
+- **Seen so far:** both runs of the known answers, and the stored runs' totals at both grid
+  steps. No rim solve. The arms run next.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
