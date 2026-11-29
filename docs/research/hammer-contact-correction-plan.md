@@ -7797,6 +7797,23 @@ detail of anyone's. The material is third-party: it is read and not republished.
   the question.
 - The reader has the files. Nothing has been read yet.
 
+**The read below the bass reeds' tips: the two held-back stretches asked for before the read
+is back (2026-11-28, recorded before they are asked).** The maintainer said to continue the
+frame work as needed, and is starting the reader's session now.
+- **What changes:** the order recorded just above, and nothing else. The two stretches of the
+  first video (the ground cable traced; keys taken out for a look underneath) were to wait
+  until the end views had failed to settle the question. They are asked of the source holder
+  now instead, so that the reader can take all of the material in one sitting.
+- **Why this is inside the registration:** it allows fetching once the held material does not
+  settle the question, and the held material did not: no held frame shows an established
+  200A from below the reeds or from the end.
+- **Why now:** nobody knows yet whether the end views settle it, since nothing has been read.
+  The fetch is seconds of video; a second sitting of the reader costs more than that.
+- **Also asked:** whether the video's captions point to any other stretch that looks at the
+  bass end from the side or from below with the action in place. Such a stretch is listed,
+  and fetched only if it is plainly on the question.
+- This work has opened no frame. What is fetched is recorded here when it is reported.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
