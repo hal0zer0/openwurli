@@ -10282,6 +10282,20 @@ run again with near-only weights and its stored skips, set against its stored la
     by 0.0018 (0.1075 against 0.1093). The near-only weights move the medians and targets by
     a few ten-thousandths. The tool's log does not name which guard rejected the pair; this
     is the only one with so thin a margin.
+  - **Confirmed by computation, at the methods reviewer's word** (the tool unchanged, its
+    evaluation of this one pair traced under each weighting). It is the guard on the treble
+    contact, and the term that moved is the corner's target:
+
+    | Treble contact pin | Both corners | Near corner alone |
+    |---|---|---|
+    | The pair's pin after the substitution | 1.05000 | 1.05000 |
+    | The corner's target, the pool's 90th percentile | 1.15750 | 1.15950 |
+    | The pool's median | 0.94075 | 0.94100 |
+    | Distance to the target less distance to the median | −0.00175, passes | +0.00050, fails |
+
+    The target moves by 0.0020 and the median by 0.00025. The bass and middle contact pins
+    pass with margins of 0.17 and 0.37 under both weightings, and the pair's re-checks pass
+    at the corner under both.
 - **The fifth target's centre changes, from pair 17090 to pair 9917** (both the code split).
   The new pair had not been tried for this target, so it was built and scored on the old
   table at the near plane, as the reviewer's rule requires: criterion 2 passes at C2 by
@@ -10291,6 +10305,30 @@ run again with near-only weights and its stored skips, set against its stored la
   corners, the loss of the soft corner, and a different centre for the report-only fifth
   target. These are effects of the weights going to the near corner, not of any verdict at
   −120 mm, and they are small shifts tipping margins that were already thin.
+- **The methods reviewer on this listing (2026-11-29).**
+  - *The soft corner's loss stands as the revision's effect.* The corner's limit of built
+    pairs is a stopping limit and is not touched: raising it after seeing the corner lost
+    would be post hoc.
+  - *A third layer to attribute before the combined re-run.* The lost pair is the
+    long-contact corner of stages 10 and 11, which makes two contacts at A1 and C2 and
+    already carries "under the one-contact limit it would not stand". The label-only ruling
+    for stage 11's corners rested on a finished stage not being rebuilt; the combined
+    re-run executes the loops again, so there the one-contact rule applies strictly. Its
+    own effect is to be computed as the gate's was: the old table, near-only weights, the
+    rule applied. The layers are then the gate (done), the one-contact rule, and the table.
+    - The corners it can move are those labelled as resting on a strike of more than one
+      contact: the long-contact corner at C2, the short-contact corner's level check at C6,
+      and the upper k corner's let-off. Each is passed over at its stored pair and searched
+      further.
+    - The new pair for the fifth target is to have its contact counts recorded at the
+      gating notes.
+    - **Owed, not started:** this third layer's listing.
+  - *Owed to the maintainer before stage 10's set is heard,* two lines: its soft corner
+    stands on a C2 reading made on a two-contact strike, which the model does not resolve,
+    and would not stand under the one-contact limit; and every build in the set uses
+    today's shipped bass law, whose geometry is under revision, so bass impressions are of
+    today's law and comparisons within the set share it. Stage 11's lost soft corner does
+    not touch stage 10's set.
 
 **The fifth read, the shield over the bass pickup: the reader's report (2026-11-29). On the
 technician's 200A the shield's underside is about 4.4 mm above the pickup's top face, not
