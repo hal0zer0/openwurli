@@ -7971,6 +7971,101 @@ or a bare 200A casting. Two held items come near, and the reader has them:
   video, and parts listings or write-ups showing a 200A bass bar. What is fetched is
   recorded here when it is reported.
 
+**The physics review on the first read (2026-11-28; no solve run; the grades are its own).**
+- **Its default for the far closure stands only as a judgement, and a weaker one than when it
+  was given.**
+  - *What the read settles.* Below the outer span there is an opening, then wood and felt,
+    which are dielectrics and not a closure. The bar's front strip lies more than 60 mm
+    inboard of the comb's free finger ends at A1, several times the comb's footprint along
+    the reed, so it does not enter. That part of the judgement now has a source.
+  - *What it leaves open is where the law lives.* The window's edge is hidden by the combs,
+    so it lies no more than about 8 mm inboard of the tips, or somewhere past them.
+  - *A correction to this work's reading.* The record above calls the bar's rim "local". It
+    is local along the reed only. With no rib between reeds it runs across the whole
+    section at the reeds' potential, which is a ground as the plane is. Under the tips it
+    is the near plane's kind, at an unknown depth. Past the tips the section is open and
+    the rim is an end conductor beside the tip's path, which neither plane and no 2D
+    section describes.
+  - *Why weaker.* The judgement was a clearance argument against metal across the section
+    12 mm down. The read found a grounded casting whose edge lies in the hidden zone. Any
+    rim moves the far side toward the near version. Only an edge well past the tips leaves
+    the far version right, and nothing shows one.
+  - **It would not move the shipped plane to the far version on its judgement before the
+    second read.** If that read cannot separate the two, ruling 3 gives the choice to the
+    maintainer.
+- **The rim matters, the nearness that matters covers everything the read leaves open, and
+  only a solve sizes it.**
+  - *Under the tips,* the rim must lie below the weighted tip's deepest swing, and in the
+    bass the weight's hang adds to that. On the model's swing (A1's tip ±11.3 mm) that is
+    at or below the near plane. A grounded rim wholly below 12 mm lies between the two
+    planes in potential and in every induced charge, at each reed position. The fundamental
+    is not strictly bracketed, being a difference of flanks past the slot; the review
+    expects it inside.
+  - *Past the tips,* nothing stops the rim sitting at the casting's top level, drawn about
+    5.4 mm below the reed's underside. A1's tip, at 8 to 11 mm at ff in stage 10's and
+    stage 11's candidates, would then dip below the rim's top face, beside it. That case
+    lies outside the stored bracket on the near side, and no stored table bounds it.
+  - *Stored evidence that the closure acts past the tip:* in study G the spine added 1.2 to
+    2.9 dB to the planes' effect on A1's fundamental. Depth alone cannot dismiss a rim:
+    anything above the hammers is within 27.4 mm, and a full plane 36 mm down still moves
+    the law's value at −4.6 mm by 2.4 %.
+  - *The criterion is to be stated in the law and not in the fundamental,* since near the
+    far version's null (7.2 mm) no change of the tail is small in decibels. The measure is
+    the law's tail asymmetry, C(+8) − C(−8): −4.2 to −5.2 pF/m at the far version and +2.4
+    to +2.7 at the near one.
+  - *Its prediction, registered on its own side before any solve,* for the far version with
+    the rim added: an edge 0 to 8 mm past the tips at the drawn level moves that asymmetry
+    at least half way toward its near-version value; an edge 25 mm or more past moves it
+    under a tenth of the way.
+- **What the second read should seek,** wherever the edge lies within about 25 mm of the tips
+  (a rule of thumb: the comb's 8 mm or so of finger, a 2 to 4 mm spine gap, and the tip's
+  reach):
+  - the edge against the tip to about ±2 mm, which is half a bass reed's width;
+  - the depth of the bar's top face at the edge to about ±1 mm, where a scale exists;
+  - whether that face is one level or steps down past the window;
+  - the same at reed 1 and near reed 14, in case the edge runs straight and the tips do not;
+  - beyond 25 mm, "far" is enough;
+  - what the comb is fixed to. The split-bar patent insulates the pickup from the support by
+    bushings and a pad, so in that design the casting reaches the comb. If the 200A does
+    the same, the bar runs under the comb past the tips, which is the near case.
+  - Reed 1 has a term of its own: the shield's bent end piece, below the reed plane beside
+    it. Neither plane describes A1's end. C2 is three reeds in.
+- **A part off the piano stands for the assembled instrument on this question.** The edge's
+  place against the tips and the bar's depth under them are fixed by the casting, the screw
+  seats and the reeds' own set; mounting the bar adds nothing between them. Two conditions:
+  - the reeds are that bar's own, since a replacement of another make may differ in length;
+  - the comb's position against the edge is recorded too. A solve needs both, and a view
+    with the comb off loses it unless the comb's mounts are read.
+  - The end piece and the bracket are not carried off the piano.
+  - Whether it matters that the rule was written after the first result is the methods
+    reviewer's, and is asked.
+- **On this work's guess** that the edge lies past the tips: sound in form, as a clearance
+  argument, and the weights hanging down make it stricter. Two premises are weaker than the
+  argument.
+  - The 2.4 mm is a drawing value, probably of the end profile. A far side that steps down
+    past the window could put a rim under the tips below any swing, and the drawn slab
+    leaves room for a step to 12 to 16 mm.
+  - "Several millimetres" is the model's swing. No real 200A bass swing is held.
+  - So the guess holds for a plain slab with the window cut through it, and does not exclude
+    a stepped far side. And if it holds it does not close the item: past the tips is the
+    case the bracket does not cover, and how far past is the figure.
+
+**The second read amended at the physics review's word (2026-11-28, before any report of it is
+back).** Disclosed: the reader has had the held items since the list above and may have opened
+them; this work has opened none.
+- **Added to what is read:** the precision sought (the edge against the tip to about ±2 mm,
+  the top face's depth to about ±1 mm where a scale exists); whether the bar's top face is
+  one level or steps down past the window; reed 1 and a reed near 14; what the comb is fixed
+  to, and where the comb sits against the edge.
+- **Added to what counts:** the reeds must be that bar's own. A view with the comb off counts
+  for the edge against the tips and not for the comb's place.
+- **The outcomes keep their recorded meanings,** read with the review's correction: an edge
+  past the tips is not the far version confirmed. It is the case outside the bracket, and the
+  distance past is the figure.
+- **Where the far closure stands meanwhile:** an unresolved bracket, with a weakened
+  judgement for the far version and no move of the shipped plane. A solve with the rim is
+  D2's second step; it waits on the second read's positions and on the maintainer's go.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
