@@ -8627,11 +8627,12 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
   - *The arms spread by more than 0.25:* no. The spread is 0.21, and nearly all of it is the
     edge's position (R1 to R3). The top's level moves A by 0.03 (R1 to R2), and the draw-back
     by 0.03 (R1 to R1′).
-    - **Qualified 2026-11-29 (the methods reviewer, after the far-face check):** over 0.25 at
-      36 mm and growing with the domain's length (0.213, 0.238 and 0.254 at 12, 24 and
-      36 mm); the converged value is not shown. This outcome's registered meaning, that the
-      rim's position matters and the measurement to get is its edge and top level on a
-      200A, is already being acted on through the third read.
+    - **Qualified 2026-11-29 (the methods reviewer, after the far-face check, as amended the
+      same day):** over 0.25 at 36 mm through the far end's drift (0.213, 0.238 and 0.254 at
+      12, 24 and 36 mm, while the spread in absolute A is steady at 2.04 to 1.99 pF/m);
+      undecided until the far end converges. A registered line cannot be decided by movement
+      that belongs to its reference and not to the arms. The course is unchanged: the third
+      read is the measurement this outcome would call for.
   - *A beyond the near value:* no.
 - **The guesses.**
   - *The physics review's hold, all three:* R2 at least half way (0.88); R1 at least half way
@@ -9097,6 +9098,63 @@ physics review's design). It runs only on the maintainer's go. A sizing; it ship
 - **Seen before this registration:** everything above.
 - **Cost:** 48 points; the largest domain has about three times the unknowns, about 5 GB a
   point. About 15 to 20 minutes, two at a time, one thread each.
+
+**The convergence run's registration, amended at the methods reviewer's rulings before any run
+(2026-11-29).**
+- **The spread's crossing is not a verdict.** The fraction's line is undecided until the far
+  end converges (the reviewer would rule the same had the drift pushed it under 0.25). The
+  comparison in absolute A is a report and does not stand in for the registered line.
+- **The rim study's registered outcomes are decided once, at the converged lengths:** half
+  way, a tenth, the spread over 0.25, and beyond the near value, each read on the fraction
+  with the far end converged. If the far end is not converged at 108 mm they stay
+  undecided.
+- **A noise floor.** A quantity whose last two steps are both under 0.001 pF/m counts as
+  converged whatever its ratios. That figure is the grid's own error in A between like
+  runs: known answer 3's residual was at most 0.0006 pF/m. Without it the near end and the
+  screened arms, whose steps are tiny, could read "not converged" on ratios of noise.
+- **The bar matches the precision quoted.** The result is quoted to 0.1 pF/m, and the bar on
+  the change still to come stays at 0.05. Chosen before the run, in place of quoting to
+  0.01 against a bar of 0.005.
+- **The test is applied to the quantity reported:** each arm's A less the near end's, as
+  well as each A, since the two errors can cancel or add.
+- **One more known answer:** the root option at 12 mm with the far face at 36 mm reproduces
+  the stored runs made at those faces. The comparison that isolates the root face's first
+  step rests on it.
+- **Not ruled now:** what the verdicts read at −120 mm mean once the far stand-in converges.
+  That waits on the run and the physics review; until then they carry the standing caveat.
+
+**The shipped near law's end correction against the faces: a check, registered 2026-11-29 at
+the methods reviewer's ruling. It runs after the convergence run, and only on the maintainer's
+go. It ships nothing.**
+- **Why:** it is a numerical error of unknown size in a shipped table, against margins of
+  0.07 dB. Every shipped section's 3D end correction was made with both faces at 12 mm. The
+  convergence run's readout at ±8 mm cannot settle it, because criterion 2 at C2 reads the
+  law across 2.4 to 8.8 mm of swing.
+- **The face distance:** the shortest length in the convergence run at which the near end's A
+  meets that run's test, noise floor included. Both faces at that distance.
+- **The check.**
+  1. The end correction is re-derived at shipped settings (h 0.1 mm, the shipped knots, each
+     section's shipped comb, the near plane) for all four sections. A section may be left
+     out only if the physics review sizes its step at 12 mm under the band and says so for
+     that section.
+  2. *Known answer:* the same code with the faces at 12 mm reproduces the shipped table.
+  3. The law is rebuilt, and criterion 2 at C2 is read again, both parts, with the unchanged
+     tool, on the instruments the record stands on: the branch's instrument, stage 10's
+     candidate and stage 11's. C4 is read too, since the tool scores both notes; that is
+     this work's addition.
+- **What each outcome would mean.**
+  - *Every margin moves by under 0.01 dB* (C2's band): the item is closed for the shipped
+    law, with a label.
+  - *Over the band and no verdict flips:* the margins carry the change as a label.
+    Re-deriving the shipped table is then a separate step, on the maintainer's go, with its
+    attribution in the changelog.
+  - *A verdict flips:* it goes to the methods reviewer and the physics review.
+- **Also reported:** each section's largest change in its law over its range.
+- **Guesses (this work's):** the largest margin change at C2 lies between 0.005 and 0.03 dB;
+  no verdict flips on the branch's instrument or on stage 10's candidate; stage 11's
+  candidate, which sits 0.016 dB over its bar, is the one that could.
+- **Cost:** about 200 points of 3D solve at about 10 s each, two at a time; four table
+  rebuilds; three engine builds scored. Under an hour.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
