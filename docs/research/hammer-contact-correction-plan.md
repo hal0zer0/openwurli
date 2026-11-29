@@ -8104,6 +8104,25 @@ and the additions stand. Two gaps are closed here, before the reader reports.**
   frame is reported with what it shows, labelled "the reeds' origin not shown", and does not
   count for where the tips lie.
 
+**Gap (b), closed by the physics review's wording (2026-11-28, before any report of the second
+read; no fetched material for it had reached this work).** It replaces the strict interim
+reading just above.
+- **The condition, reworded:** "the factory's reeds for those positions", and narrowed to the
+  reeds measured, which are reed 1 and the one near 14.
+- **How a frame shows it:**
+  - by the source's word that the reeds are original; or
+  - by the measured reed's tip running with its neighbours' tips (for reed 1, with reeds 2
+    to 4 carried on), no reed standing out of the run by more than the ±2 mm sought. The
+    review's reason, an inference: a reed of another length breaks the run.
+  - The held table of reed lengths also serves where a scale exists, but only to its own
+    accuracy, and its length datum is undocumented.
+- **What a frame carries that cannot show it:**
+  - in full, what belongs to the casting alone: the edge against the screw seats, the top
+    face's level, and any step down;
+  - the tips' place against the edge only as a derived placement, as for a bar without its
+    reeds: the factory length carried from the seat, and labelled so;
+  - what the frame shows of the tips, as a report labelled "the reeds' origin not shown".
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
