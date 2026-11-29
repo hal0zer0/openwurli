@@ -9613,6 +9613,50 @@ the convergence run's output is read.**
   - *Settings:* the length from step 1, the spine from step 3, the geometry and its label
     from step 5.
 
+**The physics review's two statements for the later steps (2026-11-29; it has seen nothing of
+the convergence run, and neither has this work yet).**
+- **For step 2: at the near plane one face distance serves all four sections.**
+  - The rate of convergence is the slab's (textbook). For each 24 mm on the faces it is
+    exp(−2π·24/H): 0.0030 for reeds 1 to 20 (H 25.975 mm), 0.0026 for reeds 21 to 42
+    (H 25.3 mm), 0.0031 for reeds 43 to 64 (H 26.125 mm).
+  - The amplitude that reaches the faces is no larger outside the bass (an inference:
+    smaller swings, a thinner middle plate, the same polarising voltage).
+  - *A check at no extra run:* each section's largest change in its law from 12 mm to the
+    fixed length is reported. If a section outside the bass changes more than the bass
+    section does, the argument is wrong and that section is re-solved at the next length.
+    Its guess, on its own side: none does.
+  - This holds at the near plane only. At −120 mm the rate is about 0.33 for each 24 mm.
+- **For the second tier: how a closure's solve becomes a law. One additive construction,
+  the same for every closure, with one scale.**
+  - *Why not the shipped form* (the fine 2D table times the 3D-to-2D ratio, normalised at
+    rest): at rest that ratio carries the rim's static charge between spine and rail (43 to
+    56 pF/m on R1). Dividing by it would scale each member's signal by a factor of its own,
+    and the ratio's shape would turn the static charge into a spurious signal.
+  - *The construction,* for each closure X (the near plane as a control, and the three
+    members) on identical faces, spine and knots:
+    L_X(u) = C0 + κ { [Q3D_X(u) − Q3D_X(rest)] + [δ_X(u) − δ_X(rest)] }.
+    - δ_X is the fine 2D table less the coarse 2D solve on X's own grid lines, for X's own
+      section: the near plane's for the control, the far plane's for the members, since no
+      section passes over the rail. It carries the fine table's resolution near rest.
+    - κ is the near control's 2D charge at rest over its 3D charge at rest, the shipped
+      law's own scale: one constant for all four, so that the closures differ only in how
+      they depend on u.
+    - C0 is the shipped law's value at rest, so the engine sees the same value at rest.
+  - *A control before any member's law is read:* the near plane's law built this way is
+    scored on criterion 2 at C2 against step 2's re-derived law in the shipped form, at the
+    same faces and spine. Margins agreeing within the band: the construction is neutral.
+    Otherwise the difference is reported, and the members are read against the near law
+    built this way. Its guess: they agree within 0.01 dB on all three instruments.
+  - *The comb:* the shipped bass comb (fingers 10.9 mm, tip 8.9 mm, the spine 2.0 mm past
+    the tip), the 200A's own read and the law's own. The spine gap is 2.0 mm on both combs,
+    so the set carries over unchanged. It would move step 4 onto that comb before it runs,
+    so that one set of solves serves both tiers; accepting that change is the methods
+    reviewer's. Steps 1 and 3 can stay on the study's comb.
+  - *The level anchor* is re-held as the stage pipeline does. *Reeds 15 to 20* keep the
+    shipped law, since only reed 4's law enters C2's reading.
+  - *C4 as a known answer:* its section is unchanged, so its margin must not move. If it
+    does, the pipeline has a coupling.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
