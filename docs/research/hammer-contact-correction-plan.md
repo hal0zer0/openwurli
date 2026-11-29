@@ -10364,9 +10364,31 @@ the ruling on strikes of more than one contact applied in the loop.**
     let-off's reading.
 - **So, on the old table, the three layers so far:** the gate alone changes the soft corner and
   the report-only centre; the one-contact rule then changes the short-contact corner and
-  removes the upper k corner; the candidate and three corners come through both unchanged.
-  The table's own effect waits on the final table.
+  leaves the upper k corner with none within the limit of built pairs; the candidate and
+  three corners come through both unchanged. The table's own effect waits on the final
+  table.
 - **Compute:** 63 minutes, most of it the upper k corner's 22 attempts.
+- **The methods reviewer, after checking the loops' outputs and the tool (2026-11-29):
+  accepted.**
+  - *The limit is counted as the stored loop counted it:* the tool counts a passed-over pair
+    toward the limit, so 22 passed over and 3 tried make the 25. No change after the fact.
+  - *The wording for the upper k corner is "none within the limit of built pairs", around its
+    target.* "Cannot be built" would be stronger than the evidence: the 22 pairs lie within
+    a distance of 0.154 of the target, where the pool's weighted median distance is 1.373.
+    The loss stands as the rule's effect, with the limit untouched, as for the soft corner.
+  - *Passed-over pairs in the candidate's and the other three corners' loops are not
+    relabelled at this layer.* Under the rule a pass can only become unresolved and a fail
+    on a resolved note stays a fail; neither is an accept, so no earlier pass-over can
+    become the accepted pair, and these readings are not weighing terms. The combined
+    re-run executes every loop under the rule, and the right labels come out there.
+  - *For the combined re-run, a change to the tool's record:* a skip is to carry its reason
+    into the tool's log and output, so that the stage's own record does not call an
+    unresolved pair a block. Today the loop's own file is the record.
+  - *Two labels for reports and listening.* The k bracket is one-sided on the old table,
+    lower k only; its upper side "lies where the model does not resolve the let-off at its
+    fastest key". And the short-contact corner and the stiff-felt corner now share a
+    proposal (17635) in different splits; if both go into a listening set the listener is
+    told beforehand, so that a likeness between them is not heard as a finding.
 
 **The fifth read, the shield over the bass pickup: the reader's report (2026-11-29). On the
 technician's 200A the shield's underside is about 4.4 mm above the pickup's top face, not
