@@ -9317,6 +9317,55 @@ calls a 200A; one report comes close.**
 - **Against this work's guess:** no view found is of a 200A, as guessed. The rest waits on
   the reader.
 
+**The fourth read, its first part: the reader's report (2026-11-29). On a 200-series bass bar
+the rear rail is continuous, its holes sit where the technician's 200A has its seats, and
+its edge runs a few millimetres past every tip. Every figure is a report: the source never
+calls the unit a 200A.**
+- **The bar is the bass bar,** by two cues: 31 reeds from the end with the longest, and plain
+  tips up to about reed 20 with weighted tips beyond. The rear rail is the far one, past
+  the tips, with the small holes. Cross-webs divide the window at 12|13 and 23|24.
+- **The scale:** the local reed pitch along the bar as imaged. Along the reeds the view's
+  foreshortening is not determined, so figures along the reeds are given as imaged, and the
+  ±1 mm sought is not met for them.
+- **1. The rail is continuous.** Its inner edge, located between 27 pairs of reeds, is
+  straight within a quarter of a pixel, where a 3 to 4 mm step would be about 3 pixels.
+  There is no step at 7|8 or 14|15, and no relief or boss at any hole.
+- **2. Seven holes along the rail,** at slots 1.75, 7.49, 13.14, 18.86, 21.93, 26.44 and 30.95.
+  - The first four are 5.65 to 5.74 pitches apart, and they coincide with the technician's
+    200A seats (at 2.11, 7.77, 13.4 and 19.0) within 0.1 to 0.4 pitch. No hole is seen where
+    the pickup's joint sits.
+  - Their centres lie 0.9 to 1.1 pitch behind the inner edge as imaged; over a plausible
+    range of the camera's focal length that is 10.4 to 13.2 mm.
+- **3. The edge runs past every tip measured** (reeds 1 to 22, and four beyond).
+  - The gap from tip to edge, as imaged: 0.23 to 0.30 pitch for reeds 1 to 10, 0.31 to 0.39
+    for reeds 11 to 18, 0.36 to 0.44 for reeds 19 to 22. Taken at face value that is 3.3 to
+    4.2 mm, 4.4 to 5.4 mm and 5.1 to 6.2 mm. Reed 4: 0.25 pitch.
+  - The rise toward reed 20 holds for every focal length tried.
+  - Tips and edge run parallel, and neither steps where the reed lengths step. The
+    technician's comb ends do step; that is another unit, and another part.
+- **4. The rail's top against the reed seat: cannot be seen.**
+- **5. The plates lying off the instrument:** on the long comb whose shape matches the
+  technician's shield, the holes are 0.59 to 0.82 pitch behind the adjacent notch ends (8.3
+  to 11.5 mm) and 5.70 pitches apart, as on the technician's unit. Which piece is the
+  pickup cannot be told beyond that shape match.
+- **The reader's inference, not shown:** on this span the rail has holes only at the shield's
+  seat positions, so any pickup screw into the rail shares them, or the pickup is held
+  otherwise.
+- **Against the registration and the two premises.**
+  - *Premise B, the rail runs on between seats:* shown on this unit. A report.
+  - *Premise A, the seats' screws end in the bar:* not seen directly, but the rail has holes
+    at the seats' positions. A report, and an inference from it.
+  - *Where the edge is, as a placement built from two units:* this bar's tip-to-edge gap
+    (3.3 to 4.2 mm for reeds 1 to 10, as imaged) less the technician's tip-to-slot-end gap
+    (2.0 and 1.5 mm at reeds 1 and 2) puts the edge about 1 to 3 mm past the slot end
+    there. That is inside the range the arms cover. It is a derived placement from a
+    report, and it carries the unread foreshortening.
+  - *This work's guesses:* the rail runs on, right on this unit; the holes 4 to 7 mm behind
+    the edge, wrong (10.4 to 13.2 mm); no 200A view, right.
+- **It goes to the physics review.** Nothing counts for the 200A by the rule, and whether the
+  series shares its bass casting is not established; the matching hole positions are the
+  one piece of evidence that it may.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
