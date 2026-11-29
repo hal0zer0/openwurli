@@ -9464,6 +9464,113 @@ its own juncture.
 - **The scoring** of the registered test was written before the run and tried on made-up
   sequences only.
 
+**The sequence's later steps, registered 2026-11-29 while the convergence run is still running
+and before its output is read. Each goes to the methods reviewer before it runs.**
+
+*Step 2, the shipped-law check, made concrete* (it amends the registration above).
+- **Two table sets** carry an end correction made with the faces at 12 mm: the tree's shipped
+  set, and the set at the technician's side gaps, on which the standing builds are scored.
+  Their bass sections (reeds 1 to 14 and 15 to 20) are the same, corner and all; their
+  middle and treble sections differ in side gap and have their own corners.
+- **The runs:** the six stored corners re-solved at their own settings (the shipped 51 knots,
+  h 0.1 mm, the near plane) with the multigrid solve and both faces at the distance step 1
+  fixes. If step 1 does not fix one, this step is not run and goes back to the methods
+  reviewer.
+- **Known answers.**
+  1. The multigrid solve reproduces each of the six stored corners with the faces at 12 mm,
+     by the standing check.
+  2. Chaining the stored corners reproduces both stored table files exactly, and the tree's
+     emitted tables byte for byte.
+  3. This work's copy of the stage pipeline, given the stored table, reproduces the stored
+     score of the branch's instrument at the near plane within 0.001 dB in criterion 2's fall
+     and rise at C2 and C4. (Three stages' runs of that build agree to the six decimals
+     stored.)
+- **The scoring:** the stage pipeline at the near plane with the unchanged tool, the level
+  anchor re-held as that pipeline does, on the branch's instrument, stage 10's candidate and
+  stage 11's, with the technician's-gaps table rebuilt on the re-derived corners.
+- **The standing readings at C2,** stored: the branch's instrument fails by 0.112 dB; stage
+  10's candidate passes by 0.068 dB; stage 11's sits 0.001 dB over, inside the 0.01 dB band,
+  so it is undecided already. (This work's guess above gave stage 11's margin as 0.016 dB;
+  that was wrong.)
+- **States and flips,** as the stage pipeline defines them: a fail, a pass, or undecided when
+  the margin is within the band. A flip is a resolved reading landing on the other resolved
+  side. A move into or out of the band is listed and is not a flip.
+- **The readout:** per instrument, the change in criterion 2's fall margin and in its largest
+  rise at C2, and at C4; and each section's largest change in its law, for both sets. The
+  outcomes are as registered.
+
+*Step 3, the spine's width* (the physics review's design).
+- **Why:** the model's spine is 1 mm along the reed; a real back strip runs about 10 mm or
+  more behind the slot ends. With a rim's edge past the slot end, the strip's underside
+  faces the window across the gap, where the model leaves the region open to the plate
+  above.
+- **The runs:** R1, R3, the near end and the far end at u = ±8 mm, h 0.1 mm, the multigrid
+  solve, with the spine 10 mm along the reed in place of 1 mm, at the length step 1 fixes
+  for the arms (108 mm if it fixes none, and labelled so). The far face stays the same
+  distance beyond the spine's far side.
+- **The tool** gains an option for the spine's length, off by default. Known answers: the
+  default path re-solves stored points with a difference of zero; the option at 1 mm
+  reproduces a stored run.
+- **The readout:** for R1 and for R3, A less the near end's own A, with the wide spine less
+  with the narrow one. Also reported: each end's own change.
+- **The bar, the review's:** R3's change under 0.1 pF/m, which is the precision the result is
+  quoted to and a hundred times the grid's noise in A.
+- **What each outcome would mean.**
+  - *R1's and R3's changes both under 0.1 pF/m:* the 1 mm spine stands, and step 4 uses it.
+  - *Either over:* step 4's members are solved with the 10 mm spine, the change is reported,
+    and the review is asked whether a second width is needed, since the real strip's own
+    width is known only from a report.
+- **Guesses.** The physics review's, on its own side: R1's change under 0.1 pF/m and R3's
+  more. This work's: R1 under 0.05; R3 between 0.1 and 0.6; the near end's own A changes by
+  under 0.05 and the far end's by more than 0.3.
+
+*Step 4, the report-grade set's own extremes, at all knots* (the methods reviewer's remedy).
+- **The set,** on the study's comb: the edge 0.5 to 3.3 mm past the slot end, the top 0.6 to
+  6.0 mm down. Report grade: a 200-series bass bar not established as the 200A's.
+- **Solved:** the near extreme (edge 0.5 mm out, top 0.6 mm down), the far extreme (edge
+  3.3 mm out, top 6.0 mm down), the centre (edge 1.9 mm out, top 3.3 mm down), and the near
+  end, each at the shipped 51 knots, h 0.1 mm, the multigrid solve, at the length step 1
+  fixes and with the spine step 3 leaves. Fifty-one knots, not nineteen, because the
+  readouts include H2 and H3 at small swings, which a coarse spline near rest would not
+  carry; the shipped correction's knot convergence was shown on those 51.
+- **The readouts,** the definition's: for a sine swing about rest, from a natural cubic spline
+  through the knots of the raw 3D charge: H1 in dB against the near plane's at the same
+  swing, and H2/H1 and H3/H1 in dB against the near plane's. Read at swings of 2.4, 3, 4, 5,
+  6, 7, 8 and 8.8 mm, the span that criterion 2's windows cross at C2 on the three standing
+  instruments; and at 10 and 11.9 mm as reports beyond that span. Quoted to 0.1 dB.
+- **The interior check:** at every swing in the span the centre's three readouts lie between
+  the two extremes', with 0.1 dB of slack. If they do, the extremes stand for the set,
+  labelled "checked at one interior member". If not, the set needs a grid, which is not
+  run under this registration.
+- **What is reported.**
+  - *For the near plane, the first tier as a description:* the largest differences from each
+    extreme over the span, beside the review's 1 dB and 2 dB. It is labelled a description,
+    on the report-grade set.
+  - *The spread a rim law would carry:* the difference between the two extremes in each
+    readout at each swing.
+- **Not in this step:** the second tier, the reading of criterion 2 at C2 under each member's
+  law. It needs a law table built from a rim's solve, which is a further registered step.
+- **Guesses (this work's):** the centre lies between the extremes at every swing; the near
+  plane's H1 is within 1 dB of both extremes up to 7 mm and more than 1 dB above the far
+  extreme at 8.8 mm; the extremes differ by 1 to 3 dB in H1 at 8.8 mm.
+
+*Step 5, the pair at one tip-to-edge distance* (the physics review's design; optional).
+- **The question:** whether the tip-to-edge distance alone governs, so that a reed's own tip
+  gap, unread for C2's reed, need not be known separately.
+- **The pair,** both with the rim's top 0.6 mm down and the tip 3.5 mm from the edge: one on
+  the study's comb (tip 2.0 mm short of the slot end) with the edge 1.5 mm past the slot
+  end; one on a comb with the tip 4.0 mm short and the edge 0.5 mm in front of the slot end.
+  Each with its own near end, at u = ±8 mm, at the length step 1 fixes.
+- **The readout:** each arm's A less its own near end's, and the difference between the two.
+- **What each size would mean.**
+  - *Under 0.1 pF/m,* the precision quoted: the distance governs at this readout.
+  - *From 0.1 to 0.5:* it governs roughly, and the difference is the error of using the
+    distance alone.
+  - *Over 0.5,* a quarter of the spread between R1 and R3: the tip gap and the edge matter
+    separately, and C2's unread tip gap matters.
+- **Guesses.** The physics review's, on its own side: under 0.5 pF/m. This work's: between
+  0.1 and 0.4.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
