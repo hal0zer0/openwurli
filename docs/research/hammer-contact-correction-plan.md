@@ -10311,6 +10311,85 @@ technician's 200A the shield's underside is about 4.4 mm above the pickup's top 
 - **It goes to the physics review,** for the comb and shield that step 4 and the shipped law
   should carry. A change of any 2D table is the maintainer's go.
 
+**The physics review on the fifth read (2026-11-29; no solve run; the grades are its own). The
+shield is expected to be the largest single change to the bass law yet. A notched-shield 2D
+section comes first, on the maintainer's go.**
+- **A correction of its own:** its "gap at most the band over the tangent of the tilt" was
+  not a bound; the reader is right that an offset in plan of either sign adds to it.
+- **What the read changes.** A bass reed's up-swing passes through the shield. Its top
+  reaches the shield's underside at about u = 5.7 mm and clears the shield's top at about
+  7.2 mm. Between, it sits in a grounded notch about 0.8 mm from the metal on each side,
+  against 0.27 mm in the pickup's slot; a notch cut wider than the slot so that the reed
+  can pass fits that (an inference). Criterion 2 at C2 reads swings of 2.4 to 8.8 mm,
+  straight across that crossing.
+  - *Its guess, on its own side:* the 2D law's odd part at ±8 mm moves by over 20 %.
+- **The order, which matters.**
+  1. *The notched-shield 2D section,* with its top converged. The side gaps go into it,
+     being parameters of the section. It changes the shipped 2D tables, so it needs the
+     maintainer's go.
+  2. *The 3D tool's shield,* and then the faces checked again: with the shield, the region
+     above the reed inboard of the shield's teeth is an open slab up to the top, the root
+     face's rate is set by that height, and 108 mm cannot be carried over unchecked.
+  3. *The 3D end terms on that geometry:* the spine's width, applied again; the family in
+     the tip gap; and the rim set, which is step 4.
+  4. *One table change* carrying the faces, the spine, the shield, the tip gaps and the side
+     gaps, each sized and attributed separately.
+  - The 3D end terms cannot be sized first: step 3 showed that the upper closure sets the
+    spine's effect, and the tip-gap and rim terms are end terms of the same kind.
+- **The 2D section's geometry,** for reeds 1 to 14 and 15 to 20, the bar where the shield was
+  read:
+  - a grounded plate 1.0 mm thick, its underside 4.4 mm above the pickup's top face; a notch
+    5.45 mm wide centred on the reed; teeth over the fingers;
+  - *above the shield, nothing in evidence.* The old 12.7 mm plate is dropped: it was the
+    shield's stand-in, and kept it would put ground about 7 mm over the shield where none
+    is known. A far top plane at a converged height takes its place, sized in a series
+    (about 24, 48 and 96 mm over the fingers' top, 192 mm if needed). Slow convergence is
+    expected: the part of the notch's leakage that is uniform across the section falls only
+    as one over the top's height.
+  - the lower closure as now;
+  - *dimensions:* the notch's width is nested (a narrower notch has more metal, so the
+    charges are ordered), extremes 5.3 and 5.6 mm, the 214's 6.2 mm being a report outside
+    them. The height is not nested: it is sampled at 2.8, 4.4 and 6.0 mm with the interior
+    check, and no theorem orders the charges. The thickness is fixed at 1.0 mm;
+  - *knots:* a fine band where the reed crosses the shield, u from about 5.0 to 7.8 mm, at
+    the slot band's spacing. A feature in the law is expected there;
+  - *known answer:* a solid shield at the old plate's position, with the far top over it,
+    reproduces the stored tables.
+- **The 3D comb and shield for step 4, after the 2D section:** the notched plate; its teeth
+  ending 1 mm short of the pickup's tooth tips (the middle of what was read, labelled); its
+  back edge 19.5 mm behind the slot ends; its strip over the pickup's; the far top above.
+  The pickup's strip from about 10 mm to about 26 mm.
+  - Under the shield the slab over the strip's top is about 4.4 mm high, so the width should
+    stop mattering. *Its guess:* R1 and R3 less the near end move by under 0.05 pF/m from 10
+    to 30 mm. If so the width is fixed at 20 mm, labelled.
+  - *The set's dimensions for step 4:* the rim's edge and top, as now; the shield's height,
+    sampled; and the notch's width only if the 2D section shows it matters.
+- **Reeds 21 to 64: the 12.7 mm plate no longer stands by default anywhere.** It was an
+  estimate from video, and the one read puts the bass shield at a third of that height,
+  notched. The technician's frames already hint at a shield on the middle bar, and an
+  owner's account of none on the treble conflicts with one frame. So the upper closure of
+  those sections is an open item, and the same read is asked on the middle and treble
+  bars. It matters though they swing only ±4 mm: on the middle plate a shield 4.4 mm up
+  would have its underside about 1 mm above the reed at u = +4 mm, in the upper tail of the
+  law that C4 reads.
+- **What the tools need:** in 2D, a grounded notched plate given by its underside's height,
+  its thickness and its notch's half-width, and a far top's height in place of the fixed
+  plate; in 3D, the same plate with an extent along the reed and the far top above it.
+
+**The shield over the middle and treble pickups: a sixth read, registered 2026-11-29 before it
+is asked (the physics review's request). Frames already held; no fetch.**
+- **Asked of the drawing reader,** on the technician's 200A, for the bars of reeds 21 to 42
+  and 43 to 64, as the fifth read asked for the bass:
+  1. whether a shield plate stands over the pickup at all, per bar, and over which reeds;
+  2. if so, its height over the pickup, its notch width against the pickup's slot width,
+     and whether it is notched over the reeds;
+  3. if not, what conductor, if any, lies above the pickup within about 15 mm.
+- **What counts and what it can do:** the technician's unit counts for the 200A; anything else
+  is a report. It decides nothing. It says whether the upper closure of those sections'
+  laws is an open item of the same kind as the bass's.
+- **Guesses (this work's):** a shield stands over the middle bar at about the bass's height;
+  the treble bar's is not settled on the frames held.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
