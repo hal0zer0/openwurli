@@ -12,6 +12,8 @@ Geometry (mm; the 2D section's x and y, and z along the reed):
     spine     optional: the comb's common root at the plate potential, a plate across the whole cell in the
               finger layer, z in [tip + spine_gap, tip + spine_gap + SPINE_T_MM]
     z faces   zero flux (the reed runs on toward its root; open space beyond the tip)
+    rim       optional (--rim, off by default): a grounded block below the comb across the whole cell, the reed
+              bar's rear rim; y in [RIM_BOTTOM_MM, TOP], z from its face to the far z face
 "extruded" puts fingers and reed across the whole z span: the 2D section in 3D (known answer 1).
 
 Each point is solved twice on identical x and y grid lines: in 2D (per metre) and in 3D (per metre of finger,
@@ -40,6 +42,13 @@ Faster options, off by default so that a default run is unchanged:
     --far-h-max MM    the largest cell far from the conductors (0.5 mm as shipped). 4 mm cuts a -120 mm point's
                       unknowns 3.5 times and moves the 3D-to-2D ratio by 0.01 to 0.03 %: a different
                       discretisation, for sizing work.
+    --rim EDGE TOP    a sizing option (hammer-contact plan, "D2's second step"): the grounded rim, its face EDGE mm
+                      past the slot end (the spine's near face) and its top at y = TOP mm. EDGE "all" puts the
+                      block under the whole cell, a nearer far plane standing in the deep domain (a known answer);
+                      it is then part of the 2D section too. Otherwise the 2D solve is the section without the
+                      rim, on the rim's y lines. The grid gains a uniform-h core around the rim's top and its
+                      face. --rim-drawback moves the face out with the swing; --rim-grid-only keeps the grid lines
+                      and leaves the block ungrounded (a known answer).
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -107,6 +116,15 @@ def far_cap():
     """Keyword for the grid builders: empty at the shipped cap."""
     return {} if FAR_H_MAX_MM is None else {"h_max": FAR_H_MAX_MM}
 TMP_SUFFIX = ".tmp"          # the final file before its atomic rename
+RIM_BOTTOM_MM = -16.5        # the rim's underside, y: the reed bar's drawn slab runs to about here below the fingers'
+                             # lower face (service manual's end profile: reed underside to slab top about 5.4 mm,
+                             # slab about 10.5 mm; hammer-contact plan, "The window's far edge")
+RIM_DRAWBACK_COEFF = 0.62    # --rim-drawback: a swinging tip draws back RIM_DRAWBACK_COEFF * u^2 / RIM_REED_LENGTH_MM
+                             # (the physics review's figure for mode 1; a tip-loaded static shape gives 0.6)
+RIM_REED_LENGTH_MM = 74.9    # the model's reed 1 length, clamp to tip (hammer-contact plan, "Bass reed length")
+RIM_MIN_CELL_FRACTION = 0.25 # a rim's grid: no cell thinner than this fraction of h beside a free grid line, and a
+                             # drawn-back face nearer a spine face than that is placed on it (a shift the grid
+                             # cannot resolve). The default grid is left as it was, thin cells and all.
 
 
 def x_axis(W, g_s, h):
@@ -129,28 +147,84 @@ def graded(a, b, h, growth=1.15, h_max=0.5):
     return np.array(left + right[::-1])
 
 
-def y_axis(u, t_r, t_p, h, plane):
-    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond."""
+def y_axis(u, t_r, t_p, h, plane, rim_top=None):
+    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond.
+
+    rim_top adds a core around a rim's top face, and lines at its top and underside (see --rim)."""
     top = t_p + F.RF_ABOVE
-    cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
-    if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
-        lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
-        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top, **far_cap()),
-                                             [0.0, t_p, u - t_r, u]]))
-    (a0, a1), (b0, b1) = cores
-    lower = F.axis(a0, a1, h, min(plane, a0), a1, **far_cap())
-    upper = F.axis(b0, b1, h, b0, top, **far_cap())
-    ys = np.concatenate([lower, graded(a1, b0, h, **far_cap()), upper, [0.0, t_p, u - t_r, u]])
-    return F.merge_close(ys)
+    cores = [(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)]
+    lines = [0.0, t_p, u - t_r, u]
+    if rim_top is not None:
+        cores.append((rim_top - CORE_MARGIN_MM, rim_top + CORE_MARGIN_MM))
+        lines += [rim_top, RIM_BOTTOM_MM]
+    merged = []
+    for a, b in sorted(cores):
+        if merged and a <= merged[-1][1]:   # the cores touch: one core, as pickup_field2d
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    parts = []
+    for i, (a, b) in enumerate(merged):   # the lowest core grades down to the plane, the highest up to the RF plate
+        parts.append(F.axis(a, b, h, min(plane, a) if i == 0 else a, top if i == len(merged) - 1 else b, **far_cap()))
+        if i + 1 < len(merged):
+            parts.append(graded(b, merged[i + 1][0], h, **far_cap()))
+    ys = F.merge_close(np.concatenate(parts + [lines]))
+    return ys if rim_top is None else without_thin_cells(ys, lines, h)
 
 
-def z_axis(h, overlap, overhang, spine_gap):
-    """z lines: uniform h over every conductor end (with margins), graded out to the faces."""
+def without_thin_cells(grid, fixed, h):
+    """A rim's grid lines without cells thinner than RIM_MIN_CELL_FRACTION * h.
+
+    The free line of a thin cell is dropped. Fixed lines (conductor faces, the rim's own lines, the domain's faces)
+    stay, so a thin cell between two of them stays too: it is the geometry."""
+    fixed = np.concatenate([fixed, grid[[0, -1]]])
+    is_fixed = [bool(np.isclose(fixed, g, rtol=0.0, atol=F.GRID_MERGE_MM).any()) for g in grid]
+    kept = [0]
+    for i in range(1, len(grid)):
+        if grid[i] - grid[kept[-1]] >= RIM_MIN_CELL_FRACTION * h:
+            kept.append(i)
+        elif is_fixed[i] and is_fixed[kept[-1]]:
+            kept.append(i)
+        elif is_fixed[i]:      # the free line before it gives way
+            kept[-1] = i
+    return grid[kept]
+
+
+def z_axis(h, overlap, overhang, spine_gap, rim_edge=None):
+    """z lines: uniform h over every conductor end (with margins), graded out to the faces.
+
+    rim_edge adds a rim's face: a line there, and the uniform run carried out to it (see --rim)."""
     tip = overlap + overhang
     far = tip if spine_gap is None else tip + spine_gap + SPINE_T_MM
     edges = [0.0, overlap, tip] + ([] if spine_gap is None else [tip + spine_gap, far])
-    zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
-    return F.merge_close(np.concatenate([zs, edges]))
+    fine_hi = far
+    if rim_edge is not None:
+        edges.append(rim_edge)
+        fine_hi = max(far, rim_edge)
+    zs = F.axis(-CORE_MARGIN_MM, fine_hi + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
+    zs = F.merge_close(np.concatenate([zs, edges]))
+    return zs if rim_edge is None else without_thin_cells(zs, edges, h)
+
+
+def rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap):
+    """A rim's (top y, face z, grounded) at reed position u; face z None is the whole cell along the reed.
+
+    rim: (edge past the slot end in mm or None, top y, drawback, grounded), from --rim and its two switches."""
+    edge, top, drawback, grounded = rim
+    if edge is None:
+        # A far plane standing in the deep domain: it stands where the default grid puts a far plane at `top`. That
+        # is `top` itself except where the reed's core reaches below it (the plane then gives way to the core's
+        # lower edge) and where F.axis' last graded step lands just past the face (by under 0.1 mm).
+        return float(y_axis(u, t_r, t_p, h, top)[0]), None, grounded
+    assert spine_gap is not None, "a rim's face is placed from the slot end: --spine-gap is needed"
+    slot_end = overlap + overhang + spine_gap
+    z = slot_end + edge
+    if drawback:
+        z += RIM_DRAWBACK_COEFF * u * u / RIM_REED_LENGTH_MM
+        for face in (slot_end, slot_end + SPINE_T_MM):
+            if abs(z - face) < RIM_MIN_CELL_FRACTION * h:
+                z = face
+    return top, z, grounded
 
 
 def operator(axes):
@@ -208,22 +282,31 @@ def charges(axes, finger, reed, grounded):
 
 def solve_point(args):
     """One u: the 2D section per metre and the 3D cell per metre of finger, on the same x and y lines (pF/m)."""
-    section, u, h, plane, extruded, overlap, overhang, spine_gap, g_s_override = args
+    section, u, h, plane, extruded, overlap, overhang, spine_gap, g_s_override, rim = args
     s = F.CHOSEN[section]
     W, t_r, t_p, g_s = s["W"], s["t_r"], s["t_p"], s["g_s"]
     if g_s_override is not None:  # another side clearance for the section (plan §5q part 1)
         g_s = g_s_override
     xe, tol, t0 = W / 2, 1e-9, time.time()
-    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane)
+    rim_top = rim_edge = None
+    rim_grounded = False
+    if rim is not None:
+        assert not extruded and plane < RIM_BOTTOM_MM, "a rim stands in a deep, unextruded domain"
+        rim_top, rim_edge, rim_grounded = rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap)
+    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane, rim_top)
     # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
     X2, Y2 = np.meshgrid(xs, ys, indexing="ij")
     f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
     r2 = (X2 <= xe + tol) & (Y2 >= u - t_r - tol) & (Y2 <= u + tol)
     g2 = np.isclose(Y2, ys[0]) | np.isclose(Y2, ys[-1])
+    if rim_grounded and rim_edge is None:   # a block under the whole cell is part of the section
+        g2 |= (Y2 <= rim_top + tol) & (Y2 >= RIM_BOTTOM_MM - tol)
+        assert not (g2 & (f2 | r2)).any(), f"the rim meets the reed or the fingers at u {u}"
     m2, t2, _, res2 = charges([xs, ys], f2, r2, g2)
     # 3D
     tip = overlap + overhang
-    zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else z_axis(h, overlap, overhang, spine_gap)
+    zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else \
+        z_axis(h, overlap, overhang, spine_gap, rim_edge)
     X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
     finger = (X >= xe + g_s - tol) & (Y >= -tol) & (Y <= t_p + tol)
     reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
@@ -235,6 +318,12 @@ def solve_point(args):
                       (Z <= tip + spine_gap + SPINE_T_MM + tol)
     assert not (reed & finger).any(), f"reed and fingers overlap at u {u}"
     grounded = np.isclose(Y, ys[0]) | np.isclose(Y, ys[-1])
+    if rim_grounded:
+        block = (Y <= rim_top + tol) & (Y >= RIM_BOTTOM_MM - tol)
+        if rim_edge is not None:
+            block &= Z >= rim_edge - tol
+        assert block.any() and not (block & (finger | reed)).any(), f"the rim meets the reed or the fingers at u {u}"
+        grounded |= block
     m3, t3, free3, res3 = charges([xs, ys, zs], finger, reed, grounded)
     span = EXTRUDED_LZ_MM if extruded else overlap
     per_m = 2 * F.EPS0 * 1e12   # both x halves, F -> pF; 2D is already per metre (mm / mm)
@@ -243,7 +332,14 @@ def solve_point(args):
                seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
     if res3 is not None:   # recorded only for a multigrid solve, so a default run's rows are unchanged
         row.update(true_residual_2d=res2, true_residual_3d=res3)
+    if rim is not None:    # where this point's rim stood (it can move with u)
+        row.update(rim_top=rim_top, rim_edge=rim_edge)
     return row
+
+
+def rim_of(config):
+    """solve_point's rim from a run's recorded one (None: no rim)."""
+    return None if config is None else (config["edge"], config["top"], config["drawback"], config["grounded"])
 
 
 def verify(stored_path, jobs):
@@ -254,7 +350,7 @@ def verify(stored_path, jobs):
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
     tasks = [(stored["section"], r["u"], stored["h"], stored["far_below"], stored["extruded"], stored["overlap"],
-              stored["overhang"], stored["spine_gap"], stored.get("g_s")) for r in picks]
+              stored["overhang"], stored["spine_gap"], stored.get("g_s"), rim_of(stored.get("rim"))) for r in picks]
     if jobs > 1:
         with Pool(jobs) as pool:
             new = pool.map(solve_point, tasks)
@@ -351,6 +447,13 @@ def main():
                     help="CG preconditioner: jacobi (every stored solve) or amg (needs pyamg; same system, same residual)")
     ap.add_argument("--far-h-max", type=float, default=None,
                     help="largest cell far from the conductors, mm (shipped: 0.5); a different discretisation")
+    ap.add_argument("--rim", nargs=2, metavar=("EDGE", "TOP"),
+                    help="a grounded rim below the comb: its face EDGE mm past the slot end ('all': the whole cell "
+                         "along the reed), its top at y = TOP mm; needs --spine-gap and a far plane below the rim")
+    ap.add_argument("--rim-drawback", action="store_true",
+                    help="move the rim's face out by the tip's draw-back at each u (0.62 u^2 / 74.9 mm)")
+    ap.add_argument("--rim-grid-only", action="store_true",
+                    help="keep the rim's grid lines and leave the block ungrounded (a known answer)")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
                     help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
@@ -368,6 +471,13 @@ def main():
                   overhang=a.overhang, spine_gap=a.spine_gap)
     if a.g_s is not None:  # recorded only when given, so a default run's file is byte-identical
         config["g_s"] = a.g_s
+    if a.rim is None and (a.rim_drawback or a.rim_grid_only):
+        ap.error("--rim-drawback and --rim-grid-only modify --rim")
+    if a.rim is not None:  # recorded only when given, so a default run's file is byte-identical
+        edge = None if a.rim[0] == "all" else float(a.rim[0])
+        if edge is None and a.rim_drawback:
+            ap.error("--rim-drawback moves a rim's face; a block under the whole cell has none")
+        config["rim"] = dict(edge=edge, top=float(a.rim[1]), drawback=a.rim_drawback, grounded=not a.rim_grid_only)
     if a.precond != "jacobi":
         config["precond"] = a.precond
         config.update(F.solver_versions())
@@ -376,8 +486,8 @@ def main():
     configure(a.precond, a.far_h_max)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
-    todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s)
-            for u in dict.fromkeys(a.u) if u not in done]
+    todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
+             rim_of(config.get("rim"))) for u in dict.fromkeys(a.u) if u not in done]
     if done:
         print(f"resuming {partial}: {len(done)} points done, {len(todo)} to solve")
     if a.jobs > 1:
@@ -392,6 +502,8 @@ def main():
             append_row(log, r)
     rows = [done[u] for u in a.u]
     geo = "extruded" if a.extruded else f"overlap {a.overlap} overhang {a.overhang} spine {a.spine_gap}"
+    if a.rim is not None:
+        geo += f" rim {config['rim']}"
     print(f"{a.section} h {a.h} plane {a.far_below} {geo}")
     for r in rows:
         print(f"  u {r['u']:+7.3f}: total 2D {r['total_2d']:9.4f} 3D {r['total_3d']:9.4f} (ratio {r['total_3d'] / r['total_2d']:.4f})"

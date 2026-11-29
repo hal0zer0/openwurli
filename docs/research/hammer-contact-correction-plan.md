@@ -8413,6 +8413,44 @@ another model in the series, so every figure is a report.**
   work said no better than ±0.3. The section could be told in one frame and probably in a
   second. The supplement added no depth figure.
 
+**The rim sizing study: the maintainer's go, and what was settled on reading the tool, before
+any run (2026-11-29).** The maintainer gave the go. Nothing below has seen a rim solve.
+- **The option:** `tools/pickup_field3d.py --rim EDGE TOP`, with two switches (the face drawn
+  back with the swing; the block left ungrounded). It is off by default. The default path's
+  grid lines are bit-identical to the committed tool's at 6880 cases (every section, both
+  planes, h 0.1 and 0.05, both far caps, 213 reed positions).
+- **The rim's grid,** which the registration did not name: a uniform-h core 0.6 mm either
+  side of the rim's top face, as around every conductor; lines at its top, its underside and
+  its face; the uniform run along the reed carried out to the face where the face lies
+  beyond it (R3, R1′); and no cell thinner than a quarter of h beside a free grid line.
+  Known answer 3 is the test of this grid.
+- **R1′ below the grid's resolution.** At ±0.5, ±1 and ±1.5 mm the draw-back is under a
+  quarter of h (0.002 to 0.019 mm), and the face is left on the spine's face there. At ±8 mm
+  it is 0.530 mm, placed exactly.
+- **The ends at ±8 mm.** The stored runs lack those knots, so both ends are solved again at
+  all nineteen with the multigrid solve. Known answer 2 is then read at every stored knot,
+  not at three.
+- **The near end is also solved at h 0.05 mm,** so that R1's fraction at h 0.05 is whole.
+- **Known answer 4 is placed by the stored run, not by the nominal −12 mm.** The stored near
+  run's ground does not stand at −12 mm at two of its seventeen knots.
+  - At u = −12 mm the reed's fine core reaches below the plane, and the tool moves the plane
+    down to the core's lower edge, −13.11 mm.
+  - At u = −9 mm the grid builder's last graded step lands 0.04 mm past the face, at
+    −12.04 mm.
+  - The block's top is put where the stored run's ground stood at each knot, by the tool's
+    own rule. The bar (0.1 %) is unchanged.
+- **Found in passing, and not chased here.** Both behaviours are in the grid builder the
+  shipped tables use, which solves point by point.
+  - In the shipped near-plane bass tables the plane gives way to the reed below
+    u = −10.89 mm, so those knots are solved with the plane 0.6 mm under the reed's underside
+    and not at −12 mm.
+  - At some knots within about 3 mm of a face, the face lands up to 0.06 mm off.
+  - A's knots (±8 mm) stand at the nominal faces at both planes at h 0.1 mm. At h 0.05 mm
+    the plate above lands 0.025 mm high at u = +12 mm only, alike in every arm.
+  - It goes to the physics review with the study's results.
+- **The scoring** (`local-docs/pickup-rev/rim/score.py`) was written before any run, with the
+  registered bars. The known answers run as one stage; the arms run only after they pass.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
