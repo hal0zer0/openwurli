@@ -9156,6 +9156,56 @@ go. It ships nothing.**
 - **Cost:** about 200 points of 3D solve at about 10 s each, two at a time; four table
   rebuilds; three engine builds scored. Under an hour.
 
+**The third read: the reader's report (2026-11-29). The seats sit 8 to 13 mm behind the slot
+ends. That bounds the rim's edge from the screw side, but not inside the range already
+solved.**
+- **The counting unit:** the technician's 200A, the only 200A set that shows the comb's spine
+  from above. The restoration shop's 200A has no such view and is excluded.
+- **Method and scale:** each round seat is taken as a circle in the shield's top plane; its
+  image ellipse and the image of one slot pitch fix a local plan metric. Millimetres are at
+  14.06 mm a pitch (2 % less if the pitch is 13.75 mm). Frames agree within 0.8 mm, except
+  seat S (1.2 mm).
+- **Item 1: four seats on top of the stack along the bass spine** (reeds 1 to 20), 5.5 to
+  5.75 pitches apart, and the pickup's joint at 20|21.
+
+  | Seat | Along the bar | Centre behind the slot ends | Head |
+  |---|---|---|---|
+  | S | by slot 2 | 11.7 to 12.9 mm behind slot 2's | hex flange head, 6.9 to 7.5 mm, no washer seen |
+  | L1 | between slots 7 and 8 | 8.4 to 9.2 mm behind slot 7's; 11.9 to 12.7 behind slot 8's | brass head in a dark ring, 13.0 to 13.4 mm |
+  | L2 | between slots 13 and 14 | 8.8 behind slot 13's; 9.2 to 9.6 behind slot 14's; 12.0 to 12.5 behind slot 15's | the same, ring about 12.5 mm |
+  | T | by slot 19 | 9.3 to 9.8 mm behind slot 19's | brass head on a toothed washer, 7.5 to 7.8 mm |
+  | J, the joint | by slot 20 | about 8.2 mm, shortened by parallax | two heads and a bridge, below the shield |
+
+  - *The slot ends step* toward the clamp at 7|8 (3.5 to 4.0 mm) and at 14|15 (3.2 mm), so a
+    seat's distance depends on which neighbour it is measured from.
+- **Which plate.** S, L1, L2 and T sit on the shield's top face and hold the shield; J holds
+  the pickup, below the shield. Whether the four also pass through the pickup into the bar
+  cannot be seen: no shank or tapped hole is visible anywhere. The dark ring would fit the
+  plastic grommets of an owner's account, which is an inference. Shield and pickup screws
+  at different distances are not shown.
+- **A caveat on the plane.** Every distance is to the shield's notch ends. They equal the
+  distances to the pickup's slot ends only if the two outlines coincide in plan, which is
+  the reader's parallax reading: consistent in one frame, not tested along the slot. If
+  part of the imaged offset is real, the seats lie up to 2 to 4 mm farther behind the
+  pickup's slot ends.
+- **Item 2, the bare casting: cannot be seen.** The window's far edge runs under the comb's
+  spine and the tapped holes are under the seats. Item 3: no such view is held.
+- **Reports.** The 1962 patent's plan, not to scale: screw centres 0.82 to 0.85 drawn pitch
+  behind the dashed window edge and 1.2 to 1.7 behind the notch bottoms, the edge drawn
+  straight between two screws. Its section's proportions disagree with its plan, so it
+  constrains nothing. On other units a pickup alone is seated on large washers.
+- **Against the registration.**
+  - *It bounds the edge at the seats,* if the screws end in the bar, which is not seen: in
+    front of screws whose centres are 8.4 to 12.9 mm behind the slot ends, with up to 4 mm
+    more by the plane caveat.
+  - *Whether the edge lies within 4 mm of the slot end is not shown.* The arms solved cover
+    0 to 4 mm; the read allows up to about 8 to 13 mm.
+  - *Straight or relieved between seats:* not settled.
+  - *This work's guesses:* the centres at 6 to 12 mm, nearly (8.4 to 12.9); the edge within
+    4 mm, weakly, is not shown either way; that straightness would not be settled, right.
+- **It goes to the physics review,** to say what bounded set of rims follows and where the
+  further arms go. No fetch is asked now.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
