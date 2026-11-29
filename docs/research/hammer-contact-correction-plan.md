@@ -9746,6 +9746,36 @@ registered test with both faces at 108 mm.**
   - *Its table of rims against the near plane in dB is superseded.* It was made at the
     12 mm faces. Step 4's converged readouts replace it, and it is not to be cited further.
 
+**The methods reviewer on step 1, and its word for the steps that follow (2026-11-29).** It
+recomputed step 1 from the stored outputs; everything matches, and the four registered
+outcomes are decided as recorded.
+- **Step 2 runs, at 84 mm by the registered rule.** The physics review's statement for each
+  section, with its no-cost check, meets the amendment.
+- **Step 4 moves to the shipped bass comb: accepted.** It is the comb the shipped law and the
+  second tier both use, so a comparison of closures on it isolates the closure; on the
+  study's comb it would mix in the 1.3 mm difference in finger length. The set carries over
+  by its own terms and is labelled "mapped by tip gap and edge position". The move was
+  proposed before step 4 ran, from how the second tier builds its laws.
+- **Steps 3 and 5 move with it.** Each exists to certify step 4, and a certificate is issued
+  on the configuration it certifies. Step 3 therefore needs its 1 mm baselines on the
+  shipped comb: the near end, the far end, R1 and R3 at ±8 mm.
+- **The face distance is checked within step 3:** those baselines (the near end, R1 and R3)
+  are solved on the shipped comb at 84 mm as well as 108 mm. Step 1's ratio (0.27) is
+  applied to each step from 84 to 108. If the change still to come is under 0.05 pF/m in
+  each A and in each arm less the near end, 108 mm carries to the shipped comb. If not, it
+  goes back to the methods reviewer before step 4. The near end's pair also checks step
+  2's distance on that comb, so step 2 need not wait.
+- **On the shipped law, said before step 2's result so that it is not read off that
+  result:** at the faces every shipped end correction was made at, the near end's A is
+  7.2 % above its converged value. That is a numerical error in shipped output, and the
+  reviewer's view is that the shipped tables should be re-derived at converged faces on
+  that fact alone, whatever criterion 2 does. Step 2 sizes and attributes the change, which
+  becomes the changelog's attribution; it does not decide whether to fix it. The go and
+  the timing are the maintainer's, and it is put to them with step 2's result.
+- **Ripe, and not ruled:** what the verdicts read at −120 mm mean, now that the far stand-in
+  has converged at 41 % of the A every stored −120 mm figure was made at. It comes back
+  with the physics review's view.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
