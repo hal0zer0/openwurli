@@ -46,9 +46,10 @@ Faster options, off by default so that a default run is unchanged:
                       past the slot end (the spine's near face) and its top at y = TOP mm. EDGE "all" puts the
                       block under the whole cell, a nearer far plane standing in the deep domain (a known answer);
                       it is then part of the 2D section too. Otherwise the 2D solve is the section without the
-                      rim, on the rim's y lines. The grid gains a uniform-h core around the rim's top and its
-                      face. --rim-drawback moves the face out with the swing; --rim-grid-only keeps the grid lines
-                      and leaves the block ungrounded (a known answer).
+                      rim, on the rim's y lines. The rim's grid is the default grid refined (with_rim_lines): the
+                      cells within 0.6 mm of the rim's top and of its face are split to h or less, and the rim's
+                      own lines are added. --rim-drawback moves the face out with the swing; --rim-grid-only
+                      keeps the grid lines and leaves the block ungrounded (a known answer).
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -122,9 +123,10 @@ RIM_BOTTOM_MM = -16.5        # the rim's underside, y: the reed bar's drawn slab
 RIM_DRAWBACK_COEFF = 0.62    # --rim-drawback: a swinging tip draws back RIM_DRAWBACK_COEFF * u^2 / RIM_REED_LENGTH_MM
                              # (the physics review's figure for mode 1; a tip-loaded static shape gives 0.6)
 RIM_REED_LENGTH_MM = 74.9    # the model's reed 1 length, clamp to tip (hammer-contact plan, "Bass reed length")
-RIM_MIN_CELL_FRACTION = 0.25 # a rim's grid: no cell thinner than this fraction of h beside a free grid line, and a
-                             # drawn-back face nearer a spine face than that is placed on it (a shift the grid
-                             # cannot resolve). The default grid is left as it was, thin cells and all.
+RIM_MIN_CELL_FRACTION = 0.25 # a free default grid line nearer one of the rim's own lines than this fraction of h
+                             # moves onto it, and a drawn-back face nearer a spine face than that is placed on it
+                             # (a shift the grid cannot resolve)
+RIM_SPLIT_SLACK = 1e-6       # a cell by a rim's face is split only when wider than h by more than rounding
 
 
 def x_axis(W, g_s, h):
@@ -147,63 +149,57 @@ def graded(a, b, h, growth=1.15, h_max=0.5):
     return np.array(left + right[::-1])
 
 
-def y_axis(u, t_r, t_p, h, plane, rim_top=None):
-    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond.
-
-    rim_top adds a core around a rim's top face, and lines at its top and underside (see --rim)."""
+def y_axis(u, t_r, t_p, h, plane):
+    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond."""
     top = t_p + F.RF_ABOVE
-    cores = [(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)]
-    lines = [0.0, t_p, u - t_r, u]
-    if rim_top is not None:
-        cores.append((rim_top - CORE_MARGIN_MM, rim_top + CORE_MARGIN_MM))
-        lines += [rim_top, RIM_BOTTOM_MM]
-    merged = []
-    for a, b in sorted(cores):
-        if merged and a <= merged[-1][1]:   # the cores touch: one core, as pickup_field2d
-            merged[-1][1] = max(merged[-1][1], b)
-        else:
-            merged.append([a, b])
-    parts = []
-    for i, (a, b) in enumerate(merged):   # the lowest core grades down to the plane, the highest up to the RF plate
-        parts.append(F.axis(a, b, h, min(plane, a) if i == 0 else a, top if i == len(merged) - 1 else b, **far_cap()))
-        if i + 1 < len(merged):
-            parts.append(graded(b, merged[i + 1][0], h, **far_cap()))
-    ys = F.merge_close(np.concatenate(parts + [lines]))
-    return ys if rim_top is None else without_thin_cells(ys, lines, h)
+    cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
+    if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
+        lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
+        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top, **far_cap()),
+                                             [0.0, t_p, u - t_r, u]]))
+    (a0, a1), (b0, b1) = cores
+    lower = F.axis(a0, a1, h, min(plane, a0), a1, **far_cap())
+    upper = F.axis(b0, b1, h, b0, top, **far_cap())
+    ys = np.concatenate([lower, graded(a1, b0, h, **far_cap()), upper, [0.0, t_p, u - t_r, u]])
+    return F.merge_close(ys)
 
 
-def without_thin_cells(grid, fixed, h):
-    """A rim's grid lines without cells thinner than RIM_MIN_CELL_FRACTION * h.
-
-    The free line of a thin cell is dropped. Fixed lines (conductor faces, the rim's own lines, the domain's faces)
-    stay, so a thin cell between two of them stays too: it is the geometry."""
-    fixed = np.concatenate([fixed, grid[[0, -1]]])
-    is_fixed = [bool(np.isclose(fixed, g, rtol=0.0, atol=F.GRID_MERGE_MM).any()) for g in grid]
-    kept = [0]
-    for i in range(1, len(grid)):
-        if grid[i] - grid[kept[-1]] >= RIM_MIN_CELL_FRACTION * h:
-            kept.append(i)
-        elif is_fixed[i] and is_fixed[kept[-1]]:
-            kept.append(i)
-        elif is_fixed[i]:      # the free line before it gives way
-            kept[-1] = i
-    return grid[kept]
-
-
-def z_axis(h, overlap, overhang, spine_gap, rim_edge=None):
-    """z lines: uniform h over every conductor end (with margins), graded out to the faces.
-
-    rim_edge adds a rim's face: a line there, and the uniform run carried out to it (see --rim)."""
+def z_axis(h, overlap, overhang, spine_gap):
+    """z lines: uniform h over every conductor end (with margins), graded out to the faces."""
     tip = overlap + overhang
     far = tip if spine_gap is None else tip + spine_gap + SPINE_T_MM
     edges = [0.0, overlap, tip] + ([] if spine_gap is None else [tip + spine_gap, far])
-    fine_hi = far
-    if rim_edge is not None:
-        edges.append(rim_edge)
-        fine_hi = max(far, rim_edge)
-    zs = F.axis(-CORE_MARGIN_MM, fine_hi + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
-    zs = F.merge_close(np.concatenate([zs, edges]))
-    return zs if rim_edge is None else without_thin_cells(zs, edges, h)
+    zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
+    return F.merge_close(np.concatenate([zs, edges]))
+
+
+def with_rim_lines(grid, fixed, rim_lines, h):
+    """A default axis refined for a rim. rim_lines: [(position, core)], core True for a face that gets a core.
+
+    Every default line stays, but a free one nearer a rim line than RIM_MIN_CELL_FRACTION * h, which moves onto it.
+    Fixed lines (conductor faces, the domain's faces) never move. Around a face with a core, the cells within
+    CORE_MARGIN_MM are split evenly until none is wider than h. So the rim's grid is the default grid refined, and
+    the default grid's lines beside the conductors are untouched."""
+    fixed = np.concatenate([np.asarray(fixed, dtype=float), grid[[0, -1]]])
+    for at, _ in rim_lines:
+        i = int(np.argmin(np.abs(grid - at)))
+        gap = abs(grid[i] - at)
+        if gap > F.GRID_MERGE_MM:   # not a line yet
+            free = not np.isclose(fixed, grid[i], rtol=0.0, atol=F.GRID_MERGE_MM).any()
+            if free and gap < RIM_MIN_CELL_FRACTION * h:
+                grid = grid.copy()
+                grid[i] = at        # the nearest line, so no other lies between
+            else:
+                grid = np.sort(np.append(grid, at))
+        fixed = np.append(fixed, at)
+    for at, core in rim_lines:
+        if core:
+            a, b = grid[:-1], grid[1:]
+            near = (a < at + CORE_MARGIN_MM) & (b > at - CORE_MARGIN_MM)
+            parts = np.where(near, np.ceil((b - a) / h - RIM_SPLIT_SLACK), 1).astype(int)
+            new = [a[k] + (b[k] - a[k]) * np.arange(1, parts[k]) / parts[k] for k in np.flatnonzero(parts > 1)]
+            grid = F.merge_close(np.concatenate([grid] + new))
+    return grid
 
 
 def rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap):
@@ -293,7 +289,9 @@ def solve_point(args):
     if rim is not None:
         assert not extruded and plane < RIM_BOTTOM_MM, "a rim stands in a deep, unextruded domain"
         rim_top, rim_edge, rim_grounded = rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap)
-    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane, rim_top)
+    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane)
+    if rim is not None:
+        ys = with_rim_lines(ys, [0.0, t_p, u - t_r, u], [(rim_top, True), (RIM_BOTTOM_MM, False)], h)
     # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
     X2, Y2 = np.meshgrid(xs, ys, indexing="ij")
     f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
@@ -305,8 +303,9 @@ def solve_point(args):
     m2, t2, _, res2 = charges([xs, ys], f2, r2, g2)
     # 3D
     tip = overlap + overhang
-    zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else \
-        z_axis(h, overlap, overhang, spine_gap, rim_edge)
+    zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else z_axis(h, overlap, overhang, spine_gap)
+    if rim_edge is not None:   # the fixed lines are z_axis' conductor ends (a rim's face needs the spine)
+        zs = with_rim_lines(zs, [0.0, overlap, tip, tip + spine_gap, tip + spine_gap + SPINE_T_MM], [(rim_edge, True)], h)
     X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
     finger = (X >= xe + g_s - tol) & (Y >= -tol) & (Y <= t_p + tol)
     reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
