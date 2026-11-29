@@ -8680,6 +8680,140 @@ only: none of it was a criterion, and it decides nothing.**
   do not.
 - **Limits:** nineteen knots, a rigid reed, and the raw charge with no network after it.
 
+**The physics review on the rim study's result (2026-11-29; no solve run; the grades are its
+own). The interim plane stands and nothing moves.**
+- **It agrees with the qualified outcome.** Every fraction reported is 0.62 or more, so the
+  near plane is nearer each arm than the far plane is, at every readout. That is the whole
+  claim.
+- **Its registered guesses.** The at-least-half-way ones hold. "No overshoot" holds at ±8 mm
+  only: at smaller swings R1 passes the near value. Two stay open, and R3's slow fall makes
+  it doubt one of them (under a tenth for a rim 25 mm or more past the tips).
+- **Why the shapes differ, an inference:** the near plane's large-swing tail comes from the
+  reed nearing a plate, which a 200A lacks under the open window, and a rim past the tips
+  cannot give it. So the near plane overstates the bass at the largest swings for any such
+  rim. That is where the bass fold and the ff ceiling live.
+  - *Its arithmetic on this work's fractions, post hoc:* the first harmonic of a rim's raw
+    charge against the near plane's.
+
+    | Arm | 4 mm | 6 mm | 8.2 mm | 10 mm | 11.9 mm |
+    |---|---|---|---|---|---|
+    | R1 | +1.0 dB | +0.9 dB | 0.0 dB | −1.3 dB | −3.8 dB |
+    | R2 | +0.2 dB | +0.1 dB | −0.8 dB | −2.3 dB | −4.8 dB |
+    | R3 | −0.6 dB | −1.7 dB | −4.0 dB | −7.0 dB | −13.9 dB |
+
+  - At 4 to 6 mm a rim at the slot end lies outside the two planes, on the near side. Bass
+    figures quoted "at both planes" at those swings do not bracket it. At C2's ff swing
+    (8.1 mm) they still do, with R1 on the edge. How the record carries this is the methods
+    reviewer's call.
+- **The comb's mounting does not bound the rim's edge as read.**
+  - It shows only that metal reaches under the screw seats, so the edge lies in front of
+    the screws. No read gives the screws' distance behind the slot ends.
+  - It binds only at the seats. Between them the casting may be relieved, unless a frame
+    shows a straight edge.
+  - The arms carry reed 1's tip, 2.0 mm short of the slot end. Reed 14's sits 3.9 mm short,
+    so the same rim is about 2 mm further from that tip, nearer R3.
+  - *What would bound it, in order:* a 200A bass pickup plate with its mounting holes'
+    centres behind the slot ends, both on one part with the slot pitch as its scale; a view
+    of a 200A bar's bass end with the pickup off; a parts drawing of the plate. These are
+    reads of frames and drawings. Nothing is added to the technician's list.
+- **"Effective closure", its proposed definition, to be registered before any further arm.**
+  - *Precondition:* a bounded set of rims. While the edge is bounded only from below, the
+    set's limit is no rim, and no closure can be shown effective.
+  - *Readouts:* on the cell's raw 3D charge for a sine swing about rest: the first harmonic
+    in dB, and H2 and H3 against it. Not A alone, and not the odd part at small swings.
+  - *Swings:* from the section's softest scored swing to its ff ceiling.
+  - *Tolerance, for every rim in the set at every swing:* H1 within 1 dB; each ratio within
+    2 dB (its own rule of thumb, which the methods reviewer may tighten); nothing quoted
+    finer than the stated error.
+  - *A second tier, the methods reviewer's:* no verdict flips. Criterion 2 at C2 moved only
+    0.1 to 0.3 dB between the planes while its margins go down to 0.07 dB, so a verdict is
+    read again under a rim's law and not assumed.
+- **Further arms: not before the interim ruling, which stands on what was run.** They are
+  needed for any claim past 4 mm, and the read above comes first, since it places them.
+  - *An open item on the arms already run:* the far face along the reed is a mirror 13 mm
+    past the slot end, and no study has varied it. A known answer comes first: lengthen the
+    domain, re-solve the ends like for like, and see whether R1's and R3's fractions move by
+    less than the stated error. If they move more, the rim's unread depth behind its edge
+    also matters. A rim shorter than its block sits below the arm, by nesting.
+  - *Its guesses for further arms,* at ±8 mm in a long enough domain: edge 4 mm out and top
+    6 mm down, 0.62 to 0.69; edge 8 mm out, 0.45 to 0.62; edge 12 mm out, 0.35 to 0.55.
+- **A rim-based bass law: not yet.** The unknown edge alone spans 4 dB in the first harmonic
+  at 8.2 mm and 10 dB at 11.9 mm across R1 to R3. First the read, then a step registered
+  against the definition. If no closure passes it over the bounded set, the honest form is
+  a representative rim that minimises the worst error over the set, with the spread stated.
+  That choice is the maintainer's.
+- **The plane that moves with the reed: immaterial now, to be labelled.** Only the bottom
+  half millimetre of the largest bass swings reaches it (9 % of the period at an 11.3 mm
+  swing); C2's 8.1 mm never does. A fixed plate at −12 mm would be struck at u = −11.49 mm,
+  so the tail stands for nothing physical either way. The grid builder's face offsets are
+  0.5 % of the plane's distance.
+- **A correction to this work's "found in passing".** The plane's giving way to the reed was
+  already on record: the pickup law's far-field closure note has said since 2026-10-30 that
+  the plane sits at −12 mm "or 0.6 mm below the reed when the reed sits lower than that".
+  This work searched the records for other words and missed it. What is new is narrower:
+  since the bass tables were extended to ±12 mm the clause applies to shipped knots, those
+  below u = −10.89 mm; and the grid builder can land a face up to 0.06 mm off. The pickup
+  law's record now says so.
+
+**The far face along the reed: a known answer on the rim study, registered 2026-11-29 before
+any run (the physics review's design). A sizing; it ships nothing.**
+- **The question:** whether the rim arms' fractions depend on where the solve's far face
+  along the reed stands. It is a zero-flux mirror 12 mm past the spine, and the rim's block
+  runs to it.
+- **The runs:** the far end, the near end, R1 and R3, at u = ±8 mm only, at h 0.1 mm with the
+  multigrid solve, with the far face 24 mm and 36 mm past the spine in place of 12. Each
+  fraction is formed from the ends at its own length.
+- **The tool** gains one option for that distance, off by default. Known answers first: the
+  default path re-solves stored points with a difference of zero, and the option at 12 mm
+  reproduces the stored far run.
+- **What a longer domain changes, said beforehand:** two things at once. The mirror moves
+  away, and the block grows longer with it. This check does not separate them.
+- **The readout:** the change in R1's and in R3's fraction from 12 mm to 36 mm, and the
+  change from 24 mm to 36 mm as the sign of convergence.
+- **What each size would mean.**
+  - *Under the stated error (0.0002):* the item is closed, by the physics review's criterion.
+  - *From 0.0002 to 0.005:* the fractions stand as quoted, to two decimals, and this change
+    replaces the stated error.
+  - *Over 0.005:* the table is restated from the 36 mm domain with the 24-to-36 change as
+    its error, and the physics review's reading goes back to it: the rim's depth behind its
+    edge matters, and an arm with the block cut short would be needed to say how much.
+  - The middle band is this work's addition to the review's two-way criterion, made after
+    today's lesson that a bar must not sit below what the method resolves. It is put to the
+    methods reviewer before the run.
+- **Guesses (this work's):** R1 moves by less than 0.005; R3 by more than R1 and less than
+  0.03; the 24-to-36 change is under a third of the 12-to-36 change.
+- **Seen before this registration:** the study's whole result and the reads after it.
+- **Cost:** sixteen points, a few minutes, two at a time, one thread each.
+
+**The rim's edge from the screw side: a third read, registered 2026-11-29 before it is asked
+(the physics review's list).**
+- **Why:** the first two reads bound the edge only from the tips' side. The comb is screwed
+  to the casting's rear rim, so the edge lies in front of the screws. Where the screws sit
+  behind the slot ends has not been read.
+- **What is asked, of the drawing reader, on frames it already holds first:**
+  1. *On a 200A bass pickup plate,* mounted or alone: the mounting screws' or holes' centres
+     behind the slot ends, the washers' outer radius, and which slots the seats sit behind.
+     The scale is the plate's own slot pitch.
+  2. *On the bare bass casting already read* (a vendor's "200 series" part, which does not
+     count for the 200A): the tapped holes' centres behind the window's far edge, and
+     whether that edge runs straight between the seats or is relieved.
+  3. *A view of a 200A bar's bass end with the pickup off,* if one is held: the edge
+     against the tips.
+- **What is asked of the source holder:** whether it holds a parts drawing of the pickup
+  plate or a photo of a 200A bass plate alone. A fetch follows only if neither is held and
+  the reader's frames do not answer.
+- **What counts:** read 2's rule. A figure counts for the 200A only from a part its source
+  identifies as a 200A's. Other parts give reports, and a placement built from two parts is
+  a derived placement.
+- **Precision sought:** ±1 mm on each distance.
+- **What it can do:** place the further arms, and tell whether the edge at the seats lies
+  inside the range already solved (within 4 mm of the slot end). It decides nothing.
+- **Seen before this registration:** both earlier reads, the study's result and the physics
+  review on it.
+- **Guesses (this work's):** the screw centres lie 6 to 12 mm behind the slot ends; the
+  edge at the seats comes out within 4 mm of the slot end, weakly; whether the edge is
+  straight between seats will not be settled on the frames held.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been

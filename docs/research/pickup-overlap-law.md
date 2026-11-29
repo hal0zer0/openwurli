@@ -181,6 +181,14 @@ The model targets the most typical setup of one configuration:
     (`FAR_BELOW`), or 0.6 mm below the reed when the reed sits lower than that. Nothing in the
     evidence puts a conductor there; it is a numerical closure. The RF shield on the finger side is
     physical.
+    - Since the bass tables were extended to ±12 mm (2026-11-24) the second clause applies to
+      shipped knots: in reeds 1–20's tables the knots below u = −10.89 mm are solved with the
+      plane 0.6 mm under the reed's underside, not at −12 mm (at u = −12 mm it is at −13.11 mm).
+      The physics review rules it immaterial for now (2026-11-29): only the bottom half
+      millimetre of the largest bass swings reaches those knots, and a fixed plate there would
+      be struck at u = −11.49 mm, so that tail stands for nothing physical either way.
+    - The grid builder can also land a domain face up to 0.06 mm past its nominal position at
+      knots within about 3 mm of the face (0.5 % of the plane's distance).
   - Reeds 15–20 (fixed solver, below; h 0.005 mm), plane at −12 / −36 / −60 / −120 mm:
     C(−4.6) = 14.69 / 16.29 / 16.53 / 16.69 pF/m. The plane is converged to ~1 % by −60 mm.
   - Against the converged plane, the −12 mm plane reads low by a near-constant 2.6–2.8 % of the
