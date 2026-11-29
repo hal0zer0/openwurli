@@ -8267,6 +8267,104 @@ are asked. Observational. None of the units is a 200A.**
   bands, to no better than ±0.3 mm; the section cannot be told in most frames; the
   supplement adds no depth figure.
 
+**The physics review on the second read (2026-11-28; no solve run; the grades are its own).**
+- **It is the past-the-tips case, on a derived placement that does not count, and it splits
+  the closure in two.**
+  - *The section.* On the derived placement the window is open under the whole overlap,
+    from the fingers' free ends to past the slot ends, with only wood and felt below it
+    down to the hammers. For the 2D table that is the far version's kind: the near plane's
+    metal 11.4 mm under the overlap is not there.
+  - *The end.* The casting's rear rim is grounded and runs across the section, starting at
+    or past the slot end, 2 mm or more from reed 1's tip and 4 mm or more from reed 14's.
+    Its top lies somewhere between the reed seat's level (the patent's step puts it at or
+    below the seat) and the drawn face about 6 mm down. Either way it sits beside the path
+    of the tip's down-swing.
+  - **The interim plane does not move.** Shipping the far version now would take out the near
+    plane's effect in the section and add nothing for the rim, which by the review's guess
+    undoes half of it or more. Which wins is the solve's question. If the maintainer wants
+    a call before then, it is theirs under ruling 3.
+- **A solve is well-posed now, as a bracket.** Both unknowns enter by nesting. A rim that
+  starts farther out or sits lower is a subset of one that starts at the slot end and sits
+  higher. So in potential and in every induced charge, at each reed position, every real rim
+  lies between "no rim" and the nearest, highest rim (the maximum principle). The tail
+  asymmetry is a difference of flanks and is not strictly bracketed; the review expects it
+  inside.
+- **In the 2D section the rim changes nothing.** Every cross-section through the overlap
+  passes over the window. The rim is wholly an end effect, and not small for that: it sits
+  where study G found the end term large (the 3D-to-2D ratio at ±9 mm is 1.5 to 1.9 times
+  its value at rest), beside the spine that carried 1.2 to 2.9 dB of the planes' effect.
+  - *Its mechanism, an inference:* ground a pad's thickness under the spine captures the
+    spine's downward field, so the spine stops fringing down toward the tip's path; and the
+    rim's front face is a grounded wall beside the tip's down-swing.
+  - It also adds a static capacitance to the pickup node, which carries no signal.
+- **The supplement from other models** may narrow the rim's level. It cannot remove an arm,
+  since the bracket does not need it.
+
+**D2's second step, the rim sizing study: registered 2026-11-28 before any run. It runs only on
+the maintainer's go. It is a sizing study: it ships nothing and changes no table.**
+- **The question:** how far a grounded rim past the slot end moves the bass law's tail,
+  between the far version and the near one.
+- **Common to every arm** (the physics review's design): the section of reeds 1 to 14; the far
+  plane at −120 mm; the comb as the bass comb read on the technician's unit and as study G's
+  second part solved it (the tip 2.0 mm short of the slot end, the spine at the slot end).
+  The rim is grounded, spans the whole cell across the reeds, runs from its edge to the far
+  face along the reed, and runs down to the drawn slab's underside, 16.5 mm below the
+  fingers' lower face.
+- **The arms.**
+  - *R1, the bracket's near end:* the edge at the slot end, the top level with the reed's
+    underside at rest (0.6 mm below the fingers' lower face).
+  - *R2:* the edge at the slot end, the top at the drawn face (6.0 mm below).
+  - *R3:* the edge 4 mm further out, the top as R1's.
+  - *R1′:* R1 with the rim's face moved out by 0.62 u²/L at each reed position u (L 74.9 mm).
+    The solver moves the reed rigidly, while a real tip in mode 1 draws back as it swings,
+    by 0.5 mm at 8 mm; this arm sizes that.
+  - *The ends:* no rim, at −120 mm and at −12 mm, which are study G's stored runs.
+- **The quantity:** A = Q(+8) − Q(−8), the raw 3D total charge per unit length of finger,
+  every arm in 3D, read as the fraction of the way from the far end's value to the near
+  end's. It is not read off the rest-normalised law: a rim a pad's thickness under the spine
+  adds a large static charge at rest, which would rescale each arm's law differently, and
+  which cancels in the raw difference.
+- **Knots:** study G's seventeen, with ±8 mm added by this work so that A is read at solved
+  points and not between them.
+- **Settings:** h 0.1 mm, the multigrid preconditioner, the shipped far cap, so every arm is
+  like for like with G's stored runs at h 0.1. R1 and the far end are solved again at
+  h 0.05 mm.
+- **Known answers, run first. The study stops if one fails.**
+  1. *The tool's default path is unchanged:* with no rim option, the standing check against
+     a stored run passes with the solver the stored run used.
+  2. *The multigrid solve reproduces G's stored far and near runs,* by the standing check
+     (totals within 1e-9).
+  3. *The rim's grid without the rim:* each arm's grid lines with the block left ungrounded
+     reproduce the stored far run's totals within 0.1 % at every stored knot, and A within
+     2 % of the span between the far and near values.
+  4. *A rim that is the near plane:* a block covering the whole cell along the reed with
+     its top at −12 mm, in the far domain, reproduces the stored near run's totals within
+     0.1 % at every stored knot.
+- **The stated error** of a fraction is the larger of the change from h 0.1 to h 0.05 on R1
+  and known answer 3's residual. No fraction is quoted finer than that.
+- **Guesses, before any run.**
+  - *The physics review's,* registered on its own side: R2 lands at least half way; R1 lands
+    at least half way and does not overshoot the near value; weakly, R1 moves A at least as
+    far as R2 and as R3.
+  - *This work's:* R1 between 0.3 and 0.6 of the way; R2 below R1 and between 0.2 and 0.5;
+    R3 below R1 by 0.1 to 0.25; R1′ within 0.05 of R1. So this work expects less than the
+    review does.
+- **What each outcome would mean. It decides nothing by itself:** it goes to the physics
+  review, and a change of any shipped law is a further registered step at shipped settings
+  with the maintainer's go.
+  - *R1 and R2 both under a tenth:* the rim does not matter anywhere in the bracket. The
+    section's finding carries, and the far version gains a source in place of a judgement.
+  - *R1, R2 and R3 all over a half:* wherever the rim lies in the bracket, the tail is the
+    near version's in effect. The shipped plane then stands as an effective closure, with
+    the rim as its reason.
+  - *The arms spread by more than 0.25:* the rim's position matters. The spread in A is the
+    result, and the measurement to get is the one that separates the arms: the rim's edge
+    and top level on a 200A.
+  - *A beyond the near value:* outside the stored bracket. Bass results quoted "at both
+    planes" then no longer bracket, and that is said wherever they are cited.
+- **Cost:** six arms of nineteen knots at h 0.1 and two at h 0.05, two solves at a time and
+  niced: about half an hour. The 3D tool gains one option, off by default.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
