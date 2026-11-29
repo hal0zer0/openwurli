@@ -234,6 +234,14 @@ contact growth with speed.
   - Nothing is re-run on its account. Those verdicts are read again under a rim's law when a
     bounded set of rims exists (the second tier of "effective closure", methods reviewer,
     2026-11-29).
+  - **The far plane's figures in 3D are not converged in the solve's length along the reed
+    (2026-11-29, the far-face check).** They were all made with the faces 12 mm out, and the
+    far version's tail asymmetry moves from −6.4 to −4.7 pF/m as one face recedes to 36 mm,
+    still moving. The physics review's list of what carries this: every 3D plane effect on
+    the bass (A1's 11 to 13 dB, C2's 8.1 to 9.2 dB, the spine's 1.2 to 2.9 dB, the 11.5 dB
+    at 8.2 mm, the far version's first-harmonic null), and any −120 mm table, bench or
+    verdict that uses the 3D end correction from those runs. The 2D tables and the
+    plane-depth series do not carry it. The shipped near plane's figure moved 1.6 %.
 
 ### D. Data items
 
@@ -8996,6 +9004,99 @@ length", and no value is restated.**
 - **A fetch looks possible, not assured:** vendor listings of used pickups and restoration
   galleries, which rarely say the range or which plate. It is asked only if the reader's
   frames do not answer.
+
+**The physics review on the far-face check (2026-11-29; no solve run; the grades are its
+own).**
+- **Its own errors, stated first.** The fraction's zero point was its design, and it sat on
+  a reference that is neither converged nor a 200A. Its far-face criterion assumed any
+  movement would be the arms'. And an earlier ruling of its own, that the bar's front strip
+  (over 60 mm inboard) is out of reach, rested on the comb's footprint; in an open closure
+  the reach along the reed is set by the slab.
+- **The mechanism (textbook: separation of variables in a slab between grounded plates).**
+  Past the conductors the field decays along the reed as exp(−πz/H), H the slab's height. A
+  zero-flux face at distance d acts through its image at 2d, so each 12 mm more on d
+  multiplies the step by exp(−2π·12/H).
+
+  | Region | H, mm | Step ratio predicted | Seen |
+  |---|---|---|---|
+  | Far version, the plate above down to −120 mm | 134 | 0.57 | 0.51 |
+  | Near version | 26 | 0.055 | 0.06 |
+  | Over a rim's block | 14.6 | 0.006 | the arms' far-face steps are small |
+  | Under the block, reached only through the window | 103.5 | 0.48 | R3 moves more than R1 |
+
+  - So the far version's tail reaches about 43 mm per e-fold along the reed, both ways. A
+    real 200A has the rim, the front strip and whatever lies below within that reach. The
+    far version's tail in 3D is a property of the stand-in (its inference).
+- **In absolute A the spread between R1 and R3 is steady:** 2.04, 2.00 and 1.99 pF/m at 12, 24
+  and 36 mm. The fraction's spread grows only because the far end's denominator shrinks.
+  Whether its crossing of 0.25 then means anything is the methods reviewer's call.
+- **It accepts this work's reading of the check.** The arms ignore 24 mm more block because
+  what lies behind the edge is seen through the slab over the block, attenuated as
+  exp(−πD/14.6).
+  - A block cut short is a different case: behind it the open slab reopens, attenuated by
+    the block's depth D (0.34 at 5 mm, 0.12 at 10 mm, 0.04 at 15 mm).
+  - No such arm now. It is triggered if the third read gives the rim under about 10 mm deep
+    behind its edge: then one arm at the read depth.
+- **Converge it, on both faces. The root face is the open item for the rim result itself.**
+  Every arm is open below on the root side, through the window, so its A carries the root
+  face's mirror at 12 mm as the far end's does. The block screens only the tip side. No
+  figure of an arm against the near end is converged until the root face is.
+- **What carries the far version's tail in 3D at the 12 mm faces:**
+  - every 3D plane effect on the bass: A1's 11 to 13 dB and C2's 8.1 to 9.2 dB; the spine's
+    1.2 to 2.9 dB; the 11.5 dB at 8.2 mm; and the far version's first-harmonic null between
+    6 and 8.2 mm. These sit at the far version's null and are the most sensitive. Its guess
+    is that they shrink;
+  - any −120 mm table or bench that uses the 3D end correction from those runs, and every
+    verdict "at −120 mm" read through it: criterion 2 at C2, the fold, the stage scores;
+  - *not carried:* the 2D tables and the plane-depth series.
+- **The shipped near law.** Its A moved 1.6 %, nearly all on the first step, so it is
+  converged by 24 mm on the far face. About as much again is expected from the root face
+  (an inference). That is small in the law; against criterion 2's 0.07 dB margins it is not
+  obviously small. One re-derivation of the end correction with both faces at 24 mm would
+  settle it, if the methods reviewer wants it.
+- **How the rim result is to be stated:** as absolute A against the near end, with both
+  faces named. With the root face at 12 mm and the far face at 36 mm: R1 0.88, R2 1.16, R1′
+  1.15 and R3 2.87 pF/m below the near end's +3.148. Any fraction stays a label, with its
+  far end's domain stated.
+- **The third read:** it agrees that a seat marks the rear member's metal whichever plate it
+  holds.
+
+**Both faces along the reed: the convergence run, registered 2026-11-29 before any run (the
+physics review's design). It runs only on the maintainer's go. A sizing; it ships nothing.**
+- **The runs:** the far end, the near end and all four arms at u = ±8 mm, h 0.1 mm, the
+  multigrid solve, with the root face and the far face both at 36, 60, 84 and 108 mm. The
+  run already stored with the root face at 12 mm and the far face at 36 mm, against the
+  first of these, isolates the root face's first step.
+- **The tool** gains one option for the root face's distance, off by default. Known answers
+  first, as for the far face: the default path re-solves stored points with a difference of
+  zero, and the option at 12 mm reproduces the stored far run.
+- **Converged** (the physics review's test, which is the methods reviewer's stop rule in
+  kind): two successive step ratios agree within 0.1, and the change still to come, the last
+  step times r/(1 − r), is under 0.05 pF/m in A.
+- **The readout:** A for each of the six at each length; each arm's A against the near
+  end's; the step ratios; each one's estimate of the change still to come.
+- **What each outcome would mean.**
+  - *Converged at 108 mm:* the rim result is stated as each arm's A against the near end's
+    at that length, with the change still to come as its error; and the far version's A
+    likewise.
+  - *Not converged:* said so, with the ratios, and a longer design goes back to the physics
+    review. Nothing is extrapolated into a result.
+  - *The arms moving on the root face's first step by far more than they moved on the far
+    face:* the root side, as the review says.
+- **Guesses, before any run.**
+  - *The physics review's,* registered on its own side: the far end's ratio per 24 mm settles
+    at 0.28 to 0.40, and its limit on the far face alone is −3.95 ± 0.15 pF/m (it had seen
+    this work's −4.10 first); on the root face's first step each arm's A rises by 0.5 to
+    1.0 of the far end's rise, and the near end moves by under 0.1 over the whole design;
+    the far version's first-harmonic null moves to a larger swing and the planes' bass
+    difference in dB shrinks (direction only).
+  - *This work's:* the far end's A at 108 mm lies between −3.0 and −1.0; each arm's A rises
+    by 0.3 to 0.8 of the far end's rise over the whole design; R1 ends within 0.6 pF/m of
+    the near end, on either side; the near end moves by under 0.15; the test is met at
+    108 mm for the near end and not for the far end.
+- **Seen before this registration:** everything above.
+- **Cost:** 48 points; the largest domain has about three times the unknowns, about 5 GB a
+  point. About 15 to 20 minutes, two at a time, one thread each.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
