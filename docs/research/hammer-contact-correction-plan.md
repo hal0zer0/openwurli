@@ -9273,6 +9273,27 @@ before anything is fetched or asked (the physics review's request).**
   the edge; no view found is of a 200A, so the answer comes as a report; reed 4's tip gap
   is between 1.5 and 2.5 mm.
 
+**The fourth read, its second part: the reader's report (2026-11-29). Reed 4's tip gap cannot
+be measured on the frames held.**
+- **The tip gaps of reeds 3 to 8: not measurable.** In all six near-top-down frames of the
+  bass end the slots of reeds 4 to 8 are uniformly dark past the spine's face, with no rise
+  near a tip. The low oblique views hide the tips behind the notch end walls.
+  - *The method reproduces the earlier read where it can:* reeds 1 and 2 show a lit tip
+    stepping out of the dark (reed 2 by this scan 1.2 mm, against 1.5 mm picked by hand).
+  - *Reed 3, not counted:* a faint highlight repeats in all six frames, 1.7 to 2.4 mm past
+    the spine's face at its half-rise, but it falls back to the dark level instead of
+    stepping up and staying, so it is not shown to be the tip. Reed 4 has a weaker hint in
+    the same place.
+  - So there is no figure for reed 4, and no trend across reeds 3 to 8.
+- **Reed 4's seat line, a derived placement:** the line through the two nearest seats' centres
+  passes 10.8 to 11.2 mm behind slot 4's own notch end on the shield (two frames). It
+  assumes the seat line is straight between those seats. Against the pickup's imaged slot
+  end the figure is 13.9 to 14.0 mm; the plane caveat of the third read applies.
+- **Against the registration:** this work guessed reed 4's tip gap at 1.5 to 2.5 mm. It is
+  not read, so the guess is neither met nor missed. Criterion 2's reed has a seat distance
+  and no tip gap.
+- The first part waits on the fetch.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
