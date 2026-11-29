@@ -9366,6 +9366,57 @@ calls the unit a 200A.**
   series shares its bass casting is not established; the matching hole positions are the
   one piece of evidence that it may.
 
+**The physics review on the fourth read (2026-11-29; no solve run; the grades are its own).
+The report bounds the set of rims, at report grade.**
+- **A correction of its own first.** It had given the shallow-end reeds a 3 mm lower bound on
+  the grounds that a straight edge must clear every slot. Only the tips must clear the
+  rail. On these figures the edge may lie up to about 4 mm in front of the slot end at the
+  deep slots, under the slot's empty end (two units, the plane caveat open). That bound is
+  withdrawn.
+- **A scaling point.** The tip-to-edge gaps take the same focal range as the holes: 2.5 to
+  4.2 mm at reeds 1 to 10, 3.4 to 5.3 mm at reeds 11 to 18, and 2.7 to 3.5 mm at reed 4.
+- **The set for reeds 1 to 14, at report grade:** the tip-to-edge distance 2.5 to 5.3 mm; the
+  rail continuous and straight; its top 0.6 to 6.0 mm down, unseen; the tip's own gap on the
+  200A 2.0, 1.5 and 3.9 mm at reeds 1, 2 and 14, and unread elsewhere.
+  - Holes matching the 200A's seats within 0.1 to 0.4 pitch are fair evidence of a shared
+    rail (an inference). The tips are each unit's own reeds.
+  - *What brackets it:* on the comb the study used, that is an edge 0.5 to 3.3 mm past the
+    slot end. By nesting, R1 lies just beyond the set's near corner, and the corner already
+    listed (edge 4 mm out, top 6 mm down) just beyond its far corner. So those two bracket
+    the whole set in charge at every reed position.
+  - Whether a set known only from a report may carry the definition of effective closure
+    is the methods reviewer's call.
+- **A forecast, not a verdict:** on what is solved the near plane already sits 1.3 to 3.8 dB
+  above R1 in the first harmonic at 10 to 11.9 mm, so it expects the near plane to fail the
+  definition's first tier on this set at ff swings. The set's real use is to size a rim
+  law's spread.
+- **The arms.** The far ones (edges 8, 12 and 16 mm out) are dropped for this set; they stay
+  listed, unrun, against a bound from a 200A alone. Needed, in the converged domain and at
+  all nineteen knots since the readouts are harmonics against swing: R1 and the corner.
+  - *A check that comes before the corner counts, the spine's width.* The model's spine is
+    1 mm along the reed. A real back strip runs well behind the slot ends (on the fetched
+    bar's lower comb the holes are 9.6 to 14.8 mm behind the notch ends). With the edge
+    past the slot end, that strip's underside faces the window across the gap, where the
+    model leaves the region open to the plate above (an inference). The check: R1, R3 and
+    both ends at ±8 mm with the spine widened to about 10 mm. If R3's A against the near
+    end's moves by under 0.1 pF/m, the 1 mm spine stands.
+  - *Optional, for a per-reed law:* a pair at the same tip-to-edge distance of 3.5 mm, one
+    with the tip 2.0 mm short of the slot end and the edge 1.5 mm past it, the other with
+    the tip 4.0 mm short and the edge 0.5 mm in front of it, each against its own ends. It
+    tests whether the tip-to-edge distance alone governs, and so whether C2's unread tip
+    gap matters.
+  - *Its guesses, registered on its own side:* widening the spine moves R1's A against the
+    near end's by under 0.1 pF/m and R3's by more; the pair differ by under 0.5 pF/m.
+  - *The order, all on the maintainer's go:* the convergence run; the spine check; R1 and
+    the corner at all knots; the pair if wanted.
+- **One law for reeds 1 to 14: softened, not removed.** On the fetched bar the tip-to-edge
+  distance rises smoothly, by 1.5 to 2 mm across reeds 1 to 14. At about 0.5 pF/m per
+  millimetre that is 1.5 to 2 dB in the first harmonic at 8.2 mm and 4 to 5 dB at 11.9 mm
+  (its arithmetic, linear between R1 and R3, in the 12 mm domain). Against a 1 dB first
+  tier one section law still fails at ff swings; a law smooth in reed number would hold,
+  with no step needed. That rests on the tip-to-edge distance governing, which is unscored.
+  If it does not, the 200A's stepped comb over a straight rail brings the steps back.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
