@@ -100,7 +100,10 @@ Z_ROOT_MM = 12.0          # reed run inboard of the overlap before the zero-flux
 Z_BEYOND_MM = 12.0        # open space past the tip (or the spine) before the zero-flux far face
 Z_BEYOND_DEFAULT_MM = Z_BEYOND_MM   # every stored run's; --z-beyond changes Z_BEYOND_MM for a sizing run
 Z_ROOT_DEFAULT_MM = Z_ROOT_MM       # likewise; --z-root changes Z_ROOT_MM for a sizing run
-SPINE_T_MM = 1.0          # the spine's own length along z (a plate; its far side barely matters)
+SPINE_T_MM = 1.0          # the spine's own length along z in every stored run. NOT a negligible choice: a reed on its
+                          # up-swing intercepts the flux from the strip's top face, so a 10 mm strip moves the bass
+                          # near end's tail asymmetry by 13 % and a 30 mm one by 14 % (hammer-contact plan, "The
+                          # spine's width: the result"). A real back strip is 10 mm or more.
 SPINE_T_DEFAULT_MM = SPINE_T_MM     # every stored run's; --spine-t changes SPINE_T_MM for a sizing run
 EXTRUDED_LZ_MM = 1.0      # z span of the extruded known answer (any span: the solution is z-invariant)
 CG_RTOL = 1e-10           # relative residual of the iterative solve

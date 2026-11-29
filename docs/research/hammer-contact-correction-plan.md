@@ -10090,6 +10090,43 @@ it runs.**
   - *Why run it now:* it tests the physics review's saturation estimate, which the analysis
     of the shield will lean on.
 
+**The spine's width: the result (2026-11-29; the shipped comb, both faces at 108 mm, under the
+model's solid plate at 12.7 mm). The width is a dimension of the set, with extremes 10 and
+30 mm.**
+- **A at ±8 mm, pF/m, by the spine's length along the reed:**
+
+  | | 1 mm | 5 mm | 10 mm | 20 mm | 30 mm |
+  |---|---|---|---|---|---|
+  | The near end | +2.963 | +3.228 | +3.341 | +3.386 | +3.390 |
+  | The far end | −2.560 | −3.425 | −4.298 | −5.414 | −6.040 |
+  | R1 | +2.306 | +3.020 | +3.350 | +3.477 | +3.488 |
+  | R3 | +0.667 | +1.163 | +1.493 | +1.621 | +1.632 |
+  | R1 less the near end | −0.657 | −0.208 | +0.009 | +0.091 | +0.098 |
+  | R3 less the near end | −2.296 | −2.065 | −1.848 | −1.765 | −1.758 |
+
+- **The registered rule:** from 10 to 30 mm, R1 less the near end changes by 0.089 pF/m and R3
+  by 0.090, over the 0.05 bar. So the width is a dimension of the set, with extremes 10 and
+  30 mm, ordered by nesting in charge. The lower extreme rises if a read lifts the lower
+  bound.
+- **30 mm as the upper extreme is earned:** from 20 to 30 mm both change by 0.007 pF/m, under
+  the 0.01 asked. It stands for any wider strip.
+- **The label, as ruled:** this is read under the model's solid plate at 12.7 mm. It is not
+  carried to step 4 until the shield's height is read, and the same rule is then applied
+  again at the read height.
+- **The near end's own A** rises by 0.049 pF/m from 10 to 30 mm and by 0.427 from 1 to 30 mm,
+  14 % above the shipped comb's.
+- **The saturation's shape, against the physics review's slab estimate.** Each change from
+  1 mm as a share of the change from 1 to 30 mm, at 5, 10 and 20 mm: the estimate 0.63,
+  0.90, 0.99; the near end 0.62, 0.89, 0.99; R1 less the near end 0.60, 0.88, 0.99; R3 less
+  the near end 0.43, 0.83, 0.99. The estimate holds, and R3 is slower over the first
+  millimetres, where its strip faces the open window.
+- **The far end does not saturate:** −2.56 at 1 mm, −6.04 at 30 mm and still moving, as its
+  134 mm slab predicts. It is one more way the far version depends on the model's choices.
+- **This work's guesses:** R1's change from 10 to 30 mm between 0.05 and 0.15, yes; the width
+  a dimension, yes; R3's change smaller than R1's, no (they are equal); the near end's own
+  change under 0.05, yes, just.
+- **Compute:** 10 minutes.
+
 **The shield over the bass pickup: a fifth read, registered 2026-11-29 before it is asked (the
 physics review's list). Frames already held; no fetch.**
 - **Why:** the model closes the pickup's upper side with a solid grounded plate 12.7 mm
