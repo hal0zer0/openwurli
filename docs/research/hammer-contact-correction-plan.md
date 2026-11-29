@@ -10120,6 +10120,31 @@ physics review's list). Frames already held; no fetch.**
   12.7 mm; its notches are at least as wide as the pickup's slots; the pickup's back edge
   lies 15 to 25 mm behind the slot ends.
 
+**The gate at −120 mm is removed: a registered revision (2026-11-29, the methods reviewer's
+ruling, on the precedent of an earlier removal of a gate). Written before its effect is
+computed.**
+- **The ruling.** The verdicts read at the far plane carry no evidence about a 200A. They
+  become history, labelled.
+  - *Grounds:* the far version is not the instrument. It is not an end of the report-grade
+    set, which excludes "no rim". And its tail asymmetry moves 42 % with the solve's faces
+    and 68 % with the spine's width, both choices of the model.
+  - *Neutrality:* the reviewer would rule the same had −120 mm been the plane that let builds
+    through. A reading that is not evidence should neither block nor pass.
+- **Why it is registered and not simply labelled:** it removes a gate. The stage rules pass a
+  build only on the tool's verdict at both planes, and rule 7 blocks at both. Dropping the
+  far half loosens the gate after its outcomes have been seen.
+- **The revised gate:** criterion 2 at the near plane alone, until the second tier under the
+  rim set replaces it. Its label: "near plane alone; the instrument's far side not yet read
+  through".
+- **To be listed, as the revision's effect:** every registered verdict where the reading at
+  −120 mm was decisive, that is a block at −120 mm alone, or a pass or selection that stood
+  on it; and any weighing term or report that reads −120 mm.
+- **Nothing is re-run now.** Stage 11's step-3 loop is run again once, on the final table and
+  under the revised gate, together with the re-run already ruled for the re-derivation.
+  Stages 8 to 10 get the label only, being superseded.
+- **The label** goes at the standing caveat and where the convention of reporting at both
+  planes is defined.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
