@@ -219,6 +219,21 @@ contact growth with speed.
   tinny", candidate 3 "still more beow than I'd like".
 - The far plane moves A1's H1 by 11-13 dB at ff, and nothing evidences either value (§5s G2).
   That is unknown physics. Choosing it at an ear gate would be tuning it.
+- **A standing caveat on "both planes" (post hoc, 2026-11-29: read from the rim sizing study
+  after its registered result, so a report and not a finding).** A result that holds at both
+  planes is two reports. It is not shown to hold for the real far side.
+  - At swings of 4 to 6 mm a grounded rim at the slot end lies outside the two planes, on
+    the near side: its first harmonic is 0.9 to 1.0 dB above the near plane's.
+  - At 10 mm and beyond the near plane overstates every rim tried, by 1.3 to 14 dB in the
+    first harmonic.
+  - **Criterion 2 at C2 is read across those swings.** Its windows run from 0.1 to 2.1 s, and
+    over them the reed's mode 1 at the pickup decays from 7.8 to 2.8 mm on the branch's
+    instrument, 7.4 to 2.7 mm on stage 10's candidate and 8.8 to 2.4 mm on stage 11's (the
+    stored scores' window levels). So every reading of criterion 2 at C2 "at both planes" in
+    this plan, and rule 7's requirement of a pass at both, carries this caveat.
+  - Nothing is re-run on its account. Those verdicts are read again under a rim's law when a
+    bounded set of rims exists (the second tier of "effective closure", methods reviewer,
+    2026-11-29).
 
 ### D. Data items
 
@@ -379,7 +394,8 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        3. An accept counts only if it holds at both felt corners. Hearing the corners gives
           "accept" or "unresolved: re-examine". It never picks a corner.
        4. Rule 7's list is stated under decision 6: check 10a is reported with rescue leads;
-          criterion 2 at both planes blocks, and check T2 when it can be scored; check 10b is
+          criterion 2 at both planes blocks (2026-11-29: see the standing caveat on "both
+          planes" in section C), and check T2 when it can be scored; check 10b is
           a lower bound on the model, read on the same set. A lead moves the recording's late
           window later, where its mode 2 stands lower against H1, so 10b's bar reads low: its
           fails stand, a pass holds with no lead only, and its "sinking lead" is reported
@@ -685,7 +701,8 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - the two felt corners are the same rule with the pool's 10th and 90th percentile of ff
          contact time, all three grades together, in place of the median; each corner's
          distance is reported and the drift guard is applied with the corner as the centre;
-       - rule 7 blocks on criterion 2 at both planes and on check T2 when it can be scored;
+       - rule 7 blocks on criterion 2 at both planes (2026-11-29: see the standing caveat on
+         "both planes" in section C) and on check T2 when it can be scored;
          check 10a is reported with rescue leads; check 10b's fails stand, its passes hold with
          no lead only, and its sinking lead is reported;
        - the ear gate hears the candidate and its corners and may accept or reject. An accept
@@ -2233,7 +2250,8 @@ with its soft end trimmed. The felt is not identified by recordings or measureme
 - **Registered 2026-11-26** (the plan's §6 step 6, "Step 3's rules, amended for its next run"):
   the items above from the two methods rulings, and criterion 1's condition on its references
   (the ruling on study C3d). The methods reviewer confirmed them the same day:
-  - rule 7 scores criterion 2 at both planes. C1's repeat on stage 8 reads its branch predicate
+  - rule 7 scores criterion 2 at both planes (2026-11-29: see the standing caveat on "both
+    planes" in section C). C1's repeat on stage 8 reads its branch predicate
     at the same two planes, and its registration says so before it runs;
   - a reference "falls" only when its early and late rates are both negative (amended from the
     sign of the whole fit);
@@ -7697,7 +7715,7 @@ it). Observational. It is the evidence step of D2, the far closure.**
   grounded plane, 12 mm below in one version and 120 mm in the other. Neither is a part of a
   200A. Past the slot the bass fundamental is what is left when the law's two flanks cancel,
   and the far side decides that remainder: the two versions differ by 11.5 dB at an 8.2 mm
-  swing. Every bass result is reported at both.
+  swing. Every bass result is reported at both. (2026-11-29: the two planes are not shown to bracket the real far side; see the standing caveat on "both planes" in section C.)
 - **The question,** in D2's words and the physics review's: on a correctly assembled 200A,
   which conductors lie on the far side of the bass reeds from the pickup, within the tips'
   reach and somewhat beyond (say 25 mm below the reeds' rest plane, under reeds 1 to 20 and
@@ -9259,7 +9277,7 @@ F to F4 move to E2.
   infinite plane, registered with study G's known answers.
 - **Until then** the default plane is the physics review's reasoned choice, labelled a judgement
   (ruling 3), with the sensitivity between the planes stated wherever the bass ff balance is
-  quoted.
+  quoted. (2026-11-29: the two planes are not shown to bracket the real far side; see the standing caveat on "both planes" in section C.)
 
 ## 8. Workstream E: reed geometry debts
 
