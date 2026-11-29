@@ -8599,6 +8599,9 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
   | R1 | edge at the slot end, top at the reed's underside | +2.256 | 0.90 |
   | Near end | none; the plane at −12 mm | +3.200 | 1 |
 
+  - **Qualified 2026-11-29 by the far-face check below:** these fractions are values with the
+    solve's far face 12 mm past the spine. They fall as the domain lengthens and are not
+    converged in domain length.
 - **The stated error is 0.0002 of the way.** R1's fraction at h 0.05 mm is 0.9011 against
   0.9013 at h 0.1 mm, with both ends solved at each step; known answer 3's residual is 0.0001.
   The other arms were solved at h 0.1 mm only, as registered.
@@ -8616,6 +8619,11 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
   - *The arms spread by more than 0.25:* no. The spread is 0.21, and nearly all of it is the
     edge's position (R1 to R3). The top's level moves A by 0.03 (R1 to R2), and the draw-back
     by 0.03 (R1 to R1′).
+    - **Qualified 2026-11-29 (the methods reviewer, after the far-face check):** over 0.25 at
+      36 mm and growing with the domain's length (0.213, 0.238 and 0.254 at 12, 24 and
+      36 mm); the converged value is not shown. This outcome's registered meaning, that the
+      rim's position matters and the measurement to get is its edge and top level on a
+      200A, is already being acted on through the third read.
   - *A beyond the near value:* no.
 - **The guesses.**
   - *The physics review's hold, all three:* R2 at least half way (0.88); R1 at least half way
@@ -8891,6 +8899,7 @@ own.**
 - **By the registered bands,** each fraction's change from 12 to 36 mm is over 0.005 (R1
   −0.014, R2 −0.024, R1′ −0.020, R3 −0.055), and each change from 24 to 36 mm is under half
   of it (0.47, 0.38, 0.45 and 0.41 of it). So the table is restated from the 36 mm domain:
+  **(superseded the same day by the methods reviewer's ruling below: no value is restated.)**
 
   | Arm | The rim | Fraction, restated | Its error (the 24-to-36 change) |
   |---|---|---|---|
@@ -8915,10 +8924,51 @@ own.**
 - **The outcome as qualified is unchanged in kind.** Every arm stays over half way, and the
   near plane stays the nearer of the two for each. In size, the study's fractions were
   high by 0.01 to 0.06.
+  - **Superseded in two places by the ruling below.** "Unchanged in kind" does not hold for
+    the spread, which crosses its registered line at 36 mm. And the study's fractions are
+    at least 0.01 to 0.06 above their 36 mm values; the converged values are not shown.
 - **A consequence beyond this study, not sized:** study G's far-plane runs were made with the
   face at 12 mm. Whatever rests on the far version's tail in 3D carries this dependence.
 - **This work's guesses were wrong on size:** it gave R1 under 0.005 (0.014), R3 under 0.03
   (0.055), and the 24-to-36 change under a third of the whole (0.38 to 0.47).
+
+**The far-face check: the methods reviewer's ruling (2026-11-29), after it recomputed every
+figure. The restated table does not stand. All four arms are "not converged in domain
+length", and no value is restated.**
+- **The convergence rule it had added was defective, by its own account.** With equal steps
+  the share tested is r/(1 + r), where r is the second step over the first. "Under half"
+  therefore means only that the sequence is slowing. If the convergence is geometric, the
+  change still to come after 36 mm is the last step times r/(1 − r), which is larger than
+  the last step whenever r is over a half. So the test let the last step stand as the error
+  exactly where it understates it. This work's own guess, under a third, was the threshold
+  that mattered.
+- **The ruling applies the rule's intent,** to restate only if 36 mm is shown nearly
+  converged. It narrows toward caution after the result, which is admissible.
+- **The fractions, as reports at stated domain lengths:**
+
+  | Arm | Face at 12 mm | 24 mm | 36 mm | First step | Second step | r |
+  |---|---|---|---|---|---|---|
+  | R1 | 0.901 | 0.894 | 0.888 | −0.0071 | −0.0065 | 0.92 |
+  | R2 | 0.876 | 0.861 | 0.852 | −0.0151 | −0.0090 | 0.59 |
+  | R1′ | 0.872 | 0.862 | 0.853 | −0.0108 | −0.0088 | 0.82 |
+  | R3 | 0.688 | 0.656 | 0.633 | −0.0323 | −0.0224 | 0.69 |
+
+- **A report, assuming geometric convergence, which three points cannot confirm.** The far
+  end's A (steps of 1.118 and 0.568 pF/m, r 0.51) extrapolates to about −4.10 pF/m. With the
+  far end there, the fractions would be about 0.88, 0.84, 0.84 and 0.60 (R1, R2, R1′, R3):
+  0.009 to 0.030 below their 36 mm values, which is more than the errors first recorded.
+  - Extrapolating the fractions directly gives 0.82, 0.84, 0.81 and 0.58. The two routes
+    disagree on R1 by 0.06, so the fractions are not extrapolated. The far end is what to
+    converge.
+- **The spread, which this work's result missed.** R1 to R3 is 0.213, 0.238 and 0.254 at 12, 24
+  and 36 mm. It crosses the registered 0.25 at 36 mm, and the far end's extrapolation puts
+  it near 0.275. The study's outcome line is qualified in place.
+- **What settles it:** converge the far end along the reed. How far is the physics review's
+  call, already asked. The arms and both ends run like for like at the same lengths, until
+  two successive step ratios agree and the estimate of the change still to come is under
+  the precision quoted. Until then the fractions are reports at stated domain lengths.
+- **What still holds at every length solved:** every arm is over half way, and the near
+  plane is the nearer of the two for each.
 
 **The third read: what is held (the source holder, 2026-11-29). No fetch is asked yet.**
 - **Not held:** a parts drawing or dimensioned figure of the pickup plate; a photo of a 200A
