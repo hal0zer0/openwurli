@@ -8567,6 +8567,57 @@ the registered rule the study stopped, and no arm was run.**
 - **Seen so far:** both runs of the known answers, and the stored runs' totals at both grid
   steps. No rim solve. The arms run next.
 
+**The rim sizing study: the result (2026-11-29). Every arm lands well over half way from the
+far version to the near one. It is a sizing: it ships nothing and moves no plane.**
+- **The registered readout,** A = Q(+8) − Q(−8) in raw 3D charge per metre of finger, at
+  h 0.1 mm:
+
+  | Arm | The rim | A, pF/m | Fraction of the way, far to near |
+  |---|---|---|---|
+  | Far end | none; the plane at −120 mm | −6.370 | 0 |
+  | R3 | edge 4 mm past the slot end, top at the reed's underside | +0.214 | 0.69 |
+  | R1′ | R1 with its face drawn back with the swing | +1.978 | 0.87 |
+  | R2 | edge at the slot end, top 6 mm down | +2.015 | 0.88 |
+  | R1 | edge at the slot end, top at the reed's underside | +2.256 | 0.90 |
+  | Near end | none; the plane at −12 mm | +3.200 | 1 |
+
+- **The stated error is 0.0002 of the way.** R1's fraction at h 0.05 mm is 0.9011 against
+  0.9013 at h 0.1 mm, with both ends solved at each step; known answer 3's residual is 0.0001.
+  The other arms were solved at h 0.1 mm only, as registered.
+- **The known answers passed at the second attempt, on the default grid refined; the first
+  grid failed the totals bar at u 0 to +2 mm, with A unaffected (at most 0.0001 of the
+  span).** The finer ends also reproduce G's stored h 0.05 runs (2.8e-11 and 5.9e-14).
+- **Against the registered outcomes.**
+  - *R1, R2 and R3 all over a half:* yes. In the registration's words, wherever the rim lies
+    in the bracket the tail is the near version's in effect, and the shipped plane stands as
+    an effective closure with the rim as its reason.
+  - *R1 and R2 both under a tenth:* no. The far version does not gain a source.
+  - *The arms spread by more than 0.25:* no. The spread is 0.21, and nearly all of it is the
+    edge's position (R1 to R3). The top's level moves A by 0.03 (R1 to R2), and the draw-back
+    by 0.03 (R1 to R1′).
+  - *A beyond the near value:* no.
+- **The guesses.**
+  - *The physics review's hold, all three:* R2 at least half way (0.88); R1 at least half way
+    with no overshoot (0.90); R1 at least as far as R2 and R3.
+  - *This work's were wrong on size:* it gave R1 0.3 to 0.6 (0.90) and R2 0.2 to 0.5 (0.88).
+    Its orderings held: R2 below R1, R3 below R1 by 0.1 to 0.25 (0.21), R1′ within 0.05 of
+    R1 (0.03). It expected less than the review did, and the review was right.
+- **What the result does not cover.**
+  - *A rim further out than R3.* By nesting the bracket runs from no rim (0) to R1 (0.90),
+    and R3 is a sample 4 mm out, not its far end. The derived placement gives only lower
+    bounds on the edge (2 mm past the tips of reeds 1 and 2, 4 mm past reed 14's), and no
+    counting 200A frame gives the edge at all.
+  - *The law's shape.* A is one number at ±8 mm.
+  - *Any change of a table.* That is a further registered step at shipped settings, with
+    the maintainer's go.
+- **It goes to the physics review.** The interim plane is not moved by this work.
+- **Compute.** About 56 minutes of wall time and 5.9 core-hours across four stages, against
+  the "about half an hour" registered. The known answers ran twice, a point at h 0.05 mm
+  took 46 to 49 s where 32 s was assumed, and 4.7 of the core-hours were the first stage's
+  idle threads.
+- **Seen with the result, beyond the registered number:** the scoring's table of raw totals at
+  all nineteen knots for every arm, printed with A.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
