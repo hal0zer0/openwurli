@@ -8633,6 +8633,8 @@ far version to the near one. It is a sizing: it ships nothing and moves no plane
       undecided until the far end converges. A registered line cannot be decided by movement
       that belongs to its reference and not to the arms. The course is unchanged: the third
       read is the measurement this outcome would call for.
+    - **Decided 2026-11-29 by the convergence run:** with both faces at 108 mm and the far
+      end converged, the spread is 0.30. Over 0.25: the rim's position matters.
   - *A beyond the near value:* no.
 - **The guesses.**
   - *The physics review's hold, all three:* R2 at least half way (0.88); R1 at least half way
@@ -9656,6 +9658,66 @@ the convergence run, and neither has this work yet).**
     shipped law, since only reed 4's law enters C2's reading.
   - *C4 as a known answer:* its section is unchanged, so its margin must not move. If it
     does, the pipeline has a coupling.
+
+**Step 1, the convergence run: the result (2026-11-29). Everything is converged by the
+registered test with both faces at 108 mm.**
+- **Known answers:** the default path re-solves stored points with a difference of zero; the
+  root option at 12 mm reproduces the stored far run (1.2e-12); and with the far face at
+  36 mm it reproduces the two stored runs at those faces exactly.
+- **A at ±8 mm, pF/m, by the faces' distances (root / far):**
+
+  | | 12 / 36 | 36 / 36 | 60 / 60 | 84 / 84 | 108 / 108 | Change still to come |
+  |---|---|---|---|---|---|---|
+  | Far end | −4.684 | −3.287 | −2.754 | −2.628 | −2.591 | +0.015 |
+  | Near end | +3.148 | +2.972 | +2.971 | +2.971 | +2.971 | under the noise floor |
+  | R1 | +2.268 | +2.453 | +2.501 | +2.510 | +2.513 | +0.001 |
+  | R2 | +1.990 | +2.229 | +2.284 | +2.295 | +2.297 | +0.001 |
+  | R1′ | +1.995 | +2.214 | +2.267 | +2.277 | +2.280 | +0.001 |
+  | R3 | +0.276 | +0.710 | +0.794 | +0.812 | +0.816 | +0.002 |
+
+- **The registered test:** the far end's step ratios are 0.24 and 0.29 and its change still
+  to come is 0.015 pF/m, under the 0.05 bar. The arms' ratios are 0.20 and 0.27 with 0.001
+  to 0.002 still to come. The near end's last three steps are under the noise floor; it
+  first meets the test at 84 mm. The same holds for each arm's A less the near end's.
+- **The rim study's result, in the quantity reported and to the precision registered
+  (0.1 pF/m), with both faces at 108 mm:**
+
+  | Arm | The rim | A less the near end's, pF/m |
+  |---|---|---|
+  | R1 | edge at the slot end, top at the reed's underside | −0.5 |
+  | R2 | edge at the slot end, top 6 mm down | −0.7 |
+  | R1′ | R1 with its face drawn back with the swing | −0.7 |
+  | R3 | edge 4 mm past the slot end | −2.2 |
+  | Far end | none; the plane at −120 mm | −5.6 |
+
+- **The study's registered outcomes, decided once, on the fraction with the far end
+  converged** (fractions at 108 mm: R1 0.92, R2 0.88, R1′ 0.88, R3 0.61):
+  - *R1, R2 and R3 all over a half:* yes.
+  - *R1 and R2 both under a tenth:* no.
+  - *The arms spread by more than 0.25:* yes, 0.30. Its registered meaning applies: the
+    rim's position matters, and the measurement to get is the rim's edge and top level on
+    a 200A. In absolute A the spread between R1 and R3 is 1.7 pF/m.
+  - *A beyond the near value:* no.
+  - These carry the qualifications already recorded: they cover the arms' range and one
+    readout at ±8 mm.
+- **What the faces did, which bears on the shipped law.** The near end's A is 3.200 pF/m with
+  both faces at 12 mm, the distance every shipped end correction was made at. It is 3.148
+  with the far face moved out, and 2.971 with both moved out: 7 % less in all, and 5.6 % of
+  that from the root face. The physics review had expected about as much again from the
+  root face as from the far one (1.6 %). Step 2 measures what this does to criterion 2.
+- **The guesses.**
+  - *The physics review's:* the far end's ratio settling at 0.28 to 0.40: its last ratio is
+    0.29, its first 0.24. On the root face's first step each arm's A rising by 0.5 to 1.0
+    of the far end's rise: no, the arms rose by 0.13 to 0.31 of it. The near end moving by
+    under 0.1 over the whole design: 0.001 across the four lengths, but 0.18 on the root
+    face's first step from the stored run.
+  - *This work's:* the far end's A at 108 mm between −3.0 and −1.0, yes (−2.59). R1 ending
+    within 0.6 pF/m of the near end, yes (0.46 below). Each arm's A rising by 0.3 to 0.8 of
+    the far end's rise, no (0.12 to 0.26). The near end moving by under 0.15, no (0.18).
+    The far end not meeting the test at 108 mm, wrong: it does.
+- **For step 2** the face distance is 84 mm, by the registered rule; the physics review says
+  one distance serves all four sections at the near plane.
+- **Compute:** 11.5 minutes, 22 core-minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
