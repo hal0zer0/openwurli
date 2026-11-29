@@ -226,6 +226,9 @@ contact growth with speed.
     the near side: its first harmonic is 0.9 to 1.0 dB above the near plane's.
   - At 10 mm and beyond the near plane overstates every rim tried, by 1.3 to 14 dB in the
     first harmonic.
+  - *(Both sets of figures were made with the solve's faces at 12 mm and are superseded as
+    numbers, 2026-11-29. The converged readouts of the report-grade set replace them when
+    they exist. The caveat itself stands.)*
   - **Criterion 2 at C2 is read across those swings.** Its windows run from 0.1 to 2.1 s, and
     over them the reed's mode 1 at the pickup decays from 7.8 to 2.8 mm on the branch's
     instrument, 7.4 to 2.7 mm on stage 10's candidate and 8.8 to 2.4 mm on stage 11's (the
@@ -8730,7 +8733,8 @@ own). The interim plane stands and nothing moves.**
   cannot give it. So the near plane overstates the bass at the largest swings for any such
   rim. That is where the bass fold and the ff ceiling live.
   - *Its arithmetic on this work's fractions, post hoc:* the first harmonic of a rim's raw
-    charge against the near plane's.
+    charge against the near plane's. **(Superseded 2026-11-29: made at the 12 mm faces; not
+    to be cited further. Step 4's converged readouts replace it.)**
 
     | Arm | 4 mm | 6 mm | 8.2 mm | 10 mm | 11.9 mm |
     |---|---|---|---|---|---|
@@ -9718,6 +9722,29 @@ registered test with both faces at 108 mm.**
 - **For step 2** the face distance is 84 mm, by the registered rule; the physics review says
   one distance serves all four sections at the near plane.
 - **Compute:** 11.5 minutes, 22 core-minutes.
+
+**The physics review on step 1 (2026-11-29; no solve run).**
+- **The scale in its law construction** is the near control's own ratio at the converged
+  faces and with the spine step 3 leaves, as this work read it. The control is scored
+  against step 2's re-derived law at the same faces, so the faces' effect stays in step 2
+  and out of the second tier. The engine reads only the law's change from rest (this work
+  confirmed it in the engine's source), so the constant drops out.
+- **Its guesses, scored by itself.** The at-least-half-way ones hold at the converged far
+  end. Its guess on the root face's first step failed on both parts: it had treated the
+  deep tail at the root face as independent of the tip side, where it is one deep slab
+  under the whole comb, and a grounded rail at the tip end cuts the comb's coupling to it.
+  The same error lay under its forecast for the shipped near law, 1.6 % where 5.6 % is
+  seen. The rate was the slab's, as seen; the amplitude at the root end was not, because
+  the spine screens the far side and the root side is open.
+- **Two consequences.**
+  - *The far version's tail moved a long way:* at ±8 mm the gap in A between the far and
+    near ends fell from 9.57 to 5.56 pF/m, by 42 %. Every standing 3D plane figure in dB
+    was made with the faces at 12 mm and is unconverged by about that much in the tail.
+    Recomputing them needs the far end at all knots in the converged domain, which no
+    registered step does; whether to do it is the methods reviewer's and the maintainer's
+    call. The standing caveat covers their citations meanwhile.
+  - *Its table of rims against the near plane in dB is superseded.* It was made at the
+    12 mm faces. Step 4's converged readouts replace it, and it is not to be cited further.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
