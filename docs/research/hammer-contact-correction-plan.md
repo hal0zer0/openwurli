@@ -10908,6 +10908,44 @@ methods reviewer set).**
     without the hammer model, but its starting swing must still be known to clear the
     crossing. The reviewer's own idea, unverified: H2's level barely moves under either
     closure, so it might serve as a gauge of swing read from the recording itself.
+- **The physics review on the reading's side (2026-11-29; no solve run, no recording read; it
+  has read no bass recording for this).**
+  - *A correction of its own:* that a linear stage passes a zero in the fundamental as a zero
+    holds for a steady swing, which is the model's readout, and not for a decaying one. In
+    a decay the dip lasts about the decay's time constant times the null's width over the
+    crossing's swing, which for a slow bass decay can be a fraction of a second, comparable
+    with a room mode's memory. Through a speaker and a room the dip fills, and its depth is
+    not a readout.
+  - *A single note's free decay is the right experiment in kind:* the reed's own damping
+    sweeps the swing down with no hammer model. Only the free decay after the last contact
+    is used.
+  - *The thing to read is a step in phase, not a dip in level.* A sign change of the first
+    harmonic alone cannot be seen against H2, since twice the first harmonic's phase less
+    H2's moves by a whole turn. Against H3 it can: three times the first harmonic's phase
+    less H3's steps by half a turn and stays there, provided H3 keeps its sign through the
+    crossing. That lasting step survives every linear stage once the chain's memory has
+    passed, and neither the tap's tilt nor a file's normalisation touches it. Beats and room
+    nulls give excursions that return or repeat; a crossing gives one lasting step.
+  - *A positive finding needs no gauge of swing; a null finding does,* to show the start was
+    above the crossing.
+  - *A known answer on the model's side comes before any recording is read:* a free decay
+    through the crossing rendered in the engine with the network to the tap, the reading
+    applied, and the step found at the law's crossing; and the shipped law rendered the same
+    way with none found.
+  - Whether the Sensor Array reads a harmonic's phase over a decay is for its maintainer to
+    say; if it cannot, that is a request to them.
+  - *The gauge.* H2's level will not do: the set is peak-normalised, the chain's gain is
+    unknown, and its shape at large swing would gauge the swing only if the model's even
+    part is right, which is untested. H2 over H1 late in the decay is free of the file's
+    level and linear in swing, up to one factor per note and chain. That factor cancels
+    between takes of one note through one chain, and a free decay follows the same curve
+    from a given swing down whatever the strike, so a crossing puts its step at the same
+    back-extrapolated ratio in every take: a test, needing no gauge, that the step is fixed
+    in swing. Millimetres need the factor itself, from a line tap through the modelled
+    network and from the law's curvature at rest.
+  - *A gauge free of the chain:* the reed's pitch glide, which no linear stage or
+    normalisation touches. A cantilever's first mode hardens slightly with amplitude, a
+    few cents at 8 mm by its guess (from memory, the source not checked).
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
