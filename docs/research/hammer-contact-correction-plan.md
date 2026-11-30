@@ -10996,8 +10996,8 @@ on at first order.**
   at every swing. The height: fails in dB from 7 mm up, where the three members' nulls fall
   at different swings, so by the registration "the ends do not bound the dimension's
   effect; interior sampled at the centre only" and the envelope is read. In the signed
-  ratio the centre does lie between the two heights at every swing; the failure is the dB
-  readout's behaviour near a null, as the methods reviewer foresaw.
+  ratio the centre does lie between the two heights at every swing: a note made after
+  seeing, not a registered check; the verdict stands.
 - **The signature's prediction, registered before this was read.**
   - *Part 1, the up-swing's cut: holds for every member.* The ratio is below one and falling
     from 2.4 to 5 mm, and beyond 1 dB at 4 and 5 mm.
@@ -11028,6 +11028,63 @@ on at first order.**
   its uncertainty. Nothing is changed.
 - **Compute:** phase C 103 minutes; the whole study 2 hours 25 minutes, against the hour
   first quoted and the hour and a half restated after the pre-run review.
+- **The methods reviewer on phase C (2026-11-29): accepted.** It recomputed every change in
+  A, every tail, the signed ratios, the crossings and the three report arms from the stored
+  charges with its own code, and checked that the first of phase C's outputs was written
+  after the signature's registration was committed. The verdicts stand as registered.
+  - *One fix, made above:* the note that the centre lies between the two heights in the
+    signed ratio was not labelled as made after seeing. Neither side had registered an
+    interior check on the signed ratio. From here on, any readout that can cross zero gets
+    its interior check registered on the signed ratio beside the dB, starting with the 3D
+    registration.
+  - *The framing.* The height is the shield's first-order unread dimension, but it is not
+    the section's only one for the first harmonic: the lower closure matters as much. At
+    5 mm at the near plane the heights span a signed ratio of 0.087 to 0.580, and the far
+    plane moves the centre's from 0.360 to −0.115. So a read of the height narrows one of
+    two equal inputs and cannot settle the crossing or a table's uncertainty by itself.
+  - *A shipped-settings table's uncertainty over the heights* is given as the spread in the
+    signed ratio, not the dB envelope, and carries the caveat on the lower closure.
+
+**The shield's height: a seventh read, registered 2026-11-29 before it is asked (the methods
+reviewer's rule).**
+- **The quantity:** the shield plate's underside over the pickup's top face on the bass
+  plate, in millimetres. The reader says where along the bar it reads and whether the plate
+  looks flat and undisturbed there. An end view sees one plate only, and the middle plate
+  already reads about 1.5 mm higher.
+- **What is asked.**
+  - *Of the source holder, first:* any source that fixes the standoff (a drawing, a parts
+    list, a spacer's size, a service text giving the gap or how it is set), and any frame
+    that shows the stack edge-on or with an object of known size at the stack's depth.
+    Fetches carry no personal details.
+  - *Of the drawing reader:* the read, on whatever is held or fetched.
+- **Which units count:** by the reads' standing rule. The technician's unit counts for the
+  200A; another unit counts if it is established as a 200A; other models are reports.
+- **The method's conditions.**
+  - It rests on no quantity whose range it does not carry. The focal length is one; the
+    scale is another: the read names the object that gives millimetres, its source, and
+    whether it sits at the stack's depth. A pitch from another unit is carried as its range.
+  - *A check inside the read:* a dimension that is not the scale is read by the same method
+    and comes back within the stated error. Without one the read is a report.
+- **How a read changes the range. It gives an interval, not a point.**
+  - *The same unit:* it replaces 2.8 to 6.0 mm if it overlaps that range. If it does not,
+    two reads of one unit contradict: both go to the physics review, the range becomes
+    their union, and nothing uses the narrower interval until the cause is found.
+  - *Another 200A:* a second unit, not a better read of the first. The range becomes the
+    union of the two units' intervals, and where the centre goes is the physics review's
+    call.
+  - *A source fixing the standoff:* it gives the nominal, which is the centre. The units'
+    reads stay beside it as found, and the range is the physics review's call.
+- **The reader is blind to the shield sizing's results.** Its brief carries none of them, and
+  nothing about which height would matter to any test.
+- **What a narrowed range does not do.** It re-admits nothing by itself: the signature's
+  second part failed as registered, and its failure clause names the 3D shield and the
+  rim. Any new second part is registered at the 3D step, on the range in force when that
+  registration is written, with the lower closure's bracket in its scope. A read that lands
+  after the 3D registration changes the 3D set only through a registered re-run.
+- **Guesses (this work's):** no source gives the standoff; no edge-on frame of a 200A is
+  found; if one is, the underside reads between 3.5 and 5.5 mm.
+- **Not asked:** a direct measurement by the technician or by an owner. That is the
+  maintainer's call.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
