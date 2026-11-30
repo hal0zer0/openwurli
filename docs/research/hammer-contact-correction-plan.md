@@ -12331,6 +12331,41 @@ ships nothing and ports nothing.**
   - *The control it asked for stays:* the unshielded near law built this way against the
     shipped form on criterion 2. The two forms differ only in how they weight the fine
     table's correction.
+- **Amended at the methods reviewer's pre-run review (2026-11-30), before any solve. Its
+  verdict: go once these are in.**
+  1. **The corner and the check in h were set on the wrong quantity.** This work had them on
+     the 3D charge's difference from rest. But the construction adds the end term, the 3D
+     charge less the 2D charge on the same lines, and the two differ by the 2D section's own
+     dependence on the grid step and the top, which the law takes from the fine 2D table
+     instead. In the stored unshielded runs the 3D charge at rest moves by 1.05 pF/m from
+     h 0.1 to 0.05 and the tails by 0.03 to 0.05, so the first quantity would have shown an
+     "error" of about 3 pF/m that the law does not have. **Both are now scored on the end
+     term's difference from rest,** and rest itself is added to the 51-knot runs as the one
+     reference.
+  2. *The check in h visits the interior,* where the unshielded end term's change is largest
+     (−1, −0.5 and +3 mm; 0.15 to 0.29 pF/m at the order taken): −3, −1, −0.5, 0.5, 1, 2 and
+     3 mm are added, in one run with the tails and the reed's pass.
+  3. *The consequence, registered:* each knot's error in the end term, the corner's and the
+     grid step's, goes into the second registration and through the engine, the law being
+     built at the end term plus and minus it. No verdict is read without it.
+  4. *A known answer on the path the new option changes:* the model's plate as the default
+     grid's top line at +6, +7 and +8 mm, at the 4 mm cap with the option, against a solid
+     plate, at the earlier known answer's bar of 1e-4. That is the very failure the option
+     exists for, and it closes that record. It tests the top end; the bottom end runs
+     through the same function. In this registration the option changes four grids, the
+     51-knot runs at −9, −7, −0.875 and −0.75 mm.
+  5. *Reeds 15 to 20, worded rightly:* no gating check reads them, but the mode-2 rule's
+     rows at MIDI 47, 48 and 50 read through this section. So their table and end term are
+     made at both ends of their own side-gap bracket, 0.229 and 0.203 mm.
+  6. *The tops:* the 6.8 mm table's differences are taken from the knot nearest rest, where
+     the law is normalised, not from −12 mm, where the plane below gives way. And the narrow
+     gap's table, which carries verdicts, has its own top checked at the twelve knots of
+     the grid step's test.
+  - Accepted as registered: the option as part of this run; the three knots changed at
+    registration; the bar of one part in a thousand for the 6.8 mm top.
+  - *From the builder, again:* every changed and added grid has all its faces at nominal.
+    With the option the smallest end cell is 8.5 % of its neighbour, at h 0.05; the check in
+    h covers that run.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
