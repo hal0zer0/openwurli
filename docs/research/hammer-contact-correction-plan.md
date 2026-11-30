@@ -10747,6 +10747,47 @@ registration.
   carries its own settings. The script is not edited while a phase runs again.
 - **Compute:** 7 minutes.
 
+**The notched-shield sizing, phase B (2026-11-29): the shield reverses the sign of the
+section's tail asymmetry. The 192 mm top is added by the registered test.**
+- **The spot check at the shipped h.** From h 0.005 to h 0.0025 mm the centre shield's charge
+  changes by 1e-5 relative at the five crossing knots and at +8 mm, and by 7e-5 at −8 mm:
+  less than the default's at every knot (ratios 0.52 to 0.84). So the shield's resolution
+  factor is one, and A's own resolution is 0.002 pF/m.
+- **A in 2D, the charge at +8 mm less the charge at −8 mm.** The default: +2.968 pF/m. The
+  centre shield changes it by −5.403, −5.396 and −5.393 pF/m with the top at 24, 48 and
+  96 mm: by −182 %, to −2.43 pF/m. The asymmetry changes sign.
+- **The first harmonic of the section's raw charge, the centre shield against the default,**
+  with the top at 96 mm:
+
+  | Swing, mm | H1, dB | H2/H1, dB | H3/H1, dB |
+  |---|---|---|---|
+  | 2.4 | −1.8 | +2.3 | +1.7 |
+  | 3.0 | −2.9 | +3.3 | +2.6 |
+  | 4.0 | −5.3 | +5.7 | +4.7 |
+  | 5.0 | −8.9 | +9.2 | +7.9 |
+  | 6.0 | −14.5 | +14.7 | +12.9 |
+  | 7.0 | −25.1 | +25.1 | +22.4 |
+  | 8.0 | −33.6, sign reversed | +33.4 | +29.6 |
+  | 8.8 | −26.3, sign reversed | +25.9 | +21.0 |
+
+  - The first harmonic passes through a null between 7 and 8 mm of swing and comes back with
+    the opposite sign. The ratios rise almost exactly as the first harmonic falls: H2 and
+    H3 themselves move little.
+  - Beyond the span, as reports: −26.2 dB at 10 mm and about −31 dB at 11.9 mm, the last
+    resolved only to 1 dB.
+- **The top's height by the registered test.** The steps from 24 to 48 to 96 mm leave tails
+  under 0.06 dB up to 7 mm, 0.18 dB at 8 mm and 0.09 dB at 8.8 mm, against the 0.1 dB bar;
+  in A the tail is 0.003 pF/m against 0.108. So 192 mm is added. The one readout over the
+  bar sits in the null, where a small absolute change is many dB.
+- **The guesses.** The physics review's, that the odd part at ±8 mm moves by over 20 %: it
+  moves by 182 %. This work's 20 to 60 %: wrong by the same margin. Its "under 0.3 dB from
+  2.4 to 4 mm": wrong (1.8 to 5.3 dB). Its "over 1 dB at 8.8 mm": true and far short. Its
+  "converged at 96 mm": not by the test.
+- **What this is and is not.** It is the 2D section of reeds 1 to 14 at reduced settings, the
+  raw charge of a rigid reed, with the near plane below and no 3D end term, at one height
+  and one notch width. The dimensions come in phase C. No table is changed.
+- **Compute:** 28 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
