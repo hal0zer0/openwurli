@@ -10947,6 +10947,88 @@ methods reviewer set).**
     normalisation touches. A cantilever's first mode hardens slightly with amplitude, a
     few cents at 8 mm by its guess (from memory, the source not checked).
 
+**The notched-shield sizing, phase C: the result (2026-11-29). The shield changes the section's
+law for every member of its set, and the shield's height is a dimension the bass law depends
+on at first order.**
+- **Settings as registered:** the top at 192 mm, each tail the change from the 96 mm top; the
+  shield's resolution factor one. Every readout over the span is resolved: resolution and
+  tail together are under 0.1 dB except in a null (up to 0.35 dB at 8 mm).
+- **A in 2D,** the default +2.968 pF/m; each member's change:
+
+  | Member | Change in A, pF/m | As a share | Tail |
+  |---|---|---|---|
+  | Centre (height 4.4, notch 5.45, thickness 1.0) | −5.391 | −182 % | 0.001 |
+  | Height 2.8 | −5.453 | −184 % | 0.003 |
+  | Height 6.0 | −4.916 | −166 % | 0.001 |
+  | Notch 5.3 | −5.421 | −183 % | 0.001 |
+  | Notch 5.6 | −5.360 | −181 % | 0.002 |
+  | Thickness 0.9 | −5.380 | −181 % | 0.002 |
+  | Thickness 1.2 | −5.411 | −182 % | 0.001 |
+
+  The sign of the tail asymmetry reverses for every member.
+- **The first harmonic as a signed ratio against the default's** (one is unchanged; negative
+  is a reversed sign):
+
+  | Swing, mm | Height 2.8 | Centre, 4.4 | Height 6.0 | Notch 5.3 | Notch 5.6 | Thickness 0.9 | Thickness 1.2 |
+  |---|---|---|---|---|---|---|---|
+  | 2.4 | +0.709 | +0.815 | +0.882 | +0.813 | +0.817 | +0.815 | +0.814 |
+  | 3.0 | +0.563 | +0.720 | +0.821 | +0.717 | +0.723 | +0.720 | +0.719 |
+  | 4.0 | +0.310 | +0.545 | +0.707 | +0.540 | +0.549 | +0.545 | +0.543 |
+  | 5.0 | +0.087 | +0.360 | +0.580 | +0.354 | +0.367 | +0.361 | +0.359 |
+  | 6.0 | −0.069 | +0.188 | +0.448 | +0.179 | +0.196 | +0.189 | +0.186 |
+  | 7.0 | −0.161 | +0.056 | +0.321 | +0.047 | +0.065 | +0.057 | +0.054 |
+  | 8.0 | −0.204 | −0.021 | +0.216 | −0.029 | −0.012 | −0.019 | −0.024 |
+  | 8.8 | −0.213 | −0.048 | +0.161 | −0.056 | −0.040 | −0.046 | −0.051 |
+
+  - In dB the centre reads −1.8, −2.9, −5.3, −8.9, −14.5 and −25.0 from 2.4 to 7 mm; the low
+    shield −3.0, −5.0, −10.2 and −21.3 from 2.4 to 5 mm; the high shield −1.1, −1.7, −3.0,
+    −4.7, −7.0, −9.9, −13.3 and −15.9 from 2.4 to 8.8 mm. H2 and H3 against the first
+    harmonic rise by nearly the same amounts.
+- **Against the registered outcomes.**
+  - *The shield changes the section's law:* yes, for all seven members, at every swing of
+    the span, resolved. Even the high shield cuts the first harmonic by 1.1 dB at 2.4 mm.
+  - *The two heights differ from each other by more than the tolerances:* yes, at every
+    swing, from 1.9 dB at 2.4 mm upward. So the shield's height is a dimension the bass law
+    depends on at first order, and the measurement to get is the stack's height on a 200A.
+  - *The notch's width and the plate's thickness matter little:* their extremes sit within
+    0.01 of the centre's signed ratio up to 7 mm.
+- **The interior checks.** The notch and the thickness: the centre lies between the extremes
+  at every swing. The height: fails in dB from 7 mm up, where the three members' nulls fall
+  at different swings, so by the registration "the ends do not bound the dimension's
+  effect; interior sampled at the centre only" and the envelope is read. In the signed
+  ratio the centre does lie between the two heights at every swing; the failure is the dB
+  readout's behaviour near a null, as the methods reviewer foresaw.
+- **The signature's prediction, registered before this was read.**
+  - *Part 1, the up-swing's cut: holds for every member.* The ratio is below one and falling
+    from 2.4 to 5 mm, and beyond 1 dB at 4 and 5 mm.
+  - *Part 2, a sign change at 8.8 mm or less: fails for one member.* The crossing lies at
+    5.5 mm for the low shield, 7.55 to 7.8 mm for the centre, notches and thicknesses, and
+    nowhere below 12 mm for the high shield. So by the registration that part does not
+    hold across the shield's own unsettled inputs, and no reading of it against recordings
+    is registered until the 3D shield and the rim say more. This work had guessed exactly
+    this.
+- **The far plane below, a report** (a sensitivity to the lower closure, not an end of the
+  set). The default's A there is −4.284 pF/m. The centre shield changes it by −5.306, against
+  −5.391 at the near plane, a ratio of 0.984. In the law itself the shield's change of
+  charge at each knot differs between the two planes by at most 0.17 pF/m, where the change
+  is up to 12.6: the two closures' effects on the charge add to within 1.4 %. With both,
+  the first harmonic crosses zero between 4 and 5 mm and reaches −1.19 times the near
+  default's at 8.8 mm.
+- **The 14.06 mm cell, a report.** The default's A is 6.8 % larger than at 12.0 mm, and its
+  readouts differ by 0.1 to 0.2 dB from 5 mm up, beyond the resolution: by the registered
+  meaning the pitch is a geometry item of the shipped law, for the physics review. The
+  centre shield changes A by −5.728 pF/m there, −181 % as at 12.0 mm; in dB its change
+  differs from the 12.0 mm one by more than the tolerances near the null, so by the
+  registered meaning any shipped notched table is made at the read pitch.
+- **This work's guesses.** The centre's change in A of 20 to 60 %: wrong, 182 %. The two
+  heights differing by over 1 dB at 8.8 mm: true, by far more. The signature's two parts:
+  as guessed.
+- **What follows by the registration:** a notched-shield 2D table at shipped settings is put
+  to the maintainer as a separate, multi-hour step, with the spread over the heights as
+  its uncertainty. Nothing is changed.
+- **Compute:** phase C 103 minutes; the whole study 2 hours 25 minutes, against the hour
+  first quoted and the hour and a half restated after the pre-run review.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
