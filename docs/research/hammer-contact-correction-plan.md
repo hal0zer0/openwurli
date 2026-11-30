@@ -11163,6 +11163,14 @@ reviewer's rule).**
   - It landed after the 3D step was registered at 2.8, 4.4 and 6.0 mm. By the rule it
     changes that set only through a registered re-run; the 3D step runs as registered, and
     the upper extreme at 6.8 mm is an arm for the step that follows.
+  - **Its label, at the methods reviewer's word (2026-11-29): this is the fifth read restated
+    more honestly, conditional on an assumed range of the focal length. It is not an
+    independent confirmation, and the two are not to be counted as two reads.** Three of
+    its four frames, with their numbers, are the fifth read's; what is new is one frame and
+    a focal-length range carried to 1100 px. Its check tests the pose, not the focal length,
+    which is the dominant term and remains an assumption. What would narrow it is an object
+    of known size off the plate's plane, which is not seen, or a direct measurement, which
+    is the maintainer's call.
   - The 2D sizing's set stands as run. Its high member was 6.0 mm; a shield at 6.8 mm cuts
     the first harmonic less still, which does not help the signature's second part.
 
@@ -11521,6 +11529,34 @@ this sizing at a 96 mm top and faces at 108 mm.**
   the same asymmetry by as much. The heights are those registered before the seventh read;
   its upper extreme of 6.8 mm is an arm of the step that follows.
 - **Compute:** the known answers 8 minutes with the retry's 4; the main run 6 minutes.
+- **The methods reviewer (2026-11-29): accepted.** It recomputed every figure from the stored
+  outputs with its own script, checked every arm's settings against the registration, and
+  placed every arm's end planes from its own builder. The registered outcomes stand. In its
+  words of substance: in 3D the shield changes A by −5.11 against −5.42 in the tool's own 2D
+  on the same lines, so the finite comb takes about 6 % off the 2D change, and the shield
+  raises the end term from 0.41 to 0.72.
+  1. *The reading that sits on its bar.* The verdict stands by the letter, resolved with a
+     margin of 0.0001, and a registered outcome is not overridden after it is seen. But it
+     licenses nothing beyond this run. The change with h is not a feature of the crossing:
+     at −8 and +5 mm the shield's change at a knot is over 0.05, so at h 0.1 an end term at a
+     knot is unresolved to the bar at roughly every knot. And the change from h 0.1 to 0.05
+     is not h 0.1's error: for a scheme of order p the error is the change over (1 − 2^−p),
+     1.33 times at p = 2 and twice at p = 1, and conductor edges in 3D usually pull the
+     order down. **So the next step fixes its rule for resolution before any run:** the
+     observed order is measured with a third h at two knots, one in a tail and one in the
+     crossing, and the error is stated as the extrapolated one; without that p is taken as
+     one, and the error is twice the change. End terms at single knots quoted at h 0.1
+     without this are reports.
+  2. *The budget's line for the joint corner is corrected.* The values are read at the 96 mm
+     top with faces at 108 mm, so their error from the top is the joint step plus the
+     change still to come beyond it: 0.026 pF/m on A and 0.024 on its end term, where the
+     scorer carried 0.013 and 0.012. The budgets become 0.054 on A (0.074 with h at p = 1)
+     and 0.036 on the end term (0.044). No outcome moves.
+  3. *For the next step's interior checks.* Here the centre clears the low shield by 0.134,
+     less than two budgets on A at p = 1. It stands because the heights share a grid family
+     and settings, so their errors are largely common. But "between" is from now registered
+     as decided only when the margins exceed the error of the difference, and undecided
+     otherwise.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
