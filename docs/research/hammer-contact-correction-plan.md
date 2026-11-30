@@ -55,6 +55,16 @@ result in the plan. The rest waits on someone, as listed. The branch is unpushed
 | D2, E1, E2 | Photos of the far closure; the caliper profile; bass reed 1. |
 | The default plane | Not before C1 on the new posterior and A8. The physics review's default is the converged plane. |
 
+**A caveat on every stage row above, added 2026-11-30 (a registered result; see "The candidate
+bass law through the engine" and its two arms).** Every stage from 8 to 11 gated criterion 2 at
+C2 on a bass law made at the drawn side gap of reeds 1 to 14, 0.267 mm, which is one end of an
+unmeasured bracket. From there to the bracket's narrow end, 0.237 mm, C2's margin falls by 0.18
+to 0.24 dB, with or without the shield, through the law's shape in the slot. At the narrow end
+the branch's instrument, stage 10's candidate and stage 11's all fail. So each stage's verdicts
+at C2, and the instruments its loop selected, hold for the drawn gap and are not shown to hold
+across the bracket.
+
+
 *Decided by the maintainer, 2026-11-26 (§2, the last block):*
 1. the technician's side gaps are adopted; the engine's tables change once, after the bass answer;
 2. the corrected mode-2 statistic waits for the Sensor's at-strike level; no fallback;
@@ -12923,6 +12933,37 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
   - *Guesses:* the physics review's two both hold (the same leverage without the shield;
     under 0.01 dB from level). This work's: the same leverage, yes; "mixed", no.
   - *Compute:* about 15 minutes.
+- **The methods reviewer (2026-11-30): the arms accepted; a wording corrected; a gate for the
+  loop ruled admissible.**
+  - *The arms* reproduce. The line that every earlier gate at C2 sat on one end of an
+    unmeasured bracket is now written beside the stage table at the head of this plan. On the
+    builder's slip: a chain must stop when its builder fails, not score what it has.
+  - **The first harmonic's sign at 4.4 mm, worded as the errors allow.** At the centre there is
+    no crossing below 11.9 mm at either side gap, the ratio to the unshielded law being only
+    0.03 to 0.06 at 8 to 8.8 mm. But one of the five error builds, the odd error reversed,
+    crosses at 7.9 mm at the drawn gap and 8.8 mm at the narrow one. So: "no crossing at the
+    centre; within the end term's error at 4.4 mm; crosses at 2.8 mm (5.5 and 5.7 mm)", and
+    not "no sign change". For the signature, the second part stays one-sided against the
+    shipped law: a step or no step says nothing about the candidate at 4.4 mm. The first
+    part, the cut, stands.
+  - **For the loop: the gate "criterion 2 at C2 passes at both ends of the side-gap bracket"
+    is admissible.** It is the only form that neither picks a point inside the bracket,
+    which the physics review ruled out as voicing by inference, nor drops the criterion; it
+    follows the precedent of the two planes; it can only remove pairs; the loop under the
+    candidate is unseen; and its reason was established before the loop, the bracket
+    flipping C2 under every law tested.
+    1. The gate reads the centre at both ends, smoothed, with the band of 0.01 dB. Every
+       pair that passes it gets the full 24 readings before it is called decided. Existence
+       is given at both levels: passes the gate; passes all 24.
+    2. For every pair that passes, the heights' reports with the registered phrase. Not
+       gated.
+    3. Labels: "passes at both ends" assumes the margin is monotonic between two points;
+       "none" means none among the pairs built in this loop, not that the criterion cannot
+       be met; a "decided" lists what it does not cover: the lower closure, whose effect on
+       C2 is unsized, the tip gap, and the seam at reeds 20 and 21.
+    4. If a pair passes all 24, the closure is the next input that could flip it; how to
+       size it is the physics review's call then.
+    5. The cost is counted from stage 11's log and stated; the near plane alone.
 - **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
   0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
   table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
