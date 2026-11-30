@@ -12020,6 +12020,43 @@ settings; it ships nothing.**
     and takes each readout's own change in h at the cautious order. Whether it runs is the
     maintainer's call, on time and compute; it goes to the methods reviewer before any run.
 
+**The rim set and the tip-gap family under the shield: the physics review's design, recorded
+2026-11-30 for a registration still to be written. Not registered, not run; it waits on the
+maintainer's go.**
+1. *Heights:* the centre stays at 4.4 mm, not the seventh read's 4.5, which is the fifth read
+   restated under an assumed focal length. A tenth of a millimetre moves the 3D asymmetry by
+   0.008 to 0.034 pF/m and the 2D null by about 0.13 mm, inside the read's own spread, and
+   4.4 keeps every sized run like for like.
+2. *Members:* the set as registered before the shield was read (a near extreme 0.5 mm out and
+   0.6 mm down, a centre 1.9 and 3.3, a far extreme 3.3 and 6.0, and the near end), all at
+   4.4 mm, at the shipped corner's 51 knots, with a 20 mm strip. The shield does not change
+   the lower closure's bracket.
+3. *The corner for each member is measured, not borrowed:* each at the 20 mm strip, at ±8 and
+   ±12 mm, the knots deepest in the open space, at the third and fourth levels, scored on
+   the last two steps. Its guess, on its own side: a member like R1 moves by under
+   0.003 pF/m from the second level to the fourth, since the drift came from strip past the
+   shield's back edge, of which a 20 mm strip has half a millimetre.
+4. *The methods reviewer's interior check on the width: take it.* Near rest the reed sits in
+   the slot and couples to the strip's far edge through the slot's end, not through the open
+   space; it expects that to be smaller, but it is untested. Readouts: the odd part at 1 and
+   4 mm, and the even part about rest at 1 mm, which sets the second harmonic at small
+   swings; R1 at 4.4 mm, strips of 10 and 30 mm, by the same rule.
+5. *The extreme heights, 2.8 and 6.8 mm, on 29 of the 51 knots,* as a change on the centre's
+   law. In 2D the height's change is smooth: the centre's knots with the change on 29
+   reproduce the extremes' signed first harmonic to 3e-4. It is validated once in 3D, the
+   near end at 6.8 mm at all 51 knots against the reconstruction, since the end term near
+   rest is the untested part. Then the near end and the far extreme at both heights, with
+   the cross term between the shield's height and the rim read against a bar set with the
+   methods reviewer: under it, the other members take the near end's change; over it, they
+   run too. It must be measured: in 2D the closures add to 1.4 %, but in 3D the cross term
+   between shield and rim was 0.13 pF/m in A.
+6. *The tip-gap family:* the near end and the centre member at 4.4 mm, at gaps of 1.5, 2.0
+   (as shipped), 2.5 and 3.9 mm, on the 29 knots as a change on the 2.0 mm law, with one
+   validation at 51. Under the shield the tip faces the end face of the shield's strip once
+   the swing passes 5.7 mm, so the up-swing may feel the gap more than the unshielded
+   0.26 pF/m per millimetre. Whether more members need the family turns on the earlier
+   result that the tip-to-edge distance roughly governs.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
