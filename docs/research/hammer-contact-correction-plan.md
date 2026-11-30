@@ -10787,6 +10787,34 @@ section's tail asymmetry. The 192 mm top is added by the registered test.**
   raw charge of a rigid reed, with the near plane below and no 3D end term, at one height
   and one notch width. The dimensions come in phase C. No table is changed.
 - **Compute:** 28 minutes.
+- **The methods reviewer, after recomputing phases A and B with its own code (2026-11-29):
+  accepted. One finding, for the labels and for the physics review.**
+  - *The first harmonic in this section is a readout of asymmetry, and the lower closure
+    moves it by about as much as the shield does.* The law peaks in the slot and rest sits
+    almost on the peak; each tail falls about 50 pF/m from rest, and A is about 4 % of that
+    depth. So the first harmonic is a small difference between the up-swing's tail and the
+    down-swing's.
+  - *Phase B shows the up-swing's half:* with the shield the charge from +8 to +12 mm
+    flattens, the reed being hidden above the shield.
+  - *The down-swing's half is in the stored shipped-settings tables at the two planes:* A
+    goes from +2.969 to −4.284 pF/m from the near plane to the far one, and the first
+    harmonic at the far plane against the near one reads −1.3, −2.0, −3.5, −5.6, −8.7, −14.3,
+    −41.8 and −16.6 dB from 2.4 to 8.8 mm, with a sign change: the same order and the same
+    null as the shield's.
+  - **So every statement of the shield's effect on the first harmonic from this sizing
+    carries "at the near plane; the lower closure moves the same readout by as much".** The
+    registered outcome is untouched.
+  - For the shipped-table step and the one table change, the shield and the lower closure
+    are one item for the first harmonic, as the spine and the shield were one item for A.
+    Their attribution depends on the order, and both orders are recorded.
+  - *A report arm, added after phase B was seen and labelled so:* the default and the
+    centre shield with the far plane at −120 mm, at the study's settings and the top phase
+    B leaves. It is "a sensitivity to the lower closure, not an end of the set": the far
+    plane is not in the report-grade set, and the arm enters no registered outcome.
+  - *Also a report:* through the null the first harmonic is given as a signed ratio against
+    the default beside the dB. Near a null the dB envelope over the heights is unbounded
+    and tells nothing; the signed ratio is smooth, and is what a table's uncertainty could
+    use.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
