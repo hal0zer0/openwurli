@@ -58,6 +58,18 @@ Faster options, off by default so that a default run is unchanged:
                       cells within 0.6 mm of the rim's top and of its face are split to h or less, and the rim's
                       own lines are added. --rim-drawback moves the face out with the swing; --rim-grid-only
                       keeps the grid lines and leaves the block ungrounded (a known answer).
+    --shield HEIGHT THICKNESS HALF_NOTCH
+                      a sizing option (hammer-contact plan, "The shield in the 3D tool"): a grounded plate over the
+                      comb, its underside HEIGHT mm above the fingers' top face, THICKNESS mm thick, with a notch of
+                      half-width HALF_NOTCH mm centred on the reed (0: a solid plate). Without --shield-extent it
+                      spans the whole cell along the reed (a known answer, and the extruded section). With
+                      --shield-extent TEETH BACK it is a comb like the pickup's: teeth over the fingers from
+                      z = TEETH mm (their free ends, measured from the fingers' free ends toward the slot end) to
+                      the slot end, and a solid back strip from the slot end to BACK mm behind it. The 2D solve is
+                      the section through the teeth, shield included. The shield's grid is the default grid
+                      refined, as a rim's. --shield-grid-only keeps its lines and leaves it ungrounded.
+    --top MM          the grounded top plane's height over the fingers' top face, in place of the plate at 12.7 mm
+                      (a sizing option: above a shield nothing is in evidence, so the top is sized in a series).
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -169,9 +181,11 @@ def graded(a, b, h, growth=1.15, h_max=0.5):
     return np.array(left + right[::-1])
 
 
-def y_axis(u, t_r, t_p, h, plane):
-    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond."""
-    top = t_p + F.RF_ABOVE
+def y_axis(u, t_r, t_p, h, plane, top_above=None):
+    """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond.
+
+    top_above: the grounded top plane's height over the fingers' top face; None is the plate at F.RF_ABOVE."""
+    top = t_p + (F.RF_ABOVE if top_above is None else top_above)
     cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
     if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
         lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
@@ -300,7 +314,7 @@ def charges(axes, finger, reed, grounded):
 
 def solve_point(args):
     """One u: the 2D section per metre and the 3D cell per metre of finger, on the same x and y lines (pF/m)."""
-    section, u, h, plane, extruded, overlap, overhang, spine_gap, g_s_override, rim = args
+    section, u, h, plane, extruded, overlap, overhang, spine_gap, g_s_override, rim, shield, top = args
     s = F.CHOSEN[section]
     W, t_r, t_p, g_s = s["W"], s["t_r"], s["t_p"], s["g_s"]
     if g_s_override is not None:  # another side clearance for the section (plan §5q part 1)
@@ -311,9 +325,19 @@ def solve_point(args):
     if rim is not None:
         assert not extruded and plane < RIM_BOTTOM_MM, "a rim stands in a deep, unextruded domain"
         rim_top, rim_edge, rim_grounded = rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap)
-    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane)
+    xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane, top)
+    y_fixed = [0.0, t_p, u - t_r, u]
     if rim is not None:
-        ys = with_rim_lines(ys, [0.0, t_p, u - t_r, u], [(rim_top, True), (RIM_BOTTOM_MM, False)], h)
+        ys = with_rim_lines(ys, y_fixed, [(rim_top, True), (RIM_BOTTOM_MM, False)], h)
+        y_fixed = y_fixed + [rim_top, RIM_BOTTOM_MM]
+    if shield is not None:   # the default grid refined at the plate's faces, as for a rim
+        s_height, s_thick, s_half, s_teeth, s_back, s_grounded = shield
+        s_lo, s_hi = t_p + s_height, t_p + s_height + s_thick
+        assert ys[-1] > s_hi + CORE_MARGIN_MM, "the top plane lies above the shield (--top)"
+        ys = with_rim_lines(ys, y_fixed, [(s_lo, True), (s_hi, True)], h)
+        if s_half > 0:       # a solid plate has no edge in x
+            assert s_half > xe, "the notch is wider than the reed"
+            xs = with_rim_lines(xs, [xe, xe + g_s], [(s_half, True)], h)
     # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
     X2, Y2 = np.meshgrid(xs, ys, indexing="ij")
     f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
@@ -322,12 +346,24 @@ def solve_point(args):
     if rim_grounded and rim_edge is None:   # a block under the whole cell is part of the section
         g2 |= (Y2 <= rim_top + tol) & (Y2 >= RIM_BOTTOM_MM - tol)
         assert not (g2 & (f2 | r2)).any(), f"the rim meets the reed or the fingers at u {u}"
+    if shield is not None and s_grounded:   # the section through the shield's teeth
+        plate2 = (X2 >= s_half - tol) & (Y2 >= s_lo - tol) & (Y2 <= s_hi + tol)
+        assert plate2.any() and not (plate2 & (f2 | r2)).any(), f"the shield meets the reed or the fingers at u {u}"
+        g2 |= plate2
     m2, t2, _, res2 = charges([xs, ys], f2, r2, g2)
     # 3D
     tip = overlap + overhang
     zs = F.axis(0.0, EXTRUDED_LZ_MM, h, 0.0, EXTRUDED_LZ_MM) if extruded else z_axis(h, overlap, overhang, spine_gap)
     if rim_edge is not None:   # the fixed lines are z_axis' conductor ends (a rim's face needs the spine)
         zs = with_rim_lines(zs, [0.0, overlap, tip, tip + spine_gap, tip + spine_gap + SPINE_T_MM], [(rim_edge, True)], h)
+    s_z0 = s_z1 = None
+    if shield is not None and s_teeth is not None:   # a comb: teeth from s_z0 to the slot end, a strip behind it
+        assert not extruded and spine_gap is not None, "a shield's extent is placed from the slot end: --spine-gap is needed"
+        slot_end = tip + spine_gap
+        s_z0, s_z1 = s_teeth, slot_end + s_back
+        assert zs[0] < s_z0 < slot_end < s_z1 < zs[-1], "the shield's teeth and back edge lie inside the domain"
+        z_fixed = [0.0, overlap, tip, slot_end, slot_end + SPINE_T_MM] + ([] if rim_edge is None else [rim_edge])
+        zs = with_rim_lines(zs, z_fixed, [(s_z0, True), (s_z1, True)], h)
     X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
     finger = (X >= xe + g_s - tol) & (Y >= -tol) & (Y <= t_p + tol)
     reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
@@ -345,6 +381,15 @@ def solve_point(args):
             block &= Z >= rim_edge - tol
         assert block.any() and not (block & (finger | reed)).any(), f"the rim meets the reed or the fingers at u {u}"
         grounded |= block
+    if shield is not None and s_grounded:
+        plate = (Y >= s_lo - tol) & (Y <= s_hi + tol)
+        if s_z0 is None:     # the whole cell along the reed
+            plate &= X >= s_half - tol
+        else:
+            teeth = (X >= s_half - tol) & (Z >= s_z0 - tol) & (Z <= slot_end + tol)
+            plate &= teeth | ((Z >= slot_end - tol) & (Z <= s_z1 + tol))
+        assert plate.any() and not (plate & (finger | reed)).any(), f"the shield meets the reed or the fingers at u {u}"
+        grounded |= plate
     m3, t3, free3, res3 = charges([xs, ys, zs], finger, reed, grounded)
     span = EXTRUDED_LZ_MM if extruded else overlap
     per_m = 2 * F.EPS0 * 1e12   # both x halves, F -> pF; 2D is already per metre (mm / mm)
@@ -363,6 +408,12 @@ def rim_of(config):
     return None if config is None else (config["edge"], config["top"], config["drawback"], config["grounded"])
 
 
+def shield_of(config):
+    """solve_point's shield from a run's recorded one (None: no shield)."""
+    return None if config is None else (config["height"], config["thickness"], config["half_notch"], config["teeth"],
+                                        config["back"], config["grounded"])
+
+
 def verify(stored_path, jobs):
     """The standing known answer: three stored points re-solved with this run's solver options."""
     stored = json.load(open(stored_path))
@@ -374,7 +425,8 @@ def verify(stored_path, jobs):
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
     tasks = [(stored["section"], r["u"], stored["h"], stored["far_below"], stored["extruded"], stored["overlap"],
-              stored["overhang"], stored["spine_gap"], stored.get("g_s"), rim_of(stored.get("rim"))) for r in picks]
+              stored["overhang"], stored["spine_gap"], stored.get("g_s"), rim_of(stored.get("rim")),
+              shield_of(stored.get("shield")), stored.get("top")) for r in picks]
     if jobs > 1:
         with Pool(jobs) as pool:
             new = pool.map(solve_point, tasks)
@@ -484,6 +536,16 @@ def main():
                     help="move the rim's face out by the tip's draw-back at each u (0.62 u^2 / 74.9 mm)")
     ap.add_argument("--rim-grid-only", action="store_true",
                     help="keep the rim's grid lines and leave the block ungrounded (a known answer)")
+    ap.add_argument("--shield", type=float, nargs=3, metavar=("HEIGHT", "THICKNESS", "HALF_NOTCH"),
+                    help="a grounded plate over the comb: its underside HEIGHT mm above the fingers' top face, "
+                         "THICKNESS mm thick, a notch of half-width HALF_NOTCH mm over the reed (0: solid)")
+    ap.add_argument("--shield-extent", type=float, nargs=2, metavar=("TEETH", "BACK"),
+                    help="the shield as a comb: teeth from z = TEETH mm to the slot end, a solid strip from the slot "
+                         "end to BACK mm behind it (default: the plate spans the whole cell along the reed)")
+    ap.add_argument("--shield-grid-only", action="store_true",
+                    help="keep the shield's grid lines and leave it ungrounded (a known answer)")
+    ap.add_argument("--top", type=float, default=None,
+                    help="the grounded top plane's height over the fingers' top face, mm (shipped: the plate at 12.7)")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
                     help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
@@ -508,6 +570,14 @@ def main():
         if edge is None and a.rim_drawback:
             ap.error("--rim-drawback moves a rim's face; a block under the whole cell has none")
         config["rim"] = dict(edge=edge, top=float(a.rim[1]), drawback=a.rim_drawback, grounded=not a.rim_grid_only)
+    if a.shield is None and (a.shield_extent is not None or a.shield_grid_only):
+        ap.error("--shield-extent and --shield-grid-only modify --shield")
+    if a.shield is not None:  # recorded only when given, so a default run's file is byte-identical
+        teeth, back = a.shield_extent if a.shield_extent is not None else (None, None)
+        config["shield"] = dict(height=a.shield[0], thickness=a.shield[1], half_notch=a.shield[2], teeth=teeth,
+                                back=back, grounded=not a.shield_grid_only)
+    if a.top is not None:
+        config["top"] = a.top
     if a.precond != "jacobi":
         config["precond"] = a.precond
         config.update(F.solver_versions())
@@ -523,7 +593,7 @@ def main():
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
-             rim_of(config.get("rim"))) for u in dict.fromkeys(a.u) if u not in done]
+             rim_of(config.get("rim")), shield_of(config.get("shield")), a.top) for u in dict.fromkeys(a.u) if u not in done]
     if done:
         print(f"resuming {partial}: {len(done)} points done, {len(todo)} to solve")
     if a.jobs > 1:
@@ -540,6 +610,10 @@ def main():
     geo = "extruded" if a.extruded else f"overlap {a.overlap} overhang {a.overhang} spine {a.spine_gap}"
     if a.rim is not None:
         geo += f" rim {config['rim']}"
+    if a.shield is not None:
+        geo += f" shield {config['shield']}"
+    if a.top is not None:
+        geo += f" top {a.top}"
     print(f"{a.section} h {a.h} plane {a.far_below} {geo}")
     for r in rows:
         print(f"  u {r['u']:+7.3f}: total 2D {r['total_2d']:9.4f} 3D {r['total_3d']:9.4f} (ratio {r['total_3d'] / r['total_2d']:.4f})"
