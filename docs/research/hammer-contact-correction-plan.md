@@ -11653,6 +11653,27 @@ goes to the methods reviewer before it runs. Reduced settings; it ships nothing.
   step on R1 less the near end is under 0.02 at both strips.
 - **Cost:** about 100 points, eighteen of them at h 0.05 with about 12 million unknowns;
   about 40 minutes, two at a time, one thread each.
+- **Amended at the methods reviewer's pre-run review (2026-11-29), before any point is
+  solved. Its verdict: go once these are in; nothing in the design is wrong.** It checked the
+  stored comparison runs against the new arms, the end planes from its own builder, the
+  grid record's counts and the scorer.
+  1. *The cap's upper band gets a consequence that can be carried out.* This work had
+     written "run again at the shipped cap", which it cannot afford here. At 0.05 pF/m or
+     more: nothing is read, and the result goes to the physics review and the methods
+     reviewer.
+  2. *A corner that is not converged admits only the cautious outcome:* the width stays a
+     dimension. The rule's verdicts are then printed as reports, and neither the branch that
+     could drop the width nor "30 mm stands for any wider strip" can be reached.
+  3. *The end-plane rule is applied to the six stored runs too,* since they are arms of the
+     cap's measurement. Applied, not assumed.
+  - *An assumption, stated:* the order is measured on one arm's total and end term, and the
+    readouts are double and triple differences. Applying that order's multiplier to each
+    readout's own change assumes that the parts which cancel converge no more slowly than
+    what is left. Taking the lowest of four orders, floored at 0.5, is the hedge.
+  - *The 20 to 30 mm line cannot be decided "under" at this resolution:* with an error near
+    0.03 the change would have to be below 0.01 less 0.03. So 30 mm is a sample by design,
+    a property of the test and not a prediction. The 20 mm arms earn their place through
+    the report on the covered part of the strip.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
