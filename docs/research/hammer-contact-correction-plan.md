@@ -11360,6 +11360,51 @@ methods reviewer before it runs. Reduced settings; it ships nothing.**
     5.675 to 6.675), none elsewhere, none missing, none at a finger or reed node; and the
     2D section's plate is as registered.
 
+**The shield in the 3D tool: the known answers' first run (2026-11-29). Known answer 2 FAILS;
+the faces are not run. The cause is in the reduced settings, not in the shield's path: with
+far cells capped at 4 mm the default grid puts the model's plate up to 0.1 mm too high at
+some knots.**
+- **The results.**
+  1. The default path: zero difference. *Passes.*
+  2. A solid plate at the old plate's position against the default, nineteen knots: the
+     totals differ by up to 5.4e-4 in 3D and 1.7e-4 in 2D against 1e-4, and A by
+     +0.024 pF/m. **Fails.**
+  3. The shield's grid lines ungrounded: totals within 7.7e-5 (3D) and 1.2e-4 (2D) against
+     1e-3; A by +0.0006 pF/m against 0.005. *Passes;* its fallback is not needed.
+  4. The notched section extruded: 1e-14 against 1e-6. *Passes.*
+  5. Nesting, at −8 and +8 mm in the 3D totals: nothing above 49.87 and 62.77; the comb
+     109.93 and 108.32; the larger comb 114.27 and 111.71; the solid plate 115.92 and
+     113.17 pF/m. Ordered at both. *Passes.*
+- **Where known answer 2 fails:** at two knots only. At +8 mm the solid arm's 3D total is
+  higher by 0.0227 pF/m (5.4e-4) and at +7 mm by 0.0074 (1.7e-4). At the other seventeen the
+  3D totals agree within 2.4e-5 and the 2D totals within 8e-8.
+- **The cause, from the grid builder alone, with no further solve.** The axis builder's last
+  graded step toward a face can land just past it, a known property recorded for the plane
+  below (up to 0.06 mm). At the shipped cap of 0.5 mm the cells have stopped growing long
+  before the plate, and the top line is exact at every knot of this study. With the cap at
+  4 mm they are still growing there, and the default grid's top line, which is the model's
+  plate, lands above its nominal height by 0.109 mm at u = +6, 0.033 at +7 and 0.097 at
+  +8 mm, and by nothing at the other knots. The solid arm's plate is placed exactly. The two
+  failing knots are the two overshooting knots that the answer solves, and their sizes
+  stand in the overshoots' ratio (3.1 against 2.9).
+  - *What is not affected at the registered knots:* a far top given by its height (exact at
+    48, 96 and 192 mm), the faces along the reed (exact at every length and both caps), and
+    the near plane at −8 and from +5 to +8 mm. The near plane is off by 0.040 mm at −9 mm at
+    both caps and by 0.060 at −7 mm at the 4 mm cap.
+  - *What is affected:* every control arm of this study, whose plate is the default grid's
+    top line, and the control's check in h, since the overshoot changes with h.
+  - *Earlier work:* the rim, convergence, spine and pair studies ran at the shipped cap. Only
+    the reduced-settings known answer of 2026-11-26 used the 4 mm cap; it compared arms at
+    the same knots.
+- **By the registration the run is not read and nothing further is solved.** The result and
+  the cause go to the methods reviewer with a proposal: the answer re-run at the shipped
+  cap in both arms, where the plate is exact at every knot; every control arm of the study
+  replaced by the solid plate at the model's height, which is exact by construction; and a
+  standing check, made from the grid builder for every run, that each end plane is where
+  the registration puts it.
+- **This work's guess that all the known answers would pass was wrong,** and the 4 mm cap was
+  this work's choice of setting.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
