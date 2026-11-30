@@ -12381,6 +12381,80 @@ ships nothing and ports nothing.**
     error is applied with one sign at every knot or knot by knot: the worst cases for the
     law's even part and for its odd part are different patterns of sign.
 
+**The candidate's 3D end terms: the result (2026-11-30). The known answers pass, the corner
+converges at every knot tried, and the end term's error in the grid step is largest near
+rest.**
+- **Before the readings.** Every face of every run is at nominal. *The new option on the path
+  it changes:* the model's plate as the default grid's top line at +6, +7 and +8 mm, ended
+  exactly, agrees with a solid plate within 2.3e-6, against 1e-4 and the 5.4e-4 that failed
+  without the option. That record is closed. On the path it leaves alone the earlier runs
+  reproduce exactly.
+- **The corner on the end term's difference from rest,** the centre shield, pF/m, at the three
+  levels:
+
+  | Knot | 96 / 108 | 192 / 216 | 384 / 432 | Ratio | Error at the first level |
+  |---|---|---|---|---|---|
+  | −12 mm | +0.6183 | +0.6038 | +0.5993 | 0.31 | 0.024 |
+  | −8 mm | +2.2788 | +2.2700 | +2.2674 | 0.30 | 0.014 |
+  | +8 mm | +2.9982 | +3.0012 | +3.0019 | 0.25 | 0.004 |
+  | +12 mm | +2.5460 | +2.5493 | +2.5502 | 0.26 | 0.005 |
+
+  Converged for this sizing at all four; the end term is read at the first level.
+- **The check in h on the same quantity** (h 0.1 against 0.05; default faces, top 48; its
+  transfer is an assumption). The change, pF/m: +0.018 at −12 mm, +0.021 at −8, +0.041 at −3,
+  +0.058 at −1, +0.053 at −0.5, −0.021 at +0.5, −0.006 at +1, +0.022 at +2, +0.041 at +3,
+  +0.022 at +5, +0.019 at +6, +0.016 at +6.5, +0.014 at +7, +0.013 at +8 and +0.014 at
+  +12 mm. At the order taken the errors are 3.41 times those: up to 0.20 pF/m at −1 mm and
+  0.14 at ±3 mm, 0.04 to 0.07 in the tails. On the end term's share of A at ±8 mm: 0.028. So
+  the methods reviewer's point holds under the shield: the error peaks in the interior,
+  which the first design of the check did not visit.
+- **The end term's difference from rest,** pF/m, for the law's construction:
+
+  | Knot | Shield, drawn gap | Shield, narrow gap | The model's plate | Reeds 15–20, shield |
+  |---|---|---|---|---|
+  | −12 mm | +0.62 | +0.92 | +0.67 | +8.48 |
+  | −8 | +2.28 | +2.58 | +2.35 | +9.67 |
+  | −4 | +3.07 | +3.38 | +3.21 | +9.31 |
+  | −1 | +2.68 | +2.95 | +2.82 | +6.14 |
+  | 0 | −0.55 | −0.66 | −0.58 | −1.25 |
+  | +1 | −3.95 | −4.72 | −4.30 | −8.87 |
+  | +2 | +1.24 | +1.37 | +0.76 | +3.04 |
+  | +4 | +3.51 | +3.82 | +3.45 | +9.93 |
+  | +6 | +3.34 | +3.65 | +3.23 | +10.82 |
+  | +8 | +3.00 | +3.31 | +2.77 | +10.69 |
+  | +12 | +2.55 | +2.85 | +2.17 | +10.29 |
+
+  - The shield changes the end term mostly on the up-swing past the slot (by 0.2 to 0.5 pF/m
+    from +2 mm up), little elsewhere. Reeds 15 to 20, on their own comb with a 3.5 mm tip
+    gap, carry an end term about three times as large.
+  - The 3D tail asymmetry at ±8 mm: −1.723 under the shield at the drawn gap, −1.726 at the
+    narrow gap, +3.388 under the model's plate, and −1.328 for reeds 15 to 20 under the
+    shield.
+- **The static charge at rest:** 160.0 pF per metre of finger under the shield against 122.2
+  under the model's plate on the same strip, 37.8 more. It adds to the pickup's whole
+  capacitance, not to the law, and is carried to the second registration: the engine has a
+  total capacitance that sets a corner.
+- **The three labels, sized.**
+  - *The strip's width on the near end's own law,* 30 mm against 10 mm, in the charge's
+    difference from rest: −0.068 pF/m at −8 mm, −0.004 at −5, +0.022 at −3, −0.042 at +3,
+    −0.047 at +5 and −0.049 at +8. Label: "20 mm, the reads' value; between 10 and 30 mm the
+    law's differences move by up to 0.07 pF/m".
+  - *The closure's far edge:* a rim 3.3 mm out and 6.0 mm down gives an asymmetry of −3.64
+    against the near plane's −1.72 and the open bottom's −10.52, so 0.22 of the way. At
+    ±4 mm it reads −0.51 against the near plane's +0.27. Label: "the near plane stands in
+    for a near-extreme rim; the far-extreme rim of the report-grade set moves the asymmetry
+    at ±8 mm by −1.9 pF/m, as much as the shield's height range does several times over".
+  - *The tip gap:* 3.9 mm against 2.0 mm moves the asymmetry at ±8 mm by +0.30 pF/m, 0.16
+    per millimetre, less than the 0.26 found without a shield; at ±12 mm by −0.23. Label:
+    "2.0 mm, as shipped and unmeasured; 0.16 pF/m per millimetre at ±8 mm under the
+    shield".
+- **Guesses.** The physics review's two both miss: the far-extreme rim at 0.22 of the way
+  where it guessed 0.3 to 0.7, and the wide tip gap moving A by 0.30 where it guessed more
+  than 0.49. This work's: the corner converged at ±8 mm, yes, and not shown at ±12 mm, no,
+  it converged; the strip under 0.05 at every knot, no, 0.068 at −8 mm; the far rim at 0.2
+  to 0.4, yes; the tip gap at 0.3 to 0.6, no by a hair, 0.2986.
+- **Compute:** 33 minutes. The 2D tables are running: about 3 hours 20 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
