@@ -11163,6 +11163,22 @@ reviewer's rule).**
   - It landed after the 3D step was registered at 2.8, 4.4 and 6.0 mm. By the rule it
     changes that set only through a registered re-run; the 3D step runs as registered, and
     the upper extreme at 6.8 mm is an arm for the step that follows.
+  - **The source holder's addendum (2026-11-30).** The maintainer has ruled, as the source
+    holder reports it, that pulls of video sections continue with the media deleted after
+    reading; every other site's rules for automated clients are honoured first, as before.
+    It then went through the maker's fitting video, the one untried item. *No edge-on view
+    of the stack:* every shot on the instrument is oblique, from in front and above. The
+    unit is an early 200 being fitted with the maker's reproduction shields, so a report.
+    - *Two things said in it, without numbers:* there should be no continuity between the
+      reed bar's shield and the pickup; and the shield is to be lined up so that when a
+      reed swings up, "especially these bass ones", it does not hit the shield, which it
+      could if the shield sat far enough over. So on the maker's account the bass reeds
+      swing up to the shield's level, through its notches.
+    - *A lead only:* a nut driver sits on a screw in the stack in two stills, and the
+      maker's page names a quarter-inch nut driver for the fitting. Whether it is that
+      driver, and what its size says of the shaft in view, is not established. The stills
+      go to the reader under this read's rule, as a report.
+    - The answer stands: nothing held or fetched fixes the standoff.
   - **Its label, at the methods reviewer's word (2026-11-29): this is the fifth read restated
     more honestly, conditional on an assumed range of the focal length. It is not an
     independent confirmation, and the two are not to be counted as two reads.** Three of
