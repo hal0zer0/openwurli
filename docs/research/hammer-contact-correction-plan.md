@@ -12840,6 +12840,13 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
     the gauge, 0.0005 in, is 0.08 to 0.10 dB of margin. With half a step, the band and the
     error builds, the readings that would leave each instrument undecided are 0.263 to
     0.285 mm, 0.233 to 0.254 and 0.245 to 0.264: together they cover the whole bracket.
+- **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
+  0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
+  table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
+  At least one instrument changes state, yes. The two ways within 0.01 dB, yes. No
+  instrument "pass" in all 24, yes. The 6.8 mm report differing in state from the centre
+  for some instrument: no, the height changes no state.
+- **Compute:** 20 minutes for the 126 engine runs.
 - **The methods reviewer (2026-11-30): accepted,** all 126 results recomputed; this work's
   reading agreed. It adds that the record already held a hint against "level only": in the
   middle section's gap study the fundamental's change with the gap fell from 1.1 dB at a
@@ -13036,13 +13043,21 @@ reviewer before it runs. It selects nothing.**
   0.15 to 0.30 dB below the drawn end's. No resolved pair passes the gate. Fewer than five
   pass C2 at the narrow end at all.
 - **Cost:** 114 engine runs, about 20 minutes with the two ends side by side.
-- **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
-  0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
-  table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
-  At least one instrument changes state, yes. The two ways within 0.01 dB, yes. No
-  instrument "pass" in all 24, yes. The 6.8 mm report differing in state from the centre
-  for some instrument: no, the height changes no state.
-- **Compute:** 20 minutes for the 126 engine runs.
+- **Amended at the methods reviewer's pre-run review (2026-11-30), before any run.**
+  - *A check for a stale build:* within each table, two instruments whose files differ must
+    come from different bench binaries, or nothing is read. The scorer has it.
+  - **This reading is a census, not a selection.** A built pair that passes but lies off
+    stage 11's own loop path (stage 10's loops, the one-contact layer, the corners) is a
+    finding, not a candidate. Nothing becomes the instrument except through the loop.
+  - **The loop's form, fixed now, before the census is read.** If a loop follows, it is
+    stage 11's registered loop with the gate the only change: the same targets, the same
+    order by distance, the same limits on attempts, the same pool, the same one-contact
+    rule. The census's scores enter it only as results already computed for the pairs it
+    reaches in its own order.
+  - **Whether the loop runs, as a rule stated now.** If no resolved instrument among the 57
+    passes C2 at the narrow end, the loop is not run, and the finding goes to the physics
+    review with the reed's decay rate first. Otherwise the loop runs as fixed above, its
+    cost stated.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
