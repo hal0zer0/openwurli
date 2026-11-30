@@ -11735,6 +11735,53 @@ the set. The measurement of the observed order is void, for a reason found in th
   corner's second step under 0.02 at both strips: yes in size, but at 30 mm it is not
   shrinking.
 - **Compute:** 17 minutes.
+- **The methods reviewer (2026-11-30): accepted as registered;** every figure recomputed from
+  the stored outputs. As a report, under the shield the change from 10 to 30 mm leans toward
+  the physics review's first guess, undecided.
+  - *The order is void, correctly:* its builder agrees on the cause. Over all six faces, at
+    both caps and every plane, top, strip and face length of these two steps, the grid is
+    exact at h 0.1, 0.09, 0.08, 0.075, 0.06 and 0.05, and off at 0.07, 0.0625 and 0.04.
+    Every reading of both steps is unaffected. It owns the miss with this work: after the
+    plate's failure the rule was written for one axis.
+  - **The standing rule, confirmed and extended.** All six faces at nominal at every readout
+    knot; identical in a known-answer comparison, with shared offsets recorded. And every
+    grid step and setting a registration will run is put through the builder at
+    registration, before any solve; a grid that fails is never registered.
+  - **An open item for the one table change:** the axis builder's inexact ending, on all
+    three axes. It is either fixed there, attributed, or the standing check is kept for
+    good.
+  - *A last step under the noise floor does not count as converged.* A step of 0.015
+    followed by one of 0.0001 contradicts the model the estimate of the change still to
+    come rests on, which expects a second step of at least half the first. It is the mark
+    of two effects cancelling, since the joint step mixes the top and the faces, and the
+    next step need not be near zero; the 30 mm strip shows the same from the other side.
+    Where a verdict is needed the remedy is another level, or the top and the faces
+    separated.
+  - **For the rim set's registration:** in the deep domain each arm's own A less the near
+    end's is not converged at the 96 mm top with faces at 108 mm; only the difference
+    across strips shrinks. The rim set reads values arm by arm, so its registration either
+    carries a fourth level of the corner or treats those values as reports with the
+    corner's error as a floor. That is decided before it runs.
+
+**The observed order, measured again. Registered 2026-11-30 before the run (the methods
+reviewer's form).**
+- **The runs:** the centre shield at the near plane with the settings of the two runs already
+  held (default faces, top 48, a 20 mm strip, the 4 mm cap), at −8 and 6.5 mm, at two more
+  grid steps, 0.075 and 0.06 mm. With h 0.1 and 0.05 that makes four. All four grids were
+  put through the builder first: every face is at nominal at both knots.
+- **The orders:** one from each of four triples of grid steps (0.1, 0.075, 0.05; 0.1, 0.075,
+  0.06; 0.1, 0.06, 0.05; 0.075, 0.06, 0.05), for the 3D total and for the end term, at each
+  knot.
+- **The rule.** Where a triple gives no order, or two triples for the same quantity and knot
+  differ by more than 0.5, that quantity's order counts as unreadable and is taken as 0.5.
+  (The 0.5 is the reviewer's round default, not derived.) Otherwise it is the lowest of its
+  triples. The order used is the lowest over the four quantities, no less than 0.5 and no
+  more than 2. An error in h is then the change from h 0.1 to 0.05 over (1 − 2^−p).
+- **What it changes:** no verdict of the last two steps. Their errors in h are restated with
+  it as reports, and the steps to come use it.
+- **Guess (this work's):** the order comes out between 1 and 2 for the 3D total at both knots,
+  and the end term's is the lower.
+- **Cost:** four points, the finer with about 9 million unknowns; a few minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
