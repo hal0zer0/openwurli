@@ -12964,6 +12964,78 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
     4. If a pair passes all 24, the closure is the next input that could flip it; how to
        size it is the physics review's call then.
     5. The cost is counted from stage 11's log and stated; the near plane alone.
+- **The physics review on the bracket and on what a failure would point at (2026-11-30).**
+  - *The narrow end stands, as a reference point and not a bound.* Nothing read since gives
+    a bass figure. Two other readings of the same measurements fall below it: the treble's
+    ratio gives 0.214 mm, and if the technician's "middle range" figure covered everything
+    below reed 43 the bass gap is 0.203 mm, which would take a further 0.21 to 0.27 dB off
+    C2's margin. A gap wider than the drawn 0.267 mm is unlikely, both measured sections
+    being narrower than their drawn values. The label: "a pass at both ends is a pass across
+    the nearest-section bracket, not across every reading of the technician's figures."
+  - *If nothing passes, no input is moved in order to pass; a no-pass is a reading.* Its
+    order of suspects, the likeliest to be wrong for a real 200A first:
+    1. *the reed's decay* (the floor, with the drag): physics bounds the floor from below
+       only; where recordings exist the model's reeds decay too slowly, by 1.6 to 2.6 times
+       at four notes, with the transduction ruled out at two; a faster floor raises C2's
+       margin; and no recording reaches below MIDI 50, so C2's own decay is unmeasured;
+    2. *the narrow end,* which moves only on the technician's figure, and even then the
+       gauge leaves a band;
+    3. *the bar of one half,* last: it encodes the property heard, that a note decays
+       audibly; where recordings exist the real unit clears it widely; moving it to fit
+       would remove the falsifier.
+  - *The outcome lines it proposes:* a pair passes at both ends, the verdict holds across the
+    bracket for that pair and says nothing about 0.203 mm; passes at the drawn end only, the
+    verdict at C2 depends on the bass gap, the first physical suspect being the bass reed's
+    decay rate, then the gap, and the bar stands; passes at neither end, the earlier branch
+    rule as written, a falsification of the model's bass physics, recorded, with the decay
+    rate first in line.
+
+**The built pairs under the candidate: the gate at both ends of the side-gap bracket, read on
+every instrument already built. Registered 2026-11-30 before any run. It goes to the methods
+reviewer before it runs. It selects nothing.**
+- **Why this comes before the loop.** One attempt of the loop takes about five minutes, nearly
+  all of it the selection tool; stage 11's loop made 38 attempts in about three hours, and
+  under a stricter gate it would make many more. The engine's own part is about 20 seconds
+  an instrument. Stages 10 and 11 and the one-contact layer left 56 built instruments, each
+  with its stored strike. Scoring them all at both ends shows, cheaply, whether any built
+  pair passes across the bracket, and how the margin at the narrow end relates to the drawn
+  end's. The loop's own registration follows, shaped by this.
+- **The gate, as ruled admissible, and its reason.** Criterion 2 at C2 and C4 at ff must pass
+  at both ends of the bass side-gap bracket: under the candidate at the drawn gaps and at
+  the narrow ones, the centre build, with the shipped smoothing, the band of 0.01 dB at C2
+  and 0.02 at C4 and the rise's clause, at the near plane. The reason, established before
+  this run: the bracket reverses C2's verdict under every law tested, with or without the
+  shield, and every stage so far gated at the drawn end alone. The form neither picks a
+  point inside the bracket nor drops the criterion.
+- **The instruments:** the 56 built in stage 10's and stage 11's loops and in the one-contact
+  layer, each from its stored instrument file, and the branch's own: 57.
+- **The one-contact rule, as ruled on 2026-11-28:** a pair read at C2 or C4 at ff on a strike
+  of more than one contact is unresolved and counts neither way. The contact counts are the
+  stored builds'.
+- **Known answers:** the three standing instruments through this runner reproduce the
+  scoring's stored results at both ends within 0.001 dB; every result's table and instrument
+  hashes are the files' on disk.
+- **The readout:** for each instrument, C2's margin and state at each end, C4's, its contact
+  counts and the gate's verdict (passes, undecided, blocked, or unresolved); the counts of
+  each; the spread of the narrow end's margin less the drawn end's.
+  - *Every pair that passes the gate* then gets the full 24 readings (both ways of
+    smoothing, the centre and the five error builds at both gaps) before it is called
+    decided, and the heights' reports at 2.8 and 6.8 mm with the registered phrase.
+- **What each outcome means,** in the physics review's lines.
+  - *A pair passes at both ends, and in all 24:* the verdict at C2 holds across the
+    nearest-section bracket for that pair. It says nothing about a gap of 0.203 mm, and a
+    "decided" does not cover the lower closure, whose effect on C2 is unsized, the tip gap,
+    or the seam at reeds 20 and 21.
+  - *Pairs pass at the drawn end only:* the verdict at C2 depends on the bass gap. The first
+    physical suspect is the bass reed's decay rate, then the gap; the bar stands.
+  - *None passes at either end:* a falsification of the model's bass physics as the earlier
+    branch rule has it, recorded, with the decay rate first in line.
+  - "None" means none among these 57, not that the criterion cannot be met; and "passes at
+    both ends" assumes the margin is monotonic between two points.
+- **Guesses (this work's).** The known answers pass. Over the 57, the narrow end's margin is
+  0.15 to 0.30 dB below the drawn end's. No resolved pair passes the gate. Fewer than five
+  pass C2 at the narrow end at all.
+- **Cost:** 114 engine runs, about 20 minutes with the two ends side by side.
 - **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
   0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
   table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
