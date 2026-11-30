@@ -11908,8 +11908,17 @@ settings; it ships nothing.**
   registered regions with none at a finger or reed node. The largest grid has 17 million
   nodes.
   - *One close approach to note:* with the shield at 6.8 mm the reed's top at u = +8 mm lies
-    0.075 mm below the level of the shield's underside, inside the notch. The readout knot
-    stays where it was registered; the check in h at that height covers its resolution.
+    0.075 mm below the level of the shield's underside, just under the notch's mouth. (This
+    work first wrote "inside the notch"; the physics review corrected the wording before
+    the run.) The readout knot stays where it was registered; the check in h at that height
+    covers its resolution.
+  - *The physics review on that knot (2026-11-30): no objection.* The nearest approach of
+    conductor to conductor is the reed's top edge to the tooth's lower corner, 0.81 mm, the
+    same side clearance the centre shield already puts the reed through at 6.5 mm, which the
+    2D sizing and the 3D check in h both covered. The 0.075 mm between the two lines is a
+    thin layer of cells, not a gap between conductors. It also scores its own guesses on the
+    fourth level: both hold; and its first guess on the strip's width holds at the centre
+    height, narrowly, its consequence waiting on the extremes.
 - **Before a height is read:** the six-face rule on every arm; nesting, the far end no more
   than R3 no more than R1 in the 3D totals at both strips and knots.
 - **The corner at each height,** on R1 less the near end at each strip and on its change from
