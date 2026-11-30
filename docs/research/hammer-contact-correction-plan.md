@@ -10644,6 +10644,62 @@ reviewer before it runs.**
 - **Cost:** about a dozen configurations of 72 knots at 2 to 15 s a point, two at a time:
   about an hour.
 
+**The sizing amended at the methods reviewer's pre-run review (2026-11-29), before any run.**
+It found the question, the order and the tool's change sound, and three defects in the
+registration.
+- **Defect 1, the fine knots did not follow the crossing at the height's extremes.** The
+  crossing moves one for one with the shield's height: about 4.1 to 5.6 mm at 2.8 mm, 5.7 to
+  7.2 mm at 4.4 mm, 7.3 to 8.8 mm at 6.0 mm. A fixed band would have missed most of the low
+  one, and a difference between the heights could then have been knot placement.
+  - *Now:* one set of knots for every configuration, the default included: the 51, and every
+    0.125 mm from 3.375 to 9.5 mm, which covers each height's crossing with the same margins
+    (0.7 mm before the underside's, 0.675 mm past the top's). 95 knots.
+  - The every-other-knot check is made on each shield configuration, where the feature
+    lives, and not only on the default.
+- **Defect 2, the top's test understated the tail.** For the cause the physics review names,
+  the law is c/(Y − y0) with y0 above zero, whose measured step ratio on doubling comes out
+  under one half and rises toward it.
+  - *Now:* the ratio used is the larger of the measured one and one half, for each readout.
+    Steps of opposite sign, or a ratio of one or more, mean not converged at that readout,
+    and 192 mm is added.
+  - The bar on A has a floor at A's own measured resolution.
+  - Each of phase C's four configurations is run at the previous top as well, and quoted
+    with its own tail, the last step.
+- **Defect 3, the outcome meanings had gaps.**
+  - The notch's two extremes count in "every readout", beside the centre and the heights.
+  - Nesting orders the charge at each knot, not A or the harmonics. The interior check is
+    run on the notch's readouts too.
+  - *A failed interior check now has a meaning:* the spread is the envelope of the three
+    samples, labelled "the ends do not bound the dimension's effect; interior sampled at
+    the centre only", and the heights-differ outcome reads that envelope.
+  - *A readout within its resolution and its top tail of the 1 dB or 2 dB line is
+    unresolved.* A verdict resting on one goes the "otherwise" way, labelled "undecided at
+    reduced settings"; the shipped-settings table is the instrument that settles it.
+- **The resolution, measured on the shield too.** The first measure was on the unshielded
+  section, and the shield puts new corners 0.8 mm from the reed through the crossing.
+  - *A spot check at the shipped h:* the centre shield and the default at 5.5, 5.75, 6.25,
+    6.75 and 7.25 mm and at ±8 mm, at h 0.0025 mm.
+  - *A shield readout's resolution* is the default's measured one, times the larger of one
+    and the shield's relative change of charge with h over the default's at those knots;
+    and never less than its own every-other-knot change.
+- **Small points.**
+  - Known answer 2's 1e-4 is relative and per knot, as the 3D check's 3e-6 was. It does not
+    exercise the notch's path; the interior checks and the spot check do.
+  - *The 14.06 mm pitch arm stays a report, with its meanings registered now.* If the default
+    at 14.06 mm differs from the default at 12.0 mm beyond the resolution, the pitch is a
+    geometry item of the shipped law, like the tip and side gaps, for the physics review.
+    If the shield's change at 14.06 mm differs from its change at 12.0 mm by more than the
+    tolerances, any shipped notched table is made at the read pitch.
+  - *Reeds 15 to 20 are left out of this sizing:* no gating reading falls in that section
+    (criterion 2 reads reed 4), and its plate and reed are the same as reeds 1 to 14's but
+    for the reed's width and side gap. A shipped-settings table, if one follows, covers
+    both.
+  - The side gap is the shipped section's, 0.267 mm.
+  - Each ratio's own level is printed beside its change, so that a move of 2 dB at −60 dB
+    is seen for what it is.
+- **Cost, restated:** about sixteen configurations of 95 knots and fourteen points at the
+  shipped h; about an hour and a half.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
