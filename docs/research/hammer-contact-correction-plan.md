@@ -11444,6 +11444,84 @@ some knots.**
     same (answer 3's two arms share the misplaced top line at +7 and +8 mm, which is what
     lets it measure the refinement alone). **All five known answers pass.**
 
+**The shield in the 3D tool: the result (2026-11-29). The 2D sizing's finding carries to the
+finite comb: with the shield the 3D tail asymmetry is negative at all three heights, and the
+shield's change in it is 93 to 96 % of the 2D change. The faces and the top are converged for
+this sizing at a 96 mm top and faces at 108 mm.**
+- **Settings as registered and amended:** reeds 1 to 14, the shipped bass comb with a 20 mm
+  back strip, the near plane, h 0.1 mm, far cells capped at 4 mm; the control is a solid
+  plate at the model's 12.7 mm. Every arm's end planes are at nominal within 1e-6 mm at its
+  readout knots.
+- **The resolution in h** (0.1 against 0.05; top 48, default faces; its transfer to the
+  readings' settings is an assumption).
+  - The end term's change at each knot, pF/m, at −8, 5, 6, 6.5, 7 and 8 mm: the control
+    0.028, 0.050, 0.044, 0.041, 0.038, 0.034; the centre shield 0.052, 0.053, 0.050, 0.048,
+    0.046, 0.044.
+  - *The registered line for the close approach:* at 6, 6.5 and 7 mm the centre shield's is
+    at most 0.0499 pF/m, under the 0.05 bar by 0.0001. So by the letter it is resolved. Read
+    plainly: it sits on the bar, and the knots of the reed's passage are no worse than the
+    others (0.053 at 5 mm). The error is a nearly common offset across the knots, and it
+    largely cancels in differences: A changes by 0.021 pF/m with h and its end term by
+    0.008.
+- **The far cells' cap,** 4 mm against the shipped 0.5 mm, on the centre shield: at top 48
+  with default faces, A by 0.0052 pF/m and its end term by 0.0016; where the readings are
+  taken, A by 0.0014 and its end term by 0.0022. The first is just over a tenth of the bar
+  and is carried as an error; the second stands.
+- **The faces at a 96 mm top,** both at 36, 60, 84 and 108 mm, pF/m:
+
+  | | 36 | 60 | 84 | 108 | The test |
+  |---|---|---|---|---|---|
+  | A, control | +3.3880 | +3.3875 | +3.3875 | +3.3875 | under the noise floor |
+  | A, centre shield | −1.6812 | −1.7151 | −1.7217 | −1.7232 | ratios 0.20, 0.23; still to come 0.0015 |
+  | The shield's change in A | −5.0693 | −5.1026 | −5.1092 | −5.1107 | ratios 0.20, 0.23; still to come 0.0015 |
+  | End term, control | +0.4120 | +0.4115 | +0.4115 | +0.4115 | under the noise floor |
+  | End term, centre shield | +0.7614 | +0.7275 | +0.7209 | +0.7194 | ratios 0.20, 0.23; still to come 0.0015 |
+
+  All converged by the registered test, the shielded sequences with their ratio taken as at
+  least 0.502.
+- **The top and the joint corner.** The centre shield's A is −1.7604 with the top at 48 mm and
+  −1.7232 at 96 mm (faces 108), a step of +0.037; with the top at 192 mm and both faces at
+  216 mm it is −1.7101, a step of +0.013. The end term's steps are +0.034 and +0.012. Each
+  readout by itself: ratios 0.35 and 0.34, taken as a half; change still to come 0.013 and
+  0.012 pF/m. **Converged for this sizing at top 96 and faces 108.** The control does not
+  move from faces 108 to 216.
+- **The heights,** at top 96 and faces 108, pF/m:
+
+  | Shield's underside | A in 3D | The shield's change | The 2D sizing's change | Share | End term |
+  |---|---|---|---|---|---|
+  | Control, plate at 12.7 mm | +3.388 | | | | +0.412 |
+  | 2.8 mm | −1.857 | −5.244 | −5.453 | 0.96 | +0.645 |
+  | 4.4 mm | −1.723 | −5.111 | −5.391 | 0.95 | +0.719 |
+  | 6.0 mm | −1.179 | −4.567 | −4.916 | 0.93 | +0.787 |
+
+  - The 3D tool's own 2D solves on the same lines give changes of −5.478, −5.419 and −4.942,
+    within 0.03 of the 2D sizing's at its finer settings.
+- **Against the registered outcomes.**
+  - *The 3D change has the 2D change's sign and at least half its size at every height:*
+    yes, by a wide margin. **So the 2D sizing's finding carries to the finite comb at ±8 mm:
+    the upper closure is a first-order item of the 3D law too.** With the shield the tail
+    asymmetry of the 3D charge is negative at every height.
+  - *The interior check on the signed change:* the centre's lies between the two heights'.
+  - *The two heights differ* by 0.68 pF/m, against stated errors of 0.04.
+- **A report: the shield changes the end term.** A's end term, the 3D value less the 2D one on
+  the same lines, is +0.41 pF/m for the control and +0.65 to +0.79 with the shield. So an end
+  correction made on the model's plate does not carry to the shielded section unchanged; the
+  second tier's construction, which re-derives it on each geometry, already assumes that.
+- **The stated errors,** one budget for each readout, pF/m. On A: h 0.021, the cap 0.005, the
+  faces 0.002, the joint corner 0.013; together 0.04. On A's end term: 0.008, 0.002, 0.002
+  and 0.012; together 0.024.
+- **This work's guesses.** All the known answers pass: wrong at the first run. The end term's
+  change with h under 0.02 at every knot and largest at 6.5 mm: wrong, 0.03 to 0.05 and
+  largest at 5 mm. The cap's effect under 0.005: wrong by a hair at top 48, right where the
+  readings are taken. The faces: right. The top's first step and the joint step both under
+  0.05: right. The centre shield's change in A between −5.2 and −6.2: wrong, −5.11. The low
+  shield's larger in size: right. The high shield's between −4.5 and −5.6: right.
+- **What this does not say.** It reads the tail asymmetry at ±8 mm at the near plane. It reads
+  no law between the knots, no harmonic, no rim and no far plane; the lower closure moves
+  the same asymmetry by as much. The heights are those registered before the seventh read;
+  its upper extreme of 6.8 mm is an arm of the step that follows.
+- **Compute:** the known answers 8 minutes with the retry's 4; the main run 6 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
