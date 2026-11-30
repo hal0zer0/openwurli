@@ -12079,6 +12079,92 @@ maintainer's go.**
    0.26 pF/m per millimetre. Whether more members need the family turns on the earlier
    result that the tip-to-edge distance roughly governs.
 
+**The route, questioned by the maintainer and revised (2026-11-30).**
+- **The question.** The maintainer asked whether a run of long field solves, where earlier
+  work had none, is still the right route. And the maintainer's access to hardware is
+  limited: three earlier questions to the technician have had no reply in a week, and no
+  direct measurement can be counted on. So the work has to be able to finish on the evidence
+  held.
+- **This work's first answer, and what the methods reviewer corrected in it.**
+  - *That the first harmonic moves "by tens of dB" across the height's range* was a reading
+    through a null, where dB means nothing. Signed, as a fraction of the unshielded
+    section's, at heights of 2.8, 4.4 and 6.0 mm: at 3 mm of swing 0.563, 0.720, 0.821; at
+    5 mm 0.087, 0.360, 0.580; at 7 mm −0.161, +0.056, +0.321. The height changes it about
+    sevenfold at 5 mm, and between 5.5 and 7.7 mm the range's ends differ in sign, inside
+    the swings criterion 2 reads at C2.
+  - *That the rim set and tip-gap run would decide nothing* was an expectation, not a
+    finding: nothing on file computes criterion 2 under a shielded law, and the section's
+    harmonics do not predict it. By a rough scaling from the earlier check of the end
+    correction, the height's range alone might move C2's margin by 0.02 to 0.03 dB.
+  - *That the solves cannot finish the work* was wrong as worded: a measurement would remove
+    arms of a bracket, not the solve.
+  - The reviewer's own correction: the plan's line that the technician's questions were
+    still to be forwarded was stale.
+- **The ruling. The working geometry is the read's centre, with its range carried:
+  admissible.** A model needs some geometry; the solid plate at 12.7 mm has no frame behind
+  it and every read contradicts it. Taking the best-supported value with its range carried
+  is not fitting: it comes from pictures of the instrument, not from its sound. Wherever the
+  value appears the record says:
+  1. its name, "working geometry (read centre)", never "measured", "nominal" or "the
+     200A's";
+  2. its source: one read of one unit, the technician's 200A, from oblique video frames,
+     under an assumed focal length of 700 to 1100 px; the fifth and seventh reads are one
+     read; no direct measurement exists;
+  3. that the range, 2.8 to 6.8 mm, is the reader's interval on that unit, not a spread over
+     instruments: the maker's video says the shield is lined up by hand at fitting, and the
+     spread between units is unread;
+  4. why 4.4 mm and not the read's 4.5: the physics review's choice, to keep every sized run
+     like for like;
+  5. what can replace it: a direct measurement, by the registered rule. No recording ever
+     moves it; a height inferred from where a step falls would be fitting;
+  6. in anything shipped or listened to: "shield geometry read from video, not measured".
+- **A candidate law is built with one member of the bracket, and its uncertainty is stated by
+  putting the height's ends through the engine.**
+  - *To build it:* the near end's 3D end ratio under the shield, at the shipped corner's 51
+    knots, with a 20 mm strip, its corner measured, and the interior check on the strip's
+    width inside it. The shield moves A's end term from 0.41 to 0.72 pF/m, about half of
+    the whole height range's effect on A, so an unshielded end ratio on a notched table
+    would mix two geometries.
+  - *Its uncertainty:* the same construction at 2.8 and 6.8 mm, each height's own 2D table
+    with the end ratio from 4.4 mm (the end term's own change with height, about a fifth of
+    the height's effect on A, is carried as a stated assumption). Criterion 2 and stage 11's
+    loop are run under each, as reports beside the centre's verdicts. That is the height's
+    uncertainty where it matters, in the decision's units.
+  - *Dimensions with no read are carried as labels, not mapped:* the lower closure stays the
+    near plane, under the gate's label, with the note that in 2D the far plane moves the
+    same readout by as much as the height does; the tip gap stays 2.0 mm, as shipped and
+    unmeasured, 0.26 pF/m per millimetre without a shield and unsized under one.
+  - *The side-gap bracket still stands:* it picks no point inside 0.237 to 0.267 mm, so the
+    centre's verdicts are read at both ends. Which combinations of height and side gap
+    carry verdicts, and which are reports, is said before anything runs.
+- **Reduced settings are admissible for the candidate's 2D tables, on a test in two parts, in
+  the decision's units,** at each configuration that carries a verdict. The earlier
+  agreement of 0.01 dB does not carry over: it tested the model's plate, and the notched law
+  has a null, a pass under the shield and a band that moves with height.
+  1. *Knot density:* the 95 midpoints are solved; the law is built from the 95 knots and from
+     all 190; criterion 2 at C2 and C4 is run on the instruments stage 11's loop reads. Every
+     margin moves by less than a fifth of its band (0.002 dB at C2, 0.004 at C4). If it
+     fails, the knots are made denser once where the error at the midpoints is largest; a
+     second failure means the full table.
+  2. *The grid step, at a registered subset of knots* (rest, the slot's edges, that height's
+     crossing band, the knots either side of the reed's pass under the shield, ±8 and
+     ±12 mm): the signed charge at h 0.005 against h 0.0025, under one part in a thousand
+     of the law's range at every knot.
+  - For shipping the same test would serve, with the resampling to the engine's knots inside
+    it. Shipping stays the maintainer's call.
+- **The reading's side, first stage (the model's side): to be registered and run before the
+  maintainer picks any recording.** It renders through the whole chain as the engine has it,
+  since an amplifier's own third harmonic of the fundamental changes sign with it and
+  shrinks the step. It checks the model's H3 for a sign change in every law used, and words
+  a step as "an odd harmonic changed sign" unless H3 is shown steady. It fixes a floor for
+  detection and freezes the reader's settings.
+  - *The second stage's outcomes are one-sided.* A step seen contradicts the shipped law on
+    that note; it is not evidence for the shield over the lower closure, and it is never a
+    reading of the height. No step says nothing. So the test does not stand in for a
+    measurement: it asks whether the field solves' qualitative finding shows in a real
+    instrument. The reference pack on hand probably cannot show it; hard-struck low bass
+    notes with long tails could.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
