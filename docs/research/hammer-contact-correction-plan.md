@@ -12164,6 +12164,46 @@ maintainer's go.**
     measurement: it asks whether the field solves' qualitative finding shows in a real
     instrument. The reference pack on hand probably cannot show it; hard-struck low bass
     notes with long tails could.
+- **The physics review on what the candidate must contain (2026-11-30; arithmetic on the
+  stored outputs).**
+  - *The near plane is carried, with a better label than "numerical":* under the 4.4 mm
+    shield its 3D asymmetry at ±8 mm lies within 0.15 to 0.19 pF/m of a rim at the slot end,
+    0.6 mm down, at every strip. It stands in for a near-extreme rim.
+  - *But it is one edge of the closure's bracket, and the closure is first order on the
+    crossing.* In 3D at a 20 mm strip the asymmetry reads −1.72 at the near plane, −1.54 for
+    the rim at the slot end, −3.41 for the rim 4 mm out and −10.52 with an open bottom: the
+    rim 4 mm out sits 0.19 of the way from the near plane to the open bottom. Mixing the 2D
+    near and far tables by that fraction (an inference, assuming one shape in the reed's
+    position) moves the 4.4 mm shield's crossing from 7.66 mm to 7.15, 6.37, 5.48 and 4.65 mm
+    at fractions of 0.05, 0.19, 0.5 and 1. **So on the closure's axis the candidate predicts
+    the latest crossing, and its label says so.**
+  - *Two cheap additions that size labels,* neither going through the engine unless the
+    methods reviewer says: the far-extreme rim (3.3 mm out, 6.0 mm down) under the 4.4 mm
+    shield at ±8 and ±4 mm, which puts the closure's other edge in the label as a number and
+    tests the one-shape assumption; and a tip gap of 3.9 mm on the near end at ±8 and
+    ±12 mm, the shielded slope, the one place it expects the shield to enlarge an effect.
+  - *The tip gap stays 2.0 mm, labelled.*
+  - *Reeds 15 to 20* are another section, narrower, with other side gaps and no shielded 2D
+    table: they get one, or they take the first section's change, labelled as borrowed.
+  - *Reeds 21 to 64 are not small at ff.* Evaluated on the bass section at the near plane, a
+    shield 6.0 mm up against none: the first harmonic falls 0.75 dB at a 2 mm swing, 3.0 dB
+    at 4 mm and 4.4 dB at 4.8 mm, with H2 over H1 rising by 1.2, 3.3 and 4.7 dB. The middle
+    section differs (a thinner pickup, a narrower and thicker reed), so the same order is
+    expected and its sign of difference is not. The label is "a few dB in the first harmonic
+    and in H2 over H1 at ff, about 1 dB at half swing", not "unknown"; one 2D table of the
+    middle section under a plain plate at 6 mm would size it.
+  - *The run that buys the most:* the near end at the 51 knots under the 4.4 mm shield. It is
+    the candidate's own law. A caution: an end correction belongs to its closure (the 3D
+    value less the 2D one at ±8 mm is +0.72 for the near plane and −0.91 for an open
+    bottom), so it is never put on a far-plane table.
+  - *A correction of its own:* its check that the height's change is smooth in 2D used 2.8
+    and 6.0 mm; no 2D table exists at 6.8 mm.
+- **Where this stands.** The candidate's registration is still to be written; nothing of it is
+  run. It will carry: the 2D notched tables for reeds 1 to 14 and 15 to 20 at 4.4, 2.8 and
+  6.8 mm with the two-part test of the reduced settings; the near end's 3D end ratio under
+  the shield at 51 knots with its corner and the interior check on the strip; the two
+  additions that size labels; which combinations of height and side gap carry verdicts;
+  the labels above, word for word; and the engine's scoring.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
