@@ -12609,6 +12609,114 @@ both ends of the side-gap bracket, and both tops are converged.**
     a fixed outside estimate that no model forms. The 3 pF item, when taken up, is a model
     default for the two reviewers.
 
+**The candidate bass law: its construction and its scoring. Registered 2026-11-30 before any
+engine run (the second registration, first part). It goes to the methods reviewer before it
+runs. It ships nothing and ports nothing.**
+- **The construction, as the physics review ruled.** For a bass section, the law at each knot
+  of its 2D table is the shipped law's value at rest, plus the shipped law's own scale times
+  the sum of two differences from rest: the fine 2D table's, and the end term's (the 3D
+  charge less the 2D charge on the 3D run's own lines, at 52 knots, carried to the table's
+  knots by a cubic).
+  - The value at rest is the shipped 2D table's there, 71.86 pF/m for reeds 1 to 14. The
+    scale is one over the shipped end correction's ratio at rest: 1/1.2400 for reeds 1 to 14,
+    1/1.1146 for reeds 15 to 20.
+  - Reeds 21 to 64 are the standing table's, untouched: the technician's side gaps, the end
+    correction with the faces at 84 mm.
+- **The tables,** 21 in all, each a whole pickup table in the tool's form:
+  - *the standing table itself,* for the runner's known answer;
+  - *the control:* the unshielded bass law in the additive form, on the shipped end term (a
+    1 mm spine, faces at 84 mm); and the same on a 20 mm strip under the model's plate, for
+    reeds 1 to 14. With the candidate they attribute its change to the form, the strip and
+    the shield in turn;
+  - *the candidate* at 4.4 mm, at the drawn side gaps (0.267 and 0.229 mm) and at the narrow
+    ones (0.237 and 0.203 mm);
+  - *its five error builds* at each gap, for reeds 1 to 14: the end term plus its error at
+    every knot; minus it; plus above rest and minus below; the reverse; and the
+    extrapolation's own direction, the end term less 3.41 times its measured change with the
+    grid step;
+  - *the reports* at 2.8 and 6.8 mm at each gap: that height's own 2D table for reeds 1 to 14
+    with the end term from 4.4 mm (smooth across the pass at 1 mm sampling; anything narrower
+    is unseen). Reeds 15 to 20 stay at 4.4 mm in every table;
+  - *the dense tables* at each gap: the candidate built from its 95 knots and the 94
+    lattice-aligned midpoints together.
+- **Each knot's error in the end term,** as ruled. The grid step's, 3.41 times the measured
+  change, is the larger of its two measured neighbours'; between rest and the first measured
+  knot on either side it rises linearly from zero. The corner's largest, 0.0235 pF/m, is
+  taken at every knot, and the strip's by the same neighbour rule with the ±8 mm value
+  beyond; this work makes those two rise from zero at rest over the same span as the grid
+  step's, so that no build has a step at rest. In the fifth build the measured change is
+  interpolated linearly between its knots, through zero at rest, and nothing else is added.
+  **These are heuristic patterns aimed at the law's even and odd parts, not a bound over all
+  patterns.**
+- **Every table is scored both ways:** with the tool's shipped smoothing, and with a cubic
+  through the bass sections' knots and no smoothing. Reeds 21 to 64 keep the shipped
+  smoothing in both.
+- **The scoring:** criterion 2 at C2 and C4 at ff, by the registered tool, unchanged, on the
+  three standing instruments (the branch's, stage 10's candidate and stage 11's), each built
+  as an engine bench with its own hammer and air-drag tables and the level anchor re-held.
+  - *The runner* is the earlier one with two changes, said here: the table is emitted through
+    a wrapper that can leave the bass sections unsmoothed, and one scratch tree for each way
+    is reused for every table, with each result recording the hashes of its table and of the
+    emitted file (the earlier runner kept one tree to a table).
+- **Known answers.**
+  1. *The wrapper,* in its smoothed mode, emits the tool's own file for the standing table
+     byte for byte. Checked at registration: it does.
+  2. *The runner* on the standing table, smoothed, reproduces the earlier step's stored
+     scores of the three instruments within 0.001 dB.
+  3. *C4 does not move.* Its section is untouched in every table, so its fall, required fall
+     and largest rise stay within 0.001 dB of the standing table's in all tables, both ways.
+     If not, the pipeline has a coupling and nothing is read.
+- **The control.** If the additive form moves C2's margin by no more than its band of 0.01 dB
+  from the shipped form's, for all three instruments, the construction is neutral. If not,
+  the difference is the form's, it is reported as such, and the candidate is read against
+  the additive control.
+- **The knots' density, both ways:** from 95 knots to 189, every margin moves by less than a
+  fifth of its band, 0.002 dB at C2 and 0.004 dB at C4. If it fails, the knots are made
+  denser once where the midpoints miss most and this is run again; a second failure means
+  the full table.
+- **What is read, and what counts as decided.** For each instrument, C2's state (pass,
+  undecided within the band, or fail, with the rise's clause) in 24 readings: two side gaps,
+  two ways, the centre and five error builds.
+  - *The same state in all 24:* decided at the working geometry.
+  - *Otherwise:* undecided across the candidate's own errors, and the readings that differ
+    are named.
+  - *The reports at 2.8 and 6.8 mm* are set beside it, both gaps, both ways. Where an end of
+    the range gives another state than the centre's decided one, the verdict reads "depends
+    on the shield's height within its read range".
+  - Nothing is selected here. Stage 11's loop under the candidate is registered after this
+    is read.
+- **The labels every result carries, word for word.**
+  - "Working geometry (read centre): shield geometry read from video, not measured. One read
+    of one unit under an assumed focal length; range 2.8 to 6.8 mm, the reader's interval on
+    that unit."
+  - "The lower closure is the near plane, standing in for a near-extreme rim. In the
+    asymmetry at ±8 mm the far-extreme rim of the report-grade set moves it by −1.9 pF/m,
+    where the height from 2.8 to 6.0 mm moves it by 0.7; on the first harmonic's crossing
+    the height dominates. At ±4 mm the far-extreme rim gives the asymmetry the opposite sign
+    to the near plane's. On the closure's axis the candidate predicts the latest crossing."
+  - "The tip gap is 2.0 mm, as shipped and unmeasured; 0.16 pF/m per millimetre at ±8 mm
+    under the shield."
+  - "The back strip is 20 mm, the reads' value; its width is in the errors."
+  - "Reeds 15 to 20: no gating check reads them; the mode-2 rule's rows at MIDI 47, 48 and 50
+    read through this section."
+  - "Reeds 21 to 64 are untouched: a few dB in the first harmonic and in H2 over H1 at ff if
+    the reed's top comes within 2.5 to 3.4 mm of the shield, 6 to 8 dB within 1 to 2 mm; the
+    middle's height is one frame's read and the treble's is unread; unsized on those
+    sections. So the candidate has a seam at reeds 20 and 21."
+  - "The shipped smoothing biases the candidate's 95-knot laws by up to 3e-4 of range at the
+    slot's edges and removes no measurable noise there; every result is given both ways."
+  - "The total capacitance is an outside estimate of the whole real node; the solve's
+    difference between the shield and the model's plate is not applied to it."
+- **Guesses (this work's), before any engine run.** The three known answers pass. The control
+  is not neutral: the form moves C2's margin by 0.01 to 0.05 dB for at least one instrument.
+  The knots' density passes both ways. Under the candidate C2's margin differs from the
+  standing table's by more than 0.1 dB for every instrument, and at least one instrument
+  changes state. The two ways differ by under 0.01 dB at C2. No instrument is decided "pass"
+  in all 24 readings. The 6.8 mm report differs in state from the centre for at least one
+  instrument.
+- **Cost:** 126 engine runs, 21 tables by two ways by three instruments, at about 20 to 30
+  seconds each once a tree is built; about an hour, the two ways side by side.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
