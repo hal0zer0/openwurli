@@ -10857,6 +10857,58 @@ section's tail asymmetry. The 192 mm top is added by the registered test.**
     large swings is the generic expectation and the fundamental is the fragile part. How
     that meets the recordings is for the methods reviewer and the maintainer to design.
 
+**The signature of the bass law's asymmetry crossing: the prediction's side, registered
+2026-11-29 while phase C is running and before any of its output is read (the form the
+methods reviewer set).**
+- **A premise corrected first, by the methods reviewer's own check of stored tables.** The
+  signature as the physics review worded it is not specific to the shield. The signed first
+  harmonic changes sign at about 7.75 and 11.5 mm with the centre shield; it also changes
+  sign, at about 8.25 mm, with the model's solid plate and the far plane below; and it has
+  no sign change below 12 mm in the shipped near-plane law or in this study's default.
+  - Signed first-harmonic ratios at 2.4, 3, 4, 5, 6, 7, 8 and 8.8 mm: the centre shield
+    against the default 0.815, 0.720, 0.544, 0.360, 0.188, 0.056, −0.021, −0.048; the far
+    plane against the near one, solid plate, 0.862, 0.796, 0.668, 0.525, 0.366, 0.193, 0.008,
+    −0.149.
+  - So it is the signature of the law's asymmetry between up-swing and down-swing falling
+    through zero, which either closure can cause. What would tell the shield apart in 2D,
+    a second crossing near 11.5 mm, lies past C2's swings and below what a recording would
+    resolve.
+- **What a test of it can discriminate:** the shipped law, which has no crossing, against any
+  law whose asymmetry crosses zero inside C2's span. Not the shield against the lower
+  closure.
+- **Scope:** each member of phase C's set at the near plane, with the top at 192 mm: the
+  centre, the two heights, the two notches and the two thicknesses. The pitch and far-plane
+  arms are reports and are left out. The readout is the signed first-harmonic ratio against
+  the default at the same settings.
+- **The prediction, in two parts.**
+  1. *The up-swing's cut:* the ratio is below one and falls with swing across 2.4, 3, 4 and
+     5 mm, and the cut exceeds the registered 1 dB tolerance at 4 mm and at 5 mm. The swing
+     named here, 4 mm, is this work's, chosen without phase C: at the centre the cut is
+     already 1.8 dB at 2.4 mm, and a higher shield should cut later.
+  2. *The asymmetry's crossing:* the signed first harmonic changes sign at some swing of
+     8.8 mm or less. Existence only; no location is claimed.
+- **Registered beside them as a statement, not a claim:** in the 2D law this signature is
+  shared by a farther lower closure without a shield, so it tests the shipped law against a
+  crossing of the asymmetry, not the shield against the lower closure.
+- **What each result means.** If either part fails for any member, that part of the signature
+  does not hold across the shield's own unsettled inputs, and no reading of that part
+  against recordings is registered until the 3D shield and the rim say more. If both hold
+  for every member, the prediction holds up on the model's side. That is not evidence about
+  a 200A.
+- **Guesses (this work's):** part 1 holds for all seven; part 2 holds for all but the 6.0 mm
+  height, whose crossing lies past 8.8 mm.
+- **The reading's side comes later, with the maintainer.** It is written before any recording
+  is read for this signature, and it carries: a "seen before" line (the C2 references have
+  been read for criterion 2's fall, and one earlier study read recorded first-harmonic
+  falls at MIDI 54 to 78); the Sensor Array as the instrument; and trend-check status under
+  the maintainer's rules. Which recordings are admissible is the maintainer's call.
+  - *A hazard put to the physics review:* a series of strikes of growing strength at ff in
+    the bass rests on the strike-to-swing mapping, which is where the model leaves strikes
+    of more than one contact unresolved. A single note's decay sweeps the swing downward
+    without the hammer model, but its starting swing must still be known to clear the
+    crossing. The reviewer's own idea, unverified: H2's level barely moves under either
+    closure, so it might serve as a gauge of swing read from the recording itself.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
