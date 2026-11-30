@@ -12441,9 +12441,12 @@ rest.**
     law's differences move by up to 0.07 pF/m".
   - *The closure's far edge:* a rim 3.3 mm out and 6.0 mm down gives an asymmetry of −3.64
     against the near plane's −1.72 and the open bottom's −10.52, so 0.22 of the way. At
-    ±4 mm it reads −0.51 against the near plane's +0.27. Label: "the near plane stands in
-    for a near-extreme rim; the far-extreme rim of the report-grade set moves the asymmetry
-    at ±8 mm by −1.9 pF/m, as much as the shield's height range does several times over".
+    ±4 mm it reads −0.51 against the near plane's +0.27. Label, as corrected by the physics
+    review (this work's first wording compared in one unit only): "the near plane stands in
+    for a near-extreme rim; in the asymmetry at ±8 mm the far-extreme rim of the report-grade
+    set moves it by −1.9 pF/m, where the shield's height from 2.8 to 6.0 mm moves it by 0.7;
+    on the first harmonic's crossing the order inverts and the height dominates (5.5 mm at
+    2.8, 7.7 at 4.4, none to 12 mm at 6.0, against under 1.4 mm earlier for the far rim)".
   - *The tip gap:* 3.9 mm against 2.0 mm moves the asymmetry at ±8 mm by +0.30 pF/m, 0.16
     per millimetre, less than the 0.26 found without a shield; at ±12 mm by −0.23. Label:
     "2.0 mm, as shipped and unmeasured; 0.16 pF/m per millimetre at ±8 mm under the
@@ -12478,6 +12481,22 @@ rest.**
      as a labelled, sized item. The form is the physics review's.
   - **For the lower closure's label, word for word:** at ±4 mm the far-extreme rim gives the
     asymmetry the opposite sign to the near plane's, −0.508 against +0.273 pF/m.
+- **The physics review on the result (2026-11-30).**
+  - *Its two guesses fail, as scored.* The far rim: one 4.0 mm out and 0.6 mm down sat 0.19
+    of the way to the open bottom and this one, 3.3 mm out and 6.0 mm down, 0.22: so the
+    rim's depth adds little and the edge's distance out governs, as the earlier result on
+    the tip-to-edge distance had it; no member of the set comes near the open bottom. The
+    tip gap: its premise was that the tip facing the strip's end face would enlarge the
+    effect; the record says the opposite, the strip over the slot's end screening that
+    field more than it adds.
+  - *The one-shape assumption fails, by about a factor of two at ±4 mm:* the far rim's change
+    from the near plane is 0.27 of the 2D near-to-far difference at ±8 mm but 0.12 at ±4. So
+    the rim acts mainly on the tails, and mixing the two 2D tables overstates it at middle
+    swings. The far rim's true crossing under the 4.4 mm shield lies between 6.27 and
+    7.66 mm; pinning it would need that rim's law at the knots.
+  - *The check for carrying the end term to the other heights is accepted:* it falls evenly
+    across the pass (3.45, 3.34, 3.18 at 5, 6 and 7 mm). Anything narrower than about a
+    millimetre is unseen, and the reports say so.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
