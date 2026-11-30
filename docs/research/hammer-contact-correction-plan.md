@@ -11434,6 +11434,15 @@ some knots.**
     ruling of 2026-11-26 on reduced settings assumed the far cap changes the sizes of cells
     only, not where a face lands. Like-for-like settings turned out not to mean
     like-for-like geometry.
+- **Known answer 2's one retry, at the shipped cap in both arms (2026-11-29): it passes.** The
+  solid plate's totals differ from the default's by at most 2.1e-6 in 3D and 3.6e-6 in 2D at
+  the nineteen knots, against 1e-4; A differs by 0.00002 pF/m. The two arms' end planes are
+  the same at every knot (shared offsets: the plane below at −12 mm, where the reed reaches
+  under it by design, and 0.040 mm at −9 mm). So the shield's path is sound, and the first
+  run's failure was the misplaced plate of the control.
+  - With the end planes now checked: known answers 3 and 5 compare arms whose planes are the
+    same (answer 3's two arms share the misplaced top line at +7 and +8 mm, which is what
+    lets it measure the refinement alone). **All five known answers pass.**
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
