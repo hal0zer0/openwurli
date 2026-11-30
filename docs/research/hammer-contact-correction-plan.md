@@ -12366,6 +12366,20 @@ ships nothing and ports nothing.**
   - *From the builder, again:* every changed and added grid has all its faces at nominal.
     With the option the smallest end cell is 8.5 % of its neighbour, at h 0.05; the check in
     h covers that run.
+  - **The methods reviewer verified the amendment (2026-11-30)** against the drivers and the
+    scorer; its builder puts the model's plate 0.109, 0.033 and 0.097 mm off at +6, +7 and
+    +8 mm without the option and exactly on it with the option.
+  - *The label for reeds 15 to 20 no longer rests on anyone's say-so:* the reviewer read the
+    weighing tool and the two it calls. The weighing's only term read through the pickup
+    law is the level-based one, C4 against MIDI 84, 90 and 96; its cap, let-off and shield
+    rows are mechanical; and the list of scored notes from MIDI 47 up feeds only the mode-2
+    rule. So no gate and no weighing term reads reeds 15 to 20 through the law, and only
+    the mode-2 rule's rows at MIDI 47, 48 and 50 do.
+  - *For the second registration:* the end term's errors will exist at four knots for the
+    corner and fifteen for the grid step, while the law has 52. It says, before anything is
+    read, which error each other knot takes, and whether the end term plus and minus its
+    error is applied with one sign at every knot or knot by knot: the worst cases for the
+    law's even part and for its odd part are different patterns of sign.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
