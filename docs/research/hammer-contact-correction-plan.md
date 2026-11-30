@@ -11100,6 +11100,136 @@ reviewer's rule).**
 - **Not asked:** a direct measurement by the technician or by an owner. That is the
   maintainer's call.
 
+**The two closures on the first harmonic, both orders: a report from phase C's stored numbers
+(2026-11-29, computed after they were seen).** The first harmonic is a linear readout of the
+law, so where the charges add the signed ratios add, whatever the order.
+- Signed first-harmonic ratio against the near-plane default at 2.4, 3, 4, 5, 6, 7, 8 and
+  8.8 mm: the centre shield alone 0.815, 0.720, 0.545, 0.360, 0.188, 0.056, −0.021, −0.048;
+  the far plane alone 0.862, 0.796, 0.668, 0.525, 0.366, 0.194, 0.008, −0.149; both together
+  0.677, 0.516, 0.213, −0.115, −0.445, −0.747, −1.006, −1.187.
+- The sum of the two separate changes gives 0.677, 0.516, 0.213, −0.115, −0.446, −0.750,
+  −1.013 and −1.197: within 0.01 of the two together at every swing. So in the signed ratio
+  each closure's share is the same in either order, and the dependence on order belongs to
+  the dB readout.
+
+**The physics review on phase C and the 3D step's design (2026-11-29; arithmetic on the stored
+totals, no solve run).**
+- **Its guesses, scored on its own side.** For phase C: A's changes at the two heights and
+  the order of the three hold; the first harmonic's nulls fall at 5.50 mm, 7.66 mm and
+  nowhere; the notches and the thicknesses move the null by 0.27 and 0.07 mm, the heights by
+  2.2 mm or more. For the far-plane arm: holds. *The third harmonic keeps its sign through
+  every first crossing,* by at least 2.9 pF/m to a millimetre past it, also with the far
+  plane and at the 14.06 mm cell: so a step in phase against H3 can be read on the model's
+  side.
+- **One of its guesses failed: the cell's pitch.** With the pitch the shielded A moves by
+  −0.135 pF/m where the default's moves by +0.201, and the null moves from 7.66 to 7.18 mm.
+  That the shield "feels the pitch much less" holds for the up-swing's term only.
+- **The 3D step's design.**
+  - *Dimensions carried:* the height at 2.8, 4.4 and 6.0 mm; the notch at 5.45 mm and the
+    thickness at 1.0 mm, fixed.
+  - *The top:* 48 and 96 mm, at far cells capped at 4 mm, with the ratio on doubling taken as
+    at least a half. A vertical dipole's image in the top sits straight above it, so every
+    path that is uniform across the section couples to the top as one over its height. The
+    2D sizing's 0.003 does not carry over: inboard of the shield's teeth and past its back
+    edge the reed sees the top with no shield between. Where the 4 mm cap starts is checked
+    once against a finer cap, as a matter of resolution.
+  - *The faces:* 36, 60, 84 and 108 mm at the 96 mm top. Inboard of the teeth and past the
+    back edge the region above is now a deep open slab, about 109 mm at that top, the regime
+    the far version had below; that one converged by 108 mm. But in such a slab the face's
+    reach scales with the slab's height, so the faces and the top do not separate.
+  - *One joint corner:* the top at 192 mm with both faces at 216 mm, against the top at 96
+    with both at 108. Doubling all three is self-similar in the open region, so the top's
+    rule bounds the step. If it moves an end term past the bar, the unread space over the
+    reeds off the shield is an item of geometry, not of convergence. It gives a rule and no
+    amplitude: its guesses of the root face's amplitude have failed twice.
+  - *The shield's strip ends at its back edge,* 19.5 mm behind the slot ends, with open
+    space beyond. Run to the far face it would model an endless shield, which no read
+    supports.
+  - *A new close approach:* the reed's top passes the shield's underside at u = 5.7 mm.
+    Above that its tip faces the end face of the shield's strip across the tip gap, which
+    the 2D section does not have. The known answers should cover it.
+  - *The pickup's strip:* 20 mm for the re-check, the reports' value; the shield then covers
+    all but 0.5 mm of it.
+  - *The spine rule under the shield, for the step after:* it corrects itself. It had
+    guessed that under the shield the strip's width would stop mattering; it now expects
+    that guess to fail, since the rims' dependence on the width acts through the underside,
+    which the shield leaves alone, and the closures above and below have just been shown to
+    add. The first guess stands and is scored as written; a second is registered beside it,
+    that R1 and R3 less the near end each move from 10 to 30 mm within 30 % of their
+    unshielded 0.089 and 0.090 pF/m. The two cannot both hold.
+
+**The shield in the 3D tool: the faces and the top checked again. A sizing, registered
+2026-11-29 before any run (the physics review's second step and design). It goes to the
+methods reviewer before it runs. Reduced settings; it ships nothing.**
+- **Settings, like for like in every arm:** reeds 1 to 14, the shipped bass comb (fingers
+  10.9 mm, tip 8.9, slot end 10.9), the near plane below, a 20 mm back strip, h 0.1 mm, the
+  multigrid solve, far cells capped at 4 mm. The readout is A, the 3D total charge at
+  +8 mm less that at −8 mm per metre of finger, and A's end term, the 3D value less the 2D
+  one on the same lines.
+  - *The control:* no shield, the model's plate at 12.7 mm.
+  - *The shield:* underside 4.4 mm over the fingers' top face (2.8 and 6.0 as the extremes),
+    1.0 mm thick, notch 5.45 mm; its teeth from 1 mm inside the pickup's tooth tips to the
+    slot end; a solid strip from the slot end to 19.5 mm behind it; a far top above.
+- **The tool** has the options since the commit before this registration, off by default: a
+  default run and a rim run re-solve stored points with a difference of zero. A cost probe
+  that printed no charge gave 7 to 12 s and about 2 GB a point.
+- **Known answers first; the run is read only if all pass.**
+  1. The default path re-solves stored points with a difference of zero.
+  2. A solid plate at the old plate's position, with a far top over it, reproduces the
+     default's totals at nineteen knots within 1e-4 (the 2D tool's own gave 3e-6).
+  3. The centre shield's grid lines with the plate left ungrounded: no total moves by more
+     than 1e-3 (the rim's bar, which its refined grid met), and A by no more than
+     0.005 pF/m, a tenth of the convergence bar.
+  4. The notched section extruded: the 3D total over the 2D total differs from one by at
+     most 1e-6.
+- **Two checks of resolution, measured before the faces are read.**
+  - *In h, through the close approach:* the centre shield and the control at h 0.1 and
+    0.05, at u = −8, 5, 6, 6.5, 7 and 8 mm (default faces, top 48). The end term's change
+    at each knot is reported and carried as the stated error. If at 6, 6.5 or 7 mm it is
+    0.05 pF/m or more, no end term through the crossing is quoted at h 0.1 and the grid by
+    the strip's end face goes back to the physics review.
+  - *The far cells' cap, once:* the centre shield at 4 mm against the shipped 0.5 mm (default
+    faces, top 48), on A and its end term. Under 0.005 pF/m the cap stands; from there to
+    0.05 it is carried as an error; at 0.05 or more the study is run again at a finer cap.
+- **The faces:** the control and the centre shield with both faces at 36, 60, 84 and 108 mm,
+  the top at 96 mm. *Converged* is the earlier convergence run's registered test: two
+  successive step ratios agree within 0.1 and the change still to come, the last step times
+  r/(1 − r), is under 0.05 pF/m, with the noise floor of 0.001. It is applied to each A, to
+  the shield's change in A, and to each end term.
+- **The top and the joint corner:** the centre shield with the top at 48 mm (faces 108), and
+  with the top at 192 mm and both faces at 216 mm. The joint step is the larger of the
+  changes in A and in its end term from (96, 108) to (192, 216); its change still to come
+  uses the ratio to the top's first step, taken as at least a half.
+  - *Under 0.05 with the change still to come under 0.05,* or both steps under the noise
+    floor: converged for this sizing at top 96 and faces 108.
+  - *Under 0.05 but the change still to come not:* not shown converged. One more doubling
+    goes to the physics review, and the values are reports with the joint step as a floor
+    on their error.
+  - *0.05 or more:* the open space over the reeds off the shield is an item of geometry, not
+    of convergence. It goes to the physics review, and a read of what stands over the reeds
+    inboard of the shield may be asked. Nothing is extrapolated.
+- **The heights:** 2.8 and 6.0 mm at top 96 and faces 108, beside the centre. For each, the
+  shield's change in A in 3D against the 2D sizing's change (−5.453, −5.391 and −4.916 pF/m).
+  - *If the 3D change has the 2D change's sign and at least half its size at every height,*
+    the 2D sizing's finding carries to the finite comb at ±8 mm: the upper closure is a
+    first-order item of the 3D law too.
+  - *If not at some height,* the finite comb changes the finding there, and the 2D result is
+    not carried to the law without the 3D end terms. It goes to the physics review.
+  - *The interior check, on the signed change:* the centre's lies between the two heights'.
+    If not, the ends do not bound the height's effect.
+  - If the faces or the joint corner are not converged, the heights are reports at those
+    settings.
+- **What this run does not read:** the law between the knots, any harmonic, the far plane,
+  any rim. No new second part of the signature is registered on it; that belongs to the step
+  that carries the lower closure's bracket.
+- **Guesses (this work's), before any run.** All four known answers pass. The end term's
+  change with h is under 0.02 pF/m at every knot, and largest at 6.5 mm. The cap's effect
+  is under 0.005. The faces: the centre shield's A moves by under 0.02 pF/m from 84 to
+  108 mm and meets the test. The top's first step and the joint step are both under 0.05.
+  The centre shield's change in A in 3D lies between −5.2 and −6.2 pF/m; the low shield's
+  is larger in size and the high shield's between −4.5 and −5.6.
+- **Cost:** about 120 points; under half an hour, two at a time, one thread each.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
