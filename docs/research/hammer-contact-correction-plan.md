@@ -12002,6 +12002,23 @@ settings; it ships nothing.**
   - *This work's guess* that the 6.8 mm height would come out undecided, and the width stay,
     was wrong.
   - *Compute:* 26 minutes.
+- **The methods reviewer (2026-11-30): accepted.** Recomputed from the stored outputs: the
+  settings, the corner sequences, the rule's figures, the tripwire and the nesting all
+  reproduce. The width is dropped under the shield as registered, with 0.048 pF/m carried.
+  Two notes for the rim set's registration.
+  1. *The carried error is cautious by design.* At the fourth level the change reads 0.005,
+     0.012 and 0.020 pF/m, so 0.048 is about twice what the converged values support. It
+     can be tightened only by a new registration, never in passing.
+  2. *Scope.* This decided A at ±8 mm only. The rim set reads the law at 51 knots at one
+     strip, so it extends the width's irrelevance to knots that were never tested; near rest
+     the reed sits in the slot, and how the strip couples there is not how it couples in the
+     tails. The rim set's registration therefore either carries a cheap check (R1 at the
+     centre height, strips of 10 and 30 mm, at a few interior knots, by the same rule), or
+     states the extrapolation as an assumption and carries 0.048 to every knot. The reviewer
+     would take the check.
+  - That registration also settles how the corner is handled for values read arm by arm,
+    and takes each readout's own change in h at the cautious order. Whether it runs is the
+    maintainer's call, on time and compute; it goes to the methods reviewer before any run.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
