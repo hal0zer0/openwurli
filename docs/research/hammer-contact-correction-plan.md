@@ -11894,6 +11894,48 @@ call). It goes to the methods reviewer before it runs.**
     and 0.014, yes.
   - *Compute:* two minutes.
 
+**The strip's width at the shield's extreme heights. Registered 2026-11-30 before any run (the
+branch the centre's result landed on). It goes to the methods reviewer before it runs. Reduced
+settings; it ships nothing.**
+- **The runs:** as at the centre, with the shield's underside at 2.8 and at 6.8 mm, the range
+  in force. At each height and at strips of 10 and 30 mm: the near end, the far end, R1 and
+  R3 at ±8 mm at the readings' level (top 96, faces 108); the corner's other three levels,
+  (48, 54), (192, 216) and (384, 432), on the near end and R1; and the check in h (0.1 and
+  0.05; default faces, top 48) on the near end, R1 and R3. The 20 mm strip is not run: its
+  line is a sample by design.
+- **At registration, from the builder alone:** all 128 points' grids were built. Every face
+  of every domain is at nominal, and the shield's and the rim's grounded nodes lie in their
+  registered regions with none at a finger or reed node. The largest grid has 17 million
+  nodes.
+  - *One close approach to note:* with the shield at 6.8 mm the reed's top at u = +8 mm lies
+    0.075 mm below the level of the shield's underside, inside the notch. The readout knot
+    stays where it was registered; the check in h at that height covers its resolution.
+- **Before a height is read:** the six-face rule on every arm; nesting, the far end no more
+  than R3 no more than R1 in the 3D totals at both strips and knots.
+- **The corner at each height,** on R1 less the near end at each strip and on its change from
+  10 to 30 mm, scored as the fourth level was: on the last two steps, each readout by itself
+  and signed. If any is not converged at a height, that height's readings are reports.
+- **The rule at each height,** as at the centre: the change from 10 to 30 mm in R1's and R3's
+  A less the near end's against 0.05 pF/m, decided only when it clears the line by more than
+  its error. The error is the readout's own change from h 0.1 to 0.05 times 3.41, the corner's
+  error at the readings' level, and the cap's 0.0001 measured without a shield (carried as an
+  assumption). R3 takes R1's corner error, an assumption.
+- **What each outcome means,** with the centre's result standing as registered (under,
+  decided, in both arms).
+  - *Under the line, decided, in both arms at both extreme heights:* the width is dropped
+    under the shield. The rim set runs at one strip, 20 mm, the reads' value, labelled; and
+    the largest change with its error over the three heights is carried into the rim set's
+    readouts as the width's error. Under the line does not mean zero.
+  - *Over the line, decided, in an arm at either height:* the width is a dimension of the
+    set under the shield. Its upper extreme is set with the physics review, which proposes
+    the read maximum of 26 mm with its own corner.
+  - *Undecided, or a corner not converged, at either height:* the width stays a dimension,
+    the cautious branch.
+- **Guesses (this work's).** The corner converges at both heights. At 2.8 mm the change from
+  10 to 30 mm is smaller than the centre's 0.027 and decided under; at 6.8 mm it is larger,
+  between 0.03 and 0.06, and undecided. So the width stays a dimension.
+- **Cost:** 128 points, 24 of them at h 0.05; about half an hour.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
