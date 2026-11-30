@@ -13170,6 +13170,14 @@ goes to the methods reviewer before it runs. It ships nothing and ports nothing.
   side. Each target may try up to 25 pairs. Run in two lanes of four targets, the worst case
   is about seven hours; stage 11's own loop made 38 attempts in about three hours, and a
   stricter gate means more attempts. Two tool processes at a time, niced.
+- **The methods reviewer's pre-run review (2026-11-30): go.** The census is accepted, reproduced
+  with its own reader keyed on engine content (it also checked that the soft corner's pair
+  appearing in two stages is two different builds, both unresolved). The loop matches the
+  form fixed before the census. Each target keeps its own skips, so the targets are
+  independent. **One change in the order:** the report-only fifth target runs only after all
+  seven gating targets have finished in both lanes, never beside a gating target. And, to
+  keep the desktop's headroom, a pair's two ends are scored one after the other, so that at
+  most two builds run at once.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
