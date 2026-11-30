@@ -11404,6 +11404,36 @@ some knots.**
   the registration puts it.
 - **This work's guess that all the known answers would pass was wrong,** and the 4 mm cap was
   this work's choice of setting.
+- **The methods reviewer's ruling (2026-11-29): the diagnosis verified from its own side, the
+  proposal accepted.**
+  - *Two things it adds to the record.* At the 4 mm cap and h 0.05 the default grid's top
+    line is off by 0.136 mm at eleven of twenty-one knots, −8 mm among them: so the
+    control's check in h was not merely changed, it was unusable, and its two outputs are
+    never read. That known answer 3 did not need its fallback was luck, since the
+    fallback's reference was contaminated. And at the shipped cap and h 0.05 the top line
+    is off by 0.025 mm at u = +12 mm: so "exact at every knot" holds at h 0.1 only, and the
+    stored runs at h 0.05 carry that at one knot, worth about 1e-4. Recorded; nothing is
+    re-run for it.
+  - *The 2D sizing is untouched:* its own solid-plate answer gave 3.0e-6 at all 95 knots.
+  1. Known answer 2's first result stands as a fail.
+  2. One retry at the shipped cap in both arms, the same bar, and no third design. If it
+     fails there the study stops.
+  3. Every control arm becomes a solid plate at the model's height. This restores what the
+     registration asked for, the model's plate where the model puts it; it is not an
+     adjustment. Its cost is the refinement under the plate, at most 2.4e-5 by the seventeen
+     exact knots. Known answer 3 keeps its default control, since both its arms share the
+     same top line and it measures the refinement only. Its fallback is withdrawn.
+  4. **A standing rule for every run at reduced settings, in two parts.** At every readout
+     knot both end planes sit at their nominal positions within 1e-6 mm in every arm. In a
+     known-answer comparison the two arms' end planes are identical at every compared knot,
+     with any shared offset from nominal recorded. Both are checked from the grid builder
+     before a run is read.
+  5. The cap's check stays as registered; both its arms have exact tops.
+  - *The reviewer's own misses, in its words:* in the pre-run review it ran the builder for
+    the interior lines and never printed where the domain's end planes land; and its
+    ruling of 2026-11-26 on reduced settings assumed the far cap changes the sizes of cells
+    only, not where a face lands. Like-for-like settings turned out not to mean
+    like-for-like geometry.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
