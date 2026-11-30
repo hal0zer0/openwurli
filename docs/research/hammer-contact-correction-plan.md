@@ -11854,6 +11854,45 @@ call). It goes to the methods reviewer before it runs.**
   both under the noise floor; the 30 mm strip moves by 0.004 to 0.012 pF/m the same way and
   is not shown converged; the change from 10 to 30 mm ends between 0.004 and 0.014.
 - **Cost:** eight points; about five minutes.
+- **The methods reviewer's pre-run review (2026-11-30): go.** Its builder puts all six faces
+  exact at this level. Scoring on the last two steps is right, since the first step is what
+  is in dispute. One addition: where all three readouts converge the scorer prints the
+  registered branch, and the change from 20 to 30 mm stays a sample whatever this level
+  shows. On the order: accepted as unreadable. The scatter is not random: in all four
+  quantities the apparent order rises steadily as the triple moves finer, the shape of a
+  sequence not yet asymptotic at h 0.1, so no power law through h 0.1 is to be trusted and
+  the floor is the right call. For the steps to come, each readout's own change from h 0.1
+  to 0.05 is taken, not a total's: the double differences cancel most of it.
+- **The result (2026-11-30): converged at the fourth level. Under the centre shield the change
+  from a 10 to a 30 mm strip is under the line, decided, in both arms.** R1 less the near end,
+  pF/m, at (48, 54), (96, 108), (192, 216) and (384, 432):
+
+  | | 1st | 2nd | 3rd | 4th | The last two steps |
+  |---|---|---|---|---|---|
+  | Strip 10 mm | +0.1373 | +0.1526 | +0.1525 | +0.1520 | both under the noise floor |
+  | Strip 30 mm | +0.1807 | +0.1793 | +0.1687 | +0.1643 | −0.0105, −0.0044; ratio 0.42; still to come 0.004 |
+  | Change from 10 to 30 | +0.0434 | +0.0267 | +0.0163 | +0.0123 | −0.0104, −0.0040; ratio 0.38; still to come 0.004 |
+
+  - All six faces are at nominal in every arm of the four levels.
+  - *Each reading at the second level carries from the corner:* 0.0005 at 10 mm, 0.019 at
+    30 mm, 0.018 on the change.
+  - **The registered rule, applied once.** The change from 10 to 30 mm reads +0.027 pF/m in
+    R1 and in R3, with errors of 0.020 (the corner 0.018, h 0.002 at the order taken, the
+    cap 0.0001; R3 with R1's corner error, an assumption). Both are under the 0.05 line by
+    more than their error: decided. As the domain grows the change itself falls toward
+    about 0.01.
+  - **The registered branch:** under the line, decided, in both arms at the centre height. So
+    the width may be dropped only after the same holds at the extreme heights, 2.8 and
+    6.8 mm, which are registered and run next. The change from 20 to 30 mm stays a sample.
+  - *Which reading of the growing step it supports:* the physics review's. After the first
+    doubling the steps at least halve (0.0105, then 0.0044), and the 10 mm strip, which had
+    read as two effects cancelling, stays put (0.0004). Its two guesses hold: the 30 mm strip
+    moved by 0.0044 the same way against at most 0.0053, the 10 mm strip by 0.0005 against
+    under 0.002.
+  - *This work's guesses:* the 10 mm strip under the noise floor, yes; the 30 mm strip moving
+    by 0.004 to 0.012, yes, but "not shown converged", no; the change ending between 0.004
+    and 0.014, yes.
+  - *Compute:* two minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
