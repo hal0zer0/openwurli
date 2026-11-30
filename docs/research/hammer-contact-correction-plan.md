@@ -11944,6 +11944,22 @@ settings; it ships nothing.**
   10 to 30 mm is smaller than the centre's 0.027 and decided under; at 6.8 mm it is larger,
   between 0.03 and 0.06, and undecided. So the width stays a dimension.
 - **Cost:** 128 points, 24 of them at h 0.05; about half an hour.
+- **The methods reviewer (2026-11-30): the fourth level accepted; go for the extremes, with one
+  addition.**
+  - *On the fourth level:* at the centre the margins are thin, about 0.003 past the error,
+    because the reading sits at the second level; the sequence falls steadily toward about
+    0.008, so the reading overstates the change and the verdict is cautious in substance.
+    Its own reading of the 30 mm strip's growing step, two effects cancelling, was wrong,
+    as was this work's guess; both are recorded.
+  - **The addition, a tripwire on R3's borrowed corner error.** Until now that borrowing was
+    an assumption on the cautious side. With the branch that drops the width live, it bears
+    weight the risky way: at the centre R3's decided margin is 0.0035 against a borrowed
+    0.018. *Its support:* at the centre the two rims' own changes from 10 to 30 mm at the
+    readings' level are +0.04580 and +0.04576 pF/m, agreeing to 4e-5, so the strip's effect
+    is blind to where the rim's edge lies. *The tripwire,* on data the run makes anyway: at
+    each height those two changes must agree within the noise floor of 0.001. Where they do
+    not, R3 counts as undecided at that height, the cautious branch, unless its own corner
+    is registered and run.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
