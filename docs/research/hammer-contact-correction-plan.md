@@ -12299,6 +12299,38 @@ ships nothing and ports nothing.**
 - **Cost:** the 3D runs about 40 minutes; the 2D runs about 3 hours (eight tables of 95 to 102
   knots at about 14 minutes each, and 36 knots at the shipped grid step). Two solves at a
   time, niced.
+- **The physics review, before the run (2026-11-30): a correction to the middle sections'
+  label, and the construction for the second registration.**
+  - *The label for reeds 21 to 64 must state the gap and its basis.* Its figures were by
+    swing on the bass section under a shield 6.0 mm up, and it had the gaps wrong by
+    1.53 mm (the tool's u is the reed's top face). Corrected: at swings of 2, 4, 4.8, 5.5
+    and 6.4 mm the reed's top is 5.4, 3.4, 2.5, 1.8 and 1.0 mm under the shield, and the
+    first harmonic falls by 0.75, 3.0, 4.4, 5.8 and 7.9 dB with H2 over H1 rising by 1.2,
+    3.3, 4.7, 6.1 and 8.1 dB. A middle shield 6 mm over the fingers' top face would stand
+    about 2.7 mm above the top of a 4 mm swing, not 1 mm. So the label reads: "a few dB in
+    the first harmonic and in H2 over H1 at ff if the reed's top comes within 2.5 to 3.4 mm
+    of the shield, 6 to 8 dB within 1 to 2 mm; the middle's height is one frame's read and
+    the treble's is unread; unsized on those sections".
+  - *The law's form:* additive, with the shipped law's own scale. For each configuration,
+    the law is the shipped value at rest plus that scale times the sum of two differences
+    from rest: the fine 2D table's, and the end term's (the 3D charge less the 2D charge on
+    the 3D run's own lines, at the 51 knots). The scale stays the shipped constant
+    (1/1.2400 for reeds 1 to 14, 1/1.1146 for reeds 15 to 20): it only converts the 3D
+    cell's charge into the law's unit. Taken again on the 20 mm strip it would cut every
+    harmonic by about 9 dB on account of charge that does not move.
+  - *Where the strip's static charge is real:* it adds to the whole pickup's capacitance, as
+    does the shield's change at rest, which a fixed value at rest hides. The run on the
+    model's plate with the same strip gives it per cell, and it is reported. Whether the
+    engine carries a total capacitance anywhere is this work's to check.
+  - *The reports at 2.8 and 6.8 mm:* each height's own 2D table with the end term from
+    4.4 mm, with one check. The reed's top passes the shield's underside at 4.08, 5.68 and
+    8.08 mm at the three heights, and the end term likely holds part of that pass with the
+    opposite sign. If it bends across 5.68 mm in the 4.4 mm run, the reports say that the
+    bend sits at 4.4 mm's swing in the other heights' laws, or that part is shifted with
+    the height.
+  - *The control it asked for stays:* the unshielded near law built this way against the
+    shipped form on criterion 2. The two forms differ only in how they weight the fine
+    table's correction.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
