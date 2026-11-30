@@ -13108,6 +13108,69 @@ loop runs.**
   fewer than five would pass C2 at the narrow end, right, four.
 - **Compute:** 19 minutes for the 114 engine runs.
 
+**The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
+before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
+goes to the methods reviewer before it runs. It ships nothing and ports nothing.**
+- **Its form, as fixed before the census was read:** stage 11's step-3 loop as it now stands,
+  with the gate the only change.
+  - *As it stands:* near-only weights (the near corner given twice, the far plane's verdicts
+    being history), the one-contact rule applied in the loop by the same code as its own
+    layer of attribution, and stage 11's targets, pool, order by distance, pins, guards,
+    ceiling on C4's swing, band on the strike information, prior on the fastest key, and
+    limit of 25 pairs tried for each target.
+  - *The targets,* stage 11's eight: the candidate; the stiff-felt, soft-felt, low-strain,
+    high-strain, low-k and high-k corners; and the fifth target's centre, report-only, with
+    its own bound in place of the band.
+  - *The change:* a built pair is gated by criterion 2 at C2 and C4 at ff passing at both
+    ends of the bass side-gap bracket under the candidate law, at the drawn gaps and at the
+    narrow ones, the centre build, with the shipped smoothing, the band of 0.01 dB at C2 and
+    0.02 at C4, and the rise's clause. Blocked if either end fails at either note;
+    undecided if any reading lies inside its band; passes otherwise. As in the stage's loop,
+    a blocked pair is passed over and the next nearest taken; the loop stops at a pair that
+    passes or is undecided, or at the limit.
+  - *The census enters only as results already computed:* a built instrument whose engine
+    content equals one the census scored takes the census's result, labelled so. Every
+    other is scored here by the same runner, on the same tables.
+- **Known answers.**
+  1. *The selection tool, invoked as the loop invokes it,* reproduces the stored near-only run
+     of the candidate target with its three skips: the same accepted pair (16652,
+     blank-pickup), the same distances before and after, the same list of pairs tried.
+  2. *The one-contact rule's code* asserts its own known answer on every pair (each re-struck
+     swing at the crown equals the build's).
+  3. *The runner* reproduced the scoring's stored results exactly on the three standing
+     instruments in the census; each result here is checked against its table's and its
+     instrument's content before it is read.
+- **What is read:** for each target, the pair the loop stops at and how (passes, undecided, or
+  none within the limit of built pairs), its distance from the target, its contact counts,
+  its margins at both ends; whether the census supplied it; and against stage 11's stored
+  pick for the same target.
+  - *Every pair that passes* then gets the full 24 readings and the heights' reports before it
+    is called decided, as for the census's four.
+- **What each outcome means.**
+  - *A target's loop stops at a pair that passes in all 24:* under the candidate law, at the
+    working geometry, that target's instrument is decided on criterion 2 across the
+    nearest-section side-gap bracket. It is not a shipped instrument and not a voicing: a
+    candidate for the maintainer's ear and for the one table change. A "decided" does not
+    cover the lower closure, whose effect on C2 is unsized; the tip gap; the seam at reeds
+    20 and 21; or a gap below 0.237 mm.
+  - *The candidate target's loop stops at a pair other than stage 11's stored pick:* the
+    stage's pick is superseded under this law and gate; both are reported.
+  - *None within the limit of built pairs:* none among the 25 pairs tried around that
+    target, not that criterion 2 cannot be met there. If the candidate target ends so, the
+    physics review's line applies: the verdict at C2 depends on the bass gap, the first
+    physical suspect being the bass reed's decay rate, then the gap; the bar stands.
+  - *Undecided:* a margin inside its band at one end; it is reported as such and nothing is
+    selected for that target.
+- **Guesses (this work's).** The known answer passes. The candidate target's loop runs well
+  past stage 11's stored pick and stops at a pair passing at both ends, at a distance of more
+  than 0.2 from its target. At least three of the seven gating targets end with none within
+  the limit. The census supplies results for at least five pairs reached.
+- **Cost, counted from the stored loops:** an attempt is one to three minutes of the selection
+  tool and, for a resolved pair not in the census, about a minute of two engine runs side by
+  side. Each target may try up to 25 pairs. Run in two lanes of four targets, the worst case
+  is about seven hours; stage 11's own loop made 38 attempts in about three hours, and a
+  stricter gate means more attempts. Two tool processes at a time, niced.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
