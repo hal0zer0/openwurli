@@ -237,6 +237,17 @@ contact growth with speed.
   - Nothing is re-run on its account. Those verdicts are read again under a rim's law when a
     bounded set of rims exists (the second tier of "effective closure", methods reviewer,
     2026-11-29).
+  - **The gate at −120 mm is removed (2026-11-29, a registered revision; see "The gate at
+    −120 mm is removed").** The verdicts read at the far plane are history. The gate in force
+    is criterion 2 at the near plane alone, and its label is "near plane alone; the
+    instrument's far side not yet read through".
+  - **The plate above the fingers is not the instrument's either (2026-11-29).** The model
+    closes the upper side of every section with a solid grounded plate 12.7 mm up. On the
+    one 200A read, a notched shield stands over every reed at about a third of that height.
+    In the bass section's 2D law it reverses the sign of the tail asymmetry and cuts the
+    first harmonic from 2.4 mm of swing up, at the near plane; the lower closure moves the
+    same readout by as much (see "The notched-shield sizing"). So every bass reading under
+    the shipped law carries both closures as open items.
   - **The far plane's figures in 3D are not converged in the solve's length along the reed
     (2026-11-29, the far-face check).** They were all made with the faces 12 mm out, and the
     far version's tail asymmetry moves from −6.4 to −4.7 pF/m as one face recedes to 36 mm,
@@ -7739,6 +7750,9 @@ it). Observational. It is the evidence step of D2, the far closure.**
   200A. Past the slot the bass fundamental is what is left when the law's two flanks cancel,
   and the far side decides that remainder: the two versions differ by 11.5 dB at an 8.2 mm
   swing. Every bass result is reported at both. (2026-11-29: the two planes are not shown to bracket the real far side; see the standing caveat on "both planes" in section C.)
+  (2026-11-29, later: the gate at −120 mm is removed by a registered revision. Verdicts read
+  at the far plane are history; the gate in force is the near plane alone, labelled "near
+  plane alone; the instrument's far side not yet read through".)
 - **The question,** in D2's words and the physics review's: on a correctly assembled 200A,
   which conductors lie on the far side of the bass reeds from the pickup, within the tips'
   reach and somewhat beyond (say 25 mm below the reeds' rest plane, under reeds 1 to 20 and
