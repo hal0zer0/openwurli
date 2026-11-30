@@ -12497,6 +12497,31 @@ rest.**
   - *The check for carrying the end term to the other heights is accepted:* it falls evenly
     across the pass (3.45, 3.34, 3.18 at 5, 6 and 7 mm). Anything narrower than about a
     millimetre is unseen, and the reports say so.
+  - **The static charge and the engine's total capacitance: nothing in the engine moves.**
+    Every reed's charge works into one node, and the engine's figure for it, 240 pF, is an
+    outside estimate of the real node of a real instrument, which carried whatever shield it
+    had. The model's plate never entered that figure. The solve's 0.41 pF more per bass cell
+    is a difference between two models, the shield against the model's plate; the instrument
+    never went from one to the other. This work's first framing of it, as about 26 pF more
+    on the node and 5 % off the corner, would count the real shield twice and is withdrawn.
+    - *The label:* "the total is an outside estimate of the whole real node, shield included
+      if the unit measured had one. The solve's difference between the shield and the
+      model's plate (0.41 pF per bass cell) is not applied to it. The corner's uncertainty is
+      the total's own (150 to 400 pF gives 1095 to 653 Hz), not the shield's."
+    - If the total ever moves it moves for all 64 reeds, being one node, never by which
+      sections a law touches.
+    - *A check of consistency, not an input:* the comb's own capacitance at rest is 1.74 pF
+      per bass cell under the shield and 1.33 under the model's plate. Were all 64 cells
+      like the bass, the comb would be 85 to 115 pF of the 240; nothing here contradicts the
+      figure.
+  - **An item for the engine, outside the candidate: the one reed's capacitance.** The engine
+    takes 3 pF for it. What that constant stands for is the reference section's change of
+    capacitance over a full swing, per reed, since a reed's capacitance at rest never enters
+    the signal. In these runs the bass fingers' total swings by 0.86 pF per cell across the
+    knots (0.90 for reeds 15 to 20), about a third of 3 pF, and the middle section's is
+    expected no larger. After the level anchor is re-held its only role is the depth of the
+    node's modulation, 1 in 80 now and about 1 in 270 on these figures: small either way,
+    and whether it matters is the engine's to show. The candidate does not touch it.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
