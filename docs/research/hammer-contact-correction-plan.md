@@ -11675,6 +11675,67 @@ goes to the methods reviewer before it runs. Reduced settings; it ships nothing.
     a property of the test and not a prediction. The 20 mm arms earn their place through
     the report on the covered part of the strip.
 
+**The strip's width under the shield: the result (2026-11-30). The corner is not shown
+converged, so by the registration the readings are reports and the width stays a dimension of
+the set. The measurement of the observed order is void, for a reason found in the grid.**
+- **Before the readings.** Every arm's end planes in y are at nominal at its readout knots,
+  the six stored runs' too. The tool re-solves the stored rim run with a difference of zero.
+  Nesting under the shield holds at every strip and knot (3D totals at −8 mm, strip 10: the
+  far end 78.3, R3 196.7, R1 256.1 pF/m).
+- **The cap and the control's construction, against the stored sizing at the shipped cap,**
+  no shield: R1 less the near end reads +0.0157 and +0.1048 pF/m at 10 and 30 mm against the
+  stored +0.0086 and +0.0978; R3 less the near end −1.8346 and −1.7450 against −1.8476 and
+  −1.7579. So the levels differ by 0.007 and 0.013, carried as errors; their changes from 10
+  to 30 mm differ by 0.0001, which stands.
+- **The observed order: void.** The 3D total at h 0.1, 0.07 and 0.05 reads 109.93, 111.25 and
+  109.85 pF/m at −8 mm, and likewise at 6.5 mm: the middle value stands 1.2 % above both
+  others, so no order can be read, and by the registration the order is taken as 0.5 and
+  every error in h as 3.4 times the change from h 0.1 to 0.05.
+  - *The cause, from the grid builder alone:* at h 0.07 the axis across the reed ends 0.031 mm
+    past the mirror plane at the reed's centre and 0.048 mm past the one at the finger's
+    centre. The cell is 0.079 mm too wide and the finger's half-width 1.25 % too large,
+    which is the size of the jump. It is the same property of the axis builder that
+    misplaced the model's plate at the coarse cap, on another axis.
+  - *The end-plane rule did not look at that axis.* It checked the planes below and above
+    only. Checked now on all six faces for every run of this step and the last, eighty in
+    all: the only runs with a face off nominal at a knot within ±8 mm are that one and the
+    known answers' default-top arms already recorded. So no reading of either step is
+    touched. From here on the rule covers all six faces.
+  - *Third grid steps whose axes are exact,* from the builder: 0.09, 0.08, 0.075 and 0.06 mm.
+- **The corners,** R1 less the near end at (48, 54), (96, 108) and (192, 216) mm, pF/m:
+
+  | | (48, 54) | (96, 108) | (192, 216) | Read |
+  |---|---|---|---|---|
+  | Strip 10 mm | +0.1373 | +0.1526 | +0.1525 | settled on the last step |
+  | Strip 30 mm | +0.1807 | +0.1793 | +0.1687 | the second step is the larger: not converging |
+  | Change from 10 to 30 | +0.0434 | +0.0267 | +0.0163 | ratio 0.62; still to come 0.017 |
+
+  **Not shown converged.** With a 30 mm strip, of which the last 10.5 mm lie past the
+  shield's back edge, R1 less the near end still depends on the size of the open space. The
+  change from 10 to 30 mm shrinks as the domain grows, and its estimate of the limit is
+  about zero. One more level goes to the physics review.
+- **The readings, as reports,** at the 96 mm top with faces at 108 mm, pF/m, with the
+  unshielded sizing's beside them:
+
+  | A less the near end's | 10 mm | 20 mm | 30 mm | 10 to 30 | 20 to 30 |
+  |---|---|---|---|---|---|
+  | R1, under the shield | +0.153 | +0.185 | +0.179 | +0.027 | −0.006 |
+  | R1, no shield | +0.009 | +0.091 | +0.098 | +0.089 | +0.007 |
+  | R3, under the shield | −1.714 | −1.682 | −1.688 | +0.027 | −0.006 |
+  | R3, no shield | −1.848 | −1.765 | −1.758 | +0.090 | +0.007 |
+
+  - Each change from 10 to 30 mm is under the 0.05 line and within its error of it (0.030:
+    h 0.002, the cap 0.0001, the corner 0.028): undecided, and a report besides.
+  - The covered part of the strip, 10 to 20 mm, moves both by +0.032.
+- **By the registration:** the width stays a dimension of the set under the shield, the
+  cautious branch, and nothing here can drop it; 30 mm is a sample, not a bound.
+- **This work's guesses.** Each arm moving by 0.06 to 0.12 pF/m from 10 to 30 mm: wrong,
+  0.027 as read. The change from 20 to 30 mm under 0.01 and not decided: so. Nesting: holds.
+  The cap under 0.005 on the changes: yes. The observed order: not read at all. The
+  corner's second step under 0.02 at both strips: yes in size, but at 30 mm it is not
+  shrinking.
+- **Compute:** 17 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
