@@ -70,6 +70,13 @@ Faster options, off by default so that a default run is unchanged:
                       refined, as a rim's. --shield-grid-only keeps its lines and leaves it ungrounded.
     --top MM          the grounded top plane's height over the fingers' top face, in place of the plate at 12.7 mm
                       (a sizing option: above a shield nothing is in evidence, so the top is sized in a series).
+    --exact-faces     a sizing option (hammer-contact plan, "The axis builder's inexact ending"): end every axis on its
+                      nominal face. The axis builder's last graded step can land just past a face while its cells
+                      are still growing: by up to 0.06 mm for the plane below at the shipped cap (recorded with the
+                      shipped tables), and by 0.1 mm or more for the planes, the plate and, at some grid steps, the
+                      mirror planes across the reed once --far-h-max or another h is used. With this option the
+                      lines past a nominal face are dropped, so the domain ends on the face; where no line lies
+                      past a face the grid is unchanged, line for line.
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -128,12 +135,14 @@ VERIFY_TOL = {"total": 1e-9, "mutual": 1e-6}   # --verify: the largest relative 
 AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG_RTOL, so that its TRUE residual
                              # (which CG's recursive one can undershoot) clears CG_RTOL itself
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
+EXACT_FACES = False          # --exact-faces: every axis ends on its nominal face (see the module docstring)
 
 
-def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None):
+def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None, exact_faces=False):
     """Set the solve options for this process and the workers it forks."""
-    global PRECONDITIONER, FAR_H_MAX_MM, Z_BEYOND_MM, Z_ROOT_MM, SPINE_T_MM
-    if precond != "jacobi" or any(v is not None for v in (far_h_max, z_beyond, z_root, spine_t)):
+    global PRECONDITIONER, FAR_H_MAX_MM, Z_BEYOND_MM, Z_ROOT_MM, SPINE_T_MM, EXACT_FACES
+    EXACT_FACES = bool(exact_faces)
+    if precond != "jacobi" or exact_faces or any(v is not None for v in (far_h_max, z_beyond, z_root, spine_t)):
         import multiprocessing
         assert multiprocessing.get_start_method() == "fork", "non-default options reach workers only by fork"
     PRECONDITIONER, FAR_H_MAX_MM = precond, far_h_max
@@ -148,6 +157,16 @@ def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None):
 def far_cap():
     """Keyword for the grid builders: empty at the shipped cap."""
     return {} if FAR_H_MAX_MM is None else {"h_max": FAR_H_MAX_MM}
+
+
+def ended(lines, lo, hi):
+    """An axis' lines, ending on its nominal faces lo and hi when EXACT_FACES is set (lines past a face are dropped;
+    the faces themselves are always lines of the builder's). Otherwise the lines as given."""
+    if not EXACT_FACES:
+        return lines
+    kept = lines[(lines >= lo - F.GRID_MERGE_MM) & (lines <= hi + F.GRID_MERGE_MM)]
+    assert abs(kept[0] - lo) <= F.GRID_MERGE_MM and abs(kept[-1] - hi) <= F.GRID_MERGE_MM, (kept[0], lo, kept[-1], hi)
+    return kept
 TMP_SUFFIX = ".tmp"          # the final file before its atomic rename
 RIM_BOTTOM_MM = -16.5        # the rim's underside, y: the reed bar's drawn slab runs to about here below the fingers'
                              # lower face (service manual's end profile: reed underside to slab top about 5.4 mm,
@@ -165,7 +184,7 @@ def x_axis(W, g_s, h):
     """pickup_field2d.grid_axes' x lines (mirrored neighbours)."""
     xe = W / 2
     xs = F.axis(max(0.0, xe - CORE_MARGIN_MM), xe + g_s + CORE_MARGIN_MM, h, 0.0, F.P / 2, **far_cap())
-    return F.merge_close(np.concatenate([xs, [xe, xe + g_s]]))
+    return ended(F.merge_close(np.concatenate([xs, [xe, xe + g_s]])), 0.0, F.P / 2)
 
 
 def graded(a, b, h, growth=1.15, h_max=0.5):
@@ -189,13 +208,13 @@ def y_axis(u, t_r, t_p, h, plane, top_above=None):
     cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
     if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
         lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
-        return F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top, **far_cap()),
-                                             [0.0, t_p, u - t_r, u]]))
+        return ended(F.merge_close(np.concatenate([F.axis(lo, hi, h, min(plane, lo), top, **far_cap()),
+                                                   [0.0, t_p, u - t_r, u]])), min(plane, lo), top)
     (a0, a1), (b0, b1) = cores
     lower = F.axis(a0, a1, h, min(plane, a0), a1, **far_cap())
     upper = F.axis(b0, b1, h, b0, top, **far_cap())
     ys = np.concatenate([lower, graded(a1, b0, h, **far_cap()), upper, [0.0, t_p, u - t_r, u]])
-    return F.merge_close(ys)
+    return ended(F.merge_close(ys), min(plane, a0), top)
 
 
 def z_axis(h, overlap, overhang, spine_gap):
@@ -204,7 +223,7 @@ def z_axis(h, overlap, overhang, spine_gap):
     far = tip if spine_gap is None else tip + spine_gap + SPINE_T_MM
     edges = [0.0, overlap, tip] + ([] if spine_gap is None else [tip + spine_gap, far])
     zs = F.axis(-CORE_MARGIN_MM, far + CORE_MARGIN_MM, h, -Z_ROOT_MM, far + Z_BEYOND_MM, **far_cap())
-    return F.merge_close(np.concatenate([zs, edges]))
+    return ended(F.merge_close(np.concatenate([zs, edges])), -Z_ROOT_MM, far + Z_BEYOND_MM)
 
 
 def with_rim_lines(grid, fixed, rim_lines, h):
@@ -421,6 +440,7 @@ def verify(stored_path, jobs):
     assert stored.get("z_beyond", Z_BEYOND_DEFAULT_MM) == Z_BEYOND_MM, "--verify compares like for like: the far face must match the stored run's"
     assert stored.get("z_root", Z_ROOT_DEFAULT_MM) == Z_ROOT_MM, "--verify compares like for like: the root face must match the stored run's"
     assert stored.get("spine_t", SPINE_T_DEFAULT_MM) == SPINE_T_MM, "--verify compares like for like: the spine must match the stored run's"
+    assert stored.get("exact_faces", False) == EXACT_FACES, "--verify compares like for like: the faces' ending must match the stored run's"
     rows = stored["rows"]
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
@@ -546,6 +566,8 @@ def main():
                     help="keep the shield's grid lines and leave it ungrounded (a known answer)")
     ap.add_argument("--top", type=float, default=None,
                     help="the grounded top plane's height over the fingers' top face, mm (shipped: the plate at 12.7)")
+    ap.add_argument("--exact-faces", action="store_true",
+                    help="end every axis on its nominal face (drop a graded line that lands past one); a sizing option")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
                     help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
@@ -555,7 +577,7 @@ def main():
     if a.apply:
         return apply_corner(*a.apply)
     if a.verify:
-        configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t)
+        configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
         return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
@@ -589,7 +611,9 @@ def main():
         config["z_root"] = a.z_root
     if a.spine_t is not None:
         config["spine_t"] = a.spine_t
-    configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t)
+    if a.exact_faces:  # recorded only when given, so a default run's file is byte-identical
+        config["exact_faces"] = True
+    configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
