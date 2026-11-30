@@ -12204,6 +12204,101 @@ maintainer's go.**
   the shield at 51 knots with its corner and the interior check on the strip; the two
   additions that size labels; which combinations of height and side gap carry verdicts;
   the labels above, word for word; and the engine's scoring.
+- **The maintainer's word on long runs (2026-11-30):** the question was whether the approach
+  is still viable and worth its time, not a wish to stop long runs that give useful data.
+  So the candidate's runs go ahead at the length they need, each one's cost said when it
+  starts.
+
+**The axis builder's inexact ending: an option in the 3D tool (2026-11-30).** The methods
+reviewer made this an open item for the one table change. It is needed now: at the 4 mm cap the
+plane below is off by 0.04 to 0.13 mm at four of the shipped corner's 51 knots (−9, −7, −0.875
+and −0.75 mm), and the model's plate at five more.
+- **The option** ends every axis on its nominal face by dropping any graded line that lands
+  past one. It is off by default.
+- **Checked from the builder:** a default run re-solves stored points with a difference of
+  zero. Over 636 axes at both caps and three grid steps, 575 whose faces were already exact
+  are unchanged line for line, and the other 61 lose one or two lines and end exactly. The
+  axis across the reed at h 0.07, which voided the first measurement of the order, ends
+  exactly with it.
+- **What it does not touch:** the 2D tool, and so the shipped tables. There the builder puts
+  the plane below 0.02 to 0.03 mm off at knots of −8, −9 and −9.25 mm at the shipped grid
+  step, inside the 0.06 mm already recorded with those tables.
+
+**The candidate bass law: its field solves. Registered 2026-11-30 before any run (the route
+ruled above; the physics review's contents). It goes to both reviewers before it runs. It
+ships nothing and ports nothing.**
+- **What this registration covers:** the field solves that give the candidate law its
+  ingredients, with their known answers and tests. How the ingredients become a law, and
+  the engine's scoring, are a second registration, written when these are in.
+- **The working geometry (read centre), named as ruled.** A notched shield 1.0 mm thick, notch
+  5.45 mm, its underside 4.4 mm over the pickup's top face on the bass plate: one read of
+  one unit, the technician's 200A, from oblique video frames under an assumed focal length;
+  range 2.8 to 6.8 mm, the reader's interval on that unit; not measured. Its teeth end 1 mm
+  inside the pickup's tooth tips and its back edge is 19.5 mm behind the slot ends. The
+  pickup's back strip is 20 mm, the reads' value. The lower closure is the near plane,
+  standing in for a near-extreme rim. The tip gap is 2.0 mm, as shipped and unmeasured. The
+  cell's pitch is the model's.
+- **Which tables carry verdicts.** Reeds 1 to 14 at 4.4 mm, at both ends of the side-gap
+  bracket (0.267 and 0.237 mm): verdicts. The same at 2.8 and 6.8 mm: reports, the height's
+  uncertainty. Reeds 15 to 20 at 4.4 mm and their drawn gap: no criterion reads them; made
+  so that the candidate can be listened to without a seam inside the bass plate. Reeds 21 to
+  64 are not touched: labelled "a few dB in the first harmonic and in H2 over H1 at ff,
+  about 1 dB at half swing, unsized".
+- **The 2D tables:** the near plane, a far top at 192 mm, the fingers' total charge, the direct
+  solve, h 0.005 mm, on each section's 51 shipped knots and a fine band from 3.375 to 9.5 mm
+  every 0.125 mm (to 10.5 mm at 6.8 mm, whose pass under the shield runs further). The
+  centre's and the low height's tables at the drawn gap are the 2D sizing's own.
+  - *Known answer:* the new driver reproduces the sizing's centre table at ten shared knots
+    exactly.
+  - *The grid step* (the second part of the reduced settings' test), at both ends of the
+    side-gap bracket at 4.4 mm: the signed charge at h 0.005 against h 0.0025 at twelve
+    knots (rest, the slot's two edges, either side of the pass under the shield's
+    underside, the crossing's band, −7, 8 and ±12 mm), each under one part in a thousand of
+    the law's range. If it fails, the candidate's tables are made at h 0.0025, a multi-hour
+    run that is put to the maintainer first.
+  - *The top for 6.8 mm,* which the sizing did not run: 96 against 192 mm, the law's
+    differences moving by under one part in a thousand of its range at every knot. If not,
+    a 384 mm top is run and the table is a report until then.
+  - *The midpoints* of the two tables that carry verdicts are solved here, for the first
+    part of the test (the knots' density), which is read through the engine in the second
+    registration.
+  - *At registration, from the builder:* every 2D grid's four faces are at nominal, with
+    three knots changed for that reason before registering: −7 mm stands for −8 in the grid
+    step's test, and the midpoint at −9.5 mm moves to −9.4 (the plane below lands 0.02 to
+    0.03 mm off at the knots replaced). At −12 and −11 mm the reed reaches under the plane,
+    which gives way to it by design, as in the shipped tables.
+- **The 3D end terms:** the shipped combs (fingers 10.9 mm and tip 8.9 mm for reeds 1 to 14;
+  12.0 and 8.5 mm for reeds 15 to 20), the near plane, a 96 mm top and faces at 108 mm, h
+  0.1 mm, the multigrid solve, far cells capped at 4 mm, every axis ended on its face, at
+  each section's 51 knots: the shield at both ends of the side-gap bracket; the model's
+  plate on the same strip, for attribution; and reeds 15 to 20 under the shield.
+  - *Known answers:* the default path (zero); the centre shield at ±8 mm against the run
+    made before the option existed, at the same strip and level (to 1e-9, since those grids
+    were already exact); the corner's first level against the 51-knot run at shared knots.
+  - *The corner, measured on what the law uses:* the differences from rest at −12, −8, 8 and
+    12 mm, at three levels (96 and 108 mm; 192 and 216; 384 and 432), each by itself and
+    signed, by the registered rule. Converged: the end term is read at the first level with
+    that error. Not shown, or a step of the bar or more: that knot's end term carries its
+    steps as a floor on its error, labelled, and it goes to both reviewers.
+  - *The check in h* on the same differences, at the order taken (3.41 times the change from
+    h 0.1 to 0.05), at default faces with a 48 mm top; its transfer is an assumption.
+- **Three runs that size labels, not laws.** None goes through the engine.
+  - *The strip's width on the near end's own law:* strips of 10 and 30 mm at ±8, ±5 and
+    ±3 mm, as a report beside the 0.05 pF/m line the rims' rule used.
+  - *The closure's far edge:* a rim 3.3 mm out and 6.0 mm down under the shield, at ±8 and
+    ±4 mm, as a fraction of the way from the near plane to the open bottom.
+  - *The tip gap:* 3.9 mm against 2.0 mm on the near end under the shield, at ±8 and ±12 mm.
+  - *At registration, from the builder:* all 249 points' 3D grids have every face at nominal
+    and every grounded node in its registered region.
+- **Guesses.** The physics review's, on its own side: the far-extreme rim sits 0.3 to 0.7 of
+  the way to the open bottom; the wide tip gap moves A by more than 0.49 pF/m. This work's:
+  the grid step passes with a worst knot under 3e-4 of range; the 6.8 mm top is converged;
+  the corner converges at ±8 mm and is not shown at ±12 mm; the strip's width moves the near
+  end's law by under 0.05 pF/m at every knot; the far-extreme rim sits at 0.2 to 0.4; the
+  wide tip gap moves A by 0.3 to 0.6 pF/m.
+- **Cost:** the 3D runs about 40 minutes; the 2D runs about 3 hours (eight tables of 95 to 102
+  knots at about 14 minutes each, and 36 knots at the shipped grid step). Two solves at a
+  time, niced.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
