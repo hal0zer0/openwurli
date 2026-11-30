@@ -11782,6 +11782,78 @@ reviewer's form).**
 - **Guess (this work's):** the order comes out between 1 and 2 for the 3D total at both knots,
   and the end term's is the lower.
 - **Cost:** four points, the finer with about 9 million unknowns; a few minutes.
+- **The result (2026-11-30): unreadable by the rule; the order is taken as 0.5.** All six faces
+  are at nominal in the four runs. The values now fall smoothly: the 3D total at −8 mm reads
+  109.933, 109.896, 109.867 and 109.855 pF/m at h 0.1, 0.075, 0.06 and 0.05, a change of 0.07 %
+  in all. But the four triples give orders of 0.6, 0.0, 1.7 and 3.1 there, and they are as
+  far apart for the other three quantities (0.9 to 3.3; 0.3 to 2.2; 0.7 to 2.2). The steps
+  between neighbouring grids are too uneven for an order to be read: the grids are not yet
+  in a regime where one power of h describes them.
+  - *By the registration* every quantity's order is unreadable, the order used is 0.5, and an
+    error in h is 3.4 times the change from h 0.1 to 0.05.
+  - *Restated with it, as reports:* the 3D shield step's error in h is 0.071 pF/m on A and
+    0.028 on its end term, so its budget on A is about 0.10; the strip's change from 10 to
+    30 mm carries 0.002. No outcome moves: the shield's change in A is about 5 pF/m.
+  - *This work's guess* of an order between 1 and 2 is not borne out; nothing could be read.
+
+**The physics review on the strip's width (2026-11-30; arithmetic on the stored outputs).**
+- **Its two guesses, scored by its rule registered before the run.** The second, that under
+  the shield the change from 10 to 30 mm stays within 30 % of the unshielded one, fails: the
+  reading with its error lies wholly below it. The first, that it falls under 0.05, is
+  undecided. What failed, in its words: it took the path under the strip as walled off from
+  the shield and leaned on the 2D sizing's additivity; but the rims' dependence on the width
+  sits at the strip's far edge, where the spaces above and below the strip meet, which is
+  3D, and the shield's strip covers that edge up to 19.5 mm. The covered part alone, 10 to
+  20 mm, fell from 0.082 to 0.032.
+- **One more level of the corner, on the near end and R1 at both strips.** Its reading of the
+  growing step differs from the methods reviewer's: a joint doubling holds the proportions
+  fixed, so a fixed, local source should give steps that at least halve, and a growing step
+  then means the first doubling was not yet in that regime (at the smallest level the domain
+  is comparable with the structure, 41 mm from the tooth tips to the end of a 30 mm strip).
+  The reviewer reads two effects cancelling. One level tells the two apart, and its guess is
+  registered on its own side: at 30 mm R1 less the near end moves by at most 0.0053 pF/m,
+  the same way; at 10 mm by under 0.002. If that fails, the separated series is the
+  diagnostic, and the open space off the shield becomes an item of geometry for the rims.
+- **For the rim set: the upper extreme of the strip at the read maximum, 26 mm, not 30.**
+  Suggested after the result, on a basis that predates it: the reads bound the strip at
+  about 26 mm, and under the shield the part past the back edge is the segment that does not
+  settle, so an arm 10.5 mm past the edge exaggerates it. It needs its own corner.
+- **On the rims' level against the near end under the shield:** a change common to the near
+  end and the rim cancels in their difference, so screening the up-swing's term cannot move
+  it. What moves it is what is not common: the shield and the rim do not quite add. At 10 mm
+  the shield lowers the rim's excess of charge over the near end by 2.5 to 2.7 pF/m at the
+  two knots, about 1.5 % of that excess, the 3D counterpart of the 1.4 % found in 2D; A sees
+  only the 0.13 between the knots. At 30 mm the shield raises the excess instead; the sign
+  changes where the strip runs past the back edge.
+
+**A fourth level of the corner. Registered 2026-11-30 before the run (the physics review's
+call). It goes to the methods reviewer before it runs.**
+- **The runs:** the near end and R1 under the centre shield at strips of 10 and 30 mm, at
+  ±8 mm, with the top at 384 mm and both faces at 432 mm, the far plane held; the settings
+  of the three levels already run. The grids were put through the builder first: all six
+  faces at nominal; about 5 to 7 million nodes a point.
+- **The readout:** R1 less the near end at each strip, and its change from 10 to 30 mm, at
+  the four levels. Each by itself and signed, on its last two steps.
+  - *A step of 0.05 pF/m or more among the last two:* an item of geometry.
+  - *The last two steps both under the noise floor of 0.001:* converged.
+  - *Otherwise the ratio of the last step to the one before:* zero or less, or one or more,
+    is not shown converged; else it is taken as at least a half, and the readout is
+    converged if its change still to come is under 0.05.
+  - The readings were taken at the second level. Where a readout is converged, its error
+    from the corner is its change from the second level to the fourth plus the change
+    still to come.
+- **What each outcome means.**
+  - *All three converged:* the readings of the strip's width stand as readings, with those
+    errors, and the registered rule on the width is applied to them once: decided or
+    undecided, as registered. R3 takes R1's corner error, an assumption.
+  - *Any not shown converged:* no further level is run by rote. The separated series, the
+    top at fixed faces and the faces at a fixed top, is the diagnostic; the open space off
+    the shield is an item of geometry for the rims; and the width stays a dimension. It
+    goes to both reviewers.
+- **Guesses.** The physics review's, above. This work's: the 10 mm strip's last two steps are
+  both under the noise floor; the 30 mm strip moves by 0.004 to 0.012 pF/m the same way and
+  is not shown converged; the change from 10 to 30 mm ends between 0.004 and 0.014.
+- **Cost:** eight points; about five minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
