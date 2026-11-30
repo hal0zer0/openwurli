@@ -11960,6 +11960,48 @@ settings; it ships nothing.**
     each height those two changes must agree within the noise floor of 0.001. Where they do
     not, R3 counts as undecided at that height, the cautious branch, unless its own corner
     is registered and run.
+- **The result (2026-11-30): under the line, decided, in both arms at both extreme heights. With
+  the centre's result, the width of the pickup's back strip is dropped as a dimension of the
+  set under the shield.**
+  - *Before the readings, at each height:* all six faces at nominal in every arm; nesting
+    holds at both strips and knots.
+  - *The corner,* R1 less the near end at the four levels, pF/m:
+
+    | Shield's underside | Readout | 1st | 2nd | 3rd | 4th | The last two steps | Error at the 2nd level |
+    |---|---|---|---|---|---|---|---|
+    | 2.8 mm | Strip 10 | +0.1691 | +0.1839 | +0.1839 | +0.1835 | under the noise floor | 0.0003 |
+    | 2.8 mm | Strip 30 | +0.2114 | +0.2056 | +0.1933 | +0.1884 | ratio 0.40 | 0.022 |
+    | 2.8 mm | Change 10 to 30 | +0.0423 | +0.0217 | +0.0094 | +0.0048 | ratio 0.37 | 0.022 |
+    | 6.8 mm | Strip 10 | +0.0943 | +0.1099 | +0.1095 | +0.1089 | under the noise floor | 0.0010 |
+    | 6.8 mm | Strip 30 | +0.1387 | +0.1413 | +0.1323 | +0.1284 | ratio 0.43 | 0.017 |
+    | 6.8 mm | Change 10 to 30 | +0.0444 | +0.0315 | +0.0228 | +0.0195 | ratio 0.39 | 0.015 |
+
+    All converged by the registered test.
+  - *The tripwire:* the two rims' own changes from 10 to 30 mm are +0.06861 and +0.06872 at
+    2.8 mm and +0.03546 and +0.03536 at 6.8 mm, apart by 0.0001 against 0.001. So R3 may take
+    R1's corner error at both heights.
+  - *The rule,* the change from 10 to 30 mm in A less the near end's, against 0.05 pF/m:
+
+    | Shield's underside | R1 | R3 | Error | Verdict |
+    |---|---|---|---|---|
+    | 2.8 mm | +0.0217 | +0.0219 | 0.022 | under, decided, in both |
+    | 4.4 mm | +0.0267 | +0.0267 | 0.020 | under, decided, in both |
+    | 6.8 mm | +0.0315 | +0.0314 | 0.016 | under, decided, in both |
+
+    The errors are almost wholly the corner's; h gives 0.001 or less and the cap 0.0001.
+  - **By the registration: the width is dropped under the shield.** The rim set runs at one
+    strip, 20 mm, the reads' value, labelled, and carries 0.048 pF/m, the largest change with
+    its error over the three heights, as the width's error on a rim's A less the near end's.
+    Under the line does not mean zero.
+  - *What it rests on, said plainly.* Each reading clears the line by only 0.003 to 0.006
+    more than its error, because the readings sit at the second level of the corner, where
+    the change is still overstated: at the fourth level it reads 0.005, 0.012 and 0.020 at
+    the three heights. So the verdict is cautious in substance, as the methods reviewer said
+    of the centre. It holds for strips of 10 to 30 mm, at ±8 mm, for the two rims tried, at
+    reduced settings.
+  - *This work's guess* that the 6.8 mm height would come out undecided, and the width stay,
+    was wrong.
+  - *Compute:* 26 minutes.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
