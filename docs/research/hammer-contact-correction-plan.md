@@ -12859,6 +12859,39 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
   - *This work's guesses:* the unshielded law shows the same leverage within 0.05 dB; the
     level alone gives over half of it but not all, so "mixed".
   - *Cost:* about 15 minutes of solves and 18 engine runs.
+- **The physics review's reading of the result (2026-11-30; a model evaluation on the built
+  tables and the stored scores, the pickup's node alone).**
+  - *A check of its own:* mode 1 as a sinusoid at each window's stored amplitude, through a
+    cubic of the law and the node's high-pass, nothing downstream, reproduces the engine's
+    table-to-table changes in C2's fall within about 0.01 dB (narrow less drawn at 4.4 mm:
+    −0.184, −0.184 and −0.237 against the engine's −0.183, −0.185 and −0.242). So what moves
+    C2's margin here is the law's shape at the node.
+  - **The side gap acts through shape; level contributes nothing measurable.** The narrow
+    gap's change is a bump confined to the slot, +4.75 pF/m at u = +1.0 mm in 2D and flat
+    beyond 3 mm. Every window's swing crosses it, and its own output falls only 2.5 dB over
+    the windows against the drawn law's 4.1, so it lifts the last window more than the
+    first (+1.02 dB against +0.83). That is saturation, not an earlier crossing of the first
+    harmonic. An earlier re-score had already moved every bass key by 1.18 dB in level with
+    C2's fall unchanged. Its guesses for the two arms, on its own side: the unshielded law
+    shows the same difference within 0.05 dB; the level-only arm moves the margin by under
+    0.01 dB.
+  - **The height: two opposite parts at the last window.** The node weights harmonic k by
+    about k at C2, so the first harmonic carries at most 0.2 % of the first window's power
+    in every table. At the last window (swings of 2.4 to 2.8 mm) lowering the shield cuts
+    the first harmonic there, which helps the fall by +0.06, +0.12 and +0.18 dB at 6.8, 4.4
+    and 2.8 mm, and raises the other harmonics there, which costs +0.01, −0.05 and −0.15.
+    The sums match the engine's, and the centre reads highest where the two parts cross.
+  - **In the laws the engine ran, the first harmonic changes sign only at 2.8 mm.** The
+    crossings quoted since the 2D sizing (5.5 mm, 7.7 mm, none) are the 2D tables' alone;
+    the end term removes the one at 4.4 mm.
+    - *Checked on the built tables by this work:* the candidate's first harmonic against the
+      unshielded law's on the same strip reads 0.81, 0.54, 0.36, 0.21, 0.10, 0.04 and 0.03
+      at swings of 2.4, 4, 5, 6, 7, 8 and 8.8 mm, with no change of sign below 11.9 mm. At
+      2.8 mm it changes sign at 5.55 mm; at 6.8 mm it falls to 0.35 at 8.8 mm with none.
+    - **So at the working geometry the candidate predicts a deep cut in the fundamental at
+      large swings, to a few percent, and no change of sign.** The reading's side takes
+      this: a lasting step in phase is predicted only toward the low end of the height's
+      range or with a further lower closure, and its absence says nothing.
 - **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
   0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
   table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
@@ -13241,7 +13274,11 @@ F to F4 move to E2.
     reed sits in the finger edge's near field, so its slope follows 1/g in full.
   - Scale: the gauge's resolution of 0.0005 in on 0.008 in is 6 %, about 0.6 dB per section.
     A fully measured set still leaves that much.
-  - What the bass gap touches. Reeds 1-14: level across keys only. Reeds 15-20 (MIDI 47-52):
+  - What the bass gap touches. Reeds 1-14: level across keys only. *(2026-11-30: wrong when
+    written, the physics review now says. It reads: "Reeds 1-14: level across keys, and
+    criterion 2 at C2 through the law's shape." C2 is reed 4, and a change confined to the
+    slot's near field changes the law's shape, not its scale. See "The candidate bass law
+    through the engine: the result".)* Reeds 15-20 (MIDI 47-52):
     also three of the mode-2 rule's nineteen scored notes (47, 48 and 50), which read through
     that section's field scale. So the before-A5 reason applies to reeds 15-20.
   - **Asked of the technician, through the maintainer:**
