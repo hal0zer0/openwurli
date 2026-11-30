@@ -13107,6 +13107,37 @@ loop runs.**
 - **This work's guesses:** that no resolved pair would pass the gate, wrong, four do; that
   fewer than five would pass C2 at the narrow end, right, four.
 - **Compute:** 19 minutes for the 114 engine runs.
+- **The methods reviewer (2026-11-30): accepted,** reproduced with its own reader keyed on
+  engine content.
+- **The physics review's reading (2026-11-30; the pickup's node alone, evaluated on the
+  census's files): the gate reads C2's swing at ff against the slot, and in this pool that
+  is mainly the bass hammer's mass.**
+  - *Two numbers carry it.* Given only each resolved instrument's swings in C2's first and
+    last windows, the node alone gives the engine's margin at the drawn end over all 48 with a
+    correlation of 0.999, the engine sitting 0.33 dB above it; the narrow end's cost matches
+    too. So the hammer enters criterion 2 at C2 only through those two swings. Ranked against
+    the margin: the last window's swing −0.92, the first's −0.86, the reed's own fall over
+    two seconds +0.01.
+  - *Why the slot sets the line.* The node's level grows with swing at 1.09 dB per dB at
+    2 mm, 0.66 at 3, 0.51 at 4, 0.36 at 6 and 0.28 at 8: past the slot's few millimetres
+    the reed only crosses it faster. The bar asks for about a half averaged between the two
+    windows, so the last window must reach down into the steep part. Its line of zero
+    margin, drawn end and narrow end, for a first-window swing of 7.0, 8.0 and 9.0 mm:
+    3.20 and 2.83, 2.72 and 2.48, 2.46 and 2.27 mm. The stages' centres sit just above the
+    narrow line; the four that pass sit under it.
+  - *Why corners, and opposite corners alike.* The targets pin contact times, not C2's swing;
+    the corners scatter the swing both ways, and the gate keeps those that land low. In this
+    pool the swing follows the bass hammer's mass most closely (ranked +0.93 with the last
+    window's swing): the four passers' bass hammers weigh 1.51, 1.63, 1.99 and 2.06 g,
+    against 2.28 g at stage 10's centre. Mass is not enough alone: stage 11's candidate, at
+    1.75 g, swings 8.81 mm where stage 10's, at 2.28 g, swings 7.41.
+  - **The label a pick through this gate carries:** "under the candidate at the narrow end,
+    criterion 2 at C2 selects C2's swing at ff, and through it mainly the bass hammer's
+    mass; neither is measured." It is the same lever as the first suspect for a failure: a
+    faster decay of the reed lowers the last window's swing the same way.
+  - *Its guesses for the loop, on its own side:* the node gives each newly scored pair's
+    margin within 0.07 dB at both ends; the median bass hammer mass of the pairs the loop
+    passes is under 2.1 g.
 
 **The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
 before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
