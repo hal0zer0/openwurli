@@ -13138,6 +13138,25 @@ loop runs.**
   - *Its guesses for the loop, on its own side:* the node gives each newly scored pair's
     margin within 0.07 dB at both ends; the median bass hammer mass of the pairs the loop
     passes is under 2.1 g.
+- **The four that pass the gate: their full readings (2026-11-30, as registered; interrupted by
+  the maintainer's logout and resumed, the results' hashes checked).** Each passes criterion 2
+  at C2 and at C4 **in all 24 readings** (two side gaps, two ways of smoothing, the centre and
+  the five error builds), and at both of the height's ends at both gaps, both ways: the
+  heights' ends agree.
+
+  | Instrument | C2's margin over the 24, dB | At 2.8 / 6.8 mm, narrow gap | Largest rise |
+  |---|---|---|---|
+  | Stage 10's low-strain corner, pair 7543 | +0.568 to +0.807 | +0.580 / +0.550 | 0.13 |
+  | Stage 10's high-k corner, pair 14048 | +0.330 to +0.566 | +0.332 / +0.318 | 0.12 |
+  | Stage 10's high-strain corner, pair 12794 | +0.119 to +0.329 | +0.115 / +0.109 | 0.18 |
+  | Stage 11's low-k corner, pair 15223 | +0.086 to +0.362 | +0.086 / +0.076 | 0.12 |
+
+  - **So each is decided on criterion 2 across the nearest-section bracket, at the working
+    geometry.** As the census registered, they are findings and not candidates: corners of
+    their stages' sets, reached by no stage's own loop. Their labels: the decision does not
+    cover the lower closure, the tip gap, the seam at reeds 20 and 21, or a gap below
+    0.237 mm; and under the candidate at the narrow end criterion 2 at C2 selects C2's swing
+    at ff, mainly through the bass hammer's mass, neither measured.
 
 **The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
 before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
