@@ -10568,6 +10568,82 @@ stands over every reed, 1 to 64. The upper closure is an open item in every sect
   - In short: for reeds 21 to 64 the shield settles the reed-side closure on better
     evidence than the bass ever had, and moves the open question to the other face.
 
+**The notched-shield 2D section for the bass: a sizing, registered 2026-11-29 before any run.
+The maintainer gave the go. It ships nothing and changes no table. It goes to the methods
+reviewer before it runs.**
+- **The question:** how far a grounded shield as read on the technician's 200A, in place of
+  the model's solid plate 12.7 mm up, moves the 2D law of reeds 1 to 14; and how much of
+  that depends on the shield's unread height and notch width.
+- **Settings.** The section of reeds 1 to 14, the near plane, the fingers' total charge, the
+  direct solve, h 0.005 mm. These are reduced settings: the shipped table is at h 0.0025 mm.
+  The standing known answer for reduced 2D settings was made on the other sections; the
+  bass tables' own h-halving gates read 0.01 to 0.02 dB on single tables.
+- **Knots, 72:** the shipped end correction's 51, and the crossing band from 5.0 to 7.875 mm
+  every 0.125 mm, the spacing those 51 use in the slot.
+- **The geometry, the physics review's:** a grounded plate 1.0 mm thick with its underside
+  4.4 mm above the fingers' top face, a notch 5.45 mm wide centred on the reed, its teeth
+  over the fingers; and, in place of the 12.7 mm plate, a far top plane whose height is
+  converged.
+  - *The pitch.* The model's cell is 12.0 mm across, "approximate; far compared with the
+    gaps", and every stored table uses it; the slot pitch read on the unit is 14.06 mm.
+    With a shield the notch's share of the pitch matters. The study is run at 12.0 mm, like
+    for like with the stored tables, and the default and the centre shield are run once
+    more at 14.06 mm as a report. Put to the physics review.
+- **The tool:** `tools/pickup_field2d.py` gains the shield and the top plane as options of its
+  solve, off by default. From the grid builder alone, the default lines are bit-identical
+  to the tool's before the option at 5224 cases, and a shield's grid is the default grid
+  refined, with no default line moved in the cases inspected.
+- **Phase A, known answers, before anything else is read.**
+  1. *The default path:* three points of the shipped table re-solve at its own settings with
+     a difference of zero.
+  2. *A solid plate at the old plate's position,* with the far top over it, reproduces the
+     default's totals at every knot within 1e-4. The 3D counterpart of this check came out
+     at 3e-6, so the bar is not under what the method resolves.
+  3. *The readouts' resolution,* measured and not judged: each readout from the default at
+     these settings and knots against the same readout from the shipped table, and against
+     itself from every other knot. No readout is quoted finer than the larger of 0.1 dB and
+     these.
+- **Phase B, the top's height,** on the centre geometry: tops 24, 48 and 96 mm over the
+  fingers' top face. The steps between successive tops give a ratio, and the last step
+  times r/(1 − r) is the change still to come; with only two tops solved the ratio is taken
+  as one half, which is what a fall as one over the height gives on doubling.
+  - *Converged for this sizing* when that estimate is under 0.1 dB in every readout over the
+    span and under 2 % of the shield's change in A.
+  - If it is not at 96 mm, 192 mm is added. If it is not then, the study says "not converged
+    in the top's height", runs phase C at 192 mm labelled so, and quotes each result with
+    its estimate of the change still to come.
+- **Phase C, the dimensions,** at the top phase B leaves: the height at 2.8 and 6.0 mm with
+  the notch at 5.45 mm; the notch at 5.3 and 5.6 mm with the height at 4.4 mm.
+  - The notch's width is nested, so its two runs bound the charge. The height is not: the
+    centre's readouts are checked to lie between the two heights', with a slack of the
+    larger of 0.1 dB and the readout's resolution.
+- **The readouts,** each configuration against the default at the same settings and knots:
+  - A in 2D, the charge at +8 mm less the charge at −8 mm, and its change;
+  - for a sine swing about rest, from a natural cubic spline through the knots: the first
+    harmonic in dB, and H2 and H3 against it, at swings of 2.4, 3, 4, 5, 6, 7, 8 and 8.8 mm,
+    the span criterion 2's windows cross at C2, with 10 and 11.9 mm as reports.
+  - These are the section's own changes. The shipped law multiplies the 2D table by the 3D
+    end ratio, which this study does not touch.
+- **What each outcome would mean.**
+  - *Every readout of the centre shield and of both heights within 1 dB in the first
+    harmonic and 2 dB in the ratios over the span:* by the rule of thumb the shield does
+    not change the bass section's law. The 2D tables stand, labelled, and the 3D end terms
+    go on with the present section.
+  - *Otherwise the shield changes the section's law.* A notched-shield 2D table at shipped
+    settings is then put to the maintainer as a separate, multi-hour step, with the spread
+    over the heights and notch widths stated as its uncertainty.
+  - *If the two heights differ from each other by more than those tolerances:* the shield's
+    height is a dimension the bass law depends on at first order, and the measurement to
+    get is the stack's height on a 200A.
+- **Guesses, before any run.** The physics review's, on its own side: the 2D odd part at
+  ±8 mm moves by over 20 %. This work's: the centre shield changes A by 20 to 60 %; the
+  first harmonic changes by over 1 dB at 8.8 mm and by under 0.3 dB from 2.4 to 4 mm; the
+  top is converged at 96 mm; the two heights differ by over 1 dB at 8.8 mm.
+- **Seen before this registration:** everything above, and the time and memory of two
+  known-answer points (2 and 9 s, 0.6 and 1.8 GB), whose charges were not read.
+- **Cost:** about a dozen configurations of 72 knots at 2 to 15 s a point, two at a time:
+  about an hour.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
