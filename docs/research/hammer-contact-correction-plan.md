@@ -10815,6 +10815,47 @@ section's tail asymmetry. The 192 mm top is added by the registered test.**
     the default beside the dB. Near a null the dB envelope over the heights is unbounded
     and tells nothing; the signed ratio is smooth, and is what a table's uncertainty could
     use.
+- **The 192 mm top: converged for this sizing by the registered test.** With the top at 24,
+  48, 96 and 192 mm the centre shield's change in A is −5.403, −5.396, −5.393 and
+  −5.391 pF/m. The largest tail in a readout over the span is 0.084 dB, at 8 mm, against the
+  0.1 dB bar; A's tail is 0.0014 pF/m. No readout moves by 0.1 dB from 96 to 192 mm. Phase C
+  runs at 192 mm, with 96 mm as the previous top.
+- **The physics review's reading of phases A and B (2026-11-29; from the stored totals, no
+  solve run).** Its guess of "over 20 %" holds, at 182 %. Its guesses for phase C and the
+  far-plane arm are registered on its own side before any of their charges.
+  - *The shield fixes A's sign, and the lower closure sets its size.* Taking each
+    configuration's charge at −12 mm as its baseline, the up-swing's term at +8 mm is
+    6.11 pF/m in the default and 0.64 with the shield, down 90 %; the down-swing's term at
+    −8 mm is 3.15 and 3.06, down 3 %. The reed is grounded metal and adding it raises the
+    fingers' charge, so the down-swing's term is positive under any lower closure. With the
+    up-swing's term screened, A is negative for the near plane and for every rim.
+  - *The size is the lower closure's.* Without the shield the rims sat 0.46 to 2.15 pF/m
+    below the near plane's A; against a shielded A of 2.4 in size, that is 20 to 90 % (3D,
+    no shield, for scale only).
+  - *For attribution* the two closures act on separate tails and couple only through the
+    slot, so in the law itself, the charge at each reed position, their changes should
+    nearly add. The first harmonic's dependence on order is a property of the readout, not
+    of the geometry. It would attribute on the law at each knot and read the first
+    harmonic last. The far-plane arm tests that.
+  - *The null is a sound mechanism, but its swing is not yet a reading.* The far-plane
+    tables show the same null with no shield, so it is where the two tails' contributions
+    to the fundamental balance, and both closures move it; its depth means nothing. The
+    robust part is the cut in the up-swing's term, which starts in the slot (5.9 pF/m at
+    1.25 mm, 9.5 at 4 mm): hence the first harmonic falls 2 to 9 dB from 2.4 to 5 mm, away
+    from any null.
+  - *Two caveats bear less than they look.* The network: at constant charge the output is
+    linear in the reed's change of capacitance to first order, and a linear stage passes a
+    zero in the fundamental as a zero; the network sets the ratios' levels, not whether
+    the first harmonic nulls. The rigid reed: in section that is right, and along the reed
+    a sign change survives a sum over local swings, displaced.
+  - *It would register a test of the mechanism now,* before phase C, the 3D shield and the
+    rim, so that what those do tests the mechanism and does not fit it. The signature: H2
+    over H1 rises because the first harmonic falls while H2's own level barely moves; as
+    the strike grows through that range the fundamental stops growing, dips and regrows,
+    and H2 over H1 peaks where it would otherwise climb steadily. More generally, with rest
+    near the slot's peak the law is nearly even about rest, so second-harmonic weight at
+    large swings is the generic expectation and the fundamental is the fragile part. How
+    that meets the recordings is for the methods reviewer and the maintainer to design.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
