@@ -10703,6 +10703,33 @@ registration.
     is seen for what it is.
 - **Cost, restated:** about sixteen configurations of 95 knots and fourteen points at the
   shipped h; about an hour and a half.
+- **The physics review on the pitch and the geometry (2026-11-29, before any charge was
+  read).**
+  - *The pitch: the study at 12.0 mm with the 14.06 mm arm as a report, as registered.* The
+    notch, the height and the reed are held in millimetres when the cell changes, since the
+    notch's fields are set by absolute clearances.
+  - *A correction to this work's wording:* no pitch has been read on the technician's unit.
+    14.06 mm is the reader's measurement on another unit, and it is the scale every
+    millimetre of the fifth and sixth reads rests on; the key pitch is 13.75 mm. The 2.2 %
+    between them moves the notch by 0.12 mm and the height by 0.10 mm, inside the extremes
+    already set. "The read pitch" above means that figure.
+  - *What it expects of the arm:* under the solid plate the reed's reach along the fingers on
+    the up-swing is 4.0 mm per e-fold, against a half-finger of 3.8 mm at 12.0 and 4.8 mm at
+    14.06, so the default feels the pitch; under the shield the channel is 4.4 mm high and
+    the reach 1.4 mm, so the shielded cell should feel it much less. The shield's change at
+    14.06 mm should then differ from its change at 12.0 mm by about the default's own pitch
+    change, with the opposite sign. Its guess is registered on its own side, on the charge
+    at +8 mm less the charge at rest.
+  - For the one table change it would record both orders of attribution from the four runs:
+    the shield then the pitch, and the pitch then the shield.
+  - *The geometry is what it meant.* The thickness at 1.0 mm and nothing above the shield
+    but the far top: confirmed.
+  - *Offered:* the thickness was fixed without being sized. At a fixed underside it is
+    nested, so 0.9 and 1.2 mm at the centre would bound the charge at every knot. It expects
+    it to matter less than the height.
+- **Added to phase C on that offer, before phase C runs:** the centre with the plate 0.9 mm
+  and 1.2 mm thick, at the same two tops, read by the same readouts with the interior check.
+  Arms under this registration; the methods reviewer is told.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
