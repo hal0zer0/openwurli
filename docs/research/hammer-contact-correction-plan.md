@@ -12454,6 +12454,30 @@ rest.**
   it converged; the strip under 0.05 at every knot, no, 0.068 at −8 mm; the far rim at 0.2
   to 0.4, yes; the tip gap at 0.3 to 0.6, no by a hair, 0.2986.
 - **Compute:** 33 minutes. The 2D tables are running: about 3 hours 20 minutes.
+- **The methods reviewer (2026-11-30): accepted,** every figure recomputed from the stored
+  outputs. Three points for the second registration.
+  1. *The strip's width goes into the error, not only into a label.* On the near end's own
+     law it moves the end term's difference from rest by 0.068 pF/m at −8 mm, over the 0.05
+     line, and by 0.04 to 0.05 at +3, +5 and +8 mm: as large as the grid step's error in the
+     tails. The earlier decision on the width covered the rims against the near end, never
+     the near end's own law. By the convention that a width which is not a dimension is
+     carried as an error, the difference between the 10 and 30 mm strips is a third
+     component of each knot's error: the larger measured neighbour's between knots, the
+     ±8 mm value beyond them, nothing at rest. It is now in the errors' file.
+  2. *The errors through the engine: five builds.* The grid step's error at a knot without a
+     measurement is the larger of its two measured neighbours'. The corner's largest,
+     0.024 pF/m, is taken at every knot, a stated assumption. The patterns of sign: every
+     knot one way, both signs; the sign flipped across rest, both signs; and the
+     extrapolation's own direction, the end term less 3.41 times its measured change at
+     each knot. A verdict must hold under all five. The label says that these are heuristic
+     patterns aimed at the law's even and odd parts, not a bound over all patterns.
+  3. *The capacitance at rest reaches beyond the bass.* The shield adds 37.8 pF per metre of
+     finger, 31 % over the model's plate, and by the sixth read a notched shield stands over
+     every reed. The second registration says how the engine forms the pickup's whole
+     capacitance, and either includes the middle and treble sections' share or carries it
+     as a labelled, sized item. The form is the physics review's.
+  - **For the lower closure's label, word for word:** at ±4 mm the far-extreme rim gives the
+    asymmetry the opposite sign to the near plane's, −0.508 against +0.273 pF/m.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
