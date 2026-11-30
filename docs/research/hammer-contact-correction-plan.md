@@ -10663,6 +10663,10 @@ registration.
     Steps of opposite sign, or a ratio of one or more, mean not converged at that readout,
     and 192 mm is added.
   - The bar on A has a floor at A's own measured resolution.
+  - *This work's addition, in the reviewer's words for the earlier convergence run:* where a
+    readout's last two steps are both under its resolution it counts as converged, whatever
+    their signs or ratio. Without it a converged readout could read "not converged" on a
+    ratio of noise.
   - Each of phase C's four configurations is run at the previous top as well, and quoted
     with its own tail, the last step.
 - **Defect 3, the outcome meanings had gaps.**
