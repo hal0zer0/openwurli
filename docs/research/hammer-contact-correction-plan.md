@@ -12548,9 +12548,11 @@ both ends of the side-gap bracket, and both tops are converged.**
   | Reeds 15–20, 4.4 mm, drawn gap | −2.321 | 90.3 |
   | Reeds 15–20, 4.4 mm, narrow gap | −2.326 | 98.0 |
 
-  - The side gap changes the range by 8 % and the asymmetry hardly at all. At 6.8 mm the
-    asymmetry is −1.38, where the sizing's 6.0 mm gave −1.95: the trend with height
-    continues.
+  - The side gap changes the range by 8 % and the asymmetry hardly at all.
+  - *The height's effect sits at the top of its range* (the methods reviewer's label, in
+    place of this work's "the trend continues"). At the drawn gap the 2D asymmetry reads
+    −2.485 at 2.8 mm, −2.424 at 4.4, −1.948 at 6.0 and −1.381 at 6.8 mm: 0.04 pF/m per
+    millimetre over the lower part, then 0.30, then 0.71.
 - **This work's guesses:** the grid step's worst knot under 3e-4 of range, yes; the 6.8 mm top
   converged, yes.
 - **Compute:** 1 hour 26 minutes, against the 3 hours 20 quoted: the knots at the shipped grid
@@ -12576,6 +12578,36 @@ both ends of the side-gap bracket, and both tops are converged.**
   - *Proposed to the methods reviewer:* the midpoints solved again, each moved to the lattice
     point just below it, for the two tables that carry verdicts; then its test of the knots'
     density as registered.
+- **The methods reviewer (2026-11-30): the 2D result accepted, the defect confirmed, the re-run
+  allowed, and a ruling on the tool's smoothing.**
+  - *The result:* every figure recomputed, 934 grids rebuilt. The grid step's test also passes
+    at the order taken: 3.41 times its worst knot is 8.6e-4, under 1e-3.
+  - *The defect, found on its side too, with its cause:* the 2D builder never inserts the
+    conductors' own faces among the grid's lines (the 3D builder does, which is why the end
+    term is unaffected). The misses are one-signed with a step at 0.5 mm, where the fine
+    region's anchor passes from the fingers' faces to the reed's. A sweep of all 816 stored
+    2D tables finds only the two midpoint runs and the two tables built from them. Its own
+    miss: it proposed the midpoints and never checked them against the lattice.
+  - **The standing rule, in the form of the condition itself:** in every 2D run, at every
+    grid step and in every section, each conductor's face (the reed's top and underside, the
+    fingers' two faces) is a line of the grid that is built, within 1e-9 mm. The driver
+    asserts it and the scorer checks it. The 2D builder is not changed.
+  - *The four void files* are kept on disk, labelled, and never read.
+  - **The tool's smoothing removes signal from a 95-knot table, not noise.** Its residual
+    scales with its strength over four decades with no floor (2.7e-4 of range at the shipped
+    strength on the centre table, 3.3e-7 at a thousandth of it), and the worst knots are at
+    the slot's edges; noise would level off. The on-lattice solves sit 6e-6 off a cubic. So
+    a threshold would leave a table just under it biased almost as much as one over it.
+    **Ruling: every table is scored both ways, with the shipped smoothing and with a cubic
+    through its knots. Every verdict must hold both ways, the reports are read both ways,
+    and the test of the knots' density runs both ways.** The label: "the shipped smoothing
+    (set by convergence on the 511-knot grid) biases the candidate's 95-knot laws by up to
+    3e-4 of range at the slot's edges and removes no measurable noise there". If the
+    candidate ever ships, its smoothing is a model default for the two reviewers to decide
+    on the density test's data.
+  - *On the total capacitance:* the reviewer withdraws its own point; the engine's figure is
+    a fixed outside estimate that no model forms. The 3 pF item, when taken up, is a model
+    default for the two reviewers.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
