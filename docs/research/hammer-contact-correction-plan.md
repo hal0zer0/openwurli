@@ -12745,6 +12745,86 @@ runs. It ships nothing and ports nothing.**
   - *A label:* the fifth error build's measured change with the grid step was measured at
     the drawn side gap; the narrow gap's fifth build carries it over, and says so.
 
+**The candidate bass law through the engine: the result (2026-11-30). The shield raises C2's
+margin by 0.06 to 0.09 dB and its height changes no state. What changes the states is the bass
+side gap: the two ends of its bracket give opposite verdicts for two of the three instruments.**
+- **The labels this result carries, as registered.** Working geometry (read centre): shield
+  geometry read from video, not measured; one read of one unit under an assumed focal
+  length; range 2.8 to 6.8 mm, the reader's interval on that unit. The lower closure is the
+  near plane, standing in for a near-extreme rim; in the asymmetry at ±8 mm the far-extreme
+  rim of the report-grade set moves it by −1.9 pF/m, where the height from 2.8 to 6.0 mm moves
+  it by 0.7; on the first harmonic's crossing the height dominates; at ±4 mm the far-extreme
+  rim gives the asymmetry the opposite sign to the near plane's; on the closure's axis the
+  candidate predicts the latest crossing. The tip gap is 2.0 mm, as shipped and unmeasured.
+  The back strip is 20 mm, its width in the errors. Reeds 21 to 64 are untouched, so the
+  candidate has a seam at reeds 20 and 21. Every figure is given with the shipped smoothing
+  and with a cubic through the bass knots.
+- **Before the readings.** All 126 results were scored on the table files now on disk, and no
+  bench binary serves two tables. The runner reproduces the earlier step's stored scores of
+  the three instruments exactly. C4, whose section is untouched, does not move in any table:
+  0.000000 dB.
+- **The knots' density passes both ways:** from 95 knots to 189 no margin moves by more than
+  0.0006 dB, against 0.002 at C2. The 95-knot tables serve.
+- **The two ways agree** within 0.002 dB at C2 in every table. The smoothing's bias does not
+  reach this readout.
+- **C2's fall margin, dB,** with the shipped smoothing (the cubic's figures are within 0.002):
+
+  | Table | The branch's instrument | Stage 10's | Stage 11's |
+  |---|---|---|---|
+  | The standing table (shipped form) | −0.120 fail | +0.060 pass | −0.009 undecided |
+  | The same law in the additive form | −0.112 fail | +0.069 pass | +0.002 undecided |
+  | … on a 20 mm strip, the model's plate | −0.103 fail | +0.077 pass | +0.015 pass |
+  | **The candidate, 4.4 mm, drawn side gap** | −0.044 fail | +0.144 pass | +0.100 pass |
+  | **The candidate, 4.4 mm, narrow side gap** | −0.226 fail | −0.040 fail | −0.141 fail |
+
+- **The control is not neutral, narrowly.** The additive form moves C2's margin by +0.008,
+  +0.009 and +0.012 dB against the shipped form, the last just over the band of 0.01. So by
+  the registration the candidate is read against the additive control, and the difference
+  is the form's.
+- **The attribution at the drawn gap,** in turn: the form +0.008 to +0.012 dB; the 20 mm strip
+  +0.008 to +0.013; the shield +0.059, +0.067 and +0.086.
+- **The 24 readings of each instrument** (two side gaps, two ways, the centre and five error
+  builds).
+  - *The branch's instrument: decided, fail,* in every reading (−0.24 to −0.03 dB).
+  - *Stage 10's: undecided.* It passes in all twelve readings at the drawn gap (+0.13 to
+    +0.16) and fails in all twelve at the narrow gap (−0.03 to −0.05).
+  - *Stage 11's: undecided.* It passes in all twelve at the drawn gap (+0.09 to +0.12) and
+    fails in all twelve at the narrow gap (−0.13 to −0.16).
+  - The five error builds move a margin by 0.01 to 0.02 dB about its centre and flip no
+    state. The largest rise in any reading is 0.17 dB against the 0.5 allowed.
+- **The reports at the height's ends,** C2's margin, drawn gap then narrow gap:
+
+  | Shield's underside | The branch's | Stage 10's | Stage 11's |
+  |---|---|---|---|
+  | 2.8 mm | −0.081 / −0.256 | +0.113 / −0.065 | +0.068 / −0.167 |
+  | 4.4 mm | −0.044 / −0.226 | +0.144 / −0.040 | +0.100 / −0.141 |
+  | 6.8 mm | −0.055 / −0.237 | +0.129 / −0.056 | +0.081 / −0.160 |
+
+  - **At each side gap the state is the same at all three heights, for every instrument.**
+    The height moves a margin by 0.02 to 0.04 dB, and not steadily: the centre reads highest.
+    By the registered phrase: the branch's verdict does not depend on the shield's height
+    within its read range; the other two are undecided at the working geometry itself, on
+    account of the side gap.
+- **What this says.**
+  - *On criterion 2 at C2 the shield matters less than expected and the bass side gap far
+    more.* From the drawn 0.267 mm to the bracket's narrow 0.237 mm, C2's margin falls by
+    0.18 to 0.24 dB, five times the height's whole range and enough to reverse the verdict
+    of both later candidates.
+  - *An earlier statement in this plan does not hold under the candidate:* that the side gap
+    of reeds 1 to 14 touches "level across keys only". The narrow end of the bracket had
+    never been solved for the bass; these are its first tables. Whether the same holds for
+    the unshielded law is not known from this run: no unshielded table exists at the narrow
+    gap.
+  - *The unknown that decides here is one already asked of the technician,* the feeler-gauge
+    side gap at reeds 1 to 14.
+- **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
+  0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
+  table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
+  At least one instrument changes state, yes. The two ways within 0.01 dB, yes. No
+  instrument "pass" in all 24, yes. The 6.8 mm report differing in state from the centre
+  for some instrument: no, the height changes no state.
+- **Compute:** 20 minutes for the 126 engine runs.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
