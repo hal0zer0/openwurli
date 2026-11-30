@@ -11179,6 +11179,12 @@ reviewer's rule).**
       driver, and what its size says of the shaft in view, is not established. The stills
       go to the reader under this read's rule, as a report.
     - The answer stands: nothing held or fetched fixes the standoff.
+    - **The reader on those stills (2026-11-30): the gap cannot be read; the read is closed.**
+      In the one still with the toothed shield on, the stack's front edge is covered by the
+      fitter's hand and arm and by a plate's folded lip. The nut driver cannot serve as a
+      scale: nothing establishes that it is the quarter-inch driver, and that figure is the
+      socket's hex across flats, not the outside of the socket or shaft. It would have been
+      a report in any case. The interval of 2.8 to 6.8 mm stands unchanged.
   - **Its label, at the methods reviewer's word (2026-11-29): this is the fifth read restated
     more honestly, conditional on an assumed range of the focal length. It is not an
     independent confirmation, and the two are not to be counted as two reads.** Three of
