@@ -12716,6 +12716,34 @@ runs. It ships nothing and ports nothing.**
   instrument.
 - **Cost:** 126 engine runs, 21 tables by two ways by three instruments, at about 20 to 30
   seconds each once a tree is built; about an hour, the two ways side by side.
+- **The methods reviewer's pre-run review (2026-11-30): go once three things are fixed, each
+  recorded here and reported with the result. Made before any engine run.**
+  - *Checked and found right:* the construction; C4's known answer as a real test of
+    coupling, since the shared normalisation and the level anchor both sit in the middle
+    section; the fifth build as the extrapolation's direction; the cubic way on the 511-knot
+    tables too, whose own smoothing residual scales with its strength in the same manner;
+    the ramp from zero at rest, which leaves a kink where a step would be far worse; the
+    runner with one tree for each way, given the second fix.
+  1. **The error's code did not do what this registration says.** Between the strip's first
+     measured knots on either side of rest, −3 and +3 mm, the code ramped the strip's error
+     from zero at rest and then ramped it again, where the text takes the larger measured
+     neighbour with rest counted as a knot of value zero. It understated the whole error by
+     6 to 32 % between −3 and +3 mm, where the harmonics are made (0.057 against 0.085 pF/m
+     at +1 mm). The ramp's span also differed from the text. **Corrected to the text:** the
+     strip's value at −3 mm holds from there to rest and its value at +3 mm from rest to
+     there, and the corner's and the strip's are ramped over the grid step's own span on
+     each side, 0.415 mm below rest and 0.585 mm above. The errors now read 0.24 pF/m at
+     −1 mm, 0.14 at +0.5, 0.08 at +1, 0.20 at +3 and 0.12 to 0.17 in the tails.
+  2. **The hashes were recorded but never checked, and nothing tied a bench binary to its
+     table.** The scorer now reads nothing unless every result's table hash is the table
+     file on disk, and unless, within a way and an instrument, results emitted from
+     different tables come from different bench binaries; each result records its
+     binary's hash.
+  3. **The scorer printed the reports without applying the registered phrase.** It now says,
+     for each instrument, whether the verdict depends on the shield's height within its read
+     range.
+  - *A label:* the fifth error build's measured change with the grid step was measured at
+    the drawn side gap; the narrow gap's fifth build carries it over, and says so.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
