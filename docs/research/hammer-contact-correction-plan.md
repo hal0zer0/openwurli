@@ -11279,11 +11279,16 @@ methods reviewer before it runs. Reduced settings; it ships nothing.**
      - *Known answer 5, nesting,* by the maximum principle on each knot's total, at ±8 mm,
        top 48, default faces: the total with nothing above but the top is no more than the
        comb's, which is no more than that of a larger grounded body containing the comb.
-       *A departure from the reviewer's wording, with its reason:* it named a solid plate at
-       the shield's height over the whole cell as the larger body, but at +8 mm the reed
-       passes through where that plate would be. So the larger body is a larger comb (teeth
-       from 1 mm inside the root face, strip to 0.5 mm inside the far face) at both knots,
-       and the solid plate as well at −8 mm only.
+       The larger body is a larger comb (teeth from 1 mm inside the root face, strip to
+       0.5 mm inside the far face), and beyond it a solid plate at the shield's height over
+       the whole cell, at both knots.
+       *An error of this work's, corrected before any run:* it first wrote that the solid
+       plate could not stand at +8 mm because the reed passes through it. That is false.
+       The model's reed is a flat slab at height u: at +8 mm it spans y from 7.49 to 8.0,
+       above the plate's 5.675 to 6.675, and the tool accepts the plate there (the methods
+       reviewer checked). The larger comb is kept as one more link of the chain. In the 2D
+       totals the link from the comb to the larger comb is an identity, the same section on
+       the same lines; the 3D link is the one that tests.
   3. *The joint corner is scored for each readout by itself and signed:* A, and A's end
      term. The ratio is the joint step over the top's first step. A ratio of zero or less,
      or of one or more, is not shown converged; otherwise the ratio is taken as at least a
