@@ -11558,6 +11558,102 @@ this sizing at a 96 mm top and faces at 108 mm.**
      as decided only when the margins exceed the error of the difference, and undecided
      otherwise.
 
+**The strip's width under the shield: the spine rule applied again. A sizing, registered
+2026-11-29 before any run (the physics review's third step, first part, and its design). It
+goes to the methods reviewer before it runs. Reduced settings; it ships nothing.**
+- **Why:** the earlier rule on the pickup's back strip was read under the model's solid plate
+  and labelled not to be carried to the rim set until the shield's height was read. The
+  shield now stands over the strip.
+- **The physics review's design (2026-11-29).**
+  - *The centre height only, at strips of 10, 20 and 30 mm.* 10 and 30 score its two rival
+    guesses. 20 is the reads' value, and it splits the covered part of the strip (10 to 20)
+    from the part past the shield's back edge (20 to 30). 30 mm lies past the read maximum
+    of about 26 mm: it is a test arm, not a claim about the geometry.
+  - *The extreme heights are needed only if the centre's change comes in under the bar,*
+    which would drop the width: dropping a dimension needs it at every height, keeping one
+    needs only one. The upper extreme is then 6.8 mm.
+  - *The near end in the comparison* is the near plane with the same shield and strip: only
+    the closure below differs.
+  - *The faces and the top are not carried to the rim arms.* With the shield in the deep
+    domain the root side is open above and below, about 217 mm against the 109 mm just
+    checked, so the slowest mode reaches about twice as far. The double difference should
+    cancel most of that, but it has to be shown. So the corner is run on R1, the arm that
+    moved most, and on the near end, at 10 and 30 mm, with the far plane held, and read on
+    R1 less the near end's own change from 10 to 30 mm.
+  - *For the steps after:* the shipped corner's 51 knots suffice for the tip-gap family and
+    the rim set. Dropping the 2D sizing's fine band moves the shield's crossing by at most
+    0.003 mm, and in the 3D check the end term at 6.5 mm sits 0.002 pF/m off a cubic
+    through its neighbours.
+  - *Its scoring rule for its own guesses:* a result within its stated error of a guess's
+    line leaves that guess undecided, not failed, and each guess must hold for both R1 and
+    R3. It asks for the double difference's own error.
+- **Settings, like for like in every arm:** reeds 1 to 14, the shipped bass comb, the centre
+  shield (underside 4.4 mm, 1.0 mm thick, notch 5.45 mm, teeth from 1 mm inside the pickup's
+  tooth tips, back edge 19.5 mm behind the slot ends), h 0.1 mm, the multigrid solve, far
+  cells capped at 4 mm. The arms are the near end (the near plane), the far end (the plane at
+  −120 mm, no rim), R1 (a rim with its edge at the slot end and its top 0.6 mm under the
+  fingers) and R3 (its edge 4 mm further out). The readings are taken at ±8 mm with the top
+  at 96 mm and both faces at 108 mm.
+- **The readout:** each arm's A less the near end's at each strip, and its change from 10 to
+  30 mm and from 20 to 30 mm.
+- **Before anything is read.**
+  1. *The standing rule on end planes,* from the grid builder, for every arm and knot.
+  2. *A record from the grid builder alone,* made before this registration was sent: for
+     all four arms at strips of 10 and 30 mm and both knots, the shield's and the rim's
+     grounded nodes lie in their registered regions, none elsewhere, none missing, none at
+     a finger or reed node, and every end plane is at nominal.
+  3. *The tool re-solves a stored rim run* with a difference of zero.
+  4. *Nesting under the shield,* a known answer: at each strip and knot the 3D total with
+     the far end is no more than with R3, which is no more than with R1 (R1's block contains
+     R3's). If it fails the run is not read.
+  5. *The cap and the control's construction, a measurement with outcome lines:* the
+     unshielded arms, with the model's plate as a solid plate, at the 4 mm cap, against the
+     stored spine sizing at the shipped cap, on R1 and R3 less the near end at 10 and 30 mm
+     and on their change. Under 0.005 pF/m it stands; from there to 0.05 it is carried as an
+     error; at 0.05 or more this step is run again at the shipped cap and nothing here is
+     read.
+- **The rule for resolution, as the methods reviewer required.**
+  - *The observed order* is measured on the centre shield at the near plane (default faces,
+    top 48) from h 0.1, 0.07 and 0.05, at −8 mm, a tail, and at 6.5 mm, in the reed's
+    passage, on the 3D total and on the end term. The order used is the lowest of the four,
+    taken as no more than 2 and no less than 0.5; one that cannot be read, because the two
+    changes differ in sign, counts as 0.5.
+  - *An error in h* is the readout's own change from h 0.1 to 0.05 over (1 − 2^−p). That
+    change is measured for every arm and strip at default faces with the top at 48 mm; its
+    transfer to the readings' settings is an assumption.
+- **The corners,** on the near end and R1 at 10 and 30 mm: the top and both faces at (48, 54),
+  (96, 108) and (192, 216) mm, the far plane held. Each readout by itself and signed, as
+  amended for the last step: the ratio of the second step to the first; zero or less, or
+  one or more, is not shown converged; otherwise taken as at least a half. A readout's error
+  from the corner is the second step plus the change still to come beyond it.
+  - *A second step of 0.05 pF/m or more in R1 less the near end at either strip:* the open
+    space off the shield is an item of geometry for the rims. It goes to the physics
+    review.
+  - R3 is given R1's corner error, as an assumption.
+- **The rule, as registered for the unshielded strip, with "decided" as the methods reviewer
+  now requires.** A change is decided only when it differs from its line by more than its own
+  error: the error in h, the cap's, and the corner's.
+  - *A decided change of 0.05 pF/m or more from 10 to 30 mm in R1's or R3's A less the near
+    end's:* the width is a dimension of the set under the shield too, with extremes 10 and
+    30 mm.
+  - *Both under 0.05, decided:* at the centre height only. The width is dropped only if the
+    same holds at 2.8 and 6.8 mm; those arms are then registered and run.
+  - *Undecided:* the width stays a dimension, the cautious branch, and the physics review's
+    guesses are left undecided.
+  - *30 mm stands for any wider strip* only if the change from 20 to 30 mm is under
+    0.01 pF/m in both, decided. Otherwise it is a sample.
+  - The change from 10 to 20 mm is a report: the covered part of the strip.
+- **Guesses, before any run.** The physics review's two, on its own side: its first, that
+  under the shield R1 and R3 less the near end move by under 0.05 pF/m from 10 to 30 mm; its
+  second, which it now expects, that each moves within 30 % of its unshielded 0.089 and
+  0.090. This work's: each moves by 0.06 to 0.12 pF/m and the width stays a dimension; the
+  change from 20 to 30 mm is under 0.01 but not decided, its error being larger than the
+  line; nesting holds; the cap's measurement is under 0.005 on the changes; the observed
+  order lies between 1 and 2 at −8 mm and between 0.5 and 1.5 at 6.5 mm; the corner's second
+  step on R1 less the near end is under 0.02 at both strips.
+- **Cost:** about 100 points, eighteen of them at h 0.05 with about 12 million unknowns;
+  about 40 minutes, two at a time, one thread each.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
