@@ -12558,6 +12558,24 @@ both ends of the side-gap bracket, and both tops are converged.**
 - **What is in hand for the second registration:** every table and end term the candidate and
   its reports need; the midpoints of the two tables that carry verdicts; each knot's error
   in the end term.
+- **The midpoints are void: a defect of this registration's own design, found before anything
+  was scored through the engine (2026-11-30).** Building the tables, a cubic through the 95
+  knots missed the solved midpoints by up to 3.2e-3 of the law's range, always the same way,
+  across the whole slot. That is not the knots' spacing. The midpoints of a 0.125 mm spacing
+  are odd multiples of 0.0625 mm, which do not lie on the lattice of a 0.005 mm grid, and a
+  reed whose faces fall between the grid's lines is solved in error.
+  - *A diagnostic of three points, run to tell the two causes apart and disclosed:* at 0.935
+    and 0.940 mm, on the lattice, the cubic through the 95 knots misses the solve by 6e-6 of
+    range; at 0.9375 mm, off it, by 3.2e-3. So the 95 knots interpolate well, and the
+    midpoint solves are wrong by a third of a percent.
+  - *What is affected:* the two midpoint runs only. Every other 2D run of this registration
+    and of the sizing has all its knots on its lattice (checked on every stored file). The
+    3D end term is a difference on shared lines and was checked in h on its own.
+  - *The standing check gains a line:* every knot of a 2D run is a multiple of its grid step,
+    checked at registration, beside the faces.
+  - *Proposed to the methods reviewer:* the midpoints solved again, each moved to the lattice
+    point just below it, for the two tables that carry verdicts; then its test of the knots'
+    density as registered.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
