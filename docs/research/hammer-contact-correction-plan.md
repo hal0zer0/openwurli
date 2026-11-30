@@ -12523,6 +12523,42 @@ rest.**
     node's modulation, 1 in 80 now and about 1 in 270 on these figures: small either way,
     and whether it matters is the engine's to show. The candidate does not touch it.
 
+**The candidate's 2D tables: the result (2026-11-30). The reduced grid step passes its test at
+both ends of the side-gap bracket, and both tops are converged.**
+- **Before the readings.** Every face of every 2D grid is at nominal. The new driver reproduces
+  the 2D sizing's centre table at ten shared knots exactly.
+- **The grid step, h 0.005 against h 0.0025,** the signed change of the charge at each of the
+  twelve knots as a share of the law's range (81.4 pF/m at the drawn gap, 88.2 at the narrow
+  one): 2.0e-4 to 2.5e-4 at rest and at the slot's two edges, and 4e-6 to 6e-6 at every
+  other knot, the pass under the shield and the crossing's band among them. The worst is
+  2.5e-4 against the bar of 1e-3, at both gaps. **So h 0.005 serves for the candidate's
+  tables.** The error it leaves is concentrated where the reed is in the slot.
+- **The tops.** For the 6.8 mm shield, 96 against 192 mm: the law's differences from the knot
+  nearest rest move by at most 6e-6 of its range. For the narrow gap at 4.4 mm, at the twelve
+  knots: 1e-5. Both converged against 1e-3.
+- **The tables,** the 2D tail asymmetry at ±8 mm and the law's range, pF/m:
+
+  | Table | Asymmetry | Range |
+  |---|---|---|
+  | Reeds 1–14, 4.4 mm, drawn gap (the sizing's) | −2.424 | 81.4 |
+  | Reeds 1–14, 4.4 mm, narrow gap | −2.431 | 88.2 |
+  | Reeds 1–14, 2.8 mm, narrow gap | −2.494 | 85.7 |
+  | Reeds 1–14, 6.8 mm, drawn gap | −1.381 | 83.7 |
+  | Reeds 1–14, 6.8 mm, narrow gap | −1.384 | 90.5 |
+  | Reeds 15–20, 4.4 mm, drawn gap | −2.321 | 90.3 |
+  | Reeds 15–20, 4.4 mm, narrow gap | −2.326 | 98.0 |
+
+  - The side gap changes the range by 8 % and the asymmetry hardly at all. At 6.8 mm the
+    asymmetry is −1.38, where the sizing's 6.0 mm gave −1.95: the trend with height
+    continues.
+- **This work's guesses:** the grid step's worst knot under 3e-4 of range, yes; the 6.8 mm top
+  converged, yes.
+- **Compute:** 1 hour 26 minutes, against the 3 hours 20 quoted: the knots at the shipped grid
+  step were quicker than estimated.
+- **What is in hand for the second registration:** every table and end term the candidate and
+  its reports need; the midpoints of the two tables that carry verdicts; each knot's error
+  in the end term.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
