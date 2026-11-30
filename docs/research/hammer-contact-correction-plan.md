@@ -13059,6 +13059,55 @@ reviewer before it runs. It selects nothing.**
     review with the reed's decay rate first. Otherwise the loop runs as fixed above, its
     cost stated.
 
+**The census: the result (2026-11-30). Four built instruments pass criterion 2 at both ends of
+the side-gap bracket; none of them is a stage's candidate. By the rule fixed beforehand, the
+loop runs.**
+- **The check for a stale build tripped first, and nothing was read until it was resolved.**
+  It flagged three instruments on each table as sharing a bench binary with a different
+  instrument. The cause, found in the files with no engine run: five of the 57 listed files
+  are instruments exported in stage 10 under a second or third label, their files differing
+  only in two fields under "source", and their generated tables only in a comment line. So
+  the compiler rightly made the same binary. The check as first written keyed on the file's
+  bytes; so did this registration's count of distinct instruments, and the reviewer's.
+  - **The check, corrected at the methods reviewer's word, in a two-way form.** An
+    instrument's *engine content* is its file with the "source" key removed, its keys sorted,
+    hashed: the label a file was exported under is read by the generators only for a comment
+    line. Within a table, the same engine content must give the same bench binary and
+    different contents different ones. The contact counts must agree within each group of
+    repeats. Each group is scored once, under its first label.
+  - With it: 54 distinct instruments, 54 bench binaries on each table, one to one.
+- **Known answers:** the three standing instruments through this runner reproduce the
+  scoring's stored results at both ends exactly.
+- **The counts.** Of the 54, six are read on a strike of two contacts at C2 at ff and count
+  neither way. Of the 48 resolved: C2 passes at the drawn end in 19 and at the narrow end in
+  4; C4 fails in 9. **The gate: 4 pass, none undecided, 44 blocked.**
+- **The narrow end's margin less the drawn end's** is −0.17 to −0.24 dB for every one of the
+  54 (median −0.21): the side gap shifts every instrument by nearly the same amount.
+- **The four that pass the gate,** C2's margin at the drawn and narrow ends:
+
+  | Instrument | Drawn | Narrow | C4 |
+  |---|---|---|---|
+  | Stage 10's low-strain corner, pair 7543 | +0.791 | +0.584 | +1.26 |
+  | Stage 10's high-k corner, pair 14048 | +0.551 | +0.344 | +1.57 |
+  | Stage 10's high-strain corner, pair 12794 | +0.316 | +0.131 | +1.06 |
+  | Stage 11's low-k corner, pair 15223 | +0.344 | +0.102 | +1.13 |
+
+  - Each is a corner of its stage's set, not a candidate. **By the registration they are
+    findings, not candidates;** nothing becomes the instrument except through the loop.
+  - The next below them: stage 11's stiff corner (+0.227 at the drawn end, −0.014 at the
+    narrow), then the standing candidates (stage 10's +0.144 and −0.040; stage 11's +0.100
+    and −0.141) and the branch's (−0.044 and −0.226).
+  - Three of the six unresolved instruments would read highest of all (up to +1.76 and
+    +1.57), on two-contact strikes at C2; they count neither way.
+- **The rule on the loop, fixed before this was read:** a resolved instrument passes C2 at the
+  narrow end, so the loop runs, in stage 11's registered form with the gate the only change,
+  its cost stated in its own registration.
+- **Next, as registered:** each of the four gets the 24 readings and the heights' reports
+  before it is called decided.
+- **This work's guesses:** that no resolved pair would pass the gate, wrong, four do; that
+  fewer than five would pass C2 at the narrow end, right, four.
+- **Compute:** 19 minutes for the 114 engine runs.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
