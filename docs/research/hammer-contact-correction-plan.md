@@ -10731,6 +10731,22 @@ registration.
   and 1.2 mm thick, at the same two tops, read by the same readouts with the interior check.
   Arms under this registration; the methods reviewer is told.
 
+**The notched-shield sizing, phase A: the known answers pass (2026-11-29).**
+- **1, the default path:** three points of the shipped table re-solve at its own h with a
+  difference of zero.
+- **2, a solid plate at the old plate's position** with the far top over it: its totals differ
+  from the default's by at most 3.0e-6, relative and per knot, against the 1e-4 bar.
+- **3, the default's resolution, measured:** at h 0.005 mm on the 95 knots against the shipped
+  table at h 0.0025 mm on its 511, every readout agrees within 0.01 dB at every swing. So
+  the floor of 0.1 dB governs what is quoted, until the spot check says what the shield
+  adds.
+- **The default's A in 2D** is +2.968 pF/m at these settings and +2.969 in the shipped table.
+- **A slip, with no effect on the outputs:** this work edited the phase script while it was
+  running, to add the thickness arms, and the shell failed on a shifted line after the
+  phase's three runs had finished and written their files. Each file is complete and
+  carries its own settings. The script is not edited while a phase runs again.
+- **Compute:** 7 minutes.
+
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
 optional, and nothing is picked by ear. No response to stage 8's or stage 9's set has been
