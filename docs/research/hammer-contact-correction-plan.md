@@ -12764,7 +12764,11 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
   the three instruments exactly. C4, whose section is untouched, does not move in any table:
   0.000000 dB.
 - **The knots' density passes both ways:** from 95 knots to 189 no margin moves by more than
-  0.0006 dB, against 0.002 at C2. The 95-knot tables serve.
+  0.0012 dB, against 0.002 at C2. The 95-knot tables serve. (This work first wrote 0.0006,
+  the branch's instrument's figure, because the scorer printed only that line when the test
+  passed; the methods reviewer found the worst, stage 11's at the narrow gap with the
+  smoothing. The smoothed way moves five to ten times more than the cubic, whose worst is
+  0.0002: the smoothing's own dependence on the number of knots.)
 - **The two ways agree** within 0.002 dB at C2 in every table. The smoothing's bias does not
   reach this readout.
 - **C2's fall margin, dB,** with the shipped smoothing (the cubic's figures are within 0.002):
@@ -12791,7 +12795,10 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
   - *Stage 11's: undecided.* It passes in all twelve at the drawn gap (+0.09 to +0.12) and
     fails in all twelve at the narrow gap (−0.13 to −0.16).
   - The five error builds move a margin by 0.01 to 0.02 dB about its centre and flip no
-    state. The largest rise in any reading is 0.17 dB against the 0.5 allowed.
+    state. The two builds that flip the error's sign across rest move it by 0.010 to
+    0.017 dB, the two one-signed builds by 0.002, the fifth by 0.006 to 0.010: C2 reads the
+    law's odd part, as the builds assumed. The largest rise in any reading is 0.17 dB
+    against the 0.5 allowed.
 - **The reports at the height's ends,** C2's margin, drawn gap then narrow gap:
 
   | Shield's underside | The branch's | Stage 10's | Stage 11's |
@@ -12816,7 +12823,42 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
     the unshielded law is not known from this run: no unshielded table exists at the narrow
     gap.
   - *The unknown that decides here is one already asked of the technician,* the feeler-gauge
-    side gap at reeds 1 to 14.
+    side gap at reeds 1 to 14. **But a gauge reading would not decide all three instruments**
+    (the methods reviewer's arithmetic, linear between the bracket's two ends, with reed 4's
+    gap taken as the section's). C2's margin moves by 6.1, 6.2 and 8.0 dB per millimetre of
+    gap for the three instruments and crosses zero at 0.274, 0.244 and 0.255 mm. One step of
+    the gauge, 0.0005 in, is 0.08 to 0.10 dB of margin. With half a step, the band and the
+    error builds, the readings that would leave each instrument undecided are 0.263 to
+    0.285 mm, 0.233 to 0.254 and 0.245 to 0.264: together they cover the whole bracket.
+- **The methods reviewer (2026-11-30): accepted,** all 126 results recomputed; this work's
+  reading agreed. It adds that the record already held a hint against "level only": in the
+  middle section's gap study the fundamental's change with the gap fell from 1.1 dB at a
+  small swing to 0.4 to 0.6 dB at 2.9 mm, and a change that depends on the swing changes
+  what C2 reads.
+- **Two arms added to this registration after the first result, registered here before
+  either runs (the methods reviewer's forms).**
+  - *The unshielded law at both side gaps, like for like:* reeds 1 to 14 under the model's
+    plate on the 20 mm strip, in the additive form, from 95 knots at h 0.005 at the drawn gap
+    (the sizing's own default table, no new solve) and at the narrow gap (one new 2D table
+    and one new 3D run at 52 knots). The earlier table on the shipped 511 knots is set
+    beside the drawn one as a check of the knots and the grid step.
+    - *Readout:* C2's margin at the narrow gap less the drawn gap's, without the shield,
+      beside the candidate's.
+    - *Within 0.05 dB of the candidate's difference for all three instruments:* the side
+      gap's leverage is the bass law's own, and every earlier verdict at C2 read at the
+      drawn gap alone carries the bracket's caveat. *Otherwise:* the shield changes it, and
+      that is reported.
+  - *The level-only arm,* with no solve: the candidate at the drawn gap with each bass
+    section's law about rest scaled by that section's ratio of ranges, narrow over drawn
+    (about 1.08). It splits the side gap's leverage into level (the bass enters the chain
+    about 0.7 dB hotter, the level anchor being re-held at C4 only) and shape (where the law
+    folds).
+    - *Within 0.05 dB of the candidate's narrow-less-drawn difference:* level, and then every
+      uncertainty in the bass's level moves C2, not only the gap. *Under half of it:* shape.
+      *Between:* mixed, reported so.
+  - *This work's guesses:* the unshielded law shows the same leverage within 0.05 dB; the
+    level alone gives over half of it but not all, so "mixed".
+  - *Cost:* about 15 minutes of solves and 18 engine runs.
 - **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
   0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
   table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
