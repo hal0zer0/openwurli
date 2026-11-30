@@ -11099,6 +11099,34 @@ reviewer's rule).**
   found; if one is, the underside reads between 3.5 and 5.5 mm.
 - **Not asked:** a direct measurement by the technician or by an owner. That is the
   maintainer's call.
+- **The source holder's answer (2026-11-29): nothing fixes the standoff.** No edge-on view of
+  the stack was found, and no written measurement of the gap.
+  - *The nearest source:* the 200A service parts list, under the pickup and reed bar, names
+    three spacers by reed range, 1 to 20, 21 to 32 and 33 to 64, and an insulating bushing,
+    with part numbers and no sizes. It does not say whether a spacer sits between the pickup
+    and the bar or between the pickup and the shield, and it names no shield plate for the
+    reed bar. Two printed pages of the list are missing from the scan held. (A single read
+    of a scanned page of the kind where glyphs can be substituted.)
+  - *How the plate mounts, in words only:* accounts of plastic grommets on a 200A, of bolts
+    through the shield and the pickup on a 200, and a maker's fitting video for an early 200
+    (a report) that speaks of a nylon bushing and washers. No height is given anywhere.
+  - *Not this plate:* the manual's shield text and a forum thread titled for the shield's
+    height both concern the hum shield over both bars.
+  - *A maker's reproduction shields:* a three-piece set, said to be fitted already on every
+    200A; the product's photograph shows the plates flat from above with no scale.
+  - *The one figure in words* is this repository's own note of the maintainer's visual read
+    of a technician's video, the upper plate about half an inch above the pickup, with no
+    frame attached: the model's 12.7 mm.
+  - *This work's guesses:* no source gives the standoff, yes; no edge-on frame of a 200A is
+    found, yes.
+  - *A correction from the source holder on its own method:* the video frames used in the
+    fourth read and fetched the day before came by a route that did not honour the hosting
+    site's rules for automated clients. It has paused that route and put the question to
+    the maintainer. The reads are unchanged; whether those frames stay in use is the
+    maintainer's call. One untried item waits on that: the maker's fitting video where the
+    shield goes onto the bass section.
+  - **So the range stands at 2.8 to 6.0 mm unless the reader finds more in what is held,**
+    and a direct measurement is the remaining route.
 
 **The two closures on the first harmonic, both orders: a report from phase C's stored numbers
 (2026-11-29, computed after they were seen).** The first harmonic is a linear readout of the
