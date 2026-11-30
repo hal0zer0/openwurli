@@ -11127,6 +11127,44 @@ reviewer's rule).**
     shield goes onto the bass section.
   - **So the range stands at 2.8 to 6.0 mm unless the reader finds more in what is held,**
     and a direct measurement is the remaining route.
+- **The reader's report (2026-11-29; the technician's 200A only; it did not open this plan).
+  The gap from the pickup's top face to the shield's underside on the bass plate, reeds 1 to
+  9: 2.8 to 6.8 mm, centre 4.5 mm. It cannot be read better from the frames held.**
+  - *The interval carries* the focal length at 700 to 1100 px, the pitch at 13.75 to
+    14.06 mm, the shield's thickness at 0.9 to 1.2 mm, and four frames. With the focal
+    length at 1000 px or less it is 2.8 to 6.2 mm; as a four-frame mean with its standard
+    error in place of the envelope, 3.3 to 6.3 mm. The focal length is the largest term,
+    and nothing in the frames fixes it without an assumption.
+  - *Method:* the fifth read's sideways parallax across the notches, on four frames, one of
+    them new. Top face to top face at the central focal length: 4.87, 6.16, 5.32 and
+    6.14 mm. The spread between frames, 0.6 to 0.9 mm, exceeds every fit's own error, so the
+    interval uses the spread.
+  - *Where, and whether flat:* notches 1 to 9 at the bass end. The fit's residual at each
+    notch is 0.10 mm or less in all four frames, so the plates are parallel to 0.2 to
+    0.3 mm over those reeds; no bent tooth is seen.
+  - *The scale:* the shield's own notch pitch, which lies in the upper plate's top plane,
+    at the stack. It is carried as the range of the two values held, neither read on this
+    unit.
+  - *The check inside the read:* the new frame's pose reproduces the third read's seat
+    positions, made from other frames by another method, to about 0.5 mm. It does not test
+    the focal length, on which those positions barely depend.
+  - *The fifth read's alternative,* a trend in slot width that would bias the height low by
+    about a millimetre, is not seen.
+  - *On the parts list's spacers:* their reed ranges match the reed bar's castings and not
+    the pickup's joints or the shield's pieces, so they more plausibly seat the pickup on
+    the castings (an inference). A drawing held for another model of a nylon spacer 0.200 in
+    long does not say what it spaces and is not counted.
+  - *Not seen:* the gap edge-on; any object of known size off the plate's plane, which
+    would fix the focal length; anything past notch 9.
+- **Against the registered rule.** It is a read of the same unit that overlaps the range, it
+  carries its ranges, and it has its check. So it replaces the range: **2.8 to 6.8 mm,
+  centre 4.5 mm.** The range is wider at the top than before, because the focal length is
+  now carried further. This work had guessed that no better read would be found: so it is.
+  - It landed after the 3D step was registered at 2.8, 4.4 and 6.0 mm. By the rule it
+    changes that set only through a registered re-run; the 3D step runs as registered, and
+    the upper extreme at 6.8 mm is an arm for the step that follows.
+  - The 2D sizing's set stands as run. Its high member was 6.0 mm; a shield at 6.8 mm cuts
+    the first harmonic less still, which does not help the signature's second part.
 
 **The two closures on the first harmonic, both orders: a report from phase C's stored numbers
 (2026-11-29, computed after they were seen).** The first harmonic is a linear readout of the
