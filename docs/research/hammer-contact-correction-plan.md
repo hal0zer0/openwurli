@@ -12892,6 +12892,37 @@ side gap: the two ends of its bracket give opposite verdicts for two of the thre
       large swings, to a few percent, and no change of sign.** The reading's side takes
       this: a lasting step in phase is predicted only toward the low end of the height's
       range or with a further lower closure, and its absence says nothing.
+- **The two arms: the result (2026-11-30). The side gap's leverage on C2 is the bass law's own,
+  shield or no shield, and it is all shape.**
+  - *Before the readings:* the two new grids pass the builder's checks; C4 does not move in
+    the three new tables (0.000000 dB); provenance holds. A slip of this work's on the way:
+    the builder's first run stopped at the level-only table on a coding error, after
+    writing the others; it was fixed, the rebuilt tables are byte for byte the same, and
+    the level-only table was then scored.
+  - *The unshielded law, like for like,* C2's margin, dB, with the shipped smoothing (the
+    cubic's within 0.002):
+
+    | | The branch's | Stage 10's | Stage 11's |
+    |---|---|---|---|
+    | Unshielded, drawn gap, 95 knots | −0.102 fail | +0.078 pass | +0.016 pass |
+    | Unshielded, narrow gap | −0.281 fail | −0.102 fail | −0.218 fail |
+    | Narrow less drawn, unshielded | −0.178 | −0.179 | −0.234 |
+    | Narrow less drawn, under the shield | −0.183 | −0.185 | −0.241 |
+
+    - The 95-knot table at h 0.005 agrees with the shipped 511-knot one within 0.0011 dB.
+    - **By the registered line: the side gap's leverage is the bass law's own** (within
+      0.05 dB of the candidate's for all three). **So every earlier verdict at C2 that was
+      read at the drawn gap alone carries the bracket's caveat:** at the bracket's narrow
+      end all three standing instruments fail criterion 2 at C2, with or without the
+      shield.
+  - *The level-only arm:* scaling the drawn-gap candidate's bass laws about rest by the
+    narrow gap's ratio of ranges (1.075) moves C2's margin by +0.0007 dB, where the gap
+    itself moves it by −0.18 to −0.24. **Shape,** for all three, both ways. So an
+    uncertainty in the bass's level does not move this check; the law's shape in the slot
+    does.
+  - *Guesses:* the physics review's two both hold (the same leverage without the shield;
+    under 0.01 dB from level). This work's: the same leverage, yes; "mixed", no.
+  - *Compute:* about 15 minutes.
 - **This work's guesses.** The known answers pass, yes. The control is not neutral, yes, by
   0.002 dB. The knots' density passes, yes. C2's margin more than 0.1 dB from the standing
   table's for every instrument: no at the drawn gap (0.08 to 0.11), yes at the narrow one.
