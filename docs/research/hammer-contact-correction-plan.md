@@ -11257,6 +11257,65 @@ methods reviewer before it runs. Reduced settings; it ships nothing.**
   The centre shield's change in A in 3D lies between −5.2 and −6.2 pF/m; the low shield's
   is larger in size and the high shield's between −4.5 and −5.6.
 - **Cost:** about 120 points; under half an hour, two at a time, one thread each.
+- **Amended at the methods reviewer's pre-run review (2026-11-29), before any point is
+  solved. Its verdict: go once these are written; no bar changes.** It read the tool's
+  change, the drivers and the scorer, and ran the tool's grid builder from its own side.
+  1. *Known answer 3's bar on A can fail with no fault, so its meaning is fixed now.* The
+     notch's edge moves the default x line at 2.72 mm onto 2.725 at every knot, a line
+     inside the fingers' x range; lines are added in y, and at +8 mm the refinement reaches
+     the reed's fine band. With totals of 45 to 55 pF/m a shift of 1e-4 at +8 alone is
+     about 0.005. If the answer fails on A alone with the totals inside their bar: each
+     total's shift at ±8 mm is set against that knot's own change from h 0.1 to 0.05 in the
+     control. If every shift is toward the finer value and no larger than that change, it
+     is the grid and not a fault: A's shift is carried as a stated error, added to the
+     error in h, on every A, change in A and end term, and the study runs. Otherwise it is a
+     fault and the study stops.
+  2. *The comb's path had no known answer:* the first four use whole-cell plates or an
+     ungrounded one, and a wrong mask for the teeth or the strip would pass them all. Two
+     are added before the faces run.
+     - *A record from the grid builder alone,* with no solve: the lines the shield adds and
+       moves at each knot and on each axis, and where each moved line sits; and the shield's
+       grounded nodes counted by region against the registration.
+     - *Known answer 5, nesting,* by the maximum principle on each knot's total, at ±8 mm,
+       top 48, default faces: the total with nothing above but the top is no more than the
+       comb's, which is no more than that of a larger grounded body containing the comb.
+       *A departure from the reviewer's wording, with its reason:* it named a solid plate at
+       the shield's height over the whole cell as the larger body, but at +8 mm the reed
+       passes through where that plate would be. So the larger body is a larger comb (teeth
+       from 1 mm inside the root face, strip to 0.5 mm inside the far face) at both knots,
+       and the solid plate as well at −8 mm only.
+  3. *The joint corner is scored for each readout by itself and signed:* A, and A's end
+     term. The ratio is the joint step over the top's first step. A ratio of zero or less,
+     or of one or more, is not shown converged; otherwise the ratio is taken as at least a
+     half. The verdict is the worse readout's. The noise floor stays.
+  4. *The faces' ratio gets the slab's floor,* because the regime has changed. Between the
+     near plane and a top at 96 mm the slab is 109.3 mm high; its slowest mode decays along
+     the reed as exp(−πL/H), so the ratio per 24 mm step is at least 0.50. Faster modes of
+     the same sign mixed in make the measured ratio rise toward that from below, so a
+     measured ratio under it understates the change still to come. The shielded sequences'
+     ratio is taken as at least 0.50 when the change still to come is sized. The control's
+     slab is about 26 mm, its floor 0.055, which never binds: that is why the earlier test
+     was sound there. The clause that the two ratios agree within 0.1 stays.
+  - *For the record:* the checks in h and of the cap are measured at top 48 with default
+    faces, and the readings are taken at top 96 with faces at 108 mm; their transfer is an
+    assumption. The cap is also checked once where the readings are taken (two points at
+    the shipped 0.5 mm). Beside each height's comparison with the 2D sizing, the 3D tool's
+    own change in its 2D solves on the same lines is printed, for attribution.
+- **The grid builder's record (2026-11-29, no solve; the tool's own point routine with its
+  linear solve replaced by a stub).** At u = −8, 5, 6, 6.5, 7 and 8 mm:
+  - *x:* 37 lines become 41; the default line at 2.720 mm moves to 2.725, inside the
+    fingers' range, at every knot.
+  - *y:* 7 to 26 lines are added. A default line moves by 0.015 mm at three knots: 5.690 to
+    5.675 at 6 mm (inside the reed), 5.690 to 5.675 and 6.690 to 6.675 at 6.5 mm, and 6.690
+    to 6.675 at 7 mm (inside the reed). These are the knots of the reed's passage, which the
+    check in h covers.
+  - *z:* no line is added or moved; the shield's faces at 1.0, 10.9 and 30.4 mm fall on
+    lines of the default grid.
+  - *The shield's grounded nodes,* under a 48 mm top with default faces and under a 96 mm
+    top with faces at 108 mm, at every knot: all lie in the registered regions (teeth at
+    x from 2.725 to 6.0 over z from 1.0 to 10.9; every x over z from 10.9 to 30.4; y from
+    5.675 to 6.675), none elsewhere, none missing, none at a finger or reed node; and the
+    2D section's plate is as registered.
 
 **Stage 10's listening set, registered 2026-11-27 after the instruments stand and before
 anything is rendered or heard** (`local-docs/pickup-rev/stage10/listen/`). Listening is
