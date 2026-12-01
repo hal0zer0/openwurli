@@ -13342,6 +13342,11 @@ installed beside the other builds under its own name, for the maintainer to play
   the physics review, never a target.
 - **Not blind.** The maintainer knows which build is which. A blind comparison would be
   registered on its own.
+- **Installed under the plugin's own name, at the maintainer's word (2026-12-01).** The same
+  build, rebuilt with the plugin's own name and IDs and checked against the same known answer,
+  replaces the 2026-11-25 branch build, so existing projects load it. That build and the
+  separately named one are archived, not deleted. Nothing about the branch changes: its
+  tables and instrument stay as they were until the maintainer's call on the one table change.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
