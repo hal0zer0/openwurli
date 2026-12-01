@@ -14059,6 +14059,52 @@ read.**
     - *Known answers before the clips are given:* each clip's loudness reads −20.0 ± 0.1 LUFS;
       the catch pairs' two files are bit-identical; each real pair's two clips come from the
       named benches (hashes in the key); the shuffle is reproducible from the seed.
+    - **Amended on the methods review and the maintainer's answers (2026-12-01), before any
+      clip is made.**
+      - *Block 1 is not T against Fall.* Fall's clips also differ in harmonic balance past 3 dB
+        at the cells played (at MIDI 80, H2 −3.2 to −6.6 and H5 −3.9 to −6.5 dB at all six
+        notes; at MIDI 127, A1 and C2, H2-H8 −4.3 to −7.6 dB), through the thicker blank's
+        smaller swing, which is lead 2's feature. Fz is not clean either. The survey's
+        across-the-bass verdict cannot certify that two particular clips differ in one thing.
+        **Block 1 is T against Tg: T with modes 2-7 weighted by a gain g in the voice's output
+        sum (the strike still integrates every mode), one g per note and strike, set so that
+        1c at onset equals X2's at that cell** (X2 is 1371's whole instrument, a registered
+        build). Known answers: 1c onset within 1 dB of the target at every clip cell; every
+        H2-H8 re H1 within 3 dB of T's at every clip cell, any exception named and explained
+        before the clips are made; with the gain unset, Tg renders bit-identical to T. Tg is a
+        switch, not an instrument, and cannot ship, so a localized block 1 cannot become "ship
+        1371's bass values on 16652": the ear does not set the felt.
+      - *The maintainer's answers, as chosen:* the reading rules above, "Accept"; their host
+        runs at "48 kHz", so every clip renders at 48 kHz; the session, "All at once": the
+        three blocks in one session, the keys opened together, the gate applied in the
+        reading; if block 0 fails, "No, stop".
+      - **The gate, registered before any key is opened:** if block 0 is not localized toward T
+        (not localized, localized the other way, or catch failed), blocks 1 and 2 have no
+        verdict, and the record reads "the symptom was not reproduced blind under these
+        conditions in 8 trials"; both leads continue on physics.
+      - *Wording and power:* a block that fails reads "not shown in 8 trials", never "not
+        heard" or "no difference". The test is weak by design: a listener naming T on 75 % of
+        trials passes about 1 time in 3 (P(≥ 7 of 8) = 0.37), at 90 % about 0.81 of the time.
+      - *Disclosed:* the maintainer knew both leads and their numbers before listening. Blinding
+        protects against bias toward a build, not toward a feature, so a localized block says
+        "heard reliably, and judged the more synthetic, by a listener who knew what to listen
+        for".
+      - *What the outcomes mean for decision 3:* a localized block 0 is a stated-certain finding
+        against the test build as a whole, not against 16652 alone; a localized block 1 is a
+        finding on the upper modes, sent to the physics review with the felt split, and never
+        picks a felt value; "not localized" is "no objection shown by ear" and is never support
+        for shipping 16652.
+      - *Reported with every verdict:* the breakdown per strike (certain T, certain other,
+        certain no difference, not certain), and each pair's loudness-gain difference, since
+        matching removes the absolute bass level (BS.1770's high-pass is −3.4 dB at 55 Hz, so
+        equal LUFS is only roughly equal loudness in the bass).
+      - *Catch pairs:* in blocks 0 and 1, one at each strike.
+      - *Flags:* the bench's defaults are not the plugin's (volume 0.60, speaker 1.0, tremolo
+        0), so every flag is passed and recorded per clip in the key. Clips are 32-bit float,
+        and each clip's true peak after its gain is recorded.
+      - *The key:* only its sha256 and the seed's are committed before the clips are given; the
+        seed and the key are revealed after the responses are recorded, and the key is never
+        printed to the terminal.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
