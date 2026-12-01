@@ -389,6 +389,36 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
 5. **The layered set's velocity layers are not read for decay shape.** The maintainer's rule,
    restated: the reference recordings are guidelines, with amplifiers, drive and possibly room
    reverb in them, and physics, research, modelling and provable mathematics come first (C3).
+   - **Study P under this rule (2026-11-30; the maintainer delegated the question to the
+     reviewers, and the methods reviewer ruled): covered.** P does not read the layered set's
+     velocity layers, neither as the deciding reading nor as a report.
+     - *The text* names what is read, not the estimator: P reads the decay of the reed's swing
+       from a velocity layer. Narrowing "decay shape" to level-based decay would rest on the
+       reviewers' own theory of the rule's reason; only the maintainer may narrow it.
+     - *The reason reaches P too.* P cancels gain and a constant delay, but not the chain's
+       dispersive phase, the drive's different shaping of the up and down pulses, or a room's
+       reflections over the pulses; all three drift as the pulses widen with the decaying
+       swing, which is what P fits.
+     - *A report-only read is not open to the reviewers:* a report of a decay is still a read
+       for decay. It is the maintainer's to grant, as an amendment to this rule. If granted,
+       the conditions: labelled report-only, never deciding, no input moved by it, the tap
+       bracket applied, and "chain unknown" on every rate.
+     - *The rule's reason is general:* it speaks of the reference recordings, so the
+       reference pack is not a way around it either; any reference recording read for decay
+       needs the maintainer's word first.
+     - **So P's source is the technician's held A1 and C2 at a stated tap, when it comes.**
+       The rule does not touch it: it is not the layered set, a stated chain can be modelled,
+       and a direct recording has no room in it.
+     - *Conditions on P beyond the physics review's five:* (a) the known answer runs the engine
+       through a model of the technician's stated chain, not only the generic bracket; if the
+       tap cannot be stated, the result carries "chain not modelled". (b) The outcome map is
+       stated before reading, including a faster decay than the model's: that goes to the
+       physics review for a sourced mechanism (the support loss), and the floor is never set
+       to the measured rate except under the September standard for identifying one constant
+       from recordings (a physics-derived form, prediction out of sample with a registered
+       tolerance, unit variation as a band, and the maintainer seeing it before it lands).
+       (c) One unit is one unit: every P result is labelled as one instrument's decay, and
+       no golden unit is implied.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
