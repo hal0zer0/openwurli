@@ -13957,6 +13957,29 @@ read.**
       onset), stiffer and less lossy than Wurlitzer's stated intent.
     - Lead 2: a physical cancellation whose depth rests on the shield's unmeasured height, on
       top of the swing's own fold-through.
+  - **Two reports the physics review suggested, registered 2026-12-01 before any build or
+    read, at the maintainer's word ("reports please"). Report only: no bar, nothing picked.**
+    - *The felt split.* Each build is T's scratch tree (16652 on `cand_44d`, with the
+      mode-1-only switch), its tables regenerated from 16652's instrument with one parameter
+      set to 1371's, and the anchor re-held:
+      - Fz, the bass grade's z* (0.44 to 2.24 mm); Fp, its exponent p (2.48 to 2.85); Fm, its
+        hammer mass (1.75 to 2.18 g); Fl, the felt loss τ_d (0.032 to 0.077 ms), which is one
+        value for the whole keyboard, so it also changes the middle and treble; Fb, the bass
+        blank (0.0205 to 0.0245 in), which the physics review did not list but which also
+        differs; and Fall, all five together.
+      - 16652's bass grade runs to MIDI 52 and 1371's to 46, so at MIDI 47-52 the variants give
+        those notes 1371's bass values, which 1371 itself does not use there.
+      - Read as the survey's builds, every feature, both strikes. Reported: each variant's
+        move from T, and how much of T to X2 (the whole instrument) Fall recovers; what Fall
+        leaves is the rest of the instrument (strike points and the other grades).
+      - Known answers: each variant's instrument file differs from 16652's in the named
+        fields only; anchors within 0.01 dB; every bench distinct.
+    - *The shield-height report.* 16652 with the candidate's bass law at a shield height of
+      2.8 and 6.8 mm (`report_28d`, `report_68d`, and the narrow gap's `report_28n`,
+      `report_68n`), beside T and N at 4.4 mm and X1 (no shield, the standing tables). Read:
+      H1's level over 0.2-0.4 s re X1's (the null's depth) and H2-H8 re H1, at MIDI 127 and
+      80, A1-E3, beside the shield's label (its height read from video). Known answers: each
+      build's pickup tables differ from T's; anchors; benches distinct.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
