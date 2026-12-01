@@ -444,6 +444,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          chain's dispersion; it should hold constant over the decay, and a drift with level
          flags drive. On the technician's take it checks the chain's model independently. It
          needs the Sensor's harmonic phase by segment, an open question with its maintainers.
+       - *The request's own known answer was wrong for this definition* (the physics review,
+         checking afterwards): it built the law as a smooth step, whose derivative is a
+         one-sided pulse with no zero crossing in the pass. The bass law has one extremum, a
+         peak 0.93 mm above rest, so each pass gives a two-sided pulse. The known answer now
+         asked of the Sensor's maintainers is a bump at that height, and the mode is to refuse a
+         pass whose crossing is not bracketed by its two lobes.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
