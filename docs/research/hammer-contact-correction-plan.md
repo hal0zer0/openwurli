@@ -419,6 +419,31 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        tolerance, unit variation as a band, and the maintainer seeing it before it lands).
        (c) One unit is one unit: every P result is labelled as one instrument's decay, and
        no golden unit is implied.
+     - **The physics review on the reasons (2026-11-30). The ruling rests on the rule's text and
+       stands; one of its physical reasons is wrong, which matters for the technician's take,
+       since that still passes through the 200A's own preamp and power amplifier.**
+       - *Drive biases nothing if each pass is marked by the signal's zero crossing in the
+         slot,* where the reed sits at the law's extremum. A monotonic memoryless map through
+         zero keeps every zero crossing, hard clipping included; an offset moves a cycle's two
+         crossings alike and cancels in their spacing to first order; a compressor's gain keeps
+         zero crossings exactly. What drive does move are centroids, energy centres and
+         thresholds set at a fraction of the peak: the mirrored passes then shift equal and
+         opposite, which adds to the spacing and drifts with the pulses' height. A crossover
+         dead zone makes each crossing an interval, whose midpoint is taken. **So P's pass is
+         defined as that zero crossing, and the request to the Sensor's maintainers says so.**
+       - *A room is not just noise:* at 65 Hz it decays far faster than the reed, so it acts as
+         one fixed, strongly dispersive filter, whose phase the pulses' spectra move through as
+         they widen; the bias drifts with the swing, the worst member of the chain caveat. A
+         direct tap removes it.
+       - *The checks:* the swing ratio against the late slope does not catch a bias that
+         depends on the swing, since drag bends the curve the same way; agreement between
+         keys fails safe only; agreement between takes catches memory effects only. **The one
+         that catches the linear class is mirror symmetry:** the law is even about each turning
+         point, so after the node's modelled high-pass each harmonic's phase relative to k
+         times the fundamental's must be 0 or a half turn. The departure is the rest of the
+         chain's dispersion; it should hold constant over the decay, and a drift with level
+         flags drive. On the technician's take it checks the chain's model independently. It
+         needs the Sensor's harmonic phase by segment, an open question with its maintainers.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
