@@ -443,7 +443,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          times the fundamental's must be 0 or a half turn. The departure is the rest of the
          chain's dispersion; it should hold constant over the decay, and a drift with level
          flags drive. On the technician's take it checks the chain's model independently. It
-         needs the Sensor's harmonic phase by segment, an open question with its maintainers.
+         needs the Sensor's harmonic phase by segment. *(Corrected the same day: this was first
+         written as "an open question with its maintainers"; the physics review had not in fact
+         sent it. It is now requested, at lower priority than the timing mode, reading the
+         phase of each harmonic against twice the fundamental's, which avoids C2's weak first
+         harmonic, with three known answers: the bump law unfiltered, through the node's
+         high-pass, and through a known all-pass.)*
        - *The request's own known answer was wrong for this definition* (the physics review,
          checking afterwards): it built the law as a smooth step, whose derivative is a
          one-sided pulse with no zero crossing in the pass. The bass law has one extremum, a
@@ -454,6 +459,14 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          is the up pass mirrored in time, so an offset shifts both crossings alike). Its ruling
          stands on the rule's text and, physically, on the dispersive chain and the room, which
          only a direct tap removes.
+       - *The Sensor's maintainers have started the timing mode* to this specification (2026-11-30;
+         about two to three days; the methods reviewer checks the specification before any
+         code). They offer, free, the swing's top crossing against the pair's midpoint as a
+         check of mirror symmetry. The physics review sizes it: near the top the law is nearly
+         flat, so that crossing is 5 to 880 times shallower than the passes, and an offset of
+         1 % of a pulse's peak moves it by 0.04 to 1.7 ms against microseconds for the passes.
+         Above about 3 mm of swing it reads offset and slow wander, not dispersion: **it is
+         reported, never gated on.**
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
