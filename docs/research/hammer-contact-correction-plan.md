@@ -13847,6 +13847,12 @@ read.**
     size. Only then is a blind comparison registered, one lead at a time. The grid builds
     already isolate them: T against X2 differs in the upper modes alone (the instrument), T
     against X1 in the harmonic balance alone (the tables).
+  - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
+    the bass fundamental was lacking in the current plugin." Not said with certainty, and given
+    after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
+    agrees in direction with lead 2 and with the note of 2026-11-25 on the swing (study A2b: the
+    bass fundamental peaks at velocity 32 and is 16-17 dB down at 127). Only the blind
+    comparison of T against X1 can say whether that is what is heard.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
