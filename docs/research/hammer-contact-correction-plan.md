@@ -14140,9 +14140,9 @@ read.**
       >
       > And the third note in both A and B, in all pairs so far, has a strange ringing harmonic
       > over it
-      - Asked in return, with nothing about the key: the block, and each pair's answer to the
-        registered question (A, B or none, certain or not); the bark notes stay on record
-        beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
+      - The block, added by the maintainer verbatim: "this is all block 0 so far".
+      - Asked in return, with nothing about the key: each pair's answer to the registered
+        question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
       - *Ear note, a symptom, not part of the comparison:* "a strange ringing harmonic" on the
         third note (E2 in every block's sequence), heard in both clips of every pair so far, so
