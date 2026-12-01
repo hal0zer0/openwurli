@@ -13901,7 +13901,12 @@ read.**
     four rows the old one had silently left unread through the same panic (X1 A2 at MIDI 80
     late, X2 D3 and E3 at MIDI 127, N C2 at MIDI 127 late); no other value moves, no R, B, T or
     split row is among them, and no verdict changes. The old-Sensor files are kept beside the
-    new (`features_sensor08d0e67.json`).
+    new (`features_sensor94b9ff5.json`). *Provenance, corrected by the Sensor's maintainers:*
+    every Sensor build from 2026-11-26 14:41 reported its source as `08d0e67-dirty` (a stale
+    ref in its build script, since fixed); the survey's reading ran on 94b9ff5 and the re-read
+    on fd8893b, whose decay code is the committed fix's (5c757bd). The binary's own hash
+    (`instrument_exe_fnv1a64`) was always exact; the survey did not store it, so the build is
+    named from the maintainers' account and the dates.
   - **Bq and Bs: result (2026-12-01).** Known answers pass: Bq's 64 notes' multiples are the
     squares of B's, Bs's offsets are 0.9.1's function verbatim, both anchors hold (−55.6435 and
     −55.6399 dBFS); the 1c synthetic check through the renders' 32-bit integer path reads
