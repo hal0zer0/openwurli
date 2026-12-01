@@ -14146,6 +14146,8 @@ read.**
         mapping, block 0's pairs 1-3 read A, B, A as more synthetic; certainty not yet stated,
         so none counts yet. Told, from the registration and nothing in the key: within a pair
         both clips play the same notes at the same velocity.
+      - Then, verbatim: "Block1 renders sound very similar to me". A note on the block, not
+        per-pair answers; none counts yet.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
