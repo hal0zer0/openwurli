@@ -14410,6 +14410,43 @@ read.**
           fold only near the top. Of the clips heard, block 0's described pairs and block 2
           were at MIDI 127, and half of blocks 0 and 1 at MIDI 80, where T's H2 still stands
           14 dB above H1 at A1 (0.9.1: 17 dB below).
+        - **The methods reviewer on the statement (2026-12-01).**
+          - *Not the registered reject, but a certain response under decision 8's own words,*
+            with its conditions recorded beside it (un-blind, after the numbers, levels
+            unmatched, 0.9.1 heard from memory and use). The mapping's "how it is heard" part
+            is unmet, and A8 has had no registered candidate since the ruling under t1034 (T is
+            route (a)'s configuration, not "the candidate"). Its meaning is the one registered
+            for block 0: **a certain finding against the test build as a whole**, not against
+            16652 alone; the comparison cannot separate the hammer revision, constant Q, the
+            instrument and the tables.
+          - *What it sends back:* not the bass hammer's ranges or priors by ear (principle 5;
+            nothing physical moves before a measurement). To the physics review, the velocity
+            dependence: what sets the speed at which the bass enters the fold (H1 peaks at
+            velocity 32 in A2b, struck at about 0.46 m/s): the bass mass and strike point
+            (physics), the law's width and the pickup's era (physics), and **the velocity map,
+            the one candidate that is not physics** (hammer.rs: "a controller convention, not
+            tuned"; log-linear, 0.25 m/s at MIDI 1 to 2.9 at 127, so MIDI 64 strikes at about
+            0.85 m/s and MIDI 100 at about 1.7, against the held sources' forte-to-fortissimo
+            0.9-1.7 m/s on one rig and forte 1.7-2.2 m/s by the key route: MIDI 64 already
+            strikes about at one source's forte). The map's shape is the maintainer's, like its
+            top, and moves no physical input; but it is global, the complaint is about the bass,
+            and anything else that reads through its shape must be listed before the shape is
+            relied on as free. The physics review is to give the held sources' pp, mf and ff
+            hammer speeds, so any choice of map is made against figures. A picture of H2 re H1
+            by velocity layer on the reference set is admissible as direction only.
+          - *Decision 3 under route (a):* the maintainer has said, certain, they would rather
+            have 0.9.1 than route (a)'s configuration (T and N read the same in the survey). So
+            route (a) is off as a release unless they say otherwise, and decision 3 needs no
+            amendment, since nothing is proposed to ship; the same words name "post-hammer", so
+            the branch's own instrument is not preferred either, though unheard against 0.9.1.
+            One line is put to them to confirm: "0.9.1 stays the release, and nothing from the
+            branch ships until the bass is re-examined?"
+          - *A short blind confirmation, worth offering and not pressing:* 0.9.1 against T,
+            bass A1-E3, 4 pairs at MIDI 64 and 4 at MIDI 100, 2 catch pairs, the 2026-12-01
+            machinery, asking the statement's own question ("which would you rather use on a
+            recording?"), with the meanings registered before it runs; no fewer than 6 real
+            pairs. It changes no decision now; it would make the finding a registered blind one
+            and test its velocity dependence.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
