@@ -14556,6 +14556,25 @@ read.**
               or only a lower bound. It is requested with its uncertainty and the swing read's on
               the same scale, and goes to the physics review to weigh. Report only: it bounds
               nothing until the physics review says how far it can, and no parameter moves.
+            - **The read (2026-12-01, the source holder's arithmetic on its frames):** the crown
+              apex moves 53 ± 3 px between the two captures (5.6-6.3 mm at 0.106-0.118 mm/px),
+              taken as consecutive captures 4.167 ms apart (240 fps at 1/8, inferred), so
+              **1.42 m/s** (1.35-1.50 over the scale; ±0.27 m/s rms if the export timing
+              scatters; 0.71 m/s if a capture is missing, which the hold pattern and a
+              restitution check disfavour). It spans let-off (the crown 7.9-8.8 mm below the reed
+              at the first capture, 2.3-2.5 mm at the second), so it is a mean through let-off.
+              Lower bound to contact: at least 0.46-0.58 m/s. The swing on the same scale: 4.0-5.0
+              mm zero-to-peak at the fingers (68-94 px peak to peak), its extrapolation to the
+              fingers dominating at ±16 %. The scale and the camera's pitch cancel in the ratio:
+              **swing per unit hammer speed 2.7-3.7 mm per m/s (3.0-3.3 at the middle tip
+              position)**, doubling if a capture is missing. Assumed: the title's 240 fps, A1 by
+              the reed's length, square pixels and no tilt, the hammer and reed in one plane.
+            - *Beside the model (my arithmetic, for the physics review to check):* swing is about
+              linear in speed, and the model's A1 swing at MIDI 127 (2.9 m/s) is 9.1 mm on the
+              branch's instrument (3.1 mm per m/s) and about 10.8 mm on 16652 (3.7). Both lie inside
+              the one real strike's 2.7-3.7. Taken at face value, that one strike does not support a
+              bass swing per unit speed 3-6 dB too high; with a missing capture it would point the
+              other way. Weighed by the physics review before it is read as anything.
             - *Its open point is already closed in the record:* it asked whether the technician's
               paper gap might have been read at the root of an angled (late) bass finger. That
               reading (the video evidence's row 2a) was withdrawn on 2026-09-25 as a wording slip,
