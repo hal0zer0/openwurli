@@ -14189,6 +14189,48 @@ read.**
       at 18-21 dB under H1, a strong inharmonic set that would read as a ringing tone. In R's
       E2 clip nothing comparable stands above −55 dB re H1 beyond the decay run's skirts and
       the tremolo's sidebands, so the ringing heard in R's clips is not explained. Open.
+    - **The physics review on the swing (2026-12-01, answered while the maintainer was logged
+      out; nothing run, nothing picked).**
+      - *No sourced figure caps the bass swing from above.* The one real strike held (one A1,
+        frame-measured, 4-5 mm at the fingers, speed unknown) bounds nothing. The let-off
+        pushes the other way: by the physics review's own threshold (a judgement), 16652's
+        F#2 meets the 3.2 mm let-off from 2.84 m/s against its fastest key's 3.49, so its bass
+        swing could fall only about 1.8 dB (4.3 dB at the manual's 2.4 mm end) before that
+        term fails, not the ~12 dB back to 0.9.1. Neither the 1955 finger design nor fatigue
+        bounds it.
+      - *What sets the real swing:* hammer speed (swing about ∝ v, and MIDI 127's 2.9 m/s rests
+        on one route), hammer mass (nearly linear, unmeasured), the strike point (moving it
+        toward the screw is how later models tamed the bass; 16652's 0.48 agrees with the A1
+        frame's 0.50). The felt matters little to mode 1 (the split agrees: Fz moved the upper
+        modes, not feature 5). The sourced bass blank is .020 in unground, so 16652's thinner
+        blank is the better-sourced one and Fb's 11-16 dB is not a remedy. The let-off sets
+        nothing.
+      - *The law's side:* what was heard is the fold's bandwidth and peakiness, which goes
+        roughly as swing over the band's width; block 2 changed H1's depth, which goes as swing
+        over the law's odd part, and was not heard as different. The finger thickness band
+        moves the width only 1-2 dB in swing terms. The era is the bigger lever: from about
+        mid-1978 the bass fingers angle up 20-30°, which widens the law and lowers the fold at
+        a given swing; the model is the early flat pickup. **Open: is either reference unit's
+        era known?** The factory's remedy for a harsh note is to bend the pickup ends up
+        1/32-1/16 in (manual p. 33): the offset, not the hammer.
+      - *Ear history,* bracketing the fold, not the swing (the builds differ in law as well):
+        capped at 1.6-1.9 mm (2026-09-27), "a little light on the bass"; 0.9.1 at 2.0-2.5 mm,
+        "more real" then and "smoother with mild bark" now; T at 10-10.8 mm, "pushing it too
+        hard".
+      - *Its lean, a judgement at about 55 %:* the bass swing at MIDI 127 is high by a few dB;
+        past about 4 dB the let-off evidence resists, and the rest of the bark would lie in the
+        law or in the comparison.
+      - *Offered, not started:* a report of H2-H8 re H1 at A1-E3 on X1 and T at MIDI 127, 109
+        and 91 (0, −3 and −6 dB of swing), with its own pre-registered expectation (about 65 %:
+        on X1 the 6 dB cut lowers H6-H8's power re H2 by more than it moves H2 re H1, at 4 or
+        more of 6 notes).
+      - *The E2 ringing in R, a candidate:* 0.9.1's bass ff swing (E2 about 2.4 mm) sits just
+        past the band's far face (1.87 mm), so each decay passes back through the fold's onset,
+        where harmonic levels move non-monotonically (0.9.1's own C2 at v127 rises +4.2 dB,
+        peaking at 1.5 s). A harmonic that rises or holds while its neighbours fall rings over
+        the note, and a search off the harmonics would miss it. Next read: H1-H8 tracks of R's
+        E2 clip over the whole clip, then the same note at the bench tap; if neither shows it,
+        it is a playback question, not physics.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
