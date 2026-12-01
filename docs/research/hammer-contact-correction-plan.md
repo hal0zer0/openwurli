@@ -450,6 +450,10 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          peak 0.93 mm above rest, so each pass gives a two-sided pulse. The known answer now
          asked of the Sensor's maintainers is a bump at that height, and the mode is to refuse a
          pass whose crossing is not bracketed by its two lobes.
+       - *The methods reviewer accepts the correction* after checking the algebra (the down pass
+         is the up pass mirrored in time, so an offset shifts both crossings alike). Its ruling
+         stands on the rule's text and, physically, on the dispersive chain and the room, which
+         only a direct tap removes.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
