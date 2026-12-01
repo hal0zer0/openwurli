@@ -14483,6 +14483,29 @@ read.**
             answer A2b's 32, 32, 48; its own pre-registered expectation (about 65 %, at 2 or more
             of 3 notes): the peak moves up by 2.5-5.5 dB of speed at +0.8 mm and 5-8.5 dB at
             +1.6 mm.
+          - **The maintainer's answer on the dynamic (2026-12-01, verbatim):** "THis isn't really
+            about me choosing anything. If we have nothing to go on, go with minimal at soft.
+            Ideally this is determined by our notes on the positions and sizes of components
+            etc". So it is not a choice: "minimal at soft" stands as the fallback only where
+            nothing else exists, and the onset is to come from the geometry. The physics review's
+            figures put the model's bass onset at about p already, so the fallback alone moves
+            little.
+          - **The rest-gap report, registered 2026-12-01 before any build or read ("Yes, run
+            it"). Report only: nothing picked, no default moved, the methods rulings stand.**
+            - *Builds:* B, and B's scratch tree with `PICKUP_REST_OFFSET_MM` at 0.885 and
+              1.685 mm (+0.8 and +1.6, the manual's 1/32-1/16 in bend as the physics review reads
+              it for a bass reed). The constant is global; only bass notes are read, so the
+              treble's change does not enter.
+            - *Read:* study A2b's own tool (`tools/fold_onset.py`, its known answer first) at
+              A1, C2 and C3: the lowest MIDI velocity at which the fundamental is within 0.5 dB of
+              its maximum, on a grid of every second MIDI velocity (about 0.34 dB of hammer
+              speed), converted to hammer speed through the velocity map, and the move in dB of
+              speed from 0.085 mm.
+            - *Known answer:* B at 0.085 mm on A2b's registered grid (16, 32, ... 127) reproduces
+              32, 32 and 48.
+            - *The physics review's expectation,* reported against it: at 2 or more of the 3
+              notes, the peak moves up by 2.5-5.5 dB of speed at +0.8 mm and by 5-8.5 dB at
+              +1.6 mm.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
