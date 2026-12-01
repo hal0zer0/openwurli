@@ -13894,6 +13894,14 @@ read.**
     - *Read:* B to Bq and B to Bs by the "moved" rule, for every feature. A move that reverses
       part of R to B assigns that part to the decay law or the scatter; what remains of R to B
       belongs to members 1, 2, 5 and 6, which cannot be split.
+  - **The Sensor's fix (2026-12-01).** The decay mode's panic was a weak growing pole walked to
+    the origin in the fit's refinement; its maintainers fixed it the same day (a non-finite
+    matrix now gives the band's `numerical` refusal; a pole at the origin is counted, never a
+    partial). Re-reading features 1 and 4 on every model row with the fixed Sensor changes only
+    four rows the old one had silently left unread through the same panic (X1 A2 at MIDI 80
+    late, X2 D3 and E3 at MIDI 127, N C2 at MIDI 127 late); no other value moves, no R, B, T or
+    split row is among them, and no verdict changes. The old-Sensor files are kept beside the
+    new (`features_sensor08d0e67.json`).
   - **Bq and Bs: result (2026-12-01).** Known answers pass: Bq's 64 notes' multiples are the
     squares of B's, Bs's offsets are 0.9.1's function verbatim, both anchors hold (−55.6435 and
     −55.6399 dBFS); the 1c synthetic check through the renders' 32-bit integer path reads
