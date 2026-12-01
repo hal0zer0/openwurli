@@ -14248,6 +14248,31 @@ read.**
         at least 3 dB/s slower than the median of the other seven. T's E2 is read the same way,
         beside it. If no harmonic qualifies on either path, the ringing is recorded as a
         playback question for the maintainer, not physics.
+    - **The two reports: result (2026-12-01; `swing_e2.json`).**
+      - *The swing report.* Known answer passes (the MIDI 127 cells reproduce features.json to
+        0.000 dB). **The physics review's expectation is not met: 0 of 6 notes.** On X1 the 6 dB
+        cut moves H2 re H1 by −6.9 to −9.2 dB and the power sum of H6-H8 re H2 by only −3.5 to
+        −4.1 dB; on T, H2 re H1 by −11.9 to −23.7 dB and H6-H8 re H2 by −3.8 to −4.6 dB. So a
+        smaller swing chiefly restores the fundamental against H2, and only modestly narrows
+        how far the harmonics reach.
+        - Picture beside the units (A1 at ff: the reference set +11.9; D2: the second unit +9.4):
+          X1's H2 re H1 at A1 is +19.1, +15.8 and +12.2 at 0, −3 and −6 dB of swing; T's +42.6,
+          +29.4 and +18.9.
+      - *The E2 ringing read.* **The default-path reading is void by a registration fault:** the
+        clips' tremolo (depth 0.5) modulates every harmonic by 1-2.5 dB, so every harmonic
+        meets the 1 dB rise rule; the rule did not allow for tremolo. The bench tap (no
+        tremolo) reads:
+        - R at MIDI 127: H1 rises +2.7 dB after the attack, peaking at 1.23 s, and H4 +2.2 dB,
+          peaking at 0.51 s; at MIDI 80, H2 rises over the sustain (+8.8 dB/s over 0.3-2.0 s)
+          while the others fall at 5-26 dB/s. **So 0.9.1's E2 does carry harmonics that swell
+          after the attack, the physics review's mechanism (the decay passing back through
+          the fold's onset), and the ringing is physics, not playback.**
+        - T at MIDI 127: H1 climbs +30 dB out of its null over the note and H3 +10 dB; at MIDI
+          80, H1 +9 dB and H6 +4 dB.
+        - *Post hoc, not registered:* the swelling is not unique to E2. In R at the bench tap,
+          H1 and H4 swell at C2, D2, E2 and G2 at MIDI 127 (H4 +7 dB at C2 and D2), and H2
+          rises at MIDI 80 from D2 to A2 (+2 to +12 dB/s, +22 dB at A2). Why E2 is the note
+          heard ringing is not explained.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
