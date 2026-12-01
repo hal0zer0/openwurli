@@ -765,6 +765,14 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        own source: the reed's decay at C2, which now decides criterion 2 there for every
        instrument near the central target (see "The selection loop under the candidate").
        If it was already among the questions sent, it is not asked twice.
+     - *Added to the list by the maintainer, 2026-11-30, held with the rest:* **the reed bar
+       pickup's total capacitance**, read with an LCR or capacitance meter, power off, across
+       the pickup's lead (the plate) to ground with the lead lifted from the preamp's input,
+       stating the meter, its test frequency, and whether the reeds were in place. The engine's
+       240 pF is a single outside figure of low confidence; over its plausible 150 to 400 pF
+       the pickup network's corner moves from 1095 to 653 Hz. That spread is the largest error
+       term in study P (up to 0.04 dB/s in a fitted decay rate), and the corner shapes every
+       note the engine renders.
    - **The measurements, as the physics review would ask them of a technician (2026-11-26). All
      optional, in order of worth. If only one is done: B and C on one middle hammer (key 30),
      since nothing else constrains that grade.**
