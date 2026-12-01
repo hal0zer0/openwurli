@@ -14164,6 +14164,31 @@ read.**
       - **So the registered reading cannot be applied:** no block has per-pair certain answers,
         and no verdict, localized or not, is recorded for any block. What follows from here is
         the maintainer's stated impression, labelled as such, and picks nothing (decision 8).
+    - **The key, opened after the responses were committed (4e083e6):** its sha256 and the
+      seed's match those committed before the clips were given.
+      - Block 0's pairs 1-3 were all R against T at MIDI 127 (T as A, B, A). The clip the
+        maintainer called the barkier and more synthetic was T in all three; certainty was not
+        stated, and 3 pairs fall short of the rule's 6, so this is not a verdict.
+      - The loudness gains differ within a pair by 0.16 dB (R/T at MIDI 80), 0.46 dB (R/T at
+        127), and 0.01 dB in blocks 1 and 2. At equal loudness T's clips peak higher: T at MIDI
+        127 −1.73 dBTP against R's −4.81 (Tg −2.23, H68d −2.68).
+    - **Post hoc, the maintainer's impressions read against the key (not a registered result):**
+      blocks 1 and 2 hold only T and builds made from it, and the maintainer heard "the heavy
+      buzz/bark" in all of them and no difference within either block. So the buzz is not what
+      Tg turns down (the upper modes, lead 1) nor what the shield's height changes between 4.4
+      and 6.8 mm (the depth of H1's null at A1-Bb2). What T, Tg and H68d share against R is
+      the fold: the reed's bass swing carried far through the pickup's field, H2-H8 standing
+      8-45 dB further above H1 than in 0.9.1 (from R to B, 8-22 dB, through the hammer
+      revision's swing, on the standing tables), and a spikier waveform. The maintainer's word
+      for it is "pushing it too hard". Both units' H2 re H1 sits below the branch's (A1, MIDI
+      127: the reference set +11.9, B +18.1; the second unit at D2 +9.4, B +16.5). This points at
+      the bass swing, the question workstream C names, and goes to the physics review.
+    - **The ringing over the third note (E2), looked into after the responses (post hoc):** in
+      T at MIDI 127 the upper modes' cluster at E2 lies almost midway between harmonics (lines
+      at 614, 780, 944, 1027, 1192 and 1357 Hz, each about 0.46·f1 from the nearest harmonic)
+      at 18-21 dB under H1, a strong inharmonic set that would read as a ringing tone. In R's
+      E2 clip nothing comparable stands above −55 dB re H1 beyond the decay run's skirts and
+      the tremolo's sidebands, so the ringing heard in R's clips is not explained. Open.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
