@@ -13308,6 +13308,94 @@ loop runs.**
   - *The methods reviewer reproduced all four from the outputs and accepted the record*
     (the lowest reading of all, 15223's at 6.8 mm, narrow gap, without smoothing: +0.074).
 
+**What may ship without the decay measurement: the methods reviewer's ruling (2026-12-01).**
+Asked after both halves of the question at the loop's acceptance were answered: physics gives
+2.38 dB/s at C2 as a lower edge only (the papers above), and the maintainer has no route to a
+measured decay on any known timescale.
+- **Two premises.**
+  - *A8 is not open.* Its step-3 rule reports a target that finds none as failed, and the loop
+    returned that under the both-ends gate: A8's registered result is no candidate. Whatever
+    ships now is a decision outside A8's rules, labelled so, and never "A8 closed with a
+    candidate".
+  - *A hold is not the conservative route.* It keeps the branch's instrument, which under the
+    candidate law fails criterion 2 at C2 in all 24 readings at both gap ends (−0.24 to
+    −0.03 dB) and comes from the identification built on the refuted mode-2 rule. So holding is
+    a timing choice, the maintainer's, not a methods-safe default.
+- **The routes.**
+  - *A corner (12794 or 15223): out.* They are the nearest passers to their own targets, not
+    A8's. Shipping one uses a selection rule chosen after seeing which pairs pass; the gate
+    selects C2's ff swing and through it mainly the bass hammer's mass, so a corner would set
+    that mass from the unsourced 3.0 dB/s floor while the decay rate is the first suspect,
+    which is the tuning ruling 4 and method change 5 exist to stop; and nothing chooses between
+    the two.
+  - *Any change to criterion 2 (bar, floor, notes, gate or ends): out,* its effect having been
+    seen. It is admissible only as a factual label: at C2, near the posterior's centre, the
+    verdict lies inside unmeasured inputs (the bass gap and the decay rate). Study P stays the
+    route to the floor under its conditions; the floor is never set to a measured rate except
+    under the September standard.
+  - *Stage 11's pick, 16652 blank-pickup: the defensible instrument if anything ships before P,*
+    recommended over a hold on the merits. It is not a new pick (the loop's known answer
+    reproduced it exactly), it comes from the corrected posterior, and it passes all 12
+    readings at the drawn gap (+0.09 to +0.12) and fails all 12 at the narrow end (−0.13 to
+    −0.16), where the branch's instrument fails everywhere. **But decision 3 as recorded
+    blocks it** ("where some admitted instrument passes criterion 2, a candidate that fails it
+    is blocked"). Shipping it needs the maintainer to amend decision 3 for this release, in
+    words recorded verbatim, for a reason that holds without listening: the one seen is
+    decision 3's own goal, letting the check stand while getting as near 1:1 as we can, which
+    a hold cannot serve and a corner is excluded from. Decision 8 applies: the maintainer has
+    played this build since 2026-12-01 and no ear response is cited; if the ear is the real
+    reason, the record says so plainly, as their call against decision 8.
+- **The bass gap the tables ship with is a physics default,** put to the physics review: the
+  test build's drawn figure was this work's choice, while the physics review's last word was
+  that the narrow end is the likelier bias (judgement) and no point inside is picked. It is to
+  be reasoned on physical grounds alone, with the record stating that 16652's margins at both
+  ends have been seen, and never chosen to let 16652 pass. Either end is admissible as a
+  labelled judgement; a midpoint is not. Whichever ships, 16652's criterion 2 status there
+  leads its label; at the narrow end it reads "fails criterion 2 at C2 at its own shipped
+  settings" (−0.14 against the branch's −0.23), and the amendment's reason must carry that.
+- **D1 is the maintainer's text, and carrying the drawn gap does not meet it.** Two facts for
+  that decision:
+  1. The decisions are coupled one way. Every stage 8-11 bench and gate ran on the
+     technician's gaps for reeds 21-64, so 16652 ships with the table change or not at all.
+     The table change with the branch's instrument re-scored is D1's own design and methods
+     does not block it, but that instrument fails C2 at both ends.
+  2. If the drawn value ships, the 1.2 dB step at reeds 20|21 ships too: D1 kept it out "in the
+     meantime", and it marks which sections were measured, not a feature of a 200A. The
+     reviewer expects the candidate law to keep it (the bass is held at the standing table's
+     rest value), to be confirmed in the attribution table. It is labelled, shown in the
+     keyboard balance, and never closed by picking a value. A later answer from the technician
+     would be a second table change with its own attribution table: effort, not correctness.
+- **To register under 16652, before anything runs** (A9 as written, plus):
+  1. identity known answers: the ported tables and instrument match the scored build's
+     (`4e5b7c70…`, `224dce1d…`, or the port's own hashes, recorded) with the re-held target;
+     C2's and C4's margins reproduce within 0.01 dB, or the port stops;
+  2. every registered check re-scored on the ported build at the shipping gap and at the other
+     end of the bracket, both reported;
+  3. rule 8's difference table for 16652 against the branch's instrument if not already on
+     record (the keyboard balance with the 20|21 step, the soft-treble table, the p corners 2.2
+     and 3.5, both E1 top-reed geometries) and its contact list;
+  4. the label in full: stage 11's registered pick, carried, not a pass of A8's rules (blocked
+     by the both-ends gate; the candidate target found none among 25), shipped on the
+     maintainer's amendment of decision 3 (date, words, reason); criterion 2 at C2 at both ends
+     with P's threshold (+0.19 dB/s); the corners passed and were not taken, for the reason
+     above; unmeasured: the bass side gap, the bass reed's decay rate, the bass hammer's mass,
+     the shield's height (4.4 mm, read from video), the lower closure, the tip gap and the far
+     side (near plane alone); the 3.0 dB/s floor unsourced, the sourced lower edge 2.38 dB/s;
+     the felt not identified, T2 not scorable, E1's treble geometry open;
+  5. re-open conditions and their outcomes: the technician's bass gap re-reads A8's gate at
+     that gap alone; a decisive P applies P's own outcome map; if 16652 is then blocked at the
+     registered floor, A8's loop re-runs under its rules and the shipped instrument may change
+     in a later release, which the release notes say;
+  6. the independent review of the diff, as in A9.
+- **Under a hold the label is:** A8 returned no candidate; the branch's instrument stays,
+  failing criterion 2 at C2 at both gap ends in all 24 readings; the tables wait under D1; the
+  bass gap and P's source have no date.
+- **For the maintainer:** whether to amend decision 3 for 16652 or hold; whether to amend D1's
+  "after the technician's answer"; and when to release. **For the physics review:** the bass
+  gap value the tables ship with.
+- *Also 2026-12-01:* the request to the Sensor's maintainers for the at-strike level (decision
+  2's wait) is withdrawn; it had gated nothing since decision 6.
+
 **A test build for the maintainer, registered 2026-12-01 before it is built or heard. It is
 not a candidate, a pick or a table change: the branch's engine with the best data in hand,
 installed beside the other builds under its own name, for the maintainer to play.**
