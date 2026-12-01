@@ -14231,6 +14231,23 @@ read.**
         the note, and a search off the harmonics would miss it. Next read: H1-H8 tracks of R's
         E2 clip over the whole clip, then the same note at the bench tap; if neither shows it,
         it is a playback question, not physics.
+    - **Two reports, registered 2026-12-01 before any render or read, at the maintainer's word
+      ("continue", after both were offered). Report only: nothing picked, no parameter moves.**
+      - *The swing report.* X1 (16652 on the standing tables) and T, at A1, C2, E2, A2, C3 and E3,
+        at MIDI 127, 109 and 91 (2.90, 2.04 and 1.44 m/s on the velocity map: 0, −3 and −6 dB of
+        swing), rendered and read as the survey's feature 5 (bench preamp tap, 44.1 kHz, H2-H8 re
+        H1 over 0.2-0.4 s). Reported per cell: H2 re H1, and the power sum of H6-H8 re H2.
+        The physics review's own pre-registered expectation (its judgement, about 65 %): on X1
+        the 6 dB cut lowers the power sum of H6-H8 re H2 by more than it moves H2 re H1, at 4
+        or more of the 6 notes. Known answer: the MIDI 127 cells reproduce features.json's
+        feature 5 for X1 and T within 0.05 dB.
+      - *The E2 ringing read.* R's E2 (MIDI 40) at MIDI 127 and 80, through the plugin's default
+        path as in the clips (48 kHz) and at the bench tap (44.1 kHz): H1-H8 tracked by the
+        Sensor's partials mode over 5 ms to 2.45 s. A harmonic is a ring candidate if it rises
+        by 1 dB or more after 0.15 s, or if its level over 0.3-2.0 s, fitted with a line, decays
+        at least 3 dB/s slower than the median of the other seven. T's E2 is read the same way,
+        beside it. If no harmonic qualifies on either path, the ringing is recorded as a
+        playback question for the maintainer, not physics.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
