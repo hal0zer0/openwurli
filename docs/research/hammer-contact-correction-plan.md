@@ -14127,6 +14127,26 @@ read.**
       `18dca4f755e3e6bc5962b807bab16443fccb142af28be3ea5cbf0453bffe6959`; seed sha256
       `f24da8a1bc2369721d4d82e4daca054543649b04a1f141690babff1104f1d092`. The responses are
       recorded here verbatim before the key is opened.
+    - **The maintainer's first notes (2026-12-01, verbatim, key unopened; the block was not
+      named and the registered question not yet answered, so none counts yet):**
+      > pair 1: A has much more dirty bark, B is generally more pleasant. Unless the velocity
+      > was very high, it sounded like it was on the edge of clipping or had just been hit
+      > really hard on the key
+      >
+      > 2: B had all the bark, again it sounded like either too much or just very high velocity
+      >
+      > 3: A has all the bark, B has little. Each of these tests sounds pretty much the same in
+      > that we have one shouting "BEOWWWWW" and one chill "booooow"
+      >
+      > And the third note in both A and B, in all pairs so far, has a strange ringing harmonic
+      > over it
+      - Asked in return, with nothing about the key: the block, and each pair's answer to the
+        registered question (A, B or none, certain or not); the bark notes stay on record
+        beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
+        gain), and some pairs are at full velocity by design, as registered.
+      - *Ear note, a symptom, not part of the comparison:* "a strange ringing harmonic" on the
+        third note (E2 in every block's sequence), heard in both clips of every pair so far, so
+        it is common to both builds of each pair. It is looked into after the responses are in.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
