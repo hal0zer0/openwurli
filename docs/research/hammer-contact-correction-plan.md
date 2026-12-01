@@ -13221,6 +13221,46 @@ same pairs the census found. Five of the seven gating targets end with none.**
   - **Any further step heavy on the engine** comes to the methods reviewer with a statement of
     which unmeasured input it changes and what outcome would decide something: the check
     the maintainer asked for.
+- **The physics review on the decay question (2026-11-30). A correction to the premise first:
+  recordings held do reach below MIDI 50.** The reference set covers true A1 to E3, and the
+  reference pack holds true D2, F#2 and Bb2. What none of them gives is the reed's swing apart
+  from the pickup, which is what the question needs. (This work, the methods reviewer and the
+  physics review's own earlier note had all written "no recording below MIDI 50".)
+  - **The test exists: study P** (registered 2026-11-24 in the revision record). It reads the
+    reed's swing from the spacing of the two slot passes in each cycle, so the band's position
+    and the chain's gain cancel, and fits nothing. Its sources: the reference set's top layer
+    at its bass keys, and the technician's held A1 and C2 when they arrive. It waits on a
+    per-cycle timing mode of the Sensor, requested from its maintainers on 2026-11-24 and not
+    yet answered. *Whether reading the reference set's top layer this way falls under the
+    maintainer's rule of 2026-11-26 (its velocity layers are not read for decay shape) is the
+    maintainer's call;* P was registered two days before that rule.
+  - **What P would now need, before any reading:**
+    1. *Thresholds registered first.* To reach zero margin at the narrow end, C2's linear decay
+       must be faster than the 3.0 dB/s floor by +0.19 dB/s for stage 11's pick, +0.23 for
+       17090, +0.09 for stage 10's centre and +0.46 for the branch's instrument (drag's
+       dependence on amplitude ignored, so these read slightly low).
+    2. *A resolution bar:* P's registered read (1 dB/s at two keys) is four to ten times too
+       coarse; the total error at C2 must be under 0.1 dB/s, or it reads "not decisive".
+       Counting alone allows 0.03 to 0.05 dB/s over about 130 cycles.
+    3. *The chain is the limit:* its dispersive phase skews the mirrored passes, and the skew
+       drifts as the pulses widen with the decaying swing. So the engine's known answer runs
+       through a bracket of taps (high-passes at 20 to 200 Hz, low-passes at 3 to 15 kHz), and
+       C2's rate decides only if it spreads by less than 0.1 dB/s across them.
+    4. *Two readings:* the swing's ratio across criterion 2's own windows, which needs no band
+       position, and the late span's slope, where drag is least; both set against the three
+       instruments' reed taps, registered first. C2 decides; A1 to E3 are read as a guard
+       against one odd key.
+    5. *Tooling:* the Sensor's existing interval mode is not P's estimator (its crossings move
+       with the pulses' width and height); P needs each cycle's pass centres as a time series.
+  - **Physics alone cannot decide it.** The held laws give 2.38 dB/s; the rest is the clamp's
+    support loss, which nothing held sizes. The thresholds ask for a support Q of 2,100 to
+    2,500 against 2,900 at the floor, a question of 13 to 27 % on a joint's loss that no
+    handbook settles. So the physics answer to the question above is a lower edge only:
+    2.38 dB/s. Published decays of other clamped steel reeds near 65 Hz could at most
+    bracket the total; the physics review asks the source holder what is held.
+  - *Its scores:* its two guesses for the loop held, both weakly (the node within 0.058 dB, but
+    only three pairs were new; the passers' masses were the census's). *Its guess before any
+    reading:* when P is decisive at C2, the late span's rate is faster than 3.2 dB/s.
 
 **The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
 before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
