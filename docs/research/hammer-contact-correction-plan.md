@@ -13980,6 +13980,43 @@ read.**
       H1's level over 0.2-0.4 s re X1's (the null's depth) and H2-H8 re H1, at MIDI 127 and
       80, A1-E3, beside the shield's label (its height read from video). Known answers: each
       build's pickup tables differ from T's; anchors; benches distinct.
+  - **The two reports: result (2026-12-01; reports.json).** Known answers pass: each variant's
+    instrument differs from 16652's in its named fields only (1, 1, 1, 1, 61 and 65 fields); all
+    anchors within 0.01 dB; 18 distinct benches; each height's tables differ from T's.
+    - *The felt split (1c, moves from T by the registered rule):*
+      - **Fz (the bass covering's stiffness) is the largest single carrier:** it moves 1c down
+        across the bass at onset and late, by 8-26 dB at MIDI 80 and 2-15 dB at MIDI 127,
+        growing toward the top of the bass; at A1 played hard it alone does nothing (−22.4
+        against −24.3).
+      - Fm (mass) and Fb (bass blank) each take 3-5 dB off 1c, under the 6 dB threshold;
+        **Fp and Fl move nothing.**
+      - **Fall recovers the whole of T to X2 in the upper modes:** a median 98 % (96-193 %) of
+        the difference, onset and late. Above Bb2 it overshoots X2, as registered, because
+        those notes take 1371's bass values where 1371 itself uses its middle grade. So the
+        effect is the bass covering, its mass and the blank acting together; the strike points
+        and the other grades carry none of it.
+      - Against the units (picture), the mode-2 carrier at A2-E3, MIDI 127: T −11 to −26,
+        Fz −20 to −41, Fall no line to −50, B −34 to −43; the reference set −33 to −56, the
+        second unit −51 at D3.
+      - *Not registered, seen:* **Fb also moves feature 5**, H2 re H1 down 11-16 dB at MIDI
+        127 and about 9-11 dB at MIDI 80: 16652's thinner bass blank (0.020 against
+        0.024 in) swings further and deepens the fold. Fm moves it up. So lead 2 also has an
+        instrument part on the candidate's tables, though not on the standing ones (X1 tracks
+        B).
+    - *The shield-height report (H1 over 0.2-0.4 s re the unshielded X1; H2 re H1):*
+
+      | MIDI 127 | 2.8 mm | 4.4 mm | 6.8 mm |
+      |---|---|---|---|
+      | H1 re X1, A1-Bb2 (drawn gap) | −17 to −21 | −8.5 to −25 (deepest at A1) | −4 to −9 |
+      | H2 re H1, A1 (X1 +19.1, the reference set +11.9) | +35.3 | +42.6 | +27.2 |
+
+      - At MIDI 80 the fundamental loses 2-9 dB, least at 6.8 mm. The narrow gap reads within
+        about 2 dB of the drawn one. Reeds 15-20 (B2-E3) do not change with the height (their
+        −5 to −9 dB re X1 is the candidate's other changes there).
+      - So across the label's bracket, the fundamental's loss at ff in the bottom octave runs
+        from 4 to 25 dB, and H2 re H1 at A1 from +27 to +43, against the reference set's +12.
+        Even unshielded (X1, and the branch B at +18) the model sits above the reference set at
+        A1 ff; the shield adds 8-24 dB to that.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
