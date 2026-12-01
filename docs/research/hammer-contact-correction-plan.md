@@ -14314,6 +14314,31 @@ read.**
         2026-11-25 and 2026-12-01 ("makes most things sound like an ff strike", "pushing it
         too hard"). What sets the swing (the velocity map's top, the bass hammer's mass, the
         strike point) goes back to the physics review; nothing changes by ear.
+      - **The physics review on what sets the swing (2026-12-01): nothing held moves it, and no
+        study is worth registering.**
+        - The velocity map's shape does not reach MIDI 127, which is pinned to v_ff. The strike
+          point is the best sourced; the A1 frame's ±0.04 L moves the swing about ±1 dB or less.
+        - v_ff is the manual's action ratio (27.4 / 9.5 mm) times one grand's forte hammer speed
+          (Askenfelt and Jansson). A 200A key carries far less inertia than a grand's (about
+          15-18 g against roughly 100-280 g, rough figures from memory, not read through the
+          source holder), so the same gesture moves it at least as fast; v_ff comes down only if
+          a 200A player's forte is a smaller gesture, which is performance practice, not
+          physics. No key speed for any electric piano is held.
+        - **The bass hammer's mass is the least sourced, and not a free input:** no document
+          gives any 200A hammer's mass; in the model it is set by the pool, between the let-off
+          floor at the fastest key and criterion 2's ceiling at C2 (swing against bass mass,
+          rank correlation +0.93). So if the 3-6 dB lean is right, the bass mass is what is off,
+          and the let-off threshold, a judgement, is the softest link holding the swing up. It
+          is not moved because outcomes now disfavour it.
+        - Mass from geometry (the A1 frame's head length and crown, the manual's two
+          dimensions) is a factor of 2 or worse, about 6 dB of swing: no better than now. The
+          reference set's velocity layers cannot stand in, since placing them on the swing axis
+          goes through the law, the other suspect.
+        - **So the swing at MIDI 127 is held between the let-off judgement and criterion 2, and
+          against it stand the reference set's fold and the ear; none of the four is measured.
+          Any change before a measurement is a labelled choice, not a derivation**, and whose
+          choice it is falls under decision 8. The hammer masses are already asked of the
+          technician (§3); nothing new is asked.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
