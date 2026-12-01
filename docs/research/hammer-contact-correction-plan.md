@@ -14531,6 +14531,27 @@ read.**
               real units may carry, not this unit's value. Whether that range bears on the
               model's default is for the physics review and the methods review; nothing moves
               here.
+            - **The physics review on the factory bass gap (2026-12-01): the factory setting is
+              documented and it is the paper-thin one.** The manual's voicing section (§18) sets
+              the pickup so that "the flat surface of the steel reed and the face of the pickup
+              are in the same plane", and warns that a reed at rest inside the pickup generates "a
+              very strong undesirable harmonic": for a bass reed below the fingers, its top face
+              flush with the fingers' lower face, which the technician's "piece of paper ... but
+              just barely" describes in practice. The bend sits under "One or More Notes That Are
+              Extra Loud or Harsh", after re-centring the reed: a per-note departure from §18,
+              not the typical state. Nothing else held sets a bass pickup height (no tolerance, no
+              dimension in the figures, no as-found survey). **So 0.085 mm stands as the factory
+              value; the report's +4.4 and +7.8 dB belong to note-to-note voicing, not to the
+              default; and on a factory-set flat-finger 200A the gap does not lift the bass onset
+              out of p.** Of the geometry that sets the onset, the gap, the reed thickness and the
+              strike point are documented or first-hand, the finger thickness is a band, and the
+              swing per unit speed rests on the unmeasured hammer mass, which is still where the
+              maintainer's "hit too hard" points.
+            - *Its open point is already closed in the record:* it asked whether the technician's
+              paper gap might have been read at the root of an angled (late) bass finger. That
+              reading (the video evidence's row 2a) was withdrawn on 2026-09-25 as a wording slip,
+              and the maintainer was then reasonably certain the unit on camera is early, with
+              flat bass pickups.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
