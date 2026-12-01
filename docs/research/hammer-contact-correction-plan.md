@@ -14264,15 +14264,31 @@ read.**
         tremolo) reads:
         - R at MIDI 127: H1 rises +2.7 dB after the attack, peaking at 1.23 s, and H4 +2.2 dB,
           peaking at 0.51 s; at MIDI 80, H2 rises over the sustain (+8.8 dB/s over 0.3-2.0 s)
-          while the others fall at 5-26 dB/s. **So 0.9.1's E2 does carry harmonics that swell
+          while the others fall at 5-26 dB/s. So 0.9.1's E2 does carry harmonics that swell
           after the attack, the physics review's mechanism (the decay passing back through
-          the fold's onset), and the ringing is physics, not playback.**
+          the fold's onset). *(First written here as "the ringing is physics, not playback";
+          corrected the same day on the physics review: that is stronger than the read
+          supports, since C2 and D2 swell harder and A2's H2 rises 22 dB, and none of those
+          was named. The mechanism is present; that it is what was heard is not shown, and
+          playback or perception is not excluded.)*
         - T at MIDI 127: H1 climbs +30 dB out of its null over the note and H3 +10 dB; at MIDI
           80, H1 +9 dB and H6 +4 dB.
         - *Post hoc, not registered:* the swelling is not unique to E2. In R at the bench tap,
           H1 and H4 swell at C2, D2, E2 and G2 at MIDI 127 (H4 +7 dB at C2 and D2), and H2
           rises at MIDI 80 from D2 to A2 (+2 to +12 dB/s, +22 dB at A2). Why E2 is the note
           heard ringing is not explained.
+      - **The physics review on these results (2026-12-01).** Its expectation failed as
+        registered. In the model a swing cut chiefly restores the fundamental: on X1, H2 re H1
+        moves 1.15-1.5 dB per dB of swing, H6-H8 re H2 only 0.6-0.7; its claim that the reach
+        goes as swing over the band's width did not hold at H6-H8 (above H8 untested). Its lean,
+        revised (a judgement, about 55 %): the bass swing at MIDI 127 is high by about 3-6 dB,
+        with the let-off now the soft side (the reference set's A1 fold is met on X1 only at or
+        past the let-off's tight end; T needs more than 6 dB, its shield adding to the fold, so
+        the swing alone does not reconcile T). And, post hoc on an impression: block 2 moved the
+        same quantity a swing cut moves most (H2 re H1) by 4.6-15 dB and was heard as very
+        similar, so **a cut inside the let-off window would change mostly what was not heard;
+        the swing can be high and still not be what makes the bark.** Which part of the
+        spectrum the ear calls bark is the maintainer's to hear.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
