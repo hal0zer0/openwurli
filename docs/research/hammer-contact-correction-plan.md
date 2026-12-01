@@ -14148,6 +14148,22 @@ read.**
         both clips play the same notes at the same velocity.
       - Then, verbatim: "Block1 renders sound very similar to me". A note on the block, not
         per-pair answers; none counts yet.
+      - **The maintainer's final responses (2026-12-01, verbatim, before the key was opened):**
+        > We have dozens of renders in three directories, I'm not going to give detailed A/B on
+        > all of them. The trend tends to be clear.
+        >
+        > Block 0: There's one very high bark/buzz that's very intense and sounds somewhat
+        > synthetic but maybe just because it's so buzzy, the other tends to be smoother with
+        > mild bark and doesn't strike me as aynthetic
+        >
+        > Block 1: Each A sounds pretty much identical to its corresponding B
+        >
+        > Block 2: They ALL sound very similar to me
+        >
+        > Blocks 1 and 2 both have the heavy buzz/bark
+      - **So the registered reading cannot be applied:** no block has per-pair certain answers,
+        and no verdict, localized or not, is recorded for any block. What follows from here is
+        the maintainer's stated impression, labelled as such, and picks nothing (decision 8).
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
