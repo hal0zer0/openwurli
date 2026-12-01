@@ -14105,6 +14105,28 @@ read.**
       - *The key:* only its sha256 and the seed's are committed before the clips are given; the
         seed and the key are revealed after the responses are recorded, and the key is never
         printed to the terminal.
+    - **Block 1's gains, at 48 kHz (2026-12-01; `tg_gains.json`).** Tg with the gain unset, and
+      at 1.0, renders bit-identical to T. Per cell, g runs 0.031-0.338; 1c at onset lands within
+      0.1 dB of X2's at all twelve cells (targets −33.2 to −51.5 dB, from T's −17.5 to −24.5).
+      Harmonic balance stays within 3 dB of T's at ten cells. **The two exceptions, named and
+      explained before any clip is made:**
+      - *A1, MIDI 127:* every H2-H8 re H1 rises by 3.4-3.7 dB, so only the H1 reading moved.
+        The true H1, read on the mode-1-only render, is −111.8 dBFS, about 47 dB under H2;
+        T's reading is −106.9 and Tg's −110.4, because the cluster member f2 − 6·f1 sits 2.5 Hz
+        from H1, inside its band, and is turned down in Tg. H2 reads −64.3 to −64.4 dBFS in all
+        three. (C2 at MIDI 127, 2.97 dB, is the same: the member sits 20 Hz from H1.)
+      - *A2, MIDI 127:* H8 alone falls 4.0 dB. T's H8 reads −83.0 dBFS, Tg's −87.2, the
+        mode-1-only render's −87.1: the member f2 + 2·f1 sits 33 Hz from H8, inside its band.
+      - So in both the harmonics mode 1 makes are the same in T and Tg, and what moved is lead
+        1's own fold lines read as harmonics. Block 1 differs in the upper modes alone.
+    - **The clips (2026-12-01; `local-docs/pickup-rev/bass-survey/make_clips.py`).** 60 files in
+      three blocks of ten pairs, made at 48 kHz with every flag passed. Known answers pass:
+      every clip reads −20.0 ± 0.1 LUFS; the catch pairs are bit-identical and the real pairs
+      differ; the shuffle is reproducible from the seed; the highest true peak after gain is
+      −1.73 dBTP. **Sealed before the clips were given:** key sha256
+      `18dca4f755e3e6bc5962b807bab16443fccb142af28be3ea5cbf0453bffe6959`; seed sha256
+      `f24da8a1bc2369721d4d82e4daca054543649b04a1f141690babff1104f1d092`. The responses are
+      recorded here verbatim before the key is opened.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
