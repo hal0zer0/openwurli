@@ -46,7 +46,7 @@ source ever gave, has no counterpart in this geometry and is retired.
 | Finger thickness t_p ordering | thick 1–20 · thin, bendable 21–42 · thick 43–64, uniform to the top | T (video, user read); S (docwurly: only F-21..D-42 thinned in 1963); D (frame at the break: bass edge 1.8–2.4× the section to its right) |
 | t_p absolutes | 21–42: 0.4–0.8 mm · 1–20: 0.85–1.7 mm · 43–64: 0.85–2.0 mm | **G** — no measurement exists; middle bounded by "bendable by hand" and "somewhat thicker than the reed" (P, US 2,966,821); bass = middle × ratio; treble ≥ bass. One scaled photo read now exists, on another model in the series (a 214) and so a report, not a 200A measurement (2026-11-28; hammer-contact-correction-plan.md, "The reads of the frame holder's new stills"): bass between 1.25 and 1.55 mm, reeds 21 and up between 0.45 and 0.88 mm, treble not read |
 | Tip swing | **unknown** — no measurement or document gives it | An earlier visual guess from video ("of the order of the finger thickness or less") is WITHDRAWN as a bound (2026-09-26): a guess from a camera angle that cannot show vertical scale, not evidence. Only physics (hammer impact) or a measurement may bound it |
-| Era | early flat bass pickups (later units: bass fingers angled up 20–30°, from about mid-1978) | T; S (docwurly) |
+| Era | early flat bass pickups (later units: bass fingers angled up, present by July 1978 at the latest; the changeover's date and serial are unknown, and the 20–30° comes from video, not from the source) | T; S (docwurly) |
 | Polarizing voltage | 147 V DC via a 1 MΩ feed (200A spec); real units may sit lower: Pfeifle measured an EP200 at 130 V against its 170 V spec | F (200A service manual); P (Pfeifle & Muenster, DAFx-17, EP200, measured) |
 | Pickup axial position | ~0.22 L from the reed tip (node of the 2nd partial); production combs may sit nearer the tip | P (US 2,966,821); production placement not documented |
 | Proximity → tone | closer reed = louder and more harmonic; the over-loud remedy bends the pickup ends up 1/32″–1/16″, and pickup-end position "modulates the tone toward the harmonic or the fundamental" | F (service manual voicing remedy); P (Vintage Vibe US 11,475,868) |
@@ -122,8 +122,8 @@ widened to close it.
 There is no single correct 200A: the design changed across the run and every unit was hand-voiced.
 The model targets the most typical setup of one configuration:
 
-- **Early flat bass pickups** (pre-mid-1978); the later angled bass fingers are a documented
-  variant for later.
+- **Early flat bass pickups** (the angled bass fingers were in production by July 1978; when they
+  began is unknown); the later angled bass fingers are a documented variant for later.
 - Side gap .0025″, rest offset about a paper's thickness, reed thicknesses as §2.
 - Unit-to-unit and note-to-note differences — the lateral centring that sets a note's loudness, and
   the finger height techs bend to voice it — belong in per-note variation, not in the base values.

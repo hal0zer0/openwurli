@@ -14208,10 +14208,12 @@ read.**
       - *The law's side:* what was heard is the fold's bandwidth and peakiness, which goes
         roughly as swing over the band's width; block 2 changed H1's depth, which goes as swing
         over the law's odd part, and was not heard as different. The finger thickness band
-        moves the width only 1-2 dB in swing terms. The era is the bigger lever: from about
-        mid-1978 the bass fingers angle up 20-30°, which widens the law and lowers the fold at
-        a given swing; the model is the early flat pickup. **Open: is either reference unit's
-        era known?** The factory's remedy for a harsh note is to bend the pickup ends up
+        moves the width only 1-2 dB in swing terms. The era is the bigger lever: later units' bass
+        fingers angle up (20-30° by video), which widens the law and lowers the fold at a given
+        swing; the model is the early flat pickup. *(First written "from about mid-1978"; the
+        source gives only an upper bound, angled pickups present by July 1978, with the
+        changeover unknown.)* **Open: is either reference unit's era known?** (Answered
+        below.) The factory's remedy for a harsh note is to bend the pickup ends up
         1/32-1/16 in (manual p. 33): the offset, not the hammer.
       - *Ear history,* bracketing the fold, not the swing (the builds differ in law as well):
         capped at 1.6-1.9 mm (2026-09-27), "a little light on the bass"; 0.9.1 at 2.0-2.5 mm,
@@ -14289,6 +14291,18 @@ read.**
         similar, so **a cut inside the let-off window would change mostly what was not heard;
         the swing can be high and still not be what makes the bark.** Which part of the
         spectrum the ear calls bark is the maintainer's to hear.
+      - **The reference units' era (2026-12-01, the source holder).** *The reference set:* its
+        vendor names the instrument on a related product page: serial 113559L, "in juice" with
+        no modifications, "only a tuning and tines settings have been made" (some voicing),
+        "sampled thru DI box" through an interface's preamp at 44 kHz, 24 bit. That this is the
+        same instrument as our set is an inference (the collection's name and sample rate fit;
+        the stated 8-11 velocities against our 9-12 takes per note do not quite). By the
+        technician's serial data (secondary; serials "not completely chronological") 113559L is
+        about 1977, probably its first half, assembled in Logan. Its pickup type is unstated
+        and does not follow from the date: angled bass fingers existed by July 1978, and when
+        they began is unknown. *The second unit:* era, serial and pickup unstated in anything
+        held. So neither unit's pickup type is known; the reference set's chain is now partly
+        stated (a DI box, tap unstated).
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
