@@ -14447,6 +14447,42 @@ read.**
             recording?"), with the meanings registered before it runs; no fewer than 6 real
             pairs. It changes no decision now; it would make the finding a registered blind one
             and test its velocity dependence.
+          - **The maintainer's answers (2026-12-01, verbatim).** To the release line: "No one is
+            concerned with release right now, we're not shipping 0.10.0 until I'm happy with
+            everything. Commit whenever, but release isn't something to worry about right now".
+            So no release question stands: decision 3's amendment, D1's and route (a) are not
+            pending decisions while 0.10.0 waits on the maintainer being happy with everything.
+            To the blind check: "No, skip it"; the statement stays on record as made.
+        - **The physics review on the velocity dependence (2026-12-01).**
+          - *Usable, as a statement about the instrument:* bark is the pickup's fold, and "more
+            bark when harder" holds for any instrument; what the statement adds is where the fold
+            begins in a player's dynamics. In the model the bass fundamental peaks at 0.46 m/s
+            (A1, C2), 0.62 (C3) and 1.16 (C4); through the 200A's action, Askenfelt and Jansson's
+            played grand puts mf at about 1.16 m/s by both routes and p at 0.29-0.58. **So the
+            model's bass starts folding at about p, and C4 at mf.** If "minimal at low velocity"
+            means through mf, the bass swing per unit speed is high by about 5-8 dB on 1371 (C3 to
+            A1), about 1.4 dB more on 16652, against the let-off's 1.8-4.3 dB on 16652. Where the
+            fold begins is players' knowledge, not documented; the layered reference set, the
+            one recording that could show it, was ruled out by the maintainer on 2026-11-26 and
+            is not reopened.
+          - *The velocity map is not hot at mid velocities* against a played grand: transferred,
+            p is MIDI 9-44, mf MIDI 80 by both routes, f MIDI 101-127 (G&W's rig labels put
+            "f/ff" at MIDI 65-80, but a played grand is the better source). So the map relabels
+            where in MIDI the onset lands; it does not move it within the instrument's dynamics,
+            and it is not what puts the bass fold at p. (This corrects the reading "MIDI 64
+            already strikes about at one source's forte", which holds only on the rig's labels.)
+          - *The law's side has a documented voicing range:* g0, the bass reed's rest offset, is
+            a voicing variable; the manual's remedy for a harsh note bends the pickup ends up
+            1/32-1/16 in, which for a bass reed resting below the fingers adds about 0.8-1.6 mm to
+            g0 and raises the fold's onset swing from 1.36 to 2.2-3.0 mm, +4 to +7 dB. The model's
+            0.085 mm comes from one narrated unit. The hammer mass has no such range.
+          - *What would make the statement a bound:* one word from the maintainer, the highest
+            dynamic (p, mp or mf) at which the bass should still have minimal bark.
+          - *Offered:* a report of the hammer speed at which the bass H1 peaks at A1, C2 and C3 on
+            B, with the bass rest offset at 0.085, +0.8 and +1.6 mm (no new field solve); known
+            answer A2b's 32, 32, 48; its own pre-registered expectation (about 65 %, at 2 or more
+            of 3 notes): the peak moves up by 2.5-5.5 dB of speed at +0.8 mm and 5-8.5 dB at
+            +1.6 mm.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
