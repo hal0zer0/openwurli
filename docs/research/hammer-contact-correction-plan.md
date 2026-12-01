@@ -13207,6 +13207,12 @@ same pairs the census found. Five of the seven gating targets end with none.**
 - **The methods reviewer (2026-11-30): accepted,** reproduced target by target from the loop's
   outputs (the report-only centre's best was 9917, code: +0.145 at the drawn end, −0.040 at
   the narrow). The reading is the registered one.
+- **The loop's two passers: their own full readings (2026-11-30, as registered).** Each passes
+  criterion 2 at C2 and C4 in all 24 readings, and at both of the height's ends at both gaps,
+  both ways: the low-k corner's 15223 from +0.086 to +0.362 dB (lowest, at 6.8 mm, narrow gap,
+  without smoothing, +0.074), the high-strain corner's 12794 from +0.119 to +0.329. So each is
+  decided on criterion 2 across the nearest-section bracket at the working geometry, as a
+  corner of the selection, with the labels the census's four carry.
 - **What it means for the route, in the reviewer's words.** The sequence has answered what it
   was built to answer: under the candidate law no instrument near the central target passes
   criterion 2 at C2 across the unmeasured bass gap; only corners do. Another selection stage
