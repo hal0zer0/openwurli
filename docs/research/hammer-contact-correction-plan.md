@@ -13472,9 +13472,15 @@ same pairs the census found. Five of the seven gating targets end with none.**
       is a lower edge only, under the engine's 3.0 floor and the 3.09 to 3.19 that would
       decide. A bolted cantilever's damping against torque (Matsumura 1975) was dropped by the
       physics review, since its clamp loss would carry to the reed's screwed root only within a
-      factor of several, against a 13 to 27 % question. *(Corrected the same day: this record
-      first read "dropped" as "released for a fetch", and the maintainer fetched it on that
-      misreading. It is shelved and its read went to the physics review.)*
+      factor of several, against a 13 to 27 % question. *(Corrected the same day: the physics
+      review's word was "released", meaning dropped; this record read it as a request to fetch,
+      and the maintainer fetched it on that misreading.)* Since it is held, the physics review
+      read it: a one-piece mild-steel beam at 66.7 Hz on a clamped table gives Q 223 to 283,
+      over 97 % of it the steel's own loss plus a compliant mounting, not separated; as a C2
+      comparable, 6.3 to 8.0 dB/s, which widens the comparables' span to 0.85 to 8.0 dB/s. Its
+      bolted beams bound a joint's slip in that rig at a Q⁻¹ of about 6 × 10⁻⁴ to 1 × 10⁻³,
+      carrying to the reed's root only within a factor of several. Nothing changes: 2.38 dB/s
+      stays the only sourced lower edge.
   - *Its scores:* its two guesses for the loop held, both weakly (the node within 0.058 dB, but
     only three pairs were new; the passers' masses were the census's). *Its guess before any
     reading:* when P is decisive at C2, the late span's rate is faster than 3.2 dB/s.
