@@ -75,7 +75,7 @@ across the bracket.
    bind on it. What then identifies the felt is asked of the reviewers.
 7. the new sampling stage (stage 8, the physics review's prior) runs: registered and reviewed
    before any draw;
-8. an ear response counts only when the maintainer says he is certain one is better or worse;
+8. an ear response counts only when the maintainer says they are certain one is better or worse;
    nothing is picked by ear;
 9. (2026-11-27) stage 9 runs, with the technician's "about halfway" reported in both of its
    branches, the rest of the held video asked for, and its runs made so that they can be
@@ -87,8 +87,8 @@ across the bracket.
     shield term removed runs: an exact re-weighting of stage 10's draws, with everything else
     frozen.
 
-*Held:* every ask of the technician, new and pending, until he has answered the request already
-with him (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
+*Held:* every ask of the technician, new and pending, until they have answered the request already
+with them (the maintainer, 2026-11-26). They are kept as one list in §2, decision 6.
 
 The methods reviewer's ruling and the physics review, both of 2026-11-25, are folded in below,
 with the methods reviewer's confirmation of the revised A3 and A6. The physics review cut finding
@@ -748,12 +748,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
        - *Timing, the maintainer's call:* a stage run after the calipers and the drop test turns
          the thickness and the strain into measurements. A run before them mostly returns these
          priors.
-   - **Held, by the maintainer (2026-11-26): nothing more is asked of the technician until he
-     has answered the request already with him.** The measurements below and the asks still
+   - **Held, by the maintainer (2026-11-26): nothing more is asked of the technician until they
+     have answered the request already with them.** The measurements below and the asks still
      pending elsewhere in this plan (the bass side gaps, which reeds the 0.008 in figure
      covered, three light strikes of C4, silence before each strike) are kept as one list and
      are not sent. Waiting for a measurement is therefore an open-ended wait, and the work
-     that follows is planned without new data from him.
+     that follows is planned without new data from them.
      - *Added to the list by the maintainer, 2026-11-30, held with the rest:* **a held A1 and
        C2, struck hard, the key held down until the note dies away, with the sustain pedal
        up**, recorded direct with the tap stated, silence before each strike, two or three
@@ -1051,7 +1051,7 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
 7. **The new sampling stage runs (decided later the same day).** The maintainer gave the go for
    stage 8 under the physics review's prior. It is registered, sent to the methods reviewer and
    its tooling built before anything is drawn (A7).
-8. **The ear gate: a response counts only when the maintainer says he is certain.** His words:
+8. **The ear gate: a response counts only when the maintainer says they are certain.** Their words:
    "I'll listen if it helps but we should only consider my ear responses as important if I say
    I'm certain one is better or worse."
    - Read here as the answer to the methods reviewer's flag (the veto in place of the pick).
@@ -1083,8 +1083,8 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      - What is heard is registered before listening: the candidate, both corners, and whether
        the instrument now on the branch is played as a reference. Blind and level-matched as on
        2026-11-25, the labels resolved only after the responses are recorded.
-     - This mapping interprets the maintainer's words, so it is put to him beside the reading
-       above, and he may correct either.
+     - This mapping interprets the maintainer's words, so it is put to them beside the reading
+       above, and they may correct either.
      - **Confirmed the same evening, as relayed by the methods reviewer:** the maintainer's
        words to it on this mapping were "yes that reading is fine". The mapping stands. The
        first reading above is superseded where the two differ: a certain "worse" on a corner
@@ -1104,12 +1104,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      draws before the registered run started (A8).
 10. **The next stage runs (2026-11-27, after stage 9's result and both reviews of it).** The
     maintainer's words: "go ahead on next stage iof ready".
-    - What he had been told it is: the fastest-key speed pinned to the pool's centre in the
+    - What they had been told it is: the fastest-key speed pinned to the pool's centre in the
       centre rule, so that the builds can no longer drift to slow instruments; new draws; and
       the physics review's prior on that speed first. Also that two unmeasured quantities
       decide the bass (the shield's clearance and the hardest hammer speed), and that this
       work recommended against porting stage 9's candidate yet.
-    - *It was not ready when he said so.* The prior on v_max is asked of the physics review
+    - *It was not ready when they said so.* The prior on v_max is asked of the physics review
       and the registration goes to the methods reviewer; nothing is drawn before both.
     - Nothing in this decision ports or ships anything.
 11. **The plan-view read, and the stage with the shield term removed (2026-11-27, evening).**
@@ -1121,7 +1121,7 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
       row was run under it.
     - On the observational read of what lies over the bass reeds' tips: "yes do the read".
     - On the stage with the shield term removed, after both reviewers' rulings: "go ahead".
-      What he had been told it is: a re-weighting of the 24,000 stored draws with the shield
+      What they had been told it is: a re-weighting of the 24,000 stored draws with the shield
       limit taken out, then the same builds and bass checks as stage 10, with everything else
       frozen but the proxy's calibration; that this work and the physics review both expect
       no improvement in the bass; and that the instrument on the branch carries no voicing
@@ -2660,7 +2660,7 @@ engine falsifier cuts the pool's long-contact end.**
   reason fixed before that run.
 - **The listening set is amended** (below): the stiff felt instrument and the 0.12 instrument
   are added as the two ends of the felt, the pieces are matched on integrated loudness, and
-  each response is recorded per trial in the maintainer's words, with whether he said
+  each response is recorded per trial in the maintainer's words, with whether they said
   "certain", before any key is opened.
 - *For the mode-2 report, when it runs:* at A1 and C2, which the candidate strikes four times,
   the last ff contact must end before the 5 ms skip, or those notes' readings are refused.
@@ -2916,7 +2916,7 @@ registered here before it is built.**
     could not be attributed: an uneven bass at a free k could not be told from anything else.
     A certain "worse" on the candidate against it is the reject under the mapping, a finding
     that a coordinate the rule left free can be heard. It never leads to a pick; the next
-    run's pinned vector is the remedy. If the maintainer then ships it, that is his voicing
+    run's pinned vector is the remedy. If the maintainer then ships it, that is their voicing
     call, recorded as voicing after a reject and never as a read of k.
   - The set changes, so it is registered again, each plane's block is shuffled again with a new
     seed and sealed again before anything is heard. The earlier key is retired unread.
@@ -3037,8 +3037,8 @@ whether it runs is the maintainer's).**
   reports its pool percentile in every coordinate and its first-contact durations, and a
   per-pin drift guard is registered with its bar and reason.
 - **Order.** The next run is registered before the maintainer listens to the present set, so
-  that what is heard cannot shape its rules. If he listens first, that is his call, and the
-  registration records that he did and what he said, and labels any choice made after it. The
+  that what is heard cannot shape its rules. If they listen first, that is their call, and the
+  registration records that they did and what they said, and labels any choice made after it. The
   present set stays a hearing of stage 8's candidate; a new candidate gets a set of its own.
 
 **The physics review on the bass strike point (2026-11-27), for the next run.**
@@ -3281,9 +3281,9 @@ the maintainer's go, which is not yet given.**
   median-k instrument's).
   - *On the order of listening:* with stage 9 registered, stage 8's sealed set may be heard
     whenever the maintainer chooses without touching stage 9. An amendment to stage 9 proposed
-    after he has listened records what he heard and said.
+    after they have listened records what they heard and said.
 - **Amended 2026-11-27 on the maintainer's go (decision 9), before any draw and before any read
-  is back.** Nothing has been heard by him.
+  is back.** Nothing has been heard by them.
   - *The technician's "about halfway" in both branches.* In the measurement branch, the
     judgement branch's target (the ceiling, the bound at k 1.96, the let-off term) is weighed
     as a fifth re-weighting of the same draws and reported with its pool percentiles and one
@@ -3993,7 +3993,7 @@ rows are stage 8's, on the same law).**
     weight from a pool of stage 9's kind (its size fixed beforehand, 60 or more), the bar
     placed by a rule stated before the builds, fresh draws for the target, and an
     out-of-sample check on the next builds. Whether that runs before anything ships is the
-    maintainer's call. It sits with his open question on whether the 2026-11-24 decision
+    maintainer's call. It sits with their open question on whether the 2026-11-24 decision
     that criterion 2 does not block covers the choice of what ships.
 - **The size of the C2 block, on stage 8's pool sample (report-only, as ruled; no build;
   `local-docs/pickup-rev/stage9/size_c2.py`).** Stage 9's primary target over stage 8's is an
@@ -4955,7 +4955,7 @@ is picked by ear.
   The key is in a sealed file beside the renders and is resolved only after the responses are
   recorded.
 - **What a response means** is the mapping under decision 8. A response counts only when the
-  maintainer says he is certain. The corners span the hammer's mass and contact time and not
+  maintainer says they are certain. The corners span the hammer's mass and contact time and not
   the felt's stiffness (finding 1 above), so a response about a corner is read that way.
 - The methods reviewer has been asked to amend this before anything is heard.
 - **Amended by the methods reviewer the same night, before anything is heard.**
@@ -4972,7 +4972,7 @@ is picked by ear.
   - *Level:* the single notes keep the re-held anchor, since each instrument's balance is part
     of what is heard. The two pieces are matched on integrated loudness (the Sensor's
     BS.1770 reading), and the matched figure is stated, so that "better" cannot be "louder".
-  - *Responses* are recorded per trial in his words, with whether he said "certain", before the
+  - *Responses* are recorded per trial in their words, with whether they said "certain", before the
     key is opened.
 - **Registered again 2026-11-27 with the median-k instrument added, and rendered; nothing has
   been heard.** Seven instruments at each plane, labelled T to Z by a new seeded shuffle per
@@ -5020,7 +5020,7 @@ and nothing is picked by ear. No response to stage 8's set has been recorded.
   integrated loudness within each plane's block; the single notes on each build's re-held
   anchor and otherwise untouched. The labels are J to N, by a new seeded shuffle at each
   plane. The key is sealed beside the renders and opened only after the responses are
-  recorded, per trial, in the maintainer's words, with whether he said "certain".
+  recorded, per trial, in the maintainer's words, with whether they said "certain".
 - **What a response means** is the mapping under decision 8, unchanged.
   - A certain "worse" on the candidate, against a corner or against the reference, is the
     reject: a finding and a re-examination, never a pick.
@@ -5618,7 +5618,7 @@ by this work against the project's own notes).**
 - **As worded it is the spacing between two plates** (the upper combed plate over the lower
   pickup comb), **and not a height above the reed tips.** The shield term has read it as a
   bound on a bass tip's upward swing.
-- The upper plate is the one the technician names in another of his videos as "just an RF
+- The upper plate is the one the technician names in another of their videos as "just an RF
   shield".
 - In the same notes the maintainer withdrew a neighbouring read the next day (a judgement of
   how far a reed swings: "purely a guess based on visual observation of a video, and should
@@ -5638,8 +5638,8 @@ place, open notches lie over the tips of the two lowest, and probably the third.
 unit counts toward the term is put to the methods reviewer, and the term's content to the
 physics review.**
 - **Only one held unit shows reeds 1 to 3 from above with a comb in place: the
-  technician's.** He calls it "a dissembled 200A". That is not established independently,
-  nor is it established that his two videos show one unit.
+  technician's.** They call it "a dissembled 200A". That is not established independently,
+  nor is it established that their two videos show one unit.
   - *Reed 1: a notch, open in both combs.* Sure. Looking down the reed: the pickup's spine
     face, a dark void, then the reed's end.
   - *Reed 2: a notch.* Sure. The same sequence, in two frames.
@@ -6692,7 +6692,7 @@ and the weighing clean.
       beyond is clamped to it);
     - unless a render through the pickup law above that speed can be named, the test at
       v_max guards a speed nothing renders. Its speed should then follow the map's top,
-      which is the maintainer's call: if he raises it the test rises with it, and six of
+      which is the maintainer's call: if they raise it the test rises with it, and six of
       the eight would then need a wider law;
     - the speed is set by what renders and not by which instruments pass. Lowering it
       loosens a guard, so it comes past the methods reviewer with the physics ruling. Until
@@ -6771,7 +6771,7 @@ registered 2026-11-27 before it is run** (`local-docs/pickup-rev/stage11/range_c
     is labelled "rests on readings past the solved law" in every stage that used it (stages
     8 to 11). Nothing is weighed or built again.
   - A listening-set instrument with a note past its range at ff is labelled so in that set's
-    registration, and the maintainer is told before he listens.
+    registration, and the maintainer is told before they listen.
 - **Guesses.** No build of the 64 fails criterion 2 at C4 with C4 inside its range. Stage 8's
   long-contact corner has middle reeds past their range at ff, and no candidate in any set
   does.
@@ -6977,8 +6977,8 @@ and that criterion 2 reads the full chain's level in windows of 100 ms.
   - The test's change is made in the engine's tree as signed off, with the comments and the
     changelog (the next commit). It changes no sound.
   - Neither the engine check nor the wider solve is run. The wider solve replaces the check,
-    so the solve is sized first and put to the maintainer; the check is run only if he
-    declines the solve.
+    so the solve is sized first and put to the maintainer; the check is run only if they
+    decline the solve.
 
 **The wider middle pickup law: registered 2026-11-28 before any solve, on the maintainer's go**
 (`local-docs/pickup-rev/widemid/`). By the second ruling it replaces the engine check. It is
@@ -7167,7 +7167,7 @@ bound had hidden.
     the engine's computation (the second ruling).
   - A listening-set instrument with a note past the law it was rendered through, at the
     map's top with the felt as shipped, is labelled so in its set's registration, and the
-    maintainer is told before he listens.
+    maintainer is told before they listen.
   - Whether a bass reading taken with the reed past ±12 mm during the contact may keep the
     label "the hold's effect sized under 0.001 dB" is put to the reviewers. That sizing was
     made for free reaches of 12.3 and 12.7 mm.
@@ -7719,7 +7719,7 @@ and where the line falls, at "more than one contact", is the physics review's to
     would not stand. The long-contact side of the bracket lies where the model does not
     resolve the bass."
   - Stage 8's goes into its listening set's registration, and the maintainer is told before
-    he listens.
+    they listen.
   - In any later stage the corner loops run under the limit like every loop. Where a
     corner's target lies in the unresolved region its label says "the nearest pair the model
     resolves; its target lies where it does not", so that the corner is not read as
@@ -13500,7 +13500,7 @@ recorded.
   loudness within each plane's block; the single notes on each build's re-held anchor and
   otherwise untouched. The labels are C to H, by a new seeded shuffle at each plane. The key
   is sealed beside the renders and opened only after the responses are recorded, per trial,
-  in the maintainer's words, with whether he said "certain".
+  in the maintainer's words, with whether they said "certain".
 - **What a response means** is the mapping under decision 8, with stage 9's amendment (a
   finding on an instrument is attributed to everything in which it differs from the
   candidate as built) and the line registered with stage 10.

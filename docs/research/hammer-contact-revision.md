@@ -497,7 +497,7 @@ Reading (corrected after the physics review's fit; the first reading here overst
     Reject only at the lenient end: a top-grade note more than 20 dB below C4 at its best voicing.
     No reading of "uniform volume" admits a 100× power deficit. The caveats (voicing by ear on the
     speaker, equal-loudness contours) shift this by a few dB, not 20.
-  - Doc's "one or two thousandths makes a big difference" concerns the lateral side gaps (his
+  - Doc's "one or two thousandths makes a big difference" concerns the lateral side gaps (Doc's
     words), not height, so it does not conflict with the flat height sensitivity.
 - **Photo measurements (2026-10-29).** 4K stills from Emma Repairs videos, with a steel rule in
   frame (±4 %), read by the schematic reader:
@@ -1087,7 +1087,7 @@ p50 [p10, p90] dB:
   electric piano):
   - Stulov 1995 (doi:10.1121/1.411912) Table II fits a hysteresis constant ε 0.936–0.985 and a
     relaxation time τ0 1.9–20 µs to Yanagisawa & Nakamura's loops. The measured loops survive
-    only as his Figs 1 and 2(a).
+    only as Stulov's Figs 1 and 2(a).
   - Giordano & Winans 2000 (doi:10.1121/1.428505) measure loading and unloading branches ~10 %
     apart on soft blows and 10–20 % at f–ff. They attribute much of the apparent hysteresis to
     force propagation within the hammer.
@@ -1126,7 +1126,7 @@ p50 [p10, p90] dB:
       abstract lists only 2.1, 3.5 and 5). The author says no precise exponent fits F4, and that the F4 force zero is imprecise. B2's 2.1 falls just
       below this plan's p prior (2.2–3.5).
     - Slow recovery, independently: statically loaded felt "never came back immediately to its
-      original position" and recovered "after a short while". His model ends contact at
+      original position" and recovered "after a short while". Boutillon's model ends contact at
       F < F_max/100, "a significant remaining compression of the felt" (both p. 751).
     - Effective hammer mass 8 g (low notes) to 5 g (high notes), that piano only (p. 749).
     - Fig. 15: at G3 the radiated efficiency (p_rms / v_i)² falls toward zero at low impact speed.
