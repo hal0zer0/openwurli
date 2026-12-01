@@ -14575,6 +14575,34 @@ read.**
               the one real strike's 2.7-3.7. Taken at face value, that one strike does not support a
               bass swing per unit speed 3-6 dB too high; with a missing capture it would point the
               other way. Weighed by the physics review before it is read as anything.
+            - **The physics review's weighing (2026-12-01): its 3-6 dB lean is withdrawn.** The read's
+              band is 2.7-3.7 mm per m/s at face value, about 2.4-4.4 with the timing scatter; 1371
+              (3.1) sits in its middle and 16652 (3.7) at its top. Revised, a judgement at about
+              60 %: the model's bass swing per unit speed is about right at A1. The read is
+              independent of the let-off term and lands within that term's slack; two weak lines
+              agreeing count for more than either. Limits: one strike, one A1, a unit of unstated
+              model, a slow-motion factor from the title, a swing extrapolated to the fingers.
+              - *So, on this evidence, a factory-set flat-finger 200A's bass folds from about p
+                too:* at the measured ratio the paper-gap law puts A1's onset at about 0.3-0.4
+                m/s. The complaint is then neither a swing-per-speed error nor the map.
+              - *What remains, in its order (a judgement):* (a) the law past the onset, how deep
+                and how steep the fold runs once it begins (the bass H1 falls 16-17 dB from its
+                peak to MIDI 127 on B, more under the shield on T); "minimal at low velocity" can
+                hold for a reed that folds from p if the fold stays mild just past onset, so a law
+                that folds too steeply reads as "hit too hard" at every velocity; of its inputs,
+                the finger thickness is a band worth 1-2 dB and the shield's height was read from
+                video. (b) The era: angled bass fingers on a late unit raise the onset and widen
+                the law (no size). (c) The map and the swing per speed: not supported.
+              - *A correction to its premise:* it reads the maintainer as having heard only 0.9.1
+                and shielded builds. The branch build installed from 2026-11-25 to 2026-12-01 had
+                the standing tables and the same engine and instrument as B, so the maintainer had
+                played an unshielded post-hammer build for days before the test build, and the
+                certain statement names "post-hammer" as a whole.
+              - *Bearing on a past product decision:* the angled-finger law (option C,
+                `tools/angled_fingers.py`) was closed in September as "a later production variant,
+                not a correction", not pursued "unless it fixes a problem". Whether the bass's
+                fold now counts as that problem, and which pickup the average 200A carries, are
+                the maintainer's questions; nothing moves here.
             - *Its open point is already closed in the record:* it asked whether the technician's
               paper gap might have been read at the root of an angled (late) bass finger. That
               reading (the video evidence's row 2a) was withdrawn on 2026-09-25 as a wording slip,
