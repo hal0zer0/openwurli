@@ -13305,6 +13305,41 @@ loop runs.**
   - *The methods reviewer reproduced all four from the outputs and accepted the record*
     (the lowest reading of all, 15223's at 6.8 mm, narrow gap, without smoothing: +0.074).
 
+**A test build for the maintainer, registered 2026-12-01 before it is built or heard. It is
+not a candidate, a pick or a table change: the branch's engine with the best data in hand,
+installed beside the other builds under its own name, for the maintainer to play.**
+- **Why now.** The bass decay check cannot be settled without inputs that may not come (the
+  bass side gap, the bass reed's decay rate, the bass hammer's mass). The maintainer asked
+  for a build on the best available data for a user test.
+- **What is in it,** each choice by the closest reasonable 1:1 rule:
+  - *The engine:* the branch as it stands. Its engine code is unchanged since the tree every
+    candidate result was scored on; later commits touch only tests and comments.
+  - *The pickup:* the candidate table `cand_44d` with the tool's smoothing, the gate's own
+    reading. Reeds 21-64 sit at the technician's measured side gaps (0.203 and 0.152 mm) on
+    the standing table with both faces at 84 mm. Reeds 1-20 take the candidate bass law (the
+    notched shield; its geometry read from video, not measured) at the drawn 140B side gaps,
+    0.267 and 0.229 mm, the one documented figure. No point inside the bracket is picked; its
+    narrow end is an inference.
+  - *The hammer instrument:* pair 16652 with the blank-pickup boundaries, as the loop under the
+    candidate built it. With the gate at the drawn gap alone it is that loop's stop: the three
+    pairs nearer the candidate target fail criterion 2 at C2 even at the drawn gap.
+  - *The anchor,* re-held as for every scored build: C4 at MIDI 100, −55.644 dBFS on the bench.
+- **Its labels.** It passes criterion 2 at C2 at the drawn gap (+0.100 dB) and fails at the
+  narrow end (−0.141 dB). Unmeasured: the bass side gap, the bass reed's decay rate, the bass
+  hammer's mass, the shield's height, the lower closure and the tip gap. The choice rests on
+  the posterior's target and the registered checks, not on listening.
+- **Known answer before it is installed.** Its pickup tables are the scored build's (sha256
+  `4e5b7c70…`), its instrument is the scored one (`224dce1d…`), and its re-held target
+  equals the scored build's, −31.09.
+- **What a response means** (decision 8, with stage 9's amendment). A response counts only
+  when the maintainer says they are certain. It is a finding about everything in which this
+  build differs from the build it is heard against, and it picks nothing. Against the branch
+  build installed on 2026-11-25, that is four things at once: the hammer instrument, the
+  measured gaps at reeds 21-64, the faces, and the bass shield. An ear note is a symptom for
+  the physics review, never a target.
+- **Not blind.** The maintainer knows which build is which. A blind comparison would be
+  registered on its own.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
