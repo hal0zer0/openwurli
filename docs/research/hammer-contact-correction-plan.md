@@ -13473,6 +13473,99 @@ installed beside the other builds under its own name, for the maintainer to play
   separately named one are archived, not deleted. Nothing about the branch changes: its
   tables and instrument stay as they were until the maintainer's call on the one table change.
 
+**The bass sounding synthetic: a diagnostic survey, registered 2026-12-01 before any run or
+read.**
+- **The note.** Playing the test build, the maintainer hears its bass as "a little synthetic
+  again", and asked whether the random pitch drift added early in the project had been
+  removed. It was not said with certainty, so under decision 8 it is a symptom for the physics
+  review and picks nothing. The maintainer asked for research that reaches confidence before
+  any listening comparison.
+- **What the record already says** (read; nothing run):
+  - The drift was a random Ornstein-Uhlenbeck wander of every mode's frequency (σ 0.04 %,
+    voiced by ear). It was removed on 2026-09-27, before 0.9.0: the common-mode partial wander
+    of two real 200As, read through the same estimator, is 12-18 times smaller than it
+    produced. No release since 0.9.0 has carried it.
+  - What step 4 dropped on 2026-11-23 is a static per-note scatter of ±8 % in the levels of
+    modes 2-7 (`variation::mode_amplitude_offsets`). It did not move in time. The static
+    per-note detune (±3 cents) is still in.
+  - Modes 2-7 decay at constant Q on the branch since 2026-11-25; in 0.9.1 they decayed at the
+    fundamental's rate times the frequency ratio squared. At A1 and C2, mode 2 (about 430 and
+    490 Hz, between harmonics) falls at about 23 dB/s on the branch, against about 150 dB/s in
+    0.9.1.
+  - The branch's own instrument puts no detectable mode-2 line at B2, C3 and D3, where the
+    reference set's stands at −35.6, −56.3 and −32.7 dB re H1 in the onset window (check 10a,
+    re-scored under constant Q). The test build's instrument has a bass felt about five times
+    stiffer (z* 0.44 against 2.24 mm), and its mode 2 has not been read. Below B2 the reference
+    set's mode 2 is not resolved (§5c).
+  - In the reference recordings the partials glide: at ff the bass falls by up to 0.17 % over
+    the sustain, and a few bass ff notes wander by about 0.02 %, which may be beating with
+    other reeds (untested). The model holds every partial's frequency exactly. The undamped
+    top reeds ring in sympathy in the reference set (lines at 1665, 1764 and 1868 Hz), and
+    fixed lines at 1296 and 1719 Hz appear in many of its notes. The model has neither.
+- **The question.** Which measurable features of a bass note place the test build outside two
+  real 200As, and which of them are new since 0.9.1? Report only: nothing is picked and no
+  parameter moves. The recordings serve as a picture (decision of 2026-11-26), never a fit.
+- **Builds,** all rendered at the bench's preamp tap with the scored settings (volume 0.80,
+  speaker 0, MLP off, power amp off):
+  - **T,** the test build as installed (pair 16652, `cand_44d`, smoothed);
+  - **N,** the same at the narrow bass gap (`cand_44n`), which is what would ship;
+  - **B,** the branch as it stands (pair 1371, the standing tables);
+  - **R,** release 0.9.1 (`c05403b`). Main's engine commits since then touch the engine's
+    plumbing and the speaker, not the voice.
+- **Notes and strikes.**
+  - Model: A1, B1, C2, D2, E2, F#2, G2, A2, Bb2, B2, C3, D3 and E3, each at MIDI 127 and
+    MIDI 80, 3.0 s.
+  - References: the reference set's top layer at the white keys A1-E3 (its other layers
+    report-only, since its layer codes disagree with its key map), and the second unit's
+    (Freesound pack 5726) D2, F#2, Bb2 and D3, at true pitch. The second unit's chain is a
+    line path through a transformer and a tube preamp. Neither unit's strike speed is known,
+    so the model's two strikes bracket them, and no feature is read as an absolute level.
+- **Features,** each read identically on every side, with the Sensor's own modes:
+  1. *Inharmonic content.* The mode-2 line by the survey's procedure (§5c: onset window
+     5-905 ms at ±40 Hz, late window 0.3-2.8 s at ±20 Hz, the FE band widened 5 %, prominence
+     ≥ 12 dB), dB re H1 in each window, and its change. R's band is its own mode-2 ratio
+     ±5 %. Beside it, where the Sensor's at-strike mode accepts the note: the cluster
+     |F2 + k·F1| at the strike (contact end from the model; the set's loop from its smpl
+     chunk; `--no-loop` on renders). Secondary.
+  2. *Pitch movement.* `--mode partials` over 0.2-2.8 s, H1-H6: each partial's glide, its
+     wander where it stands clear of the estimator's noise, and the common-mode wander.
+  3. *Level movement.* From the same run: the partials refused as beating, out of those over
+     the floor; for the rest, the rms of each partial's level about a cubic fit in dB.
+  4. *Lines foreign to the note.* `--mode decay` over 0.3-2.8 s (64 bands): every line more
+     than 1 % from every k·F1 and outside every reed mode's fold band (f_n + k·f_1,
+     k = −3..3, ±the survey's band), counted, with its level re H1, down to −90 dB re H1.
+  5. *Harmonic balance.* H2-H8 re H1 over the partials run's first 200 ms. Report only: the
+     strike speed is unknown on both units.
+- **Reading, fixed now.**
+  - At a note, a build is *outside the references* for a feature when it lies beyond both
+    units' values (beyond the one unit's where only one reads), and, for the mode-2 line, by
+    more than the reference set's per-reed scatter of ±10 dB.
+  - A feature is a *lead* for a build when the build is outside on the same side at ≥ 2/3 of
+    the notes where it and at least one unit read, at both of the model's strikes.
+  - A lead is *new since 0.9.1* when R is not outside on that side at those notes.
+  - Feature 5 is never a lead.
+- **Known answers, before any reading.** Any failure stops the run and is reported.
+  - T and N reproduce their scored builds: pickup tables `4e5b7c70…` and `be3e4788…`,
+    instrument `224dce1d…`, re-held target −31.09.
+  - C4 at MIDI 100 reads the held −55.644 dBFS within 0.01 dB on B and on R. The held
+    statistic was taken on R's voice at its target −29.55.
+  - The survey's procedure on the reference set reproduces §5c's B2, C3 and D3 values to
+    0.1 dB.
+  - Synthetic notes at A1 and C3 (a decaying harmonic series with a mode-2 cluster), run
+    through every feature's reading:
+    - held exactly, they read no glide and no wander standing clear;
+    - a glide of −0.10 % reads within 10 %;
+    - OU wander of σ 0.02 % reads within the Sensor's own transfer table;
+    - a second H3 component 2 Hz away and 6 dB down is refused as beating;
+    - a line 37 Hz from a harmonic at −70 dB re H1 is listed and classed foreign.
+- **After the reading.** Leads go to the physics review for a mechanism and a size from
+  sources; nothing is tuned to the recordings. Only then is a listening comparison
+  registered, blind, isolating one lead at a time; it localizes and picks nothing.
+- **Cost.** Four builds of about 4 minutes each and about 100 renders of 3 s, niced: under an
+  hour, no field solves.
+- **Disclosure.** Everything under "What the record already says" was seen before this
+  registration. No build, render or recording has been read for it.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
