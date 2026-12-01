@@ -14141,6 +14141,11 @@ read.**
       > And the third note in both A and B, in all pairs so far, has a strange ringing harmonic
       > over it
       - The block, added by the maintainer verbatim: "this is all block 0 so far".
+      - Then, verbatim: "The ones with the bark always sound more synthetic so far, it sounds
+        like we're pushing it too hard (unless they're max velocity)". By the maintainer's own
+        mapping, block 0's pairs 1-3 read A, B, A as more synthetic; certainty not yet stated,
+        so none counts yet. Told, from the registration and nothing in the key: within a pair
+        both clips play the same notes at the same velocity.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
