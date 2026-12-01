@@ -14575,6 +14575,10 @@ modes inside their range; H2 re H1 at A1, MIDI 127, +18.1 against the test build
 the reference set's +11.9), and it still folds from about p. Known answer before install: its
 bench reads C4 at MIDI 100 at −55.644 dBFS within 0.01 dB, and its pickup and hammer tables are
 byte-identical to the commit's. A response to it counts only under decision 8.
+- *Built and installed (2026-12-01):* tree `082c7ac`; known answer passes (C4 at MIDI 100
+  −55.6435 dBFS; the tables byte-identical to the commit); the installed test build was checked
+  against its recorded hash before it was archived (`local-docs/plugin-archive/2026-12-01-test-build`);
+  the branch build is now the plain OpenWurli, under the plugin's own name and IDs.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
