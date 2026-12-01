@@ -14339,6 +14339,51 @@ read.**
           Any change before a measurement is a labelled choice, not a derivation**, and whose
           choice it is falls under decision 8. The hammer masses are already asked of the
           technician (§3); nothing new is asked.
+      - **The methods reviewer on a labelled choice to lower the bass swing (2026-12-01).**
+        Asked whether one may be made before a measurement; no change has been asked for.
+        - *The premise:* "the evidence is not the ear alone" holds in name only. The ear notes
+          were uncertain and came after the numbers, so they count for nothing; the reference
+          set's fold is a picture and cannot separate swing from the law while neither unit's
+          pickup type is known; criterion 2 rising as the swing falls is the blocking check
+          passing when an input moves, the move the methods ruling of 2026-12-01 barred (the
+          C2 decay floor is unsourced); and the physics review's lean rests partly on the
+          fold, so counting both counts it twice. Nor does the evidence point cleanly at the
+          swing: a 6 dB cut mainly restores H1 against H2, which block 2 varied by 4.6-15 dB
+          without a difference being heard, and "unless they're max velocity" leaves the top
+          open.
+        - **As a physics default: no; it waits for a measurement** (a measured bass hammer
+          mass, already asked of the technician; a hammer or key speed for any electric piano;
+          or a real unit's bass swing at a known speed). Moving to the let-off's 2.4 mm end now
+          would be picking a cell after seeing outcomes; a bass-mass band edge has no source;
+          and relaxing the floor alone would let C2's unsourced decay floor set how far the
+          swing falls.
+        - *The maintainer may still override.* The record would then say plainly: their call
+          against decision 8 and against their own rule that parameters come from physics, not a
+          derivation. The reviewer advises against it now: the ear part counts for nothing and
+          the rest is barred or counted twice; the size would be set by the unsourced floor;
+          and the change is the kind block 2 already varied without a difference heard.
+        - *If overridden, the registration carries:* the maintainer's words verbatim and the
+          label "bass swing lowered by the maintainer's choice, made after listening and after
+          seeing the survey; not derived; against decision 8 and the per-cell ruling, for this
+          one input"; one input from a held figure, the let-off gap at the manual's 2.4 mm end
+          (no mass value, no midpoint, no second try; reverted, not adjusted, if it fails);
+          its size, whatever that cell allows (about 4.3 dB for 16652); a re-identification by
+          A8's registered rules with every check at both gap ends and rule 8's difference
+          tables; criterion 2 at both let-off cells, a pass it produces labelled as produced
+          by it and not satisfying decision 3 by itself; a blind check before it ships under
+          the 2026-12-01 rules, as a veto (if the change is not localized as less synthetic, it
+          does not ship); and re-opening on any of the measurements above, from the record as
+          it stood before the choice.
+        - *Two notes for the maintainer.* The velocity map's top is theirs, but it is not a
+          lever on the bass swing at ff: the fastest-key prior is tied to it and the let-off is
+          applied there, so lowering the top should leave the bass swing at MIDI 127 about
+          where the let-off holds it, moving by its slack at most (about 1.8 dB for 16652; the
+          reviewer's inference from the record's construction, unchecked). And "makes most
+          things sound like an ff strike" and "unless they're max velocity" describe how
+          easily the top is reached: a velocity-response control on the MIDI side would move no
+          physical input. Whether the plugin offers one, and its default, are product questions
+          for the maintainer; a default other than the identity makes the product's top differ
+          from the identification's ff speed, and the record would say so.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
