@@ -488,6 +488,27 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          applied the filter to the pulse signal, one differentiation too many, and is
          withdrawn.) P's known answer renders the engine through the node and the stated chain,
          with the corner bracketed, rather than undoing a filter whose corner is uncertain.
+       - *The physics review confirms the node's form and adds an error term* (2026-11-30). A
+         memoryless distortion after the node keeps v's zero crossings wherever the node put
+         them, so the drive argument holds for everything downstream. The node itself is
+         linear and moves each crossing off the law's peak (by 0.48 mm at 8 mm of swing, 0.17
+         at 2.5), mostly as a common delay that cancels in the spacing; the remainder is the
+         measured bias. What the argument does not cover is a nonlinearity inside the node's
+         own loop (the preamp's input loading it, or the reed's small share of the node's
+         capacitance), which is only as good as the engine's model of it.
+         - **The corner's spread is an error term, not only a known answer.** Over 8 to 2.5 mm at
+           5 dB/s the rate bias is −0.054, −0.012 and +0.011 dB/s at corners of 653, 880 and
+           1095 Hz: a spread of about 0.065 dB/s, as large as the mode's own tolerance and two
+           thirds of P's bar. So P's error budget carries the corner's spread beside the chain
+           bracket, combined at the brackets' corners, not in quadrature (both are causal
+           filters and need not cancel).
+         - The harmonic-phase check would measure a take's own node-and-chain dispersion, and
+           so could narrow the corner on the technician's unit: a reason to keep it. And one run
+           at each value of the reed's share of the node (1 in 80, 1 in 270) is to show it is
+           small.
+         - (It also corrects itself: it had endorsed the filter on the pulse signal, the extra
+           derivative, in its own harmonic-phase request, and is correcting that with the
+           Sensor's maintainers.)
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
