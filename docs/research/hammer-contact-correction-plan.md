@@ -14302,7 +14302,10 @@ read.**
         and does not follow from the date: angled bass fingers existed by July 1978, and when
         they began is unknown. *The second unit:* era, serial and pickup unstated in anything
         held. So neither unit's pickup type is known; the reference set's chain is now partly
-        stated (a DI box, tap unstated).
+        stated (a DI box, tap unstated). The vendor's demonstration video (2015, 4:15) shows the 200A only
+        closed, in the background, so it shows neither the pickup nor the serial (read at 1
+        frame per second; a sub-second opening shot is not excluded). The reference set's
+        pickup type stays unstated.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
