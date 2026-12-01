@@ -13157,6 +13157,53 @@ loop runs.**
     cover the lower closure, the tip gap, the seam at reeds 20 and 21, or a gap below
     0.237 mm; and under the candidate at the narrow end criterion 2 at C2 selects C2's swing
     at ff, mainly through the bass hammer's mass, neither measured.
+  - *The methods reviewer reproduced all four from the outputs and accepted the record*
+    (the lowest reading of all, 15223's at 6.8 mm, narrow gap, without smoothing: +0.074).
+
+**The selection loop under the candidate: the result (2026-11-30). The candidate target finds
+none within the limit of built pairs. Two corners find a pair that passes at both ends: the
+same pairs the census found. Five of the seven gating targets end with none.**
+- **Before the readings.** The known answer passes: the selection tool, invoked as the loop
+  invokes it, reproduces the stored near-only run of the candidate target exactly (pair
+  16652, blank-pickup; distances 0.142512 and 0.147640; the same eleven pairs tried).
+  Lanes: 4 hours 21, 1 hour 16, and the report-only target 1 hour 32 after both.
+- **By target** (attempts made; pairs built and scored; pairs passed over as unresolved; the
+  end):
+
+  | Target | Attempts | Scored | Unresolved | The end |
+  |---|---|---|---|---|
+  | **The candidate** | 9 | 8 | 0 | **none within the limit** (25 tried) |
+  | Stiff-felt corner | 12 | 1 | 10 | none within the limit |
+  | Soft-felt corner | 3 | 0 | 2 | none within the limit |
+  | Low-strain corner | 19 | 7 | 11 | none within the limit |
+  | **High-strain corner** | 5 | 5 | 0 | **passes: pair 12794, damper-felt** (distance 0.217) |
+  | **Low-k corner** | 17 | 17 | 0 | **passes: pair 15223, blank-pickup** (distance 0.184) |
+  | High-k corner | 23 | 0 | 22 | none within the limit |
+  | The fifth target's centre (report only) | 16 | 15 | 0 | none within the limit |
+
+- **The candidate target.** All eight pairs it built pass at the drawn end or come near it and
+  fail at the narrow end. The nearest to passing: stage 11's own pick, 16652 (+0.100 dB at
+  the drawn end, −0.141 at the narrow), and 17090 (+0.071, −0.096). By the registration:
+  none among the 25 pairs tried around that target, not that criterion 2 cannot be met
+  there; and **the physics review's line applies: the verdict at C2 depends on the bass
+  gap, the first physical suspect being the bass reed's decay rate, then the gap; the bar
+  stands.** Stage 11's pick is not superseded by another pick; it fails the gate.
+- **The two corners that pass reach the census's own pairs,** 12794 and 15223, by the loop's
+  own order. Their builds differ slightly from the stored ones (the near-only weights move
+  the pool's medians, so the felt grades' p and z* differ by 0.01 to 1 %), which is why the
+  census supplied a result only once, and their margins agree with the census's to the
+  third decimal. By the registration each now gets its own 24 readings and the heights'
+  reports before it is called decided; those are running.
+- **The corners that end with none** do so mostly on the one-contact rule: the high-k corner's
+  22 nearest pairs all strike twice at the let-off's lowest reeds, as on the old table; the
+  stiff-felt and soft-felt corners' and half the low-strain corner's likewise. The low-k
+  corner's 16 pairs before its passer, and the report-only centre's 15, all fail at the
+  narrow end.
+- **This work's guesses.** The known answer passes, yes. The candidate target stopping at a
+  pair that passes at both ends at a distance over 0.2: wrong, none within the limit. At
+  least three of the seven gating targets ending with none: yes, five. The census
+  supplying at least five results: wrong, one.
+- **Compute:** about 6 hours wall time in all.
 
 **The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
 before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
