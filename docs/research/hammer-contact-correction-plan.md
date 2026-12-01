@@ -14306,6 +14306,14 @@ read.**
         closed, in the background, so it shows neither the pickup nor the serial (read at 1
         frame per second; a sub-second opening shot is not excluded). The reference set's
         pickup type stays unstated.
+      - **Ear note (2026-12-01, after the physics review's revised lean was shown):** the
+        maintainer, "the too much bass swing sounds plausible to me as well from what I'm
+        hearing". Not said with certainty and given after the numbers, so under decision 8 it
+        is a symptom and picks nothing. It agrees in direction with the physics review's lean
+        (the swing at MIDI 127 high by about 3-6 dB, a judgement) and with the notes of
+        2026-11-25 and 2026-12-01 ("makes most things sound like an ff strike", "pushing it
+        too hard"). What sets the swing (the velocity map's top, the bass hammer's mass, the
+        strike point) goes back to the physics review; nothing changes by ear.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
