@@ -13838,15 +13838,112 @@ read.**
       build at MIDI 127: 0.9.1 short of them by about 9-26 dB, the test build past them by about
       7-31 dB.
   - **Not moved, or not what it seemed:** 1a and 1b move with 1c. 4a (foreign lines) "moves" at
-    every note, but post hoc 1271 of the 2021 "rest" lines in the branch-type builds match
-    combination tones of the reed's own modes (|a·f2 + b·f3 + c·f4 + k·f1|, small integers,
-    1.5 Hz), which feature 4's classes did not anticipate; they are the reed's own, not foreign.
+    every note. *(A post-hoc count of combination tones of the reed's own modes, first written
+    here, is withdrawn on the methods review: it had no chance level. The registered reading
+    stands instead: 4a's move follows the instrument as 1c does, so it is a consequence of lead
+    1; see the review below.)*
     Feature 2 against the reference set: the reference set's glides at F2-E3 are −0.06 to
     +0.06 % or none, the model's none; no lead stands that is not the beat above.
   - **What follows, as registered:** both moves go to the physics review for a mechanism and a
     size. Only then is a blind comparison registered, one lead at a time. The grid builds
     already isolate them: T against X2 differs in the upper modes alone (the instrument), T
     against X1 in the harmonic balance alone (the tables).
+  - **The methods reviewer on the result (2026-12-01).** It reproduced the R to T verdicts and
+    the grid from the stored files (1c and H2 up at 14 of 14 notes at both strikes; 1c follows
+    the instrument; the tables' H2 effect is at ff only, B to X2 at 14 of 14 at MIDI 127 and 3
+    of 14 at MIDI 80; N changes nothing).
+    - *The purity check:* accepted as a disclosed deviation, and it stays "failed as
+      registered". The acceptance rests on the bound and the grid, not on the skirt
+      explanation, which is plausible but unproven: a leak would follow 1c across the grid,
+      and the lines do not (B has as many as T, and X2 the strongest); any leak lies at least
+      40 dB under every 1c value used. Any later use of the mode-1-only switch states this
+      bound.
+    - *Feature 2:* the premise was the reviewer's mistake (true of the model's frequencies,
+      false of the estimator's reading of them); the beat is reported as a symptom of lead 1,
+      and no registered rule fired on 2b, which reads "unreadable" at 14 of 14.
+    - *The combination-tone count is withdrawn.* It was defined after the reading with no
+      chance level. In its place: **4a moved as registered; its move follows the instrument as
+      1c does (R to B, B to X1 and X2 to T up; B to X2 and X1 to T still), so it is read as a
+      consequence of lead 1, not an independent lead.**
+    - *The two code faults:* accepted, on the condition that the 1c synthetic check is re-run
+      through the renders' own 32-bit integer write and read path. From now on known answers
+      go through the data's own input and output path.
+    - **Owed before any comparison is registered: the contingent builds Bq and Bs.** Their
+      condition is met, since both 1c and feature 5 moved from R to B across the bass (1c by
+      11-17 dB at onset and 44-50 dB late, half or more of R to T), and the planned comparisons
+      reach only B to T.
+    - *For the later comparison:* T against X2 differs in the whole instrument (level, swing,
+      contact), so its label says "of the surveyed features, only the upper modes and their
+      consequences moved"; T against X1 differs in harmonic balance at ff only, so it is
+      played at ff.
+    - *For the maintainer:* both leads lie on what route (a) of the methods ruling would ship:
+      16652 carries lead 1 and the candidate tables carry lead 2 (N reads as T). Any amendment
+      of decision 3 to ship 16652 waits for the physics review's answer on them.
+  - **Bq and Bs, as built (registered 2026-12-01 before they are built):** each is B's scratch
+    tree, with the mode-1-only switch as on B, read exactly as the survey's builds, with the
+    anchor re-held.
+    - *Bq:* every note's `decay_multiple` for modes 2-7 squared, so modes 2-7 decay at the
+      fundamental's rate times the frequency ratio squared, 0.9.1's law, on B's own modes.
+      Nothing else in the tables changes. Known answer: each squared value equals the square of
+      B's to 1e-12.
+    - *Bs:* the voice's mode weights set to 0.9.1's per-note offsets
+      (`variation::mode_amplitude_offsets` as at `c05403b`, ±8 % per mode, mode 1 included as it
+      was), so the scatter applies to what is heard in the contact and in the free reed alike;
+      the strike's dynamics are unchanged. Known answer: the offsets equal 0.9.1's function at
+      every bass note.
+    - *Read:* B to Bq and B to Bs by the "moved" rule, for every feature. A move that reverses
+      part of R to B assigns that part to the decay law or the scatter; what remains of R to B
+      belongs to members 1, 2, 5 and 6, which cannot be split.
+  - **Bq and Bs: result (2026-12-01).** Known answers pass: Bq's 64 notes' multiples are the
+    squares of B's, Bs's offsets are 0.9.1's function verbatim, both anchors hold (−55.6435 and
+    −55.6399 dBFS); the 1c synthetic check through the renders' 32-bit integer path reads
+    −40.97 against −40.98.
+    - *B to Bq (0.9.1's decay law on B):* 1c down at 14 of 14 notes at both strikes, by 8-9 dB
+      at onset and back to 0.9.1's level late (−81 to −97 dB, gone). R to Bq: 1c late does not
+      move; at onset it moves up at 6 of 14 at MIDI 127 only (about 5-6 dB, the strike).
+      **So of R to B's rise in the upper modes, the late persistence is all the decay law and
+      the onset is about two parts law to one part strike.** Feature 5 does not move.
+    - *B to Bs (the ±8 % scatter restored):* nothing moves, anywhere. The scatter is not part of
+      either lead.
+    - *Feature 5's R to B rise* therefore lies in members 1, 2, 5 and 6 or the step-4 tables,
+      which cannot be split here.
+  - **The physics review's answer (2026-12-01).**
+    - *Lead 1:* the felt is the leading suspect. In the bass, 16652's covering is about five
+      times stiffer (z* 0.44 against 2.24 mm) and about 2.4 times less lossy (0.032 against
+      0.077 ms, the lowest of stage 11's eight instruments) than 1371's. Both shorten and
+      sharpen the force pulse and so drive mode 2 harder. Wurlitzer's documented intent is the
+      opposite: the bass needs "very soft material ... of the order of that of the conventional
+      damper felts" (US 2,932,231), and the covering "may desirably be characterized by some
+      viscosity, to aid in the damping of upper partials ... during the short period of
+      hammer-head contact" (US 2,942,512); design intent, not production figures. The strike
+      point does not hold mode 2 down on a real reed (at mid-reed a uniform cantilever's mode 2
+      stands at 0.71 of its tip value), so the covering is what keeps it down. No size from
+      sources: no bass covering has been measured. Suggested split: 16652 with its bass z*,
+      felt loss, mass and p each set to 1371's in turn, reading 1c.
+    - *Mode-2 decay is not the lead.* Held laws give mode 2 a floor of about 4-8.5 dB/s at
+      A1-C2 (thermoelastic, viscous air, and mode 1's large swing dragging on mode 2, which the
+      engine omits); loss into the bar, if it dominated, would make mode 2 decay faster than
+      constant Q. There is no sourced ceiling. Constant Q's 19-24 dB/s lies inside what sources
+      allow; T's onset-to-late fall lies inside the units'. The lead is the onset level.
+    - *Lead 2:* the mechanism is physical in kind, its depth at ff is not settled. Far past the
+      field's scale the reed passes the law's peak twice a cycle, and H1 comes only from the
+      law's odd part about rest (the peak's offset from rest, about 0.9 mm on `cand_44d`, and
+      any conductor on one side only). The shield adds field of opposite sign on the far side:
+      `cand_44d`'s H1 falls to 0.03-0.04 of the unshielded law's at 8-8.8 mm, and the shield
+      height's bracket puts a zero crossing inside the ff swings (the 2.8 mm law crosses zero
+      at 5.55 and 11.3 mm; the 6.8 mm law does not). So the null is a cancellation balanced by
+      a height read from video, and its depth at any one note is undetermined. Study A2b's
+      fundamental falling at velocity 127 is the same mechanism on the standing tables. Any
+      extra low-frequency roll-off in the units' chains would cut H1 before H2, so at a
+      preamp tap their gap to T would be wider. Suggested report: H1's depth at ff across the
+      2.8, 4.4 and 6.8 mm laws, beside the shield's label.
+  - **Where this leaves the two leads.**
+    - Lead 1 against 0.9.1, the maintainer's baseline: the persistence comes from constant Q,
+      which brought the branch inside the units' range and is not where the test build is
+      outside; the overshoot past the units comes from 16652's bass covering (9-20 dB at
+      onset), stiffer and less lossy than Wurlitzer's stated intent.
+    - Lead 2: a physical cancellation whose depth rests on the shield's unmeasured height, on
+      top of the swing's own fold-through.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
