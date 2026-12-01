@@ -13780,6 +13780,73 @@ read.**
       reference set's F2-E3, seven notes.
     - 3b is the median over the partials; a movement confined to one partial does not move it,
       so each partial's residual is reported beside the median.
+- **The survey's result (2026-12-01; `local-docs/pickup-rev/bass-survey/`, features.json and
+  analysis.json): two features moved from 0.9.1 to the test build across the whole bass, at
+  both strikes, each by tens of dB, and in both the test build lies past both real units
+  where 0.9.1 lay short of them.** These are hypotheses for the physics review and a blind
+  comparison, not findings about the sound.
+  - **Faults found in the reading, each fixed before its values were used:**
+    - the first mode-1-only renders called the unpatched benches, so every difference was
+      silence; re-rendered with the patched ones;
+    - the renders are 32-bit integer files, and the difference was written without rescaling,
+      a constant +186.6 dB (the synthetic check used float files); rescaled. Neither fault moves
+      a verdict, since both are constant across builds;
+    - *the purity check fails at its registered −100 dB:* 304 lines in the mode-1-only renders
+      of all six builds, every one 21-29 Hz from a harmonic and at most −92.6 dB re H1, 126 with
+      a mirror partner, and present alike in R, whose switch zeroes the modes exactly: the decay
+      run's band skirt just past its ±20 Hz half-width. Judged a floor of the reading, not a
+      leak of the switch; 1c reads −17 to −53 dB, far above it;
+    - the Sensor's decay mode panics on six of the mode-1-only renders (a NaN singular value),
+      every run alike; only the purity check reads those files. Kept for the Sensor's
+      maintainers (`sensor_crash/`).
+  - **Known answer on the reference set:** the survey's own procedure reproduces §5c's B2, C3
+    and D3 (−35.55, −56.34, −32.66 against −35.6, −56.3, −32.7).
+  - **1. The reed's upper modes (1c: what modes 2-7 add at the output, dB re the mode-1-only
+    render).**
+
+    | | onset (5-905 ms) | late (0.3-2.8 s) |
+    |---|---|---|
+    | R, 0.9.1 | −48 to −53 | −85 to −94 (gone) |
+    | B, the branch | −32 to −38 | −39 to −44 |
+    | T, the test build | −17.5 to −24.5 | −22 to −32 |
+
+    - At every note and both strikes. R to B (the hammer revision: the integrated strike and
+      constant Q) adds 11-17 dB at onset and 44-50 dB late; B to T adds 9-20 dB more at onset, all of it
+      from the instrument (X1 equals T; X2 equals B to 0.5 dB). The narrow gap changes nothing.
+    - *The references, as a picture (chain unknown):* the mode-2 carrier on the two units at
+      A2-E3 is −31 to −56 dB re H1 at onset and −41 to −71 late. The test build's carrier at B2,
+      C3 and D3 is −15 to −24 at onset and −23 to −37 late, 9-34 dB above the units' lines at the same notes; the branch's,
+      −34 to −38 and −50 to −60, lies inside them; 0.9.1's, −67 to −74, and gone late, below.
+    - *Seen through the other features:* in the test build the cluster beats against every
+      harmonic at one offset, so the harmonics' levels move by 1.2-2.4 dB rms at G2-E3 at
+      MIDI 127 (3b; 0.9.1 0.01-0.07, the reference set 0.01-1.1) and their frequencies move
+      together (2b reads 0.006-0.028 % of "common-mode wander" at G2-D3 where the reference set
+      reads none). **So the registered premise that feature 2 cannot move was wrong as
+      measured:** the model's pitch is exact, but the estimator reads the beat. 3b is not
+      "moved across the bass" (8 of 14 notes at MIDI 80).
+  - **2. Harmonic balance (feature 5, H2-H8 re H1 over 0.2-0.4 s).** Up by 3 dB or more at
+    every harmonic, every note, both strikes. At A1, MIDI 127, H2 re H1: R −2.0, B +18.1,
+    T +42.6 (the reference set +11.9); at D3: R −8.3, B +10.7, T +17.7 (the units +2.2 and
+    +2.8); at MIDI 80, A1: R −16.6, T +14.2. The fundamental all but vanishes in the test
+    build's lower bass.
+    - At MIDI 127, R to B adds 8-22 dB (the hammer revision with the standing tables); B to T
+      adds 4-25 dB, largest at A1-E2 and coming from the candidate's pickup tables (X2 tracks T,
+      X1 tracks B). The tables' move alone (B to X2) falls short of the 2/3 rule, so it is not
+      "across the bass". The plugin's default output path agrees with the bench within 1.6 dB
+      (5.7 dB at A1, MIDI 127).
+    - *The references, as a picture:* at H2, H3 and H5 both units lie between 0.9.1 and the test
+      build at MIDI 127: 0.9.1 short of them by about 9-26 dB, the test build past them by about
+      7-31 dB.
+  - **Not moved, or not what it seemed:** 1a and 1b move with 1c. 4a (foreign lines) "moves" at
+    every note, but post hoc 1271 of the 2021 "rest" lines in the branch-type builds match
+    combination tones of the reed's own modes (|a·f2 + b·f3 + c·f4 + k·f1|, small integers,
+    1.5 Hz), which feature 4's classes did not anticipate; they are the reed's own, not foreign.
+    Feature 2 against the reference set: the reference set's glides at F2-E3 are −0.06 to
+    +0.06 % or none, the model's none; no lead stands that is not the beat above.
+  - **What follows, as registered:** both moves go to the physics review for a mechanism and a
+    size. Only then is a blind comparison registered, one lead at a time. The grid builds
+    already isolate them: T against X2 differs in the upper modes alone (the instrument), T
+    against X1 in the harmonic balance alone (the tables).
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
