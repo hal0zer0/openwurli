@@ -14384,6 +14384,32 @@ read.**
           physical input. Whether the plugin offers one, and its default, are product questions
           for the maintainer; a default other than the identity makes the product's top differ
           from the identification's ff speed, and the record would say so.
+      - **The maintainer's statement, said as certain (2026-12-01, verbatim; after the survey,
+        the blind test and both reviews were shown, and not in a registered session):**
+        > Right now what I can say for certain as that if I was working on a recording, I would
+        > sooner take 0.9.1 and its under-bark before the post-hammer and its overbark. The
+        > wurlitzer's tone differs from rhodes primarily because of that bark, which is the
+        > change in waveform bringing it closer to sawtooth than the rhodes's sine. What we've
+        > currently got in the post-hammer-remodel is all the bark we've been missing, plus
+        > extra. The extra is where things are difficult. At bass, just about every note sounds
+        > like it's being hit to high velocity. If the tests you gave me ARE hard velocity, that
+        > explains it, but a real wurli has minimal bark at low velocity and heavy at high.
+        > That's why hammer wing sounds so plausible to me, it sounds to me like the reed is
+        > getting hit too hard in the bass. I don't have the physics or acoustics expertise to
+        > explain in more detail
+        - It is the first response in this work said as certain: a "worse" on the post-hammer
+          build against 0.9.1. Under decision 8's mapping a certain "worse" on the candidate
+          against any reference heard is the reject (a finding and a re-examination, never a
+          pick); that mapping was registered for a blind, level-matched session, so what this
+          statement counts as is put to the methods review. It picks nothing either way: 0.9.1
+          is a reference, not a candidate.
+        - *Its physics claim* (bark minimal at low velocity and heavy at high, and the bass
+          sounding struck hard at nearly every velocity) is put to the physics review beside the
+          record's own figure: in the model the bass fundamental peaks at velocity 32 and the
+          fold carries the bass from there up (study A2b, 2026-11-25), where 0.9.1 reached the
+          fold only near the top. Of the clips heard, block 0's described pairs and block 2
+          were at MIDI 127, and half of blocks 0 and 1 at MIDI 80, where T's H2 still stands
+          14 dB above H1 at A1 (0.9.1: 17 dB below).
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
