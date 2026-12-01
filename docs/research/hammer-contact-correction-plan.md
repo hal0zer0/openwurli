@@ -13696,6 +13696,90 @@ read.**
       beating: its cubic residual must stay under 0.1 dB, so a bend is not read as movement;
     - 1c: a synthetic A1 with a mode-2 cluster 7 Hz below the harmonics (f2 = 7.88·f1, as the
       FE beam has A1) at −40 dB re H1 reads within 1 dB.
+  - *Two settings fixed before any reading (2026-12-01):*
+    - feature 4's decay run lists up to 256 candidates, not 64: at A1 the harmonics alone fill 64
+      below 3.5 kHz, and a cap would drop a weak foreign line unseen. The Sensor's skipped count
+      is reported with every run;
+    - 1c's band half-width is 0.4 times the distance from each line to its nearest harmonic,
+      capped at 4 Hz, over the onset window (5-905 ms); H1 is read by the same mode and band;
+      a line the Sensor refuses is reported, not counted.
+    - *Superseded the same day, before any reading:* the Sensor's lines mode needs 4.8 s of
+      signal at an 8 Hz band and more at a narrower one, so it cannot read the onset window.
+      1c becomes a subtraction, exact for a deterministic model. Each build renders each note
+      twice through the same bench chain: as built, and with only mode 1 heard (modes 2-7 still
+      integrated in the strike, so mode 1's motion is unchanged; on R its existing per-mode
+      switch, on the others the voice's mode weights). 1c is the power of the difference re the
+      mode-1-only render's power, onset (5-905 ms) and late (0.3-2.8 s), each read as an RMS by
+      the Sensor. It is the whole of what modes 2-7 add at the output, carrier and folds alike,
+      at every note, A1-G2 included. The switch is an environment variable in the scratch trees
+      only. Known answers: with the switch off, each patched bench renders C2 at MIDI 127 and C4
+      at MIDI 100 bit-identical to its unpatched bench; the mode-1-only render holds no line more
+      than 1 % from a harmonic above −100 dB re H1, skirts aside; and on the synthetic A1
+      cluster at −40 dB the subtraction reads within 1 dB.
+  - **The known answers' first run (2026-12-01): the switch passes on all six builds
+    (bit-identical with it off); 14 synthetic checks fail. No recording or render has been read
+    except each recording's H1 signal-to-noise, which the noisy checks need** (the reference set
+    61.8 dB median, the second unit 47.4 dB). By cause:
+    - *Level movement reads a smooth bend.* The two-slope decay with no beating reads 0.13 dB
+      about a cubic in dB (clean) and 0.13-0.14 dB at the references' floors; the Sensor's own
+      envelope residual on it is 0.24 dB. A cubic over the whole span cannot follow a bend, so
+      3b would call a change in decay shape "movement".
+    - *My pass test for the steady note, not the Sensor.* At the references' floors the steady
+      note's glides lie within the Sensor's own bound (at A1 under the second unit's floor,
+      0.025 % against a 1σ of 0.020 %); the pass test (under 1e-5) was never registered and is
+      wrong for a noisy note. At C3 under that floor the Sensor's common-mode wander reads
+      0.0035 % on a covariance of 1.0σ: the figure is printed for any positive covariance.
+    - *The classifier's test, misplaced.* The recurring line (1296 Hz) lay within 1 % of a
+      harmonic in two of the three notes, so it was excluded there; in the noisy runs the
+      mains and lone lines sat 70 dB under H1, below both floors. The 1 % harmonic tolerance
+      itself is wide in the bass: at 1.3 kHz it spans ±13 Hz, about half the space between A1's
+      harmonics.
+    - *Limits at the references' floors, registered outcomes:* wander at the real units' level
+      (σ 0.0025 %) reads clear in 12 and 11 of 20 at A1 under the two floors and 11 of 20 at C3
+      under the second unit's, so it is **unreadable** there; at A1 the OU wander reads 13 %
+      low under the reference set's floor and the glide 14 % low under the second unit's.
+  - **Amendments from that run, before any reading:**
+    1. 3b is the residual about a local cubic (Savitzky-Golay over 13 segments, 0.52 s), not a
+       cubic over the span. Known answers: the two-slope decay under 0.1 dB; H3 amplitude-
+       modulated at 2 Hz, 1 dB peak to peak, with no frequency movement (so the beating test,
+       which needs the envelope and the frequency to move together, does not take it), over
+       0.1 dB.
+    2. 2b counts only when the common-mode covariance clears 3σ, as well as amendment 1's
+       floor. 2a is reported with the Sensor's bound, and a glide within 3σ of it is read as
+       none.
+    3. The steady note's pass test is the registered one, read with the Sensor's bounds: no
+       glide beyond 3σ and no common-mode wander clearing 3σ.
+    4. A line counts as a harmonic within max(1.5 Hz, 0.1 %) of k·F1 (§5c's identity tolerance),
+       not 1 %: the model's harmonics and the real reed's are exact multiples, and F1 is read in
+       the same run.
+    5. The classifier's test lines are placed clear of every harmonic of all three notes, and in
+       the noisy runs 10 dB above the floor.
+  - **Second run of the known answers (2026-12-01):** the two-slope decay, the classifier and
+    every steady note pass, clean and at both floors. 3b's 0.52 s local cubic absorbs most of a
+    2 Hz modulation (H3 reads 0.08-0.10 dB of the 0.35 dB rms present), so its window is set by
+    a simulation of the Sensor's 40 ms level trajectories, run before any recording or render is
+    read: a cubic over **25 segments (1.00 s)** leaves the bend at 0.021 dB and reads a 2 Hz
+    modulation in full (0.395 dB), a 4 Hz and a 7 Hz one likewise; a **1 Hz modulation reads at
+    a quarter (0.086 dB)**, so level movement slower than about 1.5 Hz is under-read, and is
+    reported as such. Also registered outcomes of this run: at A1 under the second unit's floor
+    a −0.076 % glide sits at the 3σ edge and reads as none; the OU wander reads 13 % low at A1
+    under the reference set's floor and 15 % high at C3 under the second unit's. So pitch
+    readings in the bottom octave of the references carry about ±15 %, and glides under about
+    0.08 % at A1 on the second unit are unreadable.
+  - **Third run (2026-12-01): every known answer on clean signals passes**, so the
+    model-internal half may be read. The 1.00 s window reads the 2 Hz modulation at 0.37 dB
+    clean and at both floors, and the bend at 0.02-0.04 dB. (Its first clean check also asked
+    the median over six partials to rise, which was never registered and cannot happen when one
+    partial of six is modulated; the registered check, H3 over 0.1 dB, passes.) **What fails is
+    the references' pitch at their floors,** as in the second run.
+    - *Registered before any reference is read:* a reference's pitch readings (2a, 2b) are
+      reported and kept out of feature 2's lead count wherever the known answer at the nearer
+      synthetic note failed under that unit's floor. A1 stands for MIDI 33-40 and C3 for 41-52.
+      So the reference set's A1-E2 are kept out (its A1 OU reads 13 % low), and all of the
+      second unit's notes are (its A1 glide and C3 OU fail). Feature 2 may lead only on the
+      reference set's F2-E3, seven notes.
+    - 3b is the median over the partials; a movement confined to one partial does not move it,
+      so each partial's residual is reported beside the median.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
