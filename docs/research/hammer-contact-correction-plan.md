@@ -509,6 +509,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          - (It also corrects itself: it had endorsed the filter on the pulse signal, the extra
            derivative, in its own harmonic-phase request, and is correcting that with the
            Sensor's maintainers.)
+       - *Two independent evaluations agree.* Re-posed on steady swings (the first table's
+         reference cycle sat in the node's start-up ring and shifted every row by about
+         0.03 dB), the Sensor's mode on rendered audio and the physics review's model give the
+         node's absolute bias on the swing ratio within 0.005 dB at every swing and all three
+         corners on the candidate law: −0.07 to −0.18 dB from 8 to 1.6 mm of swing. The rate
+         errors from the decaying render (at most 0.04 dB/s) stand.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
