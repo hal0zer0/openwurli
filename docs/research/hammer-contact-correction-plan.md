@@ -14506,6 +14506,31 @@ read.**
             - *The physics review's expectation,* reported against it: at 2 or more of the 3
               notes, the peak moves up by 2.5-5.5 dB of speed at +0.8 mm and by 5-8.5 dB at
               +1.6 mm.
+          - **The rest-gap report: result (2026-12-01; `gap_report.json`, `gap_*.json`).** Known
+            answer passes: B on A2b's grid reads 32, 32 and 48. On the fine grid (every second
+            velocity) the fundamental peaks:
+
+            | Note | 0.085 mm (B) | +0.8 mm | +1.6 mm |
+            |---|---|---|---|
+            | A1 | MIDI 20, 0.36 m/s | 46, 0.60 m/s (+4.4 dB) | 66, 0.89 m/s (+7.8 dB) |
+            | C2 | 24, 0.39 m/s | 50, 0.65 m/s (+4.4 dB) | 70, 0.96 m/s (+7.8 dB) |
+            | C3 | 44, 0.58 m/s | 72, 1.00 m/s (+4.7 dB) | 90, 1.41 m/s (+7.8 dB) |
+
+            - **The physics review's expectation is met at 3 of 3 notes at both offsets.** A
+              harmonic first overtakes H1 at MIDI 44, 48 and 70 on B; 68, 72 and 94 at +0.8 mm;
+              82, 86 and 108 at +1.6 mm. At MIDI 127 H1 stands 17.1, 16.2 and 12.0 dB under its
+              peak on B, and 10.8, 9.9 and 5.1 dB at +1.6 mm.
+            - Against the played grand's dynamics transferred (p 0.29-0.58, mf about 1.16 m/s):
+              on B the bass fold begins inside p; at +0.8 mm between p and mf; at +1.6 mm near mf
+              for A1 and C2, and above it for C3.
+            - *What it is and is not:* the rest gap moves the bass fold's onset as far as the swing
+              question does, and in the direction the maintainer's statement describes. But the
+              model's 0.085 mm is not a free input: it is the technician's first-hand bass figure
+              ("a piece of paper … but just barely", the middle of a 0.07-0.10 mm evidence band).
+              The manual's bend is a voicing remedy for a harsh note, so it describes a range
+              real units may carry, not this unit's value. Whether that range bears on the
+              model's default is for the physics review and the methods review; nothing moves
+              here.
       - Asked in return, with nothing about the key: each pair's answer to the registered
         question (A, B or none, certain or not); the bark notes stay on record beside them. Told: no clip is digitally clipped (true peaks under −1.7 dBTP after
         gain), and some pairs are at full velocity by design, as registered.
