@@ -13395,6 +13395,41 @@ measured decay on any known timescale.
   gap value the tables ship with.
 - *Also 2026-12-01:* the request to the Sensor's maintainers for the at-strike level (decision
   2's wait) is withdrawn; it had gated nothing since decision 6.
+- **The bass gap the tables ship with: the physics review's answer (2026-12-01): the narrow
+  end for both sections, 0.237 mm (reeds 1-14) and 0.203 mm (reeds 15-20).** A judgement, not
+  a measurement. Its disclosure: it had seen 16652's margins at both ends (it scored them),
+  and its lean toward the narrow end was on record on 2026-11-26, before either end was scored.
+  - *From the comb alone.* The 140B's total clearance is 13.9 / 14.2 / 14.9 / 15.2 % of the
+    reed width in reeds 1-14 / 15-20 / 21-42 / 43-64: the bass got no extra clearance beyond
+    proportion. The 200A's measured sections sit lower (13.2 % in 21-42, 10.9 to 12.4 % in
+    43-64), so a tighter rule shows wherever it was measured, and nothing physical calls for
+    the bass to be exempt (inference). An unchanged blank does not mean an unchanged slot:
+    blank 3 is the same width on both models, yet its slot reads narrower on the 200A. For
+    reeds 1-14, every reading that assumes the comb changed lands near or below the narrow end
+    (0.237, 0.241, 0.229, 0.213, 0.209 to 0.237) but one (0.254, just past the bracket's
+    midpoint, 0.252); only "the bass was spared" gives 0.267. Reeds 15-20 is the firmer: the
+    140B gives them 21-42's clearance, which is measured on the 200A, and the drawn end would
+    need the 200A to have changed 21-42 but not 15-20, which the 140B treats as one class.
+  - *Against it, stated:* the middle's narrowing is one gauge step, and the 140B figure, a
+    difference of widths given to 0.001 in, carries about ±0.0005 in per side too; the two
+    sources overlap only at 0.0085 in, so the change is likely but marginal (its 11-26 "by
+    11 %" overstated the firmness). The treble's change came with new treble blanks, a cause
+    of its own. If the bass slot carried over, the wide end is right, and nothing in hand
+    excludes that. These weaken the lean; they do not reverse it.
+  - *No split between the sections:* one argument covers both, and splitting them would break
+    the 140B's own class relation for no physical reason.
+  - *Its label:* "Bass side gap 0.237 mm (reeds 1-14) and 0.203 mm (15-20): one 140B comb's
+    posted figures scaled by the 200A middle section's measured ratio (0.203/0.229), with
+    15-20 keeping 21-42's clearance as on the 140B. A physics-review judgement (2026-12-01),
+    not a measurement; readings of the same evidence span 0.203-0.267 mm for reeds 1-14. Set
+    with 16652's margins at both ends already seen; the lean toward narrow was on record
+    2026-11-26, before either end was scored. To be replaced by the technician's figure."
+  - **What it means for 16652, as the ruling above already provides:** at its own shipped
+    settings it fails criterion 2 at C2 (−0.141 dB at the gate's reading; −0.13 to −0.16 over
+    the 12 narrow-end readings), where the branch's instrument reads −0.23. Its label leads
+    with "fails criterion 2 at C2 at its own shipped settings", and any amendment of decision 3
+    must carry that sentence. At the narrow end, P's threshold for it to pass is a C2 decay
+    faster than the engine's 3.0 dB/s floor by +0.19 dB/s.
 
 **A test build for the maintainer, registered 2026-12-01 before it is built or heard. It is
 not a candidate, a pick or a table change: the branch's engine with the best data in hand,
@@ -13410,7 +13445,9 @@ installed beside the other builds under its own name, for the maintainer to play
     the standing table with both faces at 84 mm. Reeds 1-20 take the candidate bass law (the
     notched shield; its geometry read from video, not measured) at the drawn 140B side gaps,
     0.267 and 0.229 mm, the one documented figure. No point inside the bracket is picked; its
-    narrow end is an inference.
+    narrow end is an inference. *(Corrected 2026-12-01 by the physics review: the wide end is
+    not drawn and not documented for a 200A. It is one 140B comb's posted widths, with no serial
+    and no stated method. "Drawn" stays this record's name for that end.)*
   - *The hammer instrument:* pair 16652 with the blank-pickup boundaries, as the loop under the
     candidate built it. With the gate at the drawn gap alone it is that loop's stop: the three
     pairs nearer the candidate target fail criterion 2 at C2 even at the drawn gap.
