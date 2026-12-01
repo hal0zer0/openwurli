@@ -14565,6 +14565,17 @@ read.**
     bass fundamental peaks at velocity 32 and is 16-17 dB down at 127). Only the blind
     comparison of T against X1 can say whether that is what is heard.
 
+**A branch build for the maintainer, registered 2026-12-01 before it is built or heard.** At
+the maintainer's word, after the bass survey ("Branch as it stands", "Replace OpenWurli"): the
+branch's engine, tables and instrument (pair 1371) exactly as committed, nothing emitted or
+re-held, bundled under the plugin's own name and IDs and installed in place of the test build,
+which is archived. It is not a candidate, a pick or a table change. Its reason, stated: of the
+post-hammer builds the survey read, it lies nearest the two units on both leads (its upper
+modes inside their range; H2 re H1 at A1, MIDI 127, +18.1 against the test build's +42.6 and
+the reference set's +11.9), and it still folds from about p. Known answer before install: its
+bench reads C4 at MIDI 100 at −55.644 dBFS within 0.01 dB, and its pickup and hammer tables are
+byte-identical to the commit's. A response to it counts only under decision 8.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
