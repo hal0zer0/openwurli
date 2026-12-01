@@ -628,6 +628,12 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      covered, three light strikes of C4, silence before each strike) are kept as one list and
      are not sent. Waiting for a measurement is therefore an open-ended wait, and the work
      that follows is planned without new data from him.
+     - *Added to the list by the maintainer, 2026-11-30, held with the rest:* **a held A1 and
+       C2, struck hard and left to ring undamped until they die away**, recorded direct with
+       the tap stated, silence before each strike, two or three takes of each. It is study P's
+       own source: the reed's decay at C2, which now decides criterion 2 there for every
+       instrument near the central target (see "The selection loop under the candidate").
+       If it was already among the questions sent, it is not asked twice.
    - **The measurements, as the physics review would ask them of a technician (2026-11-26). All
      optional, in order of worth. If only one is done: B and C on one middle hammer (key 30),
      since nothing else constrains that grade.**
