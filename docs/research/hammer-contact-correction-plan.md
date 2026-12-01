@@ -475,6 +475,19 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          unmeasured and the tuning solder sets it reed by reed (about a 3 % chance of falling
          within 1 Hz). **So P reads the second mode's frequency from each take's onset and
          passes it to the mode; if it is not visible, P reports "slow beat not excluded".**
+       - **The pickup's own node biases the timing, a little, and it is carried in P's truth.**
+         Every real recording passes through the node, which is a one-pole high-pass on the law
+         itself at the network's corner (880 Hz in the engine, 653 to 1095 Hz over the node's
+         uncertain total capacitance), the same as a low-pass on the pulse signal. A causal
+         filter delays the two mirrored crossings by different amounts, and the difference
+         changes with the pulses' width, so with the swing. The Sensor's maintainers measured
+         it on the candidate and shipped laws (noise-free, from 8 mm down to about 1 mm of
+         swing): the per-cycle swing ratio is biased by up to 0.15 dB, and the fitted rate by
+         at most 0.04 dB/s at any corner in that range, over the whole span or its late half.
+         That is under P's bar of 0.1 dB/s but not negligible against it. (Their first table
+         applied the filter to the pulse signal, one differentiation too many, and is
+         withdrawn.) P's known answer renders the engine through the node and the stated chain,
+         with the corner bracketed, rather than undoing a filter whose corner is uncertain.
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
