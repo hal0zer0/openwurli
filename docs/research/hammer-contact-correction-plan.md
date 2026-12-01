@@ -13204,6 +13204,23 @@ same pairs the census found. Five of the seven gating targets end with none.**
   least three of the seven gating targets ending with none: yes, five. The census
   supplying at least five results: wrong, one.
 - **Compute:** about 6 hours wall time in all.
+- **The methods reviewer (2026-11-30): accepted,** reproduced target by target from the loop's
+  outputs (the report-only centre's best was 9917, code: +0.145 at the drawn end, −0.040 at
+  the narrow). The reading is the registered one.
+- **What it means for the route, in the reviewer's words.** The sequence has answered what it
+  was built to answer: under the candidate law no instrument near the central target passes
+  criterion 2 at C2 across the unmeasured bass gap; only corners do. Another selection stage
+  under the same terms would read the same thing, which agrees with the earlier pause of
+  stage 12 ("no further stage under the same terms") that this sequence was run to inform.
+  - **The next step is a question, not a run.** By the physics review's order the next input
+    is the bass reed's decay rate. C2's own decay is unmeasured: no recording held reaches
+    below MIDI 50, and where recordings exist the model's reeds decay too slowly. So: to the
+    physics review, what the decay floor at C2 can be bounded by from physics; and to the
+    maintainer, whether a measured decay of a real 200A's low notes can be had, which is
+    what would settle it.
+  - **Any further step heavy on the engine** comes to the methods reviewer with a statement of
+    which unmeasured input it changes and what outcome would decide something: the check
+    the maintainer asked for.
 
 **The selection loop under the candidate. Registered 2026-11-30 before any run (the rule fixed
 before the census: a resolved instrument passes C2 at the narrow end, so the loop runs). It
