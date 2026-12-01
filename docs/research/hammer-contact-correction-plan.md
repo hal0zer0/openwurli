@@ -13565,6 +13565,137 @@ read.**
   hour, no field solves.
 - **Disclosure.** Everything under "What the record already says" was seen before this
   registration. No build, render or recording has been read for it.
+- **Builds: known answers pass (2026-12-01).** T and N reproduce their scored builds (tables,
+  instrument, target −31.09; C4 at MIDI 100 −55.639 on both). R reads −55.640, B −55.644.
+  - *A fault caught by the bench hashes, not by the anchor:* the first B build shared N's
+    target directory and was skipped as fresh, since the archived tree's file times are the
+    commit's, so it was N's binary under B's name, and the anchor check passed it. Rebuilt in
+    its own directory, its bench differs from T's and N's. A future build check compares the
+    benches' hashes as well.
+- **Amendments from the synthetic known answers (2026-12-01; before any recording or render
+  is read; only the synthetic notes have been seen).**
+  1. *Noiseless signals.* The model's renders have no noise floor. On a noiseless synthetic
+     note at C3, the partials run reports a wander "standing clear" of about 5e-8 (fraction)
+     and refuses two partials as beating with an envelope residual of 0.00 dB. So a wander
+     counts only above 1e-6 (0.0001 %, a tenth of the smallest common-mode wander read on the
+     two units in September), and a beating refusal counts only with an envelope residual of
+     at least 0.1 dB rms.
+  2. *The decay run's own skirts.* On the noiseless synthetic, it lists lines 11-16 Hz either
+     side of each harmonic, at −92 to −110 dB re H1 with prominence 12-26 dB. A candidate within
+     20 Hz (the band's half-width) of a line at least 60 dB stronger is a skirt and is not
+     counted as foreign. The fold bands of feature 4 cover modes 2-7, each from the FE reed's
+     variants widened 5 % (R from its own ratios).
+  3. *The at-strike reading is dropped.* It needs the end of contact, which no recording
+     carries, and taking a build's own would make the reference's reading depend on the
+     build. In its place, from the same decay runs: the mode-2 cluster's power, the power sum
+     of the candidates within the band of f2 + k·f1 (k = −3..3, k ≠ 0) that clear every
+     harmonic by the survey's 12 Hz, re H1, where resolvable. In the bass the carrier can
+     cancel where the reed folds through the band (as found in the middle grade, §1 A), so
+     the cluster is the better reading where it resolves.
+  4. *Model notes:* F2 is added, since the reference set has it.
+  5. *Strike onset on the second unit:* its files have lead-in. Each window is shifted to the
+     onset the Sensor's onsets mode finds. The reference set and the renders are read from
+     the file's start, as in the survey.
+  6. *The scalars the reading rule applies to,* each a feature of its own:
+     - 1a the mode-2 line's onset level re H1; 1b the cluster's onset power re H1. A build
+       with no line where a unit reads one counts as below it: a render has no noise floor, so
+       a line would be detected.
+     - 2a H1's glide; 2b the common-mode wander, taken as zero when it does not clear amendment
+       1's floor.
+     - 3a the count of H1-H6 refused as beating under amendment 1; 3b the median, over the
+       partials not refused, of the rms level residual about a cubic in dB.
+     - 4a the count of foreign lines down to −90 dB re H1; 4b the strongest one's level re H1.
+     - Feature 5 needs H1-H8, so the partials run reads eight partials; features 2 and 3 use
+       H1-H6.
+  7. *The known answers, stated with their tolerances:*
+     - the glide: within 10 % of the applied glide over the Sensor's fitted span;
+     - the OU wander: over 20 realisations, the mean common-mode wander within 10 % of σ
+       times the Sensor's own transfer at τ (interpolated in log τ). A single realisation
+       has a sampling error of about 35 %, too wide for a check.
+     - *Seen before these tolerances were written:* the glide reads −0.0759 % at A1 against
+       −0.0758 % applied over the span; the 2 Hz beat is refused at both notes (envelope
+       residual 3.1 and 3.2 dB); the foreign line reads −70 dB re H1 at both notes (prominence
+       78 and 103 dB); and one OU realisation per note reads 0.93 and 1.14 of the transfer's
+       prediction.
+- **The methods reviewer's ruling and the maintainer's answers (2026-12-01), registered before
+  any recording or render is read.**
+  - *The premise, corrected.* "Again" names a change. Only a comparison between builds can
+    attribute one, so the deciding half is model-internal. The references say only whether a
+    feature that moved went toward a real unit or away from one.
+  - *The maintainer's answers,* their chosen options as given: the baseline is "Release 0.9.1";
+    the reference recordings may be read for decay, "Allow, report-only"; the plugin settings
+    when the bass sounded synthetic were "Defaults" (volume 80 %, tremolo depth 50 %, speaker
+    character 0 %, MLP off).
+  - *So the deciding comparison is R against T.* It is a bundle. Its members, from the step-4
+    record:
+    1. the excitation: the integrated hammer strike and its velocity map, in place of the dwell
+       filter, onset ramp, velocity curve, `BASE_MODE_AMPLITUDES` and the swing picks;
+    2. the reed's modes from the FE beam, in place of the analytic eigenvalues, shapes and
+       coupling;
+    3. modes 2-7 at constant Q, in place of the ratio-squared law;
+    4. the ±8 % per-note mode-amplitude scatter, dropped;
+    5. the sourced air drag, per key;
+    6. the per-note output scale, its proxy, voicing slope and register trim, retired, and the
+       level anchor re-held;
+    7. the pickup tables: the 3D end correction, the technician's gaps at reeds 21-64, the faces
+       at 84 mm, and the bass law with its shield;
+    8. the hammer instrument (16652; the branch's is 1371).
+  - *Attribution builds.* Two more builds complete a grid of instrument {1371, 16652} by pickup
+    tables {standing, `cand_44d`}: X1, the standing tables with 16652, and X2, `cand_44d` with
+    1371. With B and T they split B to T into the instrument, the tables and their interaction.
+    R to B (members 1-6 and the step-4 tables) is split only if a moved feature lands there,
+    and then only by two contingent builds, registered now: Bq, B with modes 2-7 back on the
+    ratio-squared law; and Bs, B with the ±8 % scatter restored. Members 1, 2, 5 and 6 cannot
+    be split without the retired excitation.
+  - *The deciding reading: "moved".* The renders are deterministic, so every difference is real;
+    the question is its size. Thresholds, judgements made now:
+    - 1a, the mode-2 line's onset level re H1, and its change from onset to late: 6 dB (study
+      M's judgement);
+    - 1b, the cluster's onset power re H1: 6 dB;
+    - 1c, new and model-internal: the mode-2 cluster read at the model's own exact f2 + k·f1
+      (k = −3..3) with the Sensor's lines mode in a narrow band, power-summed re H1, at every
+      model note, A1-G2 included, where §5c's procedure is blind: 6 dB;
+    - 3a, the count of partials refused as beating: a difference of 1;
+    - 3b, the median level residual: 0.1 dB;
+    - 4, foreign lines in the class "the rest": a count difference of 1, or 6 dB in the
+      strongest;
+    - 5, harmonic balance: 3 dB at any of H2-H8 re H1.
+    - A feature *moved across the bass* when it moved at ≥ 2/3 of the model notes, at both
+      strikes, with one sign.
+  - *Feature 2 cannot explain "again".* All four builds hold every partial's frequency exactly,
+    so it can never be new since 0.9.1. It is read and reported. It may be a lead against the
+    references, being the only feature unchanged by a chain and categorical in the model, with
+    at least 4 notes where both sides read. The second unit's pack states a line path through a
+    transformer and a tube preamp (the record of 2026-09-14). It does not say whether the
+    capture was digital or whether tape was in the path, and the reference set's capture is
+    unstated, so any pitch lead carries the label "if neither capture moved pitch".
+  - *Every other feature is a picture against the references,* beside the model-internal result.
+    Features 3 and 4 have no known scatter allowance and none is invented. A reference is read
+    only above its own measured floor at that note, and the model is read against the same
+    floor. A reference with no line above its floor gives a bound, not a missing read. At A1-G2
+    §5c's procedure reads neither side.
+  - *Feature 4's classes, counted separately:* mains harmonics (k × 50 and k × 60 Hz within the
+    Sensor's resolution); lines that recur across notes by §5c's identity test (1296 and 1719
+    Hz known); lines at the undamped top reeds' modes (MIDI 92-96), sympathy the model lacks by
+    construction and reported as a known structural difference; and the rest. Only the rest
+    counts.
+  - *Listening conditions.* The bench renders run with tremolo depth 0 (the bench's default).
+    One pair, R and T, is also rendered through the plugin's default output path (volume 0.80,
+    tremolo depth 0.5, speaker character 0, power amp on, MLP off) at A1, C2, E2 and A2, at
+    both strikes. It shows whether the bench tap's results carry through and whether anything
+    appears downstream. Report only.
+  - *Known answers added:*
+    - wander at the real units' level, σ 0.0025 % with τ 0.3 s, 20 realisations at A1 and C3:
+      it must read clear of amendment 1's floor in at least 18 of 20, or wander is reported as
+      unreadable at that level;
+    - every synthetic known answer repeated with white noise added at each reference's measured
+      floor (the median over its bass files, re H1);
+    - the classifier: a 150 Hz mains line and one line placed at the same frequency in three
+      synthetic notes are classed mains and recurring;
+    - a smooth two-slope decay (3 dB/s, then 8 dB/s after a 0.3 s bend at 1.2 s) with no
+      beating: its cubic residual must stay under 0.1 dB, so a bend is not read as movement;
+    - 1c: a synthetic A1 with a mode-2 cluster 7 Hz below the harmonics (f2 = 7.88·f1, as the
+      FE beam has A1) at −40 dB re H1 reads within 1 dB.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
