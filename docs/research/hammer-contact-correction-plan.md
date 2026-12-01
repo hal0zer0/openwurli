@@ -515,6 +515,9 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          node's absolute bias on the swing ratio within 0.005 dB at every swing and all three
          corners on the candidate law: −0.07 to −0.18 dB from 8 to 1.6 mm of swing. The rate
          errors from the decaying render (at most 0.04 dB/s) stand.
+         *(2026-12-01, the physics review's caution: the two are independent in code, not in
+         inputs. Both take the candidate law and the node's form as given, so the agreement
+         checks the estimator; the corner and the law stay in P's error budget.)*
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
@@ -13444,6 +13447,27 @@ same pairs the census found. Five of the seven gating targets end with none.**
     handbook settles. So the physics answer to the question above is a lower edge only:
     2.38 dB/s. Published decays of other clamped steel reeds near 65 Hz could at most
     bracket the total; the physics review asks the source holder what is held.
+  - **What is held, read (2026-12-01): no sourced lower edge rises above 2.38 dB/s.** The
+    maintainer fetched the two papers picked by hand; the physics review read them.
+    - Held comparables, converted to C2 with Q held over frequency, span 0.85 to 5.8 dB/s
+      (vise or bolted cantilevers in vacuum, a Rhodes tine). They cannot decide a question of
+      0.1 to 0.25 dB/s.
+    - Tofique et al. 2018 (hardened valve-strip steels, AISI 1095 and 420 among them): free-free
+      on threads, in air, with thermoelastic loss, air and support not separated. At 50 Hz,
+      after the engine tools' own thermoelastic and viscous-air laws are taken out, a Q⁻¹ of
+      13 to 25 × 10⁻⁴ remains. Its guess (under 4.0 × 10⁻⁴) **fails as registered.** The
+      remainder is gone by 250 Hz (0 to 5.5 × 10⁻⁴), which a flat material loss cannot do;
+      vortical drag at 2 to 3 mm of mid-span swing supplies all of it (inference). So it is an
+      upper bound on material loss, not a value, and the consequence is unchanged.
+    - Lohn et al. 2016 (a refrigerator valve in vacuum at 200 Hz): a metal-to-metal Q⁻¹ of
+      1.32 × 10⁻³ with the clamp's loss assumed nil by its authors, and the thickness not given,
+      so clamp plus non-thermoelastic material loss lies anywhere from 1.3 to 12.6 × 10⁻⁴. It
+      sizes nothing.
+    - So the bass reed's decay rate stays unmeasured, and only study P can supply it. 2.38 dB/s
+      is a lower edge only, under the engine's 3.0 floor and the 3.09 to 3.19 that would
+      decide. A bolted cantilever's damping against torque (Matsumura 1975) is released for a
+      fetch, but its clamp loss would carry to the reed's screwed root only within a factor of
+      several, against a 13 to 27 % question.
   - *Its scores:* its two guesses for the loop held, both weakly (the node within 0.058 dB, but
     only three pairs were new; the passers' masses were the census's). *Its guess before any
     reading:* when P is decisive at C2, the late span's rate is faster than 3.2 dB/s.
