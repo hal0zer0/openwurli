@@ -467,6 +467,14 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
          1 % of a pulse's peak moves it by 0.04 to 1.7 ms against microseconds for the passes.
          Above about 3 mm of swing it reads offset and slow wander, not dispersion: **it is
          reported, never gated on.**
+       - *A second mode near a whole multiple of the fundamental* aliases to a beat slower than
+         the fitted span and biases the rate, so the mode prints its bound only when told the
+         second mode's frequency, or told that none lies within about 1 Hz of a whole multiple
+         at C2. The physics review cannot say so for C2: the bass reeds' measured second-mode
+         ratios (6.19 to 6.54 at MIDI 45 to 52) sit well clear of whole numbers, but C2's is
+         unmeasured and the tuning solder sets it reed by reed (about a 3 % chance of falling
+         within 1 Hz). **So P reads the second mode's frequency from each take's onset and
+         passes it to the mode; if it is not visible, P reports "slow beat not excluded".**
 6. **The layered set is read as a report (decided later the same day).** No file of the set keeps
    anything before the strike, so the at-strike reading's lead is unknown on it, and a check to
    bound that lead was found weak and then defeatable (A3, item 8). Offered the choice of building
@@ -707,8 +715,13 @@ recommendation beside it. Decisions 1 and 4 were taken on that recommendation.
      are not sent. Waiting for a measurement is therefore an open-ended wait, and the work
      that follows is planned without new data from him.
      - *Added to the list by the maintainer, 2026-11-30, held with the rest:* **a held A1 and
-       C2, struck hard and left to ring undamped until they die away**, recorded direct with
-       the tap stated, silence before each strike, two or three takes of each. It is study P's
+       C2, struck hard, the key held down until the note dies away, with the sustain pedal
+       up**, recorded direct with the tap stated, silence before each strike, two or three
+       takes of each. (Worded so at the physics review's correction: with the pedal down, the
+       dampers of C3, C4 and C5, exactly two, four and eight times C2, and of G3 and G4, a
+       fraction of a hertz under three and six times, lift, and those reeds can ring in
+       sympathy at near-whole multiples of the fundamental, which the timing estimator cannot
+       separate from the reed.) It is study P's
        own source: the reed's decay at C2, which now decides criterion 2 there for every
        instrument near the central target (see "The selection loop under the candidate").
        If it was already among the questions sent, it is not asked twice.
