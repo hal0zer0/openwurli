@@ -14547,6 +14547,15 @@ read.**
               strike point are documented or first-hand, the finger thickness is a band, and the
               swing per unit speed rests on the unmeasured hammer mass, which is still where the
               maintainer's "hit too hard" points.
+            - **A rough hammer speed from the one real A1 strike on video, requested 2026-12-01
+              before it is read.** The source holder reports that the clip never shows the key;
+              the hammer is in view before contact in two captures only (one ambiguous), with
+              the reed's length as the only scale, a slow-motion factor inferred from the title,
+              camera tilt unmeasured, and captures held for 1-5 export slots, so a frame count is
+              not a clock. A speed from it carries roughly ±0.3 (as the source holder states it),
+              or only a lower bound. It is requested with its uncertainty and the swing read's on
+              the same scale, and goes to the physics review to weigh. Report only: it bounds
+              nothing until the physics review says how far it can, and no parameter moves.
             - *Its open point is already closed in the record:* it asked whether the technician's
               paper gap might have been read at the root of an angled (late) bass finger. That
               reading (the video evidence's row 2a) was withdrawn on 2026-09-25 as a wording slip,
