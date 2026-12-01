@@ -14017,6 +14017,48 @@ read.**
         from 4 to 25 dB, and H2 re H1 at A1 from +27 to +43, against the reference set's +12.
         Even unshielded (X1, and the branch B at +18) the model sits above the reference set at
         A1 ff; the shield adds 8-24 dB to that.
+  - **The blind comparison, registered 2026-12-01 at the maintainer's word ("register the
+    blind A/B"), before any clip is made or heard.** Under decision 8 it localizes the
+    symptom and picks nothing: no parameter, instrument or table follows from it, and decision 3
+    stays the maintainer's. A lead it localizes goes back to the physics review.
+    - *Three blocks, each a pair of builds that differ in one thing:*
+      - **Block 0, the symptom itself:** R (0.9.1) against T. It asks whether "a little
+        synthetic again" is heard blind at all.
+      - **Block 1, lead 1, the upper modes:** T against Fall (16652 with 1371's bass stiffness,
+        exponent, mass, blank and felt loss). By the registered rule only 1a, 1b, 1c, 4a, 4b
+        and H8 move from T to Fall, all of them the upper modes or their consequences (H8 sits
+        beside the A1 cluster); its label: "of the surveyed features, only the upper modes and
+        their consequences moved". Fall's upper modes land inside the units' range.
+      - **Block 2, lead 2, the fundamental:** T against H68d (the shield at 6.8 mm, the label's
+        shallow end), at MIDI 127 only: at MIDI 80 nothing moves, and at 127 only the harmonic
+        balance moves, at A1-Bb2 (H2 re H1 down 4.6-15 dB).
+    - *Material.* Each clip is a fixed bass sequence of single notes, 2.5 s each with a 20 ms
+      fade, through the plugin's default output path as the maintainer heard it (volume 0.80,
+      tremolo depth 0.5, speaker character 0, power amp on, MLP off), at 44.1 kHz:
+      - blocks 0 and 1: A1, C2, E2, A2, C3, E3, four pairs at MIDI 80 and four at MIDI 127;
+      - block 2: A1, C2, E2, G2, A2, eight pairs at MIDI 127.
+      - Every clip is normalised to −20 LUFS integrated (the Sensor's BS.1770 mode), so a pair
+        differs in timbre, not loudness. Each gain is stated in the key.
+    - *Protocol.* Each block holds the 8 real pairs and 2 catch pairs (T against itself), in an
+      order shuffled by a fixed seed, with A and B assigned at random per pair. The files carry
+      only the block and pair number. A script writes the key and it is not opened until the
+      maintainer's responses are recorded. The maintainer listens as they usually play, may
+      repeat freely, with no time limit, and answers each pair with one of "A", "B" or "no
+      difference" to the question "which one sounds more synthetic in the bass?", plus
+      "certain" or "not certain".
+    - *Reading, per block.* Only certain responses count (decision 8).
+      - n is the number of certain responses on the 8 real pairs, "no difference" included;
+        k is the number of those naming the build carrying more of the block's lead as more
+        synthetic: T in every block (more upper modes than Fall, a deeper null than H68d, and
+        the maintainer's report against R).
+      - **Localized** when n ≥ 6 and k meets a one-sided binomial p ≤ 0.05 against 0.5: 6 of
+        6, 7 of 7, or at least 7 of 8. **Localized the other way** by the same count for the
+        other build. Otherwise, **not localized.**
+      - A certain "A" or "B" on either catch pair voids the block's verdict; it is reported
+        "catch failed".
+    - *Known answers before the clips are given:* each clip's loudness reads −20.0 ± 0.1 LUFS;
+      the catch pairs' two files are bit-identical; each real pair's two clips come from the
+      named benches (hashes in the key); the shuffle is reproducible from the seed.
   - **Ear note (2026-12-01, after the result was shown):** the maintainer, "I did feel like
     the bass fundamental was lacking in the current plugin." Not said with certainty, and given
     after the numbers were seen, so under decision 8 it is a symptom and confirms nothing. It
