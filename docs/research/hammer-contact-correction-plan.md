@@ -14693,6 +14693,17 @@ its own branch, `angled-bass-fingers`, cut from this branch at `d748c1e`.
     factory-angled bass comb, for the bend's location, the angle, the reed range and a scale;
     dated or serialled units that bracket the start; and parts listings that tell early from late.
     Each read says whether a bend looks factory (uniform across the range) or hand-voiced.
+  - *The bounded pass (2026-12-01): nothing found on any of the three.* Nine videos showed no
+    factory-angled bass comb: lids closed, the bar hidden, or the range and angle unreadable. No
+    teardown has a readable serial above about 114000. No dated unit with a pickup type was found,
+    and no parts listing tells early from late. A forum thread supports reeds 1 to 20 as the bass
+    group, with a leap in scaling between E-20 and F-21. A dealer's advice to bend a pickup only
+    "out of parallel alignment", and an owner who set them "all aligned and horizontal", add to the
+    confound: technicians treat parallel as correct. *Two leads, both the maintainer's call:* the
+    factory drawing 201880 (above), and a forum member's 3D model of a 200A, "measured down to the
+    thousandths of an inch", with a bass reed bar partly modelled. The member owned a 1979 unit
+    (keys dated 1979-11-26) and an earlier one, and which one was modelled is unknown. Its
+    attachments need a forum login, or the member could be asked.
 - *The physics review's answer (2026-12-01), in brief.* "Angled up ... diagonally away" reads as
   a straight tilt: the finger's face rises from the spine toward its free end, which is the
   same over the overlap whether the teeth are bent at the spine or the comb is tilted. A bend
