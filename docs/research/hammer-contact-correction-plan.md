@@ -15562,6 +15562,49 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       from scratch.
     - Disclosed: the softest top-octave cells sit near the 24-bit floor (MIDI 96 at 32 about 23
       dB above its quantisation noise), which moves their level by under 0.1 dB.
+  - **The result (2026-12-01).** The amendment's known answer passes: 162 cells, worst 0.000001
+    dB. Every cell read. The two taps agree within 0.2 dB on every step reported, so the figures
+    are the chain's ("speaker bypassed, as heard"). K-weighted, MIDI 32 / 64 / 100; a step is
+    the upper note minus the lower. Files: `local-docs/pickup-rev/angled/` (`even_rows.json`,
+    `even_score.json`, `even_ka.json`).
+    - *From F3 up the branch and the angled build are identical,* as built.
+    - *The bass-to-middle junction (E3|F3, table boundary 20|21):*
+      - the branch: −5.9 / −4.1 / −4.5 dB, E3 the louder at every velocity. That is a step §18
+        would voice out from the bass side. The sign matches the practitioners' units (bass
+        louder at the face-down to face-up change).
+      - the angled build: +2.5 / +1.9 / +2.0 dB, F3 the louder at every velocity. It is smaller
+        than the branch's, and of one sign over these three velocities (the fundamental's step
+        changed sign only at 127, which this read does not cover), so one fixed bend on the
+        louder side would remove it.
+      - The spectra jump there. The fundamental's share at E3 / F3 on the angled build is −0.3 /
+        −0.1, −0.6 / −0.2 and −1.0 / −2.8 dB; on the branch −0.3 / −0.1, −1.1 / −0.2 and −8.7
+        / −2.8. K-weighting does not carry the equal-loudness crowding below about 200 Hz, so
+        where E3 is the more fundamental-heavy (the angled build at MIDI 100), the step as heard
+        is likely larger than read.
+    - *Within the bass (A1 to E3)* the steps are small on both: median |step| 0.22 to 0.44 dB.
+      The table boundary 14|15 reads +1.2 to +1.9 dB on both.
+    - *So under §18 the angled build is not less even than the branch in the bass or at its
+      junction.* §18 does not bind the slope, and the maintainer's certain "bass weak against the
+      treble" concerns the slope. That fits the methods review's reading: a finding about the
+      keyboard's balance, for which the physics review's Q3 (the treble's guessed inputs) and
+      the factory's own account of the bass at a low listening level are the leads.
+    - *The largest steps on both builds are in the treble, which the angle does not touch:*
+      - the top octave and a half falls steeply. At MIDI 100, MIDI 84 to 96 read −49, −50, −51,
+        −53, −54, −57, −59, −62, −66, −70, −78, −95, −88 against C4's −46.3;
+      - B6 (MIDI 95) is a dip at every velocity: 94|95 is −14.5 / −14.4 / −16.5 dB and 95|96 is
+        +6.7 / +5.7 / +7.2;
+      - C5|C#5 (72|73) is +11.1 dB at MIDI 32, +3.6 at 64 and −0.2 at 100, a step that changes
+        sign with velocity.
+
+      These belong to the hammer revision's treble, where the record already finds the top
+      notes far under C4 at a soft touch and C7's level carrying nulls in velocity. This read
+      adds their size at MIDI 64 and 100 and the dip at B6.
+    - *The table boundary 42|43 (74|75)* reads +2.0 to +2.9 dB on both.
+    - *0.9.1:* every step within 1.5 dB, median 0.3; levelled by construction, as disclosed.
+    - *What it feeds:* whether the model needs a voicing stage, and where. On this read the
+      largest unevenness is the treble's, not the bass's, on both builds; the bass junction is a
+      few dB either way. That goes to the physics review and the methods review as a model
+      question, not a release question.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
