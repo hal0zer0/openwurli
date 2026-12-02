@@ -16753,6 +16753,10 @@ t_r following the blank, the last only once its design is settled by both review
     physical, and no gap setting voices it back. The factory's own account (US 2,974,555; EP Note
     No. 8) says a bass sounds deficient at low listening levels, and the 200A's volume network has
     no compensation for it.
+  - *Older bass threads, still open and pre-lift* (§6, Workstream C, and the selection loop's
+    result of 2026-11-30): the bass side gap decides the bass decay check, the selection loop found
+    no instrument for the candidate target, and the bass reed's decay rate is the first suspect.
+    Their figures predate the lift; re-read them against the new baseline before reusing any.
   - *How:* each lever is registered with both reviews before any read, with known answers first;
     listening is optional, and a judgment or decision the maintainer gives stands as theirs.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
