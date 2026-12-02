@@ -15861,6 +15861,27 @@ physics review's test and expectation, with scoring rules set here before the re
      whether it goes positive anywhere. The comb's sharpest consequence is B6 louder than its
      neighbours' mean where they sit on their nulls and it does not. And the number of contacts
      per cell, with any second contact flagged, since it changes the two-edge picture.
+- **The null comb: the result (2026-12-01).** The known answer passes (the B6 check's numerics
+  reproduced exactly at all nine cells). Every strike makes one contact. Files:
+  `local-docs/pickup-rev/treble/` (`comb_ka.json`, `comb_rows.json`, `comb_score.json`).
+  - *Counting minima* (3 dB of prominence each side), as MIDI velocity, contact over the period:
+    - A#6: 24 (3.99) and 54 (2.99);
+    - B6: 30 (3.99), 62 (2.94) and 100 (2.04);
+    - C7: 36 (3.98), 68 (2.93) and 106 (2.02).
+  - *Item 1 is met.* B6's minima at 30, 62 and 100 lie within 6 MIDI of 32, 64 and 100, with
+    recoveries of 23.6 and 10.7 dB between them.
+  - *Item 2 is not met,* on one of its three minima. At B6's first two minima both neighbours
+    have a counting minimum within 0.1 period (A#6 at 0.004 and 0.054, C7 at 0.006 and 0.008). At
+    the third (2.04), C7's lies 0.016 away, but A#6 has no counting minimum near 2.0 periods: its
+    curve dips there by under 2 dB, short of the 3 dB prominence. The offsets are as stated:
+    A#6's minima 6 to 8 MIDI below B6's and C7's 6 above.
+  - *Item 3 does not hold.* B6 minus the mean of its neighbours spans 33.7 dB over the grid and
+    averages −0.6 dB; B6 is not uniformly low.
+  - *By the registered matrix the cause is* **unresolved** (items 1 and 2 are not both met, and
+    item 3 does not hold). Nothing further is inferred here.
+  - *Reported, unscored:* B6 minus its neighbours' mean goes positive, peaking at +9.9 dB at MIDI
+    24, with +7.3 at 36 and +6.4 at 54 and 68: the velocities where A#6 or C7 sits on a minimum
+    and B6 does not. It is −22.4 at 30, −23.8 at 62 and −12.8 at 100, where B6 does.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
