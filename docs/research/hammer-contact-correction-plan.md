@@ -14661,6 +14661,38 @@ its own branch, `angled-bass-fingers`, cut from this branch at `d748c1e`.
   on B, to be registered as the expectation to meet or miss. The source holder, for the
   geometry's sources, when the change began, and 200A production by year or serial, which with
   the start date sizes the angled share.
+- *The source holder's answer (2026-12-01, from holdings only, nothing fetched).*
+  - *Geometry: nothing with dimensions is held.* The technician's site describes the early bass
+    pickups as "parallel to bass reeds, just above them" and the late ones as angled "upwards,
+    diagonally away from" the reeds ("bent upwards, diagonally" on its model list). It gives no
+    bend location and no reed range. In the video, the 20 to 30 degrees is shown with the
+    technician's hand, not on a part, and the bass comb in view looks flat (oblique, no scale). So
+    the figure is a gesture, not a reading. The service manual lists one bass pickup part
+    (reeds 1 to 20, 201880), in an edition whose latest date is October 1974. Its gap procedure
+    covers only reed and pickup in the same plane. The service notes held run to May 1980 and say
+    nothing on pickups (No. 24 is not held).
+  - *A confound for any photo census:* the manual tells technicians to bend the pickup ends up
+    1/32 to 1/16 inch on loud notes. A forum owner found a unit's bass fingers "bent up quite
+    high" with screwdriver marks, took them for voicing, and bent them flat. So bent-up fingers on
+    a used unit do not show the factory's configuration, and factory-angled fingers may since
+    have been flattened.
+  - *Start of the change: no held unit has both a date and a pickup type.* The technician's site
+    contradicts itself. Its table says "changed by July 1978", start unknown. Elsewhere it says
+    "around this time", beside a keybed change that it dates mid-1978 on one page and October to
+    December 1977 (by serial 122500) on another. Neither page cites a source.
+  - *Production: no count is held anywhere.* The site gives serial and date points, approximate,
+    shared with other models in the series, and "not completely chronological". From them, the
+    serial numbers issued after the change are about 46 % of the run if it fell at 122500 and
+    about 40 % at mid-1978, more if it began earlier. Serial share is not 200A share.
+  - *What it means for the era question:* on what is held, neither pickup is clearly the
+    majority. The angled share is of the order of 40 to 46 % of serial numbers, uncertain either
+    way. The test therefore brackets the geometry. A factory drawing of the bass pickup (201880)
+    could date the change by its revision block and give the geometry; it is not held, and adding
+    it to the open request to the drawings' holder is the maintainer's call.
+  - *Asked next of the source holder (a bounded first pass):* published views of a
+    factory-angled bass comb, for the bend's location, the angle, the reed range and a scale;
+    dated or serialled units that bracket the start; and parts listings that tell early from late.
+    Each read says whether a bend looks factory (uniform across the range) or hand-voiced.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
