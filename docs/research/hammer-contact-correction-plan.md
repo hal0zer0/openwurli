@@ -16488,6 +16488,42 @@ byte-identical to the branch's bench.
   5. *An option for the maintainer:* a listening build at the full lift on .024 in, the manual's own
      lever at its documented limit on the shipped era's comb (soft bass −4 to −9 dB at MIDI 16, E3
      slightly louder than F3 at mf-f, the fold from about mp), report-only as the angled listen was.
+
+**The maintainer's word (2026-12-01, about 22:30):** "go on all, it's almost 1030 so I'm haeding to
+bed, meaning you're free to run unattended if it helps. Proceed where reasonably confident. Long
+cpu times are fine for this session but avoid wasting llm tokens". So all three options go ahead:
+the full-lift listening build, the single law's check at the full lift, and the bass tables with
+t_r following the blank, the last only once its design is settled by both reviews.
+
+**Three registrations, 2026-12-01, before any build or read.**
+- **L. A listening build at the full lift ("OpenWurli Lift16").** As the angled listening build
+  (its registration, amendments A to E and the level rulings apply unchanged), with these
+  differences: reeds 1 to 20 take the voicing rule's laws at δ = 1/16 in, gap at the spine, the
+  shipped tables, the .024 in blank (θ 8.29 degrees on reeds 1 to 14, 7.54 on 15 to 20), compiled
+  in. The plugin gets its own name and IDs and installs beside the others.
+  - *Known answers:* (1) the compiled tables' source text is byte-identical to the voicing rule's
+    full-lift law file; (2) the listening tree's bench renders MIDI 33, 36, 48 and 52 at 16, 32,
+    64, 100 and 127 bit-identical in f64 to the voicing bench with its switch set to that file;
+    (3) MIDI 53, 60 and 96 bit-identical to the switch unset; (4) the installed binaries are the
+    ones built.
+  - *Before handover, as for Angled20:* the 20 reeds' onsets, depths and fundamentals and the
+    E3|F3 junction (already read in the voicing rule's result); the levels against the branch
+    (the fundamental and the RMS at A1, C2, C3 and E3 at MIDI 16 to 127) and a fader offset from
+    the K-weighted median over the 20 cells, read as the angled build's was.
+  - Report-only; the ear's reading is decision 8 with amendments A and B; nothing is adopted.
+- **P. The single law at the full lift** (the methods review's prerequisite (b)). The angled
+  test's part 2, unchanged in method, tools and bars (fundamental quantities within 1 dB, H2 to H8
+  re H1 within 3 dB in both windows, N against 2N within 0.5 dB), on the full-lift law at A1, C2
+  and C3 (gap at the spine, θ per section), against the reed taps already held from that test.
+  Its known answers are the part's own, already passed on the same taps and bench; the one new
+  input, the law file, is checked byte-identical to the voicing rule's tables for those notes.
+- **T. Bass tables with t_r following the blank (design to be settled first).** The physics
+  review favours a bass table per blank level, t_r following the blank (about 60 %). Before any
+  solve: which blank levels (at least .024 in, 0.6096 mm); whether the 3D end correction is
+  re-solved or carried over; settings (shipping or sizing, under the efficiency rules: two solves
+  at a time, the lattice and six-face rules, the 2D known answer still owed at h 0.005); and what
+  is read (the E3|F3 junction, the bass fold, the voicing rule re-run). Nothing runs until both
+  reviews have answered.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
