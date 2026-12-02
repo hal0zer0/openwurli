@@ -15190,6 +15190,29 @@ run or the build is handed over). The maintainer asked to hear the angled finger
     at MIDI 127 it is larger (4.3 against 3.4 dB). The fold's onset is 54 at E3 and 76 at F3 on
     the branch. On the build it is 98 at E3 and still 76 at F3, so on the build F3 folds before
     E3.
+- **The first listen, and a 0.9.1 reference beside it (2026-12-01; registered before 0.9.1 is
+  built).**
+  - *The maintainer's response, verbatim:* "There's definitely less buzz, it made a noticeable
+    difference." It is said with certainty about a difference, not as better, worse, right or
+    wrong, so amendments A and B do not apply to it. It is an ear note, a symptom: the build's
+    change can be heard, in the direction stated for the build. The listen was sighted and
+    primed, and the soft bass is quieter (both disclosed above). "Buzz" is the maintainer's
+    word and is not equated with any harmonic.
+  - *The maintainer's ask:* "Can we also have a 0.9.1 install for live A/B in daw?"
+  - *What is built:* release 0.9.1 (`c05403b`) with its own plugin name ("OpenWurli 0.9.1"),
+    CLAP ID and VST3 class ID, and nothing else changed. It has its own target directory and
+    installs beside the two builds. It is a reference, heard for comparison, not a candidate.
+  - *Known answers:* (1) the patched tree differs from `c05403b`'s only in those three lines;
+    (2) the installed binaries are the ones built (SHA-256).
+  - *Not level-matched.* The three builds' levels against one another are not measured for
+    this.
+  - *What a comparison with 0.9.1 can do* (amendment B, extended; put to the methods review; a
+    response given before its answer is recorded verbatim and read once it comes):
+    - a certain "the angled build is worse than 0.9.1" counts as A;
+    - a certain "the angled build is better than 0.9.1" is a finding against 0.9.1's bass as
+      heard, and it adopts nothing;
+    - between the branch and 0.9.1, the maintainer's certain statement of 2026-12-01 stands,
+      and a new certain response is recorded beside it and read the same way.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
