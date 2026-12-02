@@ -14641,7 +14641,8 @@ weighing ranked the law past onset and the era as what remains, the maintainer a
 question it raised: "this might be that problem. It's worth a branch to test." Option C (closed
 2026-09-27 "unless it fixes a problem"; not reopened under decision 13) is reopened as a test, on
 its own branch, `angled-bass-fingers`, cut from this branch at `d748c1e`.
-- *What the test can and cannot decide.* It shows what the late geometry does to the bass. Whether
+- *What the test can and cannot decide.* It shows what the bracket of late geometries does to the
+  bass (amended before any run, at the methods review's ruling; it read "the late geometry"). Whether
   that geometry becomes the model rests on the era, which pickup the average 200A carries, decided
   on its own grounds. Adopting it because it passes a check would be tuning (decision 13's
   recommendation, standing). The test is report-only; a response to a build of it counts only
@@ -14783,17 +14784,96 @@ stay as they are, and the result decides no era.
      to 20.
   3. The fold is shifted, not softened (about 60 %). Past its new peak the fundamental falls at
      B's own rate, 0.86 to 0.94 dB per dB of speed, so the depth to MIDI 127 is that rate times
-     the speed left past the new peak, within 2 dB at 2 or more notes. At 20 degrees, A1 7 to 11
-     dB, C2 7 to 10, C3 3 to 7; at 30, A1 5 to 10, C2 4 to 9, C3 1 to 5.
+     the speed left past the new peak, within 2 dB at 2 or more notes, wherever the peak lands.
+     Given item 2's shifts, that illustrates as: at 20 degrees, A1 7 to 11 dB, C2 7 to 10, C3 3
+     to 7; at 30, A1 5 to 10, C2 4 to 9, C3 1 to 5. ("Wherever the peak lands" restored before any
+     run, at the methods review's ruling.)
   4. Against flat, the soft bass fundamental falls by more than 6 dB at 20 and 30 degrees, and
      at MIDI 127 it rises 8 to 13 dB (about 70 %). So any listening comparison mixes "less bark"
      with "quieter bass" unless levels are matched.
-- *Part 2, registered before it runs, after part 1 is read:* the per-slice displacement from all
-  seven modal coordinates, offline, beside the single law on the same quantities, with the
-  attack and H6 to H8, and N against 2N slices (0.5 dB). Any adoption would need it, and the
-  era decided.
+- *Amended before anything ran, at the methods review's ruling (2026-12-01).* The design is
+  admitted; these change it:
+  1. *A known answer on h, the one new term.* A constant rise, h ≡ 1.6 mm with φ 1 on the shipped
+     tables, loaded through the switch, gives the rest-gap report's +1.6 mm reads: the onset at
+     MIDI 66, 70 and 90, and the depth 10.8, 9.9 and 5.1 dB (within 0.1 dB). Its rest value and
+     rest slope match by construction: T(−0.085) = C(−1.685). The tool prints each law's slice
+     table; its tip and free-end rows are quoted. At the tip, gap end (a) has h = 0 and φ at its
+     largest, which catches a reversed d.
+  2. *What is scored.* Items 1 to 4 are scored for each correction bracket separately, and items
+     2 and 3 for each angle (20 and 30 degrees) as well. 10 degrees and gap end (b) carry no
+     confidence: they are reported against their brackets, not scored. Item 2's MIDI and speed
+     ranges come from B's onsets (MIDI 20, 24 and 44). For the uncorrected bracket, whose anchor
+     is the uncorrected flat strip, only the move in dB is read.
+  3. *Censored onsets, and item 3.*
+     - If the fundamental at MIDI 127 is within the 0.5 dB peak tolerance of its maximum, the
+       onset reads "no peak by MIDI 127", not a number. It counts as moved up for item 1. For
+       item 2 it lies above any window whose top is under MIDI 127, so it is a miss there. Item
+       3 is not scored at that note.
+     - Item 3 is scored on its relation, depth = B's rate × the speed left past the new peak
+       (within 2 dB), not on the illustrative figures. The alternative, "softened", is named as
+       a fall rate by the physics review before the run.
+     - A note counts for item 3 only where the speed left past its new peak separates the two
+       rates' predictions by more than 2 dB. Notes that do not separate them are reported, not
+       counted. With fewer than 2 counting notes, item 3 reads "not testable" at that angle and
+       bracket.
+     - For the uncorrected bracket, the uncorrected flat strip's own fall rate is reported beside
+       B's.
+  4. *Item 4's definitions* are named by the physics review before the run: the soft velocities
+     (the methods review suggests MIDI 16 and 32, inside the transferred p), the number of notes
+     needed, and whether "met" needs both halves. "Against flat" is the bracket's anchor.
+  5. *The band rule (the physics review's, restored).* A statement of what angling does counts
+     only if it holds at both gap ends and both correction brackets; otherwise it is reported per
+     end. Holding across a bracket of a guessed geometry is still a report of what the bracket
+     does, not the real late comb's behaviour.
+  6. *N.* N0 is 64 slices. Each law is checked against 2N on H1 to H4 at every velocity read, to
+     0.1 dB. If it fails, N doubles until it passes, and the read is made at the passing N.
+  - *The thickness disclosure, sized* (the methods review's scaling of the record's 1 to 2 dB for
+    the whole band, in log thickness; an inference). Keeping 1.275 mm in place of t_p / cos θ
+    understates the onset's move: by under 0.2 dB at 20 degrees and about 0.2 to 0.4 dB at 30. A
+    result within that much of a window's edge is reported as at the edge.
+  - *Anchors and levels.* The switch is bass-only. The level anchor (C4 at MIDI 100, reeds 21 to
+    42) is held at B's, so levels within an anchor pair are physical. Onset, depth and the
+    overtake compare across the two table sets, whose normalisations differ by one constant
+    each. Levels compare only within a set. The corrected laws' moves from B include the φ
+    average; the shipped-table flat strip's own move from B is reported beside them.
+  - *Read (3), the overtake,* uses H2 to H4, which the physics review did not grade as carried by
+    mode 1. It is reported labelled "single law, not graded adequate until part 2".
+- *Part 2, registered before part 1 is read (amended at the methods review's ruling; it was to be
+  registered after). It is what any adoption would decide the number of slices on.*
+  - *Path, offline:*
+    - The scratch bench writes the reed's displacement at the finger region per mode: all seven,
+      each alone. The strike integrates every mode either way, so they superpose to the total.
+    - Each slice's displacement is x(d, t) = Σ_k x_k(t)·ψ_k(d), where ψ_k is mode k's shape re its
+      own finger-region average, from the same beam solve. Over the overlap, mode 2's ψ runs from
+      +3.9 at the tip to −1.2 at the free end at A1, and from +2.5 to 0.0 at C3.
+    - Each slice is evaluated on the section table at its offset. Their mean goes through the
+      engine's network, ported, and then the Sensor's partial tracks (H1 to H8, 20 ms segments).
+    - The single law takes the same path, with x(d, t) = x(t)·φ(d).
+  - *Laws:* gap end (a) at 20 and 30 degrees, both corrections, and the two flat strips: six per
+    note, at A1, C2 and C3, on part 1's grid.
+  - *Quantities:*
+    - the onset, the depth and the overtake, as in part 1;
+    - the fundamental at MIDI 16, 32, 48, 64 and 127;
+    - H2 to H8 re H1, over 20 to 250 ms and over the attack (the segments that start in the first
+      50 ms), at MIDI 32, 64, 100 and 127.
+  - *The bar.* The single law counts as adequate on a quantity if it holds at all three notes and
+    all six laws:
+    - the onset, the depth and the overtake within 1 dB of hammer speed or level;
+    - the fundamental within 1 dB;
+    - harmonics re H1 within 3 dB;
+    - N against 2N slices within 0.5 dB on every quantity.
+    A quantity that fails names the per-slice evaluation as what adoption would need for it.
+  - *Known answers, run first:*
+    - The seven per-mode renders sum to the total within the WAVs' quantisation.
+    - The ported network on the single law at θ 0 and φ 1 (shipped tables) reproduces the bench's
+      reed-and-pickup render, to one constant gain, within −100 dB of its peak.
+    - The per-slice path with every ψ_k ≡ 1 equals the single law with φ ≡ 1 within 1e-9.
+  - *The physics review's expectation* has been asked for, and is registered here before the run
+    when it comes.
 - *A listening build is not part of this registration.* One for the maintainer is registered on
-  its own, at a labelled point in the bracket, with item 4's level change stated beside it.
+  its own, at a labelled point in the bracket, with item 4's level change stated beside it. Under
+  principle 5 (the methods review), an ear response can reject the bracket point it hears; it
+  cannot choose the angle.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
