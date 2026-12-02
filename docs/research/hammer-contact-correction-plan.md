@@ -228,8 +228,31 @@ law; the figures below are checked against `budget_score.json`)
   held band where choosing an end because it helps the bass is tuning (t_p, the bass gap bracket),
   or waits on the technician (the gaps). At f-ff the fold's depth rests on the swing per speed (one
   A1 strike), the map's convention and the law's large-swing tail (shield, rim, lower closure:
-  Section 6, the one table change). **Next:** the velocities the maintainer plays the bass at
-  (asked); then, if useful, the branch's bass H1 against the treble at those velocities.
+  Section 6, the one table change).
+
+### The maintainer's listening material: the bass is heard at f
+
+(2026-12-02) The maintainer listens through one MIDI file, its electric piano track alone: a
+hobbyist arrangement sequenced for a General MIDI sound module, perhaps softened by the maintainer
+from the download.
+- 80 % of the track's note-ons sit at MIDI 89-106 (1.38-1.93 m/s; median 98, 1.65 m/s), left hand
+  and right alike. The left hand spans D2-E3 (MIDI 38-52; G2, C3, B2 and E3 most played), so A1
+  and C2 are never heard in it. The heard deficit is the fold at f, not the mf account above.
+- At MIDI 100 (chain, H1 re C4): G2 −8.5, B2 −4.3, C3 −3.4, E3 −0.5 dB. The left hand's median
+  against the right hand's (MIDI 53-68): −6.8 dB (−4.7 weighted by how often each key is played);
+  0.9.1, a voicing, −3.2 / −2.5; the pre-lift flat law −13.3 / −11.1. At MIDI 64 the branch reads
+  −3.3 / −2.5.
+- The swing there (tone window, MIDI 100): D2 4.5 mm, G2 3.8, C3 3.1, E3 2.6, C4 1.2. The one held
+  strike (A1, 1.42 m/s, 4.0-5.0 mm; MIDI 90 on the map) sits inside this band.
+- At these swings H1 rests on the law's large-swing tail. The pending one table change carries the
+  measured shield (4.4 mm, notched; signed H1 against unshielded 0.72 / 0.36 at 3 / 5 mm, Section
+  4) and the lower closure, which lower H1 there, while the ear's note and the one trend check (A1
+  at the layered set's top layer) point to more. Asked of the physics review.
+- Which speed a MIDI velocity means is a convention (decision 13 pins only MIDI 127). Most of the
+  repository's solo piano files put the bass at medians of MIDI 31-59; arrangements sequenced for
+  sound modules sit at 75-127. Renders of this file take the electric piano track alone
+  (`render-midi --track 1`); the stage 8-10 listening sets rendered all of its tracks (never
+  heard).
 
 ### Levers named, none tested in a build
 
@@ -810,7 +833,8 @@ L13083-13087]
 ## 6. Open questions and what each waits on
 
 - **The bass** (Section 2): t_r 0.610 applied; the stage budget and the physics review's reading
-  find no lever ready to register; next, the velocities the maintainer plays at. Criterion 2
+  find no lever ready to register; the maintainer hears the bass at f (MIDI 89-106), where H1
+  rests on the law's large-swing tail (asked of the physics review). Criterion 2
   through the voiced law reads C2 +2.07 dB (Section 4); which law a future gate reads through is
   the maintainer's call at the next candidate choice.
 - **Check P's H8 at C3, MIDI 32:** 0.25 dB over the 3 dB bar, on a component 65.9 dB down; an
