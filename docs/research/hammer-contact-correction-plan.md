@@ -15650,6 +15650,10 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         so their decay figure there reads slightly low. It does not touch their attack level.
       - The bass and junction readings are unchanged on the attack window (E3|F3 on the branch at
         MIDI 100: −4.5 on both).
+      - *A caution (the methods review, after the null comb):* in the treble, adjacent-note steps
+        read at three velocities sample a comb whose nulls run about 20 dB deep and 30 to 45 MIDI
+        apart. The treble's ranking of steps here depends on which velocities were chosen; B6's
+        dip is its three velocities landing on its own nulls.
     - **The physics review on a voicing stage (2026-12-01).** Grades: [D] manual, [T] this
       record, [inf].
       1. *In principle yes, in form only the factory's.* §18 calls voicing "the most important
@@ -15882,6 +15886,12 @@ physics review's test and expectation, with scoring rules set here before the re
   - *Reported, unscored:* B6 minus its neighbours' mean goes positive, peaking at +9.9 dB at MIDI
     24, with +7.3 at 36 and +6.4 at 54 and 68: the velocities where A#6 or C7 sits on a minimum
     and B6 does not. It is −22.4 at 30, −23.8 at 62 and −12.8 at 100, where B6 does.
+  - *Post hoc, labelled so, not a finding (the methods review):* 8 of the 9 expected minima fall
+    at a common contact over the period, within 0.054; the one miss is a real but shallow A#6 dip
+    near 2.0 periods, so the nulls' depth varies by note. The unscored curve goes positive by 6
+    to 10 dB exactly where the neighbours sit on their nulls. B6 averages −0.6 dB against its
+    neighbours over the grid: it is not a low note, and its dip in the evenness read is its three
+    sampled velocities landing on its own nulls.
 
 **The treble hammer study, part 2: the impulsive factor and the pulse, registered 2026-12-01**
 (after part 1's read and before this one's; the physics review's design, with definitions and
@@ -15960,6 +15970,36 @@ scoring set here; report-only, nothing picked or changed in the instrument).
 - *Disclosed (2026-12-01):* while the registration was with the methods review, a smoke test of
   the runner read two cells, C4 and B6 at MIDI 64 (B6's P was about 63 dB under C4's, its I about
   7 dB under). The scoring above was committed before it and is not changed.
+- **The methods review's amendments to part 2 (2026-12-01), before the read.** The smoke test is
+  fine as disclosed; nothing below depends on its two cells.
+  1. *J's sign.* The rebound is signed (the hammer's final velocity over v), so a rebounding
+     hammer has a negative rebound and J = m_h v (1 − rebound) exceeds m_h v.
+  2. *The crown's force distribution.* At the top the crown spans 11.5 ± 4.6 mm from the clamp on
+     a reed of about 26 mm, where mode 1's shape varies severalfold, and the felt's per-point
+     contact does not spread the force evenly. So P as defined also carries the crown's force
+     distribution against an even one; P's description is "the contact's length, its shape, the
+     felt's loss and the crown's force distribution". Reported beside I and P: I_w, with φ̄1
+     weighted by each crown point's delivered impulse (recorded by the instrumented strike), and
+     P_w = swing / I_w. The items are scored as registered, on the even average, and any verdict
+     that flips under I_w is reported. Known answer 3 is run on a zero-length crown (every point
+     at the strike), so its 2 % bar tests the timing, not the weighting.
+  3. *a2's null band is ±0.25 period, not ±0.15,* with the quadratic fitted on the same set. With
+     two equal edges the level near a null goes as |sin(π δ)| (δ in periods from it): −6.9 dB at
+     0.15 and −3.0 dB at 0.25. Part 1's nulls were deep, so at ±0.15 the cells on their flanks fall
+     more than 3 dB under any envelope, and a2 would fail on the comb it assumes.
+  4. *What b1 tests.* For one note I goes as J, so a level minimum with J smooth is a P minimum by
+     definition. b1's content is its J clause: "met" says J stays smooth through the level nulls,
+     and no more.
+  5. *c1's reference:* C4's own contact over the period and its P at MIDI 32 are reported, since if
+     C4 sits near a null or a peak every top note's ΔP shifts with it.
+  6. *c2's ranges and what (i) to (iii) say.* The bases: τ_d, its prior's ends; z* ×0.5 and ×0.75,
+     p ±0.3 and m_h ±20 %, round steps (not the inputs' own uncertainty); the strike at 11.5 and
+     13.2 mm, the strike law's floor and its anchor value; the short geometry, the bracket's. A
+     per-unit sensitivity is reported beside each move: dB of the contact, of P or of I per dB of
+     the input (for p, per dB of p; for the strike and the geometry, per dB of the strike distance
+     or the free length). Since the steps are not the inputs' uncertainty, (i) to (iii) are
+     statements about those steps. "Near a null" for (ii) is the base cell's contact within ±0.25
+     period of a whole number.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
