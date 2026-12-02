@@ -14870,6 +14870,46 @@ stay as they are, and the result decides no era.
     - The per-slice path with every ψ_k ≡ 1 equals the single law with φ ≡ 1 within 1e-9.
   - *The physics review's expectation* has been asked for, and is registered here before the run
     when it comes.
+- *Known answers, first run (2026-12-01; `local-docs/pickup-rev/angled/ka_part1.json`).*
+  - Part 1:
+    - The switch unset is bit-identical to B: passed.
+    - The rise term (h = 1.6 mm): passed exactly. The onsets are 66, 70 and 90, and the depths
+      agree with the rest-gap reads within 1e-6 dB.
+    - The flat law's knots: within 8e-16 of range, passed. Its recomputed spline second
+      derivatives differ from the shipped ones by 4e-9 of their largest, because the shipped ones
+      were not computed from the printed knots.
+    - **The flat law's render through the switch at the preamp tap failed as registered:** −84.0,
+      −84.8 and −88.0 dB re peak, against −140.
+  - *Diagnosis.* The shipped knots and second derivatives, loaded verbatim through the switch,
+    are bit-identical to B at the preamp tap. The tool's flat law is bit-identical to B at the
+    reed-and-pickup tap at 24 bits. Scaling the shipped second derivatives alone by (1 + 4e-9)
+    gives the same −84.0, −84.8 and −88.0 dB at the preamp tap, largest 5 to 26 ms after onset.
+    So the residual is the preamp chain's response to a sub-LSB change at its input, not the tool.
+  - *Part 2:*
+    - The seven per-mode taps sum to the total within 2 LSB: passed.
+    - The per-slice path with ψ ≡ 1 equals the single law within 2e-13: passed.
+    - **The ported network against the bench's reed-and-pickup render failed as registered:**
+      −77.4, −78.2 and −81.7 dB re peak, against −100.
+    - Diagnosis: the taps are 24-bit WAVs of the displacement (1.2e-6 mm per LSB). The pickup's
+      high-pass passes their rounding noise while it cuts the bass fundamental, by about 24 dB at
+      A1.
+- *Known answers amended after the registered failures, at the methods review's ruling
+  (2026-12-01); bars set before the re-run.* The failures stay in the record as registered. The
+  scratch bench now also writes every render and tap as raw f64 beside its WAV; the part-1 known
+  answers are re-run on that bench.
+  - Part 1's flat-law check becomes three parts. (i) The shipped knots and second derivatives
+    loaded verbatim through the switch reproduce B bit-identically at the preamp tap, at A1, C2
+    and C3, MIDI 64. (ii) The tool's flat law (θ 0, φ 1, shipped tables), evaluated as the engine
+    evaluates it on a fine grid across ±12 mm, matches the shipped spline within 1e-9 of range.
+    (iii) The same law through the switch, at the reed-and-pickup tap in f64, matches the switch
+    unset within −140 dB re peak.
+  - Part 2 reads its taps in f64. Its per-mode sum check becomes: within 1e-12 of the total's
+    peak. The network check keeps its −100 dB bar.
+  - *A floor for later closeness bars at the preamp tap:* a sub-LSB change at its input can move
+    that tap by about −84 dB re peak in the attack. Bars there sit above that floor, or are read
+    upstream. It does not touch part 1's reads: −84 dB re peak is under 6e-4 dB on the fundamental
+    and about 0.02 dB on a harmonic 30 dB down, and the rise-term check's depths agree within
+    1e-6 dB through that same preamp.
 - *The physics review's definitions and part 2's expectation (2026-12-01, before any read).*
   - *Item 3's alternative:* "softened" is a fall past the new peak at half B's rate, 0.47 dB per
     dB of speed at A1 and C2 and 0.43 at C3. A note counts only where the two predicted depths
