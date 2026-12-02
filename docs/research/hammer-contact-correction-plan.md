@@ -16255,6 +16255,59 @@ nothing picked from it).
     - **S4** (about 65 %): at every seam and unflagged velocity the residual is within 1 dB, which
       would mean the listed inputs are the whole of each seam.
     - No lean on how 52|53 splits between the blank and the table.
+- **The seams and the felt bracket: the result (2026-12-01).** Report-only; nothing picked or
+  voiced. Every known answer passes (no-swap builds byte-identical to the branch's bench; the law
+  and band-side switches set to a note's own value byte-identical to unset). Files:
+  `local-docs/pickup-rev/treble/` (`sf_ka.json`, `seams_rows.json`, `seams_contact.json`,
+  `seams_score.json`, `felt_rows.json`, `felt_ref_rows.json`, `felt_score.json`).
+  - *The seams* (attack window, chain tap, MIDI 32 / 64 / 100; a share is the input's part of the
+    step, read with the upper note swapped | the lower note swapped):
+    - **14|15** (A#2|B2): step +1.7 / +1.5 / +1.4 dB, B2 louder. The table bundle +1.1 | +1.1,
+      +1.0 | +1.0, +0.9 | +0.9; the hammer grade −0.1 | −0.4 (context-dependent), −0.8 | −0.7,
+      −0.3 | −0.4. A#2's neighbours are flagged at MIDI 32.
+    - **20|21** (E3|F3): step −6.0 / −4.1 / −4.5 dB, E3 louder. **The reed blank carries it:**
+      −5.8 | −6.2, −4.8 | −4.4, −4.1 | −5.2. The table bundle −0.3 | −0.5, −0.5 | +0.1, −0.2 | −0.9
+      (context-dependent at every velocity) and the band side 0.0 to ±0.1 (context-dependent, but
+      too small to matter). Interaction −0.2, +0.6, −0.8.
+    - **42|43** (D5|D#5): step +2.1 / +2.7 / +3.1 dB, D#5 louder. The table bundle +2.2 | +2.2,
+      +2.3 | +2.3, +2.6 | +2.5; the tip +0.5 | +0.5, +0.5 | +0.5, +0.5 | +0.4. At MIDI 64 and 100 the
+      seam notes sit within ±0.25 of a null (flagged).
+    - *Residual* (all-swapped step minus the smooth neighbouring steps) at unflagged cells: 14|15
+      +1.26 at MIDI 64 and +0.77 at 100; 20|21 +0.26 and +0.25; 42|43 +0.86 at MIDI 32.
+    - *So:* the branch's E3|F3 step, which §18 would voice out from the bass side, is the change of
+      reed blank (the uniform bass blank against the tapered FE reed): a change of parts on a 200A
+      in kind, its size the model's (the bass blank is a nuisance, .020 to .026 in). 42|43's step is
+      the table bundle's (finger thickness 0.6 to 1.425 mm, side gap 0.229 to 0.19, reed width 3.07
+      to 2.51, shorter fingers), a part change (the finger section) mixed with one row per range.
+      14|15's is mostly the table bundle too, with the hammer grade a small negative share.
+  - *The felt bracket* (the comb-smeared read: mode 1's swing at the pickup, power-averaged over
+    every second velocity within ±8 MIDI; the top octave against C4, median of the per-note gains
+    against shipped):
+    - 0.5 mm: +11.9 / +9.3 / +5.1 dB around MIDI 32 / 64 / 100. 0.35 mm: +21.2 / +19.6 / +7.6.
+    - Against C4, shipped: C6 −28 / −19 / −14 dB and C7 −66 / −61 / −54. At 0.35 mm: C6 −13 / −12
+      / −11 and C7 −48 / −38 / −27.
+    - Contact at C7 around MIDI 32 / 64 / 100: 4.14 / 3.05 / 2.15 periods shipped, 3.17 / 2.33 /
+      1.63 at 0.5 and 2.42 / 1.75 / 1.35 at 0.35. C6: 2.08 / 1.56 / 1.25, 1.61 / 1.30 / 1.10, 1.33 /
+      1.13 / 1.00.
+    - On the three-velocity read (samples of the comb), the treble's median |step| falls from
+      2.79 / 2.13 / 1.43 dB shipped to 2.48 / 1.14 / 0.87 at 0.5 and 1.63 / 0.98 / 0.63 at 0.35, and
+      the C5|C#5 step grows (+11.2 / +3.7 / −0.2 shipped; +13.4 / +4.6 / 0.0; +14.5 / +5.0 / +0.1).
+  - *The physics review's expectations (made after the run began), scored:*
+    - F1 met around MIDI 32 and 64 at both settings, missed around MIDI 100 at both (+5.1 against
+      +6 to +12; +7.6 against +12 to +20): the gain at a firm touch is smaller than expected.
+    - F2 met: at 0.35 mm C7 stays 47.8 dB under C4 around MIDI 32.
+    - F3 met: the C5|C#5 step grows at every velocity at both settings.
+    - S1 met: the band side moves 20|21's step by at most 0.1 dB.
+    - S2 met: the hammer grade's share at 14|15 is within ±1 dB at all three velocities.
+    - S3 met where scorable (MIDI 32 only; 64 and 100 are flagged): the tip +0.5 dB, the table
+      bundle +2.2 dB, positive. It is larger than the hand estimate (−0.4 to +1.3).
+    - S4 not met: 14|15's residual is +1.26 dB at MIDI 64, over 1 dB; the other unflagged cells are
+      within it.
+  - *What it shows, within its limits.* The seams are a change of parts in kind at 20|21 (the reed
+    blank) and partly at 42|43 (the finger section); the bundles carry the rest. A stiffer treble
+    felt lifts the top octave a great deal at soft and mid touch, but even the band's stiff end
+    leaves C7 tens of dB under C4, and it widens the C5|C#5 step, so the two grades' felts would
+    have to be read together. None of it is evidence about the real felt.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
