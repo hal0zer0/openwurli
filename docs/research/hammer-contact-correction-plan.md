@@ -16308,6 +16308,45 @@ nothing picked from it).
     felt lifts the top octave a great deal at soft and mid touch, but even the band's stiff end
     leaves C7 tens of dB under C4, and it widens the C5|C#5 step, so the two grades' felts would
     have to be read together. None of it is evidence about the real felt.
+- **The physics review on the result, and a voicing rule (2026-12-01).** Grades: [T], [D], [R],
+  [arith], [inf].
+  - *Its misses:* F1 at MIDI 100 applied C7's arithmetic to the octave's median, but at a firm
+    touch most of the top octave sits near one period, where P's curve is flat. S3's hand sizing
+    fell short of the field solve. S4 at 14|15: the strike points run smoothly through 46|47, so
+    no unlisted hammer input jumps there; the folding notes around the bass onsets (MIDI 38 to 42)
+    probably make the neighbouring steps a poor baseline [inf].
+  - *E3|F3:* the step is the reeds' own swing per speed changing at the blank (the uniform bass
+    blank against the tapered reeds from 21 up), which a 200A has in kind; its size is the
+    model's. It rides on the bass blank nuisance (.020 to .026 in): a thinner blank needs less lead
+    to reach pitch, so it is lighter, swings more per speed and makes a larger step [inf]. Proposed,
+    read-only: the step at the four blank levels, so the span is visible. The blank is not to be
+    chosen from evenness; the measured mode-2 lines at MIDI 47 to 50 remain its evidence.
+  - *A consistency item:* the bass pickup tables carry t_r 0.51 mm (.020 in), while the beam's
+    shipped blank is .024 in (0.61 mm), so one reed carries two thicknesses. With thick bass
+    fingers the overlap is capped at t_r, so the folding bass's plateau would rise about 1.6 dB if
+    the law followed the blank [arith]. Making them agree (the law per blank level, or the blank
+    held at the pickup row's .020) is a modelling choice, not the physics review's.
+  - *A voicing rule, for the bass and its junction only, worth registering now in its view:* the
+    E3|F3 step is a change of parts in kind, of one sign at all three velocities, with the bass the
+    louder side (as on the practitioners' units [R]), and §18 voices it from that side [D]. p.34's
+    lever is documented: the finger ends lifted 1/32 to 1/16 in with the spine held, a tilt of
+    about 4 to 8 degrees over 10.9 to 12 mm fingers [D; arith], which is the angled test's
+    gap-at-spine geometry at a small angle. It also bears on the maintainer's certain statement
+    about too much bark at low velocity, since voicing the flat bass down delays its fold [T].
+    - Not the treble (its steps are samples of the comb, and voicing there would hide the open
+      felt question), and not 42|43 (its louder side, D#5, is on thick fingers the manual's means
+      barely reach [R]).
+    - A form needing no unsourced tolerance and no chosen velocity: the smallest tilt in [0,
+      θ_max], gap held at the spine, applied to reeds 1 to 20, that leaves E3 no louder than F3 at
+      MIDI 32, 64 and 100 (attack, chain); θ_max about 7.5 to 8.3 degrees (the 1/16 in end lift). One
+      bend for the section stands in for a voicer's note-by-note cascade, since the steps inside
+      the bass are small. Reported at that tilt: the bass fold's onset and depth, and the levels;
+      if no tilt within θ_max closes the step, the shortfall.
+    - Its expectation, if registered: the manual's full range falls short at MIDI 64 or 100 (about
+      55 %). A shortfall would say either that this model's junction step is larger than a real
+      unit's (the blank, the t_r mismatch) or that voicers used more than the end lift.
+    - Whether to register it is the maintainer's choice. The treble felt still needs evidence
+      either way.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
