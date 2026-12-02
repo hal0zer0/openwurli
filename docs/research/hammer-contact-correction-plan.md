@@ -14870,6 +14870,39 @@ stay as they are, and the result decides no era.
     - The per-slice path with every ψ_k ≡ 1 equals the single law with φ ≡ 1 within 1e-9.
   - *The physics review's expectation* has been asked for, and is registered here before the run
     when it comes.
+- *The physics review's definitions and part 2's expectation (2026-12-01, before any read).*
+  - *Item 3's alternative:* "softened" is a fall past the new peak at half B's rate, 0.47 dB per
+    dB of speed at A1 and C2 and 0.43 at C3. A note counts only where the two predicted depths
+    differ by more than 2 dB. That needs more than 4.2, 4.3 and 4.7 dB of speed left past the new
+    peak, so a new peak at or below MIDI 102, 101 and 99. At a counted note, item 3 is met if the
+    depth is within 2 dB of B's rate times the speed left and nearer that than the alternative
+    (nearest decides). It is met overall at 2 or more counted notes, wherever the peak lands.
+  - *Item 4, replaced by its author before any run.* Its soft figure ("more than 6 dB") was taken
+    at a 0.3 mm swing, which no strike on B reaches at A1: MIDI 1 already gives about 0.8 mm, and at
+    MIDI 16 and 32 the flat finger is at or past its onset. The replacement, for gap end (a)
+    against the bracket's own anchor, with soft = MIDI 16 and 32, is scored in three parts,
+    separately, each at 2 or more of the 3 notes, per angle and bracket:
+    - 4a. At 20 and 30 degrees the fundamental sits below its anchor at both MIDI 16 and 32
+      (about 85 %).
+    - 4b. By more than 5 dB at MIDI 16 and 2 dB at 32 at 20 degrees, and more than 7 and 4 dB
+      at 30 degrees (about 60 %).
+    - 4c. At MIDI 127 it sits above its anchor by 8 to 12 dB at 20 degrees and 11 to 16 dB at 30
+      (about 65 %).
+  - *Part 2's expectation (the single law against the per-slice path):*
+    1. The onset, the depth and the fundamental's level at MIDI 16 to 127 are within 1 dB at
+       every note and all six laws (about 85 %).
+    2. The overtake velocity is within 1 dB of speed everywhere (about 85 %).
+    3. H2 to H5, both windows, are within 3 dB everywhere (about 80 %). Mode 2 enters to first
+       order at its own frequency and its nearest sidebands, which fall at H5 to H10.
+    4. H6 to H8:
+       - On the flat strips, within 3 dB everywhere (about 70 %).
+       - On the angled laws, the per-slice path is higher at A1 in H8, most in the attack and at
+         MIDI 32 and 64 (about 50 %). The tip weighting lifts mode 2's coupling by up to 11 dB at
+         A1, 9 at C2 and 7 at C3, and mode 2 sits 6.6 Hz under H8 at A1.
+       - A smaller break at C2 (about 35 %); C3 holds (about 70 %).
+       - At MIDI 100 and 127 the fold's own H6 to H8 dominate, and the bar holds at every law
+         (about 65 %).
+       - Mode 3 breaks nothing in H2 to H8 (about 80 %).
 - *A listening build is not part of this registration.* One for the maintainer is registered on
   its own, at a labelled point in the bracket, with item 4's level change stated beside it. Under
   principle 5 (the methods review), an ear response can reject the bracket point it hears; it
