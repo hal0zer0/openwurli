@@ -15957,6 +15957,9 @@ scoring set here; report-only, nothing picked or changed in the instrument).
     cells.
 - Nothing is picked, and no lever is a candidate: the study says where the top octave's deficit
   is made, for the physics review and the methods review to weigh.
+- *Disclosed (2026-12-01):* while the registration was with the methods review, a smoke test of
+  the runner read two cells, C4 and B6 at MIDI 64 (B6's P was about 63 dB under C4's, its I about
+  7 dB under). The scoring above was committed before it and is not changed.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
