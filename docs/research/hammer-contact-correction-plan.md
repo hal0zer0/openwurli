@@ -16690,6 +16690,12 @@ t_r following the blank, the last only once its design is settled by both review
     at 127 (carried: +0.5 to +0.8, +0.7 to +1.0, +1.0 to +1.1).
   - Files: `local-docs/pickup-rev/treble/` (`t_full.py`, `t_full_ka.json`, `t_full_rows.json`,
     `t_fold_full.json`, `t_full_score.json`).
+- **L, the maintainer's first response (2026-12-02, verbatim; fader setting not stated; not stated
+  as certain, so an ear note, not a finding):** "it doesn't bark too much, it sounds very nice. it's
+  now competetive with 0.9.1 in terms of sounding pleasant and musical". Given in answer to whether
+  the build still barks too much at soft playing (the maintainer's certain finding against the
+  branch, 2026-12-01). It picks nothing: the full lift is p.34's remedy for over-loud notes, not a
+  factory default, and adopting any voicing stage is its own registration with both reviews.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
