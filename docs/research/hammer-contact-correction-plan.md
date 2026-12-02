@@ -16633,6 +16633,18 @@ t_r following the blank, the last only once its design is settled by both review
     the .024 direction makes the shortfall about 0.4 to 0.6 dB larger. Files:
     `local-docs/pickup-rev/treble/` (`t_ka2d.json`, `t_ka3d.json`, `t_rule3d.json`,
     `t_assemble.json`, `t_rows.json`, `t_fold_new.json`, `t_score.json`).
+  - *The physics review's reading (2026-12-02).* T1's basis was wrong: the overlap reaches its cap
+    at a swing of g0 + t_r (about 0.6 mm), well before the fold starts at g0 + t_p (about 1.36 mm),
+    and the fundamental's rise at MIDI 16 says the bass is past the cap there; so t_r moves the
+    level at every velocity read, which is why the growth is flat. T2's pattern has the same
+    cause: the fold's start does not move, but a taller plateau needs more decline before the
+    fold reads. T3 carried no tolerance; read at ±0.2 dB it is met at MIDI 100 and missed at 64.
+    P's H8 cell: the place right, the size wrong. T does not say which t_r the instrument has;
+    .020 against .024 still rests on the mode-2 lines and the A1 read. The mf-f balance at E3|F3
+    lives in the section's parts, not in a voicing stage. For the carried section it proposes a
+    bound with no new solve (E3 at t_r 0.610 with R15_20's shipped end correction in place of its
+    re-solved one; under 0.3 dB and one onset step covers R01_14, whose change is smaller);
+    the ruling is the methods review's, and nothing has been run.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
