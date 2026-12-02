@@ -15547,6 +15547,21 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   - *What it feeds:* whether the model needs a voicing stage, and where. That is a model question
     for the physics review and the methods review, with the per-note levelling's retirement in
     view. It is not a release question.
+  - *The first run stopped (2026-12-01), as its assertion requires.* At the preamp tap the
+    branch's MIDI 87 at velocity 32 sits under the meter's −70 LUFS absolute gate even after the
+    common +30 dB (momentary −71.3). A common +60 dB clears the softest cell (MIDI 96 at 32,
+    about −124 LUFS) but pushes the loudest past full scale. There the Sensor's loudness mode
+    wrongly reports every block under the gate (a float capture peaking at +24 dBFS), which has
+    been reported to the Sensor's maintainers.
+    - *Amended before the re-run:* each capture is scaled so its sample peak sits at −20 dBFS,
+      and that gain is subtracted exactly. The meter is linear apart from its gates, so no
+      figure that reads at all changes.
+    - *Known answer for the amendment, run first:* every cell the first run read (the branch's
+      preamp tap, MIDI 33 to 86) reads within 0.01 dB of its first-run value.
+    - The first run's rows are kept (`even_rows_gain30_partial.json`), and the read is re-run
+      from scratch.
+    - Disclosed: the softest top-octave cells sit near the 24-bit floor (MIDI 96 at 32 about 23
+      dB above its quantisation noise), which moves their level by under 0.1 dB.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
