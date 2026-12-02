@@ -15157,6 +15157,39 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   variant (the change runs from about −6 dB at soft to +8.5 at ff, so no single gain matches
   it, and it is part of the law); the listen sighted and primed, disclosed; the H8
   disclosure.
+- **Before handover (2026-12-01): the known answers and the 20 reeds.** All four known answers
+  pass as registered. The tables for MIDI 33, 36 and 48 are byte-identical to the test's. All 30
+  renders are bit-identical in f64: 15 at the test notes against the test's bench with its
+  switch set, and 15 at MIDI 53, 60 and 96 against it unset. The installed binaries are the
+  ones built. Files: `local-docs/pickup-rev/angled/` (`ka_listen.json`, `listen_onsets.json`).
+  - *Reeds 1 to 20, the build against the branch* (onset MIDI; depth at 127 in dB; the
+    fundamental at MIDI 16 / 32 / 127 in dB):
+
+    | MIDI | Onset | Depth | Fundamental |
+    |---|---|---|---|
+    | 33 A1 | 20 → 64 | 17.1 → 7.9 | −6.4 / −4.5 / +8.5 |
+    | 36 C2 | 24 → 68 | 16.2 → 7.0 | −6.8 / −5.0 / +8.5 |
+    | 40 E2 | 30 → 74 | 14.7 → 5.4 | −7.3 / −5.8 / +8.5 |
+    | 44 G#2 | 38 → 82 | 12.9 → 3.5 | −7.9 / −6.6 / +8.6 |
+    | 46 A#2 | 42 → 86 | 11.9 → 2.4 | −8.3 / −7.1 / +8.6 |
+    | 47 B2 | 40 → 84 | 12.5 → 2.7 | −8.5 / −7.3 / +8.4 |
+    | 48 C3 | 44 → 86 | 12.0 → 2.2 | −8.7 / −7.5 / +8.4 |
+    | 52 E3 | 54 → 98 | 9.7 → 0.6 | −9.2 / −8.3 / +7.7 |
+
+    The other twelve reeds lie on the same trend (`listen_onsets.json`): the onset rises by
+    zero to two grid steps per reed, the depth falls, and the soft loss grows from −6.4 to −9.2
+    dB at MIDI 16 and from −4.5 to −8.3 at MIDI 32. The fundamental at 127 stays within +7.7 to
+    +8.6. No reed breaks the trend. The one step back, at reeds 14|15 (MIDI 46|47), is the
+    section change: reeds 15 to 20 have their own table and finger geometry (L_o 8.5, g 3.5 mm).
+    The branch steps back there by the same amount (onset 42 → 40).
+  - *The E3|F3 junction* (the fundamental at the preamp, dB, MIDI 16 / 32 / 64 / 100 / 127). F3
+    is unchanged: −67.1 / −64.0 / −59.0 / −57.9 / −62.1. E3 on the branch is −60.7 / −58.3 /
+    −55.8 / −60.1 / −65.5. On the build it is −70.0 / −66.6 / −61.0 / −57.5 / −57.8. So E3 minus
+    F3 is +6.4 / +5.7 / +3.2 / −2.2 / −3.4 dB on the branch and −2.9 / −2.6 / −2.0 / +0.4 / +4.3
+    on the build. The step changes sign at both ends. At soft it is smaller than the branch's;
+    at MIDI 127 it is larger (4.3 against 3.4 dB). The fold's onset is 54 at E3 and 76 at F3 on
+    the branch. On the build it is 98 at E3 and still 76 at F3, so on the build F3 folds before
+    E3.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
