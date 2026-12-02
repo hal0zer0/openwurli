@@ -15216,6 +15216,40 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   - *Built and installed:* both known answers pass. The tree differs from `c05403b`'s in the
     three lines only, the build left `Cargo.lock` unchanged, and the installed binaries are
     the ones built (`local-docs/pickup-rev/angled/ka_v091.json`).
+  - **The methods review on the first response and the 0.9.1 mapping (2026-12-01).**
+    - The first response is recorded as it should be: certain about a difference, not better or
+      worse, so an ear note; "buzz" stays unequated with any harmonic. The soft bass's drop
+      (−4.5 to −9 dB at MIDI 16 and 32) is part of what was heard, as disclosed.
+    - Items 1 and 2 of the mapping stand. Item 2 gains a clause: 0.9.1 differs from the angled
+      build in the whole hammer revision as well as the law, so no response in either direction
+      is attributable to the angle.
+    - *Item 3 is replaced.* The 2026-12-01 certain statement was heard on the test build (16652
+      on `cand_44d`), not on the branch build. It reaches the branch only through its word
+      "post-hammer", which the record already notes ("though unheard against 0.9.1"). So:
+      - a certain response now between the branch build and 0.9.1 is the first heard comparison
+        of those two builds;
+      - for the branch, it governs over the old statement's reach by wording;
+      - both stay on record, each labelled with the builds actually heard;
+      - either way it is a finding against the worse build as a whole, and it adopts nothing.
+
+      If the two differ (say, "the branch is better than 0.9.1"), that does not contradict the
+      2026-12-01 statement. It is a different build heard, and is recorded that way.
+    - *Levels: measured and disclosed, not matched.* Three builds side by side in a DAW, not
+      level-matched, with a sighted listener, is where louder reads as better. A comparative
+      response is read with these figures beside it (report-only, no bar; registered here
+      before the read):
+      - the fundamental at A1, C2, C3 and E3 at MIDI 16, 32, 64, 100 and 127, and C4 at MIDI 100;
+      - each build on its own bench, at the same tap: the fold reader's (`tools/fold_onset.py`,
+        the preamp tap at volume 0.80, speaker 0, no power amp, MLP off);
+      - 0.9.1's bench is built from the same patched tree as its plugin. Its render command
+        takes the same flags and composes the same chain to that tap (voice, preamp, the
+        volume network); the voice inside differs, which is what is measured;
+      - a consistency check: the branch's and the angled build's figures at A1, C2, C3 and E3
+        equal the 20-reed read's (the same reader on the same benches).
+    - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
+      "the largest change between adjacent notes in the build". The figures above show the
+      build's step is smaller than the branch's existing step at soft, and larger only at MIDI
+      127 (4.3 against 3.4 dB). The amendment stands; that sentence was wrong.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
