@@ -148,6 +148,22 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   post-preamp gain (−16.30 dB, from its constants; missing from the registered formula); the preamp
   tap equals the fold rows exactly. Quiet treble taps are read from the bench's raw f64, scaled to a
   −20 dBFS peak (the 24-bit floor otherwise swallows the top octave's H1).
+- **Result (2026-12-02; `budget_score.json`; chain tap; velocities 16/32/64/100/127):**
+  - *The bass H1 re C4:* A1 −4.8/−6.0/−9.7/−17.7/−19.8 dB, C2 −3.7/−4.9/−7.8/−15.0/−17.1, C3
+    −2.0 to −4.8, E3 −3.1 to −0.3; 0.9.1 (a voicing) A1 −1.9/−2.1/−3.9/−8.5/−11.1, C2 −0.6 to
+    −11.8. Against the median of MIDI 65-84 the bass H1 is above it at soft (A1 +5.3 at 16) and far
+    under at mf-ff (A1 −6.9/−20.6/−29.6 at 64/100/127), while its K-weighted level stays within
+    −5 to −7 dB: at mf-ff the bass keeps its loudness in its harmonics and loses its fundamental.
+  - *Where (stage split against the 65-84 mean, A1):* the swing +36.0 → +20.8 dB from 16 to 127 (the
+    treble's swing grows about 15 dB more over the range); the law's transduction −8.5 → −29.8, the
+    whole velocity-dependent loss (the fold; pre-lift −4.8 → −36.0); the network a fixed −19.0
+    (its uncertain inputs ±1); the preamp 0; the power amp −1.3. C2 and C3 likewise (transduction
+    −8.5 → −28.3 and −9.7 → −19.0).
+  - Against the top octave the profile is meaningless as labelled (A1 +45 dB at soft).
+  - *So:* the bass fundamental's deficit against the treble is the fold's, at mf and above, in the
+    low bass; the network is a fixed tilt a real 200A shares, offset at soft by the bass's larger
+    swing; 0.9.1's levelling hid both. A trend check only: at A1 ff the one layered-set unit shows H2
+    +11.9 dB over H1, the branch +14.8 (attack), so real units fold too; the mf balance is unmeasured.
 - **The input network as the leading suspect** (the maintainer finds it plausible): a one-pole
   high-pass at `PICKUP_FC` 880 Hz from the drawn parts (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at
   110, −12.4 at 220, −11.0 at 262, flat above about 3.5 kHz), so a real 200A has it too. Its corner
