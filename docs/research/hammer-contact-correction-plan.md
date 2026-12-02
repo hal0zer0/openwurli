@@ -160,8 +160,9 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   as 1/C_node, so the balance goes as R × C_node. By a model of the drawn network (with C-3's
   Miller share), against C4, itself below the corner, no uncertain input moves the bass by more than
   about half a dB: `C_TOTAL` 100-400 pF (geometry gives about 100-330) −0.16 to +0.22 dB at A1;
-  R-2/R-3 up 20 or 50 % (aged carbon; type not in our records, asked of the source holder) +0.16 or
-  +0.42. Against C6 they act more (`C_TOTAL` −1.3 to +1.4 dB, R drift +1.0 or +2.4, C-2 to the
+  R-2/R-3 up 20 or 50 % (likely carbon composition, about 70 %: practitioners' word and EP Note 23's
+  "replace with deposited carbon"; no factory document states it) +0.16 or +0.42, a stated nuisance
+  for a period unit, not a model input. Against C6 they act more (`C_TOTAL` −1.3 to +1.4 dB, R drift +1.0 or +2.4, C-2 to the
   emitter −1.9). C-2 returns to ground; `C_REED0` is a global scale. Nothing downstream compensates (the preamp
   about +1 dB near 30 Hz; R-30/C-10 −1.3 dB at A1; a real speaker cuts the bass further). So a real
   200A's bass H1 also sits 3.8-13.3 dB under C4 from the network alone (E3 to A1), with roughly 15 dB
