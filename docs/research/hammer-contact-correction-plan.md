@@ -16645,6 +16645,38 @@ t_r following the blank, the last only once its design is settled by both review
     bound with no new solve (E3 at t_r 0.610 with R15_20's shipped end correction in place of its
     re-solved one; under 0.3 dB and one onset step covers R01_14, whose change is smaller);
     the ruling is the methods review's, and nothing has been run.
+- **T's carried section: the methods review's ruling and the read, registered 2026-12-02 before
+  any build or read.** Report-only; an addendum to T.
+  - *Why.* The five-knot screen missed the one place t_r acts. The end correction's change against
+    the shipped corners is about +0.1 % at u ≤ 0 and peaks at u 1.875 (r01_14 −1.89 %, r15_20
+    −2.40 %), where the reed's lower face crosses the finger's upper face (u = t_r + t_p, 1.885 mm
+    at 0.610, 1.785 at 0.51). The five knots (−3, −1, 0, 1, 3) fall either side of it, so R01_14's
+    0.93 % passed because of where the knots fell; over all 51 knots its change is 1.9 %, nearly
+    twice the 1 % bound. The methods review owns the miss (it approved the screen without checking
+    that the knots sat where t_r acts). The pass stays in the record as registered and decides
+    nothing now: the full 51-knot solve at 0.610 already exists for both sections.
+  - *The physics review's proxy is declined* (E3 with R15_20's shipped correction): the direct read
+    needs no solve either, and the proxy ranks the sections by their largest per-knot change,
+    which does not carry over to the levels of reeds 1 to 14 (those depend on how far each reed
+    swings past u 1.9 and where its fold starts).
+  - *The read.* Tables "full": T's t_r 0.610 tables with the full 51-knot end correction for both
+    sections; against T's tables ("carried"). On reeds 1 to 14 (MIDI 33 to 46; attack, chain tap;
+    MIDI 32 / 64 / 100), the physics review's criterion with each carried reed in E3's place: the
+    level moves under 0.3 dB and the fold's onset by at most one grid step; the worst note reported.
+    Also the 14|15 step under both tables, and T's fold figures for reeds 1 to 14 (onset, depth,
+    the fundamental at MIDI 16 / 32 / 127 against shipped) under both. If the criterion holds at
+    every reed, T stands as written; if it fails, those figures are restated with the full tables.
+    Either way, any later use of the t_r 0.610 tables takes the full correction for both sections.
+  - *Known answers first.* The full tables' source differs from T's only in the R01_14 block (and
+    its provenance lines); MIDI 47, 52 and 53 at 32 / 64 / 100 render byte-identical on the two
+    builds.
+  - *What cannot move:* the E3|F3 step, the voicing re-run and prerequisite (a). E3 is in R15_20
+    (full in both) and F3 in R21_42.
+  - *For later screens of a change in one dimension:* knots at the face crossings that dimension
+    moves, at both the old and new positions, or no screen.
+  - *On T1 and T3:* T1 at MIDI 32 stays recorded as missed; the point is the mechanism (less growth
+    predicted on the ramp than on the plateau; the growth came out about flat). T3 had no band, so
+    it stays ungraded; "about" is not graded after the read.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
