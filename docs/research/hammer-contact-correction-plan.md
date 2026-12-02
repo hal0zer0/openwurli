@@ -260,6 +260,19 @@ is F3's: the lump's real length is unknown, and it moves the match.
     unchanged, and the shipped engine's own figures for 1371 on the flat law are C2 −0.1110, C4
     +1.4499 dB: the flat corner for this read.
   - Put to the methods review before any read.
+  - **The methods review's ruling (2026-12-02): proceed; (a) and (b) stand as the re-run known
+    answer, targets and bands unchanged.** Not a pass by argument: the corrected conditions are
+    fixed by the record (stage 10's bench), chosen by no one after the outcome, and an exact
+    reproduction under them cannot be tuned into. The failure as registered stays on record above.
+    - The flat corner for this read is the shipped engine's own (C2 −0.1110, C4 +1.4499 dB); the
+      voiced builds are compared with it, never with the record's −0.1123 / +1.3256, which carry
+      other tables and anchor.
+    - **Every criterion-2 figure cited from now on names its side-gap set and anchor.** Stages 8
+      and 10 (and the records citing them) read on decision 1's tables, which the engine has never
+      carried.
+    - 1371 fails C2 under both conditions (−0.1123 and −0.1110), so no verdict moves.
+  - Known answer 5, in the new tree: `cargo test -p openwurli-dsp --release` 199 passed, none
+    failed; clippy (`-D warnings`) and fmt clean.
 
 ### Levers named, none tested in a build
 
