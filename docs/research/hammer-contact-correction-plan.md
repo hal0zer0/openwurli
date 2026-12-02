@@ -143,6 +143,11 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   error); 0.9.1 read as a voicing (its per-note `output_scale`), never a physics reference; MIDI 16
   added. An H1 ratio in dB is not "sounds balanced" (equal-loudness crowding and the monitor level
   move that), and no deficit figure becomes a gain to restore.
+- *Known answers pass* (`local-docs/pickup-rev/bass/budget_ka.json`): the network tap matches the
+  one-pole within ±0.016 dB at all 64 keys (A1 +0.011), once the target includes the bench's fixed
+  post-preamp gain (−16.30 dB, from its constants; missing from the registered formula); the preamp
+  tap equals the fold rows exactly. Quiet treble taps are read from the bench's raw f64, scaled to a
+  −20 dBFS peak (the 24-bit floor otherwise swallows the top octave's H1).
 - **The input network as the leading suspect** (the maintainer finds it plausible): a one-pole
   high-pass at `PICKUP_FC` 880 Hz from the drawn parts (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at
   110, −12.4 at 220, −11.0 at 262, flat above about 3.5 kHz), so a real 200A has it too. Its corner
@@ -152,12 +157,14 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
 - **The physics review on the network (2026-12-02):** it is the same in 0.9.1, pre-lift and Lift16,
   so it cannot explain a difference among them; what changed is `output_scale`'s retirement and the
   lift. Below the corner the bass H1 goes as R (R-2 with the base, about 315K), above it the treble
-  as 1/C_node, so the balance goes as R × C_node. `C_TOTAL` by geometry is about 100-330 pF, worth
-  −3 to +1.5 dB against 240 and leaning bass-weaker; C-2 returns to ground (an emitter return
-  would only cost bass); `C_REED0` is a global scale; aged carbon R-2/R-3 drifting up (type on the
-  board unknown) could favour the bass by +1 to +3 dB. Nothing downstream compensates (the preamp
+  as 1/C_node, so the balance goes as R × C_node. By a model of the drawn network (with C-3's
+  Miller share), against C4, itself below the corner, no uncertain input moves the bass by more than
+  about half a dB: `C_TOTAL` 100-400 pF (geometry gives about 100-330) −0.16 to +0.22 dB at A1;
+  R-2/R-3 up 20 or 50 % (aged carbon; type not in our records, asked of the source holder) +0.16 or
+  +0.42. Against C6 they act more (`C_TOTAL` −1.3 to +1.4 dB, R drift +1.0 or +2.4, C-2 to the
+  emitter −1.9). C-2 returns to ground; `C_REED0` is a global scale. Nothing downstream compensates (the preamp
   about +1 dB near 30 Hz; R-30/C-10 −1.3 dB at A1; a real speaker cuts the bass further). So a real
-  200A's bass H1 also sits 4-13 dB under C4 from the network alone (E3 to A1), with roughly 15 dB
+  200A's bass H1 also sits 3.8-13.3 dB under C4 from the network alone (E3 to A1), with roughly 15 dB
   more from equal loudness at 55 Hz against 220 Hz. 0.9.1's `output_scale` evened every note to C4
   at the same velocity, standing in for an ear-even instrument (manual §18: voiced by ear,
   downward only), which evens what is heard, not H1 (about 60 %).
