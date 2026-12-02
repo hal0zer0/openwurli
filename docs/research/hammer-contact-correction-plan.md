@@ -15605,6 +15605,28 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       largest unevenness is the treble's, not the bass's, on both builds; the bass junction is a
       few dB either way. That goes to the physics review and the methods review as a model
       question, not a release question.
+    - **The window mixes level and ring time in the treble (the methods review, 2026-12-01; its
+      own design call).** The 20 to 420 ms window was taken from the fader read, which was bass
+      only: notes that ring long against 400 ms, so the window's mean power stays near the early
+      level. Across the keyboard it does not. A note whose energy falls with a 50 ms time
+      constant reads roughly 9 dB under its early level from the decay alone (arithmetic,
+      illustrative). So **the treble figures above are 400 ms means, pending the supplement
+      below**: the top octave's slide and perhaps the B6 dip mix level with ring time, which §18
+      names separately. The bass and junction readings stand, since bass notes ring long against
+      400 ms.
+    - **The supplement, registered 2026-12-01 before it is read** (report-only, no bar):
+      - at the chain tap ("speaker bypassed, as heard"), every key at MIDI 32, 64 and 100, on the
+        three builds, with the same renders' settings;
+      - an attack-window level per note, the capture's RMS over 20 to 70 ms (unweighted, since
+        a smooth weighting cancels across a semitone, as before);
+      - the level over 370 to 420 ms, and each note's decay across the window as the 20 to 70 ms
+        level minus the 370 to 420 ms level (dB over 350 ms);
+      - the adjacent steps recomputed on the attack-window level, beside the 400 ms steps, so
+        each step splits into how much is level and how much is ring time. §18's "ring time"
+        gets its own column: the step in the decay figure;
+      - each capture scaled to a −20 dBFS peak and the gain subtracted, as in the main read. A
+        late-window level within 20 dB of the 24-bit quantisation floor (about −149 dBFS) is
+        flagged.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
