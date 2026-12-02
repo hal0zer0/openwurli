@@ -15882,6 +15882,81 @@ physics review's test and expectation, with scoring rules set here before the re
   - *Reported, unscored:* B6 minus its neighbours' mean goes positive, peaking at +9.9 dB at MIDI
     24, with +7.3 at 36 and +6.4 at 54 and 68: the velocities where A#6 or C7 sits on a minimum
     and B6 does not. It is −22.4 at 30, −23.8 at 62 and −12.8 at 100, where B6 does.
+
+**The treble hammer study, part 2: the impulsive factor and the pulse, registered 2026-12-01**
+(after part 1's read and before this one's; the physics review's design, with definitions and
+scoring set here; report-only, nothing picked or changed in the instrument).
+- *Held already:* the felt-loss registration (2026-10-30) found that loss "does not cure the
+  treble collapse", which it put down to contact growth with falling speed, and that loss fills
+  the deepest nulls but leaves jags of up to about 20 dB. This part measures that mechanism note
+  by note.
+- *The frame* (the physics review's): mode 1's swing at the pickup = I × P, where
+  - J, the impulse the hammer delivers, is m_h × v × (1 − rebound), the rebound being the
+    hammer's final velocity over v;
+  - I, the impulsive factor, is |φ1(pickup)| × |φ̄1(crown)| × J / ω1: the mode-1 swing that a short
+    pulse of impulse J, spread evenly over the crown's 41 points, would leave (φ̄1 is mode 1's
+    mass-normalised shape averaged over those points, φ1(pickup) its average over the finger
+    region);
+  - P, the pulse factor, is the actual mode-1 swing at the pickup over I. It carries the
+    contact's length, its shape and the felt's loss. A short pulse gives P = 1.
+- *Reads,* on the shipped instrument through the reference strike (as part 1), every note from
+  MIDI 60 to 96 at MIDI velocities 16, 32, 48, 64, 80, 100 and 127. Per cell:
+  - the contact over the period and the number of contacts;
+  - J, I and P (dB);
+  - the peak total force, the peak compression over z*, and the onset and release times (first
+    contact to peak force, and peak force to the last separation) over the period;
+  - m_h over the effective mass at the crown centre (1 / φ1²);
+  - the felt's rigid-target contact time over the period. That is the lossless closed form,
+    2 (y_max / v) √π Γ(1 + 1/n) / Γ(1/2 + 1/n) with n = p + 1 and
+    y_max = (n m_h v² / 2k)^(1/n), k = F_ref / z*^p.
+  - Also fine velocity grids (every second MIDI velocity, 20 to 116) at MIDI 72, 73, 91 and 92,
+    and part 1's three notes again, with J and P.
+- *Known answers, run first:*
+  1. the study's instrumented copy of the strike (which also records the peak force and its
+     time) reproduces `hammer_contact.strike_batch_w`'s q, qd, contacts, contact time, rebound and
+     energy error bit for bit at every cell read;
+  2. the rigid-target closed form matches a numerical integration of m_h ÿ = −k y^p within 1e-6
+     (relative) at three speeds;
+  3. P is 1 within 2 % for a short, lossless pulse: MIDI 33 at 1 m/s with the felt stiffened
+     until the rigid-target time is under 0.05 of the period.
+- *The physics review's expectations, with their scoring set now:*
+  - **a1** (about 80 %): at every velocity, the contact over the period rises strictly with pitch
+    within each grade (MIDI 60-72; 73-96), and falls at 72|73 by a factor of 0.45 to 0.65. Met
+    if both hold at all seven velocities.
+  - **a2** (about 60 %): 20 log P against the contact over the period lies on one envelope within
+    3 dB at every cell away from the nulls. A cell is near a null if its contact lies within 0.15
+    of a whole number of periods (part 1's minima sat at 2.02 to 2.04, 2.93 to 2.99 and 3.98 to
+    3.99). The envelope is a quadratic in the contact, least-squares over the cells away from
+    nulls. Met if every such cell lies within 3 dB of it.
+  - **a3** (about 70 %): I is smooth across 72|73, |20 log I(73)/I(72)| ≤ 2 dB at every velocity,
+    so that step is P's.
+  - **b1** (about 80 %): at every level null on the fine grids (a counting minimum of mode 1's
+    swing at the pickup, with part 1's 3 dB prominence), P has a counting minimum at the same
+    grid point or one step away, while J moves less than 1 dB over two grid steps either side.
+    Met if at every level null.
+  - **c1** (about 60 %): at MIDI 32, P carries at least two thirds of each top-octave note's
+    (MIDI 84-96) deficit in mode-1 swing against C4. In dB the deficit is ΔI + ΔP exactly; a note
+    meets it if the deficit is negative and ΔP ≤ ⅔ of it. Met if every top-octave note does (the
+    count is reported).
+  - **c2** (about 55 %): levers one at a time at MIDI 72, 73, 84, 90, 95 and 96, at MIDI
+    velocities 32, 64 and 100, each reported as its move in the contact over the period, in P and
+    in I. The levers:
+    - τ_d at its prior's ends (0.01 and 0.3 ms; shipped 0.077);
+    - the note's grade's z* at ×0.5 and ×0.75;
+    - p at ±0.3;
+    - m_h at ±20 %;
+    - the strike at 11.5 and 13.2 mm (MIDI 72 and 73 sit at 12.7 and 12.4, the top notes at 11.5);
+    - the short top-reed geometry (`tools/top_reed_bracket.py`'s short free length at the note's
+      own tip), at MIDI 84, 90, 95 and 96 only, struck at the same distance from the clamp.
+
+    The expectation: z* moves the length most, and so the envelope; τ_d and p move the depth of
+    the nulls; the strike and the geometry move I. Scored as three statements: (i) a z* setting
+    gives the largest move in the contact at half or more of the cells; (ii) at the cells near a
+    null (as a2 defines it), a τ_d or p setting gives the largest move in P at half or more of
+    them; (iii) a strike or geometry setting gives the largest move in I at half or more of the
+    cells.
+- Nothing is picked, and no lever is a candidate: the study says where the top octave's deficit
+  is made, for the physics review and the methods review to weigh.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
