@@ -308,6 +308,24 @@ is F3's: the lump's real length is unknown, and it moves the match.
       goes to the physics review, and its consequence for decision 3 to the maintainer, whose
       decision it is. It is never settled by which law lets 1371 or 16652 pass (decision 13,
       method change 6).
+    - *The physics review's answer (2026-12-02):* criterion 2 tests neither the reed's damping (its
+      bar is half the reed's own fall, so the decay is divided out; a linear tap passes by
+      construction, so there is no law-independent version) nor "the output" in general. What is
+      left is the pickup's compression at C2's ff swing; since the reed's motion does not depend on
+      the law, read through one law it is a ceiling on C2's ff swing in mm, as at C4, and the law
+      only sets where the ceiling sits. Real 200As span at least flat to full lift by the manual's
+      own remedy, worth 2.1 dB here, about ten times the margins that decided stages 8 to 11, so a
+      population of real units would straddle the bar [inf]: criterion 2 is a property of an
+      instrument at a stated voicing. As a gate on factory parts (the hammer) the consistent read
+      is through the factory setting, the flat law, labelled "factory setting", with the branch
+      law's margin reported beside it (about 65 %); its verdicts mean "under the factory setting"
+      and no more. Through the branch's law it is a report on the shipped sound, never a gate.
+      Keeping the gate at all is the maintainer's decision, for the next candidate choice; none is
+      pending.
+    - *For the older bass threads:* under the flat law nothing changes. The 3.0 dB/s floor's
+      evidence problem stands either way. Study P must carry a recorded unit's unknown voicing as a
+      nuisance of up to about 2 dB on this quantity at C2 ff, unless the unit's voicing is
+      documented.
   - *The baseline for the "rich" work:* H2 / H3 / H4 / H5 re H1, attack window, new build:
 
     | Note | MIDI 16 | 32 | 64 | 100 | 127 |
