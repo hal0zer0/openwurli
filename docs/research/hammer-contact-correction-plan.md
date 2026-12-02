@@ -16000,6 +16000,34 @@ scoring set here; report-only, nothing picked or changed in the instrument).
      or the free length). Since the steps are not the inputs' uncertainty, (i) to (iii) are
      statements about those steps. "Near a null" for (ii) is the base cell's contact within ±0.25
      period of a whole number.
+- **The physics review on part 2's scoring (2026-12-01), before the read.**
+  - *Part 1, a physics note (unscored):* the nulls fell near whole numbers of periods, not at a
+    whole number plus a fixed fraction. A half-sine pulse has its zeros at n + ½, a flat-topped
+    pulse with short edges at whole numbers [textbook], so the pulse looks closer to flat-topped.
+  - *a2, a change asked:* by "envelope" it meant P as one function of the contact over the
+    period, shared by every note and velocity, lobes included, which a quadratic cannot follow.
+    Proposed instead: bin the cells away from nulls by contact in bins of 0.05 period; in every
+    bin holding cells from two or more notes, each cell lies within 3 dB of the bin's median. It
+    also corrects its own wording: departures would name the pulse's other inputs (m_h over the
+    effective mass, and the felt's loss, which changes with speed), not the impulsive factor.
+  - *a3, its expectation corrected:* J carries m_h, which steps from 1.87 to 1.19 g at 72|73
+    (−3.9 dB); with 1/ω1 (−0.5 dB) and the shapes (−0.1 dB), I steps about −4.5 dB before any
+    change in rebound [arith]. So it now expects a3 to fail as registered (about 15 %). a3 stays
+    and is scored as written. Offered as additions, if the methods review admits them: a3′, I(73)
+    over I(72) between −2.5 and −6.5 dB at all seven velocities (about 65 %); a3″, P's own step at
+    72|73 positive at all seven velocities (about 60 %).
+  - *b1, a change asked:* J's own trend with speed is already about 1.3 dB over five grid points,
+    so the 1 dB bar fails by construction. What was meant is that J has no dip at a null:
+    proposed, J / v (that is, m_h (1 + e)) moves less than 1 dB over the five grid points centred
+    on the null.
+  - *c1, its basis was short:* I's own fall against C4 before the rebound term is about −6.6 dB at
+    C6 and −8.5 dB at C7 (1/ω1, m_h, the effective mass and the pickup-to-crown ratio), so the
+    octave's lowest notes are the marginal ones; its confidence drops to about 50 %. Disclosed by
+    it: it had read the smoke test's two cells before sending, so this change is not blind.
+  - *a1 and c2* stand. Part 1 already shows the contact rising 1.057 to 1.060 per semitone, the
+    semitone's own ratio: the felt sets the contact.
+  - The changes to a2 and b1, and the additions a3′ and a3″, go to the methods review before the
+    read.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
