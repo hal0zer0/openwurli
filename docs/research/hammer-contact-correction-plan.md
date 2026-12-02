@@ -14636,6 +14636,32 @@ byte-identical to the commit's. A response to it counts only under decision 8.
   against its recorded hash before it was archived (`local-docs/plugin-archive/2026-12-01-test-build`);
   the branch build is now the plain OpenWurli, under the plugin's own name and IDs.
 
+**The angled bass fingers reopened for a test (2026-12-01).** After the physics review's
+weighing ranked the law past onset and the era as what remains, the maintainer answered the
+question it raised: "this might be that problem. It's worth a branch to test." Option C (closed
+2026-09-27 "unless it fixes a problem"; not reopened under decision 13) is reopened as a test, on
+its own branch, `angled-bass-fingers`, cut from this branch at `d748c1e`.
+- *What the test can and cannot decide.* It shows what the late geometry does to the bass. Whether
+  that geometry becomes the model rests on the era, which pickup the average 200A carries, decided
+  on its own grounds. Adopting it because it passes a check would be tuning (decision 13's
+  recommendation, standing). The test is report-only; a response to a build of it counts only
+  under decision 8.
+- *Held on the late geometry, all of it:* the technician's video, "in later ones, the pickups,
+  instead of laying flat, ... are angled up maybe 20 or 30 degrees", and the angled pickup present
+  by July 1978 (start unknown). No scaled photo, bend location, reed range or gap-setting note.
+  September's computation (`tools/angled_fingers.py`) averaged the flat 2D law over a straight
+  finger rising from a bend at its root; it predates the hammer revision, the 3D end correction and
+  the measured finger length (8.9 mm to the reed tip and 2.0 mm on to the spine at reeds 1 to 14),
+  and its finger lengths (3 and 6 to 8 mm) were assumed.
+- *Asked before anything is built, registered or run:* the physics review, for the reading of
+  "angled up" on a 200A comb (bend at the spine, partway, or the comb tilted), where a factory
+  paper gap sits on such a finger, the reed range, whether a strip average of the 2D law is adequate
+  for a test and how it combines with the 3D ratio, whether one displacement serves when slices
+  along the finger see different mode mixes, and its expectation for the fold's onset and depth
+  on B, to be registered as the expectation to meet or miss. The source holder, for the
+  geometry's sources, when the change began, and 200A production by year or serial, which with
+  the start date sizes the angled share.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
