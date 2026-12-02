@@ -60,6 +60,10 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   "Rich" is a listener's word, as "bark" is: measure and name the harmonics and levels (the bass
   against F3 and above, against 0.9.1, against the pre-lift branch) before treating any one of
   them as what it means. Recordings are trend checks only; parameters come from physics.
+  - **The maintainer's definition (2026-12-02, verbatim):** "i suppose by rich bass i just meant a
+    fundamental that was present enough to sound balanced with the treble". So the problem is the
+    bass fundamental's (H1's) level against the treble's, a balance; it names the quantity and
+    chooses no parameter.
 - **Numbers on record at the full lift** (.024 in blank, standing t_r 0.51 tables; chain, speaker
   bypassed; MIDI 16/32/64/100/127 unless stated; 2026-12-01):
   - RMS against the pre-lift branch: A1 −3.9/−2.6/−3.3/−1.7/−1.2 dB; C2 −4.2/−2.8/−3.3/−1.8/−1.3;
@@ -345,6 +349,43 @@ is F3's: the lump's real length is unknown, and it moves the match.
   - Applied to the branch: `pickup_tables.rs` and `pickup_voiced_tables.rs` from the new tree. The
     branch no longer renders the build the maintainer heard; that build is the tag
     `hammer-high-water-lift16`.
+
+### The bass fundamental against the treble: a stage budget
+
+(registered 2026-12-02, before any read; report-only; sent to both reviews)
+- **Why:** the maintainer's definition above makes the problem the bass H1's level against the
+  treble's. Before any lever: where along the chain the bass fundamental loses ground, by how much,
+  and which stages rest on low-confidence inputs.
+- **What the chain does to it, as modelled:** (1) the reed's mode-1 swing per velocity (hammer, felt,
+  strike point, reed); (2) the pickup law's transduction of that swing into the charge source,
+  including the fold past onset; (3) the pickup's input network, a one-pole high-pass at
+  `PICKUP_FC` 880 Hz (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at 110, −12.4 at 220, −11.0 at 262, flat
+  above about 3.5 kHz), whose corner rests on `C_TOTAL` 240 pF (one forum figure, LOW confidence;
+  150 / 400 pF give 1095 / 653 Hz) and on C-2's return (ground, the settled assumption; to TR-1's
+  emitter it would be about 1436 Hz); (4) the preamp; (5) the power amp. The speaker stays at 0 %.
+- **The read:** H1 in the tone window (20-250 ms, the felt ladder's), per note, at every key MIDI 33
+  to 96 × velocities 32 / 64 / 100 / 127, at five taps: the reed tap's mode-1 swing (mm); its pickup
+  source (restored to absolute scale from its printed full scale); the network output (`render
+  --no-preamp --no-poweramp --speaker 0`); the preamp tap (volume 0.80, speaker 0, no power amp,
+  MLP off: the fold reader's); the chain as heard (the same with the power amp).
+  - *Builds:* the branch (c7d20a5); the pre-lift tree (c32a6a4, the flat law at t_r 0.51), labelled;
+    0.9.1 (c05403b) at the preamp and chain taps only (its taps before the preamp differ).
+  - *Balance:* each note's H1 against C4's (the level anchor's note) and against the median H1 of
+    MIDI 65 to 84 (C#4 to G#5), both at the same velocity and tap; and the stage-by-stage split of
+    the bass's deficit against those references (swing, transduction, network, preamp, power amp).
+  - *Beside it:* the whole-signal K-weighted level against the same references (the evenness read's
+    measure), so a balanced level with an unbalanced fundamental is visible.
+- **Known answers, before any read:** (1) the harmonic reader's two-tone (H2 −10 dB, within 0.5 dB);
+  (2) at a small swing the network stage's H1 gain at each note's f0 equals the one-pole response at
+  `PICKUP_FC` within 0.3 dB (the documented fit's error); (3) the preamp-tap H1 at A1 / C2 / C3 / E3 ×
+  the four velocities equals the regeneration's fold rows (`regen_rows_fold_new.json`) exactly.
+- **What it can say:** which stages carry the bass fundamental's deficit against the treble in this
+  model and how much rests on an unmeasured input. It cannot say what a real 200A's balance is (no
+  recording held is level-calibrated across notes: the layered set is peak-normalised per file),
+  and it chooses no lever.
+- **This work's expectation:** the network is the largest single term (about 13 dB at A1 against C4
+  at small swing), partly offset by the bass's larger swing; past the fold, its loss of H1 adds about
+  4 to 12 dB at ff on A1 to E3.
 
 ### Levers named, none tested in a build
 
