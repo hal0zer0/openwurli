@@ -15251,6 +15251,34 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         the whole signal's RMS is read too, over the same window (20 to 250 ms), with the same
         render settings, notes and velocities, by the Sensor's capture RMS. It is report-only,
         and it is registered here before it is read.
+    - **The levels (2026-12-01), report-only.** The consistency check passes: the branch's and the
+      angled build's fundamentals equal the 20-reed read's. Files:
+      `local-docs/pickup-rev/angled/levels_three_builds.json` and `levels_rms_three_builds.json`.
+      Each figure is against the branch, in dB, at MIDI 16 / 32 / 64 / 100 / 127.
+
+      | Note | Angled, fundamental | Angled, RMS | 0.9.1, fundamental | 0.9.1, RMS |
+      |---|---|---|---|---|
+      | A1 | −6.4 / −4.5 / +2.8 / +8.6 / +8.5 | −6.6 / −5.6 / −6.6 / −5.7 / −4.1 | −12.3 / −2.7 / +9.8 / +17.5 / +21.5 | −13.0 / −4.1 / +0.7 / +1.3 / +0.8 |
+      | C2 | −6.8 / −5.0 / +1.8 / +8.5 / +8.5 | −6.8 / −5.8 / −6.4 / −5.9 / −4.1 | −12.6 / −3.5 / +7.9 / +14.7 / +18.1 | −13.0 / −4.4 / +0.6 / +1.4 / +0.8 |
+      | C3 | −8.7 / −7.5 / −3.5 / +5.2 / +8.4 | −8.6 / −7.5 / −5.5 / −6.4 / −4.9 | −17.5 / −8.8 / +0.7 / +10.4 / +13.5 | −17.8 / −9.1 / −1.5 / −0.6 / −0.1 |
+      | E3 | −9.2 / −8.3 / −5.2 / +2.6 / +7.7 | −9.2 / −8.3 / −5.8 / −6.2 / −5.6 | −17.5 / −9.4 / −1.6 / +7.0 / +10.8 | −17.7 / −9.6 / −2.5 / −1.5 / −1.7 |
+      | C4 | unchanged | unchanged | — | −11.6 / −5.3 / −1.5 / −0.1 / −1.2 |
+
+      C4's fundamental at MIDI 100: −54.3 dBFS on the branch and the angled build, −52.5 on
+      0.9.1.
+      - *The angled build's bass is quieter than the branch's overall at every velocity read,*
+        by 4.1 to 9.2 dB RMS, most at soft and toward E3. Its fundamental rises at MIDI 100 and
+        127, but the harmonics it loses carry more. So +8 dB of fundamental at MIDI 127 is not a
+        louder note: the note is 4 to 6 dB quieter. The maintainer was told before the build
+        that the loud bass would be "about 8.5 dB louder". As a statement of loudness that was
+        wrong, and it is corrected to them.
+      - *0.9.1 against the branch:* much quieter at soft (−11.6 to −17.8 dB RMS at MIDI 16 and
+        −4.1 to −9.6 at 32, C4 included), within 2.5 dB from MIDI 64 up.
+      - The first response ("definitely less buzz") was given on a bass 4 to 9 dB quieter
+        overall, and is read with that.
+      - The reason for building no level-matched variant ("no single gain matches it") rested
+        on the fundamental. In RMS the bass's change spans −4.1 to −9.2 dB. That is put to the
+        methods review.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
