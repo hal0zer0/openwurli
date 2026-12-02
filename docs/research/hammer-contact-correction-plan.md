@@ -15627,6 +15627,29 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       - each capture scaled to a −20 dBFS peak and the gain subtracted, as in the main read. A
         late-window level within 20 dB of the 24-bit quantisation floor (about −149 dBFS) is
         flagged.
+    - **The supplement's result (2026-12-01): the treble's steps are level, not ring time.** Files:
+      `local-docs/pickup-rev/angled/` (`even_supp_rows.json`, `even_supp_score.json`).
+      - *Every step the main read ranked reads the same on the attack window within 0.1 dB.*
+        For example, 94|95 at MIDI 32 / 64 / 100 is −14.7 / −14.4 / −16.4 dB on the attack and
+        −14.7 / −14.4 / −16.5 on the 400 ms mean; 72|73 at MIDI 32 is +11.2 against +11.1.
+      - *The decay rises smoothly up the keyboard, by about 1 dB per semitone in the top octave,
+        and is the same on all three builds.* Over 350 ms it is 1.2 to 1.6 dB at C4, 3.6 to 3.9 at
+        C5, 8.5 to 9.0 at C6, and 19.7 to 20.1 at C7. So the decay column's steps are small (−0.7
+        to +1.9 dB) and carry none of the large ones; §18's ring time shows no step here.
+      - *So the branch's top octave is quiet at its onset,* not only on average. Its attack
+        level re C4 at MIDI 32 / 64 / 100:
+        - C6: −19.3 / −8.3 / −0.4 dB;
+        - E6: −35.6 / −20.1 / −6.2;
+        - G#6: −44.5 / −36.3 / −17.6;
+        - B6: −62.2 / −56.8 / −46.6;
+        - C7: −55.5 / −51.1 / −39.4.
+
+        0.9.1 reads −0.2 to −3.7 dB at the same notes (levelled by construction). The decay
+        accounts for about 2 dB of C7's 400 ms deficit at MIDI 100 (−41.3 there).
+      - Flagged: B6 and C7 at MIDI 32 have a late-window level within 20 dB of the 24-bit floor,
+        so their decay figure there reads slightly low. It does not touch their attack level.
+      - The bass and junction readings are unchanged on the attack window (E3|F3 on the branch at
+        MIDI 100: −4.5 on both).
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
