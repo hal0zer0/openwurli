@@ -16558,6 +16558,38 @@ t_r following the blank, the last only once its design is settled by both review
       on, not the ramp's slope); **T2** (about 65 %), the bass onsets stay within one grid step of
       shipped (the onset is set by g0 + t_p, which does not change); **T3** (about 60 %), the voicing
       rule's shortfall at MIDI 64 and 100 grows by about T1's amount.
+- **L, the result (2026-12-01): built and installed beside the others** as "OpenWurli Lift16". All
+  four known answers pass: the compiled tables' source is
+  byte-identical to the voicing rule's full-lift law file; MIDI 33, 36, 48 and 52 at MIDI 16 to 127
+  render bit-identical in f64 to a bench with the law switch (the same commit, rebuilt with f64
+  output) set to that file; MIDI 53, 60 and 96 bit-identical with it unset; the installed binaries
+  are the ones built. Levels against the branch (chain tap, speaker bypassed; MIDI 16 / 32 / 64 /
+  100 / 127), RMS: A1 −3.9 / −2.6 / −3.3 / −1.7 / −1.2 dB, C2 −4.2 / −2.8 / −3.3 / −1.8 / −1.3, C3
+  −7.9 / −6.0 / −2.5 / −2.7 / −1.4, E3 −8.7 / −7.4 / −3.2 / −3.0 / −1.7. The K-weighted median gives a
+  fader offset of **+3.2 dB** (the RMS median 2.9), for bass-only playing. The 20 reeds' fold and the
+  E3|F3 junction are the voicing rule's result at the full lift (above). `local-docs/pickup-rev/treble/`
+  (`lift16_ka.json`, `lift16_levels.json`).
+- **P, the result (2026-12-01).** The known answer passes (the law file's blocks equal the voicing
+  rule's tables). The single law against the per-slice path at the full lift:
+  - the fundamental's quantities (onset, depth, overtake, the fundamental at every velocity read)
+    are identical within 0.01 dB at A1, C2 and C3: **adequate**;
+  - H2 to H5 re H1 within 0.17 dB in both windows: adequate;
+  - H6 to H8: A1 worst −2.9 dB (H8, attack, MIDI 64), C2 +1.1 (H8, tone, 64), C3 **+3.25** (H8, tone,
+    MIDI 32), over the 3 dB bar at that one cell, where H8 sits 65.9 dB under the fundamental;
+  - N against 2N within 0.013 dB.
+  - So at the full lift the single law is adequate for everything registered except H8 at C3 at
+    MIDI 32, by 0.25 dB over the bar, on a component 66 dB down. Prerequisite (b) is met except
+    there; an adoption would need the per-slice evaluation for H8 at soft velocities or a ruling
+    on that cell.
+  - The physics review's expectation: the fundamental within 1 dB, met; H8 within 3 dB everywhere,
+    missed at that cell; the largest H8 difference at C3 at MIDI 32, met in place, larger than its
+    +1 to +2 dB.
+- **T, before any solve (2026-12-01): the lattice check.** In 2D every conductor face (the reed's
+  two y faces at u and u − t_r, the finger's at 0 and t_p, the x faces at W/2 and W/2 + g_s) lies on
+  a grid line within 3e-12 mm at every one of the 511 knots, for both bass sections, at t_r 0.51
+  and 0.610. In 3D every conductor face is exact at all 51 knots; the one line off is the far plane
+  at u −11, where the reed's lower face reaches past −12 and the domain's end moves to −12.11 (0.51)
+  or −12.21 (0.610): the same at both t_r and in the stored shipped corners.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
