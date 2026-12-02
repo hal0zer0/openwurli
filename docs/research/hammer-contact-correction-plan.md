@@ -16461,7 +16461,8 @@ byte-identical to the branch's bench.
     p to about mp, MIDI 48 to 52 at A1 and C2) and keeps the bass even inside itself, but does not
     by itself remove the junction step at mid and firm touch. Under the physics review's reading,
     either this model's junction step is larger than a real unit's (the blank, the t_r mismatch:
-    the step is 1.6 dB larger at .020 in, where they agree) or voicers used more than the end lift.
+    the step is 1.0 to 1.8 dB larger at .020 in, where they agree) or voicers used more than the
+    end lift.
     Nothing is adopted; an adoption would need the methods review's three prerequisites first.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
