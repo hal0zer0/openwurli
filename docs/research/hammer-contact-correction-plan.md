@@ -16677,6 +16677,19 @@ t_r following the blank, the last only once its design is settled by both review
   - *On T1 and T3:* T1 at MIDI 32 stays recorded as missed; the point is the mechanism (less growth
     predicted on the ramp than on the plateau; the growth came out about flat). T3 had no band, so
     it stays ungraded; "about" is not graded after the read.
+- **T's carried section: the result (2026-12-02). The criterion holds at every reed, so T stands
+  as written.** Both known answers pass (the full tables differ from T's in the R01_14 block only;
+  MIDI 47, 52 and 53 render byte-identical on the two builds).
+  - Level, full minus carried (attack, chain; MIDI 32 / 64 / 100): −0.06 to −0.15 dB at every one of
+    reeds 1 to 14; the worst note is C#2, −0.15 / −0.08 / −0.12 dB. The fold's onset is the same at
+    10 reeds and one grid step earlier at 4.
+  - The 14|15 step: carried +1.62 / +1.45 / +1.35 dB, full +1.76 / +1.55 / +1.47 (shipped tables
+    +1.72 / +1.51 / +1.41).
+  - Reeds 1 to 14's fold under the full tables: depth at MIDI 127 +0.12 to +0.13 dB over carried;
+    the fundamental against shipped +0.4 to +0.7 dB at MIDI 16, +0.6 to +0.8 at 32 and +0.7 to +0.8
+    at 127 (carried: +0.5 to +0.8, +0.7 to +1.0, +1.0 to +1.1).
+  - Files: `local-docs/pickup-rev/treble/` (`t_full.py`, `t_full_ka.json`, `t_full_rows.json`,
+    `t_fold_full.json`, `t_full_score.json`).
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
