@@ -244,10 +244,28 @@ from the download.
   −3.3 / −2.5.
 - The swing there (tone window, MIDI 100): D2 4.5 mm, G2 3.8, C3 3.1, E3 2.6, C4 1.2. The one held
   strike (A1, 1.42 m/s, 4.0-5.0 mm; MIDI 90 on the map) sits inside this band.
-- At these swings H1 rests on the law's large-swing tail. The pending one table change carries the
-  measured shield (4.4 mm, notched; signed H1 against unshielded 0.72 / 0.36 at 3 / 5 mm, Section
-  4) and the lower closure, which lower H1 there, while the ear's note and the one trend check (A1
-  at the layered set's top layer) point to more. Asked of the physics review.
+- At these swings H1 rests on the law's large-swing tail. **The physics review (2026-12-02):** the
+  one table change lowers the left hand's H1 at f (about 80 %): a grounded plate over the fingers
+  screens their top faces from a rising reed, cutting the odd part that carries H1 at large swing.
+  On a flat comb at the shield's working height (4.4 mm, interpolated from `cand_44d`): E3 −2.2,
+  C3 −3.2, B2 −3.6, G2 −4.8, D2 −6.9 dB; the narrow-end side gaps +1.0 on every bass reed; faces
+  and tip gaps under 0.6; net about −1 (E3) to −6 (D2). Under the full lift no figure is held:
+  the band sits 0.3-1.6 mm higher (a weaker tail) while the finger ends rise toward a shield fixed
+  on the bar, to about 2.8 mm at the free end (a stronger tail). A bracket needs no field solve
+  (the strip law over `cand_44d` and the 2.8 mm tables, held at t_r 0.51).
+- The shield's height is a video read of the technician's 200A (2.8-6.8 mm, working 4.4), not a
+  measurement. At 5 mm of swing its H1 ratio to unshielded is 0.087 / 0.36 / 0.58 at 2.8 / 4.4 /
+  6.0 mm (Section 4): about 16 dB, more than the whole heard deficit. Against the trend check (A1's
+  top layer, H2/H1 +11.9 recorded, +14.8 branch), ranked: the tail's own geometry (shield height,
+  rim; about 40 %); the top layer struck below 2.9 m/s (at 1.5 m/s A1 swings about 4.6 mm, not
+  8.4; about 30 %); swing varying along the overlap (about 10 %). A1 is a poor witness for reeds
+  6-20 (comb end, rim, tip gap). Struck: voicing down, notch entry (only past about 5.8 mm of
+  swing), off-axis motion, the recording chain (it would widen the gap).
+- **So nothing held settles the left hand's H1 at f:** the shield's height alone spans more than
+  the deficit, and at its working height the pending change lowers it. The bracket under the lift
+  is deferred to the one table change, which needs it for attribution and waits on the
+  technician's bass gaps; before a shield height is measured it would decide nothing. The ear's
+  note stands as a note.
 - Which speed a MIDI velocity means is a convention (decision 13 pins only MIDI 127). Most of the
   repository's solo piano files put the bass at medians of MIDI 31-59; arrangements sequenced for
   sound modules sit at 75-127. Renders of this file take the electric piano track alone
@@ -834,7 +852,8 @@ L13083-13087]
 
 - **The bass** (Section 2): t_r 0.610 applied; the stage budget and the physics review's reading
   find no lever ready to register; the maintainer hears the bass at f (MIDI 89-106), where H1
-  rests on the law's large-swing tail (asked of the physics review). Criterion 2
+  rests on the shield's height, a video read spanning more than the deficit; the lift bracket
+  waits on the one table change. Criterion 2
   through the voiced law reads C2 +2.07 dB (Section 4); which law a future gate reads through is
   the maintainer's call at the next candidate choice.
 - **Check P's H8 at C3, MIDI 32:** 0.25 dB over the 3 dB bar, on a component 65.9 dB down; an
