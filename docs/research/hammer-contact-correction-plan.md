@@ -16696,6 +16696,28 @@ t_r following the blank, the last only once its design is settled by both review
   the build still barks too much at soft playing (the maintainer's certain finding against the
   branch, 2026-12-01). It picks nothing: the full lift is p.34's remedy for over-loud notes, not a
   factory default, and adopting any voicing stage is its own registration with both reviews.
+- **The high-water mark (2026-12-02): the maintainer's decision.** Verbatim: "fader was at 0 but I'm
+  not giving my judgement based on 'thickness' as influenced by gain. Each of these has a totally
+  different tone and resulting waveform. ... Lift16 is currently our best setup in that it has the
+  musicality of 0.9.1 with the better modelled hammer and bark. It doesn't have very righ bass, but
+  that's something we can address after saving and committing this as the high water mark for the
+  hammer remodel branch". This is the maintainer's call on the branch's sound, not a registered
+  rule's result, and it supersedes the line above for the branch.
+  - *What the branch now carries:* bass reeds 1 to 20 (MIDI 33 to 52) read the voiced law: p.34's
+    lift at its full 1/16 in, the spine held, each section at its own angle (R01_14 8.29°, R15_20
+    7.54°), the strip law over 64 slices from the shipped tables (`tools/angled_law.py`). Generated
+    by `tools/gen_voiced_pickup_tables.py` into `crates/openwurli-dsp/src/pickup_voiced_tables.rs`;
+    the engine reads it through `pickup::engine_law_for`. Everything else is unchanged; the reed
+    tables stay at t_r 0.51 (T's 0.610 tables are not used), as in the build that was heard.
+  - *Known answers:* the generator's law text is byte-identical to the Lift16 build's law file; the
+    module's numbers equal that build's; the branch's bench renders byte-identical to the Lift16
+    bench at MIDI 33, 36, 40, 46, 47, 48, 52, 53, 60, 72 and 96 × MIDI 16 / 32 / 64 / 100 / 127
+    (chain tap, speaker 0), and at 33, 45, 52 and 60 × 20 / 90 with the full chain.
+  - *Still open, and stated with it:* the full lift models a 200A voiced down by a technician, not
+    the factory setting, so "the average 200A" is not what the bass now claims; the single law's
+    adequacy at this angle holds except H8 at C3 at MIDI 32 (P); the bass is quieter than the
+    previous branch (RMS −3.9 to −8.7 dB at MIDI 16, −1.2 to −1.7 at 127, L's levels), which the
+    maintainer names as the next problem ("doesn't have very rich bass").
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by

@@ -683,7 +683,7 @@ fn cmd_render(args: &[String]) {
 /// cycle the reed spends past full overlap with the fingers and past the far face. `--swing-mm`
 /// scales the whole strike to that mode-1 swing.
 fn cmd_reed_tap(args: &[String]) {
-    use openwurli_dsp::pickup::{PICKUP_REST_OFFSET_MM, pickup_band_sign, pickup_law_for};
+    use openwurli_dsp::pickup::{PICKUP_REST_OFFSET_MM, engine_law_for, pickup_band_sign};
     let note = parse_flag(args, "--note", 60.0) as u8;
     let velocity = parse_flag(args, "--velocity", 100.0);
     let duration = parse_flag(args, "--duration", 2.0);
@@ -719,7 +719,7 @@ fn cmd_reed_tap(args: &[String]) {
     let (m2, _) = render(only(1));
     let rest: Vec<f64> = (0..n).map(|i| total[i] - m1[i] - m2[i]).collect();
 
-    let law = pickup_law_for(note);
+    let law = engine_law_for(note);
     let sign = pickup_band_sign(note);
     let g0 = PICKUP_REST_OFFSET_MM;
     let c_rest = law.eval(-g0);

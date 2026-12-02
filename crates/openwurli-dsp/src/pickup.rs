@@ -276,6 +276,12 @@ pub fn pickup_law_for(midi: u8) -> &'static PickupLawTable {
     }
 }
 
+/// The law the engine reads for a note: the bass reeds' voiced law (service manual p.34's finger
+/// lift, `pickup_voiced_tables`) where the note has one, else its section's field-solved table.
+pub fn engine_law_for(midi: u8) -> &'static PickupLawTable {
+    crate::pickup_voiced_tables::voiced_law_for(midi).unwrap_or_else(|| pickup_law_for(midi))
+}
+
 /// Direction from the reed's positive (hammer-side, upward) displacement toward the finger band:
 /// +1 where the pickup sits above the reed (bass, reeds 1-20), -1 where it sits below (treble).
 pub fn pickup_band_sign(midi: u8) -> f64 {
@@ -314,11 +320,11 @@ pub struct Pickup {
 }
 
 impl Pickup {
-    /// Pickup for one note: its section's law, the side of the band it sits on, and the swing
-    /// (mm) that a unit of model displacement stands for.
+    /// Pickup for one note: the law the engine reads for it, the side of the band it sits on, and
+    /// the swing (mm) that a unit of model displacement stands for.
     pub fn new_for_note(sample_rate: f64, midi: u8, amplitude_mm: f64) -> Self {
         let dt = 1.0 / sample_rate;
-        let law = pickup_law_for(midi);
+        let law = engine_law_for(midi);
         Self {
             w: 0.0,
             s_prev: 0.0,
@@ -728,6 +734,39 @@ mod tests {
                 "section of MIDI {midi}"
             );
             assert_eq!(pickup_band_sign(midi), sign, "band side of MIDI {midi}");
+        }
+    }
+
+    #[test]
+    fn test_engine_law_voiced_on_bass_reeds_only() {
+        // Bass reeds 1-20 read their voiced law, on their section's grid; the rest read the
+        // section's table itself. The lift moves the fingers away from the reed, so at full
+        // overlap the voiced law sits below its section's.
+        const FIRST_BASS: u8 = 33;
+        const LAST_BASS: u8 = 52;
+        for midi in crate::tables::MIDI_LO..=crate::tables::MIDI_HI {
+            let (engine, section) = (engine_law_for(midi), pickup_law_for(midi));
+            if (FIRST_BASS..=LAST_BASS).contains(&midi) {
+                assert!(!std::ptr::eq(engine, section), "MIDI {midi} not voiced");
+                assert_eq!(
+                    (engine.u0, engine.du, engine.y.len(), engine.t_r, engine.t_p),
+                    (
+                        section.u0,
+                        section.du,
+                        section.y.len(),
+                        section.t_r,
+                        section.t_p
+                    ),
+                    "MIDI {midi}: voiced law off its section's grid"
+                );
+                let full = 0.5 * (section.t_r + section.t_p);
+                assert!(
+                    engine.eval(full) < section.eval(full),
+                    "MIDI {midi}: voiced law not below its section's at full overlap"
+                );
+            } else {
+                assert!(std::ptr::eq(engine, section), "MIDI {midi} voiced");
+            }
         }
     }
 
