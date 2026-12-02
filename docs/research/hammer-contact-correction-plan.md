@@ -16052,6 +16052,23 @@ scoring set here; report-only, nothing picked or changed in the instrument).
     recorded with its reason and its disclosure that the change is not blind. The confidence is
     information, not a bar.
   - The physics review's flat-topped-pulse note is recorded above, unscored.
+- **Known answer 3 failed as registered (2026-12-01).** Known answers 1 and 2 pass (the
+  instrumented strike is bit-identical to the original at every cell; the rigid-target closed form
+  matches the integration to about 1e-15). Known answer 3 reads P = 0.971 against the 2 % bar.
+  - *Diagnosis:* the known answer's construction did not make a short pulse. It stiffened the felt
+    until the *rigid-target* time was under 0.05 of the period (0.048), but on A1's compliant reed
+    (m_h over its effective mass 0.275) the strike's own contact lasts 0.144 of the period, three
+    times longer. A half-sine of that length keeps 0.981 of mode 1 from timing alone, which accounts
+    for the shortfall. Stiffening further brings chatter (2, 5 and 9 contacts), and P levels off at
+    about 0.978. The decomposition's algebra is not in question: for a force at one point, ω1 A1
+    is |∫ φ1 F e^(iω1 t) dt|, so P is the force's timing factor, below 1 for any pulse that is not
+    short.
+  - *Re-registered, before the re-run:* MIDI 33 at 1 m/s, lossless, on a zero-length crown, with
+    the hammer mass scaled down and the felt stiffened until the strike's own recorded contact
+    (first contact to last separation) is under 0.02 of the period, in one contact; P = 1 within
+    2 %. Nothing past the known answers has been read.
+  - *For the study, noted:* on a compliant reed the contact can be several times the rigid-target
+    time, so the rigid-target time read in part 2 is the felt's own scale, not the contact.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
