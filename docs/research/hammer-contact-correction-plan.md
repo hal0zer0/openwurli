@@ -16188,6 +16188,44 @@ nothing picked from it).
 - *What it says:* what the motivated band would imply for the top octave and the treble's steps
   before any evidence arrives. The evidence that could move the shipped value is the felt itself or
   the maintainer's light-touch observation.
+- **The methods review's amendments (2026-12-01), before any build or read.**
+  - *The seams:*
+    1. *What each table carries.* A pickup table is one cross-section's 2D solve plus the 3D
+       correction's finger lengths, so a table swap moves a bundle, and its share is the bundle's:
+       - R01_14: reed width W 3.84 mm, reed thickness t_r 0.51, finger thickness t_p 1.275, side gap
+         g_s 0.267; fingers 10.9 mm, the reed tip 8.9 mm along them, the spine 2.0 mm past it;
+       - R15_20: W 3.23, t_r 0.51, t_p 1.275, g_s 0.229; fingers 12.0, 8.5, 3.5;
+       - R21_42: W 3.07, t_r 0.66, t_p 0.6, g_s 0.229; fingers 12.3, 8.6, 3.7;
+       - R43_64: W 2.51, t_r 0.66, t_p 1.425, g_s 0.19; fingers 9.6, 7.6, 2.0.
+
+       Real part changes on a 200A: at 14|15 the hammer part (a vendor's grouping 1-14, 15-40,
+       41-64) and the reed stock; at 20|21 the pickup part (the bass pickup above its reeds, thick
+       fingers; the treble pickup below, thin), the band's side and the reed blank (uniform bass
+       blank to tapered reed); at 42|43 the finger section (thin to thick). One measured row
+       standing for a range: each table's W, g_s and t_r and its finger lengths (one 140B comb, one
+       row per range). The tip at 42|43 is a draw, not a part. So the table's share at 20|21, for
+       example, puts a 0.51 mm reed's law on a 0.66 mm FE reed, and is read as the bundle's.
+    2. *Swap both ways.* The lower note also takes the upper note's input, and each share is read
+       as the pair. Where the two disagree in sign, or by more than about a third, the attribution
+       is context-dependent and is reported so, not as one number.
+    3. *Flag the comb.* Each seam note's contact over the period at each read velocity, from the
+       reference strike, in every configuration that changes the strike, is reported, and any cell
+       within ±0.25 of a whole number of periods (from 1) is flagged. A swap that moves the contact
+       (the grade, the blank, the tip) can move a note across a null; its share there is a comb
+       effect and is read so.
+    4. *The smooth neighbouring steps:* the mean of the two adjacent steps on each side of the seam
+       (lo−2|lo−1 and lo−1|lo; hi|hi+1 and hi+1|hi+2), on the branch's build, at the same velocity,
+       leaving out any step with a flagged note. The residual is the all-swapped step minus that.
+  - *The bracket:*
+    - z* moves every treble note along the comb, so at three velocities its steps mostly report
+      notes trading places across nulls. Beside the three-velocity read, a comb-smeared read: the
+      reference strike's mode-1 swing at the pickup, power-averaged over every second velocity
+      within ±8 MIDI of 32, 64 and 100, per key and build, with the top octave against C4. That is
+      the read for the top octave's level against C4; the three-velocity steps stay, labelled as
+      samples of the comb.
+    - Each key's contact over the period per build is reported (what z* moves; tied to the
+      inventor's statement without making it a bound).
+  - The physics review's expectations, if they arrive after this, are labelled as made after.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
