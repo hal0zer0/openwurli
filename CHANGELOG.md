@@ -61,10 +61,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bend at its full 1/16 in, the spine held, so each finger rises at about
   7.5-8.3 degrees. Each note's law is its section's field-solved law
   averaged along the tilted finger; no new field solve. The bass barks later
-  in the velocity range (A1 from about velocity 48 instead of 20, E3 from 86
-  instead of 54) and is quieter, most at a soft touch: about 4-9 dB at
-  velocity 16 and 1-2 dB at 127. Chosen by ear as the hammer revision's best
-  setup so far; a richer bass is the next problem.
+  in the velocity range (A1 from about velocity 50 instead of 20, E3 from 86
+  instead of 54) and is quieter, most at a soft touch: about 3.5-8.5 dB at
+  velocity 16 and 0.5-1 dB at 127. Chosen by ear as the hammer revision's
+  best setup so far; a richer bass is the next problem.
+- **The bass pickup tables follow the bass reeds' thickness.** The bass
+  sections' field-solved laws were made for a .020 in reed while the reed
+  model's bass blank is .024 in; both now use .024 in (0.61 mm), with the
+  3D finite-length correction re-solved for each. The bass is 0.2-0.6 dB
+  louder than with the .020 in tables, and A1 to E3 start to bark at most
+  one velocity step later.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
@@ -158,9 +164,14 @@ law. If you port or embed `openwurli-dsp`:
   finite-element modes, pickup coupling, felt and integrator settings
   (`tools/gen_hammer_tables.py` from `tools/data/hammer_instrument.json`).
   `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
-  correction for their finite length, and the bass sections out to ±12 mm. Bass reeds now swing about 9 mm at velocity
-  127, so a port that clamps swing to the old tables' reach will clip the
-  strike. `air_drag_tables.rs` is new too: each key's drag coefficient
+  correction for their finite length, and the bass sections out to ±12 mm at
+  the bass reeds' .024 in thickness. Bass reeds now swing about 9 mm at
+  velocity 127, so a port that clamps swing to the old tables' reach will
+  clip the strike. `pickup_voiced_tables.rs` is new: the bass reeds' voiced
+  laws (`tools/gen_voiced_pickup_tables.py`, generated from
+  `pickup_tables.rs`); the engine reads every note's law through
+  `pickup::engine_law_for`, which falls back to `pickup_law_for` above the
+  bass. `air_drag_tables.rs` is new too: each key's drag coefficient
   against swing (`tools/air_drag_egorov.py --emit-rust`).
 - **Removed from `tables`:**
   - the analytic mode model: `mode_ratios`, `mode_decay_rates`,

@@ -273,6 +273,50 @@ is F3's: the lump's real length is unknown, and it moves the match.
     - 1371 fails C2 under both conditions (−0.1123 and −0.1110), so no verdict moves.
   - Known answer 5, in the new tree: `cargo test -p openwurli-dsp --release` 199 passed, none
     failed; clippy (`-D warnings`) and fmt clean.
+- **The regeneration: the result (2026-12-02).** Read on three benches: pre-lift (the flat law,
+  t_r 0.51), the branch (Lift16, t_r 0.51) and new (Lift16, t_r 0.610); chain tap, speaker 0,
+  unless stated. Each bass figure carries the .022 nuisance (about −0.2 to −0.5 dB). Files:
+  `local-docs/pickup-rev/bass/` (`regen_rows_*.json`, `regen_score.json`).
+  - *Checks on the read:* the branch's fold read equals the stored full-lift fold read
+    (`voicing_fold_B024.json`) at all 1,280 cells; the harmonic reader's two-tone known answer
+    reads H2 −10.01 (tone) / −10.06 dB (attack) against −10.
+  - *Level against the branch* (t_r 0.610 against 0.51; MIDI 16 / 32 / 64 / 100 / 127), RMS: A1
+    +0.30 / +0.44 / +0.50 / +0.56 / +0.56 dB; C2 +0.27 / +0.40 / +0.52 / +0.55 / +0.56; C3 +0.17 /
+    +0.21 / +0.49 / +0.55 / +0.60; E3 +0.17 / +0.18 / +0.38 / +0.58 / +0.58. K-weighted median:
+    the new build is 0.47 dB louder.
+  - *The fold* (the recorded reader): the onset one grid step later at 13 of 20 reeds, unchanged at
+    7 (A1 / C2 / C3 / E3: 48 → 50, 52 → 54, 76 → 76, 86 → 86); the depth at MIDI 127 changes by
+    −0.10 to +0.07 dB; the fundamental rises +0.16 to +0.25 dB at MIDI 16, +0.17 to +0.35 at 32,
+    +0.53 to +0.72 at 127; the first overtake moves 0 to +2.
+  - *E3 minus F3* (attack; MIDI 32 / 64 / 100): branch −1.21 / +1.17 / +1.42, new −1.03 / +1.58 /
+    +1.99 dB. *Internal steps:* each moves 0.06 dB or less; 14|15 +0.71 / +1.50 / +1.52 (branch
+    +0.74 / +1.48 / +1.46).
+  - *Criterion 2* (the shipped side gaps, the shipped anchor; MIDI 127; report-only): C2 pre-lift
+    −0.1110, branch +2.0078, new +2.0716 dB. The lift moves C2's margin +2.119 dB and t_r +0.064.
+    C4 +1.4499 on all three, identical by construction. **Open, by the methods ruling:** the gate
+    was registered through the flat law; whether a future gate reads through the branch's law is
+    undecided, to be settled and registered before any future candidate choice, disclosing this
+    read as seen. 1371's fail on the flat law stands. This also bears on the older bass threads
+    (the C2 decay question was asked of the flat law).
+  - *The baseline for the "rich" work:* H2 / H3 / H4 / H5 re H1, attack window, new build:
+
+    | Note | MIDI 16 | 32 | 64 | 100 | 127 |
+    |---|---|---|---|---|---|
+    | A1 | −6.1 / −18.9 / −28.2 / −26.6 | −5.4 / −25.1 / −17.5 / −20.3 | −17.6 / −2.3 / −2.6 / −15.2 | +7.6 / +10.4 / −11.8 / +9.8 | +14.8 / +13.1 / +13.4 / +16.5 |
+    | C2 | −6.9 / −19.4 / −32.2 / −29.2 | −5.9 / −23.2 / −20.0 / −22.1 | −13.2 / −4.9 / −4.3 / −14.7 | +5.8 / +9.2 / −12.9 / +7.4 | +13.5 / +12.3 / +11.2 / +15.2 |
+    | C3 | −9.6 / −20.7 / −34.4 / −57.6 | −6.9 / −16.6 / −33.2 / −38.1 | −4.9 / −21.6 / −16.6 / −18.1 | −10.4 / +2.2 / −0.5 / −21.1 | +7.0 / +9.5 / −9.3 / +8.6 |
+    | E3 | −12.5 / −25.9 / −40.1 / −58.7 | −9.2 / −20.0 / −34.0 / −56.9 | −5.4 / −17.8 / −24.9 / −22.9 | −16.7 / −3.8 / −3.9 / −15.3 | +2.9 / +7.3 / −5.3 / +2.5 |
+
+    The tone window (20-250 ms) reads within about 3 dB of these, and both windows for both builds
+    are in `regen_score.json`. Against the branch most cells move under ±1 dB; the exceptions (2 to
+    5 dB) are single harmonics at cells where the one-step onset shift moves them across their own
+    null.
+  - *This work's expectation:* the fundamental +0.4 to +0.8 dB at soft, missed (+0.16 to +0.35);
+    +0.7 to +0.8 at MIDI 127, nearly (+0.53 to +0.72); the onset one step later at most reeds, met
+    (13 of 20); E3 minus F3 −1.0 / +1.6 / +2.0, met exactly.
+  - Applied to the branch: `pickup_tables.rs` and `pickup_voiced_tables.rs` from the new tree. The
+    branch no longer renders the build the maintainer heard; that build is the tag
+    `hammer-high-water-lift16`.
 
 ### Levers named, none tested in a build
 
