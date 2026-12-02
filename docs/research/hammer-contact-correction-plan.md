@@ -147,9 +147,20 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   high-pass at `PICKUP_FC` 880 Hz from the drawn parts (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at
   110, −12.4 at 220, −11.0 at 262, flat above about 3.5 kHz), so a real 200A has it too. Its corner
   rests on `C_TOTAL` 240 pF (one forum figure, LOW confidence; 150 / 400 pF give 1095 / 653 Hz) and
-  on C-2's return (ground assumed; to TR-1's emitter, about 1436 Hz). What could move it, and what
-  downstream compensates it, is with the physics review. It is evidence to get (an LCR reading is on
-  the technician's held list), never a dial.
+  on C-2's return (ground assumed; to TR-1's emitter, about 1436 Hz). It is evidence to get (an LCR
+  reading is on the technician's held list), never a dial.
+- **The physics review on the network (2026-12-02):** it is the same in 0.9.1, pre-lift and Lift16,
+  so it cannot explain a difference among them; what changed is `output_scale`'s retirement and the
+  lift. Below the corner the bass H1 goes as R (R-2 with the base, about 315K), above it the treble
+  as 1/C_node, so the balance goes as R × C_node. `C_TOTAL` by geometry is about 100-330 pF, worth
+  −3 to +1.5 dB against 240 and leaning bass-weaker; C-2 returns to ground (an emitter return
+  would only cost bass); `C_REED0` is a global scale; aged carbon R-2/R-3 drifting up (type on the
+  board unknown) could favour the bass by +1 to +3 dB. Nothing downstream compensates (the preamp
+  about +1 dB near 30 Hz; R-30/C-10 −1.3 dB at A1; a real speaker cuts the bass further). So a real
+  200A's bass H1 also sits 4-13 dB under C4 from the network alone (E3 to A1), with roughly 15 dB
+  more from equal loudness at 55 Hz against 220 Hz. 0.9.1's `output_scale` evened every note to C4
+  at the same velocity, standing in for an ear-even instrument (manual §18: voiced by ear,
+  downward only), which evens what is heard, not H1 (about 60 %).
 
 ### Levers named, none tested in a build
 
