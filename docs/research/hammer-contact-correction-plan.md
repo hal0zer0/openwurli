@@ -239,6 +239,27 @@ is F3's: the lump's real length is unknown, and it moves the match.
      offset against the branch, as for L. The note to the maintainer says the branch no longer
      renders what they heard (the heard build is the tag `hammer-high-water-lift16`) and that the
      bass fundamental moves by about +0.5 to +1 dB.
+- **Known answers (2026-12-02): 1 to 4 pass; the criterion-2 known answer fails at C4 as
+  registered, diagnosed below; nothing has been read.** Runner `local-docs/pickup-rev/bass/regen.py`
+  (results `regen_build.json`, `regen_ka.json`); each bench in its own target dir.
+  - 1: the generator on the current tables reproduces the committed voiced file. 2: the new tree's
+    tables equal T's full file. 3: the regenerated E3 law equals T's re-run law byte for byte, and
+    E3 minus F3 at the full lift reads −1.029 / +1.580 / +1.988 dB, T's figures exactly. 4: MIDI 53,
+    60, 72, 96 × 16 / 32 / 64 / 100 / 127 render identical in f64 on the branch and new benches.
+  - *Criterion 2 on the pre-lift build:* C2 −0.1110 dB against the record's −0.1123 (inside ±0.01);
+    C4 +1.4499 against +1.33 (outside ±0.02). **Fail as registered.**
+  - *Diagnosis, by construction:* the record's figures are stage 10's known-answer bench of the
+    branch's instrument (`local-docs/pickup-rev/stage10/engine/ka_shipped_p12`: C2 −0.1123415, C4
+    +1.3255885), and the registration misnamed its conditions as "shipped tables". That pipeline
+    (stage 8's too) builds on the technician's side-gap tables for reeds 21-64 (decision 1's set,
+    never in the engine; C4 is reed 28) and re-holds the anchor (target −31.75 dB against the
+    shipped −31.47). (a) That stored bench, re-scored with today's tool and Sensor, reproduces both
+    figures to the last digit. (b) The pre-lift tree with exactly those two differences (its hammer
+    and drag tables regenerated from the instrument: identical to shipped) also reproduces both to
+    the last digit (`regen_diag.sh`). So the tool and the path through `engine_law_for` are
+    unchanged, and the shipped engine's own figures for 1371 on the flat law are C2 −0.1110, C4
+    +1.4499 dB: the flat corner for this read.
+  - Put to the methods review before any read.
 
 ### Levers named, none tested in a build
 
