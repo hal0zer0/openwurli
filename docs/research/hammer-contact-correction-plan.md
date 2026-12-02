@@ -143,10 +143,11 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   error); 0.9.1 read as a voicing (its per-note `output_scale`), never a physics reference; MIDI 16
   added. An H1 ratio in dB is not "sounds balanced" (equal-loudness crowding and the monitor level
   move that), and no deficit figure becomes a gain to restore.
-- *Known answers pass* (`local-docs/pickup-rev/bass/budget_ka.json`): the network tap matches the
-  one-pole within ±0.016 dB at all 64 keys (A1 +0.011), once the target includes the bench's fixed
-  post-preamp gain (−16.30 dB, from its constants; missing from the registered formula); the preamp
-  tap equals the fold rows exactly. Quiet treble taps are read from the bench's raw f64, scaled to a
+- *Known answers* (`local-docs/pickup-rev/bass/budget_ka.json`): KA2 **failed as registered**, its
+  target formula lacking the bench's fixed post-preamp gain; target corrected from the bench's
+  constants (−16.30 dB, not a fit), it passes: the network tap matches the one-pole within ±0.016
+  dB at all 64 keys (A1 +0.011). KA1, KA3 (the preamp tap equals the fold rows exactly) and KA4
+  pass. Quiet treble taps are read from the bench's raw f64, scaled to a
   −20 dBFS peak (the 24-bit floor otherwise swallows the top octave's H1).
 - **Result (2026-12-02; `budget_score.json`; chain tap; velocities 16/32/64/100/127):**
   - *The bass H1 re C4:* A1 −4.8/−6.0/−9.7/−17.7/−19.8 dB, C2 −3.7/−4.9/−7.8/−15.0/−17.1, C3
