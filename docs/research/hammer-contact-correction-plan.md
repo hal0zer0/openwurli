@@ -16028,6 +16028,30 @@ scoring set here; report-only, nothing picked or changed in the instrument).
     semitone's own ratio: the felt sets the contact.
   - The changes to a2 and b1, and the additions a3′ and a3″, go to the methods review before the
     read.
+- **The methods review's ruling (2026-12-01), before the read.**
+  - *a2 takes the physics review's binned scoring, with the ±0.25 null band.* It tests what was
+    meant: P as one function of the contact across notes, lobes included. Cells away from nulls
+    are binned by contact in bins of 0.05 period; in every bin holding cells from two or more
+    notes, each cell lies within 3 dB of the bin's median; met if every such cell does, with the
+    count reported. The band stays ±0.25: on a |sin| lobe the level's slope is 27.3 cot(πδ) dB per
+    period, about 2.7 dB across a bin at δ = 0.15 and 1.4 dB at 0.25, so at ±0.15 the bins nearest a
+    null would spend most of the 3 dB on their own width. The ±0.15 count is reported beside it,
+    unscored. Departures from the shared function name the pulse's other inputs (m_h over the
+    effective mass, the felt's loss), not the impulsive factor.
+  - *a3 stays as written,* scored as registered, with the physics review's corrected expectation
+    (about 15 %, now expected to fail) recorded beside it before the read.
+  - *a3′ and a3″ are admitted,* added after the smoke test, which touched neither MIDI 72 nor 73:
+    a3′, I(73) over I(72) between −2.5 and −6.5 dB at all seven velocities (about 65 %; mostly
+    table arithmetic, so it tests the rebound term's step); a3″, P's own step at 72|73 positive at
+    all seven velocities (about 60 %; whether the step is P's). Both are scored on the even crown
+    average and reported under I_w.
+  - *b1 takes J / v = m_h (1 − rebound):* it moves less than 1 dB over the five grid points
+    centred on each level null (no dip in the rebound at a null). J's own speed trend over five
+    points is about 1.35 dB, so the bar on J failed by construction.
+  - *c1's scoring is unchanged;* the revised confidence (about 50 %, against the original 60 %) is
+    recorded with its reason and its disclosure that the change is not blind. The confidence is
+    information, not a bar.
+  - The physics review's flat-topped-pulse note is recorded above, unscored.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
