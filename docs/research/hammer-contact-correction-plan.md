@@ -641,6 +641,27 @@ retrain waits" (L293) means ruling 6.
   pickup top, centre 4.5 (working geometry 4.4); notch 5.3-5.6 mm; 0.9-1.2 mm thick; back edge
   18.6-20.5 mm behind the slot ends. Middle top-to-top 7.05 mm (one frame); treble 3.0-4.5
   (unvalidated).
+- **Its sources (2026-12-02)** (the reed bar shield, not the top hum shield):
+  - *Purpose:* every source that states one gives hum or noise (restorers, the reproduction
+    makers, practitioners; Wurlitzer's 1950s patents: "electrically to shield the pick-up from
+    stray electrical fields", "to preclude hum in the output").
+  - *The sound:* no source states an effect either way, and none measured one. The one owner
+    who fitted shields a month before a new amplifier credited the shields with hum and the
+    amplifier with tone; nothing was said of tone after the shields alone.
+  - *Fitment:* standard on the 200A by several secondary sources (the technician among them; a
+    reproduction maker: "all 200A series pianos already have these shields installed"),
+    introduced with the 200A (late 1974-1975; perhaps on some very late 200s). One 200A owner
+    found the comb on the bass bar only (2002). No Wurlitzer document of the era names the part.
+  - *Its potential:* it mounts on insulating grommets over the pickup with screws into the reed
+    bar, and a maker's install video says contact with the pickup silences the instrument. That
+    fits the model's grounded plate (an inference).
+  - *The only document saying a grounded shield changes the signal* is the lineage patent (US
+    3,038,363, filed 1950), not the 200A: "To further increase the abruptness of capacity
+    changes between the reed and the pick-up, a grounded shield ... may be employed".
+  - *No source fixes the standoff:* the parts list's three spacers' part numbers find nothing,
+    and the other copy of the list is browser-only.
+  - *So:* the shield belongs in a 1:1 model by its fitment. Its effect on the sound rests on
+    this model's field solves alone, and its height is a video read.
 - **Its effect** [log L11128-11218, L11678-11697, L12247-12252]: the tail asymmetry reverses sign
   for every member (2D −182 % at the centre); the height is first order (signed H1 ratio to the
   unshielded section at 3/5/7 mm of swing: 2.8 mm 0.563/0.087/−0.161; 4.4 mm 0.720/0.360/0.056;
