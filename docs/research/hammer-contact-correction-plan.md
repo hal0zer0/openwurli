@@ -16226,6 +16226,35 @@ nothing picked from it).
     - Each key's contact over the period per build is reported (what z* moves; tied to the
       inventor's statement without making it a bound).
   - The physics review's expectations, if they arrive after this, are labelled as made after.
+- **The physics review's expectations (2026-12-01), labelled as made after the run began.** They
+  arrived while the builds and the seam reads were running and before any result was looked at;
+  the physics review states it had seen no output of this run. They use 7063d53's definitions.
+  Grades: [T], [arith], [textbook], [inf].
+  - *The felt bracket* (method: part 2's treble-grade P against contact as a median curve, −4.8 dB
+    at 1.0 period, −9.2 at 1.25, −14.2 at 1.5, −21 at 1.75, −28.5 at 2.0, −37.5 at 2.25, −43 at
+    2.5, −50 to −60 beyond 3; the contact scaled by z*^0.74 at MIDI 32 and 64 and by the earlier
+    lever curve at the firm end; I nearly unchanged, so the level moves as P [arith]):
+    - **F1** (about 55 %): on the comb-smeared read the top octave's median gain against shipped
+      is +8 to +14 dB at MIDI 32 and 64 and +6 to +12 at 100 for 0.5 mm; +15 to +25 and +12 to +20
+      for 0.35 mm. On the three-velocity read individual notes scatter widely: the nulls move,
+      they do not vanish.
+    - **F2** (about 70 %): even at 0.35 mm, C7 stays more than 20 dB under C4 around MIDI 32 on the
+      comb-smeared read.
+    - **F3** (about 75 %): the 72|73 step grows at every velocity at both 0.5 and 0.35, since only
+      the treble grade's felt changes (C#5's contact shortens further, C5's stays). So the two
+      grades' felts would have to be read together.
+  - *The seams:*
+    - **S1** (about 80 %): the band side at 52|53 moves the step by at most 0.3 dB at all three
+      velocities; with mode 1 dominant the reed on the other side sees the same law on −u(t), the
+      same waveform half a period later [textbook].
+    - **S2** (about 60 %): at 46|47 the hammer grade's share is within ±1 dB at all three
+      velocities. No claim for the table; by hand its bundle nets about −0.6 to +0.9 dB [arith].
+    - **S3**, at every velocity where no seam note is flagged: the tip's share is within ±1 dB
+      (about 65 %); the table bundle's share is positive, making D#5 louder (about 55 %). By hand
+      the bundle nets only about −0.4 to +1.3 dB, short of the step's excess of about 3.4 dB.
+    - **S4** (about 65 %): at every seam and unflagged velocity the residual is within 1 dB, which
+      would mean the listed inputs are the whole of each seam.
+    - No lean on how 52|53 splits between the blank and the table.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
