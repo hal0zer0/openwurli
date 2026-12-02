@@ -15213,6 +15213,9 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       heard, and it adopts nothing;
     - between the branch and 0.9.1, the maintainer's certain statement of 2026-12-01 stands,
       and a new certain response is recorded beside it and read the same way.
+  - *Built and installed:* both known answers pass. The tree differs from `c05403b`'s in the
+    three lines only, the build left `Cargo.lock` unchanged, and the installed binaries are
+    the ones built (`local-docs/pickup-rev/angled/ka_v091.json`).
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
