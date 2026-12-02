@@ -16114,6 +16114,80 @@ scoring set here; report-only, nothing picked or changed in the instrument).
     The inventor's design statement was three quarters to one cycle of contact (US 2,932,231; a
     design statement, not a per-note bound). Whether the model's treble felt is too soft is a
     question for the physics review, not a pick.
+- **The physics review's reading of part 2, and the next step (2026-12-01).** Grades: [T], [P],
+  [R], [arith], [inf].
+  - The deficit is made in the pulse, and the pulse's length is the felt's: the collapse is first
+    a question of felt length. Its misses stand as scored (a3 as registered; c2 (ii), where moving
+    the contact off a null outweighs changing its depth).
+  - a2's failure is physics, not noise. Where m_h reaches the reed's effective mass at the strike,
+    the reed yields under the felt and the pulse's edges round off, so the same contact leaves
+    less in mode 1 [inf]. The effective mass at the top rests on two unsourced inputs, the strike
+    floor (11.5 mm) and the whole-length top reeds, so the top has a second lever besides z*.
+  - The comb is not only the top's: at MIDI 32, C4 sits at 1.13 periods (P −5.4 dB) and C5 at 2.02,
+    both on nulls. From about C4 up the soft contact exceeds a period, so the comb shapes the
+    middle's evenness too. On an instrument the hammer's arc and the felt's unevenness would smear
+    the nulls, so single-velocity steps above C4 at a soft touch probably overstate what an
+    instrument shows [inf].
+  - *What bounds the treble z* (0.71 mm):* nothing held measures the 200A's treble felt. The
+    inventor's three quarters to one cycle cannot bound z* note by note (the two-body floor alone
+    is 0.56 to 0.71 periods at the top, and the contact grows toward soft) [arith], but it shows the
+    designer meant the contact to stay near one cycle [P]; even at MIDI 127 the shipped F#6 to C7
+    run 1.30 to 1.65 periods, so if the design strike was a firm one the shipped treble felt is
+    softer than designed [inf, about 60 %]. The only held scale is transferred: piano-hammer z*
+    0.34 to 0.56 mm at 10 N, and a thin pad on a flat reed compresses less per newton than felt on
+    a string, so a 200A treble felt no softer a material would sit below that [inf]. A motivated
+    band runs from the rigid limit to about 0.5 mm, with 0.71 above it (about 60 % that 0.71 is too
+    soft) [inf]. A vendor's note that worn grooves in the tips "suck the tone right out ...
+    especially so in the middle and treble sections" [R] agrees that the felt's state decides the
+    treble. It is not a pick; the evidence would be the felt itself, or the maintainer's
+    light-touch observation.
+  - *Next:* the seams, which can be settled model-side, attributing each step to every input that
+    changes there. Alongside, if the methods review agrees, a report-only treble-felt bracket.
+
+**The seams, registered 2026-12-01** (report-only, nothing picked).
+- *The question:* at each of the model's piecewise boundaries, how much of the level step is each
+  input that changes there?
+  - 14|15 (MIDI 46|47): the hammer grade (0 to 1) and the pickup table (R01_14 to R15_20).
+  - 20|21 (MIDI 52|53): the reed blank (the bass blank, .024 in, to the FE tip, 0.660 mm), the
+    pickup table (R15_20 to R21_42, thick to thin fingers) and the band's side (the pickup above
+    the bass reed, below the treble's).
+  - 42|43 (MIDI 74|75): the tip draw (0.660 to 0.585 mm) and the pickup table (R21_42 to R43_64,
+    thin to thick fingers).
+
+  The strike point and the reed length change smoothly and are not seam inputs; the dampers act
+  only after release, outside the read.
+- *Method, by swapping one input at a time on the upper note:* the upper note takes the lower
+  note's value of one input, the step is read again, and that input's share is the change in the
+  step. A swap of all of a seam's inputs together is read too; the residual (the step with all
+  swapped, against the smooth neighbouring steps) and the interaction (the sum of single shares
+  against the all-swapped change) are reported.
+  - Builds: scratch trees of this branch with the per-note law switch (as the angled test's, set
+    to the lower note's section table verbatim) and a scratch-only band-side switch, and with
+    `hammer_instrument.json` changed for the grade, blank or tip swaps and the tables
+    regenerated.
+- *Read:* the attack-window level (20 to 70 ms, unweighted), at the chain tap ("speaker bypassed,
+  as heard"), at MIDI 32, 64 and 100, as the evenness supplement reads it.
+- *Known answers, run first:*
+  1. with no swap, each build renders the seam notes byte-identical to the branch's bench;
+  2. the law switch set to a note's own section table renders it byte-identical to the switch
+     unset;
+  3. the band-side switch set to a note's own side renders it byte-identical to the switch unset.
+- *What it says:* which steps are a change of parts (an input that really changes at that key on
+  a 200A: the hammer grade at 14|15, the bass blank and the pickup at 20|21, the pickup at 42|43)
+  and which come from one measured row standing for a range. Nothing is voiced or changed.
+
+**A treble-felt bracket, registered 2026-12-01** (the physics review's proposal; report-only;
+nothing picked from it).
+- *Builds:* the shipped instrument with the treble grade's z* at 0.71 mm (shipped), 0.5 and 0.35
+  mm, the tables regenerated, nothing else changed. The band is the physics review's motivated
+  one; it is not the felt's uncertainty, and no point in it is a candidate.
+- *Read,* as the evenness read and its supplement: every key at MIDI 32, 64 and 100, at the chain
+  tap; the attack-window level and the K-weighted level, the top octave against C4, and the
+  adjacent steps.
+- *Known answer:* the 0.71 build renders byte-identical to the branch's bench.
+- *What it says:* what the motivated band would imply for the top octave and the treble's steps
+  before any evidence arrives. The evidence that could move the shipped value is the felt itself or
+  the maintainer's light-touch observation.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
