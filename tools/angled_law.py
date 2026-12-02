@@ -17,6 +17,12 @@ The law is emitted on the source table's grid as T(u) = C_theta(u + g0), so that
 C_theta(x), with the natural cubic spline's second derivatives recomputed. Slices are evaluated exactly as the
 engine evaluates a table (`PickupLawTable::eval`, held at the end knots).
 
+Under a shield fixed to the bar (off by default: `--family`), a raised slice also comes nearer the shield: its
+clearance is H - h(d), H the shield's underside over the unbent fingers' top face. The section's table is then a
+family solved at several clearances (sharing u0, du and N), and each slice takes the family's table at its own
+clearance, interpolated knot by knot across the clearances (a natural cubic, or linear as a report), evaluated at
+x * phi(d) - g0 - h(d) as above. A one-member family puts every slice on that member (equal clearance).
+
 Output: a text file the scratch tree's law switch reads (one block per note):
     note MIDI u0 du N
     y_0 ... y_{N-1}
@@ -25,7 +31,10 @@ and a JSON sidecar with every input.
 
 Usage:
     python tools/angled_law.py OUT.txt --tables PICKUP_TABLES.rs --notes 33 36 48 --theta 20 --gap-end tip
-           [--slices 64] [--phi-flat]
+           [--slices 64] [--phi-flat] [--family FAMILY.json [--family-interp cubic|linear]]
+
+FAMILY.json: {"section": "R01_14", "shield_mm": H, "members": [{"clearance_mm": c, "u0": .., "du": .., "y": [..],
+"m": [..]}, ...]} (--tables is then read for nothing but the section's t_r and t_p by the generator).
 """
 
 import argparse
@@ -50,6 +59,9 @@ GEOMETRY_MM = {"R01_14": dict(L_o=8.9, g=2.0), "R15_20": dict(L_o=8.5, g=3.5)}
 FIRST_MIDI = 33                       # reed 1
 BASS_LAST_REED_14, BASS_LAST_REED_20 = 14, 20
 DEFAULT_SLICES = 64
+# A slice's clearance may sit this far outside the family's span (mm) and still be read at the span's end: rounding
+# in H - h(d) only. Anything further is extrapolation, refused.
+FAMILY_RANGE_SLACK_MM = 1e-9
 MM = 1e-3
 
 
@@ -102,8 +114,42 @@ def mode1_shape(midi, d_mm):
     return np.interp(rd["L"] - np.asarray(d_mm) * MM, rd["xe"], rd["phi"][:, 0]) / rd["ph_pick"][0]
 
 
-def angled_law(table, midi, theta_deg, gap_end, n_slices, phi_flat, constant_rise_mm=None):
-    u0, du, y, m = table
+def load_family(path, section):
+    """A clearance family (see the module's docstring): (shield_mm, [(clearance_mm, (u0, du, y, m)), ...]), sorted
+    by clearance, every member on one grid."""
+    f = json.load(open(path))
+    assert f["section"] == section, f"the family is {f['section']}'s, the note is {section}'s"
+    members = sorted((float(mb["clearance_mm"]), (float(mb["u0"]), float(mb["du"]), np.array(mb["y"], dtype=float),
+                                                    np.array(mb["m"], dtype=float))) for mb in f["members"])
+    u0, du, y, _ = members[0][1]
+    for _, (u0_, du_, y_, m_) in members:
+        assert (u0_, du_, len(y_), len(m_)) == (u0, du, len(y), len(y)), "the members share u0, du and N"
+    return float(f["shield_mm"]), members
+
+
+def family_member_at(members, clearance, interp):
+    """The family's table at one clearance: its own member if the family has one (equal clearance), else each
+    knot's y and m interpolated across the members' clearances (no extrapolation). m interpolates with y: the
+    natural spline's second derivatives are linear in its values."""
+    if len(members) == 1:
+        return members[0][1]
+    cs = np.array([c for c, _ in members])
+    assert cs[0] - FAMILY_RANGE_SLACK_MM <= clearance <= cs[-1] + FAMILY_RANGE_SLACK_MM, \
+        f"clearance {clearance} mm outside the family's {cs[0]}-{cs[-1]} mm"
+    Y = np.stack([t[2] for _, t in members])
+    M = np.stack([t[3] for _, t in members])
+    if interp == "cubic":
+        y, m = (CubicSpline(cs, A, axis=0, bc_type="natural")(clearance) for A in (Y, M))
+    else:
+        y, m = (np.array([np.interp(clearance, cs, A[:, k]) for k in range(A.shape[1])]) for A in (Y, M))
+    u0, du = members[0][1][0], members[0][1][1]
+    return u0, du, y, m
+
+
+def angled_law(table, midi, theta_deg, gap_end, n_slices, phi_flat, constant_rise_mm=None, family=None,
+               family_interp="cubic"):
+    """table: the section's (u0, du, y, m), or None with family = (shield_mm, members) (load_family)."""
+    u0, du, y, m = table if family is None else family[1][0][1]
     geo = GEOMETRY_MM[section_of(midi)]
     d = (np.arange(n_slices) + 0.5) * geo["L_o"] / n_slices          # slice midpoints along the overlap
     phi = np.ones(n_slices) if phi_flat else mode1_shape(midi, d)
@@ -116,9 +162,22 @@ def angled_law(table, midi, theta_deg, gap_end, n_slices, phi_flat, constant_ris
           f"free end {d[-1]:.4f} {phi[-1]:.4f} {h[-1]:.4f}")
     u = u0 + du * np.arange(len(y))
     x = u + REST_OFFSET_MM
-    c = np.mean(eval_table(u0, du, y, m, np.outer(x, phi) - REST_OFFSET_MM - h[None, :]), axis=1)
-    return dict(u0=u0, du=du, y=c, m=natural_second_derivatives(c, du), phi_tip=float(phi[0]),
-                phi_free=float(phi[-1]), h_max_mm=float(h[-1]))
+    if family is None:
+        c = np.mean(eval_table(u0, du, y, m, np.outer(x, phi) - REST_OFFSET_MM - h[None, :]), axis=1)
+        clearances = None
+    else:                                                             # each slice on its own clearance's table
+        shield_mm, members = family
+        clearances = shield_mm - h
+        cols = []
+        for j in range(n_slices):
+            u0j, duj, yj, mj = family_member_at(members, clearances[j], family_interp)
+            cols.append(eval_table(u0j, duj, yj, mj, x * phi[j] - REST_OFFSET_MM - h[j]))
+        c = np.mean(np.stack(cols, axis=1), axis=1)
+    out = dict(u0=u0, du=du, y=c, m=natural_second_derivatives(c, du), phi_tip=float(phi[0]),
+               phi_free=float(phi[-1]), h_max_mm=float(h[-1]))
+    if clearances is not None:
+        out.update(clearance_min_mm=float(clearances.min()), clearance_max_mm=float(clearances.max()))
+    return out
 
 
 def main():
@@ -133,20 +192,30 @@ def main():
     ap.add_argument("--phi-flat", action="store_true", help="phi = 1 (a known answer)")
     ap.add_argument("--constant-rise-mm", type=float, default=None,
                     help="every slice raised by this much in place of the tilt (a known answer)")
+    ap.add_argument("--family", default=None, help="a clearance family under a fixed shield (off by default; see "
+                    "the module's docstring); every note must be in its section")
+    ap.add_argument("--family-interp", choices=("cubic", "linear"), default="cubic",
+                    help="across the family's clearances: the natural cubic, or linear (a report)")
     a = ap.parse_args()
     text = open(a.tables).read()
     meta = dict(tables=a.tables, theta_deg=a.theta, gap_end=a.gap_end, slices=a.slices, phi_flat=a.phi_flat,
                 constant_rise_mm=a.constant_rise_mm, rest_offset_mm=REST_OFFSET_MM, notes={})
+    if a.family is not None:   # recorded only when given, so a default run's sidecar is unchanged
+        meta.update(family=a.family, family_interp=a.family_interp)
     with open(a.out, "w") as f:
         for midi in a.notes:
             sec = section_of(midi)
-            law = angled_law(parse_table(text, sec), midi, a.theta, a.gap_end, a.slices, a.phi_flat,
-                             a.constant_rise_mm)
+            fam = None if a.family is None else load_family(a.family, sec)
+            law = angled_law(None if fam is not None else parse_table(text, sec), midi, a.theta, a.gap_end,
+                             a.slices, a.phi_flat, a.constant_rise_mm, fam, a.family_interp)
             f.write(f"note {midi} {law['u0']!r} {law['du']!r} {len(law['y'])}\n")
             f.write(" ".join(repr(float(v)) for v in law["y"]) + "\n")
             f.write(" ".join(repr(float(v)) for v in law["m"]) + "\n")
             meta["notes"][str(midi)] = dict(section=sec, **GEOMETRY_MM[sec], phi_tip=law["phi_tip"],
                                             phi_free=law["phi_free"], h_max_mm=law["h_max_mm"])
+            if fam is not None:
+                meta["notes"][str(midi)].update(shield_mm=fam[0], clearance_min_mm=law["clearance_min_mm"],
+                                                clearance_max_mm=law["clearance_max_mm"])
     json.dump(meta, open(a.out + ".json", "w"), indent=1)
     print(f"wrote {a.out} ({len(a.notes)} notes, theta {a.theta}, gap end {a.gap_end}, {a.slices} slices)")
 

@@ -12,7 +12,11 @@ hammer revision's high-water mark (hammer-contact plan, "The high-water mark", 2
 that decision was made on ("OpenWurli Lift16") used exactly these laws.
 
 Usage:
-    python tools/gen_voiced_pickup_tables.py [--law-out LAWS.txt]
+    python tools/gen_voiced_pickup_tables.py [--law-out LAWS.txt] [--rs-out PATH]
+           [--family R01_14=FAMILY.json R15_20=FAMILY.json [--family-interp cubic|linear]]
+
+--family (off by default): each section's clearance family under a shield fixed to the bar (`angled_law.py`), each
+slice on the family's table at its own clearance. --rs-out writes the Rust somewhere other than the crate's file.
 """
 
 import argparse
@@ -47,16 +51,18 @@ def theta_deg(section):
     return math.degrees(math.atan(END_LIFT_MM / finger_mm(section)))
 
 
-def laws_text():
-    """The per-note law blocks (angled_law's text format), R01_14's notes then R15_20's."""
+def laws_text(families=None, family_interp="cubic"):
+    """The per-note law blocks (angled_law's text format), R01_14's notes then R15_20's. families: None, or
+    {section: FAMILY.json} for every bass section."""
     parts = []
     with tempfile.TemporaryDirectory() as tmp:
         for sec in ("R01_14", "R15_20"):
             notes = [m for m in BASS_NOTES if AL.section_of(m) == sec]
             out = os.path.join(tmp, f"{sec}.txt")
+            extra = [] if families is None else ["--family", families[sec], "--family-interp", family_interp]
             subprocess.run([sys.executable, "-I", os.path.join(HERE, "angled_law.py"), out, "--tables", TABLES,
                             "--notes", *map(str, notes), "--theta", repr(theta_deg(sec)), "--gap-end", GAP_END,
-                            "--slices", str(SLICES)], check=True, capture_output=True)
+                            "--slices", str(SLICES), *extra], check=True, capture_output=True)
             parts.append(open(out).read())
     return "".join(parts)
 
@@ -110,13 +116,21 @@ pub fn voiced_law_for(midi: u8) -> Option<&'static PickupLawTable> {{
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--law-out", help="also write the law blocks as text (a known answer against a law file)")
+    ap.add_argument("--rs-out", default=OUT, help="where the Rust goes (default: the crate's file)")
+    ap.add_argument("--family", nargs=2, metavar="SECTION=FAMILY.json", default=None,
+                    help="both bass sections' clearance families (off by default)")
+    ap.add_argument("--family-interp", choices=("cubic", "linear"), default="cubic")
     a = ap.parse_args()
-    laws = laws_text()
+    families = None
+    if a.family is not None:
+        families = dict(kv.split("=", 1) for kv in a.family)
+        assert set(families) == {"R01_14", "R15_20"}, "--family takes both bass sections"
+    laws = laws_text(families, a.family_interp)
     if a.law_out:
         open(a.law_out, "w").write(laws)
-    open(OUT, "w").write(emit(laws))
-    subprocess.run(["rustfmt", "--edition", "2024", OUT], check=True)
-    print(OUT)
+    open(a.rs_out, "w").write(emit(laws))
+    subprocess.run(["rustfmt", "--edition", "2024", a.rs_out], check=True)
+    print(a.rs_out)
 
 
 if __name__ == "__main__":
