@@ -68,6 +68,9 @@ Faster options, off by default so that a default run is unchanged:
                       the slot end, and a solid back strip from the slot end to BACK mm behind it. The 2D solve is
                       the section through the teeth, shield included. The shield's grid is the default grid
                       refined, as a rim's. --shield-grid-only keeps its lines and leaves it ungrounded.
+    --band-above      the frame turned for reeds 21-64 (pickup_field2d's band_above; registration 1 of the one table
+                      change, "The frame of reeds 21-64"): the top and the shield on the reed's side, measured from
+                      the fingers' near face, and the far plane beyond the fingers. Off by default.
     --top MM          the grounded top plane's height over the fingers' top face, in place of the plate at 12.7 mm
                       (a sizing option: above a shield nothing is in evidence, so the top is sized in a series).
     --exact-faces     a sizing option (hammer-contact plan, "The axis builder's inexact ending"): end every axis on its
@@ -145,6 +148,7 @@ AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
 EXACT_FACES = False          # --exact-faces: every axis ends on its nominal face (see the module docstring)
 FINGER_LIFT_MM = None        # --finger-lift: the fingers' free ends raised, mm; None: flat (every stored run)
+BAND_ABOVE = False           # --band-above: the frame turned for reeds 21-64 (see the module docstring)
 
 
 def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None, exact_faces=False):
@@ -170,6 +174,15 @@ def set_finger_lift(mm):
         import multiprocessing
         assert multiprocessing.get_start_method() == "fork", "a non-default option reaches workers only by fork"
     FINGER_LIFT_MM = mm
+
+
+def set_band_above(flag):
+    """Set --band-above for this process and the workers it forks."""
+    global BAND_ABOVE
+    if flag:
+        import multiprocessing
+        assert multiprocessing.get_start_method() == "fork", "a non-default option reaches workers only by fork"
+    BAND_ABOVE = bool(flag)
 
 
 def lift_rise(z, overlap, h):
@@ -227,8 +240,10 @@ def graded(a, b, h, growth=1.15, h_max=0.5):
 def y_axis(u, t_r, t_p, h, plane, top_above=None):
     """Per-point y lines: uniform h over the reed's and the fingers' cores, graded between and beyond.
 
-    top_above: the grounded top plane's height over the fingers' top face; None is the plate at F.RF_ABOVE."""
-    top = t_p + (F.RF_ABOVE if top_above is None else top_above)
+    top_above: the grounded top plane's height over the fingers' top face; None is the plate at F.RF_ABOVE.
+    With --band-above the closures are turned (pickup_field2d.y_closures): plane and top are then the lower and the
+    upper closure's y."""
+    plane, top = F.y_closures(t_p, plane, top_above, BAND_ABOVE)
     cores = sorted([(u - t_r - CORE_MARGIN_MM, u + CORE_MARGIN_MM), (-CORE_MARGIN_MM, t_p + CORE_MARGIN_MM)])
     if cores[0][1] >= cores[1][0]:   # the cores touch: one core, as pickup_field2d
         lo, hi = cores[0][0], max(cores[0][1], cores[1][1])
@@ -366,6 +381,7 @@ def solve_point(args):
     rim_top = rim_edge = None
     rim_grounded = False
     if rim is not None:
+        assert not BAND_ABOVE, "a rim is placed in the untuned frame"
         assert not extruded and plane < RIM_BOTTOM_MM, "a rim stands in a deep, unextruded domain"
         rim_top, rim_edge, rim_grounded = rim_placement(rim, u, t_r, t_p, h, overlap, overhang, spine_gap)
     xs, ys = x_axis(W, g_s, h), y_axis(u, t_r, t_p, h, plane, top)
@@ -375,15 +391,15 @@ def solve_point(args):
         y_fixed = y_fixed + [rim_top, RIM_BOTTOM_MM]
     if shield is not None:   # the default grid refined at the plate's faces, as for a rim
         s_height, s_thick, s_half, s_teeth, s_back, s_grounded = shield
-        s_lo, s_hi = t_p + s_height, t_p + s_height + s_thick
-        assert ys[-1] > s_hi + CORE_MARGIN_MM, "the top plane lies above the shield (--top)"
+        s_lo, s_hi = F.shield_faces(t_p, s_height, s_thick, BAND_ABOVE)
+        assert ys[0] < s_lo - CORE_MARGIN_MM and ys[-1] > s_hi + CORE_MARGIN_MM, "the closures lie beyond the shield (--top)"
         ys = with_rim_lines(ys, y_fixed, [(s_lo, True), (s_hi, True)], h)
         if s_half > 0:       # a solid plate has no edge in x
             assert s_half > xe, "the notch is wider than the reed"
             xs = with_rim_lines(xs, [xe, xe + g_s], [(s_half, True)], h)
     lift_rises = None
     if FINGER_LIFT_MM is not None:   # the raised fingers' step faces become y lines (none at zero lift)
-        assert not extruded, "a lift needs the fingers' ends"
+        assert not extruded and not BAND_ABOVE, "a lift needs the fingers' ends, in the bass's (untuned) frame"
         lift_rises = np.arange(1, int(round(FINGER_LIFT_MM / h)) + 1) * h
         if len(lift_rises):
             faces = [f for rise in lift_rises for f in (rise, t_p + rise)]
@@ -500,6 +516,7 @@ def verify(stored_path, jobs):
     assert stored.get("spine_t", SPINE_T_DEFAULT_MM) == SPINE_T_MM, "--verify compares like for like: the spine must match the stored run's"
     assert stored.get("exact_faces", False) == EXACT_FACES, "--verify compares like for like: the faces' ending must match the stored run's"
     assert stored.get("finger_lift") == FINGER_LIFT_MM, "--verify compares like for like: the lift must match the stored run's"
+    assert stored.get("band_above", False) == BAND_ABOVE, "--verify compares like for like: the frame must match the stored run's"
     rows = stored["rows"]
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
@@ -627,6 +644,8 @@ def main():
                     help="the grounded top plane's height over the fingers' top face, mm (shipped: the plate at 12.7)")
     ap.add_argument("--exact-faces", action="store_true",
                     help="end every axis on its nominal face (drop a graded line that lands past one); a sizing option")
+    ap.add_argument("--band-above", action="store_true",
+                    help="the frame turned for reeds 21-64: top and shield on the reed's side (see the docstring)")
     ap.add_argument("--finger-lift", type=float, default=None, metavar="MM",
                     help="the fingers' free ends raised by MM, the spine end held (a sizing option; see the docstring)")
     ap.add_argument("--out")
@@ -640,6 +659,7 @@ def main():
     if a.verify:
         configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
         set_finger_lift(a.finger_lift)
+        set_band_above(a.band_above)
         return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
@@ -677,8 +697,11 @@ def main():
         config["exact_faces"] = True
     if a.finger_lift is not None:  # recorded only when given
         config["finger_lift"] = a.finger_lift
+    if a.band_above:  # recorded only when given
+        config["band_above"] = True
     configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
     set_finger_lift(a.finger_lift)
+    set_band_above(a.band_above)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,

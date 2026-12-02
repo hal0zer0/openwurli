@@ -17,6 +17,12 @@ Geometry (cross-section perpendicular to the reed; mm; half-period by mirror sym
     shield       optional (solve_charges' `shield`, off by default): a grounded plate above the fingers,
                  notched over the reed, in place of the RF plate; x in [half notch, P/2],
                  y in [t_p + height, t_p + height + thickness], with a far top plane at y = t_p + `top`
+    band_above   optional (`band_above`, off by default): the frame turned for reeds 21-64, whose reeds rest just
+                 ABOVE the fingers (the engine reaches them through the band sign -1, so the table's reed comes from
+                 below in a frame that is the instrument's upside down). The top (plate or top plane) and the shield
+                 then lie on the reed's side, measured from the fingers' near face (y = 0, the instrument's top
+                 face): top at y = -top, shield y in [-height - thickness, -height]; the far plane lies beyond the
+                 fingers' far face by the same distance as below them untuned (y = t_p - far_below)
 u is the reed's penetration past the finger's near face: u < 0 means the reed sits outside the
 finger band (the rest position is u = -g0), u in [0, min(t_r, t_p)] is the rising ramp.
 The finger is long along the reed compared with g_s, so a 2D solve is a fair model.
@@ -46,6 +52,25 @@ GRID_MERGE_MM = 1e-9
 P = 12.0          # reed pitch along the bar, mm (approximate; far compared with the gaps)
 RF_ABOVE = 12.7   # RF plate height above the finger top, mm
 FAR_BELOW = -12.0
+
+
+def y_closures(t_p, far_below, top, band_above=False):
+    """The y of the domain's two grounded closures, (lower, upper), mm. Untuned: the far plane at far_below on the
+    reed's side and the top (the RF plate at RF_ABOVE, or the top plane `top` mm over the fingers' top face) beyond
+    the fingers. band_above: the top on the reed's side, beyond the fingers' near face (y = 0); the far plane beyond
+    their far face (y = t_p), by the same distances. Turned with closures (a, b) is untuned with (b, a)."""
+    above = RF_ABOVE if top is None else top
+    if band_above:
+        return -above, t_p - far_below
+    return far_below, t_p + above
+
+
+def shield_faces(t_p, height, thickness, band_above=False):
+    """A shield's two y faces, (lower, upper), mm: its underside `height` over the fingers' top face, which in the
+    turned frame is their near face (y = 0), so the shield lies on the reed's side."""
+    if band_above:
+        return -height - thickness, -height
+    return t_p + height, t_p + height + thickness
 
 
 def plane_of(t):
@@ -170,10 +195,10 @@ def refined_for(grid, fixed, faces, h):
     return grid
 
 
-def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=None, top=None):
+def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=None, top=None, band_above=False):
     """The solve's grid lines (x, y) for penetrations us (see solve_case). far_below: the grounded
-    plane on the reed's far side (mm); None is FAR_BELOW, read at call time. shield and top: see
-    solve_charges; None and None give the default grid, line for line."""
+    plane on the reed's far side (mm); None is FAR_BELOW, read at call time. shield, top and band_above: see
+    solve_charges; None, None and False give the default grid, line for line."""
     xe = W / 2
     xs = axis(max(0.0, xe - 0.6), xe + g_s + 0.6, h, 0.0, P / 2)
     xs = merge_close(np.concatenate([xs, [xe, xe + g_s]]))
@@ -186,15 +211,17 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=
     # solve with u past t_r + 0.6 used to leave the finger's bottom face in the graded cells, whose
     # positions move with u (jitter that halving h does not remove).
     plane = FAR_BELOW if far_below is None else far_below
-    ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, plane, t_p + (RF_ABOVE if top is None else top))
+    lo, hi = y_closures(t_p, plane, top, band_above)
+    ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, lo, hi)
     if shield is not None:
         height, thickness, half_notch = shield
+        s_lo, s_hi = shield_faces(t_p, height, thickness, band_above)
         assert neighbour_u is None, "the shield is solved in the half-period cell"
-        assert ys[-1] > t_p + height + thickness + SHIELD_CORE_MM, "the top plane lies above the shield"
+        assert ys[0] < s_lo - SHIELD_CORE_MM and ys[-1] > s_hi + SHIELD_CORE_MM, "the closures lie beyond the shield"
         if half_notch > 0:   # a solid plate has no edge in x
             xs = refined_for(xs, [xe, xe + g_s], [half_notch], h)
         # the conductors' y faces lie on the uniform run by construction, so only the domain's faces are fixed
-        ys = refined_for(ys, [0.0, t_p], [t_p + height, t_p + height + thickness], h)
+        ys = refined_for(ys, [0.0, t_p], [s_lo, s_hi], h)
     return xs, ys
 
 
@@ -261,7 +288,8 @@ def solve_case(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None):
     return solve_charges(W, t_r, t_p, g_s, us, h, neighbour_u, far_below)[0]
 
 
-def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None, shield=None, top=None):
+def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=None, shield=None, top=None,
+                  band_above=False):
     """(mutual, total) capacitance (F/m, full reed = 2 x half-domain) at each penetration u, from one solve
     with the fingers at 1 V and every other conductor at 0.
 
@@ -281,9 +309,11 @@ def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=Non
     `half_notch` centred on the reed (0: a solid plate). A sizing option (hammer-contact plan, the
     notched-shield section).
     top: None (the RF plate at RF_ABOVE over the fingers' top), or the grounded top plane's height over the
-    fingers' top face, mm."""
+    fingers' top face, mm.
+    band_above: False (every stored table), or True: the frame turned for reeds 21-64 (the module's docstring):
+    the top and the shield on the reed's side, the far plane beyond the fingers."""
     xe = W / 2
-    xs, ys = grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u, far_below, shield, top)
+    xs, ys = grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u, far_below, shield, top, band_above)
     nx, ny = len(xs), len(ys)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     idx = np.arange(nx * ny).reshape(nx, ny)
@@ -303,8 +333,9 @@ def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=Non
         boundary0 |= (X >= P - xe - tol) & (Y >= neighbour_u - t_r - tol) & (Y <= neighbour_u + tol)
     if shield is not None:
         height, thickness, half_notch = shield
-        plate = (X >= half_notch - tol) & (Y >= t_p + height - tol) & (Y <= t_p + height + thickness + tol)
-        assert plate.any() and not (plate & finger).any(), "the shield lies above the fingers"
+        s_lo, s_hi = shield_faces(t_p, height, thickness, band_above)
+        plate = (X >= half_notch - tol) & (Y >= s_lo - tol) & (Y <= s_hi + tol)
+        assert plate.any() and not (plate & finger).any(), "the shield clears the fingers"
         boundary0 |= plate
 
     # Assemble the 5-point finite-volume operator once (geometry-independent part).
