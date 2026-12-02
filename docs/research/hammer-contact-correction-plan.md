@@ -15279,6 +15279,36 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       - The reason for building no level-matched variant ("no single gain matches it") rested
         on the fundamental. In RMS the bass's change spans −4.1 to −9.2 dB. That is put to the
         methods review.
+    - **The methods review on matching (2026-12-01).** Its endorsement of no level-matched variant
+      does not stand: it rested on the fundamental's span, and it should have asked for the whole
+      signal's level first (its own words). The first ear note is the most confounded thing on
+      the record, since a quieter note sounds less buzzy for that reason alone. Matching is
+      feasible, so disclosure alone is no longer enough.
+      - *A fader after the plugin on the angled build,* at one stated offset. A post-plugin fader
+        is a pure linear gain, leaving the preamp, power amp and speaker as they are. It is used
+        with bass-only playing (reeds 1 to 20), since it lifts the treble too. The offset is fixed
+        from a measurement before use, never set by ear. Responses are recorded with the setting
+        (0 or the offset). Both are allowed: the unmatched level is part of what the law does,
+        and the matched one asks whether "less buzz" survives without the drop.
+      - *Not a level-matched build.* The engine sums the voices into one shared chain, so a gain
+        on reeds 1 to 20 would go before the preamp. That would move the preamp's operating point,
+        which is part of the sound, so it would not be a level match.
+      - *0.9.1 gets no offset,* since one gain cannot match it. Comparisons with it are roughly
+        level-matched from about MIDI 64 up; below that 0.9.1 is much quieter, and a response
+        about soft notes is read with that.
+      - The first response stays recorded as given, with the level beside it. A matched re-listen
+        of the same question is offered to the maintainer, not pressed.
+      - *The offset's read, as the review set it:* a K-weighted level (BS.1770's filter, the
+        Sensor's loudness mode) over the 20-250 ms window, at the 20 cells (A1, C2, C3 and E3 at
+        MIDI 16, 32, 64, 100 and 127), the offset being the median over the cells of the branch
+        minus the angled build. The residual per cell is disclosed, the RMS is reported beside
+        it, and the maintainer is told if the two medians differ by more than about 1 dB.
+      - *Two departures, forced by the meter and registered before the read.* The Sensor's
+        loudness mode withholds any window under one 400 ms gating block, so the window is
+        20-420 ms. The −70 LUFS absolute gate would drop the softest cells at this tap, so each
+        capture is scaled by one common +30 dB, written as 32-bit float, before the meter (a
+        common gain moves every figure alike). The RMS beside it is read over the same 20-420
+        ms. The 20-250 ms RMS medians above are reported too.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
