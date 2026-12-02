@@ -15309,6 +15309,20 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         capture is scaled by one common +30 dB, written as 32-bit float, before the meter (a
         common gain moves every figure alike). The RMS beside it is read over the same 20-420
         ms. The 20-250 ms RMS medians above are reported too.
+      - **The offset: +6.7 dB** on the angled build's fader. The median of the branch minus
+        the angled build over the 20 cells is 6.66 dB K-weighted. The RMS medians are 6.09 dB
+        (20-420 ms) and 6.05 dB (20-250 ms), within 1 dB of it. Every cell passed both gates
+        (`local-docs/pickup-rev/angled/fader_offset.json`, `offset_read_raw.json`). The
+        residual at the offset, K-weighted (the angled build plus 6.7 dB, minus the branch), in
+        dB at MIDI 16 / 32 / 64 / 100 / 127:
+        - A1: −0.2 / +0.3 / −1.7 / +0.2 / +2.1
+        - C2: −0.3 / +0.4 / −1.1 / −0.1 / +2.1
+        - C3: −2.0 / −0.9 / +0.9 / −0.2 / +1.0
+        - E3: −2.5 / −1.7 / +0.7 / +0.3 / +0.4
+
+        So at the offset the angled build's A1 and C2 at MIDI 127 are about 2 dB louder than the
+        branch, and its soft C3 and E3 about 2 dB quieter. The maintainer was first given "about
+        6 dB" from the 20-250 ms RMS, before this read; the stated offset replaces it.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
