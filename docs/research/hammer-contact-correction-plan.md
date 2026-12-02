@@ -16464,6 +16464,30 @@ byte-identical to the branch's bench.
     the step is 1.0 to 1.8 dB larger at .020 in, where they agree) or voicers used more than the
     end lift.
     Nothing is adopted; an adoption would need the methods review's three prerequisites first.
+- **The physics review's reading of the voicing result (2026-12-01).** Grades: [T], [S], [arith],
+  [inf].
+  1. *Why soft closes and mid and firm do not:* at the full lift E3 minus F3 falls 7.3 dB at MIDI 32
+     but only 3.0 and 3.1 at 64 and 100 [arith]. Past its onset a folding note's level depends
+     mostly on the plateau it swings through; the lift moves where the fold starts more than how
+     loud a folding note is [inf]. So the manual's lever can make a flat-comb bass behave as the
+     maintainer describes at a soft touch, but cannot even the junction at mf and f on its own.
+  2. *The junction at mf and f:* §18's means barely reach a folding note's level, so on a real 200A
+     that balance had to be built into the parts, as in the treble [inf, about 60 %]. The model's
+     mf-f step points at the section inputs (the bass blank, the bass table bundle, the bass swing
+     per speed), not at a missing voicing stage.
+  3. *Prerequisite (a), the mismatch:* two lines disfavour .020 in in the beam. The measured mode-2
+     lines at MIDI 47 to 50 sit between the .020 and .026 FE values [T]; and at .020 A1's onset
+     moves to MIDI 2, about +3 dB of swing per speed (about 4.4 mm per m/s), at the top edge of the
+     A1 strike read's band with its timing scatter and outside its face-value band [arith]. So the
+     mismatch is more likely in the tables' t_r (0.51 mm) than in the beam's .024 in; a bass table
+     per blank level, t_r following the blank, is the fix it favours [inf, about 60 %]. That raises
+     the folding bass's plateau by about 1.6 dB at .024 and enlarges the mf-f step. A vendor's .020
+     figure stands against it [S]; not settled.
+  4. *Prerequisite (b):* at 8 degrees the tip weighting that broke the single law for H8 is much
+     weaker but not sizeable by hand; part 2's per-slice check at the full lift would settle it.
+  5. *An option for the maintainer:* a listening build at the full lift on .024 in, the manual's own
+     lever at its documented limit on the shipped era's comb (soft bass −4 to −9 dB at MIDI 16, E3
+     slightly louder than F3 at mf-f, the fold from about mp), report-only as the angled listen was.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
