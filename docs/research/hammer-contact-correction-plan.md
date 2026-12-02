@@ -15726,6 +15726,35 @@ nothing picked).
   the dip follows the variant. If it stays, it belongs to B6's other inputs (its length, pitch
   and strike point). V3 says whether a 0.510 tip makes a dip one note lower. No variant is chosen
   either way: the result bears on the treble hammer study, not on the instrument.
+- **The methods review (2026-12-01), before any run.** Known answers 1 to 3 are cleared to run.
+  Amended before the read:
+  - *What a tip swap changes.* The generator scales each note's modes to equal-tempered pitch, so
+    a swap holds the pitch and changes the mode shapes, the modal masses, the mode ratios and the
+    strike-point and pickup coupling. The length, the pitch and the strike point are the same in
+    every variant; "its other inputs" above means those.
+  - *V4 added:* C7 (MIDI 96) on 0.510 mm. With V3 it brackets B6 from both sides.
+  - *The reading in numbers,* per build and velocity, on the attack window:
+    - Δ, the changed note's level on Vk minus on V0;
+    - the dip, d = B6 − mean(A#6, C7) in dB (about −12 dB on V0 at MIDI 100).
+    - B6 *follows the variant* if V1 or V2 closes at least half of V0's d at all three
+      velocities; it *does not* if neither closes a quarter at any; otherwise *partly*.
+    - V3's A#6 and V4's C7 are read by their Δ, not by a dip against B6 (itself dipped). A 0.510
+      tip *dips* that note if its Δ is at or below −½|d₀| at all three velocities (d₀ being V0's
+      d there), *does not* if Δ is above −¼|d₀| at every velocity, and *partly* otherwise.
+  - *Numerics before physics.* A one-note anomaly in an integrator-driven model is a numerics
+    question first. From the generator's reference strike (`hammer_contact.strike_batch_w` at
+    the port's settings), report at MIDI 32, 64 and 100, for MIDI 93 to 96 on V0 and the changed
+    note on V1 to V4: the number of contacts, the contact time over the period, the unfinished
+    flag and the energy error. Also re-run B6's reference strike on V0 with both step settings
+    doubled (steps per contact, steps per period), and compare its post-strike state. If B6's
+    mode-1 amplitude moves by more than 3 % at any velocity, the dip is numerical and the variant
+    read waits.
+  - *What cannot follow.* If the dip follows the variant, B6's variant is not re-picked. It is a
+    nuisance draw from a uniform prior, and swapping it to remove a dip would choose a parameter
+    by its output; a draw that lands on a dip is valid unless physics excludes that tip at that
+    pitch. The finding goes to the treble hammer study, as the model's sensitivity to the tip at
+    the top of the keyboard. Any change to the instrument is its own registered question for the
+    physics review and the methods review.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
