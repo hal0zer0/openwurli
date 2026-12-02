@@ -367,7 +367,20 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
     (D2), each within ±1.5 (about 50 %); E3, the lifted shield's effect smaller than the flat
     comb's (about 70 %); E4, C4 moves under 0.5 dB from the middle shield (about 60 %); the
     treble shield fails the bar at ff at 3.0 mm and passes at soft (about 60 %).
-- **Next:** the pitch, from the physics review; then registration 1.
+  - *The pitch (the physics review):* 14.06 mm in every table, unshielded too, attributed as its
+    own item; labelled "reed pitch measured on one 207VA (200A series), ±2 %; not measured on a
+    200A comb"; 13.75 mm (the key pitch, a proxy) as a report. Against the 12.0 mm cell on the
+    flat bass section: unshielded −0.05 dB at 1-3 mm of swing, +0.24 at 8.4; shielded at 4.4 mm
+    −0.18 / −0.25 / −0.39 / −0.61 at 2.6 / 3.1 / 3.8 / 4.5 mm and −2.0 at 6. 13.75 against 14.06
+    is under 0.1 dB at f.
+  - *The bracket rule, amended:* each cell (reeds 1-20 × MIDI 32/64/100/127, H1 at the source
+    tap) judged on the signed H1 as a fraction of that cell's unshielded H1 (a dB bar is
+    ill-posed near H1's zero crossing): the bracket's spread under 3.5 % (0.3 dB at full size),
+    the interpolation error under 1.2 % (0.1 dB). The held-out height is not a knot of the
+    interpolant; which one is named before the run. The bracket is expected to fail (on the
+    flat comb 4.4 against 2.8 mm differs by 1.5 dB at 2.6 mm of swing and 7.6 dB at 4.5), so
+    the slice model is budgeted from the start.
+- **Next:** registration 1 (the solves), to both reviews before any run.
 - **Cost (rough):** the candidate's solves took about 40 minutes (3D) and 3 hours (2D); with
   t_r, the lift's heights and the middle and treble sizing, about 4 to 6 hours, run as
   resumable user units, two at a time, niced, each run's cost stated as it starts.
