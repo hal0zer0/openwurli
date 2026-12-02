@@ -15547,6 +15547,39 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   - *What it feeds:* whether the model needs a voicing stage, and where. That is a model question
     for the physics review and the methods review, with the per-note levelling's retirement in
     view. It is not a release question.
+- **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
+  [D] manual or service note, [P] patent, [R] practitioner, [inf].
+  - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
+    bending the ends of the fingers on opposite sides of a reed, thereby adjusting the position
+    of the ends of the pickup relative to the maximum amplitude of the vibration of the reed"
+    [P]. So p.34's remedy lifts the fingers' free ends. One raster read of the manual's Fig. O
+    puts the screwdriver at a finger's free end; that is a single reader, and the drawing read
+    is open. *A correction to the physics review's Q2:* the patent speaks of tone only. It
+    supports "less harsh"; "quieter" rests on p.34's "still too loud" alone.
+  - *The factory on the bass and the listening level (pre-200).* Andersen, US 2,974,555, col. 13
+    ll. 22-30: "the bass notes are relatively discriminated against at low volumes. Although the
+    bass may be properly balanced with the remainder of the scale at moderate or high volume
+    levels ... at lower volume levels the bass will appear to be deficient", hence the 112's
+    tone-compensated volume control [P]. EP Note No. 8 (1956): the 112's C-4 "is the determining
+    factor in the balance between the bass and the treble ... making C-4 1000 MMFD the bass end
+    of the keyboard is raised 6 DB" [D]. The 200A's volume network as drawn carries no such
+    compensation. So by the factory's own account a real 200A's bass also sounds deficient at a
+    low listening level, with nothing to make it up [inf]. A K-weighted read cannot see this,
+    and the monitor level at a listen moves it on every build.
+  - *Evenness.* No held source gives a tolerance, or a per-note or per-section level, for any
+    Wurlitzer; the §18 read stands with no bar. §12 names a second input: a let-off kept
+    "consistent throughout an entire keyboard helps to avoid problems like loud-and-soft notes
+    (uneven scale)" [D]; practice runs the bass at about 1/4 in against the manual's 1/8 in [R].
+    The model carries no per-note let-off. Practitioners, eras unstated [R]: voice "even", with
+    the ends at maximum volume as the ceiling; on one unit, with the ends at their peak, the bass
+    was "still louder" than the treble and was brought down; a 200A with bass and treble loud and
+    the middle weak, "exactly when the reeds change from being face down in the bass range to
+    face up"; a 200A whose bass reeds sat below the slot plane and top reeds slightly above. The
+    bass being the louder side at the bass-to-middle change on those units matches the branch's
+    flat E3 over F3. With no era given, it says nothing about the angle.
+  - *A null:* no held source says a late bass was voiced back up or compensated (both manual
+    editions, the EP Notes held, the technician's site, a parts vendor, the forum captures and a
+    practitioners' list archive).
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
