@@ -15767,6 +15767,37 @@ nothing picked).
     shipped instrument, after rustfmt (edition 2024), is byte-identical to the shipped
     `hammer_tables.rs`. Nothing past the known answers has run; the numerics check and the read
     wait for it.
+- **The B6 check: the result (2026-12-01).** Report-only; nothing picked, and B6's variant stays
+  as drawn. Files: `local-docs/pickup-rev/treble/` (`b6_ka.json`, `b6_numerics.json`,
+  `b6_rows.json`, `b6_score.json`).
+  - *Known answers:* all three pass under the re-registration (the regenerated tables are
+    identical after rustfmt; V0 renders byte-identical to the branch's bench; V1 to V4 change
+    only their changed note).
+  - *Numerics:* not the cause. B6's reference strike with both step settings doubled moves its
+    mode-1 amplitude by −0.08, −0.09 and −0.03 % at MIDI 32, 64 and 100 (bar 3 %). Every strike is
+    finished, with one contact.
+  - *Where the dip is made: in the strike.* B6's post-strike mode-1 amplitude is 0.20, 0.20 and
+    0.14 of A#6's (−14.2, −13.9 and −17.2 dB). That matches the dip at the output (−14.7, −14.4 and
+    −16.4 dB on the attack), so it is the hammer's, not the pickup's or the chain's.
+  - *The contact lasts several periods in the top octave.* Contact time over the reed's period at
+    MIDI 32 / 64 / 100: A6 3.49 / 2.57 / 1.80, A#6 3.69 / 2.72 / 1.91, B6 3.91 /
+    2.88 / 2.04, C7 4.14 / 3.05 / 2.15. The felt's loss over the strike is 39 to 54 % of the
+    energy in. A hammer resting on the reed for two to four of its periods is the physics
+    review's "contact against a shrinking period", seen directly.
+  - *The reading, as registered (attack window; d = B6 − mean(A#6, C7)):*
+    - d on V0: −10.7, −10.1 and −11.8 dB at MIDI 32, 64 and 100.
+    - V1 (B6 on 0.585) closes 3 %, 12 % and −54 % of it (B6 6.4 dB lower at MIDI 100); V2 (B6
+      on 0.660) closes 6 %, 21 % and 38 %. Neither closes half at all three velocities, and V2
+      closes more than a quarter at one: **partly**.
+    - V3 (A#6 on 0.510): Δ +0.5, +0.4 and −1.9 dB: **does not** dip. V4 (C7 on 0.510): Δ +1.8,
+      +2.3 and +5.0 dB: **does not** (it rises).
+  - *What it shows:* the tip variant is not what makes B6's dip. A 0.510 tip dips neither
+    neighbour, and other tips on B6 move it a few dB either way without removing it. The dip is
+    made in B6's strike, with its length, pitch and strike point, in a contact that lasts two to
+    four periods; the tip moves its outcome by several dB at MIDI 100. That sensitivity, and the
+    contact time, go to the treble hammer study.
+  - The bench's printed swing at the pickup (three decimals of a mm) reads 0.000 to 0.019 mm in
+    the top octave, too coarse to add anything here.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
