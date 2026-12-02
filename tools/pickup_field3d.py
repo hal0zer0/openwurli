@@ -77,6 +77,14 @@ Faster options, off by default so that a default run is unchanged:
                       mirror planes across the reed once --far-h-max or another h is used. With this option the
                       lines past a nominal face are dropped, so the domain ends on the face; where no line lies
                       past a face the grid is unchanged, line for line.
+    --finger-lift MM  a sizing option (the one table change's registration 1, "The 3D check of the lift"): the
+                      fingers' free ends (z = 0) raised by MM and the spine end (z = --overlap) held, the rise linear
+                      between as service manual p.34's bend, rounded at each z line to the nearest multiple of h. The
+                      finger is then a staircase on the grid's own lines: each step's faces are inserted as y lines
+                      with a core, as a rim's. The 2D solve is then the mean over the finger's z lines (each weighted
+                      by its cell's length) of the section with the fingers at that line's rise, on the run's own x
+                      and y lines, so the 3D-to-2D comparison stays like for like; each step's section is in the row.
+                      With 0 the run is the flat run, line for line.
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -136,6 +144,7 @@ AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG
                              # (which CG's recursive one can undershoot) clears CG_RTOL itself
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
 EXACT_FACES = False          # --exact-faces: every axis ends on its nominal face (see the module docstring)
+FINGER_LIFT_MM = None        # --finger-lift: the fingers' free ends raised, mm; None: flat (every stored run)
 
 
 def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None, exact_faces=False):
@@ -152,6 +161,21 @@ def configure(precond, far_h_max, z_beyond=None, z_root=None, spine_t=None, exac
         Z_ROOT_MM = z_root
     if spine_t is not None:
         SPINE_T_MM = spine_t
+
+
+def set_finger_lift(mm):
+    """Set --finger-lift for this process and the workers it forks (None: flat fingers)."""
+    global FINGER_LIFT_MM
+    if mm is not None:
+        import multiprocessing
+        assert multiprocessing.get_start_method() == "fork", "a non-default option reaches workers only by fork"
+    FINGER_LIFT_MM = mm
+
+
+def lift_rise(z, overlap, h):
+    """--finger-lift's rise at z (mm): linear from the free end (z = 0) to the held spine end (z = overlap), rounded
+    to the nearest multiple of h; 0 at and past the spine end."""
+    return np.round(FINGER_LIFT_MM * np.clip((overlap - np.asarray(z)) / overlap, 0.0, 1.0) / h) * h
 
 
 def far_cap():
@@ -357,6 +381,14 @@ def solve_point(args):
         if s_half > 0:       # a solid plate has no edge in x
             assert s_half > xe, "the notch is wider than the reed"
             xs = with_rim_lines(xs, [xe, xe + g_s], [(s_half, True)], h)
+    lift_rises = None
+    if FINGER_LIFT_MM is not None:   # the raised fingers' step faces become y lines (none at zero lift)
+        assert not extruded, "a lift needs the fingers' ends"
+        lift_rises = np.arange(1, int(round(FINGER_LIFT_MM / h)) + 1) * h
+        if len(lift_rises):
+            faces = [f for rise in lift_rises for f in (rise, t_p + rise)]
+            kept = y_fixed + ([] if shield is None else [s_lo, s_hi])
+            ys = with_rim_lines(ys, kept, [(f, True) for f in faces], h)
     # 2D: per unit length, both x halves (pickup_field2d's convention): pF/m
     X2, Y2 = np.meshgrid(xs, ys, indexing="ij")
     f2 = (X2 >= xe + g_s - tol) & (Y2 >= -tol) & (Y2 <= t_p + tol)
@@ -392,6 +424,30 @@ def solve_point(args):
         if spine_gap is not None:
             finger |= (Y >= -tol) & (Y <= t_p + tol) & (Z >= tip + spine_gap - tol) & \
                       (Z <= tip + spine_gap + SPINE_T_MM + tol)
+    lift_steps = None
+    if lift_rises is not None:   # each z line's finger at its own rise (the spine, past z = overlap, is held)
+        rise = lift_rise(Z, overlap, h)
+        finger = (X >= xe + g_s - tol) & (Y >= rise - tol) & (Y <= t_p + rise + tol) & (Z >= -tol) & (Z <= overlap + tol)
+        if spine_gap is not None:
+            finger |= (Y >= -tol) & (Y <= t_p + tol) & (Z >= tip + spine_gap - tol) & \
+                      (Z <= tip + spine_gap + SPINE_T_MM + tol)
+        zf = zs[(zs >= -tol) & (zs <= overlap + tol)]
+        assert abs(zf[0]) <= tol and abs(zf[-1] - overlap) <= tol, "the fingers' ends are z lines"
+        length = np.diff(np.concatenate([[0.0], (zf[:-1] + zf[1:]) / 2, [overlap]]))
+        rise_f = lift_rise(zf, overlap, h)
+        worst = max(float(np.min(np.abs(ys - f))) for rr in np.unique(rise_f) for f in (rr, t_p + rr))
+        assert worst <= F.GRID_MERGE_MM, f"a step face lies off the grid by {worst} mm"
+        lift_steps, m2, t2, res_max = [], 0.0, 0.0, None
+        for rr in np.unique(rise_f):   # the 2D section at each step's rise, weighted by its z lines' lengths
+            w = float(length[rise_f == rr].sum()) / float(length.sum())
+            f2r = (X2 >= xe + g_s - tol) & (Y2 >= rr - tol) & (Y2 <= t_p + rr + tol)
+            assert not (f2r & (g2 | r2)).any(), f"a raised finger meets the reed or a grounded conductor at u {u}"
+            mr, tr, _, resr = charges([xs, ys], f2r, r2, g2)
+            m2, t2 = m2 + w * mr, t2 + w * tr
+            res_max = resr if res_max is None or resr is None else max(res_max, resr)
+            lift_steps.append(dict(rise_mm=float(rr), weight=w, mutual_2d=mr * 2 * F.EPS0 * 1e12,
+                                   total_2d=tr * 2 * F.EPS0 * 1e12))
+        res2 = res_max
     assert not (reed & finger).any(), f"reed and fingers overlap at u {u}"
     grounded = np.isclose(Y, ys[0]) | np.isclose(Y, ys[-1])
     if rim_grounded:
@@ -417,6 +473,8 @@ def solve_point(args):
                seconds=time.time() - t0, peak_rss_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
     if res3 is not None:   # recorded only for a multigrid solve, so a default run's rows are unchanged
         row.update(true_residual_2d=res2, true_residual_3d=res3)
+    if lift_steps is not None:   # recorded only for a lifted run
+        row.update(lift_steps=lift_steps, lift_faces_worst_mm=worst)
     if rim is not None:    # where this point's rim stood (it can move with u)
         row.update(rim_top=rim_top, rim_edge=rim_edge)
     return row
@@ -441,6 +499,7 @@ def verify(stored_path, jobs):
     assert stored.get("z_root", Z_ROOT_DEFAULT_MM) == Z_ROOT_MM, "--verify compares like for like: the root face must match the stored run's"
     assert stored.get("spine_t", SPINE_T_DEFAULT_MM) == SPINE_T_MM, "--verify compares like for like: the spine must match the stored run's"
     assert stored.get("exact_faces", False) == EXACT_FACES, "--verify compares like for like: the faces' ending must match the stored run's"
+    assert stored.get("finger_lift") == FINGER_LIFT_MM, "--verify compares like for like: the lift must match the stored run's"
     rows = stored["rows"]
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
@@ -568,6 +627,8 @@ def main():
                     help="the grounded top plane's height over the fingers' top face, mm (shipped: the plate at 12.7)")
     ap.add_argument("--exact-faces", action="store_true",
                     help="end every axis on its nominal face (drop a graded line that lands past one); a sizing option")
+    ap.add_argument("--finger-lift", type=float, default=None, metavar="MM",
+                    help="the fingers' free ends raised by MM, the spine end held (a sizing option; see the docstring)")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
                     help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
@@ -578,6 +639,7 @@ def main():
         return apply_corner(*a.apply)
     if a.verify:
         configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
+        set_finger_lift(a.finger_lift)
         return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
@@ -613,7 +675,10 @@ def main():
         config["spine_t"] = a.spine_t
     if a.exact_faces:  # recorded only when given, so a default run's file is byte-identical
         config["exact_faces"] = True
+    if a.finger_lift is not None:  # recorded only when given
+        config["finger_lift"] = a.finger_lift
     configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
+    set_finger_lift(a.finger_lift)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
