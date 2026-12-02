@@ -15114,6 +15114,49 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   disclosed; none changes what a response can do.
 - *The listen:* bass reeds 1 to 20 (A1 to E3), soft to hard, on both builds, for as long as the
   maintainer likes; no blind pairs.
+- **The methods review (2026-12-01), before any known answer ran.** Known answers 1 to 4 are
+  cleared to run, with failure handled as registered. Five amendments, in force before the
+  build is handed over:
+  - *A. What a certain "wrong" rejects. This replaces the sentence above that says it "rejects
+    this point (20 degrees, the gap at the tip, corrected) as the late pickup's geometry",
+    which it cannot carry.* Other errors are the same size as the effect being heard:
+    - the physics review's figure that the bass swing per unit speed is high by about 5 to 8 dB
+      (if "minimal at low velocity" means through mf);
+    - the strip's error at the soft level (E below);
+    - the new step at reeds 20|21 (C below).
+
+    So a certain "wrong" is a finding against this build as a whole, read as the maintainer's
+    certain statement on 0.9.1 was. It is followed by a re-examination under decision 8's
+    mapping, and it is not evidence about the late comb's angle or gap. The line in the test's
+    registration that "an ear response can reject the bracket point it hears" means this
+    configuration of this model, never the real geometry (the methods review's correction of
+    its own wording).
+  - *B. The comparative responses,* since a side-by-side invites "better" and "worse":
+    - a certain "the angled build is worse than the branch build" counts as A;
+    - a certain "the angled build is better" is a finding against the branch build's bass as
+      heard, read as the 0.9.1 statement was, and it adopts nothing (the era rule);
+    - anything uncertain is a symptom.
+  - *C. The E3|F3 junction.* Reed 20 takes the angled law and reed 21 does not. On C3's figures
+    (reed 16, the same section) expect about −8 dB at soft and +8 dB at MIDI 127 on the E3 side,
+    against the branch build's existing step. That is the largest change between adjacent notes
+    in the build, and a primed listener will hear it.
+    - Before handover, the E3 and F3 fundamentals at MIDI 16, 32, 64, 100 and 127 in both builds
+      are reported, and the maintainer is told the step is there.
+    - A response about the junction is recorded as about the junction. The treble's late
+      geometry is not in the bracket, so nothing about it follows.
+  - *D. All 20 reeds before handover.* The onset and the fundamental at MIDI 16, 32 and 127 for
+    reeds 1 to 20, in the build against the branch, go on the record before the maintainer
+    listens, with no bar. A reed that breaks the trend is diagnosed before handover, not
+    explained after a response.
+  - *E. The method's soft-level error, beside the soft figures.* The strip "can miss the soft
+    level and H5 and up by several dB, because those come from the first millimetre at the
+    tip, where the field is least 2D" (the physics review). The −4.5 to −8.7 dB at MIDI 16 and
+    32 above carries that error, and a response about the soft bass is read with it.
+
+  Fine as registered, per the review: one point; its choice after the result; no level-matched
+  variant (the change runs from about −6 dB at soft to +8.5 at ff, so no single gain matches
+  it, and it is part of the law); the listen sighted and primed, disclosed; the H8
+  disclosure.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
