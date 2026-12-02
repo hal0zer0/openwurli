@@ -16392,6 +16392,21 @@ E3|F3 step at MIDI 32, 64 and 100 (attack, chain tap) with all 20 bass reeds on 
 beam and the pickup tables agree on the reed's thickness. The blank is not chosen from it; its
 evidence remains the measured mode-2 lines at MIDI 47 to 50. Known answer: the .024 build renders
 byte-identical to the branch's bench.
+- **The physics review on both registrations (2026-12-01), before any read.**
+  - The parameterisation is right: one physical lift δ is what a technician sets (p.34 gives
+    inches, not an angle), and a finger pushed up at its free end yields at its root, the spine,
+    first [textbook].
+  - *Added to the voicing rule's report:* the bass's internal adjacent steps (attack, chain, MIDI
+    32, 64 and 100) at the rule's δ, against shipped, and 14|15 in particular. One lift raises the
+    reed-tip end of reeds 15 to 20 more than that of 1 to 14 (the tip sits g δ / (g + L_o) up: 0.29
+    δ on 15 to 20, 0.18 δ on 1 to 14) [arith], so the rule can shrink or reverse 14|15's step (B2
+    louder by 1.4 to 1.7 dB) while it closes E3|F3. A voicer would hear a step it made.
+  - *Expectations for the blank span:* **B1** (about 65 %): the E3|F3 step grows more negative (E3
+    louder) as the blank thins, monotonically across .026 / .024 / .022 / .020 in at all three
+    velocities (a thinner blank needs less lead at pitch, so it is lighter and swings more per
+    speed). **B2** (about 50 %): the step's span across the range is 1.5 to 4 dB, largest at MIDI 32,
+    where E3 is below its fold onset and its level follows the swing. The .020 read is the
+    internally consistent one (the beam and the tables agree on t_r).
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
