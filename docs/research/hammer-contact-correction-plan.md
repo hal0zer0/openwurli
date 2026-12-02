@@ -16069,6 +16069,51 @@ scoring set here; report-only, nothing picked or changed in the instrument).
     2 %. Nothing past the known answers has been read.
   - *For the study, noted:* on a compliant reed the contact can be several times the rigid-target
     time, so the rigid-target time read in part 2 is the felt's own scale, not the contact.
+- **Part 2: the result (2026-12-01).** Report-only; nothing picked. Files:
+  `local-docs/pickup-rev/treble/` (`pulse_ka.json`, `pulse_rows.json`, `pulse_score.json`).
+  - *Known answers:* all pass under the re-registration. The instrumented strike is bit-identical
+    at every cell; the rigid-target form matches to about 1e-15; the short pulse (0.015 of the
+    period, one contact, m_h over the effective mass 0.004) gives P = 0.9999, with the hammer
+    rebounding at e = −0.84, so J's sign is exercised.
+  - *The contact over the period* (MIDI 16 / 32 / 64 / 127), with m_h over the effective mass:
+    - C4: 1.27 / 1.13 / 0.85 / 0.47 (0.17);
+    - C5 (MIDI 72): 2.34 / 2.02 / 1.55 / 1.06 (0.25);
+    - C#5 (73): 1.36 / 1.21 / 0.97 / 0.51 (0.15);
+    - C6: 2.43 / 2.08 / 1.56 / 1.10 (0.35);
+    - F#6 (90): 3.42 / 2.94 / 2.16 / 1.30 (0.58);
+    - B6: 4.56 / 3.91 / 2.88 / 1.58 (1.00);
+    - C7: 4.82 / 4.14 / 3.05 / 1.65 (1.01).
+  - *The items (on the even crown average; none flips under I_w):*
+    - **a1 met.** The contact rises with pitch within each grade at every velocity, and falls at
+      72|73 by 0.48 to 0.63.
+    - **a2 not met.** 26 of the 115 cells checked lie more than 3 dB from their bin's median (32
+      of 159 at ±0.15, unscored). The worst are the top notes at MIDI 127: C7 −14.5, B6 −13.8, A#6
+      −10.6, A6 −9.3, G#6 −8.4 dB under other notes at the same contact. So P is not one function
+      of the contact across notes. The departures name the pulse's other inputs, and the top
+      notes are where m_h over the effective mass reaches 1.
+    - **a3 not met,** as the physics review's corrected expectation said: I steps −5.0 to −5.6 dB
+      at 72|73.
+    - **a3′ met** (I's step inside −2.5 to −6.5 dB at all seven velocities) and **a3″ met:** P's
+      own step at 72|73 is positive at every velocity, +23.1 dB at MIDI 16 falling to +3.1 at 127.
+      So the step at C5|C#5 is the pulse's: the treble hammer's shorter contact.
+    - **b1 met.** At all 10 level nulls on the fine grids (MIDI 91 to 96, at 2.0 to 4.0 periods),
+      J / v moves under 0.06 dB: the rebound has no dip at a null, and P has a minimum at each.
+    - **c1 met, at all 13 top-octave notes.** At MIDI 32 their mode-1 swing sits 29.5 (C6) to 71.5
+      dB (B6) under C4's. I accounts for 6.5 to 8.5 dB of it, and P for 23.0 to 64.3 dB, 78 to 90 %.
+      C4's own contact at MIDI 32 is 1.13 periods (inside the ±0.25 band of a null), with P at −5.4
+      dB, so every top note's ΔP would read about 5 dB smaller against a C4 off its null.
+    - **c2, as statements about the registered steps:** (i) met: a z* setting moves the contact
+      most at 18 of 18 cells. (ii) not met: at the 14 cells near a null the largest move in P comes
+      from z* at 11, the short geometry at 2 and τ_d at 1, not τ_d or p; moving the contact off
+      the null outweighs changing the null's depth. (iii) met: the short geometry moves I most at
+      12 of 18 cells, and m_h at the other 6.
+  - *What it shows, within its limits.* The top octave's deficit is made almost entirely in the
+    pulse: a felt contact that lasts two to four periods at soft and mid velocities, and still
+    1.3 to 1.65 at MIDI 127, against the period's own shrinking. The impulse it delivers falls
+    only 6.5 to 8.5 dB against C4. The treble grade's z* is the lever that moves the contact most.
+    The inventor's design statement was three quarters to one cycle of contact (US 2,932,231; a
+    design statement, not a per-note bound). Whether the model's treble felt is too soft is a
+    question for the physics review, not a pick.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
