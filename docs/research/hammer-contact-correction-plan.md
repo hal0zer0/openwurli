@@ -298,6 +298,16 @@ is F3's: the lump's real length is unknown, and it moves the match.
     undecided, to be settled and registered before any future candidate choice, disclosing this
     read as seen. 1371's fail on the flat law stands. This also bears on the older bass threads
     (the C2 decay question was asked of the flat law).
+    - *Its size makes it decisive (the methods review, 2026-12-02).* Every C2 verdict in stages 8
+      to 11 and the census turned on margins of about ±0.05 to 0.23 dB inside a 0.01 dB band, and
+      the census selected the bass hammer's mass through C2's ff swing; a gate read through the
+      voiced law would likely pass C2 for nearly every instrument, stop discriminating, and change
+      the character of decision 3's block ("where some admitted instrument passes"). So which law
+      a future gate reads through is settled on what criterion 2 is meant to test, the
+      instrument's damping or the model's output through whatever pickup it carries: that question
+      goes to the physics review, and its consequence for decision 3 to the maintainer, whose
+      decision it is. It is never settled by which law lets 1371 or 16652 pass (decision 13,
+      method change 6).
   - *The baseline for the "rich" work:* H2 / H3 / H4 / H5 re H1, attack window, new build:
 
     | Note | MIDI 16 | 32 | 64 | 100 | 127 |
