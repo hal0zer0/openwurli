@@ -15120,8 +15120,11 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   - *A. What a certain "wrong" rejects. This replaces the sentence above that says it "rejects
     this point (20 degrees, the gap at the tip, corrected) as the late pickup's geometry",
     which it cannot carry.* Other errors are the same size as the effect being heard:
-    - the physics review's figure that the bass swing per unit speed is high by about 5 to 8 dB
-      (if "minimal at low velocity" means through mf);
+    - ~~the physics review's figure that the bass swing per unit speed is high by about 5 to 8
+      dB (if "minimal at low velocity" means through mf)~~ *Struck (2026-12-01): the record had
+      withdrawn that figure before this branch was cut; citing it was the methods review's
+      miss. The conclusion of A stands on the grounds below ("The methods review on the
+      corrected figures").*
     - the strip's error at the soft level (E below);
     - the new step at reeds 20|21 (C below).
 
@@ -15148,10 +15151,12 @@ run or the build is handed over). The maintainer asked to hear the angled finger
     reeds 1 to 20, in the build against the branch, go on the record before the maintainer
     listens, with no bar. A reed that breaks the trend is diagnosed before handover, not
     explained after a response.
-  - *E. The method's soft-level error, beside the soft figures.* The strip "can miss the soft
+  - *E. The method's soft-level error, beside the soft figures.* ~~The strip "can miss the soft
     level and H5 and up by several dB, because those come from the first millimetre at the
-    tip, where the field is least 2D" (the physics review). The −4.5 to −8.7 dB at MIDI 16 and
-    32 above carries that error, and a response about the soft bass is read with it.
+    tip, where the field is least 2D" (the physics review).~~ *Corrected (2026-12-01, the
+    physics review's own evaluation): about 1 dB from the strip (0.6 to 0.9 dB from the first
+    millimetre at the tip), and the 3D effects about a dB either way.* The −4.5 to −8.7 dB at
+    MIDI 16 and 32 above carries that error, and a response about the soft bass is read with it.
 
   Fine as registered, per the review: one point; its choice after the result; no level-matched
   variant (the change runs from about −6 dB at soft to +8.5 at ff, so no single gain matches
@@ -15378,8 +15383,10 @@ run or the build is handed over). The maintainer asked to hear the angled finger
     degree is too great, most at low velocity: a finding against the branch build's bass as
     heard, followed by a re-examination. It confirms on the branch build what the 2026-12-01
     statement said on the test build. Its physics claim, that a real 200A has little bark at low
-    velocity, is the one the physics review has already weighed (bark is the fold; if "minimal at
-    low velocity" means through mf, the bass swing per unit speed is high by about 5 to 8 dB).
+    velocity, is the one the physics review has already weighed (bark is the fold). ~~If
+    "minimal at low velocity" means through mf, the bass swing per unit speed is high by about
+    5 to 8 dB.~~ *Corrected (2026-12-01): that figure was withdrawn before this was written. At
+    the measured swing, a flat, paper-gap 200A folds from about p.*
   - *Together,* the three are findings against all three builds, each in a named respect, and
     they pick none of them. Read as symptoms of the physics, they name two properties that no
     build heard has at once: the fold starting later in velocity than on the branch, and the
@@ -15474,6 +15481,34 @@ run or the build is handed over). The maintainer asked to hear the angled finger
     heard in the signal itself, not made by the speaker model; Q3's item 4 reduces to the
     listener's monitors and the ear. The level reads above (speaker 0, no power amp) are
     nearer that condition than a cabinet read would be.
+- **The methods review on the corrected figures (2026-12-01).** E stands in form with the
+  corrected size. A's conclusion stands, and its grounds change and get stronger:
+  1. The certain statement is about balance, and both sides set balance. "Bass weak against the
+     treble" is equally "treble hot": the treble's rest offset, side gaps and swing per unit
+     speed are guesses, the pickup network's corner tilts the top against everything below it,
+     and voicing sets the rest. So a certain response about the balance is about the whole
+     keyboard's state, not the bass law alone.
+  2. For that geometry the loss is physical (the physics review: mostly physical, no gap voices
+     it back, and about 60 % that a quieter bass was the late comb's aim). An accurate model of a
+     late bass is heard as "bass weak" on an unvoiced keyboard. So the ear cannot separate
+     "wrong angle" from "right model of a late keyboard, unvoiced". Principle 5 and decision 13
+     apply: the ear cannot decide the geometry, and adoption rests on the era.
+  3. §18 makes it a voicing question. Its means work downward, so a voiced late 200A with that
+     bass would have closed the step from the louder side: the treble, or E3's neighbours,
+     brought down, not the bass law changed. The builds carry no voicing (the per-note levelling
+     is retired).
+
+  So the certain "bass weak vs the treble" cannot bear on the angled law itself. It is a finding
+  against this build as heard, in a named respect, the keyboard's balance. Its re-examination is
+  the physics review's Q3 and the §18 evenness read below. It also tells the record that a model
+  carrying a late bass would need the voicing a late keyboard had, which no held source gives
+  yet. *What would let an ear response bear on the law:* a certain response that holds the
+  balance fixed. For example, the angled build against the branch at the +6.7 dB fader, bass
+  only, saying something other than level, speaks to the law's tone (the fold, H2-led against
+  H3-led) at matched level. Even then it is a finding against the angled build as a whole, and
+  it adopts nothing. Every listen so far was speaker-bypassed, so the physics review's Q3 item 4
+  (a 200A's speaker radiating little bass fundamental) applies to a real 200A, not to what the
+  maintainer heard.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
