@@ -16407,6 +16407,28 @@ byte-identical to the branch's bench.
     speed). **B2** (about 50 %): the step's span across the range is 1.5 to 4 dB, largest at MIDI 32,
     where E3 is below its fold onset and its level follows the swing. The .020 read is the
     internally consistent one (the beam and the tables agree on t_r).
+- **The methods review (2026-12-01), before any read.** The bound is right as registered: p.34's
+  documented lift, 0 to 1/16 in, spine held, with no extension if it falls short. p.34 is in the
+  flat-pickup era's manual, so the lever belongs to the model's own era, unlike the angled comb,
+  which fits "established realistic parameters" without stretching them. Amended:
+  1. *The rule runs at the .020 blank too.* At .024 the beam and the bass tables disagree on the
+     reed's thickness, and the shipped combination likely understates the junction step. The δ
+     grid is read at both blanks, with the rule's δ (or the shortfall) and the step against δ at
+     each; the fold and the bass's internal steps are read at each blank's δ. If the lever closes
+     the step at .024 but not at .020, the closure is reported as resting on the mismatch.
+  2. *Two stand-ins, disclosed beside the lever:* the geometry rests on reading "the ends of the
+     pickup" as the fingers' free ends with the spine held (the physics review's reading, about
+     75 %); and one section-wide δ stands in for a voicer's note-by-note cascade from the louder
+     side (defensible, with the bass's internal steps at 0.2 to 0.4 dB, but a stand-in).
+  3. *The over-closure:* the rule's δ is set by whichever velocity needs the most, so at that δ
+     how far E3 sits under F3 at the other two velocities is reported.
+  - The blank span is fine as registered.
+  - *For the record, if the maintainer's word leads to adopting a voicing stage,* that is its own
+    registration with both reviews, and it needs first: (a) the blank and t_r mismatch settled, so
+    voicing does not compensate a modelling artefact; (b) the single law's adequacy at a tilt of 8
+    degrees or less (at 20 to 30 degrees the angled test's part 2 found it inadequate for H8 at
+    soft velocities; at this angle probably much less so, but unchecked); (c) the rule registered
+    before its δ is read, which this run makes report-only.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
