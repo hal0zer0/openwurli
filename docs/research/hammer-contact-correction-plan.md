@@ -15385,6 +15385,89 @@ run or the build is handed over). The maintainer asked to hear the angled finger
     build heard has at once: the fold starting later in velocity than on the branch, and the
     bass's level holding against the treble. Neither is a target to tune to. Both go to the
     physics review with the bass-level question.
+- **The physics review on the bass's level (2026-12-01).** Grades as given: [T] this record,
+  [D] the manual, [P] patent, [arith], [inf]; "model evaluation" is its own toy law, within 0.6
+  dB of these tables at 20 degrees at MIDI 16 and 127.
+  - *Two of its figures this record carries are corrected.*
+    - The "5 to 8 dB" swing figure is superseded. It was a conditional built on a grand's
+      dynamics, and it was already withdrawn above, after the A1 strike read put the model's
+      bass swing per unit speed mid-band (3.1 in 2.4 to 4.4 mm per m/s). The swing moves A1's
+      onset by about −2 to +3 dB, and at the measured swing a flat, paper-gap 200A folds from
+      about p [arith]. Amendment A and this record's reading of the certain statements
+      (7bd56a4) both cited the superseded figure; they were wrong to.
+    - The strip's error at the soft level is about 1 dB, not "several". The first millimetre at
+      the tip carries 23 % of A1's fundamental at MIDI 16 and 31 % of C3's, so an error of 30 %
+      there moves the soft level by 0.6 to 0.9 dB [model evaluation].
+    - So two of amendment A's three same-size errors are smaller than stated; the junction step
+      stands. What follows for amendment A and E is the methods review's call.
+  - *Q1, is the angled bass's loss physical:* mostly, for that geometry.
+    - At soft, the output is the coupling slope averaged along the finger, and only the slices
+      within a few tenths of a millimetre of the tip sit at the band's edge [inf]. The whole note
+      drops (A1 at MIDI 16: RMS −6.6, fundamental −6.4) [T].
+    - At loud, the slices fold at different swings, so their harmonic pulses land at different
+      points in the cycle and partly cancel, while their fundamentals add nearly in phase:
+      hence +8.5 dB of fundamental and −4 to −6 dB of RMS at MIDI 127 [inf].
+    - The 3D effects are about a dB, either way [T, inf].
+    - No gap setting voices an angled bass back up. Even a face set 0.7 mm into the band at the
+      tip (against §18) recovers only 1.5 to 3.3 dB on the toy [model evaluation].
+    - At soft the angled bass trades an H3-led tone for an H2-led one and loses H3 and up. A1 at
+      MIDI 16 / 32, re the fundamental: flat H2 −26 / −17 and H3 −9 / −4 dB; angled H2 −10 / −9
+      and H3 −46 / −27 (`part2_rows.json`, the single law; C3 the same way). That fits "less
+      buzz" [T; inf on the word].
+  - *Q2, what the angle was for.* The manual's remedy for a loud note (p.34) is to "bend the
+    ends of the pickup up slightly (1/32" to 1/16")" [D]. Read as the fingers' free ends with the
+    spine held (about 75 %), that is a tilt of about 4 to 8 degrees with the gap at the spine,
+    which does somewhat less than the 10-degree spine row (−5.0 / −5.4 / −10.1 dB at MIDI 16)
+    [arith, T]. The plain reading (about 60 %): the late comb made the loud-note remedy
+    standard for the bass, aiming at a quieter, less harsh bass, so the level loss is the
+    effect and not a side effect [inf]. No held source says late bass was voiced back up. The
+    physics review has asked the source holder for held passages.
+  - *Q3, what sets the bass against the treble:*
+    1. the swing at the fingers per unit hammer speed, per note (bounded only at A1, by one
+       strike; the treble's is not held);
+    2. the coupling per unit swing: overlap, side gap, rest offset, finger thickness, with the
+       bass side gap, the finger thickness band, the treble's rest offset (0.085, assumed
+       under §18's one rule) and the treble's side gaps all guesses. From mf up the flat bass's
+       level is pinned by its fold's plateau, while the treble's scales with its swing [inf];
+    3. the pickup network, which puts A1 10 dB under F3 for the same capacitance swing, and
+       whose corner (C_total, low confidence) tilts the top octave and a half but not the E3|F3
+       junction [arith];
+    4. after the plugin, the speaker and the ear. The equal-loudness contours crowd in the bass,
+       so a dB lost at 55 to 165 Hz costs more loudness than one at F3 and up, and K-weighting
+       does not carry that: the −6.7 dB understates the loss as heard [textbook, ISO 226]. The
+       speaker setting during the listen is the maintainer's to say.
+
+    The one sourced constraint is §18: voicing "insures the tonality, volume, and ring time of
+    the individual notes are uniform and consistent. Loud notes, soft notes ... will be
+    eliminated" [D]. It sets no tolerance. Its means work downward (centring, the p.34 bend,
+    never a reed inside), so a voiced keyboard closes a step from its louder side. On the
+    fundamentals, the branch's E3 sits 6.4 / 5.7 / 3.2 dB over F3 at MIDI 16 / 32 / 64, itself
+    a step §18 would voice out [inf]; the angled build's is −2.9 / −2.6 / −2.0. A read that
+    applies §18 without the ear: the adjacent-note loudness step across the keyboard, F3
+    included, at MIDI 32, 64 and 100 on each build, report-only, with a tolerance the record
+    would have to set.
+  - *Q4, what moves the bass's onset up, and at what cost to its level against the treble:*
+    - At about 1 dB of soft level per dB of onset: the angle, the rest gap, and a lower swing
+      per speed in the bass only. All three lower the coupling per unit hammer speed.
+    - Without that cost:
+      - (a) A thicker bass finger, which moves the fold and not the slope at rest. On the toy's
+        flat comb, t_p 2.0 mm gives +3.2 dB of onset and 3.0 mm +5.8 to +6.1, the MIDI 16
+        fundamental unchanged [model evaluation]. The model holds t_p as a band (0.85 to 1.7
+        mm), worth about +2 dB of onset at its top; 3 mm lies outside it, and nothing held
+        gives the late part's stock.
+      - (b) A lower swing per speed across the whole keyboard, bounded at about 2 dB at A1, and
+        it lowers the preamp's drive.
+    - The velocity map relabels only.
+    - A narrower bass slot restores level without moving the onset, so it pairs with an angle:
+      coupling per unit overlap goes about as 1 / side gap, so 0.27 to 0.20 mm is about +2.6 dB
+      [textbook]. The model holds it as a default; the late part is not held.
+    - A longer overlap does not help an angled finger, since the added length sits higher.
+    - "Bass weak against the treble" is equally "treble hot": the treble's rest offset, side
+      gaps and swing per speed are guesses too.
+    - In sum, only (a) and (b) move the onset without costing the balance. (a) lies outside
+      what is held, and (b) is bounded at about 2 dB. A late part could have carried a thicker
+      finger or a narrower slot with the angle; nothing held says it did [inf]. Drawing 201880
+      (the bass pickup) would give the late part's finger stock and slot.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
