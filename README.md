@@ -15,6 +15,7 @@ OpenWurli is GPL-3.0, and other people have built on it. These are independent p
 | [Wurl for Akai MPC](https://sd88me.github.io/mpc-vst-plugins/index.html#p=wurl) ([source](https://github.com/saustin2010/mpc-vst-wurl)) | Akai MPC standalone (VST2) | Built from the "Wurl" Schwung module, itself a port of OpenWurli, with a touchscreen skin. |
 | [Wurl on Pung](https://pung.live/instruments/wurl/), brought to Pung by filliformes ([source](https://github.com/filliformes/wurl-move)) | Ableton Push 3 Standalone and Move; VST3 on Mac | The "Wurl" Schwung module, a port of OpenWurli, built and signed by Pung; also runs in the Pung Rack without a DAW. |
 | [RF-EPiano](https://github.com/kalexis1994/rackforge-plugin-rf-epiano) for [RackForge](https://github.com/kalexis1994/rackforge) | RackForge (computer, phone, Raspberry Pi) | A RackForge plugin built on OpenWurli's DSP crate (vendored from 0.9.1), with a speaker blend, five factory programs and a continuous half-pedal. |
+| [Wurly Bird](https://github.com/chmaha/DSP-Ports-JSFX) by chmaha, in DSP-Ports-JSFX | REAPER (JSFX) | A JSFX port of OpenWurli 0.9.0, with half-pedalling and an optional 88-key range. |
 
 **Built something on OpenWurli?** [Open an issue](https://github.com/hal0zer0/openwurli/issues) with a link and we'll add it to this list.
 
