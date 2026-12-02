@@ -16718,6 +16718,14 @@ t_r following the blank, the last only once its design is settled by both review
     adequacy at this angle holds except H8 at C3 at MIDI 32 (P); the bass is quieter than the
     previous branch (RMS −3.9 to −8.7 dB at MIDI 16, −1.2 to −1.7 at 127, L's levels), which the
     maintainer names as the next problem ("doesn't have very rich bass").
+  - *Also open (the methods review, 2026-12-02): the tables and the blank disagree.* The voiced
+    law is built on the shipped t_r 0.51 tables (the .020 in point) while the reed's blank is .024
+    in. T measured what matching them does, unvoiced: the 20 reeds' fundamental +0.3 to +1.1 dB,
+    the onset one step later, E3|F3 about +0.6 dB; at the full lift only E3|F3 was read (−1.0 /
+    +1.6 / +2.0 dB against −1.2 / +1.2 / +1.4). For the bass-level work: t_r is settled on the
+    blank's evidence (the physics review's per-blank table), not on whether it helps the bass; and
+    this known inconsistency, about a dB, is accounted for before a bass-level gap is credited to
+    anything changed next.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
