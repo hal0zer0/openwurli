@@ -15356,6 +15356,35 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   - *What it points at:* the angled build's bass level. Whether the loss is physical, what a
     late instrument does about it, and what sets the keyboard's bass-to-treble balance are put
     to the physics review.
+- **The maintainer's certain statements (2026-12-01, after the three-build listen; verbatim):**
+  > I am certain that 0.9.1 sounds lovely, but lacks accuracy in modeling and bark at high
+  > velocity. I am certain that the bass is weak vs the treble in in the Angled20 plugin
+  > currently installed. I am certain that the current OpenWurli has the proper type of bark
+  > we've been chasing but it's present to a greater degree than it should be, especially in
+  > low velocity notes that would have little bark on a real wurli
+
+  Each counts under decision 8. The readings:
+  - *0.9.1:* a finding against 0.9.1 as heard. It lacks bark at high velocity, as the
+    2026-12-01 statement's "under-bark" said, and it lacks accuracy in the modelling. It is a
+    reference, so nothing is picked or adopted.
+  - *Angled20, the bass weak against the treble:* a certain "wrong" on the angled build in one
+    named respect, the bass's level against the treble. Under amendment A it is a finding
+    against the build as a whole, and it is not evidence about the late comb's angle or gap.
+    Under amendment C it is about the bass's level across the E3|F3 junction. Its
+    re-examination is the physics review's question on the bass level (already put). The
+    setting is not stated; a bass-against-treble comparison is heard at 0.
+  - *The branch:* a certain statement on the branch build itself, its first. The bark's type is
+    right ("the proper type of bark we've been chasing"); a certain "right" adopts nothing. Its
+    degree is too great, most at low velocity: a finding against the branch build's bass as
+    heard, followed by a re-examination. It confirms on the branch build what the 2026-12-01
+    statement said on the test build. Its physics claim, that a real 200A has little bark at low
+    velocity, is the one the physics review has already weighed (bark is the fold; if "minimal at
+    low velocity" means through mf, the bass swing per unit speed is high by about 5 to 8 dB).
+  - *Together,* the three are findings against all three builds, each in a named respect, and
+    they pick none of them. Read as symptoms of the physics, they name two properties that no
+    build heard has at once: the fold starting later in velocity than on the branch, and the
+    bass's level holding against the treble. Neither is a target to tune to. Both go to the
+    physics review with the bass-level question.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
