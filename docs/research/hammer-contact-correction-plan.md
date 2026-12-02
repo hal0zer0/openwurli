@@ -14910,6 +14910,26 @@ stay as they are, and the result decides no era.
     upstream. It does not touch part 1's reads: −84 dB re peak is under 6e-4 dB on the fundamental
     and about 0.02 dB on a harmonic 30 dB down, and the rise-term check's depths agree within
     1e-6 dB through that same preamp.
+- *Known answers re-run under the amendment (2026-12-01; `ka_part1_rerun.json`,
+  `ka_part2_rerun.json`): all pass.*
+  - Part 1: the switch unset is bit-identical to B, and (i) the verbatim shipped table through the
+    switch is too. (ii) The flat law is within 9e-14 to 1.2e-13 of range on the fine grid. (iii)
+    In f64 at the reed-and-pickup tap it is −239.5 to −240.5 dB re peak. The rise term again gives
+    66, 70 and 90, and 10.82, 9.91 and 5.07 dB.
+  - Part 2: the seven modes sum to the total within 8e-16 of its peak. The ported network is
+    −239.5 to −240.4 dB re peak against the bench's reed-and-pickup render. The per-slice path with
+    ψ ≡ 1 is within 2.3e-13 of the single law.
+- **A correction to the diagnosis and the floor above (2026-12-01, the methods review's optional
+  control, run in f64).** The first-run residual at the preamp tap was not the preamp chain's
+  sensitivity. It was one LSB of the 24-bit WAVs: the tap peaks at −54.5, −53.7 and −50.5 dBFS at
+  these strikes, so one LSB sits at −84.0, −84.8 and −88.0 dB re peak, and the two renders differ
+  by exactly one count on 12 to 52 samples. In f64 the preamp tap moves by −133 to −146 dB re
+  peak, about the same for a uniform change of the second derivatives by 1e-12, 4e-9 or 1e-6 of
+  themselves. That it does not scale suggests a discrete event in the solver near that level (an
+  inference). So the floor for later closeness bars at this tap is one LSB of the WAV when the
+  comparison is in 24-bit PCM: about −84 to −88 dB re peak at these levels, set by where the peak
+  sits. In f64 it is about −135 dB re peak. The bullet above is kept as written, and this
+  corrects it. The diagnosis's conclusion stands: the residual is not the tool.
 - *The physics review's definitions and part 2's expectation (2026-12-01, before any read).*
   - *Item 3's alternative:* "softened" is a fall past the new peak at half B's rate, 0.47 dB per
     dB of speed at A1 and C2 and 0.43 at C3. A note counts only where the two predicted depths
