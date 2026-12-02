@@ -15650,6 +15650,44 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         so their decay figure there reads slightly low. It does not touch their attack level.
       - The bass and junction readings are unchanged on the attack window (E3|F3 on the branch at
         MIDI 100: −4.5 on both).
+    - **The physics review on a voicing stage (2026-12-01).** Grades: [D] manual, [T] this
+      record, [inf].
+      1. *In principle yes, in form only the factory's.* §18 calls voicing "the most important
+         aspect of the entire action regulation procedure" [D], so a model of a played 200A
+         carries voicing in principle [inf]. The factory's means are geometric, work downward
+         and have ranges [D]: centring (the minimum-level position), the rest gap up to flush,
+         p.34's finger-end lift of 1/32 to 1/16 in, and §12's let-off. An honest stage is
+         per-note geometry inside those ranges, set by a rule registered before any level is
+         read. A free gain would be the retired levelling again.
+      2. *Not for the treble, which voicing cannot reach.* Within each hammer grade the soft
+         level falls steadily with pitch (MIDI 32: −1 to −3 dB per semitone from 64 to 72, −2 to
+         −8 from 83 to 91, before the null at 91|92) [T]. It jumps +11.1 dB at 72|73, the grade
+         boundary (z* 1.44 to 0.71 mm, m_h 1.87 to 1.19 g), and that step is −0.2 at MIDI 100.
+         The sawtooth reads as the hammer's contact against a shrinking period, reset by the
+         stiffer, lighter treble hammer [inf].
+         - The top octave sits 20 to 60 dB under C4 at the attack. Downward voicing cannot lift
+           it: a top reed raised to flush adds 1.2 to 1.4 dB (this record, 2026-10-29). Evenness
+           there must come from the swing, which is a question for the hammer model.
+         - A step that changes sign with velocity (72|73; 91|92 at +7.0 / −2.0 / −3.6) cannot be
+           voiced out by a fixed bend either.
+         - A real 200A has three hammer parts, grouped by a vendor as 1-14, 15-40 and 41-64, the
+           same split as the grades. So a step at a grade boundary can be physical in kind, but
+           an 11 dB step at soft that vanishes by MIDI 100 points at the grade parameters, not
+           at voicing [inf].
+      3. *B6* is the only top-octave note on the 0.510 tip variant. The other eight notes on it
+         (MIDI 57, 59, 60, 64, 83, 84, 86 and 88) show no dip in the same read [T], so the
+         variant alone does not make one. A model-side check: B6 rendered on MIDI 94's or 96's
+         variant, to see whether the dip moves with it.
+      4. *Where a stage could reach:* steps of a few dB and one sign across velocity, all on the
+         model's piecewise boundaries: E3|F3 (the branch −4.1 to −5.9, E3 louder; the angled
+         build about +2, F3 louder), 14|15 (+1.2 to +1.9) and 42|43 (+2.0 to +2.9). The real
+         instrument changes parts there too (pickup parts at 20|21 and 42|43, reed blanks and
+         hammers at 14|15), and the factory voiced those seams out, so voicing a seam is
+         physical in kind. A rule would act on the model's seam, which equals a real unvoiced
+         seam only so far as each range's one measured row represents the range.
+      5. *Order:* the treble hammer first (the sawtooth, the velocity nulls, B6), then the
+         seams, then a voicing rule if one is still wanted, registered before it is read. None
+         of this bears on the angle.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
