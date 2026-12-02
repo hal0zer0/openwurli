@@ -16524,6 +16524,40 @@ t_r following the blank, the last only once its design is settled by both review
   at a time, the lattice and six-face rules, the 2D known answer still owed at h 0.005); and what
   is read (the E3|F3 junction, the bass fold, the voicing rule re-run). Nothing runs until both
   reviews have answered.
+- **Both reviews on L, P and T (2026-12-01), before any build or read.**
+  - *L* is cleared. Added to the note for the maintainer: δ is the manual's documented limit,
+    fixed before the listen, and the ear cannot choose it (principle 5); a certain "right" adopts
+    nothing until prerequisites (a) to (c) are met.
+  - *P* is cleared; reusing the held reed taps is valid, since the reed's motion does not depend
+    on the pickup law. The physics review's expectation: the fundamental's quantities within 1 dB
+    (about 90 %); H8 within 3 dB at every note and velocity (about 70 %; at 8 degrees with the gap
+    at the spine the slices' heights spread over 0 to 1.6 mm, not 0 to 3.2 mm or more); the largest
+    H8 difference at C3 at MIDI 32, +1 to +2 dB (about 50 %).
+  - *T, the design:*
+    - Blank levels: .024 in now (the existing tables are already the .020 point); .026 optional,
+      if the budget allows.
+    - t_r = 0.610 mm, not 0.6096: 0.6096 puts the reed's faces off the 2D lattice (±0.3048 mm is not
+      a multiple of 0.0025), the midpoint fault class; 0.610 sits on both h 0.0025 and 0.005, and the
+      0.07 % rounding is far inside the blank's own uncertainty.
+    - Shipping settings (h 0.0025, as the shipped tables), so the result is adoption-grade if ever
+      wanted and the h 0.005 known answer owed for sizing blocks nothing.
+    - Known answer first: the same pipeline and settings at t_r 0.51 reproduce the shipped R01_14
+      and R15_20 knots within the shipped tables' own smoothing residual (rms 1.7e-5 and 2.3e-5 of
+      range).
+    - The 3D end correction: re-solved at five knots per section at the new t_r; carried over if
+      it moves less than the record's precedent bound, re-solved in full otherwise. The physics
+      review's criterion is reported beside it: carrying over is adequate if E3's attack level at
+      MIDI 32, 64 and 100 moves under 0.3 dB and its onset by at most one grid step.
+    - Before any solve, every conductor face's distance to its grid line at every knot is printed
+      (the lattice and six-face rules).
+    - Read, with matched tables: the E3|F3 step (attack, chain, MIDI 32 / 64 / 100); the 20 reeds'
+      fold (onset, depth, the fundamental at MIDI 16 / 32 / 127) against shipped; the bass's
+      internal steps, 14|15 included; the voicing rule re-run on the same δ grid.
+    - The physics review's expectations: **T1** (about 60 %), the E3|F3 step grows by 0.5 to 2 dB at
+      MIDI 64 and 100 and by under 0.5 at 32 (a larger t_r raises the plateau a folding note sits
+      on, not the ramp's slope); **T2** (about 65 %), the bass onsets stay within one grid step of
+      shipped (the onset is set by g0 + t_p, which does not change); **T3** (about 60 %), the voicing
+      rule's shortfall at MIDI 64 and 100 grows by about T1's amount.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
