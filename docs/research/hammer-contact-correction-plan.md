@@ -213,6 +213,32 @@ is F3's: the lump's real length is unknown, and it moves the match.
   bass lever and does not answer "rich". Listening is optional. On the known answers passing, it
   is committed with the changelog's bass bullet amended, and the branch plugin is rebuilt and
   reinstalled.
+- **The methods review's ruling (2026-12-02, before any build): cleared, with these additions.**
+  1. *Form:* the base tables follow the blank. The test at `pickup.rs` (each voiced law's u0, du,
+     length, t_r and t_p equal to its section's) already requires it; a `--tables` switch would
+     break that invariant or mislabel the voiced law. Every comparison against the pre-lift
+     branch or 0.9.1 now carries a t_r difference beside the voicing: each side's t_r is labelled.
+  2. *A known answer for the criterion-2 path, added before any read:* `tools/ff_criteria_check.py`
+     renders through the bench, which reads `engine_law_for`. On the pre-lift build (the tree at
+     `c32a6a4`, the high-water commit's parent: the flat law on the 0.51 tables; no render-path
+     change since the figures below) it reproduces the record's margins for pair 1371 within the
+     registered bands: C2 −0.1123 dB (±0.01; step 2's stored score, near plane, shipped tables)
+     and C4 +1.33 dB (±0.02; the stage 8 benches, −12 mm). A miss is diagnosed and named before
+     any voiced build is read. It also gives the flat corner, so C2's change splits into the lift
+     (flat to voiced, both at 0.51, never read since 9c16d1f) and t_r (0.51 to 0.610, voiced).
+  3. *Criterion 2 is report-only:* nothing here chooses a candidate, so decision 3 and rule 7 do
+     not bind; 1371's fail on the flat law stands as recorded whatever the voiced margin reads, and
+     a voicing that moves a margin is not an input moving to pass a check (method change 6,
+     decision 13). Recorded beside the result as open: the gate was registered through the flat
+     law; whether a future gate reads through the branch's law is undecided, to be settled and
+     registered before any future candidate choice, disclosing this read as already seen. C4 (MIDI
+     60) is identical on every build by known answer 4, so it is reported identical by
+     construction and only C2 carries information.
+  4. *Added to the read:* H2 to H5 re H1 at A1, C2, C3 and E3 (attack and tone windows, MIDI 16 /
+     32 / 64 / 100 / 127), the baseline the "rich" work reads against; a K-weighted median level
+     offset against the branch, as for L. The note to the maintainer says the branch no longer
+     renders what they heard (the heard build is the tag `hammer-high-water-lift16`) and that the
+     bass fundamental moves by about +0.5 to +1 dB.
 
 ### Levers named, none tested in a build
 
