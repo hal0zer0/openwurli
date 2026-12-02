@@ -16759,6 +16759,39 @@ t_r following the blank, the last only once its design is settled by both review
     Their figures predate the lift; re-read them against the new baseline before reusing any.
   - *How:* each lever is registered with both reviews before any read, with known answers first;
     listening is optional, and a judgment or decision the maintainer gives stands as theirs.
+- **The bass blank, read at finer steps (2026-12-02; report-only, before any table change).** The
+  record's form of this line was coarse: the measured mode-2 ratios at MIDI 47 to 50 "fall
+  between" the FE's .020 (6.27) and .026 (6.80 to 6.94). Read here at .001 in steps on the same FE
+  (`tools/reed_clamp_fit.py`: the model's whole-length uniform blank, solder solved to pitch), each
+  note's measured ratio meets the FE at the blank below (linear between levels). The solder's
+  extent is F3's: the lump's real length is unknown, and it moves the match.
+
+  | Solder | MIDI 47 | 48 | 50 | 52 |
+  |---|---|---|---|---|
+  | a point mass (the model's reed) | .0229 | .0235 | .0239 | .0235 |
+  | over the last 5 mm, soft | .0215 | .0220 | .0224 | .0220 |
+  | over the last 8 mm, soft | .0211 | .0215 | .0218 | .0216 |
+  | over the last 8 mm, rigid | .0210 | .0215 | .0217 | .0215 |
+
+  - MIDI 45 (6.193) lies under the whole bracket in every case, below even a bare cantilever, as
+    F2 found.
+  - At .020 the FE sits under the measured ratio at all four notes in every case: by 0.17 to 0.27
+    with a point mass and 0.15 to 0.25 with an 8 mm lump (a thin blank needs little solder at
+    pitch, so its ratio stays near the bare cantilever's 6.27).
+  - Known answer: the shipped instrument's reeds give the .024 column (within 2e-6, the solder
+    solve's rounding).
+  - *What it shows, within its limits* (one instrument, the reference set; one FE family, which F
+    and F2 found cannot serve the frame's root shape and these ratios at once; the lump's extent
+    unmeasured): the bass blank is thicker than .020 in, somewhere in .021 to .024, and at .023 to
+    .024 under the model's own reed (point solder). The A1 strike read points the same way (the
+    swing per speed mid-band at .024, at its band's top edge at .020). Against both stands one
+    secondary source's ".020 unground" [S].
+  - *This work's lean, not a ruling:* the tables are the inconsistent part, so t_r follows the
+    beam's .024 in (T's full-correction tables at 0.610 mm): the beam with its point solder is the
+    model's own reed, and under it the lines meet .024. A thinner beam would rest on the lump's
+    extent, which is unmeasured; it is its own question, not the bass-level work's. Sent to the
+    physics review.
+  - Files: `local-docs/pickup-rev/bass/` (`blank_mode2.py`, `blank_mode2.json`).
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
