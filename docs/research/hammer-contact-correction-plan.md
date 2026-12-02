@@ -16599,6 +16599,40 @@ t_r following the blank, the last only once its design is settled by both review
   bar bit-exact. The path after the solver is covered by the emit known answer already in the
   assembly (the shipped raw solve file, through the shipped smoother at λ 1e-4 and the
   normalisation, reproduces the shipped tables byte for byte). The t_r 0.610 solves stay full.
+- **T, the result (2026-12-02).** Report-only; nothing adopted. Every known answer passes: the 2D
+  sample (24 knots over both sections, with the 90-knot chunk) bit-exact; the 3D solver at t_r
+  0.51 reproduces the stored corners at u −3, 0 and 3 (relative difference 0); the assembly
+  chain and the emit reproduce the shipped tables byte for byte. The tables at t_r 0.610 (h
+  0.0025, all 511 knots per section) are kept in `local-docs/pickup-rev/treble/t_tables/`.
+  - *The 3D end correction:* the five-knot change is 0.93 % for R01_14 (under the 1 % precedent,
+    so carried over) and 1.10 % for R15_20 (re-solved in full, 51 knots). Over all 51 knots the
+    change is 1.9 % and 2.4 %. The physics review's criterion names E3, which sits in R15_20, the
+    section re-solved in full; so for the one section carried over (MIDI 33 to 46) that criterion
+    was not read.
+  - *The E3|F3 step* (E3 minus F3; attack, chain; MIDI 32 / 64 / 100): shipped tables +6.0 / +4.1 /
+    +4.5 dB, the t_r 0.610 tables +6.5 / +4.8 / +5.1. It grows by +0.52 / +0.67 / +0.63 dB.
+  - *The 20 reeds' fold:* the onset moves up one grid step (2 velocity units) at 17 notes and
+    stays put at 3; the depth at MIDI 127 changes by −0.01 to −0.12 dB; the fundamental rises by
+    +0.3 to +0.8 dB at MIDI 16, +0.5 to +1.0 at 32 and +0.8 to +1.1 at 127.
+  - *The bass's internal steps:* each changes by 0.1 dB or less; the largest is 14|15, from +1.72 /
+    +1.51 / +1.41 to +1.62 / +1.45 / +1.35 dB.
+  - *The voicing rule re-run* (the same δ grid, E3's laws built from the t_r 0.610 tables): still
+    no δ within 1/16 in closes the step at all three velocities. At the full lift E3 minus F3 is
+    −1.0 / +1.6 / +2.0 dB (it was −1.2 / +1.2 / +1.4); MIDI 32 still closes between δ 1.3 and 1.4 mm. The
+    shortfall at MIDI 64 and 100 grows by +0.41 and +0.57 dB.
+  - The physics review's expectations:
+    - T1 (the step grows by 0.5 to 2 dB at MIDI 64 and 100, under 0.5 at 32): met at 64 and 100;
+      missed at 32 (+0.52). The growth is about the same at all three velocities.
+    - T2 (onsets within one grid step of shipped): met.
+    - T3 (the shortfall at 64 and 100 grows by about T1's amount): +0.41 against +0.67 at 64,
+      +0.57 against +0.63 at 100.
+  - So matching the tables to the .024 in blank makes the bass slightly louder (the fundamental
+    up about 1 dB, the fold's onset one step later) and widens the E3|F3 step by about 0.6 dB.
+    The voicing lever's failure at MIDI 64 and 100 holds with matched tables. Prerequisite (a) for
+    any voicing stage is answered: the mismatch does not rescue the lever, and settling it in
+    the .024 direction makes the shortfall about 0.4 to 0.6 dB larger. Files:
+    `local-docs/pickup-rev/treble/` (`t_ka2d.json`, `t_ka3d.json`, `t_rule3d.json`,
+    `t_assemble.json`, `t_rows.json`, `t_fold_new.json`, `t_score.json`).
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
