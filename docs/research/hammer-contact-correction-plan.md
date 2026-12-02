@@ -15323,6 +15323,39 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         So at the offset the angled build's A1 and C2 at MIDI 127 are about 2 dB louder than the
         branch, and its soft C3 and E3 about 2 dB quieter. The maintainer was first given "about
         6 dB" from the 20-250 ms RMS, before this read; the stated offset replaces it.
+- **The listen across the three builds (2026-12-01). The maintainer's words, verbatim:**
+  > so they have distinctly different tones, at any level.
+  >
+  > Current "openwurli" is least favorite. most buzzy, most synthetic.
+  >
+  > Angled20 sounds very nice, but has significantly more treble tone than bass
+  >
+  > 0.9.1 still sounds lovely as ever, but lacks the hammer modeling. If I was a user choosing
+  > by ear, i'd still like the sound of 0.9.1 best, but as the developer of openwurli, I think
+  > Angled20 would be the most accurate if the bass was as present as the treble
+
+  Certainty is not stated, so under decision 8 each is an ear note, a symptom. If the maintainer
+  states one as certain, it is read then under amendments A and B and the 0.9.1 mapping. The
+  readings:
+  - *"Distinctly different tones, at any level"* is read as at either fader setting (it may
+    also mean at any playing level). So the difference between the builds is not the level
+    alone. It does not say, specifically, whether "less buzz" survives the offset.
+  - *The branch "least favorite ... most buzzy, most synthetic"* ranks the branch build last.
+    Said as certain, it would be a finding against the branch build's bass, against both
+    others. Against 0.9.1 it would be the first heard comparison of those two builds (the 0.9.1
+    mapping, item 3). It adopts nothing.
+  - *Angled20's "more treble tone than bass", and "the most accurate if the bass was as present
+    as the treble",* are read as the register above E3 sounding more present than A1 to E3. That
+    is what the levels show: reeds 1 to 20 lose 4.1 to 9.2 dB RMS and the treble is held. It is
+    recorded as about the bass's level against the treble (amendment C); nothing about the
+    treble's geometry follows. The ear cannot choose a bass gain (decision 8). The record admits
+    an ear choice only as voicing, and only where physics cannot separate the options (the
+    precedent of the reed-plane decision).
+  - *0.9.1 as the favourite "as a user", lacking the hammer modelling,* is taste and is recorded
+    as taste.
+  - *What it points at:* the angled build's bass level. Whether the loss is physical, what a
+    late instrument does about it, and what sets the keyboard's bass-to-treble balance are put
+    to the physics review.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
