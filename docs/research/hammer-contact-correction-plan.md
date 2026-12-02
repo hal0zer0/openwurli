@@ -15468,6 +15468,12 @@ run or the build is handed over). The maintainer asked to hear the angled finger
       what is held, and (b) is bounded at about 2 dB. A late part could have carried a thicker
       finger or a narrower slot with the angle; nothing held says it did [inf]. Drawing 201880
       (the bass pickup) would give the late part's finger stock and slot.
+  - *The speaker setting (the maintainer, 2026-12-01):* "speaker is always 0% in my testing".
+    Speaker character 0 is the plugin's default and a true bypass, so every listen above was
+    heard without the cabinet's filters. The bass's weakness against the treble was therefore
+    heard in the signal itself, not made by the speaker model; Q3's item 4 reduces to the
+    listener's monitors and the ear. The level reads above (speaker 0, no power amp) are
+    nearer that condition than a cabinet read would be.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
