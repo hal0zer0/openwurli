@@ -16347,6 +16347,51 @@ nothing picked from it).
       unit's (the blank, the t_r mismatch) or that voicers used more than the end lift.
     - Whether to register it is the maintainer's choice. The treble felt still needs evidence
       either way.
+
+**The maintainer's word (2026-12-01):** "if the treble felt is waiting on tech response, we may
+or may not ever get it. I think the voicing rule makes sense if it's withing established realistic
+parameters, but would defer to [the methods review] or [the physics review] if they disagree" (the
+reviews' names given here by role). So the treble felt stays open,
+unanswered evidence being a possible outcome, and the bass voicing rule is registered within the
+manual's documented range, subject to both reviews.
+
+**The bass voicing rule, registered 2026-12-01** (the physics review's form; report-only: it says
+what the manual's lever does to this model's bass, and nothing is adopted from it).
+- *The lever, within the manual's range:* p.34's remedy, the fingers' free ends lifted with the
+  spine held, an end lift δ from 0 up to 1/16 in (1.5875 mm), the manual's upper figure. Applied as
+  one bend to the bass pickup (reeds 1 to 20): each section's fingers tilt by θ = atan(δ / (g +
+  L_o)), the finger's length from the spine (10.9 mm on reeds 1 to 14, 12.0 mm on 15 to 20), so
+  the gap stays at the spine: θ_max 8.3 and 7.5 degrees. The law is the angled test's strip
+  (`tools/angled_law.py`, gap end "spine", the shipped tables, each note's mode-1 shape, 64
+  slices), through the per-note law switch as the single law.
+- *The rule:* δ on a grid of 0.1 mm from 0 to 1.5 mm, and 1.5875; the smallest δ at which E3 is no
+  louder than F3 at MIDI 32, 64 and 100 (attack window, chain tap). δ = 0 is the flat strip, which
+  differs from the shipped law by the strip's own averaging (at the angled test's notes, onset one
+  grid step earlier and levels within 0.2 dB), disclosed; the step at every δ is read within the
+  strip family. If no δ within the range closes the step, the shortfall at δ = 1/16 in is reported.
+- *Reported at the rule's δ (or at 1/16 in if none):* the E3|F3 step at the three velocities; for
+  reeds 1 to 20, the fold's onset and depth (the fold reader, as the angled test) and the
+  fundamental at MIDI 16, 32 and 127 against shipped; the step against δ across the grid.
+- *Disclosed confound:* the bass pickup tables carry t_r 0.51 mm (.020 in) while the beam's blank
+  is .024 in, so the junction step this rule closes is partly the model's own mismatch. The span
+  read below shows how the step moves with the blank.
+- *Expectation (the physics review's):* the manual's full range falls short at MIDI 64 or 100
+  (about 55 %), from its 10-degree gap-at-spine row and the 20-degree build's cuts at E3.
+- *Known answers, run first:* (1) the tool's laws at 20 degrees, gap at the spine, for MIDI 33,
+  36 and 48 reproduce the angled test's tables byte for byte; (2) the law switch set to E3's own
+  shipped section table renders E3 byte-identical to the switch unset; (3) F3, which takes no law
+  entry, renders byte-identical to the branch's bench.
+- *What it can and cannot say:* whether the manual's lever, within its documented range, closes
+  the model's bass-to-middle seam and what it does to the bass fold. It cannot say what a factory
+  or a technician did on a given unit, and it is not adopted: an adoption would be its own
+  registered question.
+
+**The bass blank span, registered 2026-12-01** (read-only; the physics review's proposal): the
+E3|F3 step at MIDI 32, 64 and 100 (attack, chain tap) with all 20 bass reeds on each blank level,
+.020, .022, .024 (shipped) and .026 in, the tables regenerated, nothing else changed. At .020 the
+beam and the pickup tables agree on the reed's thickness. The blank is not chosen from it; its
+evidence remains the measured mode-2 lines at MIDI 47 to 50. Known answer: the .024 build renders
+byte-identical to the branch's bench.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
