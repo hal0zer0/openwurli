@@ -16792,6 +16792,19 @@ t_r following the blank, the last only once its design is settled by both review
     extent, which is unmeasured; it is its own question, not the bass-level work's. Sent to the
     physics review.
   - Files: `local-docs/pickup-rev/bass/` (`blank_mode2.py`, `blank_mode2.json`).
+  - **The physics review's answer (2026-12-02): t_r = .024 for the bass-level work (about 70 % that
+    this is the right choice for the model; the instrument's blank stays open).** .020 is out for
+    this model. Between .021 and .024 the lump's length decides, and the pickup records lean short:
+    the fingers end where the solder starts (video read) and the passing 3D corner has a 2 mm
+    overhang past the fingers, so the lump is about 2 mm, nearer the point column [inf]. The stake
+    is small: T moved the bass fundamental about +1 dB for 0.51 to 0.61 mm, so .022 against .024 is
+    worth about 0.2 to 0.5 dB [arith, inf], carried as a stated nuisance beside every bass result.
+    .024 touches the fewest parts (beam, hammer and drag tables stay as shipped). So: regenerate the
+    voiced law from the 0.610 tables with the full end correction in both sections; no .022 solve.
+    Refinements to the A1 line: the .020 figure (about 4.4 mm per m/s) is arithmetic from the onset
+    shift, not a model run [arith]; and the A1 read tests the whole strike chain's swing per speed,
+    so it supports the mode-2 lines without measuring the blank on its own (its merit: reed 1
+    against reeds 15 to 20, one uniform blank serving both ends). It is one strike.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
