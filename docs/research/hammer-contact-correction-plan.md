@@ -662,6 +662,15 @@ retrain waits" (L293) means ruling 6.
     and the other copy of the list is browser-only.
   - *So:* the shield belongs in a 1:1 model by its fitment. Its effect on the sound rests on
     this model's field solves alone, and its height is a video read.
+- **Dropping it, proposed and withdrawn (2026-12-02).** The maintainer proposed modelling without
+  it as a lossless simplification. The physics review sized it against the branch's 12.7 mm
+  plate (2D, flat comb, reeds 1-14; heights 6.0 / 4.4 / 2.8 mm): soft −0.3 to −1.1 dB; A1 at
+  MIDI 64 −1.3 / −2.1 / −3.6; the left hand at MIDI 100 −1.3 to −3.8 / −2.1 to −6.9 / −3.6 to
+  −14.5; A1 at ff −14.9 / sign reversed / sign reversed. First-order at f (larger than t_r's
+  change, comparable to the lift's), so not lossless; the maintainer withdrew it. Its
+  recommendation (about 75 %): keep it at 4.4 mm as working geometry, carrying 2.8-6.8 mm on
+  every bass figure at f and ff; without it the 12.7 mm plate stands for nothing (an open top,
+  under 1 dB at f). The middle and treble shields are unsized.
 - **Its effect** [log L11128-11218, L11678-11697, L12247-12252]: the tail asymmetry reverses sign
   for every member (2D −182 % at the centre); the height is first order (signed H1 ratio to the
   unshielded section at 3/5/7 mm of swing: 2.8 mm 0.563/0.087/−0.161; 4.4 mm 0.720/0.360/0.056;
