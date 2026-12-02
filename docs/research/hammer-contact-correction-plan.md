@@ -14693,6 +14693,96 @@ its own branch, `angled-bass-fingers`, cut from this branch at `d748c1e`.
     factory-angled bass comb, for the bend's location, the angle, the reed range and a scale;
     dated or serialled units that bracket the start; and parts listings that tell early from late.
     Each read says whether a bend looks factory (uniform across the range) or hand-voiced.
+- *The physics review's answer (2026-12-01), in brief.* "Angled up ... diagonally away" reads as
+  a straight tilt: the finger's face rises from the spine toward its free end, which is the
+  same over the overlap whether the teeth are bent at the spine or the comb is tilted. A bend
+  partway lies between flat and that, and adds no end to test. The angle is the least-known
+  input and is bracketed below 20 degrees too. Where a late gap sits, nothing held says, so the
+  test takes two ends: the paper gap at the reed tip, or at the spine with only the teeth bent.
+  The range is reeds 1 to 20 (the one bass pickup part; the section that rests below the band).
+  A strip average of the law over the overlap is adequate for a test. It holds the onset to
+  about 1 dB of hammer speed; it can miss the soft level and H5 and up by several dB, because
+  those come from the first millimetre at the tip, where the field is least 2D. The 3D end
+  correction is a whole-finger correction for a flat finger, so it is bracketed: left off, with
+  the angle read against a flat strip, or applied per slice. One law with mode 1's shape is
+  adequate for the fold's onset and depth, not for the attack or H6 to H8: a tilt weights the tip,
+  where mode 2 is large and of one sign. Its expectation is registered below.
+
+**The angled-finger test, registered 2026-12-01 before any table is made, build run or read.**
+Report-only: nothing is picked, no default moves, the shipped tables and the installed build
+stay as they are, and the result decides no era.
+- *The law.* A bass reed meets its fingers over L_o from its tip: 8.9 mm at reeds 1 to 14 and 8.5
+  mm at 15 to 20, the record's scaled photo read. The test's law averages the section's law
+  over N slices of that overlap:
+
+  ```text
+  C_θ(x) = mean over d in [0, L_o] of C(x·φ(d) − g0 − h(d))
+  ```
+
+  Here d is the slice's distance from the reed tip, and x is the reed's displacement at the
+  finger region as the engine has it (the mode-shape average over 2 to 8 mm from the tip). φ(d)
+  is mode 1's shape re that average, from the model's own beam solve for that note. It is linear
+  along the overlap to 3e-4: from 1.107 at the tip to 0.917 at the free end at A1, 1.113 to 0.912
+  at C2, and 1.145 to 0.899 at C3. g0 is the shipped 0.085 mm. The law is made per note and
+  emitted on the shipped grid as T(u) = C_θ(u + g0), so that the engine's u = x − g0 meets
+  C_θ(x). A scratch tree loads it per note through a switch that changes nothing when unset.
+- *The ends,* each reported, none picked:
+  - *Angle θ:* 10, 20 and 30 degrees.
+  - *Where the paper gap sits:* (a) at the reed tip, h(d) = d·tan θ; (b) at the spine, with the
+    flat comb's spacers kept and only the teeth bent, h(d) = (g + d)·tan θ, where g, the tip to
+    the spine, is 2.0 mm at reeds 1 to 14 and 3.5 mm at 15 to 20.
+  - *The 3D end correction:* (1) left off: the angled strip against a flat strip (θ 0, the same
+    φ), both on the 2D tables that preceded the correction, for the angle's like-for-like
+    effect; (2) applied per slice, on the shipped tables. The shipped law (B) stands beside
+    them as the anchor, and the flat strip on the shipped tables reports what the φ average
+    alone moves.
+  - *Notes:* A1 and C2 (reeds 1 and 4) and C3 (reed 16), reported apart, so that a narrower
+    reed range reads off without a rerun.
+  - That is 14 laws per note: 3 angles × 2 gap ends × 2 corrections, and the two flat strips.
+- *Not modelled, disclosed:*
+  - A vertical cut through a tilted finger is t_p / cos θ tall (1.29 to 1.47 mm). The strip
+    keeps the shipped 1.275 mm, because no 2D table at those thicknesses spans the full reach.
+    The record sizes the whole finger-thickness band (0.85 to 1.7 mm) at 1 to 2 dB.
+  - Slices that fall outside the tables' ±12 mm are held at the end knot, as the engine holds
+    them. The share of slice samples beyond it is reported, with the law's slope there.
+  - Every mode takes mode 1's shape along the finger; part 2 below lifts this.
+- *Known answers, run first; no read is made if one fails:*
+  - With the switch unset, the scratch bench reproduces B's render sample for sample (A1, C2 and
+    C3 at MIDI 64).
+  - The tool's flat law with φ 1 on the shipped tables reproduces the shipped knots within 1e-12
+    of range. Loaded through the switch, it reproduces B's render within −140 dB of its peak at
+    the same three strikes.
+  - `tools/fold_onset.py`'s own known answer.
+  - N against 2N slices: no fundamental at any velocity read moves by more than 0.1 dB.
+- *The read:* `tools/fold_onset.py` on the rest-gap report's grid (every second MIDI velocity
+  from 2 to 126, and 127) at A1, C2 and C3, per law:
+  - (1) the onset: the velocity at which the fundamental peaks, in hammer speed through the
+    velocity map, and its move in dB of speed from the anchor. The anchor is B for the
+    corrected laws and the flat strip for the uncorrected ones;
+  - (2) the depth: the fundamental at MIDI 127 below its peak;
+  - (3) the first velocity at which a harmonic overtakes the fundamental;
+  - (4) the level side effect: the fundamental against its anchor at MIDI 16, 32, 48, 64 and 127.
+- *The physics review's expectation,* registered before anything is run; it applies to gap end
+  (a) with either correction, and is reported met or missed per item and note:
+  1. The onset moves up at every note and angle (about 95 %).
+  2. By +6.5 to +10 dB of hammer speed at 20 degrees and +8 to +13 at 30, met at 2 or more of
+     the 3 notes (about 65 %). That is A1 at MIDI 58 to 79, C2 at 62 to 83 and C3 at 82 to 103
+     at 20 degrees; A1 at 67 to 97, C2 at 71 to 101 and C3 at 91 to 121 at 30. At 10 degrees,
+     +3 to +6.5 dB, a bracket. Gap end (b) adds 2 to 4 dB at reeds 1 to 14 and 3 to 6 at 15
+     to 20.
+  3. The fold is shifted, not softened (about 60 %). Past its new peak the fundamental falls at
+     B's own rate, 0.86 to 0.94 dB per dB of speed, so the depth to MIDI 127 is that rate times
+     the speed left past the new peak, within 2 dB at 2 or more notes. At 20 degrees, A1 7 to 11
+     dB, C2 7 to 10, C3 3 to 7; at 30, A1 5 to 10, C2 4 to 9, C3 1 to 5.
+  4. Against flat, the soft bass fundamental falls by more than 6 dB at 20 and 30 degrees, and
+     at MIDI 127 it rises 8 to 13 dB (about 70 %). So any listening comparison mixes "less bark"
+     with "quieter bass" unless levels are matched.
+- *Part 2, registered before it runs, after part 1 is read:* the per-slice displacement from all
+  seven modal coordinates, offline, beside the single law on the same quantities, with the
+  attack and H6 to H8, and N against 2N slices (0.5 dB). Any adoption would need it, and the
+  era decided.
+- *A listening build is not part of this registration.* One for the maintainer is registered on
+  its own, at a labelled point in the bracket, with item 4's level change stated beside it.
 
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
