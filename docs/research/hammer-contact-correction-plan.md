@@ -272,6 +272,50 @@ from the download.
   (`render-midi --track 1`); the stage 8-10 listening sets rendered all of its tracks (never
   heard).
 
+### The one table change on defaults: scope and order (2026-12-02, for both reviews; nothing run)
+
+Decision 1 as amended: the change goes ahead without the technician's answers. This block fixes
+what it carries and in what order; the field solves get their own registration (known answers,
+tests, cost) once both reviews have corrected this one, and the construction, engine and
+attribution a second, as the candidate law's did [log L12385-12460, L12770]. No candidate
+instrument is ported; the branch's instrument (1371) and the velocity map stay.
+- **What it carries,** each item sized and attributed on its own (coupled items in both orders):
+  1. *Side gaps:* reeds 21-42 0.203 mm and 43-64 0.152 mm (measured); reeds 1-14 0.237 and
+     15-20 0.203 mm (the physics review's narrow end, a default).
+  2. *The bass shield:* notched, 1.0 mm thick, notch 5.45 mm, underside 4.4 mm over the pickup's
+     top (the read's centre; 2.8 and 6.8 mm as reports), fixed to the bar: under the lift the
+     finger ends rise toward it.
+  3. *The top:* the 12.7 mm plate goes wherever it stands for no part; a converged open top
+     replaces it (192 mm in 2D, by the shield sizing's test).
+  4. *Faces at 108 mm* in the 3D end terms of every section (a numerical fix to the stated
+     model).
+  5. *Spine 20 mm* (the reports'; 10 and 30 mm as a report); *tip gap 2.0 mm* (shipped, unmeasured;
+     the reads 1.5-3.9 mm as a report); *the lower closure,* the near plane standing for a
+     near-extreme rim (the rim set as a report).
+  6. *The bass blank at t_r 0.610* in every bass solve (applied c7d20a5).
+  7. *The lift* (p.34's full 1/16 in, spine held) regenerated on the new bass tables, with each
+     strip slice at its own height under the fixed shield.
+  8. *The middle and treble shields:* sized first under a bar registered before the read (the
+     methods review's offer: attack at MIDI 32/64/100/127 under 0.3 dB, the onset within one
+     step) at their read heights (middle about 6 mm; treble 3.0-4.5), the whole range, ff
+     included; omitted where every reed is under it, otherwise carried.
+- **After the tables:** the engine's tables and voiced law regenerated; the level anchor re-held;
+  every registered check re-scored, criterion 2 re-read (every verdict to date was read under the
+  12.7 mm plate); the attribution table; the changelog with its porters' section; the plugin
+  rebuilt and installed; the maintainer's listen optional.
+- **Order (proposed):** the bass 2D shielded sections at t_r 0.610 and the narrow gaps (4.4 mm,
+  the reports' heights, the lift's heights), with the grid-step and top tests; the bass 3D end
+  terms under the shield (faces 108); the middle and treble shield sizing; the middle and treble
+  3D end terms at 108 mm; then construction, engine, attribution.
+- **Open for the reviews:** (a) the lift under a fixed shield: tables at intermediate heights now,
+  or the bracket first (the shield riding with the fingers against 1.6 mm closer everywhere);
+  (b) t_r 0.610 under the shield: re-solve in full (this work's lean) or carry the shield's 0.51
+  change onto the 0.610 base; (c) which checks re-score, and whether stage 11's step-3 re-run
+  still applies with no candidate ported; (d) the middle and treble bar; (e) anything missing.
+- **Cost (rough):** the candidate's solves took about 40 minutes (3D) and 3 hours (2D); with
+  t_r, the lift's heights and the middle and treble sizing, about 4 to 6 hours, run as
+  resumable user units, two at a time, niced, each run's cost stated as it starts.
+
 ### Levers named, none tested in a build
 
 [log L16748-16755, L15456-15477, L16808-16844]
@@ -319,6 +363,11 @@ retrain waits" (L293) means ruling 6.
 1. **Side gaps (2026-11-26):** the technician's figures replace the 140B's for reeds 21-64 (21-42
    at 0.203 mm, 43-64 at 0.152 mm). The engine's tables change once, after the technician's
    bass-gap answer, with one attribution table; not yet done. Reeds 15-20 sit at both bracket ends.
+   **Amended 2026-12-02** (verbatim: "We can't wait on techs, go ahead"): the one table change
+   goes ahead without the technician's answer, on labelled defaults (the bass side gaps at the
+   physics review's narrow end, 0.237 / 0.203 mm; the shield at the read's centre, 4.4 mm, with
+   2.8-6.8 carried); a measured figure that arrives later replaces its default. Still one change,
+   one attribution table, registered with both reviews before any solve.
 2. **The corrected mode-2 statistic waits for the at-strike level, no fallback.** Report-only since
    decision 6; the request to the Sensor's maintainers was withdrawn 2026-12-01 (it gated nothing).
 3. **The 2026-11-24 "criterion 2 does not block" call does not cover choosing a candidate:** where
