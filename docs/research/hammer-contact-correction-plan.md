@@ -15246,6 +15246,11 @@ run or the build is handed over). The maintainer asked to hear the angled finger
         volume network); the voice inside differs, which is what is measured;
       - a consistency check: the branch's and the angled build's figures at A1, C2, C3 and E3
         equal the 20-reed read's (the same reader on the same benches).
+      - *Added after the fundamental's figures were seen* (disclosed). On a folded note the
+        harmonics carry much of the level, so the fundamental alone can misstate loudness. So
+        the whole signal's RMS is read too, over the same window (20 to 250 ms), with the same
+        render settings, notes and velocities, by the Sensor's capture RMS. It is report-only,
+        and it is registered here before it is read.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
