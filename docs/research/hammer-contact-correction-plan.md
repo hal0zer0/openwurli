@@ -116,8 +116,9 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
 ### The bass tables at t_r 0.610 (applied c7d20a5)
 
 [log L16602-16692; `local-docs/pickup-rev/bass/` (`regen.py`, `regen_*.json`)]
-- T's tables (`local-docs/pickup-rev/treble/t_tables/pickup_tables_full.rs`: h 0.0025 mm, 511
-  knots, the full 51-knot 3D end correction in both bass sections) replace the bass sections of
+- T's tables (`local-docs/pickup-rev/treble/t_tables/pickup_tables_full.rs`: h 0.0025 mm, 421
+  knots (0.025 mm over ±3, 0.1 beyond; the 0.51 tables had 511), the full 51-knot 3D end
+  correction in both bass sections) replace the bass sections of
   `pickup_tables.rs`, and the voiced law is regenerated from them by the unchanged generator (the
   test in `pickup.rs` requires a voiced law's t_r to equal its section's, so base tables and voiced
   law move together). Notes above reed 20 render bit-identical.
@@ -380,10 +381,15 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
     interpolant; which one is named before the run. The bracket is expected to fail (on the
     flat comb 4.4 against 2.8 mm differs by 1.5 dB at 2.6 mm of swing and 7.6 dB at 4.5), so
     the slice model is budgeted from the start.
-- **Next:** registration 1 (the solves), to both reviews before any run.
-- **Cost (rough):** the candidate's solves took about 40 minutes (3D) and 3 hours (2D); with
-  t_r, the lift's heights and the middle and treble sizing, about 4 to 6 hours, run as
-  resumable user units, two at a time, niced, each run's cost stated as it starts.
+- **Registration 1 (the solves), registered 2026-12-02, with both reviews; nothing run.** Full
+  text and every table as data in `local-docs/pickup-rev/onechange/` (`REGISTRATION-1.md`,
+  `reg1.py`). Every planned grid was checked on its lattice at registration and all pass.
+  - *Settings:* the tables that size or attribute are made at the reduced settings; the tables
+    that ship are re-solved at the shipped settings (rule 4).
+  - *What it adds:* the 3D tool's lifted finger (for the lift check) and the generator's
+    per-slice clearance, each with its known answers.
+  - *Cost:* about 17 hours, plus about 15 for the shipped-grade re-solve. Whether that re-solve
+    is needed is a question to the methods review.
 
 ### Levers named, none tested in a build
 
