@@ -169,9 +169,7 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   ever before, but I do still feel that the bass is weaker than I'd expect. It may just be human
   error, but since I know wurli sound pretty well, I'd like to keep investigating where
   reasonable." The first clause is their judgment; the bass is a note, pointing where the budget
-  does. **Next:** the physics review's reading of what sets the low bass's fold depth at mf (swing
-  per velocity, the band geometry, the law's shape), which inputs are evidenced, and which
-  measurement would decide; then any lever, registered.
+  does. The physics review's reading of what sets the low bass at mf is the next block.
 - **The input network as the leading suspect** (the maintainer finds it plausible): a one-pole
   high-pass at `PICKUP_FC` 880 Hz from the drawn parts (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at
   110, −12.4 at 220, −11.0 at 262, flat above about 3.5 kHz), so a real 200A has it too. Its corner
@@ -193,6 +191,45 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
   more from equal loudness at 55 Hz against 220 Hz. 0.9.1's `output_scale` evened every note to C4
   at the same velocity, standing in for an ear-even instrument (manual §18: voiced by ear,
   downward only), which evens what is heard, not H1 (about 60 %).
+
+### The low bass at mf: the physics review's reading
+
+(2026-12-02; its toy law sits within 2.5 dB of A1's transduction on the branch and 1 dB on the flat
+law; the figures below are checked against `budget_score.json`)
+- **At MIDI 64 the low bass barely folds.** A1's transduction falls 2.4 dB from MIDI 16 to 64 (−8.5
+  → −10.9), then 11.0 more by MIDI 100 and 18.9 by 127. From 16 to 64 the treble's swing grows 11.2
+  dB more than A1's, so about 80 % of A1's loss against the treble from soft to mf is swing; from
+  64 to 127 the fold takes 18.9 of 22.9 dB. C2 likewise (swing 11.2, fold 1.7 from 16 to 64).
+- At mf A1 is past the overlap's cap (g0 + t_r, about 0.7 mm; passed by MIDI 16 at about 1.0 mm), so
+  its level is the plateau's height against the treble's ramp: the 8.5 dB static gap at MIDI 16.
+- The treble's faster swing growth is the felts' pulse factor (the contact shortening against the
+  period; contact time goes about as v^−0.48), so the 65-84 reference rides on the middle and treble
+  felts. A harder treble felt would lift the treble mostly at soft and leave the mf deficit about
+  as it is (inference).
+- *Levers on A1's H1 at MIDI 64, by the toy law:* the lift: flat −5.0 dB, 1/32 in −1.5 (the full
+  lift is the best of the three); t_p 0.85 / 1.08 / 1.44 / 1.70 mm (the branch 1.275): −1.5 / −0.6 /
+  +0.5 / +1.0 (the held band; one 214 photo 1.25-1.55); t_r .022: −0.8; swing −2 / +2 dB: −0.2 /
+  −1.1; g0 and edge softness under 0.05. The side gap is outside the toy: plateau and ramp both go
+  about as 1/g_s, so the balance goes as g_s(treble) / g_s(bass).
+- *The side gaps in hand point the other way:* decision 1's measured gaps for reeds 21-64, with
+  the bass at the 140B's, put every bass key 1.18-1.22 dB lower against C4 (Section 4, the pickup
+  law); at the bass bracket's narrow end (0.237 / 0.203 mm) the bass keeps its ratio to reeds 21-42
+  and loses about 0.9 dB to reeds 43-64 (arithmetic, 1/g_s). No gap in hand raises the bass against
+  the treble.
+- *What would decide at mf, ranked* (all already on the held technician list or the open drawing
+  lead; nothing new to ask): the comb's slot and reed widths per section (the bass side gaps,
+  calipers); the finger stock (about ±1.5 dB; drawing 201880); a real bass swing at a stated speed
+  (decides the f-ff fold, not mf); the bass hammer mass (through swing only).
+- **Where "mf" lands is the map's convention, not a measurement:** MIDI 64 is 0.85 m/s, 80 is 1.16
+  (a grand's mf), 100 is 1.72; A1 folds from MIDI 50 (0.65 m/s). Between MIDI 64 and 100 the fold
+  costs A1 11 dB, so the velocities the maintainer plays at decide which account they hear: the
+  plateau against the treble's ramp (to about MIDI 64) or the fold (above).
+- **So no lever is ready to register.** At mf each is at its evidenced setting (the lift), inside a
+  held band where choosing an end because it helps the bass is tuning (t_p, the bass gap bracket),
+  or waits on the technician (the gaps). At f-ff the fold's depth rests on the swing per speed (one
+  A1 strike), the map's convention and the law's large-swing tail (shield, rim, lower closure:
+  Section 6, the one table change). **Next:** the velocities the maintainer plays the bass at
+  (asked); then, if useful, the branch's bass H1 against the treble at those velocities.
 
 ### Levers named, none tested in a build
 
@@ -772,8 +809,10 @@ L13083-13087]
 
 ## 6. Open questions and what each waits on
 
-- **The bass** (Section 2): the t_r 0.610 regeneration first, then the levers; criterion 2 is
-  unread on the voiced law.
+- **The bass** (Section 2): t_r 0.610 applied; the stage budget and the physics review's reading
+  find no lever ready to register; next, the velocities the maintainer plays at. Criterion 2
+  through the voiced law reads C2 +2.07 dB (Section 4); which law a future gate reads through is
+  the maintainer's call at the next candidate choice.
 - **Check P's H8 at C3, MIDI 32:** 0.25 dB over the 3 dB bar, on a component 65.9 dB down; an
   adoption beyond the maintainer's call needs a per-slice evaluation or a ruling. [log
   L16572-16586]
