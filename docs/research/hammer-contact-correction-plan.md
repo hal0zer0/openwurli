@@ -307,11 +307,67 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
   the reports' heights, the lift's heights), with the grid-step and top tests; the bass 3D end
   terms under the shield (faces 108); the middle and treble shield sizing; the middle and treble
   3D end terms at 108 mm; then construction, engine, attribution.
-- **Open for the reviews:** (a) the lift under a fixed shield: tables at intermediate heights now,
-  or the bracket first (the shield riding with the fingers against 1.6 mm closer everywhere);
-  (b) t_r 0.610 under the shield: re-solve in full (this work's lean) or carry the shield's 0.51
-  change onto the 0.610 base; (c) which checks re-score, and whether stage 11's step-3 re-run
-  still applies with no candidate ported; (d) the middle and treble bar; (e) anything missing.
+- **The reviews' answers (2026-12-02), which govern both registrations:**
+  - *Split:* two registrations. The first lists every table the attribution needs, intermediate
+    states included. The second is fixed before any render on the new tables is read; after it
+    nothing is re-solved or adjusted except after a failed known answer, recorded as failed as
+    registered.
+  - *The lift under the fixed shield* (physics): a family of 2D sections by finger height h_f
+    (reed-finger gap g0 + h_f, finger-shield 4.4 − h_f); h_f 0.29-1.59 mm on reeds 1-14,
+    0.46-1.59 on 15-20; tables at h_f 0 / 0.4 / 0.8 / 1.2 / 1.6 mm, interpolated per slice. The
+    bracket (4.4 against 2.8 everywhere) runs first as a sizing on tables solved anyway, and
+    replaces the slice model only if its spread is under 0.3 dB at every cell. If interpolated,
+    one held-out height solved directly matches the interpolation within a bar fixed first. One
+    3D check, the lifted shielded R01_14 against the strip law with the flat shielded end term,
+    at u = 0, t_r, t_p + t_r (1.885 mm) and where the reed's top meets the shield (5.675 at 4.4,
+    4.075 at 2.8), the notch resolved there (at 2.8 the reed meets the shield at 4.2 mm of
+    swing, inside the left hand's f band).
+  - *t_r 0.610:* re-solved in full under the shield; `cand_44d`'s change at 0.51 is reported
+    beside the new one's at 0.610.
+  - *Middle and treble:* the shield's underside about 6.0 mm (middle; 7.05 top-to-top in one
+    frame) and 3.0-4.5 (treble, unvalidated); 1.0 mm thick; the notch scaled to the bass's
+    clearance of 0.8 mm a side (4.67 and 4.11 mm; 5.45 as a report). Sized at the read's low end
+    on the new tables, the shield the only difference. The bar: H1 at the source tap (through
+    the law on held reed taps; its known answer, one engine cell per section within a stated
+    float bar) and attack RMS at the chain tap, per reed 21-64 at MIDI 32/64/100/127, each
+    |Δ| under 0.3 dB, the onset within one step. Decided per section (one reed over carries the
+    section); passing at the centre but not the low end carries the shield at the centre with
+    its band. It can run beside the bass.
+  - *Added:* the pitch (the stored tables use a 12.0 mm cell; a shipped notched table is made at
+    the read pitch, 14.06 mm read on another unit or the key pitch 13.75 mm, the physics
+    review's to set before registration 1); the 3D axis builder's ending settled before the 3D
+    end terms; the voiced generator's per-slice clearance under the fixed shield.
+  - *Attribution, one table:* the base is the branch as built, by sha (Lift16 on the t_r 0.610
+    tables, the 12.7 mm plate, gaps 0.267 / 0.229 mm, faces at 12 mm, the 12.0 mm cell). Each
+    item reads branch value → new value; an unchanged item is a label, not a row. The numerical
+    fixes first (faces at 108, the axis builder's ending), then the model items, the anchor's
+    re-hold last with every row before it read without it. Both orders: shield × top, shield ×
+    pitch, shield × lift. Shield × lower closure stays one item for H1 (the closure does not
+    change; the rim set a report). Side gaps one order. A measured figure arriving later is its
+    own attributed change; no default moves except by a measurement.
+  - *What re-scores, by rule:* every term whose dependency entry includes the pickup tables or
+    the voiced law (criterion 2 at C2 and C4, the 20 bass onsets, the seams 14|15, E3|F3, 20|21
+    and 42|43, check P, the voicing rule's closure and the stage budget as reports); any term
+    outside says so. Criterion 2 is read through both the flat and the voiced new law,
+    labelled, no choice; each figure names its side-gap set and anchor.
+  - *Stage 11 is not re-run:* nothing is chosen. Stages 8-11's pools and stage 11's candidate
+    and corners were identified under the 12.7 mm plate law; a later candidate choice
+    re-identifies under the then-current law, its gate law registered first. 1371's margins
+    re-score as reports; its flat-law fail stands as history.
+  - *Known answers, in order:* the base solver reproduces the branch's bass sections at sampled
+    knots, bit-exact; the shield option at the old settings reproduces `cand_44d`'s stored
+    sections; the middle and treble frame (unshielded at shipped settings reproduces R21_42's
+    and R43_64's raw tables, bit-exact) before any shielded solve there; the open top per
+    geometry, re-tested unshielded; the grid step per section; the generator (clearance equal
+    across slices reproduces the old output, bit-exact); the criterion-2 tool on the base
+    reproduces C2 +2.072 (voiced) and the flat corner (C2 −0.111, C4 +1.4499).
+  - *The physics review's guesses, registered before any solve* (H1, tone window, chain; the
+    whole change against the branch, lifted, at 4.4 mm): E1, at MIDI 64 every bass reed within
+    ±1 dB (about 65 %); E2, at MIDI 100 a fall growing with swing, about −0.5 (E3) to −3.5 dB
+    (D2), each within ±1.5 (about 50 %); E3, the lifted shield's effect smaller than the flat
+    comb's (about 70 %); E4, C4 moves under 0.5 dB from the middle shield (about 60 %); the
+    treble shield fails the bar at ff at 3.0 mm and passes at soft (about 60 %).
+- **Next:** the pitch, from the physics review; then registration 1.
 - **Cost (rough):** the candidate's solves took about 40 minutes (3D) and 3 hours (2D); with
   t_r, the lift's heights and the middle and treble sizing, about 4 to 6 hours, run as
   resumable user units, two at a time, niced, each run's cost stated as it starts.
