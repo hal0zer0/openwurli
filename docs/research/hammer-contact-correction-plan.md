@@ -15509,6 +15509,44 @@ run or the build is handed over). The maintainer asked to hear the angled finger
   it adopts nothing. Every listen so far was speaker-bypassed, so the physics review's Q3 item 4
   (a 200A's speaker radiating little bass fundamental) applies to a real 200A, not to what the
   maintainer heard.
+- **A keyboard-evenness read under §18, registered 2026-12-01** (the physics review's proposal,
+  designed by the methods review; report-only, no bar, nothing picked).
+  - *What it can and cannot say.* §18 binds adjacent notes ("uniform and consistent", loud and
+    soft notes "eliminated"), and its means work downward. So the read finds the steps a voicer
+    would have removed, and the side they would be removed from. It does not bind the
+    bass-to-treble tilt: a smooth slope passes §18 and can still be "bass weak". It says
+    nothing about where the bass should sit overall. Volume only; §18's tonality and ring time
+    are not read.
+  - *Builds:* the branch, the angled build and 0.9.1, each on its own bench (as the level
+    reads). 0.9.1 carries a per-note output scale, so its evenness is partly calibration by
+    construction; reading it under §18 says nothing about physics and shows only what a
+    levelled build looks like. The branch and the angled build carry no levelling.
+  - *Notes and velocities:* every key, MIDI 33 to 96, at MIDI 32, 64 and 100.
+  - *Two taps, K-weighted* (the Sensor's loudness mode, 20 to 420 ms, each capture scaled by a
+    common +30 dB and written as 32-bit float, as for the fader read):
+    - (a) the preamp tap (volume 0.80, speaker 0, no power amp, MLP off);
+    - (b) the full chain at the plugin's defaults, labelled "speaker bypassed, as heard": volume
+      0.80, power amp on, speaker 0, MLP off. The tremolo is off: the plugin's default depth is
+      0.5, but the bench renders without it, and it is a modulation, not a note's level. The
+      bench omits the engine's C-9 pole above its base rate (up to 0.24 dB at 10 kHz).
+  - *A spectral column at every note:* the fundamental's share of the level (the Sensor's H1
+    track, power mean over the same window, against the capture's RMS), so a loudness model can
+    be applied later where adjacent spectra jump. Within a semitone a smooth weighting largely
+    cancels; where spectra jump (the angled/flat junction, the table boundaries) it does not.
+  - *The reading rule, per build, tap and velocity:*
+    - every adjacent step (F3 included), in dB, with the louder side named;
+    - the largest few, ranked;
+    - each step flagged if it sits at a table boundary (reeds 14|15, 20|21, 42|43: MIDI 46|47,
+      52|53, 74|75) or the angled/flat boundary (the angled build's 52|53). Boundary steps are
+      partly the model's piecewise geometry (one measured row per range), not physics;
+    - each step's sign across MIDI 32, 64 and 100. A step that changes sign with velocity (the
+      angled junction's runs −2.9 to +4.3 dB in the fundamental) is not one a single fixed bend
+      removes, and is said so.
+  - *No tolerance.* None is sourced, and one set now would be chosen with the levels in view. A
+    sourced tolerance, if the source holder finds one, is applied as sourced.
+  - *What it feeds:* whether the model needs a voicing stage, and where. That is a model question
+    for the physics review and the methods review, with the per-note levelling's retirement in
+    view. It is not a release question.
     - *The methods review's correction of its own sentence:* amendment C called the E3|F3 step
       "the largest change between adjacent notes in the build". The figures above show the
       build's step is smaller than the branch's existing step at soft, and larger only at MIDI
