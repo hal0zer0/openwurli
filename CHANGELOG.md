@@ -55,6 +55,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   C4 swells 0.3-0.9 dB less. At a medium touch, the low notes' third
   harmonic sits about 0.5 dB lower against the fundamental. Middle and
   treble notes decay at most 0.07 dB/s faster.
+- **The bass pickup fingers are voiced down.** The service manual's remedy for
+  a note that is too loud is to bend the pickup fingers' free ends up, away
+  from the reed, by up to 1/16 in. The bass reeds (A1 to E3) now have that
+  bend at its full 1/16 in, the spine held, so each finger rises at about
+  7.5-8.3 degrees. Each note's law is its section's field-solved law
+  averaged along the tilted finger; no new field solve. The bass barks later
+  in the velocity range (A1 from about velocity 48 instead of 20, E3 from 86
+  instead of 54) and is quieter, most at a soft touch: about 4-9 dB at
+  velocity 16 and 1-2 dB at 127. Chosen by ear as the hammer revision's best
+  setup so far; a richer bass is the next problem.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone

@@ -16726,6 +16726,35 @@ t_r following the blank, the last only once its design is settled by both review
     blank's evidence (the physics review's per-blank table), not on whether it helps the bass; and
     this known inconsistency, about a dB, is accounted for before a bass-level gap is credited to
     anything changed next.
+- **Next: the bass (a starting point for a fresh session, 2026-12-02).**
+  - *Where things stand.* Branch `treble-hammer`, tag `hammer-high-water-lift16` (9c16d1f). The
+    branch build is installed as "OpenWurli"; "OpenWurli 0.9.1" is installed beside it as the A/B
+    reference; the other listening builds are removed. Nothing is pushed.
+  - *The maintainer's problem statement:* the high-water mark "doesn't have very rich bass". "Rich"
+    is a listener's word, as "bark" is: measure and name the harmonics and levels (bass against
+    F3 and above, against 0.9.1, against the pre-lift branch) before treating any one of them as
+    what it means. Recordings are trend checks only.
+  - *Numbers already on record for the bass at the full lift (.024 in blank, shipped tables):*
+    RMS against the pre-lift branch A1 −3.9 / −2.6 / −3.3 / −1.7 / −1.2 dB and E3 −8.7 / −7.4 /
+    −3.2 / −3.0 / −1.7 (MIDI 16 / 32 / 64 / 100 / 127; L's levels); the fold's onset A1 / C2 / C3 /
+    E3 at MIDI 48 / 52 / 76 / 86; E3 minus F3 −1.2 / +1.2 / +1.4 dB (MIDI 32 / 64 / 100); 0.9.1 is
+    within 2.5 dB of the pre-lift branch from MIDI 64 up and much quieter at soft (the evenness
+    read's levels).
+  - *First, before any lever:* the tables and blank disagree (above). Settle t_r on the blank's
+    evidence (the physics review's per-blank table; the mode-2 lines and the A1 read), and carry
+    its ~1 dB in every attribution. T's full-correction tables at t_r 0.610 exist
+    (`local-docs/pickup-rev/treble/t_tables/pickup_tables_full.rs`); a voiced law on them is one
+    run of `tools/gen_voiced_pickup_tables.py` against those tables.
+  - *Levers the physics review has named, none tested in a build:* a narrower bass slot (side
+    clearance 0.27 to 0.20 mm, about +2.6 dB); the balance read the other way, the treble too hot
+    rather than the bass weak (the treble's levels rest on the hammer model's treble, itself open);
+    a whole-keyboard lower swing (≤ 2 dB) or a thicker bass finger (t_p outside the held band),
+    which move the fold's onset without the level cost. Its reading: the level the lift costs is
+    physical, and no gap setting voices it back. The factory's own account (US 2,974,555; EP Note
+    No. 8) says a bass sounds deficient at low listening levels, and the 200A's volume network has
+    no compensation for it.
+  - *How:* each lever is registered with both reviews before any read, with known answers first;
+    listening is optional, and a judgment or decision the maintainer gives stands as theirs.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
