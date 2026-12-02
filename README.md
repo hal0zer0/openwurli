@@ -13,6 +13,7 @@ OpenWurli is GPL-3.0, and other people have built on it. These are independent p
 | [Retromulator](https://www.discodsp.com/retromulator/) by DiscoDSP | Standalone, VST3, AU, AAX | Its Wurlitzer 200A core is a C++ port of OpenWurli's engine (currently the 0.9 core). The route for Logic and Pro Tools users. |
 | [TC Wurl](https://community.vcvrack.com/t/tc-wurl-by-twisted-cable/25876) by Twisted Cable ([source](https://github.com/Eurikon/TC-Wurl)) | VCV Rack 2 | A C++ port of OpenWurli as a Rack module, in the VCV Library. |
 | [Wurl for Akai MPC](https://sd88me.github.io/mpc-vst-plugins/index.html#p=wurl) ([source](https://github.com/saustin2010/mpc-vst-wurl)) | Akai MPC standalone (VST2) | Built from the "Wurl" Schwung module, itself a port of OpenWurli, with a touchscreen skin. |
+| [Wurl on Pung](https://pung.live/instruments/wurl/), brought to Pung by filliformes ([source](https://github.com/filliformes/wurl-move)) | Ableton Push 3 Standalone and Move; VST3 on Mac | The "Wurl" Schwung module, a port of OpenWurli, built and signed by Pung; also runs in the Pung Rack without a DAW. |
 
 **Built something on OpenWurli?** [Open an issue](https://github.com/hal0zer0/openwurli/issues) with a link and we'll add it to this list.
 
