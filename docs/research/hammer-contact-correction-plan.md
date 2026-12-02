@@ -15065,6 +15065,56 @@ N against 2N moved no fundamental by more than 0.07 dB. Files: `local-docs/picku
   carries: the era question is untouched, the angle is a gesture, the gap's place on a late
   finger is unknown, and the strip and the finger's vertical cut are approximations.
 
+**A listening build at one bracket point, registered 2026-12-01** (before any known answer is
+run or the build is handed over). The maintainer asked to hear the angled fingers.
+- *What is built.* A scratch build of this branch, whose engine is identical to the
+  hammer-contact branch at d748c1e (the branch adds this record and `tools/angled_law.py`
+  only). One change: bass reeds 1 to 20 (MIDI 33 to 52) each take a per-note law from
+  `tools/angled_law.py` at one labelled point of the bracket. The point is 20 degrees, the gap at
+  the reed tip, on the corrected (shipped) tables, with 64 slices and each note's own mode-1
+  shape. The engine uses it the way the test's scratch switch did: as the single law, in place of
+  the section's table in the pickup (`Pickup::new_for_note`, so the small-signal gate bound
+  follows it). The tables are compiled in, not read from a file. Reeds 21 to 64 and everything
+  else are held. The plugin gets its own name and IDs so it installs beside the branch's build
+  for a side-by-side listen. Nothing is committed to a branch; the build script stays local.
+- *Why this point, disclosed.* It is the middle angle, at the gap end the expectation was scored
+  on, in the bracket the branch's own tables belong to. It was chosen after the result was seen.
+  It is a label, not an estimate: the late pickup's angle and the gap's place are unknown.
+- *What the build does, stated before it is built.* The level anchor is one gain for every
+  note, so the law's level change reaches the ear as measured. At the test notes (A1 / C2 / C3,
+  at the preamp, against the branch):
+  - the fundamental at MIDI 16 is −6.4 / −6.8 / −8.7 dB, at MIDI 32 −4.5 / −5.0 / −7.5, and at
+    MIDI 127 +8.5 / +8.5 / +8.4;
+  - the fold's onset is at MIDI 64 / 68 / 86, not 20 / 24 / 44.
+
+  The bass reeds between the test notes were not in the test. Their onsets are reported after
+  the known answers, with no bar. H8 at soft velocities is the single law's; part 2 found it 1.4
+  to 4.9 dB under the per-slice path at MIDI 32, where it sits 39 to 69 dB under the fundamental.
+  No level-matched variant is built, since the level change is part of what the law does.
+- *Known answers, run before the build is handed over:*
+  1. The tables: the per-note tables emitted for MIDI 33, 36 and 48 are byte-identical to the
+     test's `shipped_tip_20` tables at N 64.
+  2. The tested law reaches the build. The listening tree's bench renders of MIDI 33, 36 and 48
+     at velocities 16, 32, 64, 100 and 127 (part 1's render settings) are bit-identical in f64
+     to the test's scratch bench with its switch set to those tables.
+  3. Nothing else moved. The same renders of MIDI 53, 60 and 96 are bit-identical in f64 to the
+     test's scratch bench with its switch unset.
+  4. The installed plugin is the one built: the installed binaries' SHA-256 match the build's.
+
+  A failed known answer is not passed by argument. It is recorded with its diagnosis,
+  re-registered and re-run, and the build is not handed over until all four pass.
+- *What a listen can do* (decision 8, and the methods review's ruling under principle 5). A
+  response counts only when the maintainer says they are certain. A certain response that the
+  build's bass is wrong rejects this point (20 degrees, the gap at the tip, corrected) as the
+  late pickup's geometry. It does not choose another angle, gap end or bracket, and nothing is
+  tuned toward it. A certain response that the build sounds right does not adopt it: adoption
+  rests on the era (which pickup the average 200A carries), decided on its own grounds. Any
+  other ear note is a symptom and is recorded as one. The listen is sighted, the maintainer knows
+  the expected effect from the result above, and the soft bass is also quieter. All three are
+  disclosed; none changes what a response can do.
+- *The listen:* bass reeds 1 to 20 (A1 to E3), soft to hard, on both builds, for as long as the
+  maintainer likes; no blind pairs.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
