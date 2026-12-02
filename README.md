@@ -16,6 +16,7 @@ OpenWurli is GPL-3.0, and other people have built on it. These are independent p
 | [Wurl on Pung](https://pung.live/instruments/wurl/), brought to Pung by filliformes ([source](https://github.com/filliformes/wurl-move)) | Ableton Push 3 Standalone and Move; VST3 on Mac | The "Wurl" Schwung module, a port of OpenWurli, built and signed by Pung; also runs in the Pung Rack without a DAW. |
 | [RF-EPiano](https://github.com/kalexis1994/rackforge-plugin-rf-epiano) for [RackForge](https://github.com/kalexis1994/rackforge) | RackForge (computer, phone, Raspberry Pi) | A RackForge plugin built on OpenWurli's DSP crate (vendored from 0.9.1), with a speaker blend, five factory programs and a continuous half-pedal. |
 | [Wurly Bird](https://github.com/chmaha/DSP-Ports-JSFX) by chmaha, in DSP-Ports-JSFX | REAPER (JSFX) | A JSFX port of OpenWurli 0.9.0, with half-pedalling and an optional 88-key range. |
+| [Atlas](https://blindproducers.org/atlas/) by Blind Producers ([source](https://github.com/BlindProducers/atlas)) | AU, VST3 (macOS, Windows) | An accessible synthesizer built on Vital, with full screen-reader support. Its OpenWurli oscillator and amp effect are a C++ port of OpenWurli 0.9.0, bit-identical to the Rust on macOS. |
 
 **Built something on OpenWurli?** [Open an issue](https://github.com/hal0zer0/openwurli/issues) with a link and we'll add it to this list.
 
