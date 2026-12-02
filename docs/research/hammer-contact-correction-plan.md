@@ -671,6 +671,22 @@ retrain waits" (L293) means ruling 6.
   recommendation (about 75 %): keep it at 4.4 mm as working geometry, carrying 2.8-6.8 mm on
   every bass figure at f and ff; without it the 12.7 mm plate stands for nothing (an open top,
   under 1 dB at f). The middle and treble shields are unsized.
+  - *The methods review's additions:*
+    - Every figure held is a flat comb's (no lift, no 3D term); on the branch's lift none is
+      held, with effects of both signs named. So "−2 to −7 dB at f" is cited as the flat
+      comb's, not the heard build's. At ff it is first-order whatever the lift does (inference).
+    - The guard binds the height too: 4.4 mm stays the read's centre under the working-geometry
+      rule, 2.8-6.8 mm a nuisance on bass figures at f and ff, never moved toward 6.8 because
+      the bass improves.
+    - A lossless simplification is legitimate where it is sized, and the middle and treble
+      shields are the place: omitting them is a sized approximation if a sizing registered
+      first shows every reed under a bar fixed before the read (the methods review's offer:
+      attack at MIDI 32/64/100/127 under 0.3 dB, onset within one step), at their read heights
+      (middle about 6 mm; treble 3.0-4.5, unvalidated) over the whole range, ff included. The
+      treble is sized, not assumed (its resting reed sits between fingers and shield).
+    - The 2D "unshielded" default's top is the 12.7 mm plate, so every criterion-2 verdict to
+      date was read on a geometry that is neither the 200A's nor a shieldless one; whatever the
+      one table change carries, they are re-read under it.
 - **Its effect** [log L11128-11218, L11678-11697, L12247-12252]: the tail asymmetry reverses sign
   for every member (2D −182 % at the centre); the height is first order (signed H1 ratio to the
   unshielded section at 3/5/7 mm of swing: 2.8 mm 0.563/0.087/−0.161; 4.4 mm 0.720/0.360/0.056;
@@ -905,7 +921,9 @@ L13083-13087]
   corner's spread about 0.065 dB/s.
 - **The one table change:** waits on the technician's bass gaps (decision 1) and the reviews on the
   spine, shield, rim and tip-gap family; the 3D axis builder's inexact ending is to be fixed,
-  attributed or kept checked; the middle section's shield effect is unsized; stage 11's layer 3
+  attributed or kept checked; the middle and treble shields are unsized (omitting them needs a
+  registered sizing under a fixed bar, Section 4); the bass shield at 4.4 mm with 2.8-6.8
+  carried; every criterion-2 verdict is re-read under whatever it carries; stage 11's layer 3
   waits on it. [log L10631-10643, L12346-12383]
 - **The rim and the shield, measured:** the rim's edge (the third read); premises A and B (a 200A
   bass bar with the comb off); the shield's height (a direct measurement, the maintainer's call);
