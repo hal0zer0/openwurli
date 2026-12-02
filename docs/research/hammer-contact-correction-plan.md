@@ -15798,6 +15798,52 @@ nothing picked).
     contact time, go to the treble hammer study.
   - The bench's printed swing at the pickup (three decimals of a mm) reads 0.000 to 0.019 mm in
     the top octave, too coarse to add anything here.
+- **The physics review's reading of the B6 result (2026-12-01): a comb of nulls in contact
+  length.** Its own expectation for the check was drafted but not sent, so nothing of it was
+  registered; it says that expectation would have missed both scored items.
+  - Mode 1 is smooth through B6 on the tables: at MIDI 94 / 95 / 96, the effective mass at the
+    crown centre is 1.38 / 1.18 / 1.17 g, m_h over it 0.86 / 1.00 / 1.01, and the pickup-to-crown
+    ratio 3.04 / 2.98 / 2.69. What the tip changes is mode 2 (5.08 f1 on 0.510, against 5.35 and
+    5.61) [T].
+  - With contacts of two to four periods, mode 1's residual is set by the pulse's two edges, and
+    they cancel when the contact runs about a whole number of periods plus a fixed fraction. So the
+    level against contact length has nulls about one period apart [textbook: the transform of a
+    two-edged pulse], partial ones, since the edges are unequal [inf].
+  - The record's C7 nulls (at MIDI 68 and 106) sit at a contact of about 2.94 and 2.03 periods,
+    scaled from this check's figures. B6's three read velocities give 2.88, 2.04 and, one period
+    further, 3.91. So B6 plausibly sits on the comb at each of them [inf, about 65 %], which fits
+    the tip moving it a few dB either way. 91|92 should read the same way: two notes trading
+    places across a null as velocity moves the contact [inf].
+  - The physics review's frame for the wider study (registered separately, below): mode 1's
+    swing at the pickup per unit speed is an impulsive factor (what a short pulse of the same
+    delivered impulse would leave) times a pulse factor P (the contact's length, shape and loss).
+
+**The null comb, registered 2026-12-01** (part 1 of the treble hammer study; report-only; the
+physics review's test and expectation, with scoring rules set here before the read).
+- *Read:* MIDI 94, 95 and 96 on the shipped instrument, every second MIDI velocity from 20 to
+  116, through the reference strike exactly as the B6 check's numerics run it (the generator's
+  `strike` at the port's settings, the velocity map's speed). Per cell: mode 1's amplitude after
+  the strike (dB), the contact time over the period, and the number of contacts.
+- *Known answer, run first:* at MIDI 32, 64 and 100 the read reproduces the B6 check's numerics
+  (`b6_numerics.json`) exactly, for all three notes.
+- *The expectation (the physics review's):*
+  1. B6 has minima within 6 MIDI of 32, 64 and 100, with recoveries of 6 dB or more between
+     them (about 60 %).
+  2. The minima fall at a common contact over the period on all three notes (about 2.0, 2.9 and
+     3.9, each within 0.1), putting A#6's about 6 MIDI lower and C7's about 6 higher (about 55 %).
+  3. The alternative: B6 reads uniformly about 12 dB low across the grid. Then the comb is wrong
+     and B6's own inputs are the cause.
+- *Scoring, set now:*
+  - a minimum is a grid point lower than both its neighbours;
+  - item 1 is met if B6 has a minimum within 6 MIDI of each of 32, 64 and 100, and between each
+    consecutive pair the highest point stands at least 6 dB above the higher of the two minima;
+  - item 2 is met if, for each of B6's three minima from item 1, A#6 and C7 each have a minimum
+    whose contact over the period lies within 0.1 of B6's there. The locations are reported
+    against 2.0, 2.9 and 3.9 and against the ±6 MIDI offsets, unscored;
+  - item 3 holds if B6 minus the mean of A#6 and C7 (dB) spans under 6 dB over the grid, with its
+    mean within 3 dB of −12.
+- Nothing is picked or changed; the result feeds part 2's registration (the impulsive factor and
+  P), which is written after this read and before its own.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
