@@ -16590,6 +16590,15 @@ t_r following the blank, the last only once its design is settled by both review
   and 0.610. In 3D every conductor face is exact at all 51 knots; the one line off is the far plane
   at u −11, where the reed's lower face reaches past −12 and the domain's end moves to −12.11 (0.51)
   or −12.21 (0.610): the same at both t_r and in the stored shipped corners.
+- **T's known answer re-scoped (the methods review, 2026-12-01), before any t_r 0.610 solve.** At
+  shipping settings the 2D solve runs about 52 s per knot per job (two jobs), so the full
+  reproduction (511 knots × 2 sections) would take about 7.4 h. Its first chunk, r01_14 at u −12 to
+  −3.1 (90 knots), reproduced the shipped file's total and mutual capacitance **bit-exact** at every
+  knot. The known answer is now that chunk plus a spread sample on both sections (r01_14 at u −3,
+  −2, −1, −0.5, 0, 0.5, 1, 2, 3, 6, 12; r15_20 at u −12, −6, −3, −2, −1, −0.5, 0, 0.5, 1, 2, 3, 6, 12),
+  bar bit-exact. The path after the solver is covered by the emit known answer already in the
+  assembly (the shipped raw solve file, through the shipped smoother at λ 1e-4 and the
+  normalisation, reproduces the shipped tables byte for byte). The t_r 0.610 solves stay full.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
