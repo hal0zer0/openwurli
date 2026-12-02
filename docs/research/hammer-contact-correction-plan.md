@@ -15755,6 +15755,18 @@ nothing picked).
     pitch. The finding goes to the treble hammer study, as the model's sensitivity to the tip at
     the top of the keyboard. Any change to the instrument is its own registered question for the
     physics review and the methods review.
+- **Known answer 1 failed as registered (2026-12-01).** The generator's output for the shipped
+  instrument is not byte-identical to the shipped `hammer_tables.rs`. Known answers 2 and 3 pass:
+  V0 renders byte-identical to the branch's bench at all 15 cells, and V1 to V4 change only their
+  changed note.
+  - *Diagnosis:* formatting only. The shipped file has been through rustfmt, the project's
+    formatter, and the generator writes some structs on one line that rustfmt splits. After
+    rustfmt (edition 2024) the regenerated file is byte-identical to the shipped one, and all
+    20,245 numeric literals are equal before it.
+  - *Re-registered, before the re-run:* known answer 1 is that the generator's output for the
+    shipped instrument, after rustfmt (edition 2024), is byte-identical to the shipped
+    `hammer_tables.rs`. Nothing past the known answers has run; the numerics check and the read
+    wait for it.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
