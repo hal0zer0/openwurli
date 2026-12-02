@@ -16429,6 +16429,40 @@ byte-identical to the branch's bench.
     degrees or less (at 20 to 30 degrees the angled test's part 2 found it inadequate for H8 at
     soft velocities; at this angle probably much less so, but unchecked); (c) the rule registered
     before its δ is read, which this run makes report-only.
+- **The bass voicing rule and the blank span: the result (2026-12-01).** Report-only; nothing
+  adopted. Every known answer passes (the tool's 20-degree spine laws reproduce the angled test's
+  tables byte for byte; E3 with its own table through the switch and F3 render byte-identical as
+  registered). Files: `local-docs/pickup-rev/treble/` (`voicing_ka.json`, `voicing_rows.json`,
+  `voicing_fold_*.json`, `voicing_steps.json`, `voicing_score.json`).
+  - **The manual's lever does not close the E3|F3 step within its range, at either blank.** E3
+    minus F3 (attack, chain; MIDI 32 / 64 / 100) at the full 1/16 in lift:
+    - at .024 in (shipped): −1.2 / +1.2 / +1.4 dB, from +6.1 / +4.2 / +4.5 unvoiced. It closes and
+      over-closes at MIDI 32 (from a 1.3 mm lift) but leaves E3 1.2 and 1.4 dB louder at 64 and 100;
+    - at .020 in (beam and tables agree): +2.1 / +3.5 / +3.5, from +7.7 / +6.1 / +5.5.
+    - So the closure does not rest on the mismatch: it fails at both, and by more at .020. The tilt
+      cuts soft more than loud, as the methods review said, so the velocities do not close
+      together.
+    - The physics review's expectation (the full range falls short at MIDI 64 or 100, about 55 %):
+      met at both blanks.
+  - *The bass at the full lift, .024 in, against unvoiced:*
+    - the fold's onset moves from MIDI 20 / 24 / 44 / 54 (A1 / C2 / C3 / E3) to 48 / 52 / 76 / 86;
+    - its depth at MIDI 127 falls from 17.1 / 16.2 / 12.0 / 9.7 dB to 12.1 / 11.2 / 6.4 / 3.9;
+    - the fundamental is −3.9 to −8.7 dB at MIDI 16, −1.8 to −7.5 at 32 and +5.6 to +6.3 at 127;
+    - the bass's internal steps stay small (14|15 from +1.7 / +1.5 / +1.4 to +0.7 / +1.5 / +1.5 dB;
+      every other internal step within 0.5 dB), so the one bend makes no new step.
+  - *At .020 in:* the unvoiced bass folds from the bottom of the velocity range (onset MIDI 2 at A1
+    to 40 at E3); at the full lift from 28 to 72.
+  - **The blank span** (E3 minus F3, unvoiced): .020 in +7.6 / +5.9 / +5.5; .022 +7.0 / +5.3 /
+    +5.2; .024 +6.0 / +4.1 / +4.5; .026 +4.7 / +3.2 / +3.5 dB. B1 met (monotonic, E3 louder as the
+    blank thins, at all three velocities); B2 met (the span is 2.9 / 2.7 / 2.0 dB, largest at MIDI
+    32).
+  - *What it shows, within its limits.* p.34's lever, at its documented range, moves the model's
+    flat bass in the direction the maintainer's certain statement describes (the fold's onset from
+    p to about mp, MIDI 48 to 52 at A1 and C2) and keeps the bass even inside itself, but does not
+    by itself remove the junction step at mid and firm touch. Under the physics review's reading,
+    either this model's junction step is larger than a real unit's (the blank, the t_r mismatch:
+    the step is 1.6 dB larger at .020 in, where they agree) or voicers used more than the end lift.
+    Nothing is adopted; an adoption would need the methods review's three prerequisites first.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
