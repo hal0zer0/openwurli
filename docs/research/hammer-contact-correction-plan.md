@@ -14968,6 +14968,103 @@ stay as they are, and the result decides no era.
   principle 5 (the methods review), an ear response can reject the bracket point it hears; it
   cannot choose the angle.
 
+**The angled-finger test: the result (2026-12-01).** Report-only, as registered; nothing picked.
+Every known answer passed under the amendment. N was 64, doubled to 128 for three laws (30
+degrees, the gap at the tip in both brackets, and the corrected law with the gap at the spine);
+N against 2N moved no fundamental by more than 0.07 dB. Files: `local-docs/pickup-rev/angled/`
+(`part1.json`, `score_part1.json`, `part2_rows.json`, `score_part2.json`).
+- *Part 1, the onset* (the velocity at which the fundamental peaks; MIDI, then its move in dB of
+  hammer speed from the bracket's anchor). B peaks at MIDI 20, 24 and 44 (0.36, 0.39 and 0.58
+  m/s). The flat strip on the shipped tables peaks one grid step earlier (−0.34 dB) at all three,
+  with levels within 0.2 dB of B: that is the φ average alone.
+
+  | Law | A1 | C2 | C3 |
+  |---|---|---|---|
+  | corrected, gap at tip, 10° | 44 (+4.1) | 48 (+4.1) | 68 (+4.1) |
+  | corrected, gap at tip, 20° | 64 (+7.4) | 68 (+7.4) | 86 (+7.1) |
+  | corrected, gap at tip, 30° | 80 (+10.1) | 84 (+10.1) | no peak by 127 |
+  | corrected, gap at spine, 10° | 54 (+5.7) | 58 (+5.7) | 84 (+6.8) |
+  | corrected, gap at spine, 20° | 76 (+9.5) | 80 (+9.5) | no peak by 127 |
+  | corrected, gap at spine, 30° | 94 (+12.5) | 98 (+12.5) | no peak by 127 |
+  | uncorrected, gap at tip, 20° | 64 (+7.8) | 68 (+7.8) | 86 (+7.4) |
+  | uncorrected, gap at tip, 30° | 78 (+10.1) | 82 (+10.1) | no peak by 127 |
+
+  The uncorrected laws move within 0.5 dB of the corrected ones at every angle and gap end
+  (10 degrees: +4.4, +4.4 and +4.1 at the tip; at the spine, +6.1, +5.7 and +7.1 at 10 degrees and
+  +9.8 and +12.5 at A1 and C2 at 20 and 30).
+- *Part 1, the depth, the overtake and the levels* (gap at the tip; the fundamental against the
+  bracket's anchor):
+  - Depth at MIDI 127 below the peak: B 17.1, 16.2 and 12.0 dB. Corrected: 7.9, 7.0 and 2.2 at 20
+    degrees; 3.9, 2.9 and 0.1 at 30.
+  - The first velocity at which a harmonic overtakes the fundamental: B 44, 48 and 70. Corrected:
+    92, 96 and 118 at 20 degrees; 110, 114 and none at 30. (Part 2 grades this read adequate.)
+  - The fundamental at MIDI 16 / 32 / 127 against B, corrected, at 20 degrees: A1 −6.4 / −4.5 /
+    +8.5 dB, C2 −6.8 / −5.0 / +8.5, C3 −8.7 / −7.5 / +8.4. At 30 degrees: A1 −9.0 / −7.1 / +11.4,
+    C2 −9.4 / −7.6 / +11.4, C3 −11.3 / −10.2 / +9.4. The uncorrected bracket is within 0.8 dB of
+    these.
+  - The fall rate past the peak: B 0.94, 0.93 and 0.86 dB per dB of speed. The uncorrected flat
+    strip: 0.99, 0.98 and 0.91. The shipped flat strip: 0.93, 0.92 and 0.85.
+- *Part 1 against the physics review's expectation* (gap at the tip, scored per bracket and
+  angle):
+  - Item 1 (the onset moves up): **met** in both brackets.
+  - Item 2 (its size): **met** in both brackets at both angles. At 20 degrees all three notes fall
+    inside the window. At 30 degrees A1 and C2 do, and C3 has no peak by MIDI 127, a miss. No
+    result sits at a window's edge.
+  - Item 3 (shifted, not softened): **missed** in the corrected bracket at both angles. At 20
+    degrees the depths 7.9, 7.0 and 2.2 dB lie between B's rate (10.0, 9.4, 6.0) and half of it
+    (5.0, 4.7, 3.0); A1 and C2 are nearer B's rate but more than 2 dB from it, and C3 is nearer
+    half. At 30 degrees the depths 3.9 and 2.9 sit at half the rate (3.7, 3.4). In the
+    uncorrected bracket it is **met** at 20 degrees (A1 8.5 and C2 7.5 dB, within 2 dB of B's
+    rate) and **missed** at 30 (4.2 and 3.2, at half the rate). So past its new onset the fold
+    runs softer than B's, more so at 30 degrees.
+  - Item 4a (the soft fundamental below its anchor at MIDI 16 and 32): **met** in both brackets
+    at both angles, at all three notes.
+  - Item 4b (by more than 5 and 2 dB at 20 degrees, 7 and 4 at 30): **met**, all three notes,
+    both brackets and angles.
+  - Item 4c (at MIDI 127, 8 to 12 dB above at 20 degrees, 11 to 16 at 30): **met**. At 30 degrees
+    C3 is +9.4 to +9.7, under the window, so 2 of 3 notes.
+  - *The band rule:* three statements hold at every angle (10, 20 and 30), both gap ends, both
+    brackets and all three notes. Angling moves the onset up, puts the soft fundamental (MIDI 16
+    and 32) below the flat finger's, and puts the fundamental at MIDI 127 above it. They count
+    as what the bracket does. "Not softened" does not hold across the bracket.
+- *Part 2, the single law against the per-slice path (all seven modes), at the registered bars:*
+  - The onset, the depth, the overtake and the fundamental at every velocity read are identical
+    within 0.01 dB at every note and all six laws: **adequate**.
+  - H2 to H7 re H1, both windows: within 3 dB everywhere (worst +1.7 dB, C2 H5, the attack at MIDI
+    64): **adequate**.
+  - H8 re H1: on the angled laws at MIDI 32 the per-slice path is higher. At A1 it is +2.4 to +4.1
+    dB, at C2 +1.4 to +3.2, and at C3 +3.6 to +4.9 (tone window; the attack is about the same or a
+    little less). It breaks the 3 dB bar at 7 of the 12 angled law-and-note pairs: A1 at 30
+    degrees in both brackets, C2 corrected at 30, and C3 at all four. At MIDI 64, 100 and 127 no
+    H8 change exceeds 0.6 dB. Where it breaks, H8 sits 39 to 69 dB under the fundamental. As
+    registered, the single law is **not adequate for H8 at soft velocities on an angled finger**,
+    and any adoption would need the per-slice evaluation for it.
+  - N against 2N on the per-slice path: within 0.06 dB (bar 0.5).
+- *Part 2 against the physics review's expectation:*
+  - Items 1 to 3 are **met**: the fundamental's quantities and the overtake are identical, and
+    H2 to H5 are within 3 dB.
+  - Item 4 is **partly met**:
+    - The flat strips are within 3 dB (worst +1.2): met.
+    - A1's H8 is higher on the angled laws at MIDI 32. But it is not most in the attack (the two
+      windows are about equal), and nothing shows at MIDI 64: partly met.
+    - C2's break is smaller than A1's: met.
+    - "C3 holds" is **missed**: C3 breaks most, in H8. Mode 2 sits 0.4 of the fundamental below
+      H7 and its sideband f2 + f1 the same distance below H8; the mechanism is not identified
+      here.
+    - MIDI 100 and 127 hold at every law: met.
+    - Mode 3 is not isolated by this read.
+- *What it shows, within its limits.* In this bracket of guessed geometries, angled bass fingers
+  move the bass fold's onset from inside p (MIDI 20 to 44 on B) to about mp to mf at A1 and C2
+  (MIDI 64 to 68 at 20 degrees, 0.85 to 0.92 m/s), and to MIDI 86 at C3. At 30 degrees, or with
+  the gap at the spine, the onset moves later still, and C3 does not fold by MIDI 127. Past the
+  onset the fold runs softer than B's: in the corrected bracket at both angles, and at 30 degrees
+  in both. At MIDI 127 the bass gains 8 to 12 dB of fundamental. At MIDI 16 and 32 it loses 4.5 to
+  11 dB. That is the direction the maintainer's
+  certain statement describes (minimal bark at low velocity, heavy at high), and it comes with
+  the soft bass quieter and the loud bass fuller. It does not say which pickup the average 200A
+  carries: the era question is untouched, the angle is a gesture, the gap's place on a late
+  finger is unknown, and the strip and the finger's vertical cut are approximations.
+
 **The selection loop under the candidate: the result (2026-11-30). The candidate target finds
 none within the limit of built pairs. Two corners find a pair that passes at both ends: the
 same pairs the census found. Five of the seven gating targets end with none.**
