@@ -164,6 +164,13 @@ pitch), at .001 in steps: the blank at which each note's measured f2/f1 is met.
     low bass; the network is a fixed tilt a real 200A shares, offset at soft by the bass's larger
     swing; 0.9.1's levelling hid both. A trend check only: at A1 ff the one layered-set unit shows H2
     +11.9 dB over H1, the branch +14.8 (attack), so real units fold too; the mf balance is unmeasured.
+- **The maintainer's listen on c7d20a5 (2026-12-02, verbatim):** "We definitely sound more real than
+  ever before, but I do still feel that the bass is weaker than I'd expect. It may just be human
+  error, but since I know wurli sound pretty well, I'd like to keep investigating where
+  reasonable." The first clause is their judgment; the bass is a note, pointing where the budget
+  does. **Next:** the physics review's reading of what sets the low bass's fold depth at mf (swing
+  per velocity, the band geometry, the law's shape), which inputs are evidenced, and which
+  measurement would decide; then any lever, registered.
 - **The input network as the leading suspect** (the maintainer finds it plausible): a one-pole
   high-pass at `PICKUP_FC` 880 Hz from the drawn parts (`pickup.rs`: −24.2 dB at 55 Hz, −18.3 at
   110, −12.4 at 220, −11.0 at 262, flat above about 3.5 kHz), so a real 200A has it too. Its corner
