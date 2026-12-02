@@ -298,7 +298,8 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
      strip slice at its own height under the fixed shield.
   8. *The middle and treble shields:* sized first under a bar registered before the read (the
      methods review's offer: attack at MIDI 32/64/100/127 under 0.3 dB, the onset within one
-     step) at their read heights (middle about 6 mm; treble 3.0-4.5), the whole range, ff
+     step) at their read heights (middle about 6 mm; treble 3.0-4.5 top-to-top, about 1.95-3.45
+     underside), the whole range, ff
      included; omitted where every reed is under it, otherwise carried.
 - **After the tables:** the engine's tables and voiced law regenerated; the level anchor re-held;
   every registered check re-scored, criterion 2 re-read (every verdict to date was read under the
@@ -326,7 +327,8 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
   - *t_r 0.610:* re-solved in full under the shield; `cand_44d`'s change at 0.51 is reported
     beside the new one's at 0.610.
   - *Middle and treble:* the shield's underside about 6.0 mm (middle; 7.05 top-to-top in one
-    frame) and 3.0-4.5 (treble, unvalidated); 1.0 mm thick; the notch scaled to the bass's
+    frame) and about 1.95-3.45 (treble; its read is 3.0-4.5 top-to-top, unvalidated, converted
+    as the middle's; corrected 2026-12-02, earlier given as an underside); 1.0 mm thick; the notch scaled to the bass's
     clearance of 0.8 mm a side (4.67 and 4.11 mm; 5.45 as a report). Sized at the read's low end
     on the new tables, the shield the only difference. The bar: H1 at the source tap (through
     the law on held reed taps; its known answer, one engine cell per section within a stated
@@ -381,15 +383,20 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
     interpolant; which one is named before the run. The bracket is expected to fail (on the
     flat comb 4.4 against 2.8 mm differs by 1.5 dB at 2.6 mm of swing and 7.6 dB at 4.5), so
     the slice model is budgeted from the start.
-- **Registration 1 (the solves), registered 2026-12-02, with both reviews; nothing run.** Full
-  text and every table as data in `local-docs/pickup-rev/onechange/` (`REGISTRATION-1.md`,
-  `reg1.py`). Every planned grid was checked on its lattice at registration and all pass.
+- **Registration 1 (the solves), registered and amended 2026-12-02; nothing run.** Full text
+  and every table as data in `local-docs/pickup-rev/onechange/` (`REGISTRATION-1.md`,
+  `reg1.py`). Every checked grid is on its lattice.
   - *Settings:* the tables that size or attribute are made at the reduced settings; the tables
-    that ship are re-solved at the shipped settings (rule 4).
-  - *What it adds:* the 3D tool's lifted finger (for the lift check) and the generator's
-    per-slice clearance, each with its known answers.
-  - *Cost:* about 17 hours, plus about 15 for the shipped-grade re-solve. Whether that re-solve
-    is needed is a question to the methods review.
+    that ship are re-solved at the shipped settings (rule 4, as the methods review ruled).
+  - *Reeds 1-20: cleared by both reviews.* The methods review's amendments are in: a second
+    held-out height, the one-table pick named, and the bracket read on both grades.
+  - *Reeds 21-64: held on the physics review.* Their reeds rest above the fingers, so in the
+    table's frame (band sign -1) the shield, and by this work's extension the top and the near
+    plane, must be turned to their physical sides. The treble's read is top-to-top (above).
+  - *What it adds:* the 3D tool's lifted finger, the generator's per-slice clearance, and both
+    tools' turned frame for reeds 21-64, each with its known answers.
+  - *Cost:* about 21 hours (up to 26 with conditional runs), plus about 10 for the rest of the
+    shipped-grade re-solve.
 
 ### Levers named, none tested in a build
 
@@ -806,7 +813,7 @@ retrain waits" (L293) means ruling 6.
       shields are the place: omitting them is a sized approximation if a sizing registered
       first shows every reed under a bar fixed before the read (the methods review's offer:
       attack at MIDI 32/64/100/127 under 0.3 dB, onset within one step), at their read heights
-      (middle about 6 mm; treble 3.0-4.5, unvalidated) over the whole range, ff included. The
+      (middle about 6 mm; treble 3.0-4.5 top-to-top, unvalidated) over the whole range, ff included. The
       treble is sized, not assumed (its resting reed sits between fingers and shield).
     - The 2D "unshielded" default's top is the 12.7 mm plate, so every criterion-2 verdict to
       date was read on a geometry that is neither the 200A's nor a shieldless one; whatever the
