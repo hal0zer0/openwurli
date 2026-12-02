@@ -390,9 +390,13 @@ instrument is ported; the branch's instrument (1371) and the velocity map stay.
     that ship are re-solved at the shipped settings (rule 4, as the methods review ruled).
   - *Reeds 1-20: cleared by both reviews.* The methods review's amendments are in: a second
     held-out height, the one-table pick named, and the bracket read on both grades.
-  - *Reeds 21-64: held on the physics review.* Their reeds rest above the fingers, so in the
-    table's frame (band sign -1) the shield, and by this work's extension the top and the near
-    plane, must be turned to their physical sides. The treble's read is top-to-top (above).
+  - *Reeds 21-64: answered by both reviews.* Their reeds rest above the fingers, so in the
+    table's frame (band sign -1) the shield, the top and the near plane are turned to their
+    physical sides. The turn comes first among the model items; on the base geometry its row
+    sizes a defect of the shipped middle and treble tables (plate and near plane swapped),
+    recorded as a finding. Shield undersides: middle 4.75 (sizing; centre 6.0), treble 1.95
+    (sizing; centre 2.7), from top-to-top reads less 1.05 mm. They run once the turned frame
+    passes its known answers.
   - *What it adds:* the 3D tool's lifted finger, the generator's per-slice clearance, and both
     tools' turned frame for reeds 21-64, each with its known answers.
   - *Cost:* about 21 hours (up to 26 with conditional runs), plus about 10 for the rest of the
