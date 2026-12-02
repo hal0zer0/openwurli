@@ -15844,6 +15844,23 @@ physics review's test and expectation, with scoring rules set here before the re
     mean within 3 dB of −12.
 - Nothing is picked or changed; the result feeds part 2's registration (the impulsive factor and
   P), which is written after this read and before its own.
+- **The methods review's amendments (2026-12-01), before the read.** The grid resolves a null to
+  about 0.04 to 0.07 period (one MIDI step moves the contact about 0.93 %).
+  1. *A minimum needs prominence.* A point lower than both neighbours also counts ripple, and a
+     spurious neighbour minimum within 0.1 period of B6's would meet item 2 by chance. So a
+     minimum counts only if the curve rises at least 3 dB above it on each side before reaching
+     any lower point (or the grid's end). Where a ±6 MIDI window holds more than one, the deepest
+     is used. Every counting minimum per note is reported.
+  2. *What each outcome means:*
+     - the comb makes B6's dip if items 1 and 2 are met and item 3 does not hold;
+     - if item 3 holds, B6's dip belongs to its own inputs, whatever items 1 and 2 say (any comb
+       is then common to the three notes, and reported as such);
+     - if neither (1 and 2) nor 3 holds, the cause is unresolved and reported, with nothing
+       inferred.
+  3. *Reported, unscored:* the curve B6 − mean(A#6, C7): where it peaks, its value there, and
+     whether it goes positive anywhere. The comb's sharpest consequence is B6 louder than its
+     neighbours' mean where they sit on their nulls and it does not. And the number of contacts
+     per cell, with any second contact flagged, since it changes the two-edge picture.
 - **The source holder's passages, as the physics review reads them (2026-12-01).** Grades:
   [D] manual or service note, [P] patent, [R] practitioner, [inf].
   - *The pickup ends.* US 11,475,868 (col. 1 ll. 43-48) glosses them: tone is adjusted "by
