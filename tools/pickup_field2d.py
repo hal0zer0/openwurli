@@ -195,6 +195,45 @@ def refined_for(grid, fixed, faces, h):
     return grid
 
 
+CORNER_REFINE = None   # None (every stored table and run): the core is uniform h. (h_fine, radius_mm): the default
+                       # axes kept, and every cell within radius of a conductor corner's line split evenly until none
+                       # is wider than h_fine (corner_lines lists them). An option for a grid-step test that fails at
+                       # the corners: it costs a fraction of halving h everywhere. Set with set_corner_refine.
+
+
+def set_corner_refine(h_fine, radius):
+    """Refine around the conductors' corners (CORNER_REFINE) for this process and the workers it forks."""
+    global CORNER_REFINE
+    assert h_fine > 0 and radius > 0
+    assert multiprocessing.get_start_method() == "fork", "a module option reaches workers only by fork"
+    CORNER_REFINE = (float(h_fine), float(radius))
+
+
+def split_near(grid, lines, radius, h):
+    """Grid lines with every cell that comes within `radius` of one of `lines` split evenly until none is wider than
+    h. Lines are only added: every existing line stays where it is."""
+    for at in lines:
+        a, b = grid[:-1], grid[1:]
+        near = (a < at + radius) & (b > at - radius)
+        parts = np.where(near, np.ceil((b - a) / h - SHIELD_SPLIT_SLACK), 1).astype(int)
+        new = [a[k] + (b[k] - a[k]) * np.arange(1, parts[k]) / parts[k] for k in np.flatnonzero(parts > 1)]
+        grid = merge_close(np.concatenate([grid] + new))
+    return grid
+
+
+def corner_lines(W, g_s, t_r, t_p, us, shield=None, band_above=False):
+    """The conductors' corner lines (x, y): the reed's edge and the fingers' edge; the reed's two faces at each u
+    and the fingers' two; with a notched shield, its notch edge and its two faces."""
+    xe = W / 2
+    xl, yl = [xe, xe + g_s], [0.0, t_p] + [v for u in us for v in (u - t_r, u)]
+    if shield is not None:
+        height, thickness, half_notch = shield
+        yl += list(shield_faces(t_p, height, thickness, band_above))
+        if half_notch > 0:
+            xl.append(half_notch)
+    return xl, yl
+
+
 def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=None, top=None, band_above=False):
     """The solve's grid lines (x, y) for penetrations us (see solve_case). far_below: the grounded
     plane on the reed's far side (mm); None is FAR_BELOW, read at call time. shield, top and band_above: see
@@ -222,6 +261,11 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=
             xs = refined_for(xs, [xe, xe + g_s], [half_notch], h)
         # the conductors' y faces lie on the uniform run by construction, so only the domain's faces are fixed
         ys = refined_for(ys, [0.0, t_p], [s_lo, s_hi], h)
+    if CORNER_REFINE is not None:
+        assert neighbour_u is None, "corner refinement is for the half-period cell"
+        h_fine, radius = CORNER_REFINE
+        xl, yl = corner_lines(W, g_s, t_r, t_p, us, shield, band_above)
+        xs, ys = split_near(xs, xl, radius, h_fine), split_near(ys, yl, radius, h_fine)
     return xs, ys
 
 
@@ -983,6 +1027,8 @@ def main():
                          "much available (GiB); --jobs stays the most at once")
     ap.add_argument("--chosen", action="store_true",
                     help="solve only the shipping configuration (CHOSEN), one table per section")
+    ap.add_argument("--corner-refine", nargs=2, type=float, default=None, metavar=("H_FINE", "RADIUS"),
+                    help="split the cells within RADIUS mm of each conductor corner's line to H_FINE (default: off)")
     ap.add_argument("--solver", choices=("direct", "amg"), default="direct",
                     help="linear solver: direct (the shipped tables') or amg (multigrid CG, needs pyamg; the same "
                          "system to 1e-12, about 3x faster and half the memory)")
@@ -1008,6 +1054,8 @@ def main():
                     help="re-solve one shipping section on a u sub-range (finer --h)")
     a = ap.parse_args()
     set_linear_solver(a.solver)
+    if a.corner_refine is not None:
+        set_corner_refine(*a.corner_refine)
     if a.refine:
         run_refine(a.refine[0], float(a.refine[1]), float(a.refine[2]), a.h, a.u_step, a.out,
                    a.jobs, a.t_p, g_s=a.g_s, neighbour_u=a.neighbour_u, mem_reserve_gb=a.mem_reserve_gb,
