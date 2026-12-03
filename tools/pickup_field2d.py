@@ -204,6 +204,7 @@ CORNER_REFINE = None   # None (every stored table and run): the core is uniform 
 def set_corner_refine(h_fine, radius):
     """Refine around the conductors' corners (CORNER_REFINE) for this process and the workers it forks."""
     global CORNER_REFINE
+    import multiprocessing
     assert h_fine > 0 and radius > 0
     assert multiprocessing.get_start_method() == "fork", "a module option reaches workers only by fork"
     CORNER_REFINE = (float(h_fine), float(radius))
