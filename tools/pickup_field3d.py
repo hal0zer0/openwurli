@@ -88,6 +88,12 @@ Faster options, off by default so that a default run is unchanged:
                       by its cell's length) of the section with the fingers at that line's rise, on the run's own x
                       and y lines, so the 3D-to-2D comparison stays like for like; each step's section is in the row.
                       With 0 the run is the flat run, line for line.
+    --fingers-to-root a sizing option (the one table change's registration 1, §7 (c)): the fingers and the shield's
+                      teeth carried from their free-end starts (z = 0 and z = TEETH) through to the root face, so
+                      only the tip-and-spine end remains. The grid is the flat run's, line for line (z = 0 and
+                      z = TEETH stay lines); only the conductors change, so the 2D section is the flat run's. The
+                      extended run carries the 2D section over the root face's distance too: the tip end's term is
+                      total_3d - total_2d - (z_root / overlap) * total_2d, per metre of overlap as every row.
 The solves are bound by memory bandwidth, not cores: on the machine this was measured on, two points at once give
 1.4 times one, and four or eight give no more. Keep --jobs at 2.
 
@@ -148,6 +154,7 @@ AMG_TARGET_FRACTION = 0.5    # a multigrid solve iterates to this fraction of CG
 FAR_H_MAX_MM = None          # None: the grid's shipped cap on cells far from the conductors (F.axis, graded)
 EXACT_FACES = False          # --exact-faces: every axis ends on its nominal face (see the module docstring)
 FINGER_LIFT_MM = None        # --finger-lift: the fingers' free ends raised, mm; None: flat (every stored run)
+FINGERS_TO_ROOT = False      # --fingers-to-root: fingers and teeth carried to the root face (see the docstring)
 BAND_ABOVE = False           # --band-above: the frame turned for reeds 21-64 (see the module docstring)
 
 
@@ -174,6 +181,15 @@ def set_finger_lift(mm):
         import multiprocessing
         assert multiprocessing.get_start_method() == "fork", "a non-default option reaches workers only by fork"
     FINGER_LIFT_MM = mm
+
+
+def set_fingers_to_root(flag):
+    """Set --fingers-to-root for this process and the workers it forks."""
+    global FINGERS_TO_ROOT
+    if flag:
+        import multiprocessing
+        assert multiprocessing.get_start_method() == "fork", "a non-default option reaches workers only by fork"
+    FINGERS_TO_ROOT = bool(flag)
 
 
 def set_band_above(flag):
@@ -435,7 +451,11 @@ def solve_point(args):
     finger = (X >= xe + g_s - tol) & (Y >= -tol) & (Y <= t_p + tol)
     reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
     if not extruded:
-        finger &= (Z >= -tol) & (Z <= overlap + tol)
+        if FINGERS_TO_ROOT:   # carried from the root face: no free end (§7 (c))
+            assert lift_rises is None and rim is None, "--fingers-to-root is sized flat, without a rim"
+            finger &= Z <= overlap + tol
+        else:
+            finger &= (Z >= -tol) & (Z <= overlap + tol)
         reed &= Z <= tip + tol
         if spine_gap is not None:
             finger |= (Y >= -tol) & (Y <= t_p + tol) & (Z >= tip + spine_gap - tol) & \
@@ -477,7 +497,8 @@ def solve_point(args):
         if s_z0 is None:     # the whole cell along the reed
             plate &= X >= s_half - tol
         else:
-            teeth = (X >= s_half - tol) & (Z >= s_z0 - tol) & (Z <= slot_end + tol)
+            t_start = zs[0] if FINGERS_TO_ROOT else s_z0   # --fingers-to-root: the teeth carried with the fingers
+            teeth = (X >= s_half - tol) & (Z >= t_start - tol) & (Z <= slot_end + tol)
             plate &= teeth | ((Z >= slot_end - tol) & (Z <= s_z1 + tol))
         assert plate.any() and not (plate & (finger | reed)).any(), f"the shield meets the reed or the fingers at u {u}"
         grounded |= plate
@@ -517,6 +538,7 @@ def verify(stored_path, jobs):
     assert stored.get("exact_faces", False) == EXACT_FACES, "--verify compares like for like: the faces' ending must match the stored run's"
     assert stored.get("finger_lift") == FINGER_LIFT_MM, "--verify compares like for like: the lift must match the stored run's"
     assert stored.get("band_above", False) == BAND_ABOVE, "--verify compares like for like: the frame must match the stored run's"
+    assert stored.get("fingers_to_root", False) == FINGERS_TO_ROOT, "--verify compares like for like: the fingers' ends must match"
     rows = stored["rows"]
     assert len(rows) >= 3, "a stored file with at least three points is needed"
     picks = [rows[0], rows[len(rows) // 2], rows[-1]]
@@ -648,6 +670,8 @@ def main():
                     help="the frame turned for reeds 21-64: top and shield on the reed's side (see the docstring)")
     ap.add_argument("--finger-lift", type=float, default=None, metavar="MM",
                     help="the fingers' free ends raised by MM, the spine end held (a sizing option; see the docstring)")
+    ap.add_argument("--fingers-to-root", action="store_true",
+                    help="fingers and the shield's teeth carried to the root face (a sizing option; see the docstring)")
     ap.add_argument("--out")
     ap.add_argument("--verify", metavar="STORED",
                     help="re-solve three points of a stored run with these solver options; exit 1 unless the totals "
@@ -660,6 +684,7 @@ def main():
         configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
         set_finger_lift(a.finger_lift)
         set_band_above(a.band_above)
+        set_fingers_to_root(a.fingers_to_root)
         return verify(a.verify, a.jobs)
     if a.section is None or a.u is None or a.h is None:
         ap.error("a solve needs SECTION, --u and --h")
@@ -699,9 +724,12 @@ def main():
         config["finger_lift"] = a.finger_lift
     if a.band_above:  # recorded only when given
         config["band_above"] = True
+    if a.fingers_to_root:  # recorded only when given
+        config["fingers_to_root"] = True
     configure(a.precond, a.far_h_max, a.z_beyond, a.z_root, a.spine_t, a.exact_faces)
     set_finger_lift(a.finger_lift)
     set_band_above(a.band_above)
+    set_fingers_to_root(a.fingers_to_root)
     partial = a.out + PARTIAL_SUFFIX if a.out else None
     log, done = open_partial(partial, config) if partial else (None, {})
     todo = [(a.section, u, a.h, a.far_below, a.extruded, a.overlap, a.overhang, a.spine_gap, a.g_s,
