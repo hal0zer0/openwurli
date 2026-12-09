@@ -573,7 +573,7 @@ def law_smooth(u, C, section):
     return make_smoothing_spline(u, C, lam=SMOOTH_LAM[section])
 
 
-def normalised_laws(path_in):
+def normalised_laws(path_in, unit_pf_per_m=None):
     """Per-section law as the plugin evaluates it, from a --chosen JSON.
 
     Each section's C(u) is first denoised with a smoothing spline whose strength is chosen by
@@ -584,6 +584,11 @@ def normalised_laws(path_in):
     (values + second derivatives on a uniform grid). All sections share one normalisation — the
     NORM_SECTION's full swing, C(max) minus its far-field value — so the physical coupling
     differences between sections survive.
+
+    unit_pf_per_m (off by default): divide by this fixed unit in place of the NORM_SECTION's own
+    swing, so that tables built from different solves share one scale and their level differences
+    survive as well. The offset (the NORM_SECTION's far-field value) is unchanged: the engine reads
+    only differences from rest, so a constant never reaches the source.
 
     Returns (T, {section: (u, y, spline, provenance)}).
     """
@@ -607,7 +612,7 @@ def normalised_laws(path_in):
         print(f"{sec}: {prov[sec]}")
         smooth[sec], knots[sec] = sm(u), u
     ref = smooth[NORM_SECTION]
-    dc_ref = ref.max() - ref[0]
+    dc_ref = ref.max() - ref[0] if unit_pf_per_m is None else float(unit_pf_per_m)
     laws = {}
     for sec in SECTIONS:
         u = knots[sec]
@@ -616,9 +621,9 @@ def normalised_laws(path_in):
     return T, laws
 
 
-def emit_rust(path_in, path_out):
+def emit_rust(path_in, path_out, unit_pf_per_m=None):
     """Write crates/openwurli-dsp/src/pickup_tables.rs from a --chosen JSON (see normalised_laws)."""
-    T, laws = normalised_laws(path_in)
+    T, laws = normalised_laws(path_in, unit_pf_per_m)
     lines = [
         "//! Pickup capacitance-vs-position tables, one per keyboard section.",
         "//!",
@@ -1037,6 +1042,9 @@ def main():
                     help="write the per-section laws as ngspice .func pwl() tables")
     ap.add_argument("--emit-rust", nargs=2, metavar=("CHOSEN.json", "OUT.rs"),
                     help="generate the plugin's pickup_tables.rs from a --chosen solve")
+    ap.add_argument("--unit-pf-per-m", type=float, default=None,
+                    help="with --emit-rust: divide every section by this fixed unit (pF/m) in place of the "
+                         "reeds-21-42 section's own full swing (default: off; see normalised_laws)")
     ap.add_argument("--check-window", nargs=2, metavar=("SHIPPING.json", "HALF_H_WINDOW.json"),
                     help="h/2 gate on a --refine window, like for like (same lambda, by h-convergence)")
     ap.add_argument("--merge-refine", nargs=3, metavar=("BASE.json", "PART.json", "OUT.json"))
@@ -1063,7 +1071,7 @@ def main():
                    far_below=a.far_below, charge=a.charge)
         return
     if a.emit_rust:
-        emit_rust(*a.emit_rust)
+        emit_rust(*a.emit_rust, unit_pf_per_m=a.unit_pf_per_m)
         return
     if a.emit_spice:
         emit_spice(*a.emit_spice)
