@@ -132,6 +132,33 @@ def end_header(T, prefix):
     return [prefix] + [f"{prefix} {line}" for line in END_CORRECTION_HEADER]
 
 
+PROVENANCE = "provenance"   # off by default: a section's own description, from the builder that made its law
+PROVENANCE_HEADER = "provenance_header"   # off by default: the set's header lines in place of the end header
+
+
+def section_notes(t, prov_sec):
+    """A section's comment lines: its geometry, the smoothing and its end correction; or, when the table set carries
+    the section's own provenance (a builder whose law is not this tool's own solve with --apply), that description
+    and its end-term note in place of the geometry and the end correction (the smoothing line is this tool's)."""
+    p = t.get(PROVENANCE)
+    if p is None:
+        return [f"/// {sec_line(t)}", f"/// Smoothing: {prov_sec}.",
+                *([] if end_note(t) is None else [f"/// {end_note(t)}."])]
+    return [f"/// {p['description']}", f"/// Smoothing: {prov_sec}.", *[f"/// {x}" for x in p.get("notes", [])]]
+
+
+def sec_line(t):
+    return (f"{t['section']}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
+            f" grid h {t['h']} mm{plane_note(t)}.")
+
+
+def header_notes(T, prefix):
+    """The end header, or the set's own provenance header when it carries one (off by default)."""
+    if PROVENANCE_HEADER in T:
+        return [prefix] + [f"{prefix} {line}" for line in T[PROVENANCE_HEADER]]
+    return end_header(T, prefix)
+
+
 def plane_note(t):
     """The far plane (and a non-default charge) for a table's description, only when not the default."""
     note = "" if "far_below" not in t else f", far plane {t['far_below']} mm"
@@ -631,7 +658,7 @@ def emit_rust(path_in, path_out, unit_pf_per_m=None):
         "//! cross-section (see docs/research/pickup-overlap-law.md). Do not edit by hand.",
         "//!",
         *LAW_QUANTITY_RUST[law_charge(T)],
-        *end_header(T, "//!"),
+        *header_notes(T, "//!"),
         "",
         "#![allow(clippy::unreadable_literal, clippy::excessive_precision)]",
         "",
@@ -651,10 +678,7 @@ def emit_rust(path_in, path_out, unit_pf_per_m=None):
                                      for i in range(0, len(arr), 4))
         name = sec.upper()
         lines += [
-            f"/// {sec}: W {t['W']} mm, t_r {t['t_r']} mm, t_p {t['t_p']} mm, g_s {t['g_s']} mm,"
-            f" grid h {t['h']} mm{plane_note(t)}.",
-            f"/// Smoothing: {prov_sec}.",
-            *([] if end_note(t) is None else [f"/// {end_note(t)}."]),
+            *section_notes(dict(t, section=sec), prov_sec),
             f"pub static {name}: PickupLawTable = PickupLawTable {{",
             f"    u0: {u[0]:.6},",
             f"    du: {du:.6},",
