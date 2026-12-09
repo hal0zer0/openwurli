@@ -23,6 +23,15 @@ family solved at several clearances (sharing u0, du and N), and each slice takes
 clearance, interpolated knot by knot across the clearances (a natural cubic, or linear as a report), evaluated at
 x * phi(d) - g0 - h(d) as above. A one-member family puts every slice on that member (equal clearance).
 
+An end term taken apart from the table (off by default: `--end-term-table`): the section's table (or family) then
+carries the 2D law only, and the end term E (the 3D field's charge less the 2D section's, in the table's units, on
+the table's grid) is added once per slice at the reed's own position, without the slice's rise:
+
+    C_theta(x) = mean over d of [ C(x * phi(d) - g0 - h(d)) + E(x * phi(d) - g0) ] - E(-g0)
+
+A lifted 3D check found this unshifted form closer to the 3D field than the shifted one (the end term carried in
+the table, so moved with each slice's rise). At zero lift the two forms are the same law.
+
 Output: a text file the scratch tree's law switch reads (one block per note):
     note MIDI u0 du N
     y_0 ... y_{N-1}
@@ -32,9 +41,11 @@ and a JSON sidecar with every input.
 Usage:
     python tools/angled_law.py OUT.txt --tables PICKUP_TABLES.rs --notes 33 36 48 --theta 20 --gap-end tip
            [--slices 64] [--phi-flat] [--family FAMILY.json [--family-interp cubic|linear]]
+           [--end-term-table END.json]
 
 FAMILY.json: {"section": "R01_14", "shield_mm": H, "members": [{"clearance_mm": c, "u0": .., "du": .., "y": [..],
 "m": [..]}, ...]} (--tables is then read for nothing but the section's t_r and t_p by the generator).
+END.json: {"section": "R01_14", "u0": .., "du": .., "y": [..], "m": [..]}, on the law's own grid.
 """
 
 import argparse
@@ -127,6 +138,15 @@ def load_family(path, section):
     return float(f["shield_mm"]), members
 
 
+def load_end_term(path, section):
+    """An end term apart from the table (see the module's docstring): (u0, du, y, m)."""
+    e = json.load(open(path))
+    assert e["section"] == section, f"the end term is {e['section']}'s, the note is {section}'s"
+    y, m = np.array(e["y"], dtype=float), np.array(e["m"], dtype=float)
+    assert len(y) == len(m), "the end term's y and m differ in length"
+    return float(e["u0"]), float(e["du"]), y, m
+
+
 def family_member_at(members, clearance, interp):
     """The family's table at one clearance: its own member if the family has one (equal clearance), else each
     knot's y and m interpolated across the members' clearances (no extrapolation). m interpolates with y: the
@@ -147,8 +167,9 @@ def family_member_at(members, clearance, interp):
 
 
 def angled_law(table, midi, theta_deg, gap_end, n_slices, phi_flat, constant_rise_mm=None, family=None,
-               family_interp="cubic"):
-    """table: the section's (u0, du, y, m), or None with family = (shield_mm, members) (load_family)."""
+               family_interp="cubic", end_term=None):
+    """table: the section's (u0, du, y, m), or None with family = (shield_mm, members) (load_family). end_term: None,
+    or (u0, du, y, m) on the same grid (load_end_term), added per slice without the rise."""
     u0, du, y, m = table if family is None else family[1][0][1]
     geo = GEOMETRY_MM[section_of(midi)]
     d = (np.arange(n_slices) + 0.5) * geo["L_o"] / n_slices          # slice midpoints along the overlap
@@ -173,6 +194,12 @@ def angled_law(table, midi, theta_deg, gap_end, n_slices, phi_flat, constant_ris
             u0j, duj, yj, mj = family_member_at(members, clearances[j], family_interp)
             cols.append(eval_table(u0j, duj, yj, mj, x * phi[j] - REST_OFFSET_MM - h[j]))
         c = np.mean(np.stack(cols, axis=1), axis=1)
+    if end_term is not None:                                          # the end term at the reed's own position
+        eu0, edu, ey, em = end_term
+        assert (eu0, edu, len(ey)) == (u0, du, len(y)), "the end term is not on the law's grid"
+        rest = -REST_OFFSET_MM                                        # u at rest: x = 0
+        c = c + (np.mean(eval_table(eu0, edu, ey, em, np.outer(x, phi) - REST_OFFSET_MM), axis=1)
+                 - float(eval_table(eu0, edu, ey, em, rest)))
     out = dict(u0=u0, du=du, y=c, m=natural_second_derivatives(c, du), phi_tip=float(phi[0]),
                phi_free=float(phi[-1]), h_max_mm=float(h[-1]))
     if clearances is not None:
@@ -196,18 +223,24 @@ def main():
                     "the module's docstring); every note must be in its section")
     ap.add_argument("--family-interp", choices=("cubic", "linear"), default="cubic",
                     help="across the family's clearances: the natural cubic, or linear (a report)")
+    ap.add_argument("--end-term-table", default=None,
+                    help="an end term apart from the table, added per slice without the rise (off by default; see "
+                         "the module's docstring); every note must be in its section")
     a = ap.parse_args()
     text = open(a.tables).read()
     meta = dict(tables=a.tables, theta_deg=a.theta, gap_end=a.gap_end, slices=a.slices, phi_flat=a.phi_flat,
                 constant_rise_mm=a.constant_rise_mm, rest_offset_mm=REST_OFFSET_MM, notes={})
     if a.family is not None:   # recorded only when given, so a default run's sidecar is unchanged
         meta.update(family=a.family, family_interp=a.family_interp)
+    if a.end_term_table is not None:   # likewise
+        meta.update(end_term_table=a.end_term_table)
     with open(a.out, "w") as f:
         for midi in a.notes:
             sec = section_of(midi)
             fam = None if a.family is None else load_family(a.family, sec)
+            end = None if a.end_term_table is None else load_end_term(a.end_term_table, sec)
             law = angled_law(None if fam is not None else parse_table(text, sec), midi, a.theta, a.gap_end,
-                             a.slices, a.phi_flat, a.constant_rise_mm, fam, a.family_interp)
+                             a.slices, a.phi_flat, a.constant_rise_mm, fam, a.family_interp, end)
             f.write(f"note {midi} {law['u0']!r} {law['du']!r} {len(law['y'])}\n")
             f.write(" ".join(repr(float(v)) for v in law["y"]) + "\n")
             f.write(" ".join(repr(float(v)) for v in law["m"]) + "\n")

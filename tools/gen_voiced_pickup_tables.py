@@ -14,9 +14,12 @@ that decision was made on ("OpenWurli Lift16") used exactly these laws.
 Usage:
     python tools/gen_voiced_pickup_tables.py [--law-out LAWS.txt] [--rs-out PATH]
            [--family R01_14=FAMILY.json R15_20=FAMILY.json [--family-interp cubic|linear]]
+           [--end-term R01_14=END.json R15_20=END.json]
 
 --family (off by default): each section's clearance family under a shield fixed to the bar (`angled_law.py`), each
-slice on the family's table at its own clearance. --rs-out writes the Rust somewhere other than the crate's file.
+slice on the family's table at its own clearance. --end-term (off by default): each section's end term apart from
+its table, added per slice without the rise (`angled_law.py --end-term-table`). --rs-out writes the Rust somewhere
+other than the crate's file.
 """
 
 import argparse
@@ -51,15 +54,16 @@ def theta_deg(section):
     return math.degrees(math.atan(END_LIFT_MM / finger_mm(section)))
 
 
-def laws_text(families=None, family_interp="cubic"):
-    """The per-note law blocks (angled_law's text format), R01_14's notes then R15_20's. families: None, or
-    {section: FAMILY.json} for every bass section."""
+def laws_text(families=None, family_interp="cubic", end_terms=None):
+    """The per-note law blocks (angled_law's text format), R01_14's notes then R15_20's. families, end_terms: None,
+    or {section: FAMILY.json} / {section: END.json} for every bass section."""
     parts = []
     with tempfile.TemporaryDirectory() as tmp:
         for sec in ("R01_14", "R15_20"):
             notes = [m for m in BASS_NOTES if AL.section_of(m) == sec]
             out = os.path.join(tmp, f"{sec}.txt")
             extra = [] if families is None else ["--family", families[sec], "--family-interp", family_interp]
+            extra += [] if end_terms is None else ["--end-term-table", end_terms[sec]]
             subprocess.run([sys.executable, "-I", os.path.join(HERE, "angled_law.py"), out, "--tables", TABLES,
                             "--notes", *map(str, notes), "--theta", repr(theta_deg(sec)), "--gap-end", GAP_END,
                             "--slices", str(SLICES), *extra], check=True, capture_output=True)
@@ -120,12 +124,17 @@ def main():
     ap.add_argument("--family", nargs=2, metavar="SECTION=FAMILY.json", default=None,
                     help="both bass sections' clearance families (off by default)")
     ap.add_argument("--family-interp", choices=("cubic", "linear"), default="cubic")
+    ap.add_argument("--end-term", nargs=2, metavar="SECTION=END.json", default=None,
+                    help="both bass sections' end terms apart from their tables (off by default)")
     a = ap.parse_args()
-    families = None
+    families = end_terms = None
     if a.family is not None:
         families = dict(kv.split("=", 1) for kv in a.family)
         assert set(families) == {"R01_14", "R15_20"}, "--family takes both bass sections"
-    laws = laws_text(families, a.family_interp)
+    if a.end_term is not None:
+        end_terms = dict(kv.split("=", 1) for kv in a.end_term)
+        assert set(end_terms) == {"R01_14", "R15_20"}, "--end-term takes both bass sections"
+    laws = laws_text(families, a.family_interp, end_terms)
     if a.law_out:
         open(a.law_out, "w").write(laws)
     open(a.rs_out, "w").write(emit(laws))
