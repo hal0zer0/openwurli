@@ -36,7 +36,7 @@ source ever gave, has no counterpart in this geometry and is retired.
 
 | Quantity | Value | Grade · source |
 |---|---|---|
-| Reed position | laterally between two fingers of the lower comb (the upper comb, ~½″ above, is a grounded RF shield) | T (video); F (manual feeler-gauge procedure) |
+| Reed position | laterally between two fingers of the lower comb. Above it sits the grounded, notched reed bar shield: its underside is 2.8-6.8 mm over the bass pickup's top (working 4.4), read from video and never measured. The ~½″ first written here was a by-eye read of a video's plate spacing (hammer-contact-correction-plan.md, "The shield") | T (video); F (manual feeler-gauge procedure) |
 | Vertical rest offset g0 | "a piece of paper … but just barely": ≈ 0.07–0.10 mm | T (bass, narrated); treble **assumed** equal (implied, not shown) |
 | Side of the band | bass reeds (1–20) rest just **below** the fingers, solder lead down; treble (21–64) just **above**, lead up | T (video, user read); F (manual: "bass with the lead down and the treble with the lead up"); S (docwurly: "bass pickups are above the reeds and the non-bass pickups are below them") |
 | Solder lead | faces away from the pickup and lies beyond the finger's end (fingers end about where the solder starts; drift toward the tip up the treble) | T (video, user read) |

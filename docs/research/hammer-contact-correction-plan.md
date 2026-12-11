@@ -858,6 +858,30 @@ retrain waits" (L293) means ruling 6.
     - The 2D "unshielded" default's top is the 12.7 mm plate, so every criterion-2 verdict to
       date was read on a geometry that is neither the 200A's nor a shieldless one; whatever the
       one table change carries, they are re-read under it.
+- **Checked again in the bass voicing (2026-12-11): held at 4.4 mm.** The bass's fundamental is
+  thin against the treble. A build without the bass shield sounded fuller to the maintainer, so the
+  shield was re-examined on the shipped laws (held reed taps, H1 re C4 at the source). Outcomes:
+  - *A1's fundamental, relative to the shipped 4.4 mm,* at MIDI 64 / 100 / 127: 2.8 mm −0.6 /
+    −2.7 / −3.2 dB; 6.8 mm +0.5 / +2.2 / +4.0; no shield +1.3 / +5.8 / +12.8. The effect fades up
+    the bass (A2 at MIDI 100: −1.1 / +0.9 / +2.4).
+  - *Is the modelled effect robust?* Registration 2's five error builds carry the 3D
+    check of the lifted fingers under the shield. On reeds 1-14 they move H1 by at most about a
+    quarter of the no-shield change at MIDI 64, a sixth at 100 and an eighth at 127, in the
+    direction of more H1. The construction does not plausibly account for the shield's effect
+    there. On reeds 15-20 the error is as large as the effect, so the effect is unresolved there.
+  - *The methods review's ruling, which the maintainer holds:* stay at 4.4. The read's best estimate
+    is 4.5; for an unknown height the centre minimises the expected error. 6.8 is a bet on the
+    camera's unfixed focal length, placed in the direction that helps the sound. Neither the
+    recordings nor listening may choose a point inside the band. On these numbers it would also be
+    a compensating error: at 6.8 the soft recordings' H2/H1 moves about 30 % as far as removal
+    moves it, and removal still leaves 11 of 13 soft takes short, so most of the shortfall lies
+    elsewhere.
+  - *What moves it:* a measured height, against a re-solve threshold set before the number
+    arrives (for example, 0.5 dB of A1 H1 at MIDI 127, about 0.25-0.3 mm). The routes: a gauge on
+    the read unit; a second unit's CMM model. Drawing 201880 is the bass pickup, not the shield.
+  - *Removal* stays open only as a later voicing decision, labelled as one, if the thin bass has
+    no other cause. A shieldless build is accurate only as a pre-200A era variant. The other
+    causes are worked first.
 - **Its effect** [log L11128-11218, L11678-11697, L12247-12252]: the tail asymmetry reverses sign
   for every member (2D −182 % at the centre); the height is first order (signed H1 ratio to the
   unshielded section at 3/5/7 mm of swing: 2.8 mm 0.563/0.087/−0.161; 4.4 mm 0.720/0.360/0.056;
