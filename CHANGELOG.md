@@ -71,6 +71,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   3D finite-length correction re-solved for each. The bass is 0.2-0.6 dB
   louder than with the .020 in tables, and A1 to E3 start to bark at most
   one velocity step later.
+- **The pickup now sits under the reed bar shield, in the comb's measured
+  layout.** A 200A has a grounded metal shield screwed over the reed bar, a
+  few millimetres above the pickup fingers. Every section's field is now
+  solved with it in place: about 4.4 mm over the bass fingers, 6.0 mm in the
+  middle and 2.7 mm in the treble, heights read from video of real
+  instruments (the treble's unvalidated), none measured on a unit. The solves
+  also take the reed spacing measured on a 207VA comb (14.06 mm), the
+  measured gaps beside the reed in the middle and treble (0.203 and
+  0.152 mm; the bass's 0.237 and 0.203 mm are defaults), and open space
+  above the comb where the old solve assumed a solid plate 12.7 mm up. In
+  the middle and treble, where the reeds rest above the fingers, the old
+  solve had that plate and the floor on swapped sides; they now sit on
+  their physical sides. Under the bent-up bass fingers, each part of a
+  finger sees the shield at its own distance.
+  F3 to E4 are unchanged (the fundamental within 0.15 dB of C4's). Above,
+  the fundamental rises against C4's with pitch, by up to about 1 dB in the
+  top octave; at G3, C4 and C5 the second harmonic moves by up to about
+  2.7 dB at some velocities. The bass loses fundamental at a hard strike: at
+  velocity 127, A1 to A#2's fundamental falls 5.5 to 9.6 dB against C4's at
+  about the same loudness, because the shield deepens the pickup's fold at
+  large swing. B2 to E3 are quieter at a soft touch (at velocity 32, 3.5 to
+  8 dB overall and 7.5 to 12 dB in the fundamental) and 1.3 to 1.6 dB
+  louder at velocity 100-127. At velocity 32 E3's attack now sits about
+  8 dB under F3's (1 dB before). The bass is thinner than before; its
+  voicing is the next step.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
@@ -95,8 +120,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
 - **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -31.47 dB,
-  including the changes to the pickup law and the air drag).
+  at the same preamp-input level as before (`target_db` -29.55 -> -31.68 dB,
+  including the changes to the pickup law, the shield and the air drag).
 
 ### Added
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every
@@ -164,15 +189,21 @@ law. If you port or embed `openwurli-dsp`:
   finite-element modes, pickup coupling, felt and integrator settings
   (`tools/gen_hammer_tables.py` from `tools/data/hammer_instrument.json`).
   `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
-  correction for their finite length, and the bass sections out to ±12 mm at
-  the bass reeds' .024 in thickness. Bass reeds now swing about 9 mm at
-  velocity 127, so a port that clamps swing to the old tables' reach will
-  clip the strike. `pickup_voiced_tables.rs` is new: the bass reeds' voiced
-  laws (`tools/gen_voiced_pickup_tables.py`, generated from
-  `pickup_tables.rs`); the engine reads every note's law through
-  `pickup::engine_law_for`, which falls back to `pickup_law_for` above the
-  bass. `air_drag_tables.rs` is new too: each key's drag coefficient
-  against swing (`tools/air_drag_egorov.py --emit-rust`).
+  correction for their finite length, every section under the reed bar
+  shield, and the bass sections out to ±12 mm at the bass reeds' .024 in
+  thickness. Its comments' "the branch's r(rest)" is the r(rest) of the
+  tables this set replaces (the ones with a multiplicative end
+  correction), held fixed as each section's scale. Bass reeds now swing
+  about 9 mm at velocity 127, so a port that clamps swing to the old
+  tables' reach will clip the strike.
+  `pickup_voiced_tables.rs` is new: the bass reeds' voiced laws
+  (`tools/gen_voiced_pickup_tables.py`, from the bass sections' solves at
+  five finger-to-shield clearances, with the 3D end correction carried
+  apart), in `pickup_tables.rs`'s table format. The engine reads every
+  note's law through `pickup::engine_law_for`, which falls back to
+  `pickup_law_for` above the bass. `air_drag_tables.rs` is new too: each
+  key's drag coefficient against swing (`tools/air_drag_egorov.py
+  --emit-rust`).
 - **Removed from `tables`:**
   - the analytic mode model: `mode_ratios`, `mode_decay_rates`,
     `note_params`, `BASE_MODE_AMPLITUDES`, `MODE_DECAY_EXPONENT`,
@@ -197,7 +228,7 @@ law. If you port or embed `openwurli-dsp`:
   - `hammer_contact_scale` is now the felt's stiffness inside the contact
     (0.5-2).
   - `air_drag_scale` multiplies the sourced drag law (1.0 = shipping).
-  - `target_db` is -31.72 dB.
+  - `target_db` is -31.68 dB.
 - **Changed signatures.** `ModalReed::new` takes each mode's phase, and no
   longer takes an onset time or velocity: the reed starts from the state the
   contact leaves. `Voice::note_on_modal` loses its velocity argument.
