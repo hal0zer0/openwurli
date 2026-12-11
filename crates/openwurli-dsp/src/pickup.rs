@@ -798,18 +798,33 @@ mod tests {
     }
 
     #[test]
-    fn test_law_centred_rest_is_the_fault_state() {
+    fn test_law_rest_inside_the_band_is_the_fault_state() {
         // Service manual §18: "When a reed at rest is positioned inside the pickup, a very strong
-        // undesirable harmonic will be generated." With the reed centred in the band the law is
-        // even about rest, so the fundamental vanishes and the doubled frequency takes over.
+        // undesirable harmonic will be generated." The manual names no harmonic and no point
+        // inside the pickup, and it speaks of notes as played, so the reed swings as a strike
+        // swings it: A = (t_r + t_p) / 2, the least swing that reaches both band edges from a
+        // centred rest. The fault is a contrast. Resting at the band's centre, the second
+        // harmonic outweighs the fundamental; resting where the engine rests the reed, at the
+        // same swing, it does not. No source gives a ratio (an earlier form's 10x had none), so
+        // the bar is the sign. Where the fundamental's null falls inside the band depends on
+        // what surrounds the comb: a near-mirror enclosure (a plate above, a plane below) put it
+        // within microns of the band's centre, and the open top moves it by tens of microns.
+        let engine_rest = -PICKUP_REST_OFFSET_MM;
         for (name, law) in sections() {
-            let centre = 0.5 * (law.t_r + law.t_p);
-            let h = static_harmonics(law, centre, 0.4 * law.t_r.min(law.t_p), 2);
+            let band = law.t_r + law.t_p;
+            let amp = 0.5 * band; // reaches both band edges from a centred rest
+            let centred = static_harmonics(law, 0.5 * band, amp, 2);
+            let at_rest = static_harmonics(law, engine_rest, amp, 2);
+            let (centred, at_rest) = (centred[1] / centred[0], at_rest[1] / at_rest[0]);
             assert!(
-                h[1] > 10.0 * h[0],
-                "{name}: centred rest must give 2f, got H1 {} H2 {}",
-                h[0],
-                h[1]
+                centred > 1.0,
+                "{name}: a rest at the band's centre must give H2 over H1 \
+                 (H2/H1 {centred:.3} centred, {at_rest:.3} at the engine's rest)"
+            );
+            assert!(
+                at_rest < 1.0,
+                "{name}: the engine's rest must give H2 under H1 \
+                 (H2/H1 {at_rest:.3} at the engine's rest, {centred:.3} centred)"
             );
         }
     }
