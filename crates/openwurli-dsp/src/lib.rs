@@ -22,6 +22,9 @@ pub mod preamp;
 pub mod tremolo;
 
 // Output stage
+// Melange-generated: clippy's needless_bool (Rust 1.100) fires on its Newton-step guard.
+// Allowed for this module only, so hand-written code keeps the lint.
+#[allow(clippy::needless_bool)]
 pub mod gen_power_amp;
 pub mod gen_tremolo;
 pub mod power_amp;
