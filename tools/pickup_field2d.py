@@ -238,8 +238,9 @@ def set_corner_refine(h_fine, radius):
 
 
 REED_LEAD = None   # None (every stored table and run): the reed is a plain rectangle. A tuple of steps
-                   # ((half_width, depth), ...), mm: the bass reed's solder tuning lead hung under the reed's far face
-                   # (the face away from the fingers, untuned frame only), as a stair. Step k spans |x| <= half_width_k
+                   # ((half_width, depth), ...), mm: a reed's solder tuning lead on the reed's far face (the face away
+                   # from the fingers: under the reed untuned; in the turned frame, band_above, the same face, toward
+                   # the shield), as a stair. Step k spans |x| <= half_width_k
                    # and y from u - t_r - depth_k up to u - t_r - depth_(k-1) (depth_0 = 0), so it moves with the reed.
                    # Depths increase; half-widths do not increase and stay within the reed's. Set with set_reed_lead.
 
@@ -311,7 +312,7 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=
     lo, hi = y_closures(t_p, plane, top, band_above)
     lead_depth = 0.0
     if REED_LEAD is not None:   # the uniform fine region carries the lead too
-        assert not band_above and neighbour_u is None, "the lead is placed in the untuned frame's half-period cell"
+        assert neighbour_u is None, "the lead is placed in the half-period cell"
         assert all(w <= xe for w, _ in REED_LEAD), "the lead lies within the reed's width"
         lead_depth = REED_LEAD[-1][1]
     ys = axis(min(u_lo - t_r - lead_depth - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, lo, hi)
@@ -474,6 +475,7 @@ def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=Non
         if REED_LEAD is not None:   # one conductor with the reed (soldered)
             reed |= lead_mask(X, Y, u, t_r, tol)
             assert not (reed & finger).any(), f"the lead meets the fingers at u {u}"
+            assert shield is None or not (reed & plate).any(), f"the lead meets the shield at u {u}"
         assert shield is None or half_notch == 0 or half_notch > xe, "the reed passes through the notch"
         fixed = (finger | reed | boundary0).ravel()
         phi_fixed = np.where(finger.ravel(), 1.0, 0.0)
