@@ -237,6 +237,33 @@ def set_corner_refine(h_fine, radius):
     CORNER_REFINE = (float(h_fine), float(radius))
 
 
+REED_LEAD = None   # None (every stored table and run): the reed is a plain rectangle. A tuple of steps
+                   # ((half_width, depth), ...), mm: the bass reed's solder tuning lead hung under the reed's far face
+                   # (the face away from the fingers, untuned frame only), as a stair. Step k spans |x| <= half_width_k
+                   # and y from u - t_r - depth_k up to u - t_r - depth_(k-1) (depth_0 = 0), so it moves with the reed.
+                   # Depths increase; half-widths do not increase and stay within the reed's. Set with set_reed_lead.
+
+
+def set_reed_lead(steps):
+    """The solder lead under the reed (REED_LEAD) for this process and the workers it forks."""
+    global REED_LEAD
+    import multiprocessing
+    steps = tuple((float(w), float(d)) for w, d in steps)
+    assert steps and all(w > 0 and d > 0 for w, d in steps), "every step has a width and a depth"
+    assert all(a[1] < b[1] and a[0] >= b[0] for a, b in zip(steps, steps[1:])), "depths increase, widths do not"
+    assert multiprocessing.get_start_method() == "fork", "a module option reaches workers only by fork"
+    REED_LEAD = steps
+
+
+def lead_mask(X, Y, u, t_r, tol):
+    """The lead's cells at penetration u (REED_LEAD set): the union of its steps under the reed's far face."""
+    mask, top = np.zeros(X.shape, dtype=bool), 0.0
+    for half_width, depth in REED_LEAD:
+        mask |= (X <= half_width + tol) & (Y >= u - t_r - depth - tol) & (Y <= u - t_r - top + tol)
+        top = depth
+    return mask
+
+
 def split_near(grid, lines, radius, h):
     """Grid lines with every cell that comes within `radius` of one of `lines` split evenly until none is wider than
     h. Lines are only added: every existing line stays where it is."""
@@ -259,6 +286,9 @@ def corner_lines(W, g_s, t_r, t_p, us, shield=None, band_above=False):
         yl += list(shield_faces(t_p, height, thickness, band_above))
         if half_notch > 0:
             xl.append(half_notch)
+    if REED_LEAD is not None:   # the lead's step edges and faces
+        xl += [w for w, _ in REED_LEAD if w < xe]
+        yl += [u - t_r - d for u in us for _, d in REED_LEAD]
     return xl, yl
 
 
@@ -279,7 +309,17 @@ def grid_axes(W, g_s, t_r, t_p, us, h, neighbour_u=None, far_below=None, shield=
     # positions move with u (jitter that halving h does not remove).
     plane = FAR_BELOW if far_below is None else far_below
     lo, hi = y_closures(t_p, plane, top, band_above)
-    ys = axis(min(u_lo - t_r - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, lo, hi)
+    lead_depth = 0.0
+    if REED_LEAD is not None:   # the uniform fine region carries the lead too
+        assert not band_above and neighbour_u is None, "the lead is placed in the untuned frame's half-period cell"
+        assert all(w <= xe for w, _ in REED_LEAD), "the lead lies within the reed's width"
+        lead_depth = REED_LEAD[-1][1]
+    ys = axis(min(u_lo - t_r - lead_depth - 0.6, -0.6), max(t_p, u_hi) + 0.6, h, lo, hi)
+    if REED_LEAD is not None:   # its step edges (x, refined as a shield's notch edge) and faces (y) are lines
+        narrower = [w for w, _ in REED_LEAD if w < xe]
+        if narrower:
+            xs = refined_for(xs, [xe, xe + g_s], narrower, h)
+        ys = merge_close(np.concatenate([ys, [u - t_r - d for u in us for _, d in REED_LEAD]]))
     if shield is not None:
         height, thickness, half_notch = shield
         s_lo, s_hi = shield_faces(t_p, height, thickness, band_above)
@@ -431,6 +471,9 @@ def solve_charges(W, t_r, t_p, g_s, us, h=0.005, neighbour_u=None, far_below=Non
     out = []
     for u in us:
         reed = (X <= xe + tol) & (Y >= u - t_r - tol) & (Y <= u + tol)
+        if REED_LEAD is not None:   # one conductor with the reed (soldered)
+            reed |= lead_mask(X, Y, u, t_r, tol)
+            assert not (reed & finger).any(), f"the lead meets the fingers at u {u}"
         assert shield is None or half_notch == 0 or half_notch > xe, "the reed passes through the notch"
         fixed = (finger | reed | boundary0).ravel()
         phi_fixed = np.where(finger.ravel(), 1.0, 0.0)
