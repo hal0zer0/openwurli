@@ -405,6 +405,15 @@ Reading (corrected after the physics review's fit; the first reading here overst
   boundary is unresolved: G3 and A3 are lost to the fixed line, and F3 is doubtful.
 - Caveats: one unit, white keys only, and windowed levels rather than intercepts. E6 (−58) is an
   outlier in its run.
+- **Caveat (2026-12-14).** Every line here is the strongest candidate in the model's own (whole-length)
+  FE mode-2 band, widened 5 %. At MIDI 45-52 that window is 1.2-1.3 f1 wide, wider than a comb's
+  spacing. A line seen through the pickup's law comes with products at (r ± n) f1. In the engine's own
+  renders at v100-127, mode 2 is weaker than its own ±1 products, by 6-11 dB in the bass and 14-31 dB in
+  the treble. So a picked line's fractional part is the mode's, but its integer part may be a product's,
+  set by where the search band sat. A comb-centre test that would settle the integer part passed on its
+  four design keys. It failed its held-out known answer on the engine's own renders: wrong centres in
+  clean renders, and mode 2 resolved in 10-40 % of clean spectra. These lines are unconfirmed, not
+  refuted.
 
 ## 5d. Pass 2 design: the keyboard pass, scored chain-identically
 
@@ -1854,6 +1863,13 @@ a caliper reading becomes the prerequisite.
 
 **Stage 7 checks, run 2026-11-23 (`tools/reed_geometry.py build`): the common base is contradicted;
 stage 7 does not run.**
+- **Caveat (2026-12-14).** The C4 check, the 8 of 8 against 0 of 8, and the two top-reed clusters all
+  rest on §5c's lines, whose integer parts are unconfirmed, not refuted (see §5c's caveat). The 0 of 8
+  is also partly by construction. The survey searched only the whole length's band, and the base
+  geometry puts mode 2 above it: at C4, 6.88-7.50 against a band top of 6.37. Stage 7 did not run
+  because of these checks, so the reading and the consequence below, the whole-length geometry kept as
+  the working model included, hold only conditional on the lines. Nothing shipped changes: no study
+  changed the geometry.
 - **Falsifier 1 passes.**
   - b_n over reeds 53–64 at the middle tip: 5.96–6.67 mm, median b = 6.57 mm, largest |b_n − b|
     0.61 mm.
@@ -3304,6 +3320,12 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     notes (MIDI 45 just under it). They lie outside every free-length band at all 5: the bands are
     7.3-9.0 at a 9 mm base and higher beyond. SUPPORTED: none. This is the same pattern as C4's
     mode-2 check in §5p.
+    - **Caveat (2026-12-14).** F2's five ratios are §5c's onset lines, picked inside the whole length's
+      FE band (see §5c's caveat). The 0 of 5 for every base is partly by construction, because the base
+      bands (7.3-9.0 and up) lie mostly above the band searched. The lines' integer parts are
+      unconfirmed, not refuted. F2's contradiction of F, and F3's and F4's reads that rest on it, hold
+      only conditional on them. That includes the reason each read gives for keeping the whole-length
+      geometry (see F4's caveat).
   - **Read.**
     - The evidence conflicts, so the bass free length is not established and the model's
       geometry stands.
@@ -3356,6 +3378,9 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       whole-length geometry stands.
     - The frame's inboard points are best re-measured at full resolution (with their
       uncertainty) before F is weighed again.
+    - **Caveat (2026-12-14).** This whole read rests on F2's lines (see F2's caveat): "rule out a free
+      length 9-13 mm shorter", "F's shape is the suspect" and "the model's whole-length geometry stands"
+      all hold only conditional on them.
 - **Re-measured (2026-11-25, at full resolution).** F's six-point profile is superseded. It used raw
   extremes, including a swing two frames after hammer contact, with no drift correction.
   - **The new profile.** 23 usable free-vibration frames, drift-corrected, inboard values
@@ -3426,6 +3451,13 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
       Most rows' best tip now sits at the 245 px bound;
     - F2 stays 0 of 5 at every base and flare, so "consistent with both: none" and the read stand.
     F3's result is unchanged by the fix.
+  - **Caveat (2026-12-14).** The erratum's "consistent with both: none" and "the read stand" hold only
+    conditional on F2's lines (see F2's caveat). Nothing shipped changes: no study changed the geometry.
+    But the reason F2, F3 and F4 each gave for keeping the whole-length geometry against the A1 frame
+    was these lines. Without them, the frame (one reed, another instrument) rejects the whole-length
+    geometry (reduced chi-squared 176.6) and fits a flared root (1.2-2.4 at ratios 2-3 over 10-20 mm).
+    The whole-length geometry stays the default pending a labelled geometry guess (in progress) and the
+    settling measurement above on a 200A: reed 1's free length and its tongue width at the bar face.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
