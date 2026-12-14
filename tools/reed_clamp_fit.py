@@ -25,6 +25,12 @@ F4 (--flare, registered before running): a root flare, the width rising linearly
 the clamp to r W at the clamp (uniform thickness), on a free length clamped at the bar's front face. Tested against
 the re-measured 23-point profile (reduced chi-squared <= 3, clamp at x 845) and F2's ratios (4 of 5 per base).
 
+Fitting (2026-12-13): the profile is linear in the amplitude a, so a is solved in closed form. Where the clamp is
+fixed, the tip x_t is scanned over TIP_BOUNDS_PX and refined in the best cell. With the clamp also free (F), the
+clamp and tip go to least_squares with a finite-difference step above the pitch solve's jitter. The earlier
+least_squares on (a, x_t) with scipy's default step stopped early on this FE-in-the-loop objective (a noisy
+Jacobian): its figures were upper bounds and moved with scipy's version.
+
 Usage:
     python3 -I tools/reed_clamp_fit.py [--mode2 | --lump | --flare]
 """
@@ -35,7 +41,7 @@ import sys
 
 import numpy as np
 import scipy.linalg as sl
-from scipy.optimize import brentq, least_squares
+from scipy.optimize import brentq, least_squares, minimize_scalar
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_hammer_tables import DEFAULT_INSTRUMENT  # noqa: E402
@@ -73,6 +79,32 @@ CHI2_CONSISTENT = 3.0
 LUMP_LENGTHS_MM = (0.0, 3.0, 5.0, 8.0)            # 0 = a point mass at the tip
 RIGID_EI_FACTOR = 1000.0                          # a bonded blob much thicker than the reed
 F_RMS_CONSISTENT_PX = 1.5                         # registered: about twice F's best fit
+# Fitting
+AMP_BOUNDS = (1.0, 1e3)                           # the amplitude's bounds (px), as registered
+TIP_SCAN = 141                                    # the tip scanned over TIP_BOUNDS_PX in 0.5 px steps
+TIP_XATOL_PX = 1e-6                               # then refined in the best cell to this tolerance
+FD_REL_STEP = 1e-6                                # F's free-clamp fit: relative finite-difference step. Measured
+                                                  # near F's fit: scipy's default (~1.5e-8) gives a derivative
+                                                  # scattered by ~200 % (the pitch solve's jitter); 1e-6, by ~3 %
+
+
+def fit_amp_tip(unit, pp, sig=None):
+    """Least squares over the amplitude a and the hidden tip x_t for the model a * unit(x_t) against pp (weights 1 /
+    sig): a in closed form, x_t scanned over TIP_BOUNDS_PX and refined in the best cell. -> (a, x_t, residuals)."""
+    sig = np.ones_like(pp) if sig is None else sig
+
+    def at(x_t):
+        m, y = unit(x_t) / sig, pp / sig
+        a = float(np.clip(m @ y / (m @ m), *AMP_BOUNDS))
+        return a, a * m - y
+    grid = np.linspace(TIP_BOUNDS_PX[0], TIP_BOUNDS_PX[1], TIP_SCAN)
+    cost = np.array([float(np.sum(at(x)[1] ** 2)) for x in grid])
+    j = int(np.argmin(cost))
+    rf = minimize_scalar(lambda x: float(np.sum(at(x)[1] ** 2)), method="bounded",
+                         bounds=(grid[max(j - 1, 0)], grid[min(j + 1, TIP_SCAN - 1)]), options=dict(xatol=TIP_XATOL_PX))
+    x_t = float(rf.x) if rf.fun < cost[j] else float(grid[j])
+    a, r = at(x_t)
+    return a, x_t, r * sig
 
 
 def mode_shape(L_f):
@@ -99,14 +131,22 @@ def predict(params, x_px, clamp_fixed=None):
     return a * np.interp((x_c - x_px) * s, xe, w)
 
 
+def amp(m, pp):
+    return float(np.clip(m @ pp / (m @ m), *AMP_BOUNDS))
+
+
 def fit(pp, clamp_fixed=None):
-    if clamp_fixed is None:
-        p0, lo, hi = [80.0, 870.0, 280.0], [1.0, CLAMP_BOUNDS_PX[0], TIP_BOUNDS_PX[0]], \
-            [1e3, CLAMP_BOUNDS_PX[1], TIP_BOUNDS_PX[1]]
-    else:
-        p0, lo, hi = [80.0, 280.0], [1.0, TIP_BOUNDS_PX[0]], [1e3, TIP_BOUNDS_PX[1]]
-    r = least_squares(lambda p: predict(p, X_PX, clamp_fixed) - pp, p0, bounds=(lo, hi))
-    return r.x, float(np.sqrt(np.mean(r.fun ** 2)))
+    if clamp_fixed is not None:
+        a, x_t, r = fit_amp_tip(lambda x_t: predict((1.0, x_t), X_PX, clamp_fixed), pp)
+        return np.array([a, x_t]), float(np.sqrt(np.mean(r ** 2)))
+
+    def resid(p):
+        m = predict((1.0, p[0], p[1]), X_PX)
+        return amp(m, pp) * m - pp
+    r = least_squares(resid, [870.0, 280.0], bounds=([CLAMP_BOUNDS_PX[0], TIP_BOUNDS_PX[0]],
+                                                     [CLAMP_BOUNDS_PX[1], TIP_BOUNDS_PX[1]]), diff_step=FD_REL_STEP)
+    a = amp(predict((1.0, r.x[0], r.x[1]), X_PX), pp)
+    return np.array([a, r.x[0], r.x[1]]), float(np.sqrt(np.mean(r.fun ** 2)))
 
 
 def describe(params, clamp_fixed=None):
@@ -164,16 +204,16 @@ def lump_profile_rms(base_mm, lump, rigid):
     """F's reed-1 profile fit with the clamp at the back end minus the base (a and the tip fitted)."""
     t = json.load(open(DEFAULT_INSTRUMENT))["notes"][str(MIDI)]["t_tip_m"]
 
-    def model(p):
-        a, x_t = p
+    L_f = reed_len(MIDI) - base_mm * MM
+    _, xe, phi = lump_to_pitch(MIDI, L_f, t, lump, rigid, 1)      # the free length does not move with the tip
+    w = phi[:, 0] / phi[-1, 0]
+
+    def unit(x_t):
         s = reed_len(MIDI) / (BACK_PX - x_t)
         x_c = BACK_PX - base_mm * MM / s
-        L_f = reed_len(MIDI) - base_mm * MM
-        _, xe, phi = lump_to_pitch(MIDI, L_f, t, lump, rigid, 1)
-        w = phi[:, 0] / phi[-1, 0]
-        return a * np.interp((x_c - X_PX) * s, xe, w) - PP_PX
-    r = least_squares(model, [80.0, 280.0], bounds=([1.0, TIP_BOUNDS_PX[0]], [1e3, TIP_BOUNDS_PX[1]]))
-    return float(np.sqrt(np.mean(r.fun ** 2)))
+        return np.interp((x_c - X_PX) * s, xe, w)
+    _, _, r = fit_amp_tip(unit, PP_PX)
+    return float(np.sqrt(np.mean(r ** 2)))
 
 
 def lump_check():
@@ -234,14 +274,12 @@ def flare_profile_chi2(ratio, l_fl, clamp_px=BAR_FACE_PX):
     """Reduced chi-squared of the re-measured profile: reed 1 clamped at clamp_px, a and the tip fitted."""
     t = json.load(open(DEFAULT_INSTRUMENT))["notes"][str(MIDI)]["t_tip_m"]
 
-    def resid(p):
-        a, x_t = p
+    def unit(x_t):
         s = reed_len(MIDI) / (BACK_PX - x_t)
         _, xe, phi = flare_to_pitch(MIDI, (clamp_px - x_t) * s, t, ratio, l_fl, 1)
-        w = phi[:, 0] / phi[-1, 0]
-        return (a * np.interp((clamp_px - X_NEW) * s, xe, w) - PP_NEW) / SIG_NEW
-    r = least_squares(resid, [80.0, 280.0], bounds=([1.0, TIP_BOUNDS_PX[0]], [1e3, TIP_BOUNDS_PX[1]]))
-    return float(np.sum(r.fun ** 2) / (len(X_NEW) - 2)), float(r.x[1])
+        return np.interp((clamp_px - X_NEW) * s, xe, phi[:, 0] / phi[-1, 0])
+    _, x_t, r = fit_amp_tip(unit, PP_NEW, SIG_NEW)
+    return float(np.sum((r / SIG_NEW) ** 2) / (len(X_NEW) - 2)), x_t
 
 
 def flare_check():

@@ -3316,6 +3316,13 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
         low.
     - Next, if wanted: register an FE with a distributed solder lump, sized from the photos.
       Then it is tested against both F's shape and F2's ratios at once.
+  - **Erratum (2026-12-13).** The fit's least_squares stopped early on its FE-in-the-loop
+    objective (a noisy finite-difference Jacobian), so its figures were upper bounds. With the fit
+    fixed (`tools/reed_clamp_fit.py`, the amplitude in closed form; it matches a 1 px brute-force
+    grid), the known answer returns 871.5 px; the measured clamp line fits at 847.6 px, with free
+    length 62.8 mm (base 12.1 mm), solder 1.03x and rms 0.65 px; the back-end fit is unchanged
+    at 4.71 px. The read does not change, and the re-measured profile below supersedes F's six
+    points.
 - **F3, the solder lump (registered 2026-11-25, before any F3 number).**
   - **Question.** Does a solder lump with length reconcile F and F2: a free length near F's
     (base 9-13 mm) that also gives the bass f2/f1 of 6.2-6.5?
@@ -3409,6 +3416,16 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
     - What would settle it is a measurement on a 200A: reed 1's free length (bar face to tip) and
       its tongue width at the bar face, by rule. It is proposed as a follow-up item for the
       technician, which the maintainer forwards.
+  - **Erratum (2026-12-13).** The fit's least_squares stopped early (see F's erratum), so the
+    chi-squared figures above were upper bounds; they also moved with scipy's version. Re-fitted
+    with the fix (the amplitude in closed form, the tip scanned over 245-315 px and refined):
+    - the rejection rows: 13.7 for the uniform reed at the bar face and 176.6 for the model's
+      geometry, both unchanged;
+    - the flares: every row falls, by 0.1-1.1. Ratio 3 over 5 mm crosses the bar, 3.2 to 2.3, so
+      the profile now accepts ratios 2-3 over 10-20 mm (1.2-2.4) and ratio 3 over 5 mm (2.3).
+      Most rows' best tip now sits at the 245 px bound;
+    - F2 stays 0 of 5 at every base and flare, so "consistent with both: none" and the read stand.
+    F3's result is unchanged by the fix.
 
 **P. The bass swing's decay from pulse timing (registered 2026-11-24, before any run; the physics
 review's real-unit route).**
