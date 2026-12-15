@@ -932,6 +932,8 @@ The fold baseline, the voicing rule, the blank span and T are in Section 2.
   "a Wurlitzer of unestablished model", one strike, matching "about halfway". Strike law
   (`tools/hammer_contact.py`): 13.2 mm × (L/40.1 mm)^k, scatter 1.5 mm, floor 11.5 mm; by fraction
   k = ln(5.677 f)/0.6252. The model's crown is flat (contact always 9.2 mm).
+  - **Correction (2026-12-15):** the 13.2 mm anchor was read on reed 16 or 17, not on the 40.1 mm reed the law
+    ties it to. See the revision record, §5h's anchor refinement.
 - **Speed, swing per speed, mass** [log L4461-4505, L14317-14472, L14559-14595]: no source puts a
   200A hammer above about 3.0 m/s; 2.9 m/s (the manual's action ratio 27.4/9.5 mm × a grand's
   forte hammer) stays a convention. The video A1 strike: about 1.42 m/s (1.35-1.50) and 4.0-5.0 mm
