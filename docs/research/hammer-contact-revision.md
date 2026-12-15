@@ -513,6 +513,7 @@ Reading (corrected after the physics review's fit; the first reading here overst
   - **Hammer head:** a felt strip folded into an inverted U over a thin wooden blade, the U's axis
     along the reed.
     - Contact width along the reed: crown 8.9–9.4 mm (MEASURED), widest 10.2–11.6 mm.
+      **Withdrawn (2026-12-15):** read at the wrong depth. See §5h's anchor refinement.
     - Across the reed: ~10.7 mm (DERIVED, from an assumed 13.75 mm hammer pitch).
     - Felt over the wood: crown 3.0–3.3 mm, legs 3.7–4.3 mm (DERIVED).
     - No size difference visible between rows (sections unidentified).
@@ -522,6 +523,7 @@ Reading (corrected after the physics review's fit; the first reading here overst
       on where the length table's L starts, which is undocumented.
     - That is clamp-ward of the 0.40–0.60 L prior and of "about halfway", and consistent with
       Miessner's 0.25–0.35 L.
+    - **Withdrawn (2026-12-15):** the hammer was at rest, not at the strike. See §5h's anchor refinement.
   - **Dampers:** V-notched pads over the reed just tip-ward of the clamp screw (qualitative).
   - **Implications:** the contact patch becomes a physical width (~9 mm, so ~0.12 L in the bass and
     ~0.25–0.3 L in the upper middle); the x_s prior must reach nearer the clamp; and ~3 mm of felt
@@ -600,8 +602,8 @@ result is identical to one batch within 4e-6. Each falsifier alone, then in comb
   - The absolute reed depends on where the 200A comb splits: 42|43 gives reeds 38/39, 50|51 gives
     46/47. A 207VA frame weakly favours 42|43.
   - A parts drawing of the comb split would settle it.
-  - **Superseded (2026-12-15):** the joint is 20|21 and the hammer is under reed 16 or 17. See the correction
-    under §5h's anchor refinement.
+  - **Withdrawn (2026-12-15):** the frame shows no raised hammer at all. See the correction under §5h's anchor
+    refinement.
 
 ## 5h. Pass 3b registration (2026-10-30, before any pass-3b run)
 
@@ -677,20 +679,33 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
   dropped.
 - Caveat: early 200-era "reed plates" at reeds 43–52 could mimic a joint in a photo. The read joint
   showed comb hardware (a slotted hole and bar bolt), and the 206A is 200A-era.
-- **Correction (2026-12-15, photo re-read): the hammer is under reed 16 or 17 (MIDI 48/49), not 38/39, so this
-  anchor sits on the wrong reed.**
-  - The joint in the photo is 20|21: the first reed past it is the first with solder on top, and one
-    continuous shield runs along the bass side. A 38/39 could not fit. Butt to finger end reads longer
-    there than a whole 38/39 reed.
-  - Measured from the casting's raised strip, where the reed is clamped, the crown centre is 11.6-13.4 mm
-    out: 0.27-0.31 of reed 16/17's free length as read on one 200A's photos (43-44 mm). The law below
-    puts it at 22-23 mm there, 0.41 of the whole length.
-  - From the reed's tip the difference is much smaller, 1-2 mm. The model's reed is its whole length, about
-    12 mm longer than the free reed, and the law's strike is too far from the clamp by nearly as much.
-  - So moving the strike alone would make the model worse. Free lengths, strike law and fitted hammer have to
-    change together. Until then the shipped strike points stay, as a voicing choice with no measured anchor.
-  - Every later use of "reed 38/39" for this hammer (§5i's grade and felt remarks, pass 3c's and 3d's
-    anchors, §5p's free-length anchor) inherits the error.
+- **Correction (2026-12-15, photo re-read with a camera fit per frame): the photographed hammer was never at the
+  strike, so this anchor and the two dimensions read with it are withdrawn.**
+  - The felts in the two rule frames are resting hammers 20 and 21, about 27 mm below the reeds. Seen at that depth
+    from a low camera, a felt shows 5-7 reeds away from its own reed. Reed 38/39 was wrong, and so was a first
+    re-read to 16/17. The 13.2 mm strike point, the 8.9-9.4 mm crown and the 10.2-11.6 mm widest felt all came
+    from the wrong depth.
+  - **Strike points read instead,** crown centre from the casting's raised strip (where the reed is clamped),
+    +-1 sd, over the free lengths read on one 200A:
+
+    | Reed | Strike, mm | Of the free length | Shipped, of the model's length | Basis |
+    |---|---|---|---|---|
+    | 1 | 24.8 +-1.9 | 0.40 | 0.51 | seen in contact, a 206A |
+    | 6 | 26.5 +-1.3 | 0.48 | 0.48 | seen in contact, a 206 |
+    | 8 | 26.8 +-1.4 | 0.50 | 0.46 | just after contact, the same 206 |
+    | 20-21 | 14.2-14.8 +-1.7 | 0.36-0.40 | 0.38-0.39 | at rest, plus the arm's arc |
+    | 37-47 | 12.1-9.4 +-1.6-1.9 | 0.41-0.43 | 0.32-0.33 | a line through resting hammers, plus the arc |
+    | 50-60 | 8.6-5.9 +-1.6-1.8 | 0.40-0.36 | 0.34-0.42 | the same |
+
+  - From reed 20 up nothing was seen at the strike. Those rows add 4.6 +-1.3 mm for the arm's arc, one shared
+    error that moves them all together, and they assume the same arm at every key.
+  - **What it says of the shipped law:** as a share of the vibrating length it is close in the bass and at 20-21,
+    and strikes too near the clamp, 0.33 against 0.42, at 37-47. In mm from the clamp it is 1-13 mm further out than
+    the reads, because the model's reed is its whole length, about 12 mm longer than the free reed.
+  - The floor of §5j, 11.5 mm, is not supported: reeds 45-60 read 10.0-5.9 mm.
+  - The felt's whole pad reads 10.9-13.3 mm along the reed on hammers 1 to 49. Its contact length is shorter and
+    unread, so the model's 9.2 mm crown has no measurement behind it now.
+  - Nothing shipped changes here. Free lengths, strike points and the fitted hammer have to be revised together.
 
 ## 5i. Pass 3c registration (2026-10-30, before any pass-3c run)
 
@@ -748,6 +763,8 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
   22 % of instruments at MIDI 74, 52 % at 79, 71 % at 84 and 87 % at 96.
 - **Floor (fillet coordinates):** bar edge + half the widest felt, so d_s ≥ 11.5 mm with the widest
   felt (10.2–11.6 mm) touching the bar edge. The photo's 13.2 mm is the top of that band.
+  - **Caveat (2026-12-15):** the felt width and the 13.2 mm are withdrawn, and resting hammers at reeds 45-60
+    put the strike at 10.0-5.9 mm, under this floor. See §5h's anchor refinement.
 - **Law:** d_s = max(floor, d_ref·(L/L_ref)^k), with the voiced offsets clipped at the floor too. k
   then governs only the bass and middle; the treble strike sits at ~11.5–13.2 mm (C7 at 0.45–0.52 L,
   near the patent's mid-reed and the technician's "halfway").
