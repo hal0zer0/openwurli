@@ -693,16 +693,18 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
     | 1 | 24.8 +-1.9 | 0.40 | 0.51 | seen in contact, a 206A |
     | 6 | 26.5 +-1.3 | 0.48 | 0.48 | seen in contact, a 206 |
     | 8 | 26.8 +-1.4 | 0.50 | 0.46 | just after contact, the same 206 |
-    | 20-21 | 14.2-14.8 +-1.7 | 0.36-0.40 | 0.38-0.39 | at rest, plus the arm's arc |
-    | 37-47 | 12.1-9.4 +-1.6-1.9 | 0.41-0.43 | 0.32-0.33 | a line through resting hammers, plus the arc |
-    | 50-60 | 8.6-5.9 +-1.6-1.8 | 0.40-0.36 | 0.34-0.42 | the same |
+    | 20-21 | 14.7-15.3 +-1.4 | 0.37-0.41 | 0.38-0.39 | at rest, plus the arm's arc, a 206A |
+    | 37-47 | 12.6-9.9 +-1.3-1.6 | 0.43-0.44 | 0.32-0.33 | a line through resting hammers, plus the arc |
+    | 51 | 8.4 +-0.6 | 0.39 | 0.35 | raised to 2.4 mm below the reed, a 206A |
+    | 50-60 | 9.1-6.4 +-1.3-1.5 | 0.42-0.39 | 0.34-0.42 | a line through resting hammers, plus the arc |
 
-  - From reed 20 up nothing was seen at the strike. Those rows add 4.6 +-1.3 mm for the arm's arc, one shared
-    error that moves them all together, and they assume the same arm at every key.
+  - The rows marked "arc" add 5.1 +-0.8 mm from rest to contact, measured on hammer 51 (filmed at rest and raised
+    by one fixed camera). It is one shared error that moves them all together, with an assumed allowance for
+    differences between keys.
   - **What it says of the shipped law:** as a share of the vibrating length it is close in the bass and at 20-21,
-    and strikes too near the clamp, 0.33 against 0.42, at 37-47. In mm from the clamp it is 1-13 mm further out than
+    and strikes too near the clamp, 0.33 against 0.43, at 37-47. In mm from the clamp it is 1-13 mm further out than
     the reads, because the model's reed is its whole length, about 12 mm longer than the free reed.
-  - The floor of §5j, 11.5 mm, is not supported: reeds 45-60 read 10.0-5.9 mm.
+  - The floor of §5j, 11.5 mm, is not supported: reeds 45-60 read 10.5-6.4 mm.
   - The felt's whole pad reads 10.9-13.3 mm along the reed on hammers 1 to 49. Its contact length is shorter and
     unread, so the model's 9.2 mm crown has no measurement behind it now.
   - Nothing shipped changes here. Free lengths, strike points and the fitted hammer have to be revised together.
@@ -764,7 +766,7 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
 - **Floor (fillet coordinates):** bar edge + half the widest felt, so d_s ≥ 11.5 mm with the widest
   felt (10.2–11.6 mm) touching the bar edge. The photo's 13.2 mm is the top of that band.
   - **Caveat (2026-12-15):** the felt width and the 13.2 mm are withdrawn, and resting hammers at reeds 45-60
-    put the strike at 10.0-5.9 mm, under this floor. See §5h's anchor refinement.
+    put the strike at 10.5-6.4 mm, under this floor. See §5h's anchor refinement.
 - **Law:** d_s = max(floor, d_ref·(L/L_ref)^k), with the voiced offsets clipped at the floor too. k
   then governs only the bass and middle; the treble strike sits at ~11.5–13.2 mm (C7 at 0.45–0.52 L,
   near the patent's mid-reed and the technician's "halfway").

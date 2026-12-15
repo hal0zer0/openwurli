@@ -933,7 +933,7 @@ The fold baseline, the voicing rule, the blank span and T are in Section 2.
   (`tools/hammer_contact.py`): 13.2 mm × (L/40.1 mm)^k, scatter 1.5 mm, floor 11.5 mm; by fraction
   k = ln(5.677 f)/0.6252. The model's crown is flat (contact always 9.2 mm).
   - **Correction (2026-12-15):** the 13.2 mm anchor is withdrawn: the photographed hammer was at rest, not at the
-    strike. New reads put the strike at 0.36-0.50 of the free length at every reed read from 1 to 60. See the
+    strike. New reads put the strike at 0.37-0.50 of the free length at every reed read from 1 to 60. See the
     revision record, §5h's anchor refinement.
 - **Speed, swing per speed, mass** [log L4461-4505, L14317-14472, L14559-14595]: no source puts a
   200A hammer above about 3.0 m/s; 2.9 m/s (the manual's action ratio 27.4/9.5 mm × a grand's
