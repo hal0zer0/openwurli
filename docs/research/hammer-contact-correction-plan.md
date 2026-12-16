@@ -940,7 +940,11 @@ The fold baseline, the voicing rule, the blank span and T are in Section 2.
   forte hammer) stays a convention. The video A1 strike: about 1.42 m/s (1.35-1.50) and 4.0-5.0 mm
   of swing, so 2.7-3.7 mm per m/s; the model gives 3.1 (1371) and 3.7 (16652). The model's bass H1
   peaks at 0.46 m/s, so it folds from about p (a grand's p is 0.29-0.58 m/s, mf about 1.16). No
-  document gives a 200A hammer mass (geometry gives it within a factor of 2, about 6 dB). The
+  document gives a 200A hammer mass (geometry gives it within a factor of 2, about 6 dB).
+  **Superseded 2026-12-15:** read off photographs of whole hammers, the effective mass at the crown is
+  4.5 g in the bass (10-90 %: 3.8-5.2), 4.6 in the middle and 4.0 in the treble, one wooden arm
+  throughout. Pair 1371's 2.2 / 1.9 / 1.2 g are two to three times too light. The shipped tables are
+  unchanged until the reeds, the strike law and the hammer are replaced together. The
   map is not hot at mid velocities; the "swing too high" lean is withdrawn.
 - **Rest gap** [log L14509-14525]: 0.085 → 0.885 → 1.685 mm moves A1's H1 peak from MIDI 20 to 46
   (+4.4 dB) to 66 (+7.8); voicing, not the default.

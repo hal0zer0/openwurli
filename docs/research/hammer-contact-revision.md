@@ -1111,6 +1111,11 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
     half inch was a by-eye figure), and F2 is withdrawn (§5f). The branch's pair 1371 (stage 6) was chosen
     with both, so nothing that still stands held its bass swing in. Criterion 2, registered later, caps C2's
     ff swing; it did not choose the pair, which sits 0.11 dB outside it.
+  - **The hammer's mass has since been read (2026-12-15).** The effective mass is I / d², with d the distance
+    from the pivot square to the force (78 mm), from photographed sizes and handbook wood densities.
+    - 4.5 / 4.6 / 4.0 g for bass / middle / treble. The 10-90 % range is x0.85-1.16, shared by all three.
+    - The arm is the same piece in every register, so the grades' old ordering by mass has no basis.
+    - Not weighed: one shop hammer, the arm's wood inferred. A weighed hammer outranks it.
   - A1 median against clearance (plane −12 | converged): 11 mm 0.61 | 0.61; 12 mm 0.60 | 0.61;
     13 mm 0.57 | 0.58; 14 mm 0.54 | 0.56; 16 mm 0.50 | 0.47.
   - The let-off grid is a nuisance like the split; marginalised at 12 mm it gives 0.57 | 0.61.
