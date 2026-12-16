@@ -1335,7 +1335,8 @@ One line each; where a label means two things, both are given.
   census / the gate / 24 readings:** 54 builds; criterion 2 at both bass gap ends; 2 gaps × 2
   smoothings × (centre + 5 error builds).
 - **The let-off term:** the crown reaching the 3.2 mm let-off on the ten lowest reeds at v_max;
-  cells 7/10/13 reeds × 2.4/3.2/4.0 mm. **The 11 mm edge, shield rows:** removed. **The drag
+  cells 7/10/13 reeds × 2.4/3.2/4.0 mm. **Withdrawn 2026-12-15, report only:** one blow's swing
+  can't be bounded from the remark behind it (revision record, §5f). **The 11 mm edge, shield rows:** removed. **The drag
   band:** −0.3 to +1.2 dB. **Speeds:** v_ff 2.9 m/s (MIDI 127); v_max the fastest key; v_ref the
   reference take's; MIDI 100 ≈ 1.7, 64 ≈ 0.85, 1 = 0.25 m/s.
 - **Sources:** manual §12 (let-off; "uneven scale"), §18 (voicing; "same plane"), p.34 (bend the

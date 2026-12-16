@@ -569,6 +569,14 @@ Reading (corrected after the physics review's fit; the first reading here overst
   tip-ward end must reach the let-off gap for the lowest n_b reeds.
   - Gap: 1/8″ ± 1/32″ = 2.4–4.0 mm, a nuisance. n_b: 7–13, a nuisance.
   - It is a LOWER bound; above n_b the absence of complaint is report-only.
+  - **Withdrawn as a check (2026-12-15, physics review): report only.** The bound is not derivable. The
+    remark gives no playing strength and fits several motions, best a key struck again on a reed still ringing.
+    - A freely thrown hammer is clear before the reed returns, so one loud blow is not the case described.
+    - A hammer flying at the re-strike meets a ring of any size, so it gives no lower bound. Where the hammer
+      is held at the let-off, the bound is on the ring left by any number of blows, not on one blow.
+    - No restated form has a basis. Nothing says a 200A's bass reeds do not swing 3.2 mm either.
+    - The ruling was made after a pair had failed the check, with that result known. Its grounds are the
+      source and the mechanics only.
 - **F3 (shield):** tip swing ≤ 12 mm (the grounded shield ~½″ above the comb).
 - **Validity flag:** peak felt compression d_max ≤ h_grade / 2, with h_treble 3.0–3.3 mm (photo).
   Bass and middle are uncapped until their felt thickness is known.
@@ -1099,6 +1107,10 @@ not a boundary. Doc Wurly's "F-21 to D-42 much thinner" corroborates 20|21 and 4
 - **The weak input is the 12 mm.** It is "~½ inch above" from video, with no datum and no read of
   whether upper-comb metal lies over the bass tip's path. (2026-11-02: unsourced in every held
   document; §5n.)
+  - **Correction (2026-12-15):** both bounds are gone. No plate over the bass tips has been read (the
+    half inch was a by-eye figure), and F2 is withdrawn (§5f). The branch's pair 1371 (stage 6) was chosen
+    with both, so nothing that still stands held its bass swing in. Criterion 2, registered later, caps C2's
+    ff swing; it did not choose the pair, which sits 0.11 dB outside it.
   - A1 median against clearance (plane −12 | converged): 11 mm 0.61 | 0.61; 12 mm 0.60 | 0.61;
     13 mm 0.57 | 0.58; 14 mm 0.54 | 0.56; 16 mm 0.50 | 0.47.
   - The let-off grid is a nuisance like the split; marginalised at 12 mm it gives 0.57 | 0.61.
@@ -3163,6 +3175,7 @@ local-docs/pickup-rev/step4/decay_check_engine.json).**
      - Emma's note that the bottom ~10 reeds "move quite a lot more and could choke out the reed"
        under a 1/8" let-off is a practitioner's two-sided bound at the strike point (§5h F2). It
        is reported against the model's strike-point swing.
+       **Correction (2026-12-15):** it bounds nothing; F2 is withdrawn (§5f).
   3. **Pickup geometry at large swing.**
      - The bass finger-thickness band (t_p 1.08-1.44 mm).
      - The later angled bass fingers, a documented variant.
