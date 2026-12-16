@@ -214,7 +214,7 @@ def strike_batch(rd, m_h, v, z_star, p, x_s, alpha=None, dt=None, t_max_periods=
     )
 
 
-CROWN_MM = 9.2  # measured felt-crown length along the reed (8.9-9.4 mm at the crown)
+CROWN_MM = 9.2  # the shipped felt-crown length along the reed. UNMEASURED: the read behind it (8.9-9.4 mm) is withdrawn
 CROWN_PTS = 41  # crown sample points along the reed (crown-length changes resolve to <= 0.4 dB)
 
 
@@ -606,6 +606,9 @@ def strike_w_chunked(rd, m_h, v, z_star, p, d_s_mm, chunk=STIFFNESS_CHUNK, tau_d
 # Pass-3 strike-point law (plan §5f): d_s = d_ref (L / L_ref)^k mm from the clamp, k shared in [0, 2],
 # per-hammer scatter +-1.5 mm, floor 5 mm. Anchor: one photographed hammer on a 206A, 7.1 mm from the
 # bar edge; the L origin is a nuisance until that reed is identified.
+# WITHDRAWN 2026-12-15: the photo shows resting hammers 20 and 21, not a raised one, so every anchor below and the
+# 11.5 mm floor have no measurement behind them. Kept because the shipped instrument was chosen with them
+# (docs/research/hammer-contact-revision.md has the current strike reads).
 ANCHORS = {"bar": (7.1, 31.5), "fillet": (13.2, 37.5), "fillet-reed38": (13.2, 40.1),
            "fillet-floor": (13.2, 40.1)}  # fillet-reed38: pass 3c (reed 38/39); fillet-floor: pass 3d
 STRIKE_K_RANGE = (0.0, 2.0)   # strike-law exponent k, uniform (0: rail parallel to the bar; 1: constant fraction)

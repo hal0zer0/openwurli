@@ -30,7 +30,7 @@ pub const WINDOW_PERIODS: f64 = 6.0000000000000000e+01;
 
 /// Felt law reference force, N: z* is the felt's compression at this force (Giordano & Winans).
 pub const F_REF_N: f64 = 1.0000000000000000e+01;
-/// Felt-crown length along the reed, m (measured crown, 8.9-9.4 mm).
+/// Felt-crown length along the reed, m (unmeasured: the read once behind it is withdrawn).
 pub const CROWN_LENGTH_M: f64 = 9.1999999999999998e-03;
 /// Felt loss: Stulov's hereditary law, tau_d = eps tau0 / (1 - eps), s (the shipped instrument's).
 pub const TAU_D_S: f64 = 7.6679541995313500e-05;

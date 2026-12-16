@@ -129,7 +129,7 @@ pub const WINDOW_PERIODS: f64 = {fmt(integ['t_max_periods'])};
 
 /// Felt law reference force, N: z* is the felt's compression at this force (Giordano & Winans).
 pub const F_REF_N: f64 = {fmt(felt['f_ref_n'])};
-/// Felt-crown length along the reed, m (measured crown, 8.9-9.4 mm).
+/// Felt-crown length along the reed, m (unmeasured: the read once behind it is withdrawn).
 pub const CROWN_LENGTH_M: f64 = {fmt(felt['crown_mm'] * HC.MM)};
 /// Felt loss: Stulov's hereditary law, tau_d = eps tau0 / (1 - eps), s (the shipped instrument's).
 pub const TAU_D_S: f64 = {fmt(felt['tau_d_s'])};
