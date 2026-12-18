@@ -76,8 +76,7 @@
 *   plate      - pickup plate node (AC-only; connect R-1 22K from here
 *                to the preamp 'in' pin)
 *   reed_disp  - reed tip displacement at the pickup, mm as volts
-*                (positive = hammer direction, upward). C4 ff is about
-*                0.86 mm in the plugin (tables::pickup_swing_mm, provisional).
+*                (positive = hammer direction, upward).
 *
 * Instance params:
 *   sec   - measured reed range: 1 (reeds 1-14), 2 (15-20), 3 (21-42),
@@ -123,9 +122,12 @@
 * This form is clean in .tran and linearizes correctly in .ac.
 .param C_ref = 1P
 * law(u) selected per section; the rest value keeps C = C_0 at rest.
-B_law   lawn   gnd  V = {sec} == 1 ? pickup_law_r01_14({sign}*V(reed_disp) - {G0}) - pickup_law_r01_14(-{G0})
-+                     : {sec} == 2 ? pickup_law_r15_20({sign}*V(reed_disp) - {G0}) - pickup_law_r15_20(-{G0})
-+                     : {sec} == 3 ? pickup_law_r21_42({sign}*V(reed_disp) - {G0}) - pickup_law_r21_42(-{G0})
+* Thresholds, not ==: ngspice expands {sec} to 3.000000000000000e+00 and reads that
+* back a hair off 3, so "{sec} == 3" is false and section 3 fell through to 4
+* (found 2026-12-18).
+B_law   lawn   gnd  V = {sec} < 1.5 ? pickup_law_r01_14({sign}*V(reed_disp) - {G0}) - pickup_law_r01_14(-{G0})
++                     : {sec} < 2.5 ? pickup_law_r15_20({sign}*V(reed_disp) - {G0}) - pickup_law_r15_20(-{G0})
++                     : {sec} < 3.5 ? pickup_law_r21_42({sign}*V(reed_disp) - {G0}) - pickup_law_r21_42(-{G0})
 +                     : pickup_law_r43_64({sign}*V(reed_disp) - {G0}) - pickup_law_r43_64(-{G0})
 B_q     qnode  gnd  V = ({C_0}/{C_ref}) * (1 + V(lawn)) * ({V_pol} + V(plate))
 V_qsns  qnode  qcap DC 0
