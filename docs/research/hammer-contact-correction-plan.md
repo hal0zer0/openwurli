@@ -42,6 +42,10 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   - *The hammer is the input to improve next:* on the new reeds and strike places the old hammer
     left B2-E3's and C4's own fundamental at MIDI 100 within 0.1 dB; with the new one they fall 4.8
     and 2.9 dB (both before the lumps).
+  - *Known mismatch:* the new bass reeds are .020 in thick (a guess inside .020-.026), but the bass
+    pickup tables were solved for the earlier .024 in reeds. On the stored pair of tables that
+    differs in that thickness alone (no shield, no lump), .020 in gives the bass 0.5 to 0.7 dB less
+    fundamental at MIDI 64 to 127. To be re-solved with the next change to the bass tables.
   - *Not yet in the repository:* the generators of these tables and their inputs. They go into
     `tools/` before any push, merge to main or further change to the tables.
   - *The learned corrections* (off by default) were trained before this instrument.
