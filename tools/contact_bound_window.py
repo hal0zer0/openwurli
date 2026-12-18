@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The inventor's contact-time statement as a two-sided bound, on the shipped instrument alone
+"""The inventor's contact-time statement as a two-sided bound, on the pair-1371 instrument alone
 (hammer-contact-correction-plan.md, section 2, decision 6: the stiff end of the felt). No recording and no posterior
 is read.
 
@@ -14,7 +14,7 @@ varied over Z_GRID_M: the floor's stiffest passing z* (every note of the grade p
 ceiling's softest passing z*, and the window between them. The grade's lowest note sets the floor and its top note
 the ceiling, so only those two are struck.
 
-Known answer (`--known-answer`): the physics review's own figures for the floor on the shipped instrument, and the
+Known answer (`--known-answer`): the physics review's own figures for the floor on the pair-1371 instrument, and the
 shipped top note's ff contact.
 
 Usage:
@@ -95,7 +95,7 @@ def main():
     ap.add_argument("--known-answer", action="store_true", help="the known answer alone")
     a = ap.parse_args()
     inst = json.load(open(INSTRUMENT))
-    print("known answer (the physics review's figures on the shipped instrument):")
+    print("known answer (the physics review's figures on the pair-1371 instrument):")
     if not known_answer(inst):
         sys.exit(1)
     if a.known_answer:

@@ -3,7 +3,7 @@
 are hammer-contact-correction-plan.md A3's; report-only; no recording is opened).
 
 The statistic read is the cluster level: the power sum of the Sensor Array's decay-mode band levels at f2 + k f1,
-dB re H1 (tools/mode2_cluster_model.py's reader). On the shipped instrument, at every scored note, at the preamp tap
+dB re H1 (tools/mode2_cluster_model.py's reader). On the pair-1371 instrument, at every scored note, at the preamp tap
 with the MLP off, it checks, per window and per component set:
 
 1. decay: the same v_ff strike with modes 2-7 at the fundamental's rate, at constant Q and at three times constant Q;

@@ -3,7 +3,7 @@
 
 The prototype integrates 20 modes over a 41-point felt crown, with a step of 1/200 of the rigid-target
 compression time and at most T1/2000. The engine runs the integrator at note-on, on the audio thread, so
-its cost matters. This tool runs the shipped instrument with reduced integrators and compares each one's
+its cost matters. This tool runs the pair-1371 instrument with reduced integrators and compares each one's
 modal state at separation (the seven rendered modes, as `render --modal-spec` takes them) with the
 prototype's, at every note and hammer speed.
 

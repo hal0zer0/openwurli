@@ -2,7 +2,7 @@
 """The truth for property 8 of the corrected mode-2 statistic (hammer-contact-correction-plan.md, A3 as amended
 2026-11-26): the at-strike level of mode 2's cluster, read on the strike held still. Model only; no recording.
 
-The shipped instrument's v_ff strike is rendered with every decay at zero and air drag off, so its lines stand at
+The pair-1371 instrument's v_ff strike is rendered with every decay at zero and air drag off, so its lines stand at
 their at-strike levels, once with mode 2 and once without. The difference holds mode 2's lines alone. They are read
 by a plain spectrum, never by the at-strike reading this truth is to test:
 - one Blackman-Harris window of SPAN_S from START_S of a RENDER_S render;

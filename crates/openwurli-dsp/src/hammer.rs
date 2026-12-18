@@ -2,18 +2,23 @@
 //! (docs/research/hammer-contact-revision.md §3, §6 step 4).
 //!
 //! A point-mass hammer (its grade's effective mass m_h, I/r² at the felt) leaves the action at speed v
-//! and strikes the reed from below through a felt crown. The crown is sampled at
-//! [`ht::CROWN_POINTS`] points along the reed, centred on the note's strike point. Each point
-//! compresses locally under Stulov's hereditary felt law, with the per-point force
-//! `f = K/(1-eps) [g - eps h]`, `g = delta^p` while `delta > 0`, `h` the felt's memory of `g`
-//! (relaxation time `tau0`), clamped at `f >= 0`; `K = F_ref / N / z*^p`, so a uniform compression
-//! gives the total of the rigid law `F = F_ref (delta / z*)^p`. The reed is the FE beam's first
-//! [`NUM_MODES`] modes, mass-normalised, undamped during contact.
+//! and strikes the reed from below through a felt crown, pulled back by gravity all the while. The
+//! crown is sampled at [`ht::CROWN_POINTS`] points along the reed, centred on the note's strike point.
+//! It is round along the reed: a point lies `drop` below the crown's top, so the contact widens with
+//! the force. Each point compresses locally under Stulov's hereditary felt law, with the per-point
+//! force `f = K/(1-eps) [g - eps h]`, `g = delta^q` while `delta > 0`, `h` the felt's memory of `g`
+//! (relaxation time `tau0`), clamped at `f >= 0`. A round crown adds 1/2 to the exponent of the total,
+//! so `q = p - 1/2`, and `K` is set so that a flat target feels `F = F_ref (delta / z*)^p`. Past half
+//! the felt's thickness (`ht::WALL_AT`) a point stiffens toward a wall, continuous in value and
+//! slope: `delta` becomes `(h/2)² / (h - delta)`. Points past either end of the reed press on
+//! nothing. The reed is the FE beam's first [`NUM_MODES`] modes, mass-normalised, undamped during
+//! contact.
 //!
 //! The integrator is the prototype's (`tools/hammer_contact.py`, `strike_batch_w`) at the port's
-//! settings (plan §5r budget): kick-drift-kick, half kicks from the contact force and between them
-//! the exact free modal rotation and the hammer's free flight; a step of 1/50 of the rigid-target
-//! compression time capped at T1/500; a 60 T1 window. It stops once the hammer is moving away and
+//! settings (plan §5r's budget rule, re-run for this strike): kick-drift-kick, half kicks from the
+//! contact force and gravity and between them the exact free modal rotation and the hammer's free
+//! flight; a step of 1/[`ht::STEPS_PER_COMPRESSION`] of the rigid-target compression time capped at
+//! T1/[`ht::STEPS_PER_T1_MIN`]; a 60 T1 window. It stops once the hammer is moving away and
 //! sits below the crown's largest possible reach. Fixed arrays, no allocation.
 //!
 //! Everything per note comes from the generated [`crate::hammer_tables`]; no FE solve runs here.
@@ -31,13 +36,21 @@ const MM_PER_M: f64 = 1e3;
 /// The engine's velocity is the MIDI velocity over this (MIDI 1.0's 7-bit full scale).
 const MIDI_VELOCITY_FULL_SCALE: f64 = 127.0;
 
-/// One hammer grade (bass, middle or treble): the felt law's z* (m, the compression at
-/// [`ht::F_REF_N`]) and exponent p, and the hammer's effective mass at the felt (kg).
+/// One hammer grade (bass, middle or treble): the felt and the hammer behind it.
 #[derive(Debug)]
 pub struct HammerGrade {
-    pub z_star_m: f64,
+    /// Exponent of the total force on a flat target.
     pub p: f64,
+    /// Exponent of one crown point's force (p less the 1/2 a round crown adds).
+    pub p_point: f64,
+    /// The hammer's effective mass at the felt, kg.
     pub m_h_kg: f64,
+    /// Felt thickness over the crown, m (infinite: no wall).
+    pub felt_m: f64,
+    /// One crown point's stiffness over the total law's, `ds / (sqrt(2 R) B(1/2, q + 1))`, m^(1/2).
+    pub point_share: f64,
+    /// How far each crown point lies below the crown's top, m.
+    pub drop_m: [f64; CROWN_POINTS],
 }
 
 /// One note's reed and strike, from the FE reed model (see [`crate::hammer_tables`]).
@@ -48,6 +61,10 @@ pub struct HammerNote {
     pub grade: usize,
     /// The note's pitch, Hz (mode 1).
     pub f1_hz: f64,
+    /// The felt's compression at [`ht::F_REF_N`] on a flat target as wide as this reed, m.
+    pub z_star_m: f64,
+    /// The crown points that meet the reed: first, and one past the last (the others lie past an end).
+    pub crown_on: (usize, usize),
     /// Mode frequencies, rad/s.
     pub omega: [f64; NUM_MODES],
     /// Signed mode shapes averaged over the pickup's finger region (1/sqrt(kg)).
@@ -269,13 +286,19 @@ pub struct Contact {
     omega: [f64; NUM_MODES],
     rot_cos: [f64; NUM_MODES],
     rot_sin: [f64; NUM_MODES],
-    /// Per-point instantaneous felt modulus K / (1 - eps).
-    k_inst: f64,
+    /// The crown's points below its top, m.
+    drop: &'static [f64; CROWN_POINTS],
+    /// Per-point instantaneous felt modulus K / (1 - eps); 0 at a point past the reed's end.
+    k_inst: [f64; CROWN_POINTS],
+    /// One point's exponent.
     p: f64,
     /// p split for [`felt_pow`]: `p_hi` keeps p's top bits, so p_hi times a multiple of ln 2's high
     /// part is exact; `p_lo` = p - p_hi.
     p_hi: f64,
     p_lo: f64,
+    /// The wall: the compression it starts at, and the felt's thickness (m).
+    wall_from: f64,
+    felt: f64,
     m_h: f64,
     dt: f64,
     /// Felt memory update over one step, exact for g linear across the step (first-order hold).
@@ -330,9 +353,11 @@ impl Contact {
         debug_assert!(v_ms.is_finite() && v_ms > 0.0, "hammer speed {v_ms}");
         let p = grade.p;
         let m_h = grade.m_h_kg;
-        let z_star = grade.z_star_m * contact_scale.powf((p + 1.0) / p);
+        let q = grade.p_point;
+        let z_star = note.z_star_m * contact_scale.powf((p + 1.0) / p);
         let k_rigid = ht::F_REF_N / z_star.powf(p);
-        let k_point = ht::F_REF_N / CROWN_POINTS as f64 / z_star.powf(p);
+        let k_point = k_rigid * grade.point_share;
+        let (first, end) = note.crown_on;
         let t1 = 1.0 / (note.f1_hz * omega_scale);
         // Rigid-target compression time ~ delta_max / v resolves the stiffest part of the contact.
         let d_max = ((p + 1.0) * 0.5 * m_h * (v_ms * v_ms) / k_rigid).powf(1.0 / (p + 1.0));
@@ -348,10 +373,19 @@ impl Contact {
             omega,
             rot_cos: std::array::from_fn(|n| (omega[n] * dt).cos()),
             rot_sin: std::array::from_fn(|n| (omega[n] * dt).sin()),
-            k_inst: k_point / (1.0 - ht::STULOV_EPS),
-            p,
-            p_hi: f64::from_bits(p.to_bits() & P_HI_MASK),
-            p_lo: p - f64::from_bits(p.to_bits() & P_HI_MASK),
+            drop: &grade.drop_m,
+            k_inst: std::array::from_fn(|i| {
+                if (first..end).contains(&i) {
+                    k_point / (1.0 - ht::STULOV_EPS)
+                } else {
+                    0.0
+                }
+            }),
+            p: q,
+            p_hi: f64::from_bits(q.to_bits() & P_HI_MASK),
+            p_lo: q - f64::from_bits(q.to_bits() & P_HI_MASK),
+            wall_from: ht::WALL_AT * grade.felt_m,
+            felt: grade.felt_m,
             m_h,
             dt,
             mem_decay,
@@ -396,12 +430,15 @@ impl Contact {
     fn felt_force(&mut self, y: f64, q: &[f64; NUM_MODES]) -> (f64, [f64; NUM_MODES]) {
         let phi = &self.note.crown_phi;
         let mut delta = [0.0; CROWN_POINTS];
+        let (wall, felt) = (self.wall_from, self.felt);
         for (i, d) in delta.iter_mut().enumerate() {
             let mut w = 0.0;
             for (row, &qn) in phi.iter().zip(q) {
                 w += row[i] * qn;
             }
-            *d = y - w;
+            let x = y - self.drop[i] - w;
+            let stiff = wall * wall / (felt - x).max(ht::WALL_FLOOR * felt);
+            *d = if x > wall { stiff } else { x };
         }
         // Separate passes keep each loop short, so the core overlaps many points' long log and
         // exp chains.
@@ -421,7 +458,7 @@ impl Contact {
             let h = self.mem[i] * self.mem_decay + g * self.w_new + self.g_prev[i] * self.w_old;
             self.mem[i] = h;
             self.g_prev[i] = g;
-            f[i] = (self.k_inst * (g - ht::STULOV_EPS * h)).max(0.0);
+            f[i] = (self.k_inst[i] * (g - ht::STULOV_EPS * h)).max(0.0);
         }
         let total = sum_points(&f);
         (total, std::array::from_fn(|n| dot_points(&phi[n], &f)))
@@ -460,7 +497,7 @@ impl Contact {
             return true;
         }
         let half = self.dt / 2.0;
-        let mut vy = self.vy - self.force / self.m_h * half;
+        let mut vy = self.vy - (self.force / self.m_h + ht::GRAVITY_MS2) * half;
         let mut q = [0.0; NUM_MODES];
         let mut qd = [0.0; NUM_MODES];
         for n in 0..NUM_MODES {
@@ -470,7 +507,7 @@ impl Contact {
             qd[n] = qd_half * c - (w * self.q[n]) * s;
         }
         let y = self.y + vy * self.dt;
-        // No crown point can touch while the hammer sits below the crown's largest displacement.
+        // No crown point can touch while the crown's top sits below the reed's largest displacement.
         let bound: f64 = self
             .note
             .crown_reach
@@ -484,7 +521,7 @@ impl Contact {
         } else {
             self.felt_force(y, &q)
         };
-        vy -= force / self.m_h * half;
+        vy -= (force / self.m_h + ht::GRAVITY_MS2) * half;
         for (x, g) in qd.iter_mut().zip(&gen_force) {
             *x += g * half;
         }
@@ -619,20 +656,21 @@ impl Contact {
         &self.qd
     }
 
-    /// Hammer kinetic energy plus the reed's modal energy, over the hammer's energy at launch.
+    /// The hammer's kinetic energy and height and the reed's modal energy, over the hammer's energy at launch.
     /// Outside contact (the felt stores none) this is the strike's energy balance.
     pub fn energy_ratio(&self) -> f64 {
         let reed: f64 = (0..NUM_MODES)
             .map(|n| 0.5 * (self.qd[n] * self.qd[n] + (self.omega[n] * self.q[n]).powi(2)))
             .sum();
-        (reed + 0.5 * self.m_h * self.vy * self.vy) / (0.5 * self.m_h * self.v0 * self.v0)
+        let hammer = self.m_h * (0.5 * self.vy * self.vy + ht::GRAVITY_MS2 * self.y);
+        (reed + hammer) / (0.5 * self.m_h * self.v0 * self.v0)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::hammer_oracle::ORACLE;
+    use crate::hammer_oracle::{ORACLE, ORACLE_WALL};
 
     /// Port tolerance against the Python integrator at the same settings (plan §6 step 4), relative.
     const EXACT_REL: f64 = 1e-6;
@@ -640,13 +678,18 @@ mod tests {
     /// LADDER_MS, plan §5r), plus its fastest key.
     const LADDER_MS: [f64; 9] = [0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.9, ht::V_MAX_MS];
     /// Lossless felt: largest |energy out / in - 1| allowed. The scheme is symplectic, so the error
-    /// stays bounded through the contact, and the free rotation after it preserves energy; measured
-    /// worst 1.0e-8 over the keyboard and the ladder at the port's step (10x margin).
-    const LOSSLESS_ENERGY_TOL: f64 = 1e-7;
-    /// Highest note whose mode-1 swing rises with every step of the ladder (as measured). Above it the
-    /// long contacts' pulse-symmetry nulls make the swing fall between some speeds (MIDI 88, 89, 91, 93,
-    /// 94, 96; plan §5r), so those notes are left unpinned.
-    const MONOTONE_TOP_MIDI: u8 = 87;
+    /// stays bounded through the contact, and the free rotation after it preserves energy. Ten times the Python integrator's own worst at these
+    /// settings, 1.41e-7 (MIDI 43 at 0.7 m/s; 1.05e-7 and 8.6e-8 on the hardest and softest felt).
+    /// It is the step's error: 1.5e-8 and 1.7e-9 at twice and four times the steps.
+    const LOSSLESS_ENERGY_TOL: f64 = 1.5e-6;
+    /// The notes whose reed meets the hammer again before it has left, at some speeds (the Python
+    /// integrator's result, the same at 13 times the steps and twice the crown points). Reeds
+    /// 17-20 and 29-38.
+    const SECOND_TOUCH_MIDI: [std::ops::RangeInclusive<u8>; 2] = [49..=52, 61..=70];
+    /// Highest note below which the mode-1 swing rises with every step of the ladder (the Python
+    /// integrator's result). Above it the long contacts' pulse-symmetry nulls make the swing fall
+    /// between some of the softest speeds (MIDI 91, 93, 94), so those notes are left unpinned.
+    const MONOTONE_TOP_MIDI: u8 = 90;
 
     fn strike(note: &'static HammerNote, v: f64, tau_d: f64) -> Contact {
         let mut c = Contact::new(note, v, 1.0, 1.0, tau_d);
@@ -664,11 +707,17 @@ mod tests {
         // Every reference strike: the same step, the same step count and contact count, and each
         // mode's q and q-dot within EXACT_REL of that mode's own amplitude (the amplitude, not the
         // coordinate, because a coordinate near its zero crossing has no relative scale).
+        // The top notes on the softest felt are there because most of them press past the point
+        // where the felt's wall starts, which no strike at the felt's own hardness does.
         assert_eq!(ORACLE.len(), ht::NOTES.len() * LADDER_MS.len());
         let mut worst = 0.0f64;
-        for o in ORACLE.iter() {
+        let mut past_the_wall = 0;
+        for o in ORACLE.iter().chain(ORACLE_WALL.iter()) {
             let note = hammer_note(o.midi);
-            let c = strike(note, o.v_ms, ht::TAU_D_S);
+            let mut c = Contact::new(note, o.v_ms, o.contact_scale, 1.0, ht::TAU_D_S);
+            let squeeze = run_and_squeeze(&mut c);
+            assert!(!c.window_exhausted());
+            past_the_wall += usize::from(squeeze > ht::WALL_AT);
             let at = format!("MIDI {} at {} m/s", o.midi, o.v_ms);
             assert!((c.dt_s() - o.dt_s).abs() <= EXACT_REL * o.dt_s, "{at}: dt");
             assert_eq!(c.steps(), o.steps, "{at}: steps");
@@ -688,7 +737,59 @@ mod tests {
                 );
             }
         }
-        println!("worst error re the mode's amplitude: {worst:.1e}");
+        assert!(
+            past_the_wall >= ORACLE_WALL.len() / 3,
+            "only {past_the_wall} strikes reach the wall"
+        );
+        println!(
+            "worst error re the mode's amplitude: {worst:.1e}; {past_the_wall} strikes past the wall"
+        );
+    }
+
+    /// Run a strike to its end: the largest compression of any crown point, as a share of the felt.
+    fn run_and_squeeze(c: &mut Contact) -> f64 {
+        let mut most = 0.0f64;
+        loop {
+            let over = c.step();
+            for i in c.note.crown_on.0..c.note.crown_on.1 {
+                let w: f64 = (0..NUM_MODES)
+                    .map(|n| c.note.crown_phi[n][i] * c.q[n])
+                    .sum();
+                most = most.max((c.y - c.drop[i] - w) / c.felt);
+            }
+            if over {
+                return most;
+            }
+        }
+    }
+
+    #[test]
+    fn a_strike_down_to_the_walls_floor_stays_finite() {
+        // Far past anything the engine renders: a felt much softer than the hardness clamp allows,
+        // struck hard enough that less than the wall's floor is left of it. The force law is held
+        // there, so nothing divides by zero and the hammer still leaves.
+        const PLANTED_MS: f64 = 20.0;
+        const PLANTED_SCALE: f64 = 20.0;
+        for midi in [33, 60, 96] {
+            let mut c = Contact::new(
+                hammer_note(midi),
+                PLANTED_MS,
+                PLANTED_SCALE,
+                1.0,
+                ht::TAU_D_S,
+            );
+            let squeeze = run_and_squeeze(&mut c);
+            assert!(
+                squeeze > 1.0 - ht::WALL_FLOOR,
+                "MIDI {midi}: only {squeeze} of the felt"
+            );
+            assert!(!c.window_exhausted(), "MIDI {midi} never separated");
+            assert!(
+                c.q.iter().chain(&c.qd).all(|x| x.is_finite()),
+                "MIDI {midi}: {:?}",
+                c.q
+            );
+        }
     }
 
     #[test]
@@ -734,16 +835,26 @@ mod tests {
 
     #[test]
     fn lossless_felt_conserves_energy() {
+        // The felt as it is, and at both ends of the hardness clamp: the softest felt is the one
+        // that is pressed into its wall.
+        let (hardest, softest) = crate::engine::HAMMER_CONTACT_SCALE_RANGE;
+        let mut worst = 0.0f64;
         for note in ht::NOTES.iter() {
             for &v in &LADDER_MS {
-                let e = strike(note, v, 0.0).energy_ratio();
-                assert!(
-                    (e - 1.0).abs() <= LOSSLESS_ENERGY_TOL,
-                    "MIDI {} at {v} m/s: energy out / in {e}",
-                    note.midi
-                );
+                for scale in [hardest, 1.0, softest] {
+                    let mut c = Contact::new(note, v, scale, 1.0, 0.0);
+                    c.run();
+                    let off = (c.energy_ratio() - 1.0).abs();
+                    assert!(
+                        off <= LOSSLESS_ENERGY_TOL,
+                        "MIDI {} at {v} m/s, contact scale {scale}: energy out / in - 1 is {off:e}",
+                        note.midi
+                    );
+                    worst = worst.max(off);
+                }
             }
         }
+        println!("worst energy error of a lossless felt: {worst:.2e}");
     }
 
     #[test]
@@ -764,17 +875,30 @@ mod tests {
     }
 
     #[test]
-    fn every_strike_is_a_single_contact() {
+    fn a_second_touch_comes_only_where_the_integrator_has_one() {
+        // The fixture gives the fastest key's speed rounded to the mm/s, the table in full.
+        const SAME_SPEED_MS: f64 = 1e-3;
+        // Outside the listed notes every strike is one contact. Inside them the counts are the
+        // fixture's own, so a lost second touch fails as well as a new one.
         for note in ht::NOTES.iter() {
+            let listed = SECOND_TOUCH_MIDI.iter().any(|r| r.contains(&note.midi));
+            let mut most = 1;
             for &v in &LADDER_MS {
-                let c = strike(note, v, ht::TAU_D_S);
-                assert_eq!(c.contacts(), 1, "MIDI {} at {v} m/s", note.midi);
+                let oracle = ORACLE
+                    .iter()
+                    .find(|o| o.midi == note.midi && (o.v_ms - v).abs() < SAME_SPEED_MS)
+                    .expect("the fixture covers the ladder");
+                let want = if listed { oracle.contacts } else { 1 };
+                let got = strike(note, v, ht::TAU_D_S).contacts();
+                assert_eq!(got, want, "MIDI {} at {v} m/s", note.midi);
+                most = most.max(got);
             }
+            assert_eq!(listed, most > 1, "MIDI {}: {most} contacts", note.midi);
         }
     }
 
     #[test]
-    fn swing_rises_with_speed_up_to_c6_sharp() {
+    fn swing_rises_with_speed_up_to_f6_sharp() {
         for note in ht::NOTES.iter().filter(|n| n.midi <= MONOTONE_TOP_MIDI) {
             let swings: Vec<f64> = LADDER_MS
                 .iter()

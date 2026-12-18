@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Export the shipped hammer-contact instrument (plan §5o, §5r) as tracked data for the Rust port.
+"""Export pair 1371, the hammer-contact instrument until 2026-12-18 (plan §5o, §5r), as tracked data for the Rust port.
 
 The step-3 candidate file lives with the gitignored run outputs. This writes what the engine needs from it,
 plus the registered velocity map and the integrator settings §5r found adequate, to one tracked JSON file
 (tools/data/hammer_instrument.json). The Rust table generator reads that file and the FE reed model
-(tools/reed_fe.py via hammer_contact.reed_data), so the shipped engine can be rebuilt from the repo alone.
+(tools/reed_fe.py via hammer_contact.reed_data), so that instrument can be rebuilt from the repo alone.
 
 Per note: grade, the FE variant's tip and root thickness (m), the strike point (crown centre, mm from the
 clamp, voiced offsets included), and the reed length (mm). Per grade: z* (m), p, m_h (kg). Shared: tau_d (s), the high-mode decay law.
@@ -57,6 +57,7 @@ def main():
     out = dict(
         source=dict(candidate=os.path.basename(a.candidate), entry=name,
                     plan="docs/research/hammer-contact-revision.md §5o (shipped instrument), §5r (map, budget)",
+                    status="the core setup until 2026-12-18; replaced by the instrument in the crate's hammer_tables.rs",
                     description="stage-6 generation-8 proposal 1371, rebuilt with the damper-felt grade boundaries"),
         grades=dict(split=c["split"], boundaries=list(HC.SPLITS[c["split"]]),
                     z_star_m=[float(x) for x in c["z_star"]], p=[float(x) for x in c["p"]],

@@ -10,7 +10,7 @@ Observable, chain-identical as check 10a: the mode-2 line's level re H1 in the r
 its onset window (mode2_survey's Sensor decay-mode procedure).
 - Recording: the survey's own values (top layer, v126) at every scored note (§5d) whose file covers the late
   window.
-- Model: the shipped instrument's strike at v_ff (the exact prototype integrator at the port's settings), rendered
+- Model: the pair-1371 instrument's strike at v_ff (the exact prototype integrator at the port's settings), rendered
   per candidate through `render --modal-spec` to the preamp tap (MLP off), the model's line at its known frequency
   (check 10's measurement, tools/mode2_engine_check.py).
 

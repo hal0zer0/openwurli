@@ -11,6 +11,7 @@ mod hammer_oracle;
 pub mod hammer_tables;
 pub mod mlp_correction;
 pub mod pickup;
+pub mod pickup_lump_tables;
 pub mod pickup_tables;
 pub mod pickup_voiced_tables;
 pub mod reed;

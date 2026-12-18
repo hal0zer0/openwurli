@@ -276,9 +276,17 @@ pub fn pickup_law_for(midi: u8) -> &'static PickupLawTable {
     }
 }
 
-/// The law the engine reads for a note: the bass reeds' voiced law (service manual p.34's finger
-/// lift, `pickup_voiced_tables`) where the note has one, else its section's field-solved table.
+/// The law the engine reads for a note: its law with the reed's solder lump at the pickup
+/// (`pickup_lump_tables`) where it has one, else the bass reeds' voiced law
+/// (service manual p.34's finger lift, `pickup_voiced_tables`), else its section's field-solved
+/// table.
 pub fn engine_law_for(midi: u8) -> &'static PickupLawTable {
+    crate::pickup_lump_tables::lump_law_for(midi).unwrap_or_else(|| plain_law_for(midi))
+}
+
+/// The law a note reads without a solder lump: the voiced law where it has one, else its
+/// section's table.
+pub fn plain_law_for(midi: u8) -> &'static PickupLawTable {
     crate::pickup_voiced_tables::voiced_law_for(midi).unwrap_or_else(|| pickup_law_for(midi))
 }
 
@@ -446,7 +454,7 @@ mod tests {
         // Small-signal sweep against the pickup network: a one-pole high-pass at PICKUP_FC,
         // with the law's slope at rest as the gain. The 0.6 dB tolerance covers the bilinear
         // warping at 44.1 kHz (~0.35 dB at 10 kHz) and fails on any real corner drift. The slope
-        // is the law the pickup reads, not the section's table.
+        // is the law the pickup reads (with a solder lump, not the section's table).
         let law = engine_law_for(60);
         let e = 1e-4;
         let slope = (law.eval(-PICKUP_REST_OFFSET_MM + e) - law.eval(-PICKUP_REST_OFFSET_MM - e))
@@ -749,7 +757,7 @@ mod tests {
         const FIRST_BASS: u8 = 33;
         const LAST_BASS: u8 = 52;
         for midi in crate::tables::MIDI_LO..=crate::tables::MIDI_HI {
-            let (engine, section) = (engine_law_for(midi), pickup_law_for(midi));
+            let (engine, section) = (plain_law_for(midi), pickup_law_for(midi));
             if (FIRST_BASS..=LAST_BASS).contains(&midi) {
                 assert!(!std::ptr::eq(engine, section), "MIDI {midi} not voiced");
                 assert_eq!(
@@ -770,6 +778,35 @@ mod tests {
                 );
             } else {
                 assert!(std::ptr::eq(engine, section), "MIDI {midi} voiced");
+            }
+        }
+    }
+
+    #[test]
+    fn test_engine_law_lump_on_its_plain_law() {
+        // A key with a solder lump reads its lump law: on the grid of the law it reads without
+        // it, and above that law at full overlap (the lump adds charge). Every other key reads
+        // its plain law itself.
+        for midi in crate::tables::MIDI_LO..=crate::tables::MIDI_HI {
+            let (engine, plain) = (engine_law_for(midi), plain_law_for(midi));
+            match crate::pickup_lump_tables::lump_law_for(midi) {
+                Some(lump) => {
+                    assert!(std::ptr::eq(engine, lump), "MIDI {midi}: lump law not read");
+                    assert_eq!(
+                        (engine.u0, engine.du, engine.y.len(), engine.t_r, engine.t_p),
+                        (plain.u0, plain.du, plain.y.len(), plain.t_r, plain.t_p),
+                        "MIDI {midi}: lump law off its plain law's grid"
+                    );
+                    let full = 0.5 * (plain.t_r + plain.t_p);
+                    assert!(
+                        engine.eval(full) > plain.eval(full),
+                        "MIDI {midi}: lump law not above its plain law at full overlap"
+                    );
+                }
+                None => assert!(
+                    std::ptr::eq(engine, plain),
+                    "MIDI {midi}: not its plain law"
+                ),
             }
         }
     }

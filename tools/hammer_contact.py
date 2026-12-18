@@ -607,7 +607,7 @@ def strike_w_chunked(rd, m_h, v, z_star, p, d_s_mm, chunk=STIFFNESS_CHUNK, tau_d
 # per-hammer scatter +-1.5 mm, floor 5 mm. Anchor: one photographed hammer on a 206A, 7.1 mm from the
 # bar edge; the L origin is a nuisance until that reed is identified.
 # WITHDRAWN 2026-12-15: the photo shows resting hammers 20 and 21, not a raised one, so every anchor below and the
-# 11.5 mm floor have no measurement behind them. Kept because the shipped instrument was chosen with them
+# 11.5 mm floor have no measurement behind them. Kept because the pair-1371 instrument was chosen with them
 # (docs/research/hammer-contact-revision.md has the current strike reads).
 ANCHORS = {"bar": (7.1, 31.5), "fillet": (13.2, 37.5), "fillet-reed38": (13.2, 40.1),
            "fillet-floor": (13.2, 40.1)}  # fillet-reed38: pass 3c (reed 38/39); fillet-floor: pass 3d

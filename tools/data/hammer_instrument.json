@@ -3,6 +3,7 @@
   "candidate": "pair1371-damper-felt_row14-18.json",
   "entry": "pair1371-damper-felt_row14-18",
   "plan": "docs/research/hammer-contact-revision.md \u00a75o (shipped instrument), \u00a75r (map, budget)",
+  "status": "the core setup until 2026-12-18; replaced by the instrument in the crate's hammer_tables.rs",
   "description": "stage-6 generation-8 proposal 1371, rebuilt with the damper-felt grade boundaries"
  },
  "grades": {

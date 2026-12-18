@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decay-corner check (hammer-contact plan §5r, check A; registered before running; report-only).
 
-Does the shipped instrument's bass "bark" (H4, H6, H7 and H9 at A1 and C2, plan §5o) rest on the
+Does the pair-1371 instrument's bass "bark" (H4, H6, H7 and H9 at A1 and C2, plan §5o) rest on the
 low-damping decay corner that every ear-gate render used? Each note's ff strike is taken from the velocity
 response (its saved modal state), rendered anchor-only with modes 2-7 decaying at 1x, 2x and 3x the
 fundamental's rate, and measured with the Sensor's partial tracks over 0.2-1.2 s: the power mean of each

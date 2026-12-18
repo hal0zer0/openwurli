@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step-5 report checks 2, 5 and 6 on the shipped instrument (hammer-contact plan §5; report-only, no read).
+"""Step-5 report checks 2, 5 and 6 on the pair-1371 instrument (hammer-contact plan §5; report-only, no read).
 
 Every key at MIDI velocities VELOCITIES, through the registered velocity map (plan §5r).
 

@@ -3,13 +3,13 @@
 
 The prototype was scored through `hammer_contact.py calibrate`: prescribed separation states rendered by the
 bench (`render --modal-spec`) and measured with the reference survey's Sensor procedure. The engine now
-integrates the strike itself and plays its contact, so this re-scores the shipped instrument on the engine's
+integrates the strike itself and plays its contact, so this re-scores the pair-1371 instrument on the engine's
 own voice, with the same measurement:
 - every scored note (`hammer_contact_score.SCORED`) rendered at MIDI 127 (v_ff) to the preamp tap (power amp and
   speaker bypassed, MLP off), the model's mode-2 line taken at its known frequency (the generated tables' FE
   ratio x the nominal pitch, within calibrate's tolerance, which covers the voice's +-3 cent detune) with the
   survey's onset window, re H1;
-- 10a, per-note rule (§5d): falsified if, within any felt grade of the shipped instrument, more than
+- 10a, per-note rule (§5d): falsified if, within any felt grade of the pair-1371 instrument, more than
   MAX_FAIL_FRACTION of the scored notes put mode 2 above the recording's onset level (layer 7e, v126) +
   ALLOW_DB. A line below the Sensor's detection passes (§5d amendment).
 - 10b: C4 over the survey's late window (0.3-2.8 s): the model's mode-2 level re H1 must be at least the

@@ -38,7 +38,7 @@ SEED = 20261126                 # registered with the study
 PER_CELL = 5                    # instruments per shield row and verdict corner: 4 rows x 2 corners x 5 = 40
 MAX_TRIES = 25                  # draws tried per cell before it is reported short (step 3's own limit)
 REPORT_NOTES = (33, 36, 38, 48, 60)   # A1, C2, D2, C3 and C4: the notes whose swings are tabulated
-SHIPPED_INSTRUMENT = os.path.join(HERE, "data", "hammer_instrument.json")
+PAIR1371_INSTRUMENT = os.path.join(HERE, "data", "hammer_instrument.json")
 SHIPPED_CANDIDATE = "cand3"     # the candidate the export known answer is run on
 C2, C3, C4, D2 = 36, 48, 60, 38
 FLOOR_SCALES = (0.75, 1.25)     # criterion 2's input band: the 3.0 dB/s bass decay floor at these multiples
@@ -92,7 +92,7 @@ def cmd_draw(a):
             built_swing_mm={str(m): c["notes"][str(m)]["swing_mm"][0] for m in REPORT_NOTES},
             built_tip_mm={str(m): c["notes"][str(m)]["tip_mm"][0] for m in REPORT_NOTES})
     shipped = os.path.join(a.out_dir, f"{SHIPPED_CANDIDATE}.instrument.json")
-    got, want = (json.load(open(p)) for p in (shipped, SHIPPED_INSTRUMENT))
+    got, want = (json.load(open(p)) for p in (shipped, PAIR1371_INSTRUMENT))
     got.pop("source"), want.pop("source")   # the record of which file the instrument was exported from
     if got != want:
         sys.exit(f"known answer failed: {shipped} differs from the tracked instrument beyond its source record")

@@ -68,8 +68,11 @@ impl Default for CalibrationConfig {
             // -31.78 -> -31.72 dB, measured -55.648 dBFS. Re-held for the pickup law's 3D end
             // correction (plan §5s G3): -31.72 -> -31.47 dB, measured -55.644 dBFS.
             // Re-held for the one table change (hammer-contact correction plan, Section 2):
-            // -31.47 -> -31.68 dB, measured -55.644 dBFS.
-            target_db: -31.68,
+            // -31.47 -> -31.68 dB, measured -55.644 dBFS. Re-held for the new reeds, strike
+            // places and hammer (`hammer_tables`): -31.68 -> -33.97 dB, measured -55.645 dBFS.
+            // Re-held for the solder lumps at the pickup (`pickup_lump_tables`):
+            // -33.97 -> -34.72 dB, measured -55.640 dBFS.
+            target_db: -34.72,
         }
     }
 }

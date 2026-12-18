@@ -6,7 +6,7 @@ frame-measured by peak tracking, as received): peak-to-peak deflection at six im
 reed, the washer edge (the clamp line) and the hidden tip, in pixels. The whole reed (back end to tip) is the
 tabulated 2.95 in, which sets the scale.
 
-Model: a phi((x_c - x) s / L_f), with phi the FE mode 1 of reed 1 (the shipped instrument's blank) on the free
+Model: a phi((x_c - x) s / L_f), with phi the FE mode 1 of reed 1 (the pair-1371 instrument's blank) on the free
 length L_f = (x_c - x_t) s, solder solved to pitch as hammer_contact_eval.reed() does, and s = whole / (back - x_t).
 Fitted: a, the clamp line x_c and the tip x_t; beside it, the fit with the clamp held at the back end (the model's
 geometry). Known answer first: a synthetic profile at x_c 870, x_t 280 with 1 px noise must return x_c within 15 px.

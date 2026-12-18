@@ -3,7 +3,7 @@
 
 A small mode 2 riding on a large mode 1 reaches the output through the pickup's slope along the mode-1 path.
 The line at f2 (the carrier) takes the cycle mean of that slope, which cancels when the reed folds through
-the finger band; the rest goes to f2 + k f1. This reads, for the shipped instrument struck at v_ff:
+the finger band; the rest goes to f2 + k f1. This reads, for the pair-1371 instrument struck at v_ff:
 - the carrier: the Sensor Array's decay-mode band level at f2, dB re H1;
 - the cluster: the power sum of the band levels at f2 + k f1, k = -CLUSTER_K..CLUSTER_K, dB re H1.
 
