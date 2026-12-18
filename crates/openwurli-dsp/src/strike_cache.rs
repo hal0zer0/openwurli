@@ -19,7 +19,8 @@
 //! share one cache per sample rate and felt
 //! ([`crate::engine::WurliEngine::use_shared_strike_cache`]).
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::num::NonZero;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, Weak};
 use std::thread::JoinHandle;
 
@@ -34,8 +35,64 @@ pub const MIDI_VELOCITIES: usize = 127;
 const MIDI_VELOCITY_FULL_SCALE: f32 = 127.0;
 /// Keys on the instrument (MIDI_LO..=MIDI_HI).
 const KEYS: usize = (tables::MIDI_HI - tables::MIDI_LO) as usize + 1;
-/// Background thread name, for debuggers and profilers.
+/// Background thread name, for debuggers and profilers (the build's helper threads share it).
 const JOB_THREAD_NAME: &str = "openwurli-strike-cache";
+/// Most threads one build uses, its calling thread included.
+const MAX_BUILD_THREADS: usize = 4;
+/// A build takes at most one in this many of the machine's cores: the host's audio threads are
+/// running while a plugin's cache fills.
+const CORES_PER_BUILD_THREAD: usize = 2;
+
+/// Threads a build uses on this machine, its calling thread included.
+fn build_threads() -> usize {
+    let cores = std::thread::available_parallelism().map_or(1, NonZero::get);
+    (cores / CORES_PER_BUILD_THREAD).clamp(1, MAX_BUILD_THREADS)
+}
+
+/// One key's strikes, in velocity order.
+struct KeyStrikes {
+    /// Every strike's contact samples, one after another.
+    samples: Vec<f64>,
+    /// Where each strike's samples end in `samples`.
+    ends: [usize; MIDI_VELOCITIES],
+    free: Vec<FreeModes>,
+}
+
+impl KeyStrikes {
+    /// Integrate every velocity's strike on `midi`; `None` if `cancel` was set.
+    fn build(
+        midi: u8,
+        velocities: &[f64; MIDI_VELOCITIES],
+        sample_rate: f64,
+        contact_scale: f64,
+        cancel: &AtomicBool,
+    ) -> Option<Self> {
+        let detune = variation::freq_detune(midi);
+        let mut samples = Vec::new();
+        let mut ends = [0; MIDI_VELOCITIES];
+        let mut free = Vec::with_capacity(MIDI_VELOCITIES);
+        for (&velocity, end) in velocities.iter().zip(&mut ends) {
+            // Checked per strike, so dropping a job returns within one strike (about 1 ms).
+            if cancel.load(Ordering::Relaxed) {
+                return None;
+            }
+            // The voice's own strike: the same constructor and the same per-sample steps.
+            let mut contact = Contact::for_note(midi, velocity, contact_scale, detune);
+            let mut n = 0u64;
+            while let Some(u) = contact_sample(&mut contact, n, sample_rate, &ALL_MODES) {
+                samples.push(u);
+                n += 1;
+            }
+            free.push(handover(&contact, n, sample_rate));
+            *end = samples.len();
+        }
+        Some(Self {
+            samples,
+            ends,
+            free,
+        })
+    }
+}
 
 /// The engine's strike cache, filled once from any thread and read lock-free on the audio thread.
 pub type StrikeCacheSlot = Arc<OnceLock<StrikeCache>>;
@@ -58,8 +115,8 @@ pub struct StrikeCache {
 }
 
 impl StrikeCache {
-    /// Build the whole cache on this thread (about 1.3 s of one core at 44.1 kHz), for the felt
-    /// `contact_scale` (the engine's hammer-contact scale, after its clamp).
+    /// Build the whole cache (about 2.5 s of one core at 44.1 kHz, shared by up to four threads),
+    /// for the felt `contact_scale` (the engine's hammer-contact scale, after its clamp).
     pub fn build(sample_rate: f64, contact_scale: f64) -> Self {
         Self::build_keys(
             sample_rate,
@@ -91,45 +148,80 @@ impl StrikeCache {
         keys: impl IntoIterator<Item = u8>,
         cancel: &AtomicBool,
     ) -> Option<Self> {
+        Self::build_keys_on(build_threads(), sample_rate, contact_scale, keys, cancel)
+    }
+
+    /// [`Self::build_keys`] on `threads` threads, this one included. Every strike is integrated on
+    /// its own and the keys are joined in order, so the cache doesn't depend on the thread count.
+    /// Where a helper can't start, the others (at least this thread) do its share.
+    fn build_keys_on(
+        threads: usize,
+        sample_rate: f64,
+        contact_scale: f64,
+        keys: impl IntoIterator<Item = u8>,
+        cancel: &AtomicBool,
+    ) -> Option<Self> {
         let velocities: [f64; MIDI_VELOCITIES] =
             std::array::from_fn(|i| f64::from((i + 1) as f32 / MIDI_VELOCITY_FULL_SCALE));
         let mut built = [false; KEYS];
         for midi in keys {
             built[usize::from(midi - tables::MIDI_LO)] = true;
         }
+        // Handed out from the top key down: the top keys cost the most, so the threads end together.
+        let jobs: Vec<usize> = (0..KEYS).rev().filter(|&key| built[key]).collect();
+        let next = AtomicUsize::new(0);
+        let work = || {
+            let mut done = Vec::new();
+            while let Some(&key) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
+                let midi = tables::MIDI_LO + key as u8;
+                let strikes =
+                    KeyStrikes::build(midi, &velocities, sample_rate, contact_scale, cancel)?;
+                done.push((key, strikes));
+            }
+            Some(done)
+        };
+        let shares: Vec<_> = std::thread::scope(|scope| {
+            let helpers: Vec<_> = (1..threads.min(jobs.len()))
+                .map_while(|_| {
+                    std::thread::Builder::new()
+                        .name(JOB_THREAD_NAME.into())
+                        .spawn_scoped(scope, work)
+                        .ok()
+                })
+                .collect();
+            let own = work();
+            helpers
+                .into_iter()
+                .map(|h| h.join().unwrap_or_else(|e| std::panic::resume_unwind(e)))
+                .chain([own])
+                .collect::<Option<_>>()
+        })?;
+        let mut by_key: [Option<KeyStrikes>; KEYS] = std::array::from_fn(|_| None);
+        for (key, strikes) in shares.into_iter().flat_map(Vec::into_iter) {
+            by_key[key] = Some(strikes);
+        }
+
         let silent = FreeModes {
             amplitudes: [0.0; NUM_MODES],
             phases: [0.0; NUM_MODES],
             swing_mm: 0.0,
         };
+        let total = by_key.iter().flatten().map(|k| k.samples.len()).sum();
         let mut offsets = Vec::with_capacity(KEYS * MIDI_VELOCITIES + 1);
-        let mut samples = Vec::new();
+        let mut samples = Vec::with_capacity(total);
         let mut free = Vec::with_capacity(KEYS * MIDI_VELOCITIES);
         offsets.push(0);
-        for (key, &is_built) in built.iter().enumerate() {
-            let midi = tables::MIDI_LO + key as u8;
-            let detune = variation::freq_detune(midi);
-            for &velocity in &velocities {
-                // Checked per strike, so dropping a job returns within one strike (about 1 ms).
-                if cancel.load(Ordering::Relaxed) {
-                    return None;
-                }
-                if is_built {
-                    // The voice's own strike: the same constructor and the same per-sample steps.
-                    let mut contact = Contact::for_note(midi, velocity, contact_scale, detune);
-                    let mut n = 0u64;
-                    while let Some(u) = contact_sample(&mut contact, n, sample_rate, &ALL_MODES) {
-                        samples.push(u);
-                        n += 1;
-                    }
-                    free.push(handover(&contact, n, sample_rate));
-                } else {
-                    free.push(silent.clone());
-                }
-                offsets.push(samples.len());
+        for strikes in by_key {
+            let start = samples.len();
+            if let Some(strikes) = strikes {
+                offsets.extend(strikes.ends.iter().map(|end| start + end));
+                samples.extend(strikes.samples);
+                free.extend(strikes.free);
+            } else {
+                offsets.extend([start; MIDI_VELOCITIES]);
+                free.extend(std::iter::repeat_n(silent.clone(), MIDI_VELOCITIES));
             }
         }
-        samples.shrink_to_fit();
         Some(Self {
             sample_rate,
             contact_scale,
@@ -255,7 +347,7 @@ struct SharedStrikeCache {
     job: Weak<StrikeCacheJob>,
 }
 
-/// The process's shared caches (13-15 MB each at 44.1-48 kHz, more at higher rates).
+/// The process's shared caches (11-12 MB each at 44.1-48 kHz, more at higher rates).
 static SHARED_STRIKE_CACHES: Mutex<Vec<SharedStrikeCache>> = Mutex::new(Vec::new());
 
 /// The shared cache slot for this sample rate and felt, and the build filling it if it is not full
@@ -476,9 +568,48 @@ mod tests {
         assert_eq!(render(&mut live, n), render(&mut cached, n));
     }
 
+    /// Everything a cache holds, as bits.
+    fn bits(cache: &StrikeCache) -> (Vec<usize>, Vec<u64>, Vec<u64>) {
+        let free = cache.free.iter().flat_map(|f| {
+            f.amplitudes
+                .iter()
+                .chain(&f.phases)
+                .chain([&f.swing_mm])
+                .map(|x| x.to_bits())
+        });
+        (
+            cache.offsets.clone(),
+            cache.samples.iter().map(|x| x.to_bits()).collect(),
+            free.collect(),
+        )
+    }
+
+    /// The cache is the same on any number of threads: more threads than keys, and keys left out
+    /// between built ones.
+    #[test]
+    fn the_thread_count_does_not_change_the_cache() {
+        let build = |threads| {
+            let go = AtomicBool::new(false);
+            StrikeCache::build_keys_on(threads, SR_44K, stock(), KEYS_SAMPLED, &go).unwrap()
+        };
+        let one = build(1);
+        for threads in [2, 3, 4, KEYS_SAMPLED.len() + 1] {
+            let many = build(threads);
+            assert_eq!(one.built, many.built);
+            assert!(bits(&one) == bits(&many), "{threads} threads");
+        }
+    }
+
     #[test]
     fn a_cancelled_build_stops() {
-        assert!(StrikeCache::build_cancellable(SR_44K, stock(), &AtomicBool::new(true)).is_none());
+        for threads in [1, MAX_BUILD_THREADS] {
+            let keys = tables::MIDI_LO..=tables::MIDI_HI;
+            let cancel = AtomicBool::new(true);
+            assert!(
+                StrikeCache::build_keys_on(threads, SR_44K, stock(), keys, &cancel).is_none(),
+                "{threads} threads"
+            );
+        }
         let slot = StrikeCacheSlot::default();
         let job = StrikeCacheJob::spawn(StrikeCacheSlot::clone(&slot), SR_44K, stock());
         drop(job); // cancels and joins

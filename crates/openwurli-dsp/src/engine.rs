@@ -497,9 +497,9 @@ impl WurliEngine {
             .is_some_and(|cache| cache.matches(self.sample_rate, self.voicing.hammer_contact_scale))
     }
 
-    /// Build an unshared strike cache for this sample rate and felt now, on this thread (about
-    /// 1.3 s of one core at 44.1 kHz; never on the audio thread). Does nothing if the engine's
-    /// cache is already current.
+    /// Build an unshared strike cache for this sample rate and felt now, and return when it is done
+    /// (about 2.5 s of one core at 44.1 kHz, shared by this thread and up to three helpers; never on
+    /// the audio thread). Does nothing if the engine's cache is already current.
     pub fn build_strike_cache(&mut self) {
         if !self.strike_cache_is_current() {
             let cache = StrikeCache::build(self.sample_rate, self.voicing.hammer_contact_scale);
