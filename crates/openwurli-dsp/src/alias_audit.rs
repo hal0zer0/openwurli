@@ -175,8 +175,10 @@ impl AliasAuditResult {
                 ));
             }
         } else {
-            // Energy ratios, so the linear difference is taken in energy.
-            let lin = mag_to_db((10f64.powf(hb / 10.0) - 10f64.powf(hr / 10.0)).abs().sqrt());
+            // The band's RMS amplitudes re H1, compared as the quiet harmonics' are. (An energy
+            // difference held to the same figure would be about 14 dB stricter than the dB rule
+            // at the line between the two.)
+            let lin = mag_to_db((10f64.powf(hb / 20.0) - 10f64.powf(hr / 20.0)).abs());
             if lin > LADDER_LIN_TOL_DBC {
                 f.push(format!(
                     "quiet hf_band differs by {lin:.1} dBc (tolerance {LADDER_LIN_TOL_DBC} dBc)"
@@ -655,6 +657,72 @@ mod tests {
             "folded alias hash must fail the off-grid excess by a wide margin: {:.1} dBc",
             r.alias_excess_dbc
         );
+    }
+
+    #[test]
+    fn catches_a_stray_partial_in_a_quiet_hf_band() {
+        // A band that is quiet at both rates, with one more on-grid harmonic at the base rate only.
+        // It sits above H12, so neither the ladder nor the off-grid limit sees it: the band must.
+        const QUIET_PARTIAL: (f64, f64) = (13.0, -90.0); // harmonic, dBc, at both rates
+        const STRAY_PARTIAL: (f64, f64) = (14.0, -85.0); // the same, at the base rate only
+        let audit = |stray: bool| {
+            audit_process(|x, sr| {
+                let partial = |(h, dbc): (f64, f64), t: f64| {
+                    0.6 * f64::powf(10.0, dbc / 20.0)
+                        * (-t * 12.0 / 8.686).exp()
+                        * (2.0 * std::f64::consts::PI * h * FIXTURE_F0 * t).sin()
+                };
+                x.iter()
+                    .enumerate()
+                    .map(|(i, &v)| {
+                        let t = i as f64 / sr;
+                        let mut y = v + partial(QUIET_PARTIAL, t);
+                        if stray && sr == STIMULUS_SAMPLE_RATE {
+                            y += partial(STRAY_PARTIAL, t);
+                        }
+                        y
+                    })
+                    .collect()
+            })
+        };
+        let clean = audit(false);
+        assert!(clean.failures().is_empty(), "{:?}", clean.failures());
+        let r = audit(true);
+        assert!(
+            r.base.hf_band_dbc < LADDER_REL_ABOVE_DBC,
+            "the band must be quiet: {:.1} dBc",
+            r.base.hf_band_dbc
+        );
+        let failures = r.failures();
+        assert!(
+            failures.len() == 1 && failures[0].starts_with("quiet hf_band"),
+            "the band alone must catch it: {failures:?}"
+        );
+    }
+
+    #[test]
+    fn hf_band_rule_is_the_same_on_both_sides_of_its_line() {
+        // The band is compared in dB above the line and linearly below it. A disagreement well
+        // inside the dB tolerance passes on both sides, and one past it fails on both.
+        const STEP_DB: f64 = 2.0;
+        let converged = audit_process(|x, _sr| x.to_vec());
+        for (apart_db, passes) in [(0.3, true), (1.5, false)] {
+            for level in [
+                LADDER_REL_ABOVE_DBC + STEP_DB,
+                LADDER_REL_ABOVE_DBC - STEP_DB,
+            ] {
+                let mut r = converged.clone();
+                r.base.hf_band_dbc = level;
+                r.reference.hf_band_dbc = level - apart_db;
+                r.hf_band_delta_db = apart_db;
+                assert_eq!(
+                    r.failures().is_empty(),
+                    passes,
+                    "{apart_db} dB apart at {level} dBc: {:?}",
+                    r.failures()
+                );
+            }
+        }
     }
 
     #[test]
