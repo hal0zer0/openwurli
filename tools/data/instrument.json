@@ -1,0 +1,1412 @@
+{
+ "about": [
+  "The instrument the crate's generated tables are built from (tools/gen_engine_tables.py). Plain numbers; what was read and what was inferred is in",
+  "gen_engine_tables.INFERRED and docs/research/hammer-contact-correction-plan.md, Section 1. Lengths mm unless the name says otherwise.",
+  "free_mm: every reed's length is on the straight line through its group's reads; free_read says whether this reed was one of them.",
+  "solder_kg / solder_mm: the load that tunes the reed, spread over that length, solder_stiffness the stretch's stiffness factor.",
+  "slot_lump_mm: the length of the lump the pickup sees; its mass is moved there at equal pull on the pitch."
+ ],
+ "integrator": {
+  "modes": 7,
+  "crown_points": 81,
+  "steps_per_contact": 60.0,
+  "steps_per_t1_min": 600.0,
+  "t_max_periods": 60.0
+ },
+ "felt": {
+  "f_ref_n": 10.0,
+  "stulov_eps": 0.95,
+  "tau_d_s": 5.77476584959624e-05,
+  "wall_at": 0.5,
+  "wall_floor": 0.02
+ },
+ "gravity_ms2": 12.0,
+ "velocity_map": {
+  "v_pp_ms": 0.25,
+  "v_ff_ms": 2.9,
+  "midi_min": 1,
+  "midi_max": 127,
+  "law": "v = v_pp * (v_ff / v_pp) ** ((m - 1) / 126), m = 127 x, clamped to m >= 1"
+ },
+ "v_max_ms": 3.6119260657164403,
+ "high_mode_decay": {
+  "law": "constant_q",
+  "status": "physics default, 2026-11-25; anchor unsourced",
+  "note": "each mode decays at the fundamental's Q: rate in proportion to its frequency (plan §5s M-M3)"
+ },
+ "solder": {
+  "density_g_cm3": 9.850000000000001,
+  "section_height_over_width": 0.4166666666666667,
+  "section_bottom_over_top": 0.55
+ },
+ "grades": [
+  {
+   "m_h_kg": 0.00447,
+   "p": 2.6271016421005537,
+   "felt_mm": 3.2,
+   "crown_radius_mm": 5.7
+  },
+  {
+   "m_h_kg": 0.0045594,
+   "p": 2.6271016421005537,
+   "felt_mm": 3.2,
+   "crown_radius_mm": 5.0
+  },
+  {
+   "m_h_kg": 0.004023,
+   "p": 2.6644075370921216,
+   "felt_mm": 1.7,
+   "crown_radius_mm": 3.3
+  }
+ ],
+ "notes": {
+  "33": {
+   "free_mm": 61.25392405063292,
+   "free_read": true,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3349822160225285,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.001116138570576426,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 27.75116488647498,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "34": {
+   "free_mm": 60.1293670886076,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3412471511353109,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.001050437670069357,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 27.241682985338308,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "35": {
+   "free_mm": 59.004810126582285,
+   "free_read": true,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3477508897077639,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0009899003461607422,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 26.73220108420163,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "36": {
+   "free_mm": 57.88025316455697,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.35450735089599583,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.000934172849701039,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 26.222719183064957,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "37": {
+   "free_mm": 56.75569620253165,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.36153155703235645,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0008829026676000002,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 25.713237281928283,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "38": {
+   "free_mm": 55.631139240506336,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3688397451263468,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0008357822400008806,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 25.20375538079161,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "39": {
+   "free_mm": 54.50658227848102,
+   "free_read": true,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3764494921681684,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0007925634961252792,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 24.69427347965493,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "40": {
+   "free_mm": 53.3820253164557,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3843798562702983,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0007529766422462386,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 24.184791578518258,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "41": {
+   "free_mm": 52.25746835443039,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.3926515360328792,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0007167855846526487,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 23.675309677381584,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "42": {
+   "free_mm": 51.13291139240507,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.4012870509384767,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.000683806992821886,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 23.16582777624491,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "43": {
+   "free_mm": 50.008354430379754,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.4103109460864708,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0006538354990053564,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 22.656345875108233,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "44": {
+   "free_mm": 48.88379746835444,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.419750025186564,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.000626711627577066,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 22.14686397397156,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "45": {
+   "free_mm": 47.75924050632912,
+   "free_read": false,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.42963361646920384,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0006022922253289613,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 21.637382072834885,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "46": {
+   "free_mm": 46.634683544303805,
+   "free_read": true,
+   "neck": {
+    "ratio": 2.7,
+    "share": 0.43999387706926896,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0005804357086652671,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 0,
+   "strike_mm": 21.12790017169821,
+   "z_star_m": 0.0002693430765617203,
+   "slot_lump_mm": 10.0
+  },
+  "47": {
+   "free_mm": 45.7190476190476,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.24681587084697873,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0003820725434241552,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 20.71307020069487,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "48": {
+   "free_mm": 44.48476190476188,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.25366408786335,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0003735304687114726,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 20.153875554718393,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "49": {
+   "free_mm": 43.25047619047618,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.2609031748620266,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.00036675278633096483,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 19.594680908741925,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "50": {
+   "free_mm": 42.01619047619046,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.2685675789380333,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.00036169778353199836,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 19.035486262765453,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "51": {
+   "free_mm": 40.78190476190475,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.27669591742390914,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.00035842767250046794,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 18.47629161678898,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "52": {
+   "free_mm": 39.54761904761904,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.0,
+    "share": 0.28533162865765715,
+    "exponent": 2
+   },
+   "thickness": {
+    "uniform_in": 0.02
+   },
+   "solder_kg": 0.0003569498144510604,
+   "solder_mm": 4.0,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 17.91709697081251,
+   "z_star_m": 0.0002949515446021277,
+   "slot_lump_mm": 10.0
+  },
+  "53": {
+   "free_mm": 37.138341346153844,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.16962842263386457,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0009995987313601922,
+   "solder_mm": 7.676803370670705,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 16.825570774133244,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 7.676803370670705
+  },
+  "54": {
+   "free_mm": 36.60641025641026,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.17209330873089226,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0009210629072411203,
+   "solder_mm": 7.489014245012104,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 16.584578746136565,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 7.489014245012104
+  },
+  "55": {
+   "free_mm": 36.07447916666666,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.1746308860810149,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0008679757626520998,
+   "solder_mm": 7.762634086011971,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 16.343586718139882,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 7.762634086011971
+  },
+  "56": {
+   "free_mm": 35.542548076923076,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.17724441838418353,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0008041811806270894,
+   "solder_mm": 7.6711254680869185,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 16.1025946901432,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 7.6711254680869185
+  },
+  "57": {
+   "free_mm": 35.01061698717948,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.17993736768743612,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0007493239104747248,
+   "solder_mm": 7.684974365591758,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 15.861602662146518,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 7.684974365591758
+  },
+  "58": {
+   "free_mm": 34.478685897435895,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.1827134096852168,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0006355143213269321,
+   "solder_mm": 5.82085119884122,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 15.62061063414984,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 5.82085119884122
+  },
+  "59": {
+   "free_mm": 33.9467548076923,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.1855764504581923,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0006043325272548338,
+   "solder_mm": 6.246089824306962,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 15.379618606153157,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 6.246089824306962
+  },
+  "60": {
+   "free_mm": 33.414823717948714,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.18853064481086065,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0005198161354003424,
+   "solder_mm": 4.691453074731486,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 15.138626578156478,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.691453074731486
+  },
+  "61": {
+   "free_mm": 32.88289262820513,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.19158041638899376,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00042291038277846314,
+   "solder_mm": 2.05,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 14.897634550159797,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.1924363636363635
+  },
+  "62": {
+   "free_mm": 32.35096153846153,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.1947304797817672,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0003980426756822914,
+   "solder_mm": 2.3,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 14.656642522163114,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.703709090909091
+  },
+  "63": {
+   "free_mm": 31.819030448717943,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.19798586484082958,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00037405589955129037,
+   "solder_mm": 2.5,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 14.415650494166433,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 5.112727272727273
+  },
+  "64": {
+   "free_mm": 31.287099358974352,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.20135194348015223,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00038011407748434124,
+   "solder_mm": 4.1326618584988175,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 14.174658466169753,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.1326618584988175
+  },
+  "65": {
+   "free_mm": 30.75516826923076,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.20483445925700597,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0003524800672347186,
+   "solder_mm": 4.019517982393751,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 13.933666438173072,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.019517982393751
+  },
+  "66": {
+   "free_mm": 30.22323717948717,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.2084395600767014,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00032946710646309546,
+   "solder_mm": 4.03542689494936,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 13.69267441017639,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.03542689494936
+  },
+  "67": {
+   "free_mm": 29.69130608974358,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.21217383441283694,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00030805973026177207,
+   "solder_mm": 4.038028883277967,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 13.45168238217971,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.038028883277967
+  },
+  "68": {
+   "free_mm": 29.15937499999999,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.21604435149196832,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00028733972551520066,
+   "solder_mm": 3.9785784165214872,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 13.21069035418303,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 3.9785784165214872
+  },
+  "69": {
+   "free_mm": 28.6274439102564,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.22005870595834445,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00026686576822737784,
+   "solder_mm": 3.8278917451077286,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 12.969698326186348,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 3.8278917451077286
+  },
+  "70": {
+   "free_mm": 28.09551282051281,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.22422506761245609,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00024370133489558582,
+   "solder_mm": 3.381644407062184,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 12.728706298189667,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 3.381644407062184
+  },
+  "71": {
+   "free_mm": 27.56358173076922,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.2285522369088099,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00024594169944549974,
+   "solder_mm": 4.531915793446608,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 12.487714270192987,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 4.531915793446608
+  },
+  "72": {
+   "free_mm": 27.031650641025628,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.2330497070062418,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00024177886830432436,
+   "solder_mm": 5.181657219947331,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 12.246722242196304,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 5.181657219947331
+  },
+  "73": {
+   "free_mm": 26.49971955128204,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.23772773329147684,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00023489213904939908,
+   "solder_mm": 5.588413117232681,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 12.005730214199625,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 5.588413117232681
+  },
+  "74": {
+   "free_mm": 25.96778846153845,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.2,
+    "share": 0.24259741144752406,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032678932072594764,
+    "step_mm": 2.898071799427271,
+    "tongue_in": [0.025515696186149576, 0.02377114301795459],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00021988250890178532,
+   "solder_mm": 5.404837855625633,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 11.764738186202944,
+   "z_star_m": 0.0003004355080857302,
+   "slot_lump_mm": 5.404837855625633
+  },
+  "75": {
+   "free_mm": 25.442857142857147,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.19786822296610004,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.00029057781955579257,
+   "solder_mm": 5.034161637433693,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 11.526917413010388,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 5.034161637433693
+  },
+  "76": {
+   "free_mm": 24.87142857142858,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.20241430505607358,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.0002852455654327818,
+   "solder_mm": 5.272362668251025,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 11.268031002836098,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 5.272362668251025
+  },
+  "77": {
+   "free_mm": 24.30000000000001,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.2071741946517484,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.0002591021015698113,
+   "solder_mm": 4.438588946449999,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 11.009144592661807,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 4.438588946449999
+  },
+  "78": {
+   "free_mm": 23.728571428571442,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.2121633384121758,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.0002622065078630308,
+   "solder_mm": 4.984173355948899,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 10.750258182487514,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 4.984173355948899
+  },
+  "79": {
+   "free_mm": 23.157142857142873,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.21739870765121774,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.00024039168890280927,
+   "solder_mm": 4.225476651262668,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 10.491371772313222,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 4.225476651262668
+  },
+  "80": {
+   "free_mm": 22.585714285714303,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.22289899120975581,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.0002482099296047741,
+   "solder_mm": 4.899330375778207,
+   "solder_stiffness": 10.0,
+   "grade": 1,
+   "strike_mm": 10.232485362138931,
+   "z_star_m": 0.0003104639869992015,
+   "slot_lump_mm": 4.899330375778207
+  },
+  "81": {
+   "free_mm": 22.014285714285734,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.22868481836640098,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.00022979106743252123,
+   "solder_mm": 4.205324414421,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 9.97359895196464,
+   "z_star_m": 0.00020079636012224983,
+   "slot_lump_mm": 4.205324414421
+  },
+  "82": {
+   "free_mm": 21.442857142857164,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.35,
+    "share": 0.2347790173901558,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03293225815705955,
+    "step_mm": 4.479964664205909,
+    "tongue_in": [0.029449471202370063, 0.02362272924137681],
+    "exponent": 1.0
+   },
+   "solder_kg": 0.00022434656531935816,
+   "solder_mm": 4.1052235067878105,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 9.714712541790346,
+   "z_star_m": 0.00020079636012224983,
+   "slot_lump_mm": 4.1052235067878105
+  },
+  "83": {
+   "free_mm": 21.2021978021978,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.18865968694931068,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00011125501614979368,
+   "solder_mm": 3.1436905399585653,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 9.605681534428472,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.1436905399585653
+  },
+  "84": {
+   "free_mm": 20.673626373626373,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.19348322968160314,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00010844895128163665,
+   "solder_mm": 3.164438560564857,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 9.36621160501725,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.164438560564857
+  },
+  "85": {
+   "free_mm": 20.145054945054945,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.1985598952651102,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00010620447096871662,
+   "solder_mm": 3.180792314873579,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 9.126741675606029,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.180792314873579
+  },
+  "86": {
+   "free_mm": 19.616483516483516,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.20391014508991093,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00010452235389845943,
+   "solder_mm": 3.192912974466897,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 8.88727174619481,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.192912974466897
+  },
+  "87": {
+   "free_mm": 19.087912087912088,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.2095567069660334,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00010118584552285038,
+   "solder_mm": 2.9676899392655116,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 8.647801816783588,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.9676899392655116
+  },
+  "88": {
+   "free_mm": 18.55934065934066,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.21552489786251405,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0001109714267762728,
+   "solder_mm": 3.983356670884256,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 8.408331887372368,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.983356670884256
+  },
+  "89": {
+   "free_mm": 18.03076923076923,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.22184300341296928,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00011007575314274184,
+   "solder_mm": 3.872912338721829,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 8.168861957961147,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.872912338721829
+  },
+  "90": {
+   "free_mm": 17.502197802197802,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.22854272618823382,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.032831727776676416,
+    "step_mm": 2.786986045539379,
+    "tongue_in": [0.0271474572817334, 0.023267672358539094],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00011105029198636723,
+   "solder_mm": 3.867501959937824,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 7.929392028549926,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.867501959937824
+  },
+  "91": {
+   "free_mm": 16.97362637362637,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.23565971772627223,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00013639836784617133,
+   "solder_mm": 3.0782643927772906,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 7.689922099138704,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 3.0782643927772906
+  },
+  "92": {
+   "free_mm": 16.44505494505494,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.2432342131640495,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0001365835703277897,
+   "solder_mm": 2.9378082405062913,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 7.450452169727482,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.9378082405062913
+  },
+  "93": {
+   "free_mm": 15.916483516483517,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.25131179232256284,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00013733095697336033,
+   "solder_mm": 2.7857807405884314,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 7.210982240316263,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.7857807405884314
+  },
+  "94": {
+   "free_mm": 15.387912087912085,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.25994429765050353,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.0001385730868728842,
+   "solder_mm": 2.618627014374914,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 6.842518518518517,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.618627014374914
+  },
+  "95": {
+   "free_mm": 14.85934065934066,
+   "free_read": true,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.26919094808460287,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00014267855765699852,
+   "solder_mm": 2.570722959280424,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 6.062666666666667,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.570722959280424
+  },
+  "96": {
+   "free_mm": 14.330769230769228,
+   "free_read": false,
+   "neck": {
+    "ratio": 3.77631367507633,
+    "share": 0.27911969940955456,
+    "exponent": 2
+   },
+   "thickness": {
+    "base_in": 0.03276243487931788,
+    "step_mm": 3.7841091910377145,
+    "tongue_in": [0.028768902967617672, 0.024106154116638384],
+    "exponent": 0.5
+   },
+   "solder_kg": 0.00015083850311590217,
+   "solder_mm": 2.6738101681531807,
+   "solder_stiffness": 10.0,
+   "grade": 2,
+   "strike_mm": 5.534095238095235,
+   "z_star_m": 0.0002104066080935624,
+   "slot_lump_mm": 2.6738101681531807
+  }
+ }
+}

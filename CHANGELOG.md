@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     The lump swings through the pickup with the reed, and the model left it out
     of the pickup. With it, the bass keeps its fundamental when played firmly: at
     velocity 100, about 11 dB more at A1-C#2, 7 at D2-A#2 and 5 at B2-G#4.
-  - *Reeds.* Their free lengths are read from photographs of a 200A.
+  - *Reeds.* Their free lengths come from photographs of a 200A: 47 of the 64
+    could be read, and the rest sit on the line through those.
   - *Hammer.* It weighs two to three and a half times as much as in the steps
     below, by dimensions read from photographs, and strikes with a round felt
     at about 45 % of each reed's free length.
@@ -154,7 +155,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every
   note-on is costly on the top keys: ten of them at once overran a 64-sample
   block. The plugin now precomputes every key x MIDI velocity at the default
-  felt in the background when it starts (about 0.7 s on an eight-core machine,
+  felt in the background when it starts (about 0.7 s on a fast 32-thread desktop,
   11-12 MB at 44.1-48 kHz, shared by every instance at the same sample
   rate). The work is 2.5 s of one core, split over up to four threads and at
   most half the machine's cores. Cached strikes play bit-identical to live ones,

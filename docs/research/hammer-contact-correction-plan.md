@@ -29,7 +29,8 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   should maybe be both? solder tips on best-information reeds"; then, on making it the main version
   with criterion 2's miss at C4 in the question (decision 3's amendment, Section 3), "yes, if guess
   has the solder and the updated (guessed but data-supported) reed data, let's go with that".
-  - *Reeds 1-64:* free lengths read from photographs of a 200A; thickness, grind and solder a best
+  - *Reeds 1-64:* free lengths from photographs of a 200A, 47 of the 64 read (reeds 1-8 to about
+    1.5 mm) and every reed on the line through its group's reads; thickness, grind and solder a best
     guess inside the reads. *Strike places:* 0.453 of the free length (C4 15.1 mm, 11.2-16.9).
   - *Hammer:* 4.47/4.56/4.02 g, the mass read from photographs and drawings (×0.85-1.16), a round
     crown, a wall past half the felt's thickness, gravity; z*, p and loss inferred. Bass and middle
@@ -45,9 +46,11 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   - *Known mismatch:* the new bass reeds are .020 in thick (a guess inside .020-.026), but the bass
     pickup tables were solved for the earlier .024 in reeds. On the stored pair of tables that
     differs in that thickness alone (no shield, no lump), .020 in gives the bass 0.5 to 0.7 dB less
-    fundamental at MIDI 64 to 127. To be re-solved with the next change to the bass tables.
-  - *Not yet in the repository:* the generators of these tables and their inputs. They go into
-    `tools/` before any push, merge to main or further change to the tables.
+    fundamental at MIDI 64 to 127. The bent-up fingers' slices also still read mode 1's shape off the
+    earlier reeds: the new reeds' own would move the bass fundamental by −0.3 to +0.3 dB. Both go
+    in with the next change to the bass tables.
+  - *Built by* `tools/gen_engine_tables.py` from `tools/data/`; `--check` rebuilds all six files and
+    compares them with the crate's (every number equal on the versions it names).
   - *The learned corrections* (off by default) were trained before this instrument.
 - **The core setup 2026-12-11 to 2026-12-18** was the one table change's state (Section 2), the
   maintainer's choice after listening to it as "OpenWurli R2". Verbatim: "R2 still sound the most
@@ -1393,6 +1396,10 @@ One line each; where a label means two things, both are given.
   `angled_law.py`, `angled_fingers.py` (September; predates the 3D end correction),
   `pickup_field2d.py` and `pickup_field3d.py` (shield, rim, spine, face and multigrid options, all
   off by default; the 3D `--verify`; the 2D `--solver amg` not for shipping).
+- The core setup's tables: `gen_engine_tables.py` writes or checks all six (`hammer_tables.rs`,
+  `hammer_oracle.rs`, `air_drag_tables.rs`, `pickup_tables.rs`, `pickup_voiced_tables.rs`,
+  `pickup_lump_tables.rs`) from `tools/data/` (`instrument.json`, `pickup_solves.json`,
+  `pickup_lump_solves.json`), with `reed_beam.py` (the reeds) and `round_strike.py` (the strike).
 - Hammer: `gen_hammer_tables.py` (`--oracle`; reads `tools/data/hammer_instrument.json`, pair 1371,
   the instrument until 2026-12-18; it can't build the crate's tables),
   `export_hammer_instrument.py`, `hammer_contact.py` (`calibrate`, the strike law).

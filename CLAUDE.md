@@ -57,7 +57,7 @@ crates/
   openwurli-dsp/src/          # DSP library (pure math, no framework deps)
     reed.rs                   #   Modal oscillator (7 modes)
     hammer.rs                 #   Felt-hammer contact integrator (velocity map, Stulov felt, FE reed modes)
-    hammer_tables.rs          #   Generated per-note reed/strike tables (tools/gen_hammer_tables.py)
+    hammer_tables.rs          #   Generated per-note reed/strike tables (tools/gen_engine_tables.py, as every core table)
     pickup.rs                 #   Capacitive pickup (field-solved overlap law + RC network)
     pickup_tables.rs          #   Generated overlap-law capacitance tables
     voice.rs                  #   Voice assembly (hammer contact -> free reed -> pickup -> level anchor)
