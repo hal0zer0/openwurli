@@ -120,7 +120,10 @@ Fine pitch tuning is accomplished by a "predetermined pyramid of solder" applied
 
 Source: [Tropical Fish - How to Tune](https://www.tropicalfishvintage.com/blog/2020/5/7/how-to-tune-a-wurlitzer-electronic-piano-reed), [Sweetwater - Tuning](https://www.sweetwater.com/insync/tuning-wurlitzer-electric-pianos/)
 
-No published mass measurements of solder exist. Estimation from geometry:
+No published mass measurements of solder exist. The estimate below is an early one, from
+assumed blob sizes; the model's reeds now carry the solder that tunes each of them (1.3 g at A1 and
+0.5 g at E3, 1.0 g at F3, 0.5 g at C4, 0.1-0.3 g in the top two octaves; inferred, see
+`hammer_tables::INFERRED`). Estimation from geometry:
 
 Solder blob dimensions (typical): ~2-4 mm long, ~reed width, ~1-2 mm tall.
 Solder density (60/40 Sn-Pb): ~8500 kg/m^3.

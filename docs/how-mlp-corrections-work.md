@@ -62,6 +62,7 @@ The MLP was trained on only 13 notes. To prevent it from producing wild correcti
 - **Clamping:** Frequency corrections are limited to +/-100 cents (one semitone). Decay multipliers are clamped to 0.3-3.0x.
 - **Fade-out:** Outside the training range (MIDI 38-86), corrections linearly fade to identity over 12 semitones. Below MIDI 26 and above MIDI 98, the MLP has zero effect — the physics model runs unassisted.
 - **Default off:** The "MLP Corrections" plugin parameter is off by default; turn it on to hear the corrections.
+- **Trained on an earlier instrument:** the weights predate the integrated hammer strike, the new reeds and hammer, and the solder at the pickup (2026-12). Until they are retrained, the corrections answer differences the model may no longer have.
 
 ## What It Fixes
 

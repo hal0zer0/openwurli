@@ -8,9 +8,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **New reeds, a heavier hammer, and the solder at the pickup.** The instrument
+  behind the notes is rebuilt on better evidence, and a missing piece of the
+  pickup is added. The entries after this one are the steps that led here;
+  their level and velocity figures were measured before it.
+  - *Solder.* Every Wurlitzer reed is tuned by a lump of solder near its tip.
+    The lump swings through the pickup with the reed, and the model left it out
+    of the pickup. With it, the bass keeps its fundamental when played firmly: at
+    velocity 100, about 11 dB more at A1-C#2, 7 at D2-A#2 and 5 at B2-G#4.
+  - *Reeds.* Their free lengths are read from photographs of a 200A.
+  - *Hammer.* It weighs two to three and a half times as much as in the steps
+    below, by dimensions read from photographs, and strikes with a round felt
+    at about 45 % of each reed's free length.
+  - *What you hear.* Against the setup described in the entries below, with C4
+    held at the same level: A1-C#2's fundamental is up 0.7 / 7 / 11 dB at velocity
+    64 / 100 / 127 and D2-A#2's up 0 / 2.5 / 6; B2-E3's is up 3 at 64 and down 3-4
+    at 100 and above. The low bass's overall level hardly moves (within about
+    1 dB): most of a low note is overtones, and the balance shifts from them
+    to the fundamental. The top keys no longer almost vanish at a soft touch.
+  - *Best guesses, to be replaced when measurements arrive:* the reeds' thickness
+    and grind, the solder's size, the exact strike points and the felt. They are
+    listed in `hammer_tables::INFERRED`.
+  - *Known.* C4 struck as hard as possible fades more slowly than our own rule
+    asks (4.3 dB in two seconds, where the rule wants 5.5).
+  - The learned per-note corrections (off by default) were trained before this
+    instrument.
 - **The hammer strike is now integrated from physics.** The felt hammer's
   contact with the reed is computed at every note-on from the key's speed: a
-  point-mass hammer through a felt crown sampled at 41 points (Stulov's
+  point-mass hammer through a felt crown sampled at 81 points (Stulov's
   hereditary felt law, with loss) into the reed's first seven modes, whose
   frequencies, shapes and pickup coupling come from a finite-element model of
   each reed. The reed's motion during the contact is played out, so the attack
@@ -36,7 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the velocity map allows (MIDI 127); the guard is tied to the map's top, so
   raising that top would need wider tables first. The in-range bass data
   picks up the pickup solver's grid fix at the same time (at most 0.33 % of
-  the law's range, about 0.1 dB). The middle and treble tables are unchanged.
+  the law's range, about 0.1 dB). The middle section's table now reaches 6 mm (3 before); the
+  treble's reach is unchanged.
 - **The pickup law now follows the fingers' own charge.** The pickup's signal
   is the charge on its fingers, but the field-solved law so far was only the
   part induced by the moving reed. The fingers' total also counts the field
@@ -63,8 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   averaged along the tilted finger; no new field solve. The bass barks later
   in the velocity range (A1 from about velocity 50 instead of 20, E3 from 86
   instead of 54) and is quieter, most at a soft touch: about 3.5-8.5 dB at
-  velocity 16 and 0.5-1 dB at 127. Chosen by ear as the hammer revision's
-  best setup so far; a richer bass is the next problem.
+  velocity 16 and 0.5-1 dB at 127. Chosen by ear as the best setup at that
+  step.
 - **The bass pickup tables follow the bass reeds' thickness.** The bass
   sections' field-solved laws were made for a .020 in reed while the reed
   model's bass blank is .024 in; both now use .024 in (0.61 mm), with the
@@ -94,8 +120,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   large swing. B2 to E3 are quieter at a soft touch (at velocity 32, 3.5 to
   8 dB overall and 7.5 to 12 dB in the fundamental) and 1.3 to 1.6 dB
   louder at velocity 100-127. At velocity 32 E3's attack now sits about
-  8 dB under F3's (1 dB before). The bass is thinner than before; its
-  voicing is the next step.
+  8 dB under F3's (1 dB before). This thinned the bass; the solder at the
+  pickup gives the low notes their fundamental back.
 - **No per-note level correction.** A 200A has no per-note gain, so the
   keyboard's balance is now whatever the strike and the pickup produce; one
   level anchor sets the absolute level. The per-mode amplitude scatter is gone
@@ -120,16 +146,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a silent voice; with the hammer integrated it would have struck at the
   softest speed. A NaN hammer-contact scale is ignored.
 - **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -31.68 dB,
-  including the changes to the pickup law, the shield and the air drag).
+  at the same preamp-input level as before (`target_db` -29.55 -> -34.72 dB,
+  including the changes to the pickup law, the shield, the air drag, the
+  reeds, the hammer and the solder).
 
 ### Added
 - **Precomputed hammer strikes.** Integrating the hammer's contact at every
   note-on is costly on the top keys: ten of them at once overran a 64-sample
   block. The plugin now precomputes every key x MIDI velocity at the default
-  felt on a background thread when it starts (about 1.5 s of one core,
-  13-15 MB at 44.1-48 kHz, shared by every instance at the same sample
-  rate). Cached strikes play bit-identical to live ones,
+  felt in the background when it starts (about 0.7 s on an eight-core machine,
+  11-12 MB at 44.1-48 kHz, shared by every instance at the same sample
+  rate). The work is 2.5 s of one core, split over up to four threads and at
+  most half the machine's cores. Cached strikes play bit-identical to live ones,
   and the worst block after a ten-key chord falls to about 5 % of a
   64-sample block. Until the cache is ready, and for high-resolution
   velocities, strikes integrate live as before. Library hosts opt in with
@@ -138,7 +166,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   felt setting, so a host that changes it calls this again (off the audio
   thread) to get that setting's cache; strikes integrate live meanwhile.
   `spawn_strike_cache_build` and `build_strike_cache` build an unshared
-  cache instead.
+  cache instead. All of them start helper threads, also the blocking
+  `build_strike_cache` and `StrikeCache::build`; where threads can't start, the
+  calling thread does all the work, with the same result.
 - **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
   `render_with_key`). A read-only, tremolo-free copy of the output, for hosts
   that build dynamics around the instrument (a compressor's detector, a
@@ -184,15 +214,17 @@ law. If you port or embed `openwurli-dsp`:
 - **The strike is new code, not new numbers.** `hammer.rs` integrates the
   felt hammer into the reed's first seven modes at every note-on, and the
   voice plays the contact out sample by sample before the free reed takes
-  over. MIDI velocity is a hammer speed (`hammer::hammer_speed`).
+  over. The felt crown is round, it stiffens toward a wall past half its
+  thickness, and gravity pulls the hammer back. MIDI velocity is a hammer
+  speed (`hammer::hammer_speed`).
 - **Copy the generated tables again.** `hammer_tables.rs` is new: per-key
-  finite-element modes, pickup coupling, felt and integrator settings
-  (`tools/gen_hammer_tables.py` from `tools/data/hammer_instrument.json`).
+  finite-element modes, pickup coupling, felt and integrator settings, and
+  `INFERRED`, what in them is a guess.
   `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
   correction for their finite length, every section under the reed bar
-  shield, and the bass sections out to ±12 mm at the bass reeds' .024 in
-  thickness. Its comments' "the branch's r(rest)" is the r(rest) of the
-  tables this set replaces (the ones with a multiplicative end
+  shield, the bass sections out to ±12 mm at the bass reeds' .024 in
+  thickness and the middle one out to ±6 mm. Its comments' "the branch's
+  r(rest)" is the r(rest) of the tables this set replaces (the ones with a multiplicative end
   correction), held fixed as each section's scale. Bass reeds now swing
   about 9 mm at velocity 127, so a port that clamps swing to the old
   tables' reach will clip the strike.
@@ -200,10 +232,11 @@ law. If you port or embed `openwurli-dsp`:
   (`tools/gen_voiced_pickup_tables.py`, from the bass sections' solves at
   five finger-to-shield clearances, with the 3D end correction carried
   apart), in `pickup_tables.rs`'s table format. The engine reads every
-  note's law through `pickup::engine_law_for`, which falls back to
-  `pickup_law_for` above the bass. `air_drag_tables.rs` is new too: each
-  key's drag coefficient against swing (`tools/air_drag_egorov.py
-  --emit-rust`).
+  note's law through `pickup::engine_law_for`. `pickup_lump_tables.rs` is new
+  and comes first there: one law per key, with that reed's solder lump, on the
+  grid of the law it replaces. `pickup::plain_law_for` gives the law without
+  the lump (voiced in the bass, the section's table above).
+  `air_drag_tables.rs` is new too: each key's drag coefficient against swing.
 - **Removed from `tables`:**
   - the analytic mode model: `mode_ratios`, `mode_decay_rates`,
     `note_params`, `BASE_MODE_AMPLITUDES`, `MODE_DECAY_EXPONENT`,
@@ -223,12 +256,16 @@ law. If you port or embed `openwurli-dsp`:
   and `onset_ramp_time`; `variation::mode_amplitude_offsets`;
   `Voice::build_reed`; `Voice::render_note_with_scale`;
   `ModalReed::set_phases`.
+- **The strike cache starts threads.** `StrikeCache::build`,
+  `WurliEngine::build_strike_cache` and the background builds use up to three
+  helper threads beside their own (`std::thread`); where one can't start, the
+  work runs on the threads there are, with the same result.
 - **`CalibrationConfig`** loses `swing_pick`, `swing_scale`, `voicing_slope`
   and `zero_trim`.
   - `hammer_contact_scale` is now the felt's stiffness inside the contact
     (0.5-2).
   - `air_drag_scale` multiplies the sourced drag law (1.0 = shipping).
-  - `target_db` is -31.68 dB.
+  - `target_db` is -34.72 dB.
 - **Changed signatures.** `ModalReed::new` takes each mode's phase, and no
   longer takes an onset time or velocity: the reed starts from the state the
   contact leaves. `Voice::note_on_modal` loses its velocity argument.

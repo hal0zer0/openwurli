@@ -1,5 +1,9 @@
 # Hammer–reed contact revision (plan, reviewed DRAFT)
 
+**Superseded status, 2026-12-18.** The instrument this file develops (pair 1371) was the core setup
+until 2026-12-18. The core setup since then, and everything still open, is in
+`hammer-contact-correction-plan.md`, Section 1. The status below is kept as written.
+
 **Status, 2026-11-26.** Steps 0 to 4 of §6 are done on the `hammer-contact` branch: the contact
 model is implemented in the engine and played. Step 5 has run: the level anchor is re-held and the
 registered checks are scored, with criterion 2 failing at C2 at ff. Step 6 (ear gate, retrain,

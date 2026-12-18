@@ -9,7 +9,7 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
 `hammer-contact-revision.md` ("the plan"; § numbers refer to it). The service manual is cited as
 "manual §12", "manual §18" and "p.34". This file's own sections are cited as "Section N".
 
-## 1. Status (2026-12-11)
+## 1. Status (2026-12-18)
 
 [log L16699-16761, L1219-1232]
 - **Branch** `treble-hammer`, unpushed; it is pushed only on the maintainer's explicit word. Last
@@ -23,17 +23,40 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   hammer remodel branch". The fader was at 0; the maintainer judged tone and waveform, not
   "thickness" as gain moves it. Since c7d20a5 the branch no longer renders that build exactly
   (Section 2, the bass tables at t_r 0.610: the bass 0.2 to 0.6 dB louder).
-- **The core setup since 2026-12-11** is the one table change's shipped state (Section 2), the
+- **The core setup since 2026-12-18: new reeds, strike places and hammer, with the solder at the
+  pickup.** The maintainer heard it beside the setup before it and beside that setup with solder
+  alone. Verbatim: "solder is the best we've ever sounded"; "they both sound excellent"; "our goal
+  should maybe be both? solder tips on best-information reeds"; then, on making it the main version
+  with criterion 2's miss at C4 in the question (decision 3's amendment, Section 3), "yes, if guess
+  has the solder and the updated (guessed but data-supported) reed data, let's go with that".
+  - *Reeds 1-64:* free lengths read from photographs of a 200A; thickness, grind and solder a best
+    guess inside the reads. *Strike places:* 0.453 of the free length (C4 15.1 mm, 11.2-16.9).
+  - *Hammer:* 4.47/4.56/4.02 g, the mass read from photographs and drawings (×0.85-1.16), a round
+    crown, a wall past half the felt's thickness, gravity; z*, p and loss inferred. Bass and middle
+    grades end at MIDI 46 and 80.
+  - *Solder:* each reed's lump is in its pickup law (`pickup-overlap-law.md`, Section 3).
+  - *What is a guess* is listed in `hammer_tables::INFERRED` until a measurement replaces it.
+  - *The bass:* with C4's level held, the fundamental against the setup before it at MIDI
+    64/100/127: A1-C#2 +0.7/+6.8/+10.8 dB, D2-A#2 0.0/+2.5/+6.0, B2-E3 +3.2/−3.1/−3.9. The lump
+    carries the low bass's gain; the heavier hammer on these reeds takes B2-E3's.
+  - *The hammer is the input to improve next:* on the new reeds and strike places the old hammer
+    left B2-E3's and C4's own fundamental at MIDI 100 within 0.1 dB; with the new one they fall 4.8
+    and 2.9 dB (both before the lumps).
+  - *Not yet in the repository:* the generators of these tables and their inputs. They go into
+    `tools/` before any push, merge to main or further change to the tables.
+  - *The learned corrections* (off by default) were trained before this instrument.
+- **The core setup 2026-12-11 to 2026-12-18** was the one table change's state (Section 2), the
   maintainer's choice after listening to it as "OpenWurli R2". Verbatim: "R2 still sound the most
   realistic but thin on bass", then "let's wrap up hammer remodel, get that in good shape and make
   it core setup, then worry about bass voicing".
-- **What the branch carries** (c7d20a5 and the one table change):
+- **What the branch carried until 2026-12-18** (c7d20a5 and the one table change; the pickup, the
+  voicing and everything under "Around it" still stand):
   - *Hammer instrument:* pair 1371 (stage 6, generation 8, proposal 1371, damper-felt grade
     boundaries (46, 72)): z* 2.24/1.44/0.71 mm, p 2.85, hammer mass 2.18/1.87/1.19 g, k 1.69,
     v_max 3.61 m/s; bass blank drawn at .0245 in, its reeds 1-20 built on the .024 in FE level
     (`tools/data/hammer_instrument.json`). No candidate from stages 8-11 was ever ported. In the
-    log, "the branch's instrument" and "the shipped instrument" mean this one; stage candidates and
-    corners are report-only history.
+    log and below, "the branch's instrument" and "the shipped instrument" mean this one; stage
+    candidates and corners are report-only history.
   - *Around it:* FE reed modes; the velocity map, log-linear from 0.25 m/s (MIDI 1) to 2.9 m/s
     (MIDI 127), a convention; constant Q for modes 2-7; the sourced air drag; the level anchor
     re-held; per-note levelling and the ±8 % mode-level scatter gone.
@@ -495,6 +518,14 @@ retrain waits" (L293) means ruling 6.
 3. **The 2026-11-24 "criterion 2 does not block" call does not cover choosing a candidate:** where
    some admitted instrument passes criterion 2, a candidate failing it is blocked (ruling 4). The
    goal: "as close as we can reasonably get to a 1:1 model". Amending it for 16652 is not pending.
+   **Amended 2026-12-18, for the instrument of Section 1 only.** It passes at C2 and fails at C4
+   where two others pass (the setup before it, alone and with solder): at MIDI 127 the full chain
+   falls 4.27 dB over 0.1-2.1 s and needs 5.48, half the reed's own 10.95, so C4 fades too slowly.
+   The maintainer was told "A hard-struck middle C fades 4.3 dB and needs 5.5. Low C passes", asked
+   "Are you OK with Guess becoming the main version on the local `treble-hammer` branch even if
+   middle C still misses that fade rule?", and answered "yes, if guess has the solder and the
+   updated (guessed but data-supported) reed data, let's go with that". The rule is unchanged for
+   the next instrument.
 4. **The mode-2 rule is a bounded exception to the September ruling on the layered set:** a
    one-sided upper bound with a registered tolerance, hard only in a grade whose bias budget closes
    (ruling 1), unit variation named; never a target; a bench felt measurement outranks it. It
@@ -1358,7 +1389,8 @@ One line each; where a label means two things, both are given.
   `angled_law.py`, `angled_fingers.py` (September; predates the 3D end correction),
   `pickup_field2d.py` and `pickup_field3d.py` (shield, rim, spine, face and multigrid options, all
   off by default; the 3D `--verify`; the 2D `--solver amg` not for shipping).
-- Hammer: `gen_hammer_tables.py` (`--oracle`; reads `tools/data/hammer_instrument.json`),
+- Hammer: `gen_hammer_tables.py` (`--oracle`; reads `tools/data/hammer_instrument.json`, pair 1371,
+  the instrument until 2026-12-18; it can't build the crate's tables),
   `export_hammer_instrument.py`, `hammer_contact.py` (`calibrate`, the strike law).
 - Reads: `fold_onset.py` (preamp tap, volume 0.80, speaker 0, MLP off), `reed_clamp_fit.py`,
   `top_reed_bracket.py`, `ff_criteria_check.py`, `soft_treble_check.py`,

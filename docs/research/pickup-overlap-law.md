@@ -39,9 +39,9 @@ source ever gave, has no counterpart in this geometry and is retired.
 | Reed position | laterally between two fingers of the lower comb. Above it sits the grounded, notched reed bar shield: its underside is 2.8-6.8 mm over the bass pickup's top (working 4.4), read from video and never measured. The ~½″ first written here was a by-eye read of a video's plate spacing (hammer-contact-correction-plan.md, "The shield") | T (video); F (manual feeler-gauge procedure) |
 | Vertical rest offset g0 | "a piece of paper … but just barely": ≈ 0.07–0.10 mm | T (bass, narrated); treble **assumed** equal (implied, not shown) |
 | Side of the band | bass reeds (1–20) rest just **below** the fingers, solder lead down; treble (21–64) just **above**, lead up | T (video, user read); F (manual: "bass with the lead down and the treble with the lead up"); S (docwurly: "bass pickups are above the reeds and the non-bass pickups are below them") |
-| Solder lead | faces away from the pickup and lies beyond the finger's end (fingers end about where the solder starts; drift toward the tip up the treble) | T (video, user read) |
+| Solder lead | faces away from the pickup, near the reed's tip. It sits **inside** the slot: the fingers run past the reed's tip (§3, "finite length"), so the last millimetres of the overlap carry the lump. (First read here from video as lying beyond the finger's end; the scaled reads of the comb superseded that.) Its length, section and height in the bass are unmeasured | T (video, user read) for the side; D for the fingers' reach; **G** for the lump's size |
 | Hammer | strikes from below → first swing is up: into the band for bass, away from it for treble | T |
-| Side gap g_s | **shipped: 0.19–0.27 mm per side by section** (reeds 1–14: 0.267, 15–20 and 21–42: 0.229, 43–64: 0.19), from one 140B comb's measured reed and slot widths (Electric Piano Forum topic 8418; a different model, method and serial unknown) | Re-ruled (§9 and the steepness tests below): the gap now stands on the 140B measurement alone. The patent's .0025″ per side (band .002–.003″, US 2,919,616 slot spec and spacer set) is the superseded design reference, kept for the band-case study. Doc's "one or two thousandths … makes a big difference" concerns lateral centring and fits either value |
+| Side gap g_s | **shipped: 0.152–0.237 mm per side by section** (reeds 1–14: 0.237, 15–20 and 21–42: 0.203, 43–64: 0.152): a technician's figures for reeds 21–64, labelled defaults for 1–20 (hammer-contact-correction-plan.md, decision 1). Until 2026-12-11: 0.267 / 0.229 / 0.229 / 0.19, from one 140B comb's measured reed and slot widths (Electric Piano Forum topic 8418; a different model, method and serial unknown) | Re-ruled (§9 and the steepness tests below) onto the 140B measurement, then replaced as above. The patent's .0025″ per side (band .002–.003″, US 2,919,616 slot spec and spacer set) is the superseded design reference, kept for the band-case study. Doc's "one or two thousandths … makes a big difference" concerns lateral centring and fits either value |
 | Reed thickness t_r | reeds 1–20 .020″ unground (0.51 mm); 21–64 tongue .020–.026″ (0.51–0.66 mm) | S (Vintage Vibe case study; docwurly: thickening "reportedly … to be verified", undated) |
 | Finger thickness t_p ordering | thick 1–20 · thin, bendable 21–42 · thick 43–64, uniform to the top | T (video, user read); S (docwurly: only F-21..D-42 thinned in 1963); D (frame at the break: bass edge 1.8–2.4× the section to its right) |
 | t_p absolutes | 21–42: 0.4–0.8 mm · 1–20: 0.85–1.7 mm · 43–64: 0.85–2.0 mm | **G** — no measurement exists; middle bounded by "bendable by hand" and "somewhat thicker than the reed" (P, US 2,966,821); bass = middle × ratio; treble ≥ bass. One scaled photo read now exists, on another model in the series (a 214) and so a report, not a 200A measurement (2026-11-28; hammer-contact-correction-plan.md, "The reads of the frame holder's new stills"): bass between 1.25 and 1.55 mm, reeds 21 and up between 0.45 and 0.88 mm, treble not read |
@@ -96,6 +96,28 @@ instrument the fingers are the comb's teeth.
 
 - Limits: the comb stays mirrored across the cell, the planes stay infinite, and there is one
   instrument per register. At the shipped plane no registered check changes verdict.
+
+**The solder lump (2026-12-18).** Each reed is tuned by a solder lump near its tip, on the side away
+from the pickup. It is grounded, as tall as the finger is thick or taller, and swings through the
+slot with the reed. The law so far counted its mass and left it out of the field.
+- **What it does:** without it the overlap falls again once the reed has swung through the fingers;
+  the lump fills the slot behind the reed, so it falls less. The keys that swing farthest gain the
+  most fundamental. At MIDI 100: A1-C#2 +10.9 dB (8.0 to 12.3 over the guesses), D2-A#2 +7.3 (5.5 to
+  8.5), B2-E3 +4.8 (3.3 to 5.8), C4 +4.9, F3-G#4 +4.7, A4-C6 +0.3. C4's second harmonic falls, from
+  66 % of its fundamental to 17 %.
+- **The law:** per key (`pickup_lump_tables`), the key's law without the lump plus an increment: the
+  2D section with the lump less the same section without it, averaged over 64 slices of the overlap
+  with each slice moving as mode 1 does there.
+- **The lump's ends:** 3D solves at reeds 1, 17 and 28 give what the 2D slices miss. The law credits
+  a mean over the overlap where the 3D tool divides by the finger's length, so each slice's credit is
+  cut by that ratio, and the tip's own charge is applied at the tip, scaled to the other reeds by the
+  lump's area (an approximation). At MIDI 100 this takes 0.1 to 1.2 dB off the gain, most at reeds
+  15-20. Reeds 43-64 carry no end term.
+- **INFERRED:** no bass lump has been measured. The mass is the load that tunes each reed. Assumed: 10
+  mm long in the bass, 9.85 g/cm³, the tongue's full width at the reed and 0.55 of it at the bottom (a
+  manual drawing). Held to the drawing's 2.4 mm of height, A1-C#2 still gains 8.4 dB (slices only,
+  against 11.4). Technicians add or shave solder when tuning, so two reeds of one pitch can carry
+  different lumps; the model has one size per key.
 
 In the model, with `disp` the reed's modal displacement (model units, ≈1 at ff):
 
