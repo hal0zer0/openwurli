@@ -12,8 +12,8 @@
 *
 * Key known values — PENDING, pre-revision, do not trust (the preamp
 * gain and TR-1 asymmetry figures predate the 2026-09 topology revision):
-*   Pickup (2026-09-25, overlap law; see tb_pickup.cir for the baseline):
-*     0.10 mm @ 440 Hz -> ~55 mV pp at preamp_in, H2/H1 -12.9 dB.
+*   Pickup (2026-12-18, overlap law; see tb_pickup.cir for the baseline):
+*     0.10 mm @ 440 Hz -> 48 mV pp at preamp_in, H2/H1 -24.5 dB.
 *   Preamp gain: 2.0x (no trem) / 4.0x (trem bright)
 *   TR-1 asymmetry: 5.3:1 (sat vs cutoff headroom)
 *
@@ -39,7 +39,7 @@
 * The pickup's capacitance follows the reed's overlap with the finger
 * band (overlap law, 2026-09-25); reed_disp is the swing at the pickup
 * in mm. The source is one-sided, so even harmonics dominate. We measure
-* the harmonics at 0.05, 0.10, 0.20 and 0.45 mm (fixed test swings; plugin C4 ff is 1.19 mm, provisional).
+* the harmonics at 0.05, 0.10, 0.20 and 0.45 mm (fixed test swings).
 
 * Pickup instance (plate is an AC-only node; V_pol is internal)
 Xpickup  plate  reed_disp  0  wurli_pickup sec=3 sign=-1
@@ -100,7 +100,7 @@ echo "SECTION 1: PICKUP NONLINEARITY (OVERLAP LAW)"
 echo "================================================================="
 echo ""
 echo "Testing at 440 Hz with swings 0.05, 0.10, 0.20, 0.45 mm"
-echo "Expected: H2/H1 -18 / -13 / -9 / -7 dB (tb_pickup.cir baseline)."
+echo "Expected: H2/H1 -31 / -25 / -19 / -15 dB (tb_pickup.cir baseline)."
 echo ""
 
 foreach amp_val 0.05 0.10 0.20 0.45
@@ -279,7 +279,7 @@ echo ""
 * tiny. Let's verify this quantitatively.
 
 echo "Running cascade comparison at mf level (pickup 0.10 mm)..."
-echo "Pickup produces ~55 mV pp at preamp_in, with H2/H1 ~ -13 dB"
+echo "Pickup produces ~48 mV pp at preamp_in, with H2/H1 ~ -25 dB"
 echo ""
 echo "Test A: Pure 440 Hz sine at equivalent peak amplitude"
 

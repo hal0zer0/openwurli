@@ -22,8 +22,7 @@
 * REVISED 2026-09-25: overlap pickup law (docs/research/pickup-overlap-law.md).
 * reed_disp is now the reed's swing at the pickup in mm (was the gap
 * fraction y of the retired 1/(1-y) law). Middle section (A4 = reed 37),
-* band below the reed. The plugin puts C4 ff at 1.19 mm (provisional, bottom-up
-* table). The law is cross-checked against the plugin's own tables by
+* band below the reed. The swings are fixed test levels. The law is cross-checked against the plugin's own tables by
 * comparing section 4's harmonics with the static law through the network.
 *
 * Nonlinearity expectation: one-sided source (the reed enters the band
@@ -39,20 +38,23 @@
 *   flat-current transimpedance at base1: peak 110.0 dB-ohm at 95 Hz;
 *     2k->20k slope -19.8 dB/dec (1k->10k: -17.7 dB/dec)
 *
-* Re-baselined 2026-09-25 (overlap law; network numbers above unchanged):
-*   0.10 mm transient pp at preamp_in: 110 Hz 15.9 mV, 440 Hz 54.8 mV,
-*     880 Hz 83.5 mV ... 8 kHz 111.8 mV
+* Re-baselined 2026-12-18 (reeds-21-42 law of the plugin's tables: side gap 0.203 mm,
+* shield, the fingers' total charge, end correction; no solder lump; network numbers above
+* unchanged):
+*   0.10 mm transient pp at preamp_in: 110 Hz 13.4 mV, 440 Hz 48.0 mV,
+*     880 Hz 75.3 mV ... 8 kHz 103.4 mV
 *   440 Hz, preamp_in, dB re H1 (H2 / H3 / H4 / H6):
-*     0.02 mm -25.8 / -54.4 / (floor) / (floor)
-*     0.05 mm -18.2 / -40.5 / (floor) / (floor)
-*     0.10 mm -12.9 / -32.1 / -45.5 / -69.6
-*     0.20 mm  -9.4 / -33.8 / -28.8 / -48.7
-*     0.45 mm  -7.4 / -32.8 / -21.3 / -31.3
-*     0.70 mm  -7.3 / -21.2 / -17.0 / -30.6
-*   Cross-check vs the plugin's law (same spline, through its one-pole
-*   880 Hz fit): every harmonic above -50 dB within 0.1 dB; linear
-*   difference <= -53 dB re H1 everywhere. "(floor)": the transient's
-*   numerical floor, ~-58 dB re H1.
+*     0.02 mm -38.6 / (floor) / (floor) / (floor)
+*     0.05 mm -30.7 / -63.4 / (floor) / (floor)
+*     0.10 mm -24.5 / -52.8 / (floor) / (floor)
+*     0.20 mm -18.9 / -41.4 / -48.8 / -64.5
+*     0.45 mm -15.2 / -26.0 / -30.3 / -46.7
+*     0.70 mm -16.4 / -17.3 / -22.1 / -41.1
+*   Cross-check vs the plugin's law (the static law from pickup_tables.rs through its
+*   one-pole 880 Hz fit): every harmonic above -60 dB within 0.1 dB, the -64 dB ones
+*   within 0.3. "(floor)": the transient's numerical floor, ~-68 dB re H1.
+*   Superseded: the 2026-09-25 figures (H2 -12.9 dB at 0.10 mm) belong to the first
+*   overlap law, before the side gaps, the total charge and the shield.
 *
 * Run: ngspice -b tb_pickup.cir
 
