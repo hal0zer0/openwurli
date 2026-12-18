@@ -445,8 +445,9 @@ mod tests {
     fn test_frequency_response_matches_rc() {
         // Small-signal sweep against the pickup network: a one-pole high-pass at PICKUP_FC,
         // with the law's slope at rest as the gain. The 0.6 dB tolerance covers the bilinear
-        // warping at 44.1 kHz (~0.35 dB at 10 kHz) and fails on any real corner drift.
-        let law = pickup_law_for(60);
+        // warping at 44.1 kHz (~0.35 dB at 10 kHz) and fails on any real corner drift. The slope
+        // is the law the pickup reads, not the section's table.
+        let law = engine_law_for(60);
         let e = 1e-4;
         let slope = (law.eval(-PICKUP_REST_OFFSET_MM + e) - law.eval(-PICKUP_REST_OFFSET_MM - e))
             / (2.0 * e);
@@ -602,7 +603,10 @@ mod tests {
         };
         let hpf = |f: f64| f / (f * f + PICKUP_FC * PICKUP_FC).sqrt();
         let predicted_db = |f: f64| 20.0 * (hpf(2.0 * f) / hpf(f)).log10();
-        let (f_lo, f_hi) = (65.41, 4000.0);
+        // 64 Hz, not C2's 65.41: mag() has no window, and the steady half (0.25 s) must hold whole
+        // cycles at both frequencies, or H1 leaks into the H2 bin (16.35 cycles at 65.41 Hz; 16 at
+        // 64; 1000 at 4 kHz). Where the law's H2 sits near a null the leak would dominate.
+        let (f_lo, f_hi) = (64.0, 4000.0);
         let measured_db = 20.0 * (h2_h1_at(f_lo) / h2_h1_at(f_hi)).log10();
         let residual = measured_db - (predicted_db(f_lo) - predicted_db(f_hi));
         assert!(
