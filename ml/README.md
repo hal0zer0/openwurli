@@ -76,7 +76,29 @@ Outside the training range (MIDI 38-86), corrections fade linearly to identity o
 
 ## Training Details
 
-Shipped model (v0.9.0 retrain at the reference's true pitch, 2026-09-27):
+Shipped model (0.10.0 core, 2026-12-19): hidden 16, 507 parameters, seed 123,
+by the same procedure and rule as before (below), on renders of the integrated
+hammer strike, the new reeds and hammer and the solder at the pickup.
+- Losses: 7: 0.0979 · 42: 0.0957 · 123: 0.0788 · 999: 0.0950. Seed 123: freq_H2
+  1.37 cents MAE · freq_H3 1.25 · decay_H2 0.18 ratio MAE · decay_H3 0.33.
+- Stages 1-3 reproduced their files byte for byte, and training on the 0.9.1
+  data reproduced the 0.9.1 weights byte for byte, so every change comes from
+  the model's renders. The frequency targets did not move.
+- The decay targets did, and four of 24 now lie outside the runtime clamp
+  [0.3, 3.0]: decay_H2 0.10, 0.12 and 0.27 at MIDI 54, 58 and 62, decay_H3 5.61
+  at MIDI 46. At the reference's velocity 80 the pickup's 2nd harmonic passes
+  through zero near the start of the notes around MIDI 54-64 and grows back as
+  the swing shrinks (+13, +17 and +8 dB from the early to the sustain window),
+  where the recordings' falls by 1 to 7 dB. The target reads that as a decay
+  error of the reed's modes, which it is not. The head therefore rails at 0.3 on
+  9-10 of the 49 keys in the training range (decay_H2), and decay_H3, trained on
+  11 notes, rails on up to 34 away from velocity 80.
+- What it does to the sound: with corrections on against off (preamp output, nine
+  notes at velocities 50, 80 and 112) the difference is 39 to 80 dB below the
+  note, the same range as the 0.9.1 weights on the same core. Off, the default,
+  renders are bit-identical.
+
+v0.9.0 retrain at the reference's true pitch (2026-09-27):
 hidden 16, 507 parameters, seed 123, chosen by sweeping {7, 42, 123, 999} at
 `--epochs 3000 --lr 3e-3 --patience 150` (Huber delta 5.0, weight decay 1e-4)
 and taking the lowest validation loss (7: 0.0473 · 42: 0.1132 · 123: 0.0217 ·

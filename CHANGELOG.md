@@ -32,8 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     listed in `hammer_tables::INFERRED`.
   - *Known.* C4 struck as hard as possible fades more slowly than our own rule
     asks (4.3 dB in two seconds, where the rule wants 5.5).
-  - The learned per-note corrections (off by default) were trained before this
-    instrument.
+  - The learned per-note corrections (off by default) are retrained on this
+    instrument. Turned on, they change the sound by about 40 dB below the note
+    or less.
 - **The hammer strike is now integrated from physics.** The felt hammer's
   contact with the reed is computed at every note-on from the key's speed: a
   point-mass hammer through a felt crown sampled at 81 points (Stulov's

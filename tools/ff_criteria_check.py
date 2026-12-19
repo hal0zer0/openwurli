@@ -17,8 +17,7 @@ Criterion 6 (report-only since the operator's 2026-10-30 decision) at C2 and C3,
     at the note's pitch from the onset, same pre-roll) measures what is left of the onset's smoothing in the
     first windows; it is reported beside the rise, with the rise above the second window.
 
-Renders: preamp-bench render, full chain at the bench's defaults, MLP off (it was trained on the old
-excitation and stays off until step 6's retrain).
+Renders: preamp-bench render, full chain at the bench's defaults, MLP off (the shipping default).
 
 Usage:
     python3 -I tools/ff_criteria_check.py OUT.json --analyze ANALYZE [--bench target/release/preamp-bench]

@@ -126,8 +126,8 @@ impl Voice {
     ///
     /// The hammer strikes at the speed the velocity map gives; the reed's modes are the FE beam's,
     /// detuned with the note; modes 2-7 decay at the high-mode law's multiple of the fundamental's
-    /// rate (`hammer_tables`). The MLP, when enabled, corrects the free reed's modes 2-6 (trained
-    /// on the retired excitation; off by default until it is retrained).
+    /// rate (`hammer_tables`). The MLP, when enabled, corrects the free reed's modes 2-6 (off by
+    /// default).
     pub fn note_on_with_config(
         midi_note: u8,
         velocity: f64,
