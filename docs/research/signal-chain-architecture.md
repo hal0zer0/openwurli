@@ -705,8 +705,8 @@ output alignment after the engine (see output-stage.md).
 |---------------|-------|-------|
 | After the level anchor, into the preamp | 4.8 mV RMS, C4 v100 | One gain for every note |
 | After the preamp | ≈14 dB closed-loop gain at the idle shunt | |
-| After the volume network, vol 0.80 (default) | 2.3–4.7 mV RMS single ff, 10.8 mV RMS ff chord | peaks at 4.6–8.3 % / 19 % of the 319 mV clip input |
-| After the volume network, vol 1.0 | 3.2–6.5 mV RMS single ff, 15.1 mV RMS ff chord | peaks at 6.4–11.6 % / 27 % of the clip input (R-11 17.2K) |
+| After the volume network, vol 0.80 (default) | 2.3–5.1 mV RMS single ff, 10.9 mV RMS ff chord | peaks at 4.6–8.3 % / 19 % of the 319 mV clip input |
+| After the volume network, vol 1.0 | 3.2–7.1 mV RMS single ff, 15.2 mV RMS ff chord | peaks at 6.4–11.6 % / 27 % of the clip input (R-11 17.2K) |
 | After power amp | 69× | Clean; crossover residual proportionally larger at low drive |
 | After speaker | physics-level output | speaker character defaults to 0 (true passthrough) |
 | Output (22 V rail = 0 dBFS) | −21.9 to −26.8 dBFS peak single ff, −14.0 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
