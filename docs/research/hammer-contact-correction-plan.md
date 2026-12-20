@@ -44,7 +44,7 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
     left B2-E3's and C4's own fundamental at MIDI 100 within 0.1 dB; with the new one they fall 4.8
     and 2.9 dB (both before the lumps).
   - *The bass pickup tables on these reeds (2026-12-20):* the new bass reeds are .020 in thick (a
-    guess inside .020-.026), and until then their pickup tables were still the earlier .024 in
+    guess inside .020-.021), and until then their pickup tables were still the earlier .024 in
     reeds', and the bent-up fingers' slices still read mode 1's shape off those reeds. The two bass
     sections, their clearance families, lump ladders and 3D end terms are solved again at 0.51 mm
     (.020 in), the slices read the reeds of `instrument.json`, and the scale 1 / r(rest) is held
@@ -55,7 +55,8 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
     solved again.
   - *Built by* `tools/gen_engine_tables.py` from `tools/data/`; `--check` rebuilds all six files and
     compares them with the crate's (every number equal on the versions it names).
-  - *The learned corrections* (off by default) were trained before this instrument.
+  - *The learned corrections* (off by default) were retrained on this instrument on 2026-12-19, before
+    the bass tables of 2026-12-20.
 - **The core setup 2026-12-11 to 2026-12-18** was the one table change's state (Section 2), the
   maintainer's choice after listening to it as "OpenWurli R2". Verbatim: "R2 still sound the most
   realistic but thin on bass", then "let's wrap up hammer remodel, get that in good shape and make
