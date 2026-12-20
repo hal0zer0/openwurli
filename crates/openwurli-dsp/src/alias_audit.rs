@@ -41,6 +41,7 @@
 //! alone moved upper harmonics by several dB; it has been removed.)
 
 use crate::WurliEngine;
+use crate::tables;
 
 /// MIDI note number for the canonical single-note stimulus (C6).
 pub const STIMULUS_NOTE: u8 = 84;
@@ -211,7 +212,7 @@ pub fn run_with_note_at_volume(note: u8, velocity: u8, volume: f64) -> AliasAudi
         STIMULUS_SAMPLE_RATE,
         &reference,
         REFERENCE_SAMPLE_RATE,
-        midi_note_hz(note),
+        tables::midi_to_freq(note),
     )
 }
 
@@ -507,16 +508,14 @@ fn refine_f0(signal: &[f64], sr: f64, nominal_f0: f64) -> f64 {
     scan(coarse.0 - 0.1, coarse.0 + 0.1, 0.005, coarse).0
 }
 
-#[inline]
-fn midi_note_hz(note: u8) -> f64 {
-    440.0 * 2.0_f64.powf((note as f64 - 69.0) / 12.0)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::reed::DB_PER_NEPER;
 
     const FIXTURE_F0: f64 = 1045.2023;
+    /// The fixtures' decay, dB/s.
+    const FIXTURE_DECAY_DB_S: f64 = 12.0;
 
     /// The same analog input at any rate: a decaying, harmonic-rich C6-ish tone
     /// (f0 not commensurate with 44.1 kHz).
@@ -525,7 +524,7 @@ mod tests {
             .map(|i| {
                 let t = i as f64 / sr;
                 let w = 2.0 * std::f64::consts::PI * FIXTURE_F0 * t;
-                (-t * 12.0 / 8.686).exp()
+                (-t * FIXTURE_DECAY_DB_S / DB_PER_NEPER).exp()
                     * (0.6 * w.sin() + 0.2 * (2.0 * w).sin() + 0.1 * (3.0 * w).sin())
             })
             .collect()
@@ -669,7 +668,7 @@ mod tests {
             audit_process(|x, sr| {
                 let partial = |(h, dbc): (f64, f64), t: f64| {
                     0.6 * f64::powf(10.0, dbc / 20.0)
-                        * (-t * 12.0 / 8.686).exp()
+                        * (-t * FIXTURE_DECAY_DB_S / DB_PER_NEPER).exp()
                         * (2.0 * std::f64::consts::PI * h * FIXTURE_F0 * t).sin()
                 };
                 x.iter()
@@ -754,7 +753,7 @@ mod tests {
         let signal: Vec<f64> = (0..n)
             .map(|i| {
                 let t = i as f64 / sr;
-                let env = (-t * 12.0 / 8.686).exp(); // 12 dB/s decay
+                let env = (-t * FIXTURE_DECAY_DB_S / DB_PER_NEPER).exp();
                 let w = 2.0 * std::f64::consts::PI * f0 * t;
                 env * (w.sin() + a10 * (10.0 * w + 0.7).sin())
             })

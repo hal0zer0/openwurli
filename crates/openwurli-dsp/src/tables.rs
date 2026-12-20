@@ -111,9 +111,14 @@ pub fn anchor_gain(cfg: &CalibrationConfig) -> f64 {
 /// 2-3, matching this floor.
 const MIN_DECAY_RATE: f64 = 3.0;
 
+/// The power law's coefficient, dB/s at 1 Hz, and its exponent: the OBM calibration above
+/// (⚠ UNVERIFIED, octave-mislabelled pitch).
+const DECAY_LAW_DB_S_AT_1HZ: f64 = 0.005;
+const DECAY_LAW_EXPONENT: f64 = 1.22;
+
 pub fn fundamental_decay_rate(midi: u8) -> f64 {
     let f = midi_to_freq(midi);
-    (0.005 * f.powf(1.22)).max(MIN_DECAY_RATE)
+    (DECAY_LAW_DB_S_AT_1HZ * f.powf(DECAY_LAW_EXPONENT)).max(MIN_DECAY_RATE)
 }
 
 /// Volts at the power-amp output that map to digital full scale (0 dBFS).

@@ -23,7 +23,31 @@ use crate::tables::NUM_MODES;
 const RENORM_INTERVAL: u64 = 1024;
 
 /// dB per neper (20 / ln 10).
-const DB_PER_NEPER: f64 = 8.686;
+pub(crate) const DB_PER_NEPER: f64 = 8.686;
+
+// The damper (docs/research/signal-chain-architecture.md §21): a design decision, not a
+// measurement. Its rates and ramp times are unsourced; only the top keys' missing pads are sourced.
+
+/// First key with no damper pad: the top 5 keys (MIDI 92-96) ring as sympathetics on the A series
+/// (Doc Wurly's reed-era history, docwurly.com), so they decay naturally.
+const FIRST_UNDAMPED_MIDI: u8 = 92;
+/// Mode 1's damper rate at the reference key, 1/s (unsourced, §21).
+const DAMPER_RATE_AT_REF: f64 = 55.0;
+/// The reference key of the damper rate (C4).
+const DAMPER_REF_MIDI: f64 = 60.0;
+/// Semitones per doubling of the damper rate up the keyboard (unsourced, §21).
+const DAMPER_SEMITONES_PER_DOUBLING: f64 = 24.0;
+/// Floor on mode 1's damper rate, 1/s (unsourced, §21).
+const DAMPER_RATE_FLOOR: f64 = 0.5;
+/// Each mode's damper rate over the mode below's: the felt damps the upper modes first (§21).
+const DAMPER_MODE_RATIO: f64 = 3.0;
+/// Cap on any mode's damper rate, 1/s (unsourced, §21).
+const DAMPER_RATE_CAP: f64 = 2000.0;
+/// The felt's engagement ramp by register (§21's table): below the first key, the second's time, s.
+const DAMPER_RAMP_BASS: (u8, f64) = (48, 0.050);
+const DAMPER_RAMP_MID: (u8, f64) = (72, 0.025);
+/// The ramp from `DAMPER_RAMP_MID`'s key up, s.
+const DAMPER_RAMP_TREBLE_S: f64 = 0.008;
 
 /// Points on each key's air-drag swing grid (`air_drag_tables.rs`; the generator's `GRID_POINTS`).
 pub const AIR_DRAG_GRID_POINTS: usize = 65;
@@ -198,26 +222,27 @@ impl ModalReed {
     /// - `sample_rate`: for time constant conversion
     /// - `damper_scale`: multiplier on the damper rates, 1.0 = shipping (the per-mode cap holds)
     pub fn start_damper(&mut self, midi_note: u8, sample_rate: f64, damper_scale: f64) {
-        // Top 5 keys (MIDI 92-96): no damper pads; they ring as sympathetics on the A series
-        // (Doc Wurly's reed-era history, docwurly.com). Natural decay only.
-        if midi_note >= 92 {
+        // The top keys have no damper pads: natural decay only.
+        if midi_note >= FIRST_UNDAMPED_MIDI {
             return;
         }
 
-        let base_rate =
-            (55.0 * 2.0_f64.powf((midi_note as f64 - 60.0) / 24.0)).max(0.5) * damper_scale;
+        let base_rate = (DAMPER_RATE_AT_REF
+            * 2.0_f64.powf((midi_note as f64 - DAMPER_REF_MIDI) / DAMPER_SEMITONES_PER_DOUBLING))
+        .max(DAMPER_RATE_FLOOR)
+            * damper_scale;
         for (m, mode) in self.modes.iter_mut().enumerate() {
-            let factor = (base_rate * 3.0_f64.powi(m as i32)).min(2000.0);
+            let factor = (base_rate * DAMPER_MODE_RATIO.powi(m as i32)).min(DAMPER_RATE_CAP);
             mode.damper_rate = factor / sample_rate;
             mode.damper_mult = (-mode.damper_rate).exp();
         }
 
-        let ramp_time = if midi_note < 48 {
-            0.050
-        } else if midi_note < 72 {
-            0.025
+        let ramp_time = if midi_note < DAMPER_RAMP_BASS.0 {
+            DAMPER_RAMP_BASS.1
+        } else if midi_note < DAMPER_RAMP_MID.0 {
+            DAMPER_RAMP_MID.1
         } else {
-            0.008
+            DAMPER_RAMP_TREBLE_S
         };
 
         self.damper_ramp_samples = ramp_time * sample_rate;

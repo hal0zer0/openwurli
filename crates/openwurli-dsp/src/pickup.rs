@@ -279,12 +279,29 @@ impl PickupLawTable {
 /// The bass/treble solder flip at 20|21 puts the pickup ABOVE bass reeds and BELOW treble reeds.
 pub fn pickup_law_for(midi: u8) -> &'static PickupLawTable {
     use crate::pickup_tables::{R01_14, R15_20, R21_42, R43_64};
-    match midi.saturating_sub(32) {
-        0..=14 => &R01_14,
-        15..=20 => &R15_20,
-        21..=42 => &R21_42,
-        _ => &R43_64,
+    let reed = reed_number(midi);
+    if reed <= R01_14_LAST_REED {
+        &R01_14
+    } else if reed <= R15_20_LAST_REED {
+        &R15_20
+    } else if reed <= R21_42_LAST_REED {
+        &R21_42
+    } else {
+        &R43_64
     }
+}
+
+/// The last reed of each measured range below the top one (`pickup_tables`' sections).
+const R01_14_LAST_REED: u8 = 14;
+const R15_20_LAST_REED: u8 = 20;
+const R21_42_LAST_REED: u8 = 42;
+
+/// The last reed the pickup sits above: the bass/treble solder flip at reeds 20|21.
+const LAST_BASS_REED: u8 = 20;
+
+/// A key's reed number: reed 1 is the lowest key ([`crate::tables::MIDI_LO`], A1); 0 below it.
+fn reed_number(midi: u8) -> u8 {
+    midi.saturating_sub(crate::tables::MIDI_LO - 1)
 }
 
 /// The law the engine reads for a note: its law with the reed's solder lump at the pickup
@@ -304,7 +321,7 @@ pub fn plain_law_for(midi: u8) -> &'static PickupLawTable {
 /// Direction from the reed's positive (hammer-side, upward) displacement toward the finger band:
 /// +1 where the pickup sits above the reed (bass, reeds 1-20), -1 where it sits below (treble).
 pub fn pickup_band_sign(midi: u8) -> f64 {
-    if midi.saturating_sub(32) <= 20 {
+    if reed_number(midi) <= LAST_BASS_REED {
         1.0
     } else {
         -1.0
@@ -520,7 +537,7 @@ mod tests {
         // warping at 44.1 kHz (~0.35 dB at 10 kHz) and fails on any real corner drift. The slope
         // is the law the pickup reads (with a solder lump, not the section's table).
         let law = engine_law_for(60);
-        let e = 1e-4;
+        let e = REST_SLOPE_STEP_MM;
         let slope = (law.eval(-PICKUP_REST_OFFSET_MM + e) - law.eval(-PICKUP_REST_OFFSET_MM - e))
             / (2.0 * e);
         let amplitude = 0.01; // 4.5 um at the pickup: linear regime
