@@ -80,24 +80,23 @@ def analyze_single(rows):
             f"  {midi_name(mn[1]):>8}  {midi_name(mx[1]):>8}"
         )
 
-    # 2. Output gain (the level anchor) and the level against it
-    print_section("Output Gain & Anchor Error (v=127 or highest velocity)")
+    # 2. Level through the chain (the output gain is the level anchor, the same for every note)
+    print_section(f"Level Through the Chain (v={max(vels)})")
     max_vel = max(vels)
     vrows = sorted(
         [r for r in rows if int(r["velocity"]) == max_vel],
         key=lambda r: int(r["midi"]),
     )
-    print(f"  {'Note':>6}  {'MIDI':>4}  {'Gain':>6}  {'AnchErr':>7}  {'t3_rms':>6}  {'t5_rms':>6}  {'Compress':>8}")
-    print(f"  {'-' * 57}")
+    print(f"  {'Note':>6}  {'MIDI':>4}  {'Gain':>6}  {'t3_rms':>6}  {'t5_rms':>6}  {'Compress':>8}")
+    print(f"  {'-' * 48}")
     for r in vrows:
         print(
             f"  {r.get('note_name', midi_name(int(r['midi']))):>6}"
             f"  {int(r['midi']):>4}"
             f"  {r['output_gain_db']:>6.1f}"
-            f"  {r['anchor_error_db']:>7.1f}"
             f"  {r['t3_rms_db']:>6.1f}"
             f"  {r['t5_rms_db']:>6.1f}"
-            f"  {r['tanh_compression_db']:>8.1f}"
+            f"  {r['compression_db']:>8.1f}"
         )
 
     # 3. Dynamic range per note
@@ -118,15 +117,15 @@ def analyze_single(rows):
                     f"  {dr:>8.1f}"
                 )
 
-    # 4. Tanh ceiling map
-    print_section("Tanh Compression > 1 dB")
-    compressed = [r for r in rows if r["tanh_compression_db"] > 1.0]
+    # 4. Where the power amp or speaker limits
+    print_section("Output Compression > 1 dB (power amp and speaker)")
+    compressed = [r for r in rows if r["compression_db"] > 1.0]
     if compressed:
-        for r in sorted(compressed, key=lambda x: -x["tanh_compression_db"]):
+        for r in sorted(compressed, key=lambda x: -x["compression_db"]):
             print(
                 f"  {r.get('note_name', midi_name(int(r['midi']))):>6}"
                 f"  v={int(r['velocity']):>3}"
-                f"  compression={r['tanh_compression_db']:.1f} dB"
+                f"  compression={r['compression_db']:.1f} dB"
             )
     else:
         print("  None (all < 1 dB)")

@@ -867,8 +867,6 @@ fn cmd_h2_audit(args: &[String]) {
          \x20             point, NOT the instrument's idle state — the divider's depth-0\n\
          \x20             floor is 13.24 kΩ). Preamp gain at this shunt is 7.01 dB."
     );
-    println!();
-    println!("SPICE target: y=0.10 → H2/H1 ≈ 8.7%, pickup HPF boosts H2 ~1.9x relative to H1");
 }
 
 fn midi_note_name(note: u8) -> String {
@@ -1529,9 +1527,13 @@ struct CalibrateRow {
     t5_rms_db: f64,
     t5_h2_h1_db: f64,
     output_gain_db: f64,
-    anchor_error_db: f64,
-    tanh_compression_db: f64,
+    /// Peak lost between the preamp and the output to the power amp and speaker limiting (negative:
+    /// the speaker's polynomial expanding it).
+    compression_db: f64,
 }
+
+/// The scale `calibrate` re-runs the amp and speaker at for a compression-free reference (-40 dB).
+const SMALL_SIGNAL_SCALE: f64 = 0.01;
 
 /// The chain at five taps, per note and velocity: T1 the reed at the pickup (mm), T2 after the
 /// pickup, T3 after the level anchor, T4 after the preamp, T5 after the volume network, power amp
@@ -1608,22 +1610,30 @@ fn run_calibrate(
             let t4_h2 = h2_h1_ratio_db(t4_window, freq, BASE_SR);
 
             // ── T5: After volume + power amp + speaker ──
-            let mut power_amp = PowerAmp::new_at_sample_rate(BASE_SR);
-            let mut speaker = Speaker::new(BASE_SR);
-            speaker.set_character(speaker_char);
-
             let drive_gain = preamp.open_circuit_output_factor()
                 * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
-            let mut t5_buf = vec![0.0f64; n_samples];
-            for i in 0..n_samples {
-                let attenuated = t4_buf[i] * drive_gain; // resistive only: no C-9 pole (see cmd_render)
-                let amplified = power_amp.process(attenuated);
-                t5_buf[i] = speaker.process(amplified) * tables::POST_SPEAKER_GAIN;
-            }
+            // Resistive only: no C-9 pole (see cmd_render).
+            let output_chain = |scale: f64| -> Vec<f64> {
+                let mut power_amp = PowerAmp::new_at_sample_rate(BASE_SR);
+                let mut speaker = Speaker::new(BASE_SR);
+                speaker.set_character(speaker_char);
+                t4_buf
+                    .iter()
+                    .map(|s| {
+                        let amplified = power_amp.process(s * scale * drive_gain);
+                        speaker.process(amplified) * tables::POST_SPEAKER_GAIN
+                    })
+                    .collect()
+            };
+            let t5_buf = output_chain(1.0);
             let t5_window = &t5_buf[measure_start..measure_end];
             let t5_pk = peak_db(t5_window);
             let t5_rm = rms_db(t5_window);
             let t5_h2 = h2_h1_ratio_db(t5_window, freq, BASE_SR);
+            // The same signal far below every knee: what T5 would peak at with nothing compressing.
+            let quiet_buf = output_chain(SMALL_SIGNAL_SCALE);
+            let t5_linear_pk =
+                peak_db(&quiet_buf[measure_start..measure_end]) - 20.0 * SMALL_SIGNAL_SCALE.log10();
 
             rows.push(CalibrateRow {
                 midi: note,
@@ -1643,8 +1653,7 @@ fn run_calibrate(
                 t5_rms_db: t5_rm,
                 t5_h2_h1_db: t5_h2,
                 output_gain_db: 20.0 * out_gain.log10(),
-                anchor_error_db: t3_rm - cfg.target_db, // how far from the anchor's level
-                tanh_compression_db: t4_pk - t5_pk,
+                compression_db: t5_linear_pk - t5_pk,
             });
 
             eprint!(".");
@@ -1663,7 +1672,7 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
          t3_peak_db,t3_rms_db,\
          t4_peak_db,t4_rms_db,t4_h2_h1_db,\
          t5_peak_db,t5_rms_db,t5_h2_h1_db,\
-         output_gain_db,anchor_error_db,tanh_compression_db"
+         output_gain_db,compression_db"
     )
     .unwrap();
     for r in rows {
@@ -1674,7 +1683,7 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
              {:.2},{:.2},\
              {:.2},{:.2},{:.2},\
              {:.2},{:.2},{:.2},\
-             {:.2},{:.2},{:.2}",
+             {:.2},{:.2}",
             r.midi,
             midi_note_name(r.midi),
             r.velocity,
@@ -1693,8 +1702,7 @@ fn write_calibrate_csv(path: &str, rows: &[CalibrateRow]) {
             r.t5_rms_db,
             r.t5_h2_h1_db,
             r.output_gain_db,
-            r.anchor_error_db,
-            r.tanh_compression_db,
+            r.compression_db,
         )
         .unwrap();
     }
