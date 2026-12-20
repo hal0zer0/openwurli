@@ -190,7 +190,7 @@ At note-off:
 ### Voice Death Detection
 
 A voice is dead and can be freed when:
-- its small-signal output bound falls to an absolute level at the preamp input (`VOICE_GATE_LEVEL`, 1.37e-6 V, about -117 dB), in any state
+- its output bound falls to an absolute level at the preamp input (`VOICE_GATE_LEVEL`, 1.37e-6 V, about -117 dB), in any state. The bound is the modes' summed amplitudes times the steepest pickup slope their swing can reach, not the slope at rest: the B2-E3 reeds rest on the peak of their pickup law, where that slope is near zero
 - OR damper is active AND release time > 10.0s (safety timeout)
 
 ---

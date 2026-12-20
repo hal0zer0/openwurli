@@ -23,11 +23,11 @@ const MLP_MODES: std::ops::Range<usize> = 1..6;
 pub(crate) const ALL_MODES: [f64; NUM_MODES] = [1.0; NUM_MODES];
 
 /// The voice gate, absolute at the voice's output (the preamp input, volts): a voice is freed once
-/// its small-signal output bound falls to this. It is v0.9's gate at the level-anchor note (C4,
-/// MIDI 100, MLP off): 1e-4 model units of displacement, v0.9's per-mode threshold, through v0.9's
-/// own small-signal chain at C4's fundamental (swing scale 1.11 mm, law slope at rest 0.7093 /mm,
-/// `PICKUP_SENSITIVITY` 1.8375, high-pass 0.2851 at 261.9 Hz, post-pickup gain 0.03330), computed
-/// from the v0.9 source (hammer-contact plan, step-5 review, finding 3). About -117.2 dB.
+/// its output bound ([`Voice::output_bound`]) falls to this. It is v0.9's gate at the level-anchor
+/// note (C4, MIDI 100, MLP off): 1e-4 model units of displacement, v0.9's per-mode threshold,
+/// through v0.9's own small-signal chain at C4's fundamental (swing scale 1.11 mm, law slope at rest
+/// 0.7093 /mm, `PICKUP_SENSITIVITY` 1.8375, high-pass 0.2851 at 261.9 Hz, post-pickup gain 0.03330),
+/// computed from the v0.9 source (hammer-contact plan, step-5 review, finding 3). About -117.2 dB.
 const VOICE_GATE_LEVEL: f64 = 1.373_707_804e-6;
 
 /// A damped voice is freed after this long in release whatever its level (safety timeout).
@@ -71,8 +71,9 @@ pub struct Voice {
     displacement_scale: f64,
     /// Each mode's weight in the output (1 = heard; see [`Voice::set_mode_weights`]).
     mode_weights: [f64; NUM_MODES],
-    /// Each mode's small-signal gain from the reed's units to the voice's output (volts per unit
-    /// of reed amplitude), for the gate; set when the free reed starts.
+    /// Each mode's gain from the reed's units to the voice's output per unit of the pickup law's
+    /// slope (volts per unit of reed amplitude, per 1/mm), for the gate; set when the free reed
+    /// starts.
     gate_gains: [f64; NUM_MODES],
     /// Samples rendered since the strike, while the contact lasts.
     samples: u64,
@@ -400,7 +401,7 @@ impl Voice {
         }
     }
 
-    /// Check if the voice has decayed to silence: its small-signal output bound is at or below
+    /// Check if the voice has decayed to silence: its output bound is at or below
     /// [`VOICE_GATE_LEVEL`], an absolute level at the voice's output. Also true after
     /// [`RELEASE_TIMEOUT_S`] of release (safety timeout).
     pub fn is_silent(&self) -> bool {
@@ -408,25 +409,36 @@ impl Voice {
             None => false,
             Some(reed) => {
                 (reed.is_damping() && reed.release_seconds(self.sample_rate) > RELEASE_TIMEOUT_S)
-                    || self.output_bound(reed) <= VOICE_GATE_LEVEL
+                    || self.is_below_gate(reed)
             }
         }
     }
 
-    /// The free reed's output bound at the voice's output, in the small-signal regime (volts).
+    /// A bound on the free reed's output at the voice's output (volts): the modes' summed
+    /// amplitudes through the steepest part of the pickup law their swing can reach. The slope at
+    /// rest alone is not a bound: reeds resting on the law's peak (B2-E3) have almost none, and a
+    /// gate that read it freed them while they rang.
     fn output_bound(&self, reed: &ModalReed) -> f64 {
-        reed.level(&self.gate_gains)
+        let reach_mm = reed.level(&ALL_MODES) * self.swing_mm.abs();
+        reed.level(&self.gate_gains) * self.pickup.max_slope_within(reach_mm)
     }
 
-    /// Each mode's small-signal gain to the voice's output at the current swing scale (its size:
-    /// an inverted swing is as loud).
+    /// Whether the output bound has fallen to the gate. The slope at rest settles it first for a
+    /// voice that is plainly sounding, without the search over the law.
+    fn is_below_gate(&self, reed: &ModalReed) -> bool {
+        reed.level(&self.gate_gains) * self.pickup.rest_slope() <= VOICE_GATE_LEVEL
+            && self.output_bound(reed) <= VOICE_GATE_LEVEL
+    }
+
+    /// Each mode's gain to the voice's output per unit of pickup slope, at the current swing scale
+    /// (its size: an inverted swing is as loud).
     fn update_gate_gains(&mut self) {
         let per_unit = self.output_gain * self.swing_mm.abs();
         self.gate_gains = std::array::from_fn(|n| {
             per_unit
                 * self
                     .pickup
-                    .small_signal_gain(self.fundamental_hz * self.ratios[n])
+                    .gain_per_slope(self.fundamental_hz * self.ratios[n])
         });
     }
 
@@ -493,6 +505,35 @@ mod tests {
             let peak = buf.iter().fold(0.0f64, |a, x| a.max(x.abs()));
             let db = 20.0 * (peak / (0.5 * (start + end))).log10();
             assert!(db.abs() < 0.5, "MIDI {midi}: peak vs bound {db:+.2} dB");
+        }
+    }
+
+    #[test]
+    fn test_gate_bound_covers_every_key_at_every_swing() {
+        // The gate may free a voice only when nothing it could still play is above the gate, so the
+        // bound must cover the rendered output on every key from a dying swing to a hard strike's,
+        // not just where the pickup is linear. Keys whose reeds rest on the pickup law's peak
+        // (B2-E3) are the hard case: read at rest, their slope says silence at any swing.
+        const SWINGS_MM: [f64; 5] = [0.001, 0.01, 0.1, 0.5, 2.0];
+        const SETTLE_S: f64 = 0.1; // past the contact and the network's transient
+        const PERIODS: f64 = 3.0;
+        const TOLERANCE: f64 = 1.06; // the small-signal test's 0.5 dB
+        let sr = 44100.0;
+        for midi in tables::MIDI_LO..=tables::MIDI_HI {
+            for swing in SWINGS_MM {
+                let mut voice = Voice::note_on(midi, 100.0 / 127.0, sr, false);
+                voice.set_swing_mm(swing);
+                output(&mut voice, (SETTLE_S * sr) as usize, 256);
+                let bound = voice.output_bound(voice.reed.as_ref().expect("the reed rings"));
+                let n = (PERIODS * sr / voice.fundamental_hz).ceil() as usize;
+                let peak = output(&mut voice, n, 256)
+                    .iter()
+                    .fold(0.0f64, |a, x| a.max(x.abs()));
+                assert!(
+                    peak <= bound * TOLERANCE,
+                    "MIDI {midi}, {swing} mm: output {peak:.3e} V over the bound {bound:.3e} V"
+                );
+            }
         }
     }
 

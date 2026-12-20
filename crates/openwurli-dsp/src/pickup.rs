@@ -260,6 +260,16 @@ impl PickupLawTable {
             + t * self.y[i + 1]
             + ((a * a * a - a) * self.m[i] + (t * t * t - t) * self.m[i + 1]) * h2
     }
+
+    /// The largest second derivative (its size) the law has anywhere in `from..=to` (mm). The
+    /// spline's second derivative runs straight from knot to knot, so it peaks at a knot: the knots
+    /// around the span bound it.
+    fn max_curvature(&self, from: f64, to: f64) -> f64 {
+        let last = self.m.len() - 1;
+        let knot = |u: f64| ((u - self.u0) / self.du).clamp(0.0, last as f64);
+        let (lo, hi) = (knot(from).floor() as usize, knot(to).ceil() as usize);
+        self.m[lo..=hi].iter().fold(0.0, |k, m| m.abs().max(k))
+    }
 }
 
 /// The law for a note's reed. One table per measured reed range (reed 1 = MIDI 33): reed width
@@ -324,6 +334,8 @@ pub struct Pickup {
     band_sign: f64,
     /// Law value at rest, so the source is zero with the reed at rest.
     c_rest: f64,
+    /// The law's slope at rest (its size), per mm.
+    rest_slope: f64,
     /// Reed swing at the pickup per unit of model displacement (mm).
     amplitude_mm: f64,
 }
@@ -334,6 +346,10 @@ impl Pickup {
     pub fn new_for_note(sample_rate: f64, midi: u8, amplitude_mm: f64) -> Self {
         let dt = 1.0 / sample_rate;
         let law = engine_law_for(midi);
+        let e = REST_SLOPE_STEP_MM;
+        let rest_slope = (law.eval(-PICKUP_REST_OFFSET_MM + e)
+            - law.eval(-PICKUP_REST_OFFSET_MM - e))
+            / (2.0 * e);
         Self {
             w: 0.0,
             s_prev: 0.0,
@@ -342,6 +358,7 @@ impl Pickup {
             law,
             band_sign: pickup_band_sign(midi),
             c_rest: law.eval(-PICKUP_REST_OFFSET_MM),
+            rest_slope: rest_slope.abs(),
             amplitude_mm,
         }
     }
@@ -351,17 +368,33 @@ impl Pickup {
         self.amplitude_mm = amplitude_mm;
     }
 
-    /// Small-signal gain: output amplitude (volts) per unit of input amplitude for a sinusoid at
-    /// `freq_hz`, with the reed near rest. The law's slope at rest through the network's one-pole
-    /// high-pass at `PICKUP_FC` (the analog response; the trapezoidal recursion warps it by under
-    /// 0.4 dB at 10 kHz).
-    pub fn small_signal_gain(&self, freq_hz: f64) -> f64 {
-        let e = REST_SLOPE_STEP_MM;
-        let slope = (self.law.eval(-PICKUP_REST_OFFSET_MM + e)
-            - self.law.eval(-PICKUP_REST_OFFSET_MM - e))
-            / (2.0 * e);
+    /// Output amplitude (volts) per unit of input amplitude for a sinusoid at `freq_hz`, per unit
+    /// of the law's slope (1/mm): everything but the law. The network is a one-pole high-pass at
+    /// `PICKUP_FC` (the analog response; the trapezoidal recursion warps it by under 0.4 dB at
+    /// 10 kHz).
+    pub fn gain_per_slope(&self, freq_hz: f64) -> f64 {
         let high_pass = freq_hz / (freq_hz * freq_hz + PICKUP_FC * PICKUP_FC).sqrt();
-        PICKUP_SENSITIVITY * slope.abs() * self.amplitude_mm.abs() * high_pass
+        PICKUP_SENSITIVITY * self.amplitude_mm.abs() * high_pass
+    }
+
+    /// The law's slope at rest (its size), per mm: what a vanishingly small swing reads. It is
+    /// close to zero where the reed rests on the law's peak, centred on its fingers.
+    pub fn rest_slope(&self) -> f64 {
+        self.rest_slope
+    }
+
+    /// A bound on the law's slope (its size), per mm, anywhere within `reach_mm` of rest. It tends
+    /// to [`Pickup::rest_slope`] as the reach shrinks.
+    ///
+    /// Use this, not the slope at rest, to judge how loud a swing can be: a reed resting on the
+    /// law's peak has almost no slope at rest and still sounds at any real swing.
+    pub fn max_slope_within(&self, reach_mm: f64) -> f64 {
+        let reach = reach_mm.abs();
+        let curvature = self.law.max_curvature(
+            -PICKUP_REST_OFFSET_MM - reach,
+            -PICKUP_REST_OFFSET_MM + reach,
+        );
+        self.rest_slope + curvature * reach
     }
 
     /// Process a buffer of reed displacement samples in-place.
@@ -426,8 +459,8 @@ mod tests {
 
     #[test]
     fn test_small_signal_gain_matches_the_network() {
-        // The voice gate's per-mode gain: a rendered small sine through the pickup against
-        // `small_signal_gain`, within the frequency-response test's 0.6 dB.
+        // The voice gate's per-mode gain: a rendered small sine through the pickup against the
+        // slope at rest times `gain_per_slope`, within the frequency-response test's 0.6 dB.
         let amplitude = 0.01; // 12 um at the pickup: linear regime
         let pickup = Pickup::new_for_note(44100.0, 60, A_C4);
         for &freq in &[100.0, 880.0, 5000.0] {
@@ -435,9 +468,30 @@ mod tests {
             let measured = buf[buf.len() / 2..]
                 .iter()
                 .fold(0.0f64, |a, x| a.max(x.abs()));
-            let expected = amplitude * pickup.small_signal_gain(freq);
+            let expected = amplitude * pickup.rest_slope() * pickup.gain_per_slope(freq);
             let db = 20.0 * (measured / expected).log10();
             assert!(db.abs() < 0.6, "at {freq} Hz: {db:+.2} dB");
+        }
+    }
+
+    #[test]
+    fn test_max_slope_bounds_the_law_at_every_key() {
+        // The bound holds against the law's own slope, sampled finely over the reach, on every key.
+        for midi in 33u8..=96 {
+            let pickup = Pickup::new_for_note(44100.0, midi, A_C4);
+            let law = engine_law_for(midi);
+            let e = REST_SLOPE_STEP_MM;
+            for reach in [1e-3, 0.03, 0.3, 2.0] {
+                let bound = pickup.max_slope_within(reach);
+                for i in -200..=200 {
+                    let u = -PICKUP_REST_OFFSET_MM + reach * i as f64 / 200.0;
+                    let slope = ((law.eval(u + e) - law.eval(u - e)) / (2.0 * e)).abs();
+                    assert!(
+                        slope <= bound * 1.001 + 1e-9,
+                        "MIDI {midi}, {reach} mm: slope {slope} at {u} mm over the bound {bound}"
+                    );
+                }
+            }
         }
     }
 

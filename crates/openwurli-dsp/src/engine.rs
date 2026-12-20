@@ -1277,6 +1277,33 @@ mod tests {
     }
 
     #[test]
+    fn test_held_keys_keep_ringing() {
+        // Every key held at once, soft and loud: none may be freed while it plainly sounds. The
+        // shortest ring here is the top key's at the soft touch, 0.41 s, so the hold is shorter.
+        // (The bass tables of 2026-12-20 put B2-E3's reeds on the pickup law's peak, and the
+        // silence gate, reading the slope at rest, freed them at the strike.)
+        const HOLD_S: f64 = 0.3;
+        let sr = 44_100.0;
+        let mut buf = [0.0f32; 256];
+        for velocity in [20.0 / 127.0, 1.0] {
+            let mut engine = WurliEngine::new(sr);
+            for note in tables::MIDI_LO..=tables::MIDI_HI {
+                engine.note_on(note, velocity);
+            }
+            for _ in 0..(HOLD_S * sr) as usize / buf.len() {
+                engine.render(&mut buf);
+            }
+            for note in tables::MIDI_LO..=tables::MIDI_HI {
+                assert_eq!(
+                    engine.count_voices_with_note_in_state(note, VoiceState::Held),
+                    1,
+                    "MIDI {note} at velocity {velocity:.2} stopped while held"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn test_engine_instantiates() {
         let e = engine();
         assert_eq!(e.voices.len(), MAX_VOICES);
