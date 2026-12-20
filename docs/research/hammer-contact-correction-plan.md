@@ -43,12 +43,16 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
   - *The hammer is the input to improve next:* on the new reeds and strike places the old hammer
     left B2-E3's and C4's own fundamental at MIDI 100 within 0.1 dB; with the new one they fall 4.8
     and 2.9 dB (both before the lumps).
-  - *Known mismatch:* the new bass reeds are .020 in thick (a guess inside .020-.026), but the bass
-    pickup tables were solved for the earlier .024 in reeds. On the stored pair of tables that
-    differs in that thickness alone (no shield, no lump), .020 in gives the bass 0.5 to 0.7 dB less
-    fundamental at MIDI 64 to 127. The bent-up fingers' slices also still read mode 1's shape off the
-    earlier reeds: the new reeds' own would move the bass fundamental by −0.3 to +0.3 dB. Both go
-    in with the next change to the bass tables.
+  - *The bass pickup tables on these reeds (2026-12-20):* the new bass reeds are .020 in thick (a
+    guess inside .020-.026), and until then their pickup tables were still the earlier .024 in
+    reeds', and the bent-up fingers' slices still read mode 1's shape off those reeds. The two bass
+    sections, their clearance families, lump ladders and 3D end terms are solved again at 0.51 mm
+    (.020 in), the slices read the reeds of `instrument.json`, and the scale 1 / r(rest) is held
+    (taken anew it would move every harmonic by −0.03 dB). Fundamental against the tables before, at
+    MIDI 64/100/127: A1-C#2 −0.34/−0.27/−0.35 dB, D2-A#2 −0.39/−0.34/−0.40, B2-E3
+    −0.43/−0.50/−0.51; reeds 21-64 unchanged in every number. The bass figures two items up were
+    measured before this. If a bass reed is ever measured at another thickness, these have to be
+    solved again.
   - *Built by* `tools/gen_engine_tables.py` from `tools/data/`; `--check` rebuilds all six files and
     compares them with the crate's (every number equal on the versions it names).
   - *The learned corrections* (off by default) were trained before this instrument.

@@ -93,12 +93,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instead of 54) and is quieter, most at a soft touch: about 3.5-8.5 dB at
   velocity 16 and 0.5-1 dB at 127. Chosen by ear as the best setup at that
   step.
-- **The bass pickup tables follow the bass reeds' thickness.** The bass
-  sections' field-solved laws were made for a .020 in reed while the reed
-  model's bass blank is .024 in; both now use .024 in (0.61 mm), with the
-  3D finite-length correction re-solved for each. The bass is 0.2-0.6 dB
-  louder than with the .020 in tables, and A1 to E3 start to bark at most
-  one velocity step later.
+- **The bass pickup tables follow the bass reeds' thickness.** The rebuilt
+  bass reeds are .020 in (0.51 mm) thick, but the bass pickup laws were still
+  solved for the .024 in reeds before them. The bass sections, their solder
+  lumps and their 3D corrections are solved again at .020 in, and the bent-up
+  fingers now read the motion of the reeds that are struck. A1 to E3 lose
+  0.2-0.5 dB of fundamental; F3 and up are unchanged, bit for bit. The bass
+  figures in the first entry were measured before this.
 - **The pickup now sits under the reed bar shield, in the comb's measured
   layout.** A 200A has a grounded metal shield screwed over the reed bar, a
   few millimetres above the pickup fingers. Every section's field is now
@@ -228,7 +229,7 @@ law. If you port or embed `openwurli-dsp`:
   `INFERRED`, what in them is a guess.
   `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
   correction for their finite length, every section under the reed bar
-  shield, the bass sections out to ±12 mm at the bass reeds' .024 in
+  shield, the bass sections out to ±12 mm at the bass reeds' .020 in
   thickness and the middle one out to ±6 mm. Its comments' "the branch's
   r(rest)" is the r(rest) of the tables this set replaces (the ones with a multiplicative end
   correction), held fixed as each section's scale. Bass reeds now swing

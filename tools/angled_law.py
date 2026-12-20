@@ -60,7 +60,8 @@ from scipy.interpolate import CubicSpline
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import hammer_contact as HC  # noqa: E402
+import reed_beam as RB  # noqa: E402
+from hammer_contact import N_MODES  # noqa: E402
 
 # The shipped rest offset (pickup.rs PICKUP_REST_OFFSET_MM): the technician's paper gap, bass, first-hand.
 REST_OFFSET_MM = 0.085
@@ -117,11 +118,9 @@ def natural_second_derivatives(y, du):
 
 
 def mode1_shape(midi, d_mm):
-    """Mode 1's shape at distances d (mm) from the reed tip, re its average over the engine's finger region,
-    for the note's own reed (the instrument's blank variant), from the model's beam solve."""
-    inst = json.load(open(os.path.join(HERE, "data", "hammer_instrument.json")))
-    nd = inst["notes"][str(midi)]
-    rd = HC.reed_data(midi, nd["t_tip_m"], nd["t_root_m"])
+    """Mode 1's shape at distances d (mm) from the reed tip, re its average over the engine's finger region, for the
+    note's own reed: the beam behind `hammer_tables` (tools/data/instrument.json)."""
+    rd = RB.reed(midi, json.load(open(RB.INSTRUMENT))["notes"][str(midi)], N_MODES)
     return np.interp(rd["L"] - np.asarray(d_mm) * MM, rd["xe"], rd["phi"][:, 0]) / rd["ph_pick"][0]
 
 
