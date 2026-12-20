@@ -55,7 +55,7 @@ Download the latest release from the [Releases](https://github.com/hal0zer0/open
 
 ## Build from Source
 
-Requires [Rust](https://rustup.rs/) (stable toolchain, MSRV 1.85).
+Requires [Rust](https://rustup.rs/) (stable toolchain, minimum 1.88).
 
 ```bash
 # Clone

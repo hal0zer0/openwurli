@@ -208,6 +208,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   running (its filters and cone limiter) instead of bypassed. A small target
   such as 0.0017 could never be reached. Every change now recomputes the speaker, so each ramp ends
   exactly on its target. Sessions at fixed settings render byte-identically.
+- **The stated minimum Rust version is now the real one, 1.88.** The README and
+  `Cargo.toml` said 1.85, which v0.9.1 could not build with. The crates declare
+  it, so an older compiler says so instead of failing on syntax. This matters
+  only if you build from source.
 
 ### For porters and library hosts
 This release replaces more of the voice than any since the pickup's overlap
