@@ -56,20 +56,20 @@ from scipy.interpolate import CubicSpline
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import reed_beam as RB  # noqa: E402
-from hammer_contact import N_MODES  # noqa: E402
+from hammer_contact import MM, N_MODES  # noqa: E402
+from reed_fe import REED_OFFSET  # noqa: E402
 
 # The shipped rest offset (pickup.rs PICKUP_REST_OFFSET_MM): the technician's paper gap, bass, first-hand.
 REST_OFFSET_MM = 0.085
 # The overlap from the reed tip to the finger's free end, L_o, and the tip to the spine, g (mm): the record's
 # scaled photo read of a 200A (pickup-overlap-law.md, "The fingers' finite length").
 GEOMETRY_MM = {"R01_14": dict(L_o=8.9, g=2.0), "R15_20": dict(L_o=8.5, g=3.5)}
-FIRST_MIDI = 33                       # reed 1
+FIRST_MIDI = REED_OFFSET + 1          # reed 1
 BASS_LAST_REED_14, BASS_LAST_REED_20 = 14, 20
 DEFAULT_SLICES = 64
 # A slice's clearance may sit this far outside the family's span (mm) and still be read at the span's end: rounding
 # in H - h(d) only. Anything further is extrapolation, refused.
 FAMILY_RANGE_SLACK_MM = 1e-9
-MM = 1e-3
 
 
 def section_of(midi):

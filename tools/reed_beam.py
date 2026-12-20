@@ -21,11 +21,10 @@ import scipy.linalg as sl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from hammer_contact import FINGER_REGION_MM, FINGER_REGION_PTS  # noqa: E402
-from reed_fe import A4_HZ, A4_MIDI, E, INCH, RHO, width  # noqa: E402
+from hammer_contact import FINGER_REGION_MM, FINGER_REGION_PTS, MM  # noqa: E402
+from reed_fe import E, INCH, RHO, pitch, width  # noqa: E402
 
 INSTRUMENT = os.path.join(HERE, "data", "instrument.json")
-MM = 1e-3
 N_ELEMENTS = 80                 # over the free length
 MIN_SEGMENT_ELEMENTS = 2        # every stretch between two stations gets at least this many
 MIN_STATION_GAP = 1e-3          # of the free length: a station this close to an end or to the solder's edge is dropped
@@ -36,10 +35,6 @@ PITCH_TOL = 1e-3                # the solder was solved on half the elements: f1
 _K = np.array([[12.0, 6.0, -12.0, 6.0], [6.0, 4.0, -6.0, 2.0], [-12.0, -6.0, 12.0, -6.0], [6.0, 2.0, -6.0, 4.0]])
 _M = np.array([[156.0, 22.0, 54.0, -13.0], [22.0, 4.0, 13.0, -3.0], [54.0, 13.0, 156.0, -22.0],
                [-13.0, -3.0, -22.0, 4.0]])
-
-
-def pitch(midi):
-    return A4_HZ * 2 ** ((midi - A4_MIDI) / 12)
 
 
 def width_at(w, neck, L):

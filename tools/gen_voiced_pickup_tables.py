@@ -8,19 +8,19 @@ note is `tools/angled_law.py`'s strip law at that angle with the paper gap at th
 field-solved table: no new field solve.
 
 The crate's own file is built by tools/gen_engine_tables.py, which hands this tool's law the shielded clearance family
-with the 3D end term in every member. Run as below with no options it writes the unshielded law over it: give --rs-out.
+with the 3D end term in every member. Run alone, this tool writes the unshielded law, so --rs-out is required.
 
 The branch carries the full 1/16 in lift on bass reeds 1-20 (MIDI 33-52) by the maintainer's decision, as the
 hammer revision's high-water mark (hammer-contact plan, "The high-water mark", 2026-12-02). The listening build
 that decision was made on ("OpenWurli Lift16") used exactly these laws.
 
 Usage:
-    python tools/gen_voiced_pickup_tables.py [--law-out LAWS.txt] [--rs-out PATH]
+    python tools/gen_voiced_pickup_tables.py --rs-out PATH [--law-out LAWS.txt]
            [--family R01_14=FAMILY.json R15_20=FAMILY.json [--family-interp cubic|linear]]
            [--lift-mm MM]
 
 --family (off by default): each section's clearance family under a shield fixed to the bar (`angled_law.py`), each
-slice on the family's table at its own clearance. --rs-out writes the Rust somewhere other than the crate's file.
+slice on the family's table at its own clearance. --rs-out: where the Rust goes.
 --lift-mm (default END_LIFT_MM, p.34's full 1/16 in): the free ends' lift, 0 to END_LIFT_MM, for report builds only; a
 non-default lift needs --rs-out away from the crate's file, and its header says it is not the branch's setting.
 """
@@ -40,7 +40,7 @@ sys.path.insert(0, HERE)
 import angled_law as AL  # noqa: E402
 
 TABLES = os.path.join(REPO, "crates", "openwurli-dsp", "src", "pickup_tables.rs")
-OUT = os.path.join(REPO, "crates", "openwurli-dsp", "src", "pickup_voiced_tables.rs")
+CRATE_FILE = os.path.join(REPO, "crates", "openwurli-dsp", "src", "pickup_voiced_tables.rs")
 INCH_MM = 25.4
 END_LIFT_MM = INCH_MM / 16             # service manual p.34: the fingers' free ends bent up by 1/16 in at most
 GAP_END = "spine"                      # the spine is held; only the teeth bend
@@ -151,7 +151,7 @@ pub fn voiced_law_for(midi: u8) -> Option<&'static PickupLawTable> {{
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--law-out", help="also write the law blocks as text (a known answer against a law file)")
-    ap.add_argument("--rs-out", default=OUT, help="where the Rust goes (default: the crate's file)")
+    ap.add_argument("--rs-out", required=True, help="where the Rust goes (the crate's file is gen_engine_tables.py's)")
     ap.add_argument("--family", nargs=2, metavar="SECTION=FAMILY.json", default=None,
                     help="both bass sections' clearance families (off by default)")
     ap.add_argument("--family-interp", choices=("cubic", "linear"), default="cubic")
@@ -159,7 +159,7 @@ def main():
                     help="the fingers' free-end lift, 0 to END_LIFT_MM (default: p.34's full 1/16 in); report builds")
     a = ap.parse_args()
     assert 0.0 <= a.lift_mm <= END_LIFT_MM, f"--lift-mm {a.lift_mm}: p.34 bends the free ends up by 0 to 1/16 in"
-    assert a.lift_mm == END_LIFT_MM or os.path.realpath(a.rs_out) != os.path.realpath(OUT), \
+    assert a.lift_mm == END_LIFT_MM or os.path.realpath(a.rs_out) != os.path.realpath(CRATE_FILE), \
         "a non-default --lift-mm is a report build: give --rs-out away from the crate's file"
     families = None
     if a.family is not None:

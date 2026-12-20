@@ -41,7 +41,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_hammer_tables import DEFAULT_INSTRUMENT, note_data, strike  # noqa: E402
 from hammer_contact import FINGER_REGION_MM, FINGER_REGION_PTS, MM  # noqa: E402
 from hammer_contact_eval import reed  # noqa: E402
-from reed_fe import width  # noqa: E402
+from reed_fe import REED_OFFSET, width  # noqa: E402
+# The reed's rest just outside the finger band (the engine's PICKUP_REST_OFFSET_MM).
+from angled_law import REST_OFFSET_MM  # noqa: E402
 import pickup_field2d as F  # noqa: E402
 
 trapz = getattr(np, "trapezoid", None) or np.trapz   # numpy 2 renamed it
@@ -64,17 +66,15 @@ KNOWN_ANSWER_TOL = 0.005       # registered: the September-variant rebuild withi
 SEPTEMBER_INPUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "reed_swing_inputs.json")
 
 # The engine's table (decision 3; plan §5s study D, "Adoption").
-FIRST_MIDI, N_KEYS = 33, 64
+FIRST_MIDI, N_KEYS = REED_OFFSET + 1, 64
 GRID_POINTS = 65               # must equal reed.rs AIR_DRAG_GRID_POINTS (the generated arrays' length)
 GRID_TOP_OVER_FF = 1.25        # the grid reaches 1.25x the swing at MIDI 127; held beyond
 INTERP_REPORT_FLOOR = 0.1      # interpolation error is reported over swings above this fraction of the grid top
 CHECK_FRACTION = 0.37          # off-knot check points sit this far into a grid step (the pickup tables' convention)
 
 # Study S (plan §5s, registered): sidewall drag where the pickup's fingers flank the reed's edges. Attribution only.
-REST_OFFSET_MM = 0.085         # the reed's rest just outside the finger band (engine PICKUP_REST_OFFSET_MM)
 SIDEWALL_CYCLE_POINTS = 720    # phase samples over one cycle for the in-band weighting
 SECTION_TOP_REED = ((14, "r01_14"), (20, "r15_20"), (42, "r21_42"), (64, "r43_64"))   # pickup sections by reed
-REED_OFFSET_MIDI = 32          # reed number = MIDI - 32
 
 
 def egorov_cd(kappa, beta, delta):
@@ -165,7 +165,7 @@ def study(out):
 
 
 def section_of(midi):
-    reed = midi - REED_OFFSET_MIDI
+    reed = midi - REED_OFFSET
     return next(name for top, name in SECTION_TOP_REED if reed <= top)
 
 

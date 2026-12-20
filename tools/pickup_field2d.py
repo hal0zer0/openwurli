@@ -532,7 +532,7 @@ GAPS = (0.064, 0.13, 0.25)  # side gap g_s (mm): patent spec .0025" .. field-mea
 
 # Evidence bands per keyboard section (mm). Every absolute is a graded guess; see
 # docs/research/pickup-overlap-law.md for sources. Tables are generated at both ends of each band.
-SECTIONS = {
+BAND_SECTIONS = {
     # reeds 1-20: unground .020" reed; fingers ~2x the middle section (photo ratio 1.8-2.4x)
     "bass": {"W": 3.84, "t_r": (0.51,), "t_p": (0.85, 1.7)},
     # reeds 21-42: thin, bendable fingers; tongue .020" (200) .. .026" (200A, supplier figure)
@@ -545,7 +545,7 @@ U_STEP = 0.025
 
 
 def table_cases():
-    for sec, s in SECTIONS.items():
+    for sec, s in BAND_SECTIONS.items():
         for t_r in s["t_r"]:
             for t_p in s["t_p"]:
                 for g_s in SIDE_GAPS:
@@ -586,7 +586,6 @@ CHOSEN = {
 }
 SECTIONS = list(CHOSEN)
 NORM_SECTION = "r21_42"  # all tables share this section's full swing as their unit
-CHOSEN_GS = 0.064  # superseded reference gap (patent), kept for the band-case study (--tables)
 
 
 def run_chosen(h, step, out, jobs):
@@ -1164,7 +1163,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--h", type=float, default=0.005)  # converged: 0.005 vs 0.0025 agree to 0.1%
     ap.add_argument("--tables", action="store_true",
-                    help="solve every evidence-band case (SECTIONS x SIDE_GAPS) instead of the fit survey")
+                    help="solve every evidence-band case (BAND_SECTIONS x SIDE_GAPS) instead of the fit survey")
     ap.add_argument("--u-step", type=float, default=U_STEP)
     ap.add_argument("--jobs", type=int, default=4,
                     help="worker processes; each holds one solve, whose memory grows with the grid: "

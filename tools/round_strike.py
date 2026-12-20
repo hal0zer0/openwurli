@@ -24,8 +24,8 @@ from scipy.special import beta
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import reed_beam as RB  # noqa: E402
+from hammer_contact import MM  # noqa: E402
 
-MM = 1e-3
 CROWN_REACH = 0.98              # of R: the circle's drop has an infinite slope at R itself
 HALF = 0.5                      # what a round crown adds to the exponent of the total force
 KA_REEDS, KA_SPEEDS = (33, 45, 60, 76, 96), (0.5, 1.4, 2.9)

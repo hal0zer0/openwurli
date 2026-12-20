@@ -21,6 +21,8 @@ PITCH_TOL=1.002     # the bare reed counts as sharp (needs solder) above 0.2 % o
 SOLDER_BRACKET=20   # solder mass search bracket: up to 20x the reed's own mass
 N_ELEMENTS_PITCH=40 # coarser mesh for the solder-to-pitch root search (the final solve uses N_ELEMENTS)
 A4_HZ,A4_MIDI=440.0,69
+def pitch(m):       # equal-tempered pitch of MIDI note m, Hz
+    return A4_HZ*2**((m-A4_MIDI)/12)
 PATCH_FRAC=(0.4,0.6)       # hammer patch for the swing prior: 20 % of L centred at 0.5 L
 FINGER_REGION_M=(8e-3,2e-3)  # pickup finger region: from L-8 mm to L-2 mm, just behind the solder
 SHAPE_AVG_PTS=50           # points per mode-shape average
@@ -53,7 +55,7 @@ def fe(L,W,t_root,t_tip,Mtip,ne=N_ELEMENTS):
     w=w/w[-1]; M1=float(v@M@v)/v[-2]**2
     return np.sqrt(w2[0])/(2*np.pi), xe, w, M1
 def reed(m, t_tip, t_root):
-    L=reed_len(m); W=width(m); f=A4_HZ*2**((m-A4_MIDI)/12)
+    L=reed_len(m); W=width(m); f=pitch(m)
     mass=RHO*W*L*(t_root+t_tip)/2
     f0,xe,w,M1=fe(L,W,t_root,t_tip,0.0)
     if f0>f*PITCH_TOL:   # tune down with solder (tip mass) to pitch

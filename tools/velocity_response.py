@@ -26,12 +26,13 @@ import tempfile
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hammer_contact import modal_spec_text, strike_batch_w  # noqa: E402
+from hammer_contact import LOG_FLOOR, modal_spec_text, strike_batch_w  # noqa: E402
 from hammer_step3 import note_variants, reed  # noqa: E402
 
 # Hammer-speed ladder (m/s), log-spaced: from the let-off floor (the hammer must fly the 1/8" let-off against
 # gravity, ~0.25 m/s; plan §5l) through the ff convention (2.9 m/s) to the instrument's fastest key (v_max).
 LADDER_MS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.9)
+VMAX_DECIMALS = 3   # v_max joins the ladder rounded to this many decimals (m/s), as the reference strikes take it
 V_PP_MS, V_FF_MS = 0.25, 2.9  # the registered velocity map's ends (plan §5r): --engine reaches only these speeds
 RENDER_VELOCITY = 127      # the output gain is the level anchor for every note and velocity
 RENDER_S = 1.0             # render length; the level window is the attack
@@ -65,7 +66,7 @@ def main():
     cand = load_candidate(a.candidate)
     if a.tau_d is not None:
         cand["tau_d"] = a.tau_d
-    speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), 3)})
+    speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), VMAX_DECIMALS)})
     rows = {}
     with tempfile.TemporaryDirectory() as tmp:
         for midi in a.notes:
@@ -80,7 +81,7 @@ def main():
                 spec = dict(line.split(None, 1) for line in txt.strip().splitlines())
                 pick = np.abs(r["pick_mm"][0])
                 rec = dict(speed_ms=v, swing_mm=float(pick[0]),
-                           mode2_re_mode1_db=float(20 * np.log10(max(pick[1], 1e-30) / max(pick[0], 1e-30))),
+                           mode2_re_mode1_db=float(20 * np.log10(max(pick[1], LOG_FLOOR) / max(pick[0], LOG_FLOOR))),
                            t_contact_T1=float(r["t_contact_T1"][0]), contacts=int(r["n_contacts"][0]),
                            modal_spec={k: [float(x) for x in s.split()] for k, s in spec.items()},
                            # the integrator's own figures, for the Rust port's tests and step budget

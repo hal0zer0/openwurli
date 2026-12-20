@@ -2,7 +2,7 @@
 + point-mass hammer + felt F = K d^p, one-sided, from below. Regime map and mode-count convergence."""
 import sys, numpy as np, scipy.linalg as sl
 from scipy.optimize import brentq
-from reed_fe import (reed_len, width, RHO, E, A4_HZ, A4_MIDI, N_ELEMENTS, N_ELEMENTS_PITCH, PITCH_TOL,
+from reed_fe import (reed_len, width, pitch, RHO, E, N_ELEMENTS, N_ELEMENTS_PITCH, PITCH_TOL,
                      SOLDER_BRACKET, INCH, MM_PER_M)
 
 N_MODES_EVAL = 20         # modes solved (the evaluation compares 7 against 20)
@@ -29,7 +29,7 @@ def fe_modes(L, W, t_root, t_tip, Mtip, ne=N_ELEMENTS, nm=N_MODES_EVAL):
     return np.sqrt(w2), xe, phi
 
 def reed(midi, t_tip, t_root, nm=N_MODES_EVAL):
-    L = reed_len(midi); W = width(midi); f = A4_HZ*2**((midi-A4_MIDI)/12)
+    L = reed_len(midi); W = width(midi); f = pitch(midi)
     mass = RHO*W*L*(t_root+t_tip)/2
     om, xe, phi = fe_modes(L, W, t_root, t_tip, 0.0, N_ELEMENTS_PITCH, 1)
     mt = 0.0
@@ -88,7 +88,7 @@ EVAL_MH = (1e-3, 5e-3)              # hammer masses, kg (the swing prior's 1-5 g
 EVAL_TAU = (0.1, 0.3, 0.75)         # rigid-target felt contact time, fraction of T1
 EVAL_V = 2.0                        # hammer speed, m/s
 EVAL_NM = (7, 20)                   # mode counts compared
-LOG_FLOOR = 1e-30
+LOG_FLOOR = 1e-30                   # guards log10 of a zero amplitude (reads as -600 dB)
 
 if __name__ == '__main__':
     for midi, name, tt, tr in EVAL_CASES:

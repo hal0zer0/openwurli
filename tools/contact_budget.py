@@ -37,7 +37,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hammer_contact as HC  # noqa: E402
 from hammer_step3 import note_variants, reed  # noqa: E402
-from velocity_response import LADDER_MS, load_candidate  # noqa: E402
+from velocity_response import LADDER_MS, VMAX_DECIMALS, load_candidate  # noqa: E402
 
 # name: (modes integrated during contact, crown points, steps per rigid-target compression time, steps per T1 min)
 REFERENCE = "prototype"
@@ -134,7 +134,7 @@ def main():
     a = ap.parse_args()
     run = [REFERENCE] + [v for v in a.variants if v != REFERENCE]
     cand = load_candidate(a.candidate)
-    speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), 3)})
+    speeds = list(a.speeds) if a.speeds else sorted(set(LADDER_MS) | {round(float(cand["v_max"]), VMAX_DECIMALS)})
     with Pool(a.jobs) as pool:
         res = dict(pool.map(run_variant, [(a.candidate, v, a.notes, speeds) for v in run]))
     out = dict(candidate=a.candidate, speeds_ms=speeds, variants={k: list(VARIANTS[k]) for k in run},

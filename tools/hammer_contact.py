@@ -28,7 +28,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hammer_contact_eval import patch, reed  # noqa: E402
+from hammer_contact_eval import LOG_FLOOR, patch, reed  # noqa: E402
+from reed_fe import BASS_REEDS, INCH, MM_PER_M, REED_OFFSET, pitch  # noqa: E402
 
 # Registered first-pass priors (plan §4, 2026-10-29).
 PRIORS = dict(
@@ -39,10 +40,7 @@ PRIORS = dict(
     v_ff=("log-uniform", 1.4, 3.5),  # m/s
 )
 # --- Units -----------------------------------------------------------------------------------
-MM = 1e-3          # m per mm
-INCH = 25.4e-3     # m per inch
-A4_HZ = 440.0      # equal-temperament reference: f = A4_HZ * 2^((midi - A4_MIDI) / 12)
-A4_MIDI = 69
+MM = 1e-3          # m per mm (INCH and MM_PER_M: tools/reed_fe.py's, as is `pitch`, the equal temperament)
 
 # --- Felt law ----------------------------------------------------------------------------------
 F_REF = 10.0       # N: z* is the felt compression at this force (Giordano & Winans 2000 measure z* at 10 N)
@@ -50,8 +48,8 @@ F_REF = 10.0       # N: z* is the felt compression at this force (Giordano & Win
 # --- Reed model --------------------------------------------------------------------------------
 N_MODES = 20       # modes integrated during contact (model evaluation: >= 14 needed for stiff chatter)
 N_RENDER_MODES = 7  # modes the engine renders (tables::NUM_MODES)
-BASS_REEDS = 20    # reeds 1-20 are the unground bass blanks (MIDI 33-52)
-MIDI_LOWEST = 33   # reed 1 = A1
+# BASS_REEDS: reeds 1-20 are the unground bass blanks (MIDI 33-52), tools/reed_fe.py's.
+MIDI_LOWEST = REED_OFFSET + 1   # reed 1 = A1
 BASS_BLANKS_IN = (0.020, 0.026)  # disputed bass blank thickness, in: .020" (Vintage Vibe) / .026" (earlier code)
 TIP_THICKNESS_MM = (0.51, 0.585, 0.66)  # reeds 21-64 tip thickness band (tables / pickup spec), mm
 ROOT_THICKNESS_IN = 0.034  # reeds 21-64 blank root thickness, in (FE reed model)
@@ -65,8 +63,6 @@ STEPS_PER_T1_MIN = 2000.0  # step cap T1 / 2000 (only bounds contact sampling; t
 T_MAX_PERIODS = 60.0       # window cap: a heavy hammer can ride a light treble reed for several periods
 OVERDAMP_CAP = 0.9         # modal damping capped at 0.9 of critical so the damped update stays defined
 STIFFNESS_CHUNK = 64       # samples per chunk of similar contact stiffness (each chunk takes its own step)
-MM_PER_M = 1e3             # output conversion, m -> mm
-LOG_FLOOR = 1e-30          # guards log10 of a zero amplitude (reads as -600 dB)
 
 # --- Chain model for the mode-2 proxy (the model's own chain, not a recording's) ---------------
 PICKUP_HP_HZ = 880.0       # pickup one-pole high-pass corner (crate::pickup::PICKUP_FC; pickup spec)
@@ -501,7 +497,7 @@ def keyboard(notes, n, seed, out, split, survey=""):
 
 def fundamental_decay_db(midi):
     """The shipping fundamental decay law (tables::fundamental_decay_rate), dB/s."""
-    f = A4_HZ * 2 ** ((midi - A4_MIDI) / 12)
+    f = pitch(midi)
     return max(DECAY_COEF_DB_S * f ** DECAY_EXPONENT, DECAY_FLOOR_DB_S)
 
 
@@ -551,7 +547,7 @@ def calibrate(notes, n, seed, bench, sensor, workdir, out):
                 # Same Sensor procedure as the survey's onset window; the model's line is taken at its
                 # KNOWN frequency, within CAL_LINE_TOL. A mode 2 within CAL_UNRESOLVABLE_HZ of a harmonic is
                 # unresolvable here, as it would be in a recording, and is not scored.
-                f1n = A4_HZ * 2 ** ((midi - A4_MIDI) / 12)
+                f1n = pitch(midi)
                 f2n = f1n * rd["om"][1] / rd["om"][0]
                 h = np.arange(1, CAL_MAX_HARMONIC) * f1n
                 if np.min(np.abs(h - f2n)) < CAL_UNRESOLVABLE_HZ:

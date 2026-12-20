@@ -27,14 +27,13 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hammer_contact as HC  # noqa: E402
-from velocity_response import LADDER_MS  # noqa: E402
+from velocity_response import LADDER_MS, VMAX_DECIMALS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Pair 1371, the core setup until 2026-12-18. The crate's tables are a later instrument this tool can't build: its reeds,
 # round felt crown and gravity aren't in hammer_contact.strike_batch_w.
 DEFAULT_INSTRUMENT = os.path.join(HERE, "data", "hammer_instrument.json")
 BUDGET_VARIANT = "m7_steps50"   # the contact_budget.py variant the port reproduces
-VMAX_DECIMALS = 3               # contact_budget.py rounds v_max to this many decimals in its speed ladder
 FLOAT = "{:.16e}"               # literal format: 17 significant digits, an exact f64 round trip
 
 
