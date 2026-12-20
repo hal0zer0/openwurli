@@ -30,6 +30,10 @@ use openwurli_dsp::voice::Voice;
 
 const BASE_SR: f64 = 44100.0;
 const OVERSAMPLED_SR: f64 = BASE_SR * 2.0;
+/// dB reading of a zero (or vanishing) level: a display floor below anything measured.
+const DB_FLOOR: f64 = -120.0;
+/// Peak a `--normalize`d render is scaled to, re full scale: listening headroom.
+const NORMALIZE_PEAK: f64 = 0.7;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -166,37 +170,24 @@ fn create_preamp(args: &[String]) -> Box<dyn PreampModel> {
 fn measure_gain_at(preamp: &mut dyn PreampModel, freq: f64, amplitude: f64, r_ldr: f64) -> f64 {
     preamp.reset();
     preamp.set_ldr_resistance(r_ldr);
-    let mut os = Oversampler::new();
 
     let n_settle = (BASE_SR * 0.3) as usize;
     let n_measure = (BASE_SR * 0.2) as usize;
 
-    // Settle — exercise the FULL signal path (upsample + preamp + downsample)
-    // so that all filter states are primed before measurement begins.
-    for i in 0..n_settle {
-        let t = i as f64 / BASE_SR;
-        let input = amplitude * (2.0 * PI * freq * t).sin();
-        let mut up = [0.0f64; 2];
-        os.upsample_2x(&[input], &mut up);
-        let processed = [preamp.process_sample(up[0]), preamp.process_sample(up[1])];
-        let mut down = [0.0f64; 1];
-        os.downsample_2x(&processed, &mut down);
-    }
+    // Settle through the FULL signal path (upsample + preamp + downsample) so that every filter
+    // state is primed, then measure the peak at base rate.
+    let output = process_oversampled(&sine(freq, amplitude, n_settle + n_measure), preamp);
+    peak_abs(&output[n_settle..]) / amplitude
+}
 
-    // Measure (downsample to get output at base rate)
-    let mut peak = 0.0f64;
-    for i in 0..n_measure {
-        let t = (n_settle + i) as f64 / BASE_SR;
-        let input = amplitude * (2.0 * PI * freq * t).sin();
-        let mut up = [0.0f64; 2];
-        os.upsample_2x(&[input], &mut up);
-        let processed = [preamp.process_sample(up[0]), preamp.process_sample(up[1])];
-        let mut down = [0.0f64; 1];
-        os.downsample_2x(&processed, &mut down);
-        peak = peak.max(down[0].abs());
-    }
-
-    peak / amplitude
+/// `n` samples at `BASE_SR` of a sine at `freq` Hz and peak `amplitude`, from phase 0.
+fn sine(freq: f64, amplitude: f64, n: usize) -> Vec<f64> {
+    (0..n)
+        .map(|i| {
+            let t = i as f64 / BASE_SR;
+            amplitude * (2.0 * PI * freq * t).sin()
+        })
+        .collect()
 }
 
 fn cmd_gain(args: &[String]) {
@@ -311,21 +302,9 @@ fn cmd_harmonics(args: &[String]) {
 
     let mut preamp = create_preamp(args);
     preamp.set_ldr_resistance(r_ldr);
-    let mut os = Oversampler::new();
 
     let n_total = (BASE_SR * 0.5) as usize;
-    let mut output = Vec::with_capacity(n_total);
-
-    for i in 0..n_total {
-        let t = i as f64 / BASE_SR;
-        let input = amplitude * (2.0 * PI * freq * t).sin();
-        let mut up = [0.0f64; 2];
-        os.upsample_2x(&[input], &mut up);
-        let processed = [preamp.process_sample(up[0]), preamp.process_sample(up[1])];
-        let mut down = [0.0f64; 1];
-        os.downsample_2x(&processed, &mut down);
-        output.push(down[0]);
-    }
+    let output = process_oversampled(&sine(freq, amplitude, n_total), preamp.as_mut());
 
     // Analyze last quarter (steady state), trimmed to whole fundamental cycles
     // so the whole harmonic series is bin-centred at once.
@@ -476,11 +455,7 @@ fn cmd_render(args: &[String]) {
     let no_mlp = has_flag(args, "--no-mlp");
     let normalize = has_flag(args, "--normalize");
     // Mode 1's swing at the pickup, mm: scales the whole strike to it (a pickup probe).
-    let swing_override: Option<f64> = if has_flag(args, "--swing-mm") {
-        Some(parse_flag(args, "--swing-mm", 1.0))
-    } else {
-        None
-    };
+    let swing_override = has_flag(args, "--swing-mm").then(|| parse_flag(args, "--swing-mm", 1.0));
     // Air drag on mode 1: a multiplier on the sourced law (1.0 = shipping), 0 = off.
     let air_drag_scale = parse_flag(args, "--air-drag-scale", 1.0);
     let calib = CalibrationConfig {
@@ -492,8 +467,8 @@ fn cmd_render(args: &[String]) {
     let default_out = temp_default("preamp_render.wav");
     let output_path = parse_flag_str(args, "--output", &default_out);
 
-    // Conditional oversampling: skip at >= 88.2 kHz (Nyquist above preamp BW)
-    let do_oversample = sample_rate < 88200.0;
+    // Conditional oversampling, as the engine's: skip at >= 88.2 kHz (Nyquist above preamp BW)
+    let do_oversample = sample_rate < openwurli_dsp::engine::OVERSAMPLE_BELOW_HZ;
     let preamp_sr = if do_oversample {
         sample_rate * 2.0
     } else {
@@ -584,31 +559,18 @@ fn cmd_render(args: &[String]) {
     };
 
     // Output stage: volume → power amp (gain + crossover + clip) → speaker
-    let mut power_amp = PowerAmp::new_at_sample_rate(sample_rate);
-    if no_rail_sag {
+    let mut stage = OutputStage::new(
+        create_preamp(args).as_ref(),
+        volume,
+        speaker_char,
+        sample_rate,
+    );
+    if no_poweramp {
+        stage.power_amp = None;
+    } else if no_rail_sag && let Some(power_amp) = stage.power_amp.as_mut() {
         power_amp.set_rail_sag(false);
     }
-    let mut speaker = Speaker::new(sample_rate);
-    speaker.set_character(speaker_char);
-
-    let drive_gain = create_preamp(args).open_circuit_output_factor()
-        * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
-    let mut final_output = vec![0.0f64; n_samples];
-    for i in 0..n_samples {
-        // The drawn volume network's resistive gain, as the engine's. The engine's C-9 pole
-        // (tables::volume_pot_pole_hz) is NOT applied: its corner (33 kHz at full volume) is above
-        // this base-rate stage's Nyquist frequency, where the engine's one-pole is a bypass. So
-        // above the preamp this is not the engine's chain, by up to 0.24 dB at 10 kHz at full
-        // volume (docs/research/hammer-contact-revision.md, study A4a). `calibrate` and
-        // `render-poly` share this.
-        let attenuated = preamp_output[i] * drive_gain;
-        let amplified = if no_poweramp {
-            attenuated
-        } else {
-            power_amp.process(attenuated)
-        };
-        final_output[i] = speaker.process(amplified) * tables::POST_SPEAKER_GAIN;
-    }
+    let final_output: Vec<f64> = preamp_output.iter().map(|&x| stage.process(x)).collect();
 
     // Peak measurement
     let peak = peak_abs(&final_output);
@@ -616,7 +578,11 @@ fn cmd_render(args: &[String]) {
 
     // Normalization: opt-in only. Default writes raw samples.
     let scale = if normalize {
-        if peak > 0.7 { 0.7 / peak } else { 1.0 }
+        if peak > NORMALIZE_PEAK {
+            NORMALIZE_PEAK / peak
+        } else {
+            1.0
+        }
     } else {
         1.0
     };
@@ -915,12 +881,12 @@ fn spectral_grass(
     let h_db = if harmonic_energy > 0.0 {
         10.0 * harmonic_energy.log10()
     } else {
-        -120.0
+        DB_FLOOR
     };
     let m_db = if midpoint_energy > 0.0 {
         10.0 * midpoint_energy.log10()
     } else {
-        -120.0
+        DB_FLOOR
     };
     (h_db, m_db, h_db - m_db)
 }
@@ -1260,7 +1226,7 @@ fn rms_db(signal: &[f64]) -> f64 {
     if mean_sq > 0.0 {
         10.0 * mean_sq.log10()
     } else {
-        -120.0
+        DB_FLOOR
     }
 }
 
@@ -1271,7 +1237,7 @@ fn h2_h1_ratio_db(signal: &[f64], fundamental_hz: f64, sr: f64) -> f64 {
     if h1 > 1e-15 {
         20.0 * (h2 / h1).log10()
     } else {
-        -120.0
+        DB_FLOOR
     }
 }
 
@@ -1310,6 +1276,40 @@ fn write_wav_f32(path: &str, samples: &[f64], sample_rate: f64) {
 }
 
 // ─── Oversampled preamp processing ──────────────────────────────────────────
+
+/// The bench's output stage, which `render`, `calibrate` and `render-poly` share: the drawn volume
+/// network's resistive gain, as the engine's, the power amp (`None`: bypassed), the speaker and the
+/// rail-to-full-scale mapping. The engine's C-9 pole (tables::volume_pot_pole_hz) is NOT applied:
+/// its corner (33 kHz at full volume) is above this base-rate stage's Nyquist frequency, where the
+/// engine's one-pole is a bypass. So above the preamp this is not the engine's chain, by up to
+/// 0.24 dB at 10 kHz at full volume (docs/research/hammer-contact-revision.md, study A4a).
+struct OutputStage {
+    drive_gain: f64,
+    power_amp: Option<PowerAmp>,
+    speaker: Speaker,
+}
+
+impl OutputStage {
+    fn new(preamp: &dyn PreampModel, volume: f64, speaker_char: f64, sample_rate: f64) -> Self {
+        let mut speaker = Speaker::new(sample_rate);
+        speaker.set_character(speaker_char);
+        Self {
+            drive_gain: preamp.open_circuit_output_factor()
+                * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT),
+            power_amp: Some(PowerAmp::new_at_sample_rate(sample_rate)),
+            speaker,
+        }
+    }
+
+    fn process(&mut self, preamp_out: f64) -> f64 {
+        let attenuated = preamp_out * self.drive_gain;
+        let amplified = match self.power_amp.as_mut() {
+            Some(power_amp) => power_amp.process(attenuated),
+            None => attenuated,
+        };
+        self.speaker.process(amplified) * tables::POST_SPEAKER_GAIN
+    }
+}
 
 fn process_oversampled(input: &[f64], preamp: &mut dyn PreampModel) -> Vec<f64> {
     let n = input.len();
@@ -1486,11 +1486,9 @@ fn cmd_calibrate(args: &[String]) {
     let default_out = temp_default("calibrate.csv");
     let output_path = parse_flag_str(args, "--output", &default_out);
 
-    let cfg = CalibrationConfig::default();
     let rows = run_calibrate(
         &notes,
         &velocities,
-        &cfg,
         swing_scale,
         volume,
         speaker_char,
@@ -1538,11 +1536,9 @@ const SMALL_SIGNAL_SCALE: f64 = 0.01;
 /// The chain at five taps, per note and velocity: T1 the reed at the pickup (mm), T2 after the
 /// pickup, T3 after the level anchor, T4 after the preamp, T5 after the volume network, power amp
 /// and speaker. `swing_scale` scales each strike's own mode-1 swing.
-#[allow(clippy::too_many_arguments)]
 fn run_calibrate(
     notes: &[u8],
     velocities: &[u8],
-    cfg: &CalibrationConfig,
     swing_scale: f64,
     volume: f64,
     speaker_char: f64,
@@ -1551,6 +1547,7 @@ fn run_calibrate(
 ) -> Vec<CalibrateRow> {
     use openwurli_dsp::pickup::Pickup;
 
+    let cfg = &CalibrationConfig::default();
     let duration = 0.5;
     let measure_start = (0.100 * BASE_SR) as usize; // 100ms
     let measure_end = (0.400 * BASE_SR) as usize; // 400ms
@@ -1610,20 +1607,9 @@ fn run_calibrate(
             let t4_h2 = h2_h1_ratio_db(t4_window, freq, BASE_SR);
 
             // ── T5: After volume + power amp + speaker ──
-            let drive_gain = preamp.open_circuit_output_factor()
-                * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
-            // Resistive only: no C-9 pole (see cmd_render).
             let output_chain = |scale: f64| -> Vec<f64> {
-                let mut power_amp = PowerAmp::new_at_sample_rate(BASE_SR);
-                let mut speaker = Speaker::new(BASE_SR);
-                speaker.set_character(speaker_char);
-                t4_buf
-                    .iter()
-                    .map(|s| {
-                        let amplified = power_amp.process(s * scale * drive_gain);
-                        speaker.process(amplified) * tables::POST_SPEAKER_GAIN
-                    })
-                    .collect()
+                let mut stage = OutputStage::new(preamp.as_ref(), volume, speaker_char, BASE_SR);
+                t4_buf.iter().map(|s| stage.process(s * scale)).collect()
             };
             let t5_buf = output_chain(1.0);
             let t5_window = &t5_buf[measure_start..measure_end];
@@ -1730,13 +1716,11 @@ fn cmd_sensitivity(args: &[String]) {
         total
     );
 
-    let cfg = CalibrationConfig::default();
     let mut all_rows = Vec::new();
     for &ds in &ds_values {
         all_rows.extend(run_calibrate(
             &notes,
             &velocities,
-            &cfg,
             ds,
             volume,
             speaker_char,
@@ -1833,22 +1817,11 @@ fn cmd_render_poly(args: &[String]) {
     eprintln!(" done");
 
     // Output stage: volume → power amp → speaker
-    let mut power_amp = PowerAmp::new_at_sample_rate(BASE_SR);
-    let mut speaker = Speaker::new(BASE_SR);
-    speaker.set_character(speaker_char);
-
-    let drive_gain = create_preamp(args).open_circuit_output_factor()
-        * tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT);
-    let mut final_output = vec![0.0f64; n_samples];
-    for i in 0..n_samples {
-        let attenuated = preamp_output[i] * drive_gain; // resistive only: no C-9 pole (see cmd_render)
-        let amplified = if no_poweramp {
-            attenuated
-        } else {
-            power_amp.process(attenuated)
-        };
-        final_output[i] = speaker.process(amplified) * tables::POST_SPEAKER_GAIN;
+    let mut stage = OutputStage::new(create_preamp(args).as_ref(), volume, speaker_char, BASE_SR);
+    if no_poweramp {
+        stage.power_amp = None;
     }
+    let final_output: Vec<f64> = preamp_output.iter().map(|&x| stage.process(x)).collect();
 
     // Also render each voice through its OWN separate chain for comparison
     let mut separate_sum = vec![0.0f64; n_samples];
@@ -1899,7 +1872,11 @@ fn cmd_render_poly(args: &[String]) {
     let peak_dbfs = to_dbfs(peak);
 
     let scale = if normalize {
-        if peak > 0.7 { 0.7 / peak } else { 1.0 }
+        if peak > NORMALIZE_PEAK {
+            NORMALIZE_PEAK / peak
+        } else {
+            1.0
+        }
     } else {
         1.0
     };
@@ -2078,11 +2055,7 @@ fn cmd_render_midi(args: &[String]) {
     let reed_bar_trim = parse_flag(args, "--r11", tables::R11_REED_BAR_VOLUME_DEFAULT);
     let mlp = has_flag(args, "--mlp");
     let tail_seconds = parse_flag(args, "--tail", 2.0);
-    let track_filter: Option<usize> = if has_flag(args, "--track") {
-        Some(parse_flag(args, "--track", 0.0) as usize)
-    } else {
-        None
-    };
+    let track_filter = has_flag(args, "--track").then(|| parse_flag(args, "--track", 0.0) as usize);
 
     let midi_data = std::fs::read(midi_path).expect("Failed to read MIDI file");
     let smf = midly::Smf::parse(&midi_data).expect("Failed to parse MIDI file");
@@ -2283,7 +2256,7 @@ fn to_dbfs(val: f64) -> f64 {
     if val > 1e-15 {
         20.0 * val.log10()
     } else {
-        -120.0
+        DB_FLOOR
     }
 }
 
