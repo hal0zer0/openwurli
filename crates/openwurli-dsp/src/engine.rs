@@ -7,8 +7,8 @@
 //! copying voice or signal-chain code.
 //!
 //! Smoothing model: the three audio-rate user params (volume, tremolo
-//! depth, speaker character) ramp internally over `SMOOTH_SAMPLES_AT_44K1`
-//! base-rate samples after each setter call to avoid zipper noise on knob
+//! depth, speaker character) and the reed bar trim ramp internally over
+//! [`FADE_S`] after each setter call to avoid zipper noise on knob
 //! moves. Hosts can call setters at block rate without their own smoothers.
 //! Block-rate params (MLP, noise) take effect immediately.
 
@@ -25,6 +25,14 @@ use std::sync::{Arc, OnceLock};
 
 const MAX_VOICES: usize = 64;
 const MAX_BLOCK_SIZE: usize = 8192;
+
+/// Host sample rates below this run the preamp and power amp 2x oversampled [Hz]; from 88.2 kHz up
+/// the preamp's band already sits below Nyquist, so they run at the host rate.
+pub const OVERSAMPLE_BELOW_HZ: f64 = 88_200.0;
+
+/// Length of the engine's fades and parameter ramps [s]: the voice-steal crossfade, the choke and
+/// all-sound-off fade, and the smoothed parameters. A click-free choice, not a sourced figure.
+const FADE_S: f64 = 0.005;
 
 /// Length of the silent settle in [`WurliEngine::warm_up`] [s]. Sized when the retired
 /// shadow pump lengthened the tremolo's settle; not re-derived since.
@@ -51,6 +59,16 @@ struct VoiceSlot {
     steal_voice: Option<Voice>,
     steal_fade: u32,
     steal_fade_len: u32,
+}
+
+impl VoiceSlot {
+    /// Damp the slot's voice: its key, or the pedal holding it, has let go.
+    fn release(&mut self) {
+        self.state = VoiceState::Releasing;
+        if let Some(voice) = &mut self.voice {
+            voice.note_off();
+        }
+    }
 }
 
 impl Default for VoiceSlot {
@@ -176,6 +194,15 @@ impl KeyChain {
         self.power_amp.reset();
         self.speaker.reset();
     }
+
+    /// One sample at the processing rate: the preamp, the C-9 pole and the power amp, at the main
+    /// chain's drive and C-9 coefficient (see [`WurliEngine::next_controls`]).
+    #[inline]
+    fn step(&mut self, x: f64, drive_gain: f64, c9_alpha: f64) -> f64 {
+        let key_pre = self.preamp.process_sample(x);
+        self.c9_state += c9_alpha * (key_pre * drive_gain - self.c9_state);
+        self.power_amp.process(self.c9_state)
+    }
 }
 
 /// Levels on two wires inside the instrument, from the last render (see
@@ -231,9 +258,8 @@ pub struct WurliEngine {
     /// host sweep does not step the drive.
     reed_bar_trim: LinearSmoother,
     /// C-9 pole at the amp input (volume network, see tables::volume_pot_pole_hz):
-    /// one-pole lowpass state and its coefficient, refreshed per base-rate sample.
+    /// one-pole lowpass state (its coefficient follows the volume, per base-rate sample).
     c9_state: f64,
-    c9_alpha: f64,
 
     /// Test-only power-amp drive probe. Accumulates peak and mean-square of
     /// the signal actually presented to `PowerAmp::process`, i.e.
@@ -299,7 +325,7 @@ pub struct WurliEngine {
     speaker_character: LinearSmoother,
 
     // Diagnostic counter — increments each time the NaN guard in
-    // render_voices_to_preamp_out zeroes a block. A non-zero value at the
+    // render_chain zeroes a block. A non-zero value at the
     // end of a render run means at least one voice produced non-finite
     // output and was force-freed without a release ramp.
     nan_guard_fires: u64,
@@ -318,20 +344,14 @@ pub const DAMPER_SCALE_RANGE: (f64, f64) = (0.25, 4.0);
 
 impl WurliEngine {
     pub fn new(sample_rate: f64) -> Self {
-        let oversample = sample_rate < 88_200.0;
-        let os_sr = if oversample {
-            sample_rate * 2.0
-        } else {
-            sample_rate
-        };
-        let ramp = ramp_samples_for_rate(sample_rate);
+        let (oversample, os_sr) = processing_rate(sample_rate);
+        let ramp = fade_samples(sample_rate);
         Self {
             voices: (0..MAX_VOICES).map(|_| VoiceSlot::default()).collect(),
             age_counter: 0,
             preamp: DkPreamp::new(os_sr),
             reed_bar_trim: LinearSmoother::new(tables::R11_REED_BAR_VOLUME_DEFAULT, ramp),
             c9_state: 0.0,
-            c9_alpha: 1.0,
             #[cfg(test)]
             drive_peak: 0.0,
             #[cfg(test)]
@@ -425,26 +445,17 @@ impl WurliEngine {
         if sr != self.sample_rate {
             // Strikes are recorded per sample rate: start an empty cache, and let sounding voices
             // finish their strikes live, so none of them holds the old cache.
-            self.strike_cache = StrikeCacheSlot::default();
-            for slot in &mut self.voices {
-                for voice in [slot.voice.as_mut(), slot.steal_voice.as_mut()]
-                    .into_iter()
-                    .flatten()
-                {
-                    voice.drop_cached_strike();
-                }
-            }
+            self.set_strike_cache_slot(StrikeCacheSlot::default());
         }
         self.sample_rate = sr;
-        self.oversample = sr < 88_200.0;
-        self.os_sample_rate = if self.oversample { sr * 2.0 } else { sr };
+        (self.oversample, self.os_sample_rate) = processing_rate(sr);
         self.preamp = DkPreamp::new(self.os_sample_rate);
         self.tremolo = Tremolo::new(self.tremolo_depth.target, self.os_sample_rate);
         self.oversampler = Oversampler::new();
         self.power_amp = PowerAmp::new_at_sample_rate(self.os_sample_rate);
         self.speaker = Speaker::new(sr);
         self.key_chain = KeyChain::new(sr, self.os_sample_rate);
-        let ramp = ramp_samples_for_rate(sr);
+        let ramp = fade_samples(sr);
         self.volume.set_ramp_samples(ramp);
         self.tremolo_depth.set_ramp_samples(ramp);
         self.speaker_character.set_ramp_samples(ramp);
@@ -573,10 +584,7 @@ impl WurliEngine {
         // the new attack (real 200A has one reed per pitch).
         for slot in &mut self.voices {
             if slot.state == VoiceState::Sustained && slot.midi_note == note {
-                slot.state = VoiceState::Releasing;
-                if let Some(ref mut voice) = slot.voice {
-                    voice.note_off();
-                }
+                slot.release();
             }
         }
 
@@ -584,8 +592,8 @@ impl WurliEngine {
         let slot = &mut self.voices[slot_idx];
 
         if slot.state != VoiceState::Free {
-            // Stealing an active voice: 5 ms linear crossfade.
-            let fade_samples = (self.sample_rate * 0.005) as u32;
+            // Stealing an active voice: a linear crossfade over FADE_S.
+            let fade_samples = (self.sample_rate * FADE_S) as u32;
             slot.steal_voice = slot.voice.take();
             slot.steal_fade = fade_samples;
             slot.steal_fade_len = fade_samples;
@@ -631,10 +639,7 @@ impl WurliEngine {
             if self.sustain_held {
                 self.voices[idx].state = VoiceState::Sustained;
             } else {
-                self.voices[idx].state = VoiceState::Releasing;
-                if let Some(ref mut voice) = self.voices[idx].voice {
-                    voice.note_off();
-                }
+                self.voices[idx].release();
             }
         }
     }
@@ -653,10 +658,7 @@ impl WurliEngine {
                 if sustain {
                     slot.state = VoiceState::Sustained;
                 } else {
-                    slot.state = VoiceState::Releasing;
-                    if let Some(ref mut voice) = slot.voice {
-                        voice.note_off();
-                    }
+                    slot.release();
                 }
             }
         }
@@ -673,10 +675,7 @@ impl WurliEngine {
     pub fn all_notes_off(&mut self) {
         for slot in &mut self.voices {
             if matches!(slot.state, VoiceState::Held | VoiceState::Sustained) {
-                slot.state = VoiceState::Releasing;
-                if let Some(ref mut voice) = slot.voice {
-                    voice.note_off();
-                }
+                slot.release();
             }
         }
     }
@@ -688,7 +687,7 @@ impl WurliEngine {
         if !(tables::MIDI_LO..=tables::MIDI_HI).contains(&note) {
             return;
         }
-        let fade = self.quick_fade_samples();
+        let fade = fade_samples(self.sample_rate);
         for slot in &mut self.voices {
             if slot.state != VoiceState::Free && slot.midi_note == note {
                 Self::fade_out_slot(slot, fade);
@@ -702,17 +701,12 @@ impl WurliEngine {
     /// signal chain keeps its state (no tremolo re-settle), and the pedal
     /// state is left as it is.
     pub fn all_sound_off(&mut self) {
-        let fade = self.quick_fade_samples();
+        let fade = fade_samples(self.sample_rate);
         for slot in &mut self.voices {
             if slot.state != VoiceState::Free {
                 Self::fade_out_slot(slot, fade);
             }
         }
-    }
-
-    /// Length of the stop fade: 5 ms, the same as the voice-steal crossfade.
-    fn quick_fade_samples(&self) -> u32 {
-        ((self.sample_rate * 0.005) as u32).max(1)
     }
 
     /// Hand a slot's voice to the steal fade and free the slot. The render
@@ -732,10 +726,7 @@ impl WurliEngine {
             // Pedal release: damp every voice that was held by the pedal.
             for slot in &mut self.voices {
                 if slot.state == VoiceState::Sustained {
-                    slot.state = VoiceState::Releasing;
-                    if let Some(ref mut voice) = slot.voice {
-                        voice.note_off();
-                    }
+                    slot.release();
                 }
             }
         }
@@ -939,7 +930,7 @@ impl WurliEngine {
         // After this call, out_buf holds the post-power-amp signal at base rate
         // (preamp + volume network + power amp ran inside the OS bus together),
         // and key_buf the key chain's, when the tap is on.
-        self.render_voices_to_preamp_out(0, len);
+        self.render_chain(len);
         self.levels_len = if self.levels_on { len } else { 0 };
 
         for (i, sample_slot) in out.iter_mut().enumerate() {
@@ -962,7 +953,7 @@ impl WurliEngine {
             self.speaker.set_character(speaker_char);
             let shaped = self.speaker.process(self.out_buf[i]);
             // User volume is the drawn pot between preamp and power amp and
-            // was applied in render_voices_to_preamp_out. POST_SPEAKER_GAIN is
+            // was applied in render_chain. POST_SPEAKER_GAIN is
             // the rail-to-full-scale mapping (0 dB: ±22 V = ±1.0). No
             // nonlinear ceiling — output peak management belongs in the host
             // host, per the project's scope rules.
@@ -984,9 +975,9 @@ impl WurliEngine {
         self.cleanup_voices();
     }
 
-    /// Render voices through the preamp and write into `self.out_buf[offset..offset+len]`.
-    /// Pulled out so introspection tests can call it without going through the chain.
-    pub(crate) fn render_voices_to_preamp_out(&mut self, offset: usize, len: usize) {
+    /// Render `len` samples of the voices through the preamp, the volume network and the power
+    /// amp into `self.out_buf[..len]` (and the key chain's into `self.key_buf`), at base rate.
+    fn render_chain(&mut self, len: usize) {
         // Sum all active voices
         self.sum_buf[..len].fill(0.0);
         for slot in &mut self.voices {
@@ -1059,100 +1050,86 @@ impl WurliEngine {
             // melange BE integrator inside the power amp not to manufacture
             // high-order harmonics from the harmonic-rich pickup output.
             for i in 0..len {
-                let depth = self.tremolo_depth.next();
-                self.tremolo.set_depth(depth);
-                // The drawn volume network: preamp open-circuit output → R-11
-                // → 10K pot at the user's position → amp input (loaded), with
-                // C-9 against the wiper's source resistance as a one-pole.
-                let vol = self.volume.next();
-                let r11 = self.reed_bar_trim.next();
-                let drive_gain =
-                    self.preamp.open_circuit_output_factor() * tables::volume_pot_gain(vol, r11);
-                #[cfg(test)]
-                let drive_gain = drive_gain * self.test_drive_scale;
-                self.c9_alpha =
-                    Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
-
+                let (drive_gain, c9_alpha) = self.next_controls();
                 let (mut preamp_peak, mut amp_peak) = (0.0f64, 0.0f64);
                 for j in 0..2 {
                     let idx = i * 2 + j;
+                    let x = self.up_buf[idx];
                     if self.key_tap {
-                        // Key chain first: the main chain overwrites up_buf[idx].
-                        let chain = &mut self.key_chain;
-                        let key_pre = chain.preamp.process_sample(self.up_buf[idx]);
-                        chain.c9_state += self.c9_alpha * (key_pre * drive_gain - chain.c9_state);
-                        self.key_up_buf[idx] = chain.power_amp.process(chain.c9_state);
+                        self.key_up_buf[idx] = self.key_chain.step(x, drive_gain, c9_alpha);
                     }
-                    let r_ldr = self.tremolo.process();
-                    self.preamp.set_ldr_resistance(r_ldr);
-                    let preamp_out = self.preamp.process_sample(self.up_buf[idx]);
-                    self.c9_state += self.c9_alpha * (preamp_out * drive_gain - self.c9_state);
-                    let drive = self.c9_state;
-                    #[cfg(test)]
-                    {
-                        self.drive_peak = self.drive_peak.max(drive.abs());
-                        self.drive_sumsq += drive * drive;
-                        self.drive_n += 1;
-                    }
-                    self.up_buf[idx] = self.power_amp.process(drive);
+                    let (preamp_out, amp_out) = self.main_step(x, drive_gain, c9_alpha);
+                    self.up_buf[idx] = amp_out;
                     if levels_on {
                         preamp_peak = preamp_peak.max(preamp_out.abs());
-                        amp_peak = amp_peak.max(self.up_buf[idx].abs());
+                        amp_peak = amp_peak.max(amp_out.abs());
                     }
                 }
                 if levels_on {
-                    self.preamp_level_buf[offset + i] = (preamp_peak * preamp_level_scale) as f32;
-                    self.amp_level_buf[offset + i] = amp_peak as f32;
+                    self.preamp_level_buf[i] = (preamp_peak * preamp_level_scale) as f32;
+                    self.amp_level_buf[i] = amp_peak as f32;
                 }
             }
 
-            self.oversampler.downsample_2x(
-                &self.up_buf[..len * 2],
-                &mut self.out_buf[offset..offset + len],
-            );
+            self.oversampler
+                .downsample_2x(&self.up_buf[..len * 2], &mut self.out_buf[..len]);
             if self.key_tap {
-                self.key_chain.oversampler.downsample_2x(
-                    &self.key_up_buf[..len * 2],
-                    &mut self.key_buf[offset..offset + len],
-                );
+                self.key_chain
+                    .oversampler
+                    .downsample_2x(&self.key_up_buf[..len * 2], &mut self.key_buf[..len]);
             }
         } else {
             for i in 0..len {
-                let depth = self.tremolo_depth.next();
-                self.tremolo.set_depth(depth);
-                let r_ldr = self.tremolo.process();
-                self.preamp.set_ldr_resistance(r_ldr);
-                let preamp_out = self.preamp.process_sample(self.sum_buf[i]);
-                let vol = self.volume.next();
-                let r11 = self.reed_bar_trim.next();
-                let drive_gain =
-                    self.preamp.open_circuit_output_factor() * tables::volume_pot_gain(vol, r11);
-                #[cfg(test)]
-                let drive_gain = drive_gain * self.test_drive_scale;
-                self.c9_alpha =
-                    Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
-                self.c9_state += self.c9_alpha * (preamp_out * drive_gain - self.c9_state);
-                let drive = self.c9_state;
-                #[cfg(test)]
-                {
-                    self.drive_peak = self.drive_peak.max(drive.abs());
-                    self.drive_sumsq += drive * drive;
-                    self.drive_n += 1;
-                }
-                self.out_buf[offset + i] = self.power_amp.process(drive);
+                let (drive_gain, c9_alpha) = self.next_controls();
+                let x = self.sum_buf[i];
+                let (preamp_out, amp_out) = self.main_step(x, drive_gain, c9_alpha);
+                self.out_buf[i] = amp_out;
                 if levels_on {
-                    self.preamp_level_buf[offset + i] =
-                        (preamp_out.abs() * preamp_level_scale) as f32;
-                    self.amp_level_buf[offset + i] = self.out_buf[offset + i].abs() as f32;
+                    self.preamp_level_buf[i] = (preamp_out.abs() * preamp_level_scale) as f32;
+                    self.amp_level_buf[i] = amp_out.abs() as f32;
                 }
                 if self.key_tap {
-                    let chain = &mut self.key_chain;
-                    let key_pre = chain.preamp.process_sample(self.sum_buf[i]);
-                    chain.c9_state += self.c9_alpha * (key_pre * drive_gain - chain.c9_state);
-                    self.key_buf[offset + i] = chain.power_amp.process(chain.c9_state);
+                    self.key_buf[i] = self.key_chain.step(x, drive_gain, c9_alpha);
                 }
             }
         }
+    }
+
+    /// Advance the per-base-rate-sample controls: the tremolo depth, the volume and the trim.
+    /// Returns the drive into the volume network and the C-9 pole's coefficient. The drawn volume
+    /// network: preamp open-circuit output → R-11 → 10K pot at the user's position → amp input
+    /// (loaded), with C-9 against the wiper's source resistance as a one-pole.
+    #[inline]
+    fn next_controls(&mut self) -> (f64, f64) {
+        let depth = self.tremolo_depth.next();
+        self.tremolo.set_depth(depth);
+        let vol = self.volume.next();
+        let r11 = self.reed_bar_trim.next();
+        let drive_gain =
+            self.preamp.open_circuit_output_factor() * tables::volume_pot_gain(vol, r11);
+        #[cfg(test)]
+        let drive_gain = drive_gain * self.test_drive_scale;
+        let c9_alpha =
+            Self::one_pole_alpha(tables::volume_pot_pole_hz(vol, r11), self.os_sample_rate);
+        (drive_gain, c9_alpha)
+    }
+
+    /// One sample of the main chain at the processing rate: the tremolo's shunt, the preamp, the
+    /// C-9 pole and the power amp. Returns the preamp's output and the amp's.
+    #[inline]
+    fn main_step(&mut self, x: f64, drive_gain: f64, c9_alpha: f64) -> (f64, f64) {
+        let r_ldr = self.tremolo.process();
+        self.preamp.set_ldr_resistance(r_ldr);
+        let preamp_out = self.preamp.process_sample(x);
+        self.c9_state += c9_alpha * (preamp_out * drive_gain - self.c9_state);
+        let drive = self.c9_state;
+        #[cfg(test)]
+        {
+            self.drive_peak = self.drive_peak.max(drive.abs());
+            self.drive_sumsq += drive * drive;
+            self.drive_n += 1;
+        }
+        (preamp_out, self.power_amp.process(drive))
     }
 
     fn allocate_voice(&self) -> usize {
@@ -1263,9 +1240,22 @@ impl WurliEngine {
     }
 }
 
-fn ramp_samples_for_rate(sample_rate: f64) -> u32 {
-    // 5 ms equivalent at any rate.
-    ((sample_rate * 0.005) as u32).max(1)
+/// [`FADE_S`] in samples at `sample_rate`, at least one.
+fn fade_samples(sample_rate: f64) -> u32 {
+    ((sample_rate * FADE_S) as u32).max(1)
+}
+
+/// Whether the preamp and power amp run oversampled at `sample_rate`, and the rate they run at.
+fn processing_rate(sample_rate: f64) -> (bool, f64) {
+    let oversample = sample_rate < OVERSAMPLE_BELOW_HZ;
+    (
+        oversample,
+        if oversample {
+            sample_rate * 2.0
+        } else {
+            sample_rate
+        },
+    )
 }
 
 #[cfg(test)]
@@ -1934,7 +1924,7 @@ mod tests {
 
         // The 5 ms fade means the next block starts from where the notes were,
         // not from a step to zero, and the voices are gone within the fade.
-        let fade = (44_100.0f64 * 0.005) as usize;
+        let fade = (44_100.0f64 * FADE_S) as usize;
         let mut out = vec![0.0f32; 4096];
         e.render(&mut out);
         assert!(
