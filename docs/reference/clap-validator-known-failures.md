@@ -1,6 +1,6 @@
 # clap-validator: known failures, and why we do not fix them
 
-**Triaged 2026-09-14.** `clap-validator` reports **4 failures** against our CLAP bundle.
+**Triaged 2026-09-14; the same four and no others on 2026-12-19.** `clap-validator` reports **4 failures** against our CLAP bundle.
 All four were traced to the plugin framework's CLAP wrapper, **not to OpenWurli code**.
 This note exists so the next person to run the validator does not spend a day re-deriving
 that.
@@ -22,7 +22,7 @@ OpenWurli code of any kind. Built from the pinned framework revision and validat
 | `state-reproducibility-buffered` | FAILED | FAILED |
 
 Identical failures, identical signatures. **Nothing here is ours.** Our parameter set is
-plain — six parameters, unique string ids, no `#[persist]` fields, no custom state
+plain — four parameters, unique string ids, no `#[persist]` fields, no custom state
 serialisation, `params()` returns a clone of the one `Arc` — and none of the suspected
 OpenWurli-side mechanisms (per-voice seeding, warm-up state, smoother state, the tremolo
 oscillator's free-running phase) is implicated by the evidence below.
