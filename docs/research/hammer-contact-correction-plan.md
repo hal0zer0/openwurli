@@ -70,6 +70,14 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
       −0.27/−0.11/−0.01 dB, D2-A#2 −0.13/−0.22/−0.06, B2-E3 −0.30/−0.90/−0.68; level −0.6 to −0.8
       dB at A1-A#2 and −1.4 to −1.9 at B2-E3. Reeds 21-64 unchanged in every number. Figures for
       reeds 1-20 from 2026-12-11 to here carry form (a).
+    - *Re-read on form (b), as reports:* the A#2|B2 and E3|F3 steps shrink at every velocity (E3|F3
+      at MIDI 30, 2 s into the note: 6.0 dB, from 17.8 in the build before); what is left at E3|F3
+      is where the bent-up fingers stop, which follows from the recorded lift choice. Criterion 2
+      at C2 through the played law: 5.29 dB against 3.80, passes; C4 unchanged (4.27 against
+      5.48). Check P and the shield: below, beside their earlier readings.
+    - *Then (2026-12-20):* the learned corrections retrained, the output alignment set to +12 dB by
+      its rule (fixed beforehand: v0.9.1's typical loudness under −1 dBTP at the defaults), and
+      the build installed as the main version on the maintainer's word.
   - *Built by* `tools/gen_engine_tables.py` from `tools/data/`; `--check` rebuilds all six files and
     compares them with the crate's (every number equal on the versions it names).
   - *The learned corrections* (off by default) were retrained on this instrument on 2026-12-20, with
@@ -929,6 +937,12 @@ retrain waits" (L293) means ruling 6.
     quarter of the no-shield change at MIDI 64, a sixth at 100 and an eighth at 127, in the
     direction of more H1. The construction does not plausibly account for the shield's effect
     there. On reeds 15-20 the error is as large as the effect, so the effect is unresolved there.
+    *Re-read 2026-12-20 on form (b):* on reeds 15-20 the effect is resolved against the composed
+    law's miss. Each key's law plus or minus that miss against the bent 3D field moves H1 by at
+    most 0.06 / 0.07 / 0.11 dB at MIDI 64 / 100 / 127, against an effect of +0.5 / +0.8-1.5 /
+    +2.8-5.1 dB. Two limits: the effect is quoted from the earlier tables (no unshielded tables
+    exist at 0.51 mm), and the 2D and end-term solve errors are not in this figure. The 4.4 mm
+    decision stands.
   - *The methods review's ruling, which the maintainer holds:* stay at 4.4. The read's best estimate
     is 4.5; for an unknown height the centre minimises the expected error. 6.8 is a bet on the
     camera's unfixed focal length, placed in the direction that helps the sound. Neither the
@@ -1167,6 +1181,13 @@ L13083-13087]
 - **Check P's H8 at C3, MIDI 32:** 0.25 dB over the 3 dB bar, on a component 65.9 dB down; an
   adoption beyond the maintainer's call needs a per-slice evaluation or a ruling. [log
   L16572-16586]
+  - *On form (b) and the 0.51 mm tables (2026-12-20):* the same limit of the single law seen on
+    every bent-finger law so far, H8 at the soft touch more than 30 dB under H1. It was +1.4 to
+    +4.9 dB in the angled test's part 2, +3.25 at C3 on Lift16 and +3.21 at C3 on the branch;
+    now it shows at A1 instead of C3: +5.97 dB in the attack and +3.13 in the tone at MIDI 32
+    (H8 39 dB under H1 on the single law, 33 per slice), gone from MIDI 100 up. C2, C3, B2 and
+    E3 pass (worst H8 +2.36). The fundamental agrees within 0.04 dB. The engine stays on the
+    single law.
 - **Voicing:** Lift16 models a technician-voiced 200A; whether the model needs a voicing stage is
   for both reviews. [log L16716-16718, L15603-15607]
 - **The era:** the maintainer's call on two leads, drawing 201880 (add it to the open request to
