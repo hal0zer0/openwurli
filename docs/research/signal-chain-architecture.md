@@ -10,7 +10,7 @@ Complete specification for a physically-accurate Wurlitzer 200A electric piano p
 2. [Plugin Architecture Overview](#2-plugin-architecture-overview)
 3. [Stage 1: MIDI Input and Voice Allocation](#3-stage-1-midi-input-and-voice-allocation)
 4. [Stage 2: Modal Reed Oscillator (Per-Voice)](#4-stage-2-modal-reed-oscillator-per-voice)
-5. [Stage 3: Hammer Dwell Filter (Per-Voice)](#5-stage-3-hammer-dwell-filter-per-voice)
+5. [Stage 3: Hammer Contact (Per-Voice)](#5-stage-3-hammer-contact-per-voice)
 6. [Stage 4: Attack Noise Burst (removed)](#6-stage-4-attack-noise-burst-removed)
 7. [Stage 5: Per-Note Variation (Per-Voice)](#7-stage-5-per-note-variation-per-voice)
 8. [Stage 6: Electrostatic Pickup (Per-Voice)](#8-stage-6-electrostatic-pickup-per-voice)
@@ -88,7 +88,7 @@ Keypress
 - The preamp sees the combined signal from all reeds simultaneously
 - Polyphonic interaction happens at the electrical level, not the acoustic level
 
-**The pickup's nonlinearity — the reed swinging into the finger band — is the primary source of even harmonics (H2) at normal dynamics.** The model's pickup tap reads H2/H1 ≈ −10 dB at C4 v64 (overlap law, 2026-09), while the preamp at millivolt input levels produces THD < 0.01%. The preamp's asymmetric clipping headroom (2.05V vs 10.9V, ratio 5.3:1) contributes additional H2 at extreme ff dynamics where it enters saturation. Both the pickup and preamp contribute to the characteristic "bark," but the pickup dominates at normal playing levels.
+**The pickup's nonlinearity — the reed swinging into the finger band — is the primary source of even harmonics (H2) at normal dynamics.** The model's pickup tap reads H2/H1 ≈ −13 dB at C4 v64, while the preamp at millivolt input levels produces THD < 0.01%. The preamp's asymmetric clipping headroom (2.05V vs 10.9V, ratio 5.3:1) contributes additional H2 at extreme ff dynamics where it enters saturation. Both the pickup and preamp contribute to the characteristic "bark," but the pickup dominates at normal playing levels.
 
 **Direct coupling between stages is the defining preamp feature.** TR-1 collector connects directly to TR-2 base with no coupling capacitor. This means TR-1's DC operating point sets TR-2's bias. Signal-dependent bias modulation creates compression, transient sag, and velocity-dependent timbral change -- all absent from AC-coupled models.
 
@@ -102,11 +102,12 @@ Keypress
 MIDI note-on (key, velocity, channel, note_id)
   -> Voice Allocator (64 voices, oldest-first stealing, releasing-first preference)
      Per-voice processing (base sample rate):
-       [A] Modal Reed Oscillator (7 modes, Euler-Bernoulli + tip mass)
-       [B] Gaussian Dwell Filter (hammer contact time spectral shaping, sigma=8.0)
+       [A] Hammer Contact (felt hammer integrated from the key's speed into the reed's 7 modes)
+       [B] Modal Reed Oscillator (7 modes, ringing on from the state the hammer left)
        [C] (removed: the attack noise burst, see §6)
-       [D] Per-Note Variation (deterministic +-3 cents freq, +-8% amp)
-       [E] Electrostatic Pickup (field-solved overlap law, capacitive)
+       [D] Per-Note Variation (deterministic +-3 cents)
+       [E] Electrostatic Pickup (one field-solved overlap law per key, capacitive)
+       Level anchor (one gain for every note)
      -> Sum all voices (mono)
 
   Mono shared processing:
@@ -129,7 +130,7 @@ MIDI note-on (key, velocity, channel, note_id)
 | Stage | Linear? | Needs Oversampling? | Rate |
 |-------|---------|-------------------|------|
 | Modal Oscillator | Yes (sinusoidal sum) | No (bandlimited by construction) | Base |
-| Dwell Filter | Yes (amplitude scaling at note-on) | No (runs once) | N/A |
+| Hammer contact | NO (hysteretic felt) | No (integrated at its own step, far above audio rate) | Own step |
 | Pickup | NO (overlap-law nonlinearity, primary H2 source) | No (runs at base rate; harmonics stay within audio band) | Base |
 | Voice Sum | Yes (addition) | No | Base |
 | Preamp Stage 1 | NO (exponential + asymmetric soft-clip) | YES | 2x |
@@ -169,12 +170,13 @@ The plugin accepts both CLAP native note events and MIDI 1.0. CLAP note events c
 ### Note-On Processing
 
 At note-on, the following happens once (not per-sample):
-1. Compute mode frequencies from fundamental and interpolated mode ratios
-2. Apply Gaussian dwell filter to mode amplitudes
-3. Apply per-note variation (deterministic hash)
-4. Compute decay rates
-5. Initialize pickup gap
-6. Optionally: run MLP correction network to adjust parameters
+1. Map MIDI velocity to hammer speed (§5)
+2. Set up the hammer contact for this key, or take the strike from the precomputed cache
+3. Read the reed's mode frequencies and decay multiples from the generated tables, detuned per note
+4. Select the key's pickup law
+5. Optionally: run the MLP correction network to adjust modes 2-6
+
+Notes outside the 200A's 64 keys (MIDI 33-96) are ignored, and velocity 0 is a note-off.
 
 ### Note-Off Processing
 
@@ -188,82 +190,47 @@ At note-off:
 ### Voice Death Detection
 
 A voice is dead and can be freed when:
-- All mode amplitudes < 1e-4 (-80 dB) — applies to both `HELD` and `RELEASING` voices
+- its small-signal output bound falls to an absolute level at the preamp input (`VOICE_GATE_LEVEL`, 1.37e-6 V, about -117 dB), in any state
 - OR damper is active AND release time > 10.0s (safety timeout)
 
 ---
 
 ## 4. Stage 2: Modal Reed Oscillator (Per-Voice)
 
-> **Superseded excitation (hammer-contact revision, 2026-11).** The dwell filter, onset ramp, velocity
-> scaling, mode-amplitude table and analytic mode ratios described in this section retired. The strike is
-> now integrated from the hammer's speed (felt crown, finite-element reed modes) and played out sample by
-> sample: see [hammer-contact-revision.md](hammer-contact-revision.md) §3 and §6.
-
-
-The reed is modeled as 7 exponentially decaying sinusoids. This is physically justified because a cantilevered beam's vibration decomposes into normal modes, each of which rings independently and decays exponentially due to internal steel damping.
+The reed is modeled as 7 exponentially decaying sinusoids. A cantilevered beam's vibration decomposes into normal modes, each of which rings independently and decays through internal damping. The free reed starts from the state the hammer leaves (§5).
 
 ### Why Modal Synthesis (Not DDSP, Not Waveguide)
 
-- **DDSP harmonic oscillator** is strictly harmonic (integer frequency ratios). Wurlitzer reeds have inharmonic mode ratios (6.3x, 17.9x, etc.) from Euler-Bernoulli beam physics with solder tip mass. DDSP cannot represent this.
+- **DDSP harmonic oscillator** is strictly harmonic (integer frequency ratios). Wurlitzer reeds have inharmonic mode ratios (mode 2 at 8-12x, mode 3 at 23-35x) from beam physics with a solder tip mass. DDSP cannot represent this.
 - **Waveguide** is designed for quasi-1D resonators (strings, tubes). A cantilevered beam with a point mass has a complex boundary condition that doesn't map cleanly to delay-line topologies.
 - **Modal synthesis** directly represents each vibration mode as an independent sinusoid with its own frequency, amplitude, and decay. This is the natural basis for Euler-Bernoulli beam physics.
 
 ### Mode Frequencies
 
 ```
-f_mode[m] = f_fundamental * ratio[m] * (1 + variation[m])
+f_mode[m] = f_fundamental * detune(key) * omega[m] / omega[0]
 ```
 
-Mode ratios are computed dynamically per note from the Euler-Bernoulli characteristic equation:
+Each key's mode frequencies and shapes come from a finite-element model of its own reed: free length, width, thickness, grind and solder. They are compiled in (`hammer_tables.rs`, generated by `tools/gen_engine_tables.py` from `tools/data/instrument.json`), scaled so mode 1 sits at the key's equal-tempered pitch. Mode 2 sits at 8-12 times the fundamental, depending on the reed. Which inputs are read from a real instrument and which are guesses is listed in `hammer_tables::INFERRED`.
 
-```
-1 + cos(L)cosh(L) + L*mu*(cos(L)sinh(L) - sin(L)cosh(L)) = 0
-```
+Modes above half the sample rate are not muted. They fold, but the felt hardly excites them: the loudest folded mode on any key is 73 dB below mode 1 at 44.1 kHz and dies within about 0.1 s.
 
-The tip-mass ratio `mu = tip_mass_ratio(midi)` varies per note (heavier solder on bass reeds, lighter on treble). The code solves for eigenvalues numerically and derives ratios from them. Bare beam ratios (6.267, 17.55, 34.39, 56.84) are the minimum; solder mass increases ratios above these values.
+### Mode Amplitudes and Velocity
 
-**Important:** Mode frequencies above 0.45 * sampleRate should be zeroed to prevent aliasing. This primarily affects modes 5-6 at the highest notes.
+There is no amplitude table and no velocity curve. Both come out of the hammer contact (§5): a faster hammer compresses the felt further, the felt stiffens, the contact shortens, and the upper modes are driven harder. Amplitudes are stored relative to mode 1; mode 1's swing at the pickup is carried in millimetres (`Voice::swing_mm`).
 
-### Mode Amplitudes
-
-Base amplitudes (OBM-calibrated, single table for all registers, before dwell filter and velocity scaling):
-
-```
-[1.0, 0.005, 0.0035, 0.0018, 0.0011, 0.0007, 0.0005]
-```
-
-These are OBM-calibrated values derived from OldBassMan 200A recordings. The previous 1/omega_n Euler-Bernoulli values were 20-37 dB too hot vs OBM data. Real Wurlitzer reeds (solder tip mass, non-uniform geometry) suppress upper modes far below ideal beam theory. The characteristic "bark" (H2) comes from the pickup's nonlinearity generating H2 at 2x the fundamental, NOT from physical mode 2 at 6.3x the fundamental.
-
-### Velocity Scaling
-
-Velocity scaling uses a register-dependent exponent: a bell curve centered at MIDI 62 (sigma=15) from 1.3 (extremes) to 1.7 (mid-range), applied as `velMapped = velocity^exp`. This shapes the dynamic response to match the mechanical leverage differences across the keyboard.
-
-Example values at mid-range (exp ~ 1.7):
-- pp (vel=0.3): velMapped = 0.09
-- mf (vel=0.7): velMapped = 0.47
-- ff (vel=0.95): velMapped = 0.91
-
-Timbral brightening at ff comes from two sources that do NOT require per-mode velocity exponents:
-1. Shorter dwell time at ff -> dwell filter passes more upper partials
-2. Pickup nonlinearity -> a larger swing enters the finger band further and generates more harmonics
-
-Per-mode velocity exponents double-count with the dwell filter's velocity-dependent brightening. Do not use per-mode exponents.
+The characteristic second harmonic comes from the pickup's nonlinearity at 2x the fundamental, not from mode 2.
 
 ### Decay
 
 ```
-base_decay = 0.005 * freq^1.22  // with MIN_DECAY_RATE = 3.0 dB/s floor
-decay_rate[m] = base_decay * ratio[m]^2.0          // power-law per-mode scaling (MODE_DECAY_EXPONENT = 2.0)
+base_decay    = max(0.005 * freq^1.22, 3.0)      // dB/s
+decay_rate[m] = base_decay * decay_multiple[m]   // = omega[m] / omega[0], constant Q
 ```
 
-- Base decay rate follows a frequency power law calibrated to OldBassMan 200A recordings (see reed-and-hammer-physics.md Section 5.7)
-- The 3.0 dB/s floor prevents unrealistically long bass sustain
-- Per-mode scaling uses a `ratio^2.0` power law, chosen by ear to cut the mode-2 "plink" short: higher modes (with larger frequency ratios) decay faster. It is unsourced: thermoelastic (Zener) loss is flat, not ∝ ω², above ~75 Hz (reed-and-hammer-physics.md §5.5), and a real 200A's C4 mode 2 rings for seconds
-- This replaces the previous fixed decay scales array `[1.0, 0.20, 0.08, ...]` with a physics-derived power law
-- Higher modes decay faster -> timbre darkens over time (bright attack, sine-like tail)
-
-Calibration target: `base_decay = 0.005 * freq^1.22` with MIN_DECAY_RATE = 3.0 dB/s floor, +/-30% tolerance.
+- The base rate is a power law fitted to ten recordings at an octave-mislabelled pitch, so it is **unverified** (see `tables::fundamental_decay_rate`).
+- Modes 2-7 decay at the fundamental's Q. This is a physics default: how much faster a 200A reed's higher modes decay has not been measured.
+- Mode 1 also loses energy to air drag, which depends on how far the reed swings (`air_drag_tables.rs`, one law per key).
 
 ### Per-Sample Rendering
 
@@ -278,8 +245,8 @@ Calibration target: `base_decay = 0.005 * freq^1.22` with MIN_DECAY_RATE = 3.0 d
 for each sample:
     signal = 0.0
     for each mode m:
-        // Quadrature output: amplitude * sin_state * onset * envelope
-        signal += mode[m].amplitude * mode[m].s * onset * mode[m].envelope
+        // Quadrature output: amplitude * sin_state * envelope
+        signal += mode[m].amplitude * mode[m].s * mode[m].envelope
 
         // Quadrature rotation
         let ci = mode[m].cos_inc   // precomputed cos(2π * freq * dt)
@@ -301,82 +268,45 @@ for each sample:
             let norm = 1.0 / sqrt(mode[m].s² + mode[m].c²)
             mode[m].s *= norm
             mode[m].c *= norm
-
-    // Onset powf branching: exp≈1 direct multiply, exp≈2 squared (avoids powf)
 ```
 
-### Phase Initialization
+### Phases and Attack
 
-Reed starts at zero displacement (hammer imparts velocity, not displacement). All mode phases start at 0. A raised cosine onset ramp models the gradual buildup of reed vibration during hammer contact:
-
-```
-onset_envelope(t) = 0.5 * (1 - cos(PI * t / T_onset))
-```
-
-The onset ramp time `T_onset` is register-dependent: `(periods / f0).max(2ms)`, where `periods` ranges from **1.0 (ff) to 2.0 (pp)** (2026-07: shortened from 2.5/5.0). No upper clamp. The envelope shape is `cosine^(1 + (1-velocity))` -- ff gets a raised cosine, pp gets Hann-squared (softer onset). The physical anchor is the hammer contact (dwell ≈ 0.75 cycle, Miessner): the reed reaches near-peak by the end of contact, ~1 cycle -- so at ff the low bass now **cracks near the strike** (C2 ff ~15 ms) instead of swelling in over ~38 ms, which had made the bass growl fade up rather than hit. Because the ramp is period-scaled, this primarily speeds up the bass; treble already sits at the 2 ms floor and is unchanged. (The earlier "90% at cycle 2.0, matching OBM" target came from room-coupled OBM whose smeared attack over-reads the rise time -- the ear wanted the crack.)
-
-### Attack Overshoot: Let Physics Handle It
-
-With physically accurate 1/omega mode amplitudes, all modes start in-phase at t=0 and upper modes decay faster. The sum of all modes at t=0 is larger than the sustained fundamental-only signal. This naturally produces 2-4 dB overshoot at mf and 4-8 dB at ff without any artificial envelope. The attack character emerges from modal superposition, which is exactly how it works in the real instrument.
-
-Do NOT add an artificial overshoot envelope. If natural overshoot is insufficient, the mode amplitude ratios or dwell filter parameters are wrong.
+Each mode's amplitude and phase at handover are the ones the contact left, so the free reed continues the same motion. There is no onset ramp and no added overshoot: the reed builds up from rest while the felt pushes it.
 
 ---
 
-## 5. Stage 3: Hammer Dwell Filter (Per-Voice)
+## 5. Stage 3: Hammer Contact (Per-Voice)
 
-> **Superseded excitation (hammer-contact revision, 2026-11).** The dwell filter, onset ramp, velocity
-> scaling, mode-amplitude table and analytic mode ratios described in this section retired. The strike is
-> now integrated from the hammer's speed (felt crown, finite-element reed modes) and played out sample by
-> sample: see [hammer-contact-revision.md](hammer-contact-revision.md) §3 and §6.
+The strike is integrated from the hammer's speed (`hammer.rs`). Derivation, evidence and adequacy tests: [hammer-contact-revision.md](hammer-contact-revision.md).
 
-
-The hammer contact time creates a finite-duration force pulse that spectrally shapes the initial mode excitation.
-
-### Dwell Time
+### Velocity to Hammer Speed
 
 ```
-cycles = 0.75 + 0.25 * (1 - velocity)  // Miessner patent: 3/4 to 1 cycle of f0
-t_dwell = cycles / f0                   // clamped [0.3ms, 20ms]
+v = 0.25 * (2.9 / 0.25)^((midi_velocity - 1) / 126)   // m/s, log-linear
 ```
 
-- ff (vel ~0.95): ~0.76 cycles -> short contact, brighter
-- mf (vel ~0.7): ~0.83 cycles
-- pp (vel ~0.3): ~0.93 cycles -> longer contact, darker
-- Clamped to [0.3ms, 20ms] (Miessner patent US 2,932,231)
+A controller convention, not tuned by ear. Below MIDI 1 and above 127 it holds at the ends.
 
-### Force Pulse Shape: Gaussian (NOT Rectangular, NOT Half-Sine)
+### The Contact
 
-**This is critical.** The choice of force pulse model determines the spectral envelope of mode excitation:
-
-| Model | Spectral Envelope | Nulls? | Appropriateness |
-|-------|------------------|--------|-----------------|
-| Rectangular pulse | sinc: `abs(sin(pi*f*T)/(pi*f*T))` | 40-60 dB deep at integer f*T | WRONG. No real hammer has a perfectly rectangular force profile. The deep nulls forced 20x mode amp compensation in the previous project, which destroyed attack transients. |
-| Half-sine pulse | `abs(cos(pi*f*T)) / abs(1-(2*f*T)^2)` | Nulls at f*T = 1.5, 2.5, 3.5... | REJECTED. Although closer to felt physics, the nulls near f*T = 2.5 and 3.5 cause mode 2 attenuation to swing from -3 dB to -40+ dB depending on velocity and note, creating the same instability as the sinc model. |
-| Gaussian pulse | `exp(-dwell_arg^2 / (2 * sigma^2))` | NO nulls, monotonic rolloff | CORRECT for felt-tipped hammer. Smooth, progressive attenuation of upper modes. No artifacts. |
-
-**Use the Gaussian model with sigma = 8.0:**
+A point-mass hammer (4.47, 4.56 and 4.02 g at the felt in the bass, middle and treble) meets the reed through a round felt crown sampled at 81 points along the reed, centred at about 45 % of the free length. Each point follows Stulov's hereditary felt law:
 
 ```
-sigma_sq = 8.0^2  // = 64.0; sigma^2 in (f*T)^2 units
-dwell_arg = freq[m] * t_dwell  // dimensionless f*T product
-dwell_filter = exp(-dwell_arg^2 / (2 * sigma_sq))
-
-// Normalize to fundamental
-if m == 0:
-    dwell_filter_f0 = dwell_filter
-    attenuation = 1.0
-else:
-    attenuation = dwell_filter / dwell_filter_f0
+f = K / (1 - eps) * (g - eps * h),   g = delta^q while delta > 0   // h: the felt's memory of g
 ```
 
-The Gaussian sigma parameter controls how aggressively upper modes are attenuated. Larger sigma = more upper modes pass through = brighter overall timbre.
+Past half the felt's thickness a point stiffens toward a wall. The reed moves in its 7 finite-element modes, gravity pulls the hammer back, and the integration ends when the hammer is leaving and out of reach.
 
-With sigma=8.0, attenuation at mf (C4, t_dwell=1.9ms) is: mode 2 = -0.8 dB, mode 3 = -6.4 dB, mode 4 = -25.6 dB. This preserves mode 3's "metallic clang" contribution while rolling off negligible higher modes. See reed-and-hammer-physics.md Sections 4.3.3-4.3.4 for the full analysis.
+Each output sample during the contact is the reed's displacement at the pickup, in mm. When the hammer is gone the free oscillators (§4) take over at that sample, in exactly that state. A note-off during the contact damps the reed as soon as it is free.
 
-### Why Normalization to Fundamental Matters
+### Precomputed Strikes
 
-Without normalization, the dwell filter would also attenuate the fundamental, changing the overall volume with velocity. Normalizing to the fundamental ensures mode 0 always passes at unity, and the filter only shapes the relative amplitudes of upper modes.
+Integrating a contact on the top keys is costly. The plugin builds every key x MIDI velocity in the background at start-up (`strike_cache.rs`); until that is ready, and for velocities between MIDI steps, strikes integrate live. Cached and live strikes are bit-identical.
+
+### The One Control
+
+`CalibrationConfig::hammer_contact_scale` (0.5-2, shipping 1.0) multiplies the felt's contact time by changing its stiffness. The plugin does not expose it; library hosts can.
 
 ---
 
@@ -391,7 +321,7 @@ cured by softening hard hammer felt) doesn't say whether it is heard through the
 A physics review then found no path that puts a short broadband burst into the pickup signal. The
 impact reaches the pickup as the reed's own modal motion, and microphonic motion of the comb sits
 about 40 dB down, locked to the note. The burst was removed; the hammer now shapes the attack
-through the reed's modes (the dwell filter and onset ramp).
+through the reed's modes (§5).
 
 The burst also caused the chord-attack voice-step cusps fixed in 0.5.0: its first sample stepped to
 full level, and simultaneous voices summed the steps. A 16-sample fade-in eliminated that step.
@@ -405,12 +335,11 @@ Real Wurlitzers have per-note personality from manufacturing tolerance: solder p
 ```
 // Deterministic hash seeded by note number (NOT random per strike)
 freq_detune = 1.0 + hash(key) * 0.00173     // +/-3 cents fundamental detuning
-amp_variation[m] = 1.0 + hash(key, m) * 0.08 // +/-8% per mode
 ```
 
 - Fundamental IS detuned: +/-3 cents (0.00173 ratio), matching factory tuning tolerance per US Patent 2,919,616 (Miessner, 1960)
 - No per-mode frequency spread — only the fundamental is detuned (applied as a multiplier to all mode frequencies via the detuned fundamental)
-- All modes get +/-8% amplitude variation
+- No amplitude variation: the strike sets every mode's amplitude (the old +/-8 % scatter retired with the amplitude table)
 - Hash function must be deterministic: same note always gets same variation
 
 ---
@@ -434,7 +363,13 @@ The per-reed constant-charge approximation is a defensible engineering tradeoff 
 
 ### Overlap Pickup Law (2026-09 revision)
 
-The 200A pickup is a through-slot comb: each reed swings between two fingers across a small side clearance, resting just outside the finger band (about a sheet of paper; bass reeds below it, treble reeds above). Capacitance follows the reed-to-finger **overlap**, fringe-rounded at the band edges. It is a field-solved table per keyboard section, not the parallel-plate `C₀/(1−y)` used before. Full spec: [pickup-overlap-law.md](pickup-overlap-law.md).
+The 200A pickup is a through-slot comb: each reed swings between two fingers across a small side clearance, resting just outside the finger band (about a sheet of paper; bass reeds below it, treble reeds above). Capacitance follows the reed-to-finger **overlap**, fringe-rounded at the band edges. It is a field-solved table, not the parallel-plate `C₀/(1−y)` used before. Full spec: [pickup-overlap-law.md](pickup-overlap-law.md).
+
+Every key has its own law (`pickup::engine_law_for`), built in three steps:
+
+1. **The section's field solve** (`pickup_tables.rs`; reeds 1-14, 15-20, 21-42, 43-64): the fingers' total charge, under the grounded reed bar shield, corrected for the fingers' finite length by a 3D solve.
+2. **Bent-up bass fingers** (`pickup_voiced_tables.rs`, reeds 1-20): the section's law averaged along fingers whose free ends are raised 1/16 in, the service manual's remedy for a loud note.
+3. **The solder lump** (`pickup_lump_tables.rs`): the reed's tuning solder swings through the fingers with it.
 
 ```rust
 // u = penetration past the near finger face (mm); rest sits just outside the band
@@ -445,27 +380,25 @@ let s = law.eval(u) - c_rest;
 // (exact trapezoidal discretization — see pickup.rs)
 ```
 
-The reed enters the band on one half of its swing only, so the source is strongly one-sided and even harmonics dominate. At the pickup tap for C4 (after the HPF), H2/H1 is −27 dB at v20, −10 dB at v64, −7 dB at v100 and −6.5 dB at v127. The law is linear in swing up to about 0.45 mm, so bark grows with how deep the reed enters the band, not with a singularity.
+The reed enters the band on one half of its swing only, so the source is strongly one-sided and even harmonics dominate. At the pickup tap for C4 (after the HPF, 250-500 ms), H2/H1 is −15 dB at v20, −13 dB at v64, −15 dB at v100 and −4 dB at v127 (`preamp-bench h2-audit`, 2026-12-19). It does not rise steadily with velocity: a hard-struck reed swings past the law's peak and folds.
 
-### Swing Scale
+### Swing
 
-Per-note ff swing at the pickup (mm) = `tables::pickup_swing_mm(midi)`, a **PROVISIONAL** table from a bottom-up hammer-impact model (reed mass and frequency per note; hammer mass, ff hammer speed from the service manual's action dimensions, restitution and contact factor at the geometric centre of their bands). The velocity curve scales it down from ff.
+Mode 1's swing at the pickup is whatever the hammer contact gives. At MIDI 64 / 127, mm:
 
 ```
-A1 0.99 mm | C3 0.95 | E3 0.88 || F3 1.25 | C4 1.19 | C5 0.82 | C6 0.45 | C7 0.22
-(bass: Rule B stopgap inside the fundamental-swell bound, see pickup-overlap-law.md §8;
- band ends carried alongside)
+A1 2.78 / 9.49 | C3 2.42 / 8.27 | E3 1.91 / 6.65 || F3 1.07 / 3.71 | C4 0.95 / 3.29
+C5 0.39 / 1.16 | C6 0.09 / 0.38 | C7 0.01 / 0.17
 ```
 
-It replaced the recording-fitted `DS_AT_C4 × compliance^0.75` scaling, whose C4 anchor (0.45 mm) sat below every plausible hammer-physics combination. The velocity curve is still recording-fitted and goes with the excitation revision (hammer–felt contact integration).
+The tables reach far enough that every strike at any felt setting stays on solved data (`test_every_strike_stays_inside_the_solved_law`).
 
 ### Parameters
 
 | Parameter | Default | Purpose |
 |-----------|---------|---------|
-| `pickup_swing_mm` | per note (C4 1.19 mm) | Provisional ff swing at the pickup, bottom-up; replaced by bench measurements |
 | `PICKUP_REST_OFFSET_MM` | 0.085 | Rest offset outside the finger band (0.07–0.10 mm evidence band) |
-| Section laws | bass 1–20, middle 21–42, treble 43–64 | Field-solved C(u), generated by `tools/pickup_field2d.py` |
+| Laws | one per key | Field solves in `tools/data/pickup_solves.json` and `pickup_lump_solves.json`, built into tables by `tools/gen_engine_tables.py` |
 | `PICKUP_SENSITIVITY` | 1.8375 V | V_pol · C_REED0 / C_TOTAL = 147 · 3/240 |
 | `PICKUP_FC` | ≈880 Hz | One-pole fit to the drawn input network (C_TOTAL + C-2) |
 
@@ -487,7 +420,7 @@ This matches the real 200A topology: all reeds sum into one pickup plate, produc
 
 ### Signal Level After Summation
 
-At mf with a single voice, the summed output is approximately 0.05-0.15 (arbitrary units). With 6 voices (chord), the sum is 0.3-0.9. These levels need to be scaled to the correct range for the preamp input.
+Each voice ends in the level anchor (`tables::anchor_gain`, −34.72 dB), one gain for every note: a 200A has no per-note gain, so the keyboard's balance is whatever the strike and the pickup produce. The sum is therefore already in volts at the preamp input: C4 at MIDI 100 is 4.8 mV RMS over 100-400 ms. How the anchor is held is in [parameter-tuning-guide.md](../reference/parameter-tuning-guide.md).
 
 ---
 
@@ -513,7 +446,7 @@ The oversampler uses allpass IIR filters (custom Rust implementation in `oversam
 
 ### Input Drive
 
-The DkPreamp receives the voice summation output directly. Because the DK method models the full circuit with physical component values, no artificial input drive scaling is needed -- the circuit's gain, impedances, and nonlinear behavior emerge naturally from the MNA equations. The voice output is scaled by `output_scale()` (physics-based, computed from displacement scale and pickup geometry) to approximate millivolt-level signals before entering the preamp.
+The DkPreamp receives the voice summation output directly. Because the DK method models the full circuit with physical component values, no artificial input drive scaling is needed -- the circuit's gain, impedances, and nonlinear behavior emerge naturally from the MNA equations. The level anchor (§9) has already placed the voices at millivolts.
 
 ### Preamp Circuit Model
 
@@ -544,9 +477,9 @@ light = led_light_law(i_led(osc_taps))   // 0..1, LED conducts forward only
 ```
 // Exponential smoothing with asymmetric time constants
 if led_drive > ldr_envelope:
-    coeff = exp(-1 / (0.003 * sample_rate))  // 3ms attack (LED on -> resistance drops fast)
+    coeff = exp(-1 / (0.0025 * sample_rate)) // 2.5ms attack (LED on -> resistance drops fast)
 else:
-    coeff = exp(-1 / (0.050 * sample_rate))  // 50ms release (LED off -> resistance recovers slowly)
+    coeff = exp(-1 / (0.035 * sample_rate))  // 35ms release (LED off -> resistance recovers slowly)
 
 ldr_envelope = led_drive + coeff * (ldr_envelope - led_drive)
 ```
@@ -599,7 +532,7 @@ Because the tremolo modulates the preamp's emitter feedback (via the LDR shunt a
 
 ### DECISION: Model as Real Attenuator Between Preamp and Power Amp
 
-In the real 200A, the 3K audio-taper volume potentiometer sits between the preamp output and the power amplifier input. The plugin must place the volume control at this exact point in the signal chain — NOT as a final output gain.
+In the real 200A, the 10K volume potentiometer sits between the preamp output and the power amplifier input. The plugin must place the volume control at this exact point in the signal chain — NOT as a final output gain.
 
 **Why placement matters on the real instrument:** at low pot settings the power amp input drops into the crossover region and the distortion character changes (more odd harmonics from the Class AB dead zone).
 
@@ -611,7 +544,7 @@ drive  = v_oc * volume_pot_gain(vol)                         // R-9 → R-11 →
 output = speaker(power_amp(drive)) * POST_SPEAKER_GAIN       // PSG = 0 dB: rail = full scale
 ```
 
-`volume_pot_gain` (tables.rs) uses R-11 at mid-travel and a standard 15 %-at-center audio taper, both assumptions pending a bench measurement. Consequence: the amp's operating point follows the pot as on the instrument — the crossover residual is proportionally larger at low settings and the clip knee is reachable at full pot with a hot R-11. From 2026-04-26 to 2026-09-23 the drive was pinned at 0.25 and user volume was a post-speaker multiplier; that departure from the drawing was retired on the maintainer's ruling after the 2026-09-22 external circuit review (output-stage §3.2 has the history).
+`volume_pot_gain` (tables.rs) uses R-11 at 17.2K (carried over from the Model 200's factory calibration) and a standard 15 %-at-center audio taper, both assumptions pending a bench measurement. Consequence: the amp's operating point follows the pot as on the instrument — the crossover residual is proportionally larger at low settings and the clip knee is reachable at full pot with a hot R-11. From 2026-04-26 to 2026-09-23 the drive was pinned at 0.25 and user volume was a post-speaker multiplier; that departure from the drawing was retired on the maintainer's ruling after the 2026-09-22 external circuit review (output-stage §3.2 has the history).
 
 ---
 
@@ -759,31 +692,27 @@ This section traces signal levels through the entire chain. Note: the DkPreamp u
 ### Plugin Signal Levels (Current)
 
 The power amp is driven through the drawn volume network. Measured with the
-engine's drive-headroom probe (`power_amp_drive_headroom_probe`, 2026-11-21:
+engine's drive-headroom probe (`power_amp_drive_headroom_probe`, 2026-12-19:
 MLP off, speaker bypassed, tremolo depth 1, worst strike phase, R-11 (engine
 setting) at its 17.2K default): at the default pot position (0.80), single ff
-notes 12–20 mV peak at the amp input (3.7–6.2 % of the 319 mV clip input) and
-a worst-phase ff chord 52 mV (16 %); at vol 1.0, 17–28 mV single (5.2–8.6 %)
-and 72 mV chord (23 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
+notes 15–29 mV peak at the amp input (4.6–9.1 % of the 319 mV clip input) and
+a worst-phase ff chord 63 mV (20 %); at vol 1.0, 20–41 mV single (6.4–12.7 %)
+and 88 mV chord (28 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
 22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +14 dB
-output alignment after the engine (0.9.0, see output-stage.md). *Rows marked †
-are 2026-09-23 figures that predate the 0.9.0 pickup overlap law (ff 5–9 dB
-lower); the others are 2026-11-21.*
+output alignment after the engine (see output-stage.md).
 
 | Point in Chain | Level | Notes |
 |---------------|-------|-------|
-| Single voice, mf † | ~0.05-0.15 | After pickup |
-| 6-voice chord, ff † | ~0.3-0.9 | Sum of voices |
-| After output_scale() † | target_db=-35 dBFS | Into DkPreamp |
-| After preamp † | ~50 mV RMS (C4 ff) | ≈14 dB closed-loop gain at the idle shunt |
-| After the volume network, vol 0.80 (default) | 3.3–5.0 mV RMS single ff, 10.0 mV RMS ff chord | peaks at 3.7–6.2 % / 16 % of the 319 mV clip input |
-| After the volume network, vol 1.0 | 4.5–7.0 mV RMS single ff, 13.9 mV RMS ff chord | peaks at 5.2–8.6 % / 23 % of the clip input (R-11 17.2K) |
-| After power amp † | ~0.5 V RMS single ff at the default (69×) | Clean; crossover residual proportionally larger at low drive |
+| After the level anchor, into the preamp | 4.8 mV RMS, C4 v100 | One gain for every note |
+| After the preamp | ≈14 dB closed-loop gain at the idle shunt | |
+| After the volume network, vol 0.80 (default) | 2.3–5.5 mV RMS single ff, 11.0 mV RMS ff chord | peaks at 4.6–9.1 % / 20 % of the 319 mV clip input |
+| After the volume network, vol 1.0 | 3.2–7.7 mV RMS single ff, 15.4 mV RMS ff chord | peaks at 6.4–12.7 % / 28 % of the clip input (R-11 17.2K) |
+| After power amp | 69× | Clean; crossover residual proportionally larger at low drive |
 | After speaker | physics-level output | speaker character defaults to 0 (true passthrough) |
-| Output (22 V rail = 0 dBFS) | −24.1 to −28.6 dBFS peak single ff, −15.9 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
+| Output (22 V rail = 0 dBFS) | −21.1 to −26.8 dBFS peak single ff, −13.8 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
 
-Polyphonic headroom (measured 2026-11-21, six-note ff chord, worst tremolo phase, speaker off):
-- −15.9 dBFS peak at the default pot position (0.80); −13.0 at full volume; −5.6 at full volume with R-11 at 0 Ω (53 % of the amp's clip input; before the 0.9.0 overlap law this setting reached the rail)
+Polyphonic headroom (measured 2026-12-19, six-note ff chord, worst tremolo phase, speaker off):
+- −13.8 dBFS peak at the default pot position (0.80); −10.9 at full volume; −3.5 at full volume with R-11 at 0 Ω (65 % of the amp's clip input)
 
 ---
 
@@ -832,11 +761,11 @@ However, ADAA requires the nonlinear function to have a closed-form antiderivati
 
 ### Modal Oscillator
 
-The oscillator is alias-free by construction: each mode is a pure sinusoid at a known frequency. Modes above 0.45 * sampleRate are zeroed at note-on. No anti-aliasing required.
+Each mode is a pure sinusoid at a known frequency. Modes above half the sample rate fold, at 73 dB or more below mode 1 and for about 0.1 s (§4), so no anti-aliasing is applied.
 
 ### Pickup Nonlinearity
 
-The pickup law generates significant even harmonics (H2/H1 ≈ −10 dB at C4 mf) but these are low-order harmonics within the audio band. Since the pickup operates at the base sample rate and its harmonic content is bounded by the reed's modal frequencies, aliasing is not a concern (checked 2026-09: pickup harmonics identical at 44.1 and 176.4 kHz to 0.1 dB).
+The pickup law generates significant even harmonics (H2/H1 ≈ −13 dB at C4 mf) but these are low-order harmonics within the audio band. Since the pickup operates at the base sample rate and its harmonic content is bounded by the reed's modal frequencies, aliasing is not a concern (checked 2026-09: pickup harmonics identical at 44.1 and 176.4 kHz to 0.1 dB).
 
 ### Preamp
 
@@ -890,7 +819,7 @@ At 44.1 kHz, the 2x oversampler runs at 88.2 kHz. The pickup RC HPF (~880 Hz) at
 
 The plugin also applies a fixed +14 dB output alignment (`OUTPUT_ALIGNMENT_DB`) after the engine. R-11 (reed-bar volume trim) is an engine setting, not a plugin parameter.
 
-All other parameters (decay rates, pickup gap, preamp component values, mode amplitudes, velocity curve, attack overshoot) are hardcoded internally based on physical circuit analysis and OBM calibration data. They are not exposed to the user.
+Everything else (the reeds, hammer, felt, pickup laws, decay rates and circuit values) is fixed internally and not exposed to the user.
 
 ### Internal Constants (Not Exposed)
 
@@ -899,7 +828,7 @@ All other parameters (decay rates, pickup gap, preamp component values, mode amp
 | DC block | N/A | Handled internally by DK preamp |
 | Speaker HPF (authentic) | 30 Hz, Q=0.75 | Subsonic only (2026-07; the 95 Hz cabinet roll-off moved to the downstream host) |
 | Speaker LPF (authentic) | 5500 Hz, Q=0.707 | Cone breakup (was 7500 Hz; calibrated at the octave-mislabelled OBM pitch — unverified) |
-| Dwell sigma^2 | 64.0 | Gaussian dwell filter width (sigma=8.0) |
+| Level anchor | −34.72 dB | The one gain after the pickup (`CalibrationConfig::target_db`) |
 | kNumModes | 7 | Modal oscillator mode count |
 | kMaxVoices | 64 | Maximum simultaneous voices (matches real 200A key count) |
 
@@ -1013,10 +942,10 @@ When a voice is stolen:
 Key failure patterns from the previous project (40+ tuning rounds without convergence):
 
 1. **No fudge factors.** Every parameter must trace to a physical quantity. If a compensation knob is needed, find and fix the underlying modeling error.
-2. **Gaussian dwell filter only.** Sinc (rectangular pulse) and half-sine models have deep spectral nulls that forced 20x mode amplitude compensation, destroying the attack-to-sustain ratio.
+2. **Integrate the strike; don't filter for it.** Rectangular and half-sine force pulses have deep spectral nulls that forced 20x mode amplitude compensation. A Gaussian stand-in avoided those but still needed hand-set amplitudes, an onset ramp and a velocity curve. The integrated contact (§5) replaced all of them.
 3. **Miller cap polarity matters.** The cap provides MORE feedback at HF (low impedance), LESS at LF. Inverting this breaks register-dependent distortion.
 4. **No artificial drive scaling.** The DkPreamp uses physical component values. If the sound is wrong, fix the circuit model, not the input scaling.
-5. **No per-mode velocity exponents.** They double-count with the dwell filter's velocity-dependent brightening. Use a single register-dependent exponent (1.3-1.7).
+5. **No velocity curve.** MIDI velocity is a hammer speed; level and brightness follow from the contact.
 6. **DAW state override.** Changing parameter defaults requires users to re-add the plugin. Consider a version check in `stateLoad()`.
 
 ---
@@ -1079,11 +1008,11 @@ Key failure patterns from the previous project (40+ tuning rounds without conver
 
 ### Our Advantage as Open Source Physical Model
 
-1. **No velocity layers** -- continuous register-dependent velocity curve with pickup nonlinearity providing natural timbral transition
+1. **No velocity layers** -- every velocity is its own integrated strike, with the pickup nonlinearity providing natural timbral transition
 2. **True half-damping** -- the progressive damper model supports partial key release
 3. **Open source + Linux** -- no iLok, no 80 GB download, full source access
 4. **CLAP native** -- forward-looking plugin format
-5. **Tiny install** -- the entire plugin is < 1 MB
+5. **Tiny install** -- the entire plugin is about 3 MB
 6. **Customizable** -- users can modify the preamp model, speaker, tremolo
 
 ---

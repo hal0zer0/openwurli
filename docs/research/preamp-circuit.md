@@ -370,7 +370,7 @@ Consequences:
   deck measurements and stand; the solver cannot reproduce them.
 - The in-code comment claiming "the circuit topology and NR solver naturally constrain the
   operating point" is true only below the knee, and should not be read as a clipping model.
-- **Not audible today**: the shipping chain applies `output_scale` ahead of the preamp, so it
+- **Not audible today**: the shipping chain applies the level anchor ahead of the preamp, so it
   sees millivolts — ~40 dB below TR-2's threshold, and roughly two orders of magnitude below
   the divergence onset. This is a measurement-capability limit, not a playing defect.
 - Any bench that drives the preamp directly from the pickup bus (the bark audit does) must

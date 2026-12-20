@@ -1,6 +1,13 @@
 # Reed and Hammer Physics: Wurlitzer 200/200A
 
-Comprehensive physical reference for Wurlitzer 200/200A reed and hammer mechanics.
+Physical reference for Wurlitzer 200/200A reed and hammer mechanics.
+
+> **The model changed in 0.10.0.** Where this document says what "the code", "deployed" or "implemented"
+> does (base mode amplitudes, the dwell filter, `MODE_DECAY_EXPONENT`, `tip_mass_ratio`, velocity
+> exponents), it describes the model before that. The strike is now integrated from the hammer's speed
+> into finite-element reed modes, and modes 2-7 decay at the fundamental's Q: see
+> [signal-chain-architecture.md](signal-chain-architecture.md) §4-5 and
+> [hammer-contact-revision.md](hammer-contact-revision.md). The physics and sources here still stand.
 
 > **See also:** [Pickup System](pickup-system.md) (reed-to-signal transduction), [Calibration and Evaluation](../reference/calibration-and-evaluation.md) (spectral targets and test methodology)
 

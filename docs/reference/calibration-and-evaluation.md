@@ -6,6 +6,11 @@ This document provides concrete, source-attributed calibration data and evaluati
 
 > **See also:** [Reed and Hammer Physics](../research/reed-and-hammer-physics.md) (modal synthesis parameters), [Signal Chain Architecture](../research/signal-chain-architecture.md) (overall DSP spec), [DK Preamp Derivation §13](../research/dk-preamp-derivation.md) (preamp validation)
 
+> **The model changed in 0.10.0.** Statements here about what "the deployed code" does with mode ratios,
+> mode amplitudes, decay exponents and velocity describe the model before that. The current model is in
+> [Signal Chain Architecture](../research/signal-chain-architecture.md) §4-5 and §8, and what can be
+> adjusted is in the [Parameter Tuning Guide](parameter-tuning-guide.md).
+
 CRITICAL CONTEXT: A previous iteration of this project achieved good FFT-derived metrics (H2>H3 compliance, decay rates within range, spectral centroid targets met) but sounded terrible to human listeners. This document addresses why that happened and how to prevent it.
 
 ---

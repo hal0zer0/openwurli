@@ -23,13 +23,13 @@ use params::OpenWurliParams;
 /// hosts, which own their own level staging.
 ///
 /// At the rail reference the plugin was ~20 dB quieter than typical
-/// instruments (jazz MIDI at the defaults peaked −20..−24 dBFS, active RMS
-/// −40..−43), more than many DAW faders can make up. +14 dB puts those
-/// peaks at −6..−10 dBFS. Like the real amp, there is no over-protection:
-/// the engine's worst case (six-note ff chord, worst tremolo phase, full
-/// volume and depth) peaks at −13.0 dBFS at the rail reference, so ≈ +1.0 dBFS
-/// here (`power_amp_drive_headroom_probe`, 2026-11-21). Downstream gain is the
-/// user's.
+/// instruments, more than many DAW faders can make up. With +14 dB, twelve
+/// jazz and ragtime MIDI files at the defaults peak at −9..−1.5 dBFS (median
+/// −5; active RMS −20..−28; 2026-12-19, about 2 dB louder than v0.9.1). Like
+/// the real amp, there is no over-protection: the engine's worst case (six-note
+/// ff chord, worst tremolo phase, full volume and depth) peaks at −10.9 dBFS at
+/// the rail reference, so ≈ +3 dBFS here, and ≈ 0 dBFS at the default volume
+/// (`power_amp_drive_headroom_probe`). Downstream gain is the user's.
 ///
 /// Anchor-dependent: these figures hold at the current reed-bar level anchor
 /// (`tables` target_db). If a bench reading raises it, full-volume chords

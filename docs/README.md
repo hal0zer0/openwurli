@@ -19,8 +19,10 @@ Circuit analysis, physics models, and DSP derivations for the 200A signal chain.
 | [DK Preamp Derivation](research/dk-preamp-derivation.md) | Discretization-K method: 9-node MNA on the drawn topology, trapezoidal discretization, Sherman-Morrison |
 | [Output Stage](research/output-stage.md) | Power amplifier, tremolo/LDR feedback, speaker cabinet model |
 | [Pickup Overlap Law](research/pickup-overlap-law.md) | The shipping pickup law: through-slot comb geometry, field-solved C(u) tables, numerics and resolution limits |
+| [Hammer Contact](research/hammer-contact-revision.md) | The shipping strike: felt hammer, finite-element reeds, how the contact is integrated and tested (a long working record) |
+| [Correction Plan](research/hammer-contact-correction-plan.md) | The 0.10.0 corrections to the strike, reeds and pickup, with the evidence for each and the known mismatches |
 | [Pickup System](research/pickup-system.md) | Electrostatic pickup: RC network, capacitive coupling (its 1/(1-y) geometry sections are superseded by the overlap law) |
-| [Reed and Hammer Physics](research/reed-and-hammer-physics.md) | Modal synthesis: Euler-Bernoulli beam theory, tip mass, dwell filter (the excitation sections are superseded by the hammer-contact revision) |
+| [Reed and Hammer Physics](research/reed-and-hammer-physics.md) | Reed and hammer mechanics: beam theory, tip mass, damping (its excitation and mode-amplitude sections describe the model before 0.10.0) |
 | [Reed Pitch: Glide and Clamp](research/reed-clamp-glide.md) | Why the random pitch jitter was removed; the measured (unmodelled) pitch glide |
 
 ## Reference (`reference/`)
@@ -33,5 +35,5 @@ AI assistants alike.
 |----------|-------------|
 | [Calibration and Evaluation](reference/calibration-and-evaluation.md) | OBM recording analysis, spectral targets, evaluation methodology |
 | [SPICE-Rust Mapping](reference/spice-rust-mapping.md) | SPICE-to-Rust translation guide: node map, discretization, bug archaeology |
-| [Parameter Tuning Guide](reference/parameter-tuning-guide.md) | Parameter interaction chains, calibration workflow, sensitivity analysis |
+| [Parameter Tuning Guide](reference/parameter-tuning-guide.md) | What can be changed in the voice, what each change moves, and how to measure it |
 | [clap-validator Known Failures](reference/clap-validator-known-failures.md) | Triage of the CLAP validator failures (traced to the framework wrapper) |

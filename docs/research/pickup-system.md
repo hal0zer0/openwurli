@@ -95,9 +95,7 @@ Multiple Miessner and Andersen patents specify the pickup electrode position alo
 
 This position (0.78L from the clamp = 0.22L from the tip) corresponds to the **node of the 2nd partial** for a bare cantilever beam. Placing the pickup at this node strongly suppresses the inharmonic 2nd partial (at 6.27x the fundamental), which would otherwise produce dissonant overtones.
 
-**Discrepancy with current model:** The OpenWurli spatial coupling code (`tables.rs:spatial_coupling_coefficients()`) integrates mode shapes over the last 6mm at the reed tip (`PLATE_ACTIVE_LENGTH_MM = 6.0`), placing the pickup at xi=[0.92, 1.0] — the **antinode** of mode 2, not its node. At the tip, mode 2 is at maximum amplitude and couples strongly.
-
-**Resolution (open question):** The 200/200A production reed bar has a comb construction where the reed tip enters a slot. The physical geometry places the pickup electrode at or very near the free end. The 0.22L patent specification may describe an ideal that was not achieved in the mass-production design, or it may describe the effective center of the pickup face (which could be inset from the tip). Without direct measurement of a disassembled 200A reed bar, this discrepancy remains unresolved. Since the OBM-calibrated `BASE_MODE_AMPLITUDES` already embed the correct per-mode energy (including whatever spatial coupling the real pickup provides), this primarily affects the physical interpretation, not the sound.
+**What the model does:** the 200A's reed bar is a comb, and the reed's tip enters its slot, so the model reads each mode's shape averaged over the pickup's finger region at the tip (`phi_pickup` in `hammer_tables.rs`), where mode 2 is near its maximum, not its node. Whether the patent's 0.22L position was ever used in production is open; nobody has measured it on a 200A reed bar.
 
 **Pickup face geometry (US 2,966,821):** The pickup face can be rectangular (horizontal:vertical limited to 3:1), square, or circular. Rectangular faces produce stronger signals; square faces "flatten peak tops." Maximum angular deviation between pickup face and reed plane: approximately 11-18 degrees in production.
 

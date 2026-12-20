@@ -9,6 +9,14 @@
 > **T** technician, first-hand observation on a real 200A · **S** secondary/practitioner text ·
 > **D** read off a photo or video frame · **G** guess, bounded by argument only.
 
+> **Since 0.10.0:** the swing and velocity curve in §7-8 (`pickup_swing_mm`, `velocity_scurve`,
+> `output_scale`) are retired; the swing is now what the integrated hammer strike gives. The laws were
+> re-solved with the fingers' total charge, their finite length and the reed bar shield, and each key
+> reads its own law with its solder lump: see
+> [signal-chain-architecture.md](signal-chain-architecture.md) §8 and
+> [hammer-contact-correction-plan.md](hammer-contact-correction-plan.md). §7-8 stay as the record of
+> why the old swing had to go.
+
 ## 1. What changed and why
 
 The shipping pickup (`crates/openwurli-dsp/src/pickup.rs`) models the reed as one plate of a

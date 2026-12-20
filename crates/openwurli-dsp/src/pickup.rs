@@ -14,11 +14,14 @@
 //! `1/(1-y)` — that law assumed a plate facing the reed across a gap, which the
 //! 200A does not have.
 //!
-//! The law `C(u)` (u = penetration past the near finger face, mm) is a 2D field
-//! solve of the cross-section per measured reed range (reed width and side
-//! clearance per range 1-14 | 15-20 | 21-42 | 43-64; finger thickness
-//! changes at reeds 20|21 and 42|43), compiled in as a C2 cubic spline
-//! ([`PickupLawTable`], `pickup_tables.rs`). Spec, evidence and numerics:
+//! The law `C(u)` (u = penetration past the near finger face, mm) starts from a
+//! 2D field solve of the cross-section per measured reed range (reed width and
+//! side clearance per range 1-14 | 15-20 | 21-42 | 43-64; finger thickness
+//! changes at reeds 20|21 and 42|43), with a 3D correction for the fingers'
+//! finite length, compiled in as a C2 cubic spline ([`PickupLawTable`],
+//! `pickup_tables.rs`). Each key then reads its own law ([`engine_law_for`]):
+//! with the bass fingers bent up (`pickup_voiced_tables.rs`) and the reed's
+//! solder lump (`pickup_lump_tables.rs`). Spec, evidence and numerics:
 //! docs/research/pickup-overlap-law.md.
 //!
 //! # Where the nonlinearity lives
@@ -102,9 +105,7 @@
 //! At constant treble level (anchored at 10 kHz) the corrected network passes
 //! **~+8 dB more bass below 440 Hz** than the 2312 Hz model: +8.0 dB at 55 Hz,
 //! +7.7 dB at C4 (262 Hz), +5.7 dB at 880 Hz, +1.1 dB at 3.5 kHz, ~0 above
-//! 7 kHz. That is the intended physics correction, not collateral. Downstream
-//! voicing (tables.rs, DS constants, output_scale) is deliberately NOT
-//! recalibrated here — that is a Phase-3 decision with a listening session.
+//! 7 kHz. That is the intended physics correction, not collateral.
 //!
 //! This produces:
 //! - Small-signal HPF at f_c = PICKUP_FC (880 Hz with C-2 returned to ground)

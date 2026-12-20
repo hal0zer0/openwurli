@@ -59,7 +59,10 @@ crates/
     hammer.rs                 #   Felt-hammer contact integrator (velocity map, Stulov felt, FE reed modes)
     hammer_tables.rs          #   Generated per-note reed/strike tables (tools/gen_engine_tables.py, as every core table)
     pickup.rs                 #   Capacitive pickup (field-solved overlap law + RC network)
-    pickup_tables.rs          #   Generated overlap-law capacitance tables
+    pickup_tables.rs          #   Generated overlap-law capacitance tables, one per reed section
+    pickup_voiced_tables.rs   #   Generated: the bass reeds' laws with their pickup fingers bent up
+    pickup_lump_tables.rs     #   Generated: each key's law with its reed's solder lump (what the engine reads)
+    air_drag_tables.rs        #   Generated: each key's air drag against swing
     voice.rs                  #   Voice assembly (hammer contact -> free reed -> pickup -> level anchor)
     strike_cache.rs           #   Precomputed strikes (every key x MIDI velocity), built off the audio thread
     engine.rs                 #   Engine: voices, shared chain, parameter smoothing
@@ -84,6 +87,8 @@ crates/
     params.rs                 #   Parameter definitions
 tools/
   preamp-bench/               # DSP validation CLI
+  gen_engine_tables.py        # Builds every generated core table from tools/data/ (--check compares)
+  data/                       # The instrument and the pickup field solves the tables are built from
 docs/                         # Technical reference (circuit analysis, DSP specs)
 spice/                        # ngspice netlists and testbenches
 ml/                           # MLP training pipeline (Python/PyTorch)
@@ -94,8 +99,8 @@ xtask/                        # nih-plug bundler
 
 | Tool | Purpose |
 |------|---------|
-| Rust (2024 edition) | Plugin and DSP |
-| nih-plug (git HEAD) | CLAP + VST3 framework |
+| Rust (2024 edition, 1.88 or newer) | Plugin and DSP |
+| nih-plug (pinned git rev) | CLAP + VST3 framework |
 | Python 3.12+ | Offline analysis and ML training only |
 | ALSA dev / JACK | Linux audio backends |
 
