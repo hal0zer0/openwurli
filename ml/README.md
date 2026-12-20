@@ -76,7 +76,22 @@ Outside the training range (MIDI 38-86), corrections fade linearly to identity o
 
 ## Training Details
 
-Shipped model (0.10.0 core, 2026-12-19): hidden 16, 507 parameters, seed 123,
+Shipped model (0.10.0 core, 2026-12-20): retrained after the bass pickup
+tables were solved for the .020 in reeds and their 3D end term made to rise
+with the bent-up fingers. Same procedure and rule; seed 123 again.
+- Losses: 7: 0.1210 · 42: 0.1133 · 123: 0.0710 · 999: 0.1163.
+- Training on the 2026-12-19 data reproduced the 2026-12-19 weights byte for
+  byte, and stages 1-3 reproduced their files, so every change comes from the
+  model's renders. Only the four bass notes changed (MIDI 38, 42, 46, 50):
+  their decay_H2 targets fell by 0.06-0.12, and decay_H3 moved 5.61 -> 2.29 at
+  MIDI 46 (now inside the clamp), 1.73 -> 1.41 at 38 and 0.98 -> 2.63 at 50.
+  Three targets remain outside the clamp, decay_H2 at MIDI 54, 58 and 62, for
+  the reason given below.
+- With corrections on against off (preamp output, nine notes at velocities 50,
+  80 and 112) the difference is 39 to 79 dB below the note (the 2026-12-19
+  weights: 39 to 78). Off, the default, renders are bit-identical.
+
+2026-12-19: hidden 16, 507 parameters, seed 123,
 by the same procedure and rule as before (below), on renders of the integrated
 hammer strike, the new reeds and hammer and the solder at the pickup.
 - Losses: 7: 0.0979 · 42: 0.0957 · 123: 0.0788 · 999: 0.0950. Seed 123: freq_H2

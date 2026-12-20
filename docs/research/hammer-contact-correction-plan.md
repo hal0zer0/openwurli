@@ -14,7 +14,7 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
 [log L16699-16761, L1219-1232]
 - **Branch** `treble-hammer`, unpushed; it is pushed only on the maintainer's explicit word. Last
   release v0.9.1 (`c05403b`). The revision ships as 0.10.0 when the maintainer is happy with it;
-  the MLP retrain precedes the release (A9; last done 2026-12-19).
+  the MLP retrain precedes the release (A9; last done 2026-12-20).
 - **The high-water mark, "Lift16"**, tag `hammer-high-water-lift16` (9c16d1f): the maintainer's
   decision, not a registered rule's result; for the branch it supersedes "adopting any voicing
   stage is its own registration". Verbatim: "Lift16 is currently our best setup in that it has the
@@ -72,8 +72,8 @@ Tags such as "[log L16762-16807]" point into that version. The companion record 
       reeds 1-20 from 2026-12-11 to here carry form (a).
   - *Built by* `tools/gen_engine_tables.py` from `tools/data/`; `--check` rebuilds all six files and
     compares them with the crate's (every number equal on the versions it names).
-  - *The learned corrections* (off by default) were retrained on this instrument on 2026-12-19, before
-    the bass tables of 2026-12-20.
+  - *The learned corrections* (off by default) were retrained on this instrument on 2026-12-20, with
+    the bass tables and their 3D end term of that day.
 - **The core setup 2026-12-11 to 2026-12-18** was the one table change's state (Section 2), the
   maintainer's choice after listening to it as "OpenWurli R2". Verbatim: "R2 still sound the most
   realistic but thin on bass", then "let's wrap up hammer remodel, get that in good shape and make
@@ -1225,7 +1225,7 @@ L13083-13087]
 - **A9, Port:** `tools/export_hammer_instrument.py`, `tools/gen_hammer_tables.py` (`--oracle`), the
   exactness tests, the anchor re-hold, every registered check re-scored, the changelog with its
   porters' section, an independent review of the diff; then the MLP retrain and the release. [log
-  L17110-17112] The MLP is retrained on the instrument of 2026-12-18 (`ml/README.md`); it is
+  L17110-17112] The MLP is retrained on the instrument with the bass tables of 2026-12-20 (`ml/README.md`); it is
   trained again before the release if the core changes.
 
 ## 7. Method lessons
