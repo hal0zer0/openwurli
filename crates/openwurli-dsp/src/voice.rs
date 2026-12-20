@@ -160,10 +160,53 @@ impl Voice {
             }
         }
 
+        Self::assemble(
+            midi_note,
+            sample_rate,
+            cfg,
+            Some(contact),
+            ratios,
+            decay_db_s,
+        )
+    }
+
+    /// A voice whose reed starts ringing from a prescribed modal state at its first sample, with no
+    /// hammer contact: the path the hammer-contact plan's ear-gate renders took
+    /// (docs/research/hammer-contact-revision.md). The pickup, the level anchor and the mode-1 air
+    /// drag are the shipping ones; the shipping engine never calls it.
+    pub fn note_on_modal(
+        midi_note: u8,
+        sample_rate: f64,
+        cfg: &tables::CalibrationConfig,
+        spec: &ModalSpec,
+    ) -> Self {
+        let mut voice = Self::assemble(
+            midi_note,
+            sample_rate,
+            cfg,
+            None,
+            spec.ratios,
+            spec.decay_db_s,
+        );
+        voice.start_reed(&spec.amplitudes, &spec.phases, spec.swing_mm);
+        voice
+    }
+
+    /// A voice before its first sample: the note's detuned pitch, pickup, level anchor and air
+    /// drag, with the strike `contact` (none for a prescribed modal start) and the free reed's
+    /// mode ratios and decay rates.
+    fn assemble(
+        midi_note: u8,
+        sample_rate: f64,
+        cfg: &tables::CalibrationConfig,
+        contact: Option<Contact>,
+        ratios: [f64; NUM_MODES],
+        decay_db_s: [f64; NUM_MODES],
+    ) -> Self {
         Self {
-            contact: Some(contact),
+            contact,
             reed: None,
-            fundamental_hz: note.f1_hz * detune,
+            fundamental_hz: hammer_note(midi_note).f1_hz * variation::freq_detune(midi_note),
             ratios,
             decay_db_s,
             pickup: Pickup::new_for_note(sample_rate, midi_note, PICKUP_MM_PER_UNIT),
@@ -181,41 +224,6 @@ impl Voice {
             damper_pending: false,
             cached: None,
         }
-    }
-
-    /// A voice whose reed starts ringing from a prescribed modal state at its first sample, with no
-    /// hammer contact: the path the hammer-contact plan's ear-gate renders took
-    /// (docs/research/hammer-contact-revision.md). The pickup, the level anchor and the mode-1 air
-    /// drag are the shipping ones; the shipping engine never calls it.
-    pub fn note_on_modal(
-        midi_note: u8,
-        sample_rate: f64,
-        cfg: &tables::CalibrationConfig,
-        spec: &ModalSpec,
-    ) -> Self {
-        let mut voice = Self {
-            contact: None,
-            reed: None,
-            fundamental_hz: hammer_note(midi_note).f1_hz * variation::freq_detune(midi_note),
-            ratios: spec.ratios,
-            decay_db_s: spec.decay_db_s,
-            pickup: Pickup::new_for_note(sample_rate, midi_note, PICKUP_MM_PER_UNIT),
-            output_gain: tables::anchor_gain(cfg),
-            sample_rate,
-            midi_note,
-            air_drag_law: tables::air_drag_law(midi_note),
-            air_drag_scale: cfg.air_drag_scale,
-            damper_scale: cfg.damper_scale,
-            swing_mm: 0.0,
-            displacement_scale: 1.0,
-            mode_weights: ALL_MODES,
-            gate_gains: [0.0; NUM_MODES],
-            samples: 0,
-            damper_pending: false,
-            cached: None,
-        };
-        voice.start_reed(&spec.amplitudes, &spec.phases, spec.swing_mm);
-        voice
     }
 
     /// Start the free reed: amplitudes relative to mode 1, phases at the reed's first sample,
@@ -248,12 +256,6 @@ impl Voice {
             reed.start_damper(self.midi_note, self.sample_rate, self.damper_scale);
         }
         self.reed = Some(reed);
-    }
-
-    /// Hand over from the contact to the free reed at the current sample.
-    fn release_reed(&mut self, contact: &Contact) {
-        let free = handover(contact, self.samples, self.sample_rate);
-        self.start_reed(&free.amplitudes, &free.phases, free.swing_mm);
     }
 
     /// Play the strike from the engine's cache (`index` into the filled `slot`) instead of
@@ -345,8 +347,8 @@ impl Voice {
     pub fn render_reed_mm(&mut self, output: &mut [f64]) {
         output.fill(0.0);
         let mut start = 0;
-        let mut contact_over = false;
-        let mut cached_free = None;
+        // The free reed at the handover, once the strike (cached or live) ends in this block.
+        let mut free = None;
         if let Some((slot, index)) = &self.cached {
             let cache = slot
                 .get()
@@ -354,7 +356,7 @@ impl Voice {
             let strike = cache.contact_samples(*index);
             while start < output.len() {
                 let Some(&u) = strike.get(self.samples as usize) else {
-                    cached_free = Some(cache.free_modes(*index).clone());
+                    free = Some(cache.free_modes(*index).clone());
                     break;
                 };
                 output[start] = u * self.displacement_scale;
@@ -366,7 +368,7 @@ impl Voice {
                 let Some(u) =
                     contact_sample(contact, self.samples, self.sample_rate, &self.mode_weights)
                 else {
-                    contact_over = true;
+                    free = Some(handover(contact, self.samples, self.sample_rate));
                     break;
                 };
                 output[start] = u * self.displacement_scale;
@@ -374,13 +376,10 @@ impl Voice {
                 self.samples += 1;
             }
         }
-        if let Some(free) = cached_free {
+        if let Some(free) = free {
             self.cached = None;
             self.contact = None;
             self.start_reed(&free.amplitudes, &free.phases, free.swing_mm);
-        }
-        if contact_over && let Some(contact) = self.contact.take() {
-            self.release_reed(&contact);
         }
         if let Some(reed) = self.reed.as_mut() {
             let rest = &mut output[start..];
