@@ -7,6 +7,9 @@
 //! Design: Regalia-Mitra allpass-based half-band IIR.
 //! ~28 dB rejection at 30 kHz with 3 coefficients per branch (6 allpass sections).
 
+/// First-order allpass sections in each branch: the published design's order.
+const SECTIONS_PER_BRANCH: usize = 3;
+
 /// Half-band IIR allpass coefficients (~28 dB rejection at 30 kHz).
 ///
 /// These come from published tables for elliptic half-band IIR filters
@@ -14,13 +17,13 @@
 /// of first-order allpass sections: y = (a + z^-1) / (1 + a*z^-1).
 ///
 /// Transition band: ~0.1*fs (fairly sharp for 2x oversampling).
-const BRANCH_A_COEFFS: &[f64] = &[
+const BRANCH_A_COEFFS: [f64; SECTIONS_PER_BRANCH] = [
     0.036_681_502_163_648,
     0.248_030_921_580_110,
     0.643_184_620_136_480,
 ];
 
-const BRANCH_B_COEFFS: &[f64] = &[
+const BRANCH_B_COEFFS: [f64; SECTIONS_PER_BRANCH] = [
     0.110_377_634_768_680,
     0.420_399_304_190_880,
     0.854_640_112_701_920,
@@ -52,13 +55,13 @@ impl AllpassSection {
 /// Allpass branch: cascade of first-order allpass sections.
 #[derive(Clone)]
 struct AllpassBranch {
-    sections: Vec<AllpassSection>,
+    sections: [AllpassSection; SECTIONS_PER_BRANCH],
 }
 
 impl AllpassBranch {
-    fn new(coeffs: &[f64]) -> Self {
+    fn new(coeffs: [f64; SECTIONS_PER_BRANCH]) -> Self {
         Self {
-            sections: coeffs.iter().map(|&a| AllpassSection::new(a)).collect(),
+            sections: coeffs.map(AllpassSection::new),
         }
     }
 
