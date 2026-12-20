@@ -38,7 +38,7 @@ the data is a best guess is listed in `hammer_tables::INFERRED`.
 | Volume | plugin `params.rs` | 0.80 | The drawn volume pot (audio taper) |
 | Reed-bar trim R-11 | `WurliEngine::set_reed_bar_trim` | 17.2K | Factory trimmer ahead of the pot; not a plugin parameter |
 | Speaker character | plugin `params.rs` | 0 | 0 is a true bypass |
-| Output alignment | plugin `lib.rs` | +14 dB | Fixed level map after the whole chain |
+| Output alignment | plugin `lib.rs` | +12 dB | Fixed level map after the whole chain |
 
 ## How a Change Travels
 

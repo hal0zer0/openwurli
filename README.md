@@ -88,12 +88,12 @@ cargo test --workspace
 
 | Parameter | Range | Default | Description |
 |-----------|-------|---------|-------------|
-| Volume | 0-100% | 80% | The volume pot between preamp and power amp (audio taper). Like the real amp, full volume with big fortissimo chords can drive it into clipping |
+| Volume | 0-100% | 80% | The volume pot between preamp and power amp (audio taper) |
 | Tremolo Depth | 0-100% | 50% | Modulation depth (0 = off). Rate fixed at ~5.6 Hz by Twin-T oscillator. |
 | Speaker Character | 0-100% | 0% | 0% = flat bypass, 100% = authentic cabinet response |
 | MLP Corrections | off/on | off | Per-note corrections trained on real Wurlitzer recordings |
 
-The plugin's output level is fixed to sit where typical instruments do: playing at the defaults peaks around −9 to −1.5 dBFS. There is no over-protection, as on the real amplifier, so slamming full volume can go past 0 dBFS; use your DAW's gain to taste.
+The plugin's output level is fixed so that typical playing at the defaults is as loud as in v0.9.1: in 38 solo pieces, a median of about −25 LUFS, with peaks from about −11 to −2 dBFS. There is no over-protection, as on the real amplifier, so playing hard at full volume can go past 0 dBFS (about +5 in the hottest piece); use your DAW's gain to taste.
 
 ## Documentation
 

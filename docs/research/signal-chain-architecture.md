@@ -698,7 +698,7 @@ setting) at its 17.2K default): at the default pot position (0.80), single ff
 notes 13–20 mV peak at the amp input (4.0–6.4 % of the 319 mV clip input) and
 a worst-phase ff chord 55 mV (17 %); at vol 1.0, 18–28 mV single (5.6–8.9 %)
 and 77 mV chord (24 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
-22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +14 dB
+22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +12 dB
 output alignment after the engine (see output-stage.md).
 
 | Point in Chain | Level | Notes |
@@ -817,7 +817,7 @@ At 44.1 kHz, the 2x oversampler runs at 88.2 kHz. The pickup RC HPF (~880 Hz) at
 | "speaker" | Speaker Character | speaker | 0% | 100% | 0% | 0%=bypass (full range), 100%=authentic (HPF+LPF+waveshaper) |
 | "mlp" | MLP Corrections | dsp | off / on | — | off | Per-note ML corrections (H2/H3 mode tuning and decay) |
 
-The plugin also applies a fixed +14 dB output alignment (`OUTPUT_ALIGNMENT_DB`) after the engine. R-11 (reed-bar volume trim) is an engine setting, not a plugin parameter.
+The plugin also applies a fixed +12 dB output alignment (`OUTPUT_ALIGNMENT_DB`) after the engine. R-11 (reed-bar volume trim) is an engine setting, not a plugin parameter.
 
 Everything else (the reeds, hammer, felt, pickup laws, decay rates and circuit values) is fixed internally and not exposed to the user.
 

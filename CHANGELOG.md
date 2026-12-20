@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **The output is 2 dB lower, to match v0.9.1's loudness.** The rebuilt
+  instrument came out louder than v0.9.1. The fixed output gain is now +12 dB
+  (it was +14), set by a rule chosen before measuring: typical loudness as in
+  v0.9.1, with true peaks at or under -1 dBTP at the default settings. Over 38
+  solo pieces at the defaults the median is about -25 LUFS and the peaks -11
+  to -2 dBTP. A song made with v0.9.1 changes by -3.0 to +2.4 LU (21 of 38
+  within 1): soft playing comes up a little, the hardest goes down. As before
+  there is no over-protection: playing hard at full volume can still pass
+  0 dBFS (about +5 dBTP in the hottest piece), and you should set your
+  DAW's gain to taste.
 - **New reeds, a heavier hammer, and the solder at the pickup.** The instrument
   behind the notes is rebuilt on better evidence, and a missing piece of the
   pickup is added. The entries after this one are the steps that led here;

@@ -22,20 +22,22 @@ use params::OpenWurliParams;
 /// point or clipping changes. The engine keeps the rail at 1.0 for library
 /// hosts, which own their own level staging.
 ///
-/// At the rail reference the plugin was ~20 dB quieter than typical
-/// instruments, more than many DAW faders can make up. With +14 dB, twelve
-/// jazz and ragtime MIDI files at the defaults peak at −9..−1.5 dBFS (median
-/// −5; active RMS −20..−28; 2026-12-19, about 2 dB louder than v0.9.1). Like
-/// the real amp, there is no over-protection: the engine's worst case (six-note
-/// ff chord, worst tremolo phase, full volume and depth) peaks at −10.9 dBFS at
-/// the rail reference, so ≈ +3 dBFS here, and ≈ 0 dBFS at the default volume
-/// (`power_amp_drive_headroom_probe`). Downstream gain is the user's.
+/// Set on 2026-12-20 by a rule fixed before it was run: the typical loudness
+/// of v0.9.1 (the median, over 38 solo MIDI files at the plugin's defaults, of
+/// the change in integrated loudness, rounded to a whole dB) under a true-peak
+/// ceiling of −1 dBTP at the defaults (volume 0.80, tremolo depth 0.5). At
+/// +12 dB the files' median is −24.8 LUFS (v0.9.1: −24.2) and their peaks
+/// −10.9 to −2.1 dBTP; per file the change from v0.9.1 is −3.0 to +2.4 LU,
+/// soft playing up and the hardest down. Like the real amp, there is no
+/// over-protection: with volume and depth at maximum the hottest file peaks at
+/// about +5 dBTP, while the engine's output stays at 45 % of the rail, so the
+/// amp itself does not clip. Downstream gain is the user's.
 ///
 /// Anchor-dependent: these figures hold at the current reed-bar level anchor
 /// (`tables` target_db). If a bench reading raises it, full-volume chords
 /// reach the amp rail on their own; re-size this, and revisit whether R-11
 /// should be exposed again (it would then reach real clipping behaviour).
-const OUTPUT_ALIGNMENT_DB: f32 = 14.0;
+const OUTPUT_ALIGNMENT_DB: f32 = 12.0;
 
 struct OpenWurli {
     params: Arc<OpenWurliParams>,
