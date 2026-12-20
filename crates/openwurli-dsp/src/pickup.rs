@@ -344,8 +344,17 @@ impl Pickup {
     /// Pickup for one note: the law the engine reads for it, the side of the band it sits on, and
     /// the swing (mm) that a unit of model displacement stands for.
     pub fn new_for_note(sample_rate: f64, midi: u8, amplitude_mm: f64) -> Self {
+        Self::with_law(sample_rate, midi, amplitude_mm, engine_law_for(midi))
+    }
+
+    /// [`Pickup::new_for_note`] reading a given law (the tests' synthetic ones).
+    pub(crate) fn with_law(
+        sample_rate: f64,
+        midi: u8,
+        amplitude_mm: f64,
+        law: &'static PickupLawTable,
+    ) -> Self {
         let dt = 1.0 / sample_rate;
-        let law = engine_law_for(midi);
         let e = REST_SLOPE_STEP_MM;
         let rest_slope = (law.eval(-PICKUP_REST_OFFSET_MM + e)
             - law.eval(-PICKUP_REST_OFFSET_MM - e))

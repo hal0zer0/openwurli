@@ -100,6 +100,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fingers now read the motion of the reeds that are struck. A1 to E3 lose
   0.2-0.5 dB of fundamental; F3 and up are unchanged, bit for bit. The bass
   figures in the first entry were measured before this.
+- **Held notes from B2 to E3 ring on.** When the bass fingers were bent up,
+  the correction for their finite length stayed where it was instead of rising
+  with them. From B2 to E3 that almost cancelled the pickup's response around
+  the reed's rest point, so those notes lost their fundamental and died as the
+  swing got small. The correction now rises with the fingers, and matches a 3D
+  field solve with the fingers bent to within 1.5 %. A held B2 to E3 at
+  velocity 100 now loses 24 dB between 0.1 and 6 seconds (it was about 40) and
+  starts about 2 dB quieter. A1 to A#2 ring slightly longer and start under
+  1 dB quieter. F3 and up are unchanged, bit for bit. The bass figures in the
+  entries around this one were measured before it, and the soft touch they
+  describe at B2 to E3 was partly this error.
 - **The pickup now sits under the reed bar shield, in the comb's measured
   layout.** A 200A has a grounded metal shield screwed over the reed bar, a
   few millimetres above the pickup fingers. Every section's field is now

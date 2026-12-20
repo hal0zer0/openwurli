@@ -416,8 +416,8 @@ impl Voice {
 
     /// A bound on the free reed's output at the voice's output (volts): the modes' summed
     /// amplitudes through the steepest part of the pickup law their swing can reach. The slope at
-    /// rest alone is not a bound: reeds resting on the law's peak (B2-E3) have almost none, and a
-    /// gate that read it freed them while they rang.
+    /// rest alone is not a bound: a reed resting on its law's peak has almost none, and a gate that
+    /// read it freed such reeds while they rang.
     fn output_bound(&self, reed: &ModalReed) -> f64 {
         let reach_mm = reed.level(&ALL_MODES) * self.swing_mm.abs();
         reed.level(&self.gate_gains) * self.pickup.max_slope_within(reach_mm)
@@ -508,33 +508,77 @@ mod tests {
         }
     }
 
-    #[test]
-    fn test_gate_bound_covers_every_key_at_every_swing() {
-        // The gate may free a voice only when nothing it could still play is above the gate, so the
-        // bound must cover the rendered output on every key from a dying swing to a hard strike's,
-        // not just where the pickup is linear. Keys whose reeds rest on the pickup law's peak
-        // (B2-E3) are the hard case: read at rest, their slope says silence at any swing.
-        const SWINGS_MM: [f64; 5] = [0.001, 0.01, 0.1, 0.5, 2.0];
+    /// The gate may free a voice only when nothing it could still play is above the gate, so its
+    /// bound must cover the rendered output from a dying swing to a hard strike's, not just where
+    /// the pickup is linear. `voice` is a fresh strike; `what` names it.
+    fn assert_bound_covers_the_output(mut voice: Voice, swing_mm: f64, what: &str) {
         const SETTLE_S: f64 = 0.1; // past the contact and the network's transient
         const PERIODS: f64 = 3.0;
         const TOLERANCE: f64 = 1.06; // the small-signal test's 0.5 dB
-        let sr = 44100.0;
+        let sr = voice.sample_rate;
+        voice.set_swing_mm(swing_mm);
+        output(&mut voice, (SETTLE_S * sr) as usize, 256);
+        let bound = voice.output_bound(voice.reed.as_ref().expect("the reed rings"));
+        let n = (PERIODS * sr / voice.fundamental_hz).ceil() as usize;
+        let peak = output(&mut voice, n, 256)
+            .iter()
+            .fold(0.0f64, |a, x| a.max(x.abs()));
+        assert!(
+            peak <= bound * TOLERANCE,
+            "{what}, {swing_mm} mm: output {peak:.3e} V over the bound {bound:.3e} V"
+        );
+    }
+
+    /// Swings from a dying reed's to a hard strike's, mm.
+    const GATE_SWINGS_MM: [f64; 5] = [0.001, 0.01, 0.1, 0.5, 2.0];
+
+    #[test]
+    fn test_gate_bound_covers_every_key_at_every_swing() {
         for midi in tables::MIDI_LO..=tables::MIDI_HI {
-            for swing in SWINGS_MM {
-                let mut voice = Voice::note_on(midi, 100.0 / 127.0, sr, false);
-                voice.set_swing_mm(swing);
-                output(&mut voice, (SETTLE_S * sr) as usize, 256);
-                let bound = voice.output_bound(voice.reed.as_ref().expect("the reed rings"));
-                let n = (PERIODS * sr / voice.fundamental_hz).ceil() as usize;
-                let peak = output(&mut voice, n, 256)
-                    .iter()
-                    .fold(0.0f64, |a, x| a.max(x.abs()));
-                assert!(
-                    peak <= bound * TOLERANCE,
-                    "MIDI {midi}, {swing} mm: output {peak:.3e} V over the bound {bound:.3e} V"
-                );
+            for swing in GATE_SWINGS_MM {
+                let voice = Voice::note_on(midi, 100.0 / 127.0, 44100.0, false);
+                assert_bound_covers_the_output(voice, swing, &format!("MIDI {midi}"));
             }
         }
+    }
+
+    #[test]
+    fn test_gate_hears_a_reed_resting_on_its_laws_peak() {
+        // The hard case, on a made-up law: a bell curve centred on the rest point, where the slope
+        // is zero, so a gate that reads the slope at rest calls the reed silent at any swing. (A
+        // faulty set of bass tables did this to B2-E3 on 2026-12-20, and those keys stopped at the
+        // strike. No shipped law rests on its peak.)
+        use crate::pickup::{PICKUP_REST_OFFSET_MM, PickupLawTable};
+        const DU: f64 = 0.025;
+        const KNOTS: usize = 481; // +-6 mm
+        const WIDTH_MM: f64 = 1.0;
+        let u0 = -PICKUP_REST_OFFSET_MM - DU * ((KNOTS - 1) / 2) as f64;
+        let z = |i: usize| (u0 + DU * i as f64 + PICKUP_REST_OFFSET_MM) / WIDTH_MM;
+        let bell = |z: f64| (-0.5 * z * z).exp();
+        let y: Vec<f64> = (0..KNOTS).map(|i| bell(z(i))).collect();
+        let m: Vec<f64> = (0..KNOTS)
+            .map(|i| (z(i) * z(i) - 1.0) * bell(z(i)) / (WIDTH_MM * WIDTH_MM))
+            .collect();
+        let law: &'static PickupLawTable = Box::leak(Box::new(PickupLawTable {
+            u0,
+            du: DU,
+            t_r: 0.0,
+            t_p: 0.0,
+            y: y.leak(),
+            m: m.leak(),
+        }));
+        let strike = || {
+            let mut voice = Voice::note_on(48, 100.0 / 127.0, 44100.0, false);
+            voice.pickup = Pickup::with_law(44100.0, 48, PICKUP_MM_PER_UNIT, law);
+            voice
+        };
+        assert!(strike().pickup.rest_slope() < 1e-6, "not at the peak");
+        for swing in GATE_SWINGS_MM {
+            assert_bound_covers_the_output(strike(), swing, "a reed on its law's peak");
+        }
+        let mut voice = strike();
+        output(&mut voice, 44100, 256);
+        assert!(!voice.is_silent(), "freed while ringing");
     }
 
     #[test]

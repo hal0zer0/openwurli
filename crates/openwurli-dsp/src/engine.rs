@@ -1280,8 +1280,6 @@ mod tests {
     fn test_held_keys_keep_ringing() {
         // Every key held at once, soft and loud: none may be freed while it plainly sounds. The
         // shortest ring here is the top key's at the soft touch, 0.41 s, so the hold is shorter.
-        // (The bass tables of 2026-12-20 put B2-E3's reeds on the pickup law's peak, and the
-        // silence gate, reading the slope at rest, freed them at the strike.)
         const HOLD_S: f64 = 0.3;
         let sr = 44_100.0;
         let mut buf = [0.0f32; 256];

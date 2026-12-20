@@ -190,7 +190,7 @@ At note-off:
 ### Voice Death Detection
 
 A voice is dead and can be freed when:
-- its output bound falls to an absolute level at the preamp input (`VOICE_GATE_LEVEL`, 1.37e-6 V, about -117 dB), in any state. The bound is the modes' summed amplitudes times the steepest pickup slope their swing can reach, not the slope at rest: the B2-E3 reeds rest on the peak of their pickup law, where that slope is near zero
+- its output bound falls to an absolute level at the preamp input (`VOICE_GATE_LEVEL`, 1.37e-6 V, about -117 dB), in any state. The bound is the modes' summed amplitudes times the steepest pickup slope their swing can reach, not the slope at rest, which is zero for a reed resting on its law's peak however far it swings
 - OR damper is active AND release time > 10.0s (safety timeout)
 
 ---
@@ -368,7 +368,7 @@ The 200A pickup is a through-slot comb: each reed swings between two fingers acr
 Every key has its own law (`pickup::engine_law_for`), built in three steps:
 
 1. **The section's field solve** (`pickup_tables.rs`; reeds 1-14, 15-20, 21-42, 43-64): the fingers' total charge, under the grounded reed bar shield, corrected for the fingers' finite length by a 3D solve.
-2. **Bent-up bass fingers** (`pickup_voiced_tables.rs`, reeds 1-20): the section's law averaged along fingers whose free ends are raised 1/16 in, the service manual's remedy for a loud note.
+2. **Bent-up bass fingers** (`pickup_voiced_tables.rs`, reeds 1-20): the section's law averaged along fingers whose free ends are raised 1/16 in, the service manual's remedy for a loud note. The 3D correction for the fingers' finite length rises with them.
 3. **The solder lump** (`pickup_lump_tables.rs`): the reed's tuning solder swings through the fingers with it.
 
 ```rust
@@ -695,9 +695,9 @@ The power amp is driven through the drawn volume network. Measured with the
 engine's drive-headroom probe (`power_amp_drive_headroom_probe`, 2026-12-20:
 MLP off, speaker bypassed, tremolo depth 1, worst strike phase, R-11 (engine
 setting) at its 17.2K default): at the default pot position (0.80), single ff
-notes 15–27 mV peak at the amp input (4.6–8.3 % of the 319 mV clip input) and
-a worst-phase ff chord 62 mV (19 %); at vol 1.0, 20–37 mV single (6.4–11.6 %)
-and 86 mV chord (27 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
+notes 13–20 mV peak at the amp input (4.0–6.4 % of the 319 mV clip input) and
+a worst-phase ff chord 55 mV (17 %); at vol 1.0, 18–28 mV single (5.6–8.9 %)
+and 77 mV chord (24 %). The output mapping is `FULL_SCALE_VOLTS` = the amp's
 22 V rail = 1.0 at the engine output; the OpenWurli plugin adds a fixed +14 dB
 output alignment after the engine (see output-stage.md).
 
@@ -705,14 +705,14 @@ output alignment after the engine (see output-stage.md).
 |---------------|-------|-------|
 | After the level anchor, into the preamp | 4.8 mV RMS, C4 v100 | One gain for every note |
 | After the preamp | ≈14 dB closed-loop gain at the idle shunt | |
-| After the volume network, vol 0.80 (default) | 2.3–5.1 mV RMS single ff, 10.9 mV RMS ff chord | peaks at 4.6–8.3 % / 19 % of the 319 mV clip input |
-| After the volume network, vol 1.0 | 3.2–7.1 mV RMS single ff, 15.2 mV RMS ff chord | peaks at 6.4–11.6 % / 27 % of the clip input (R-11 17.2K) |
+| After the volume network, vol 0.80 (default) | 2.3–4.7 mV RMS single ff, 10.5 mV RMS ff chord | peaks at 4.0–6.4 % / 17 % of the 319 mV clip input |
+| After the volume network, vol 1.0 | 3.2–6.5 mV RMS single ff, 14.6 mV RMS ff chord | peaks at 5.6–8.9 % / 24 % of the clip input (R-11 17.2K) |
 | After power amp | 69× | Clean; crossover residual proportionally larger at low drive |
 | After speaker | physics-level output | speaker character defaults to 0 (true passthrough) |
-| Output (22 V rail = 0 dBFS) | −21.9 to −26.8 dBFS peak single ff, −14.0 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
+| Output (22 V rail = 0 dBFS) | −24.1 to −27.6 dBFS peak single ff, −15.0 ff chord, at the default pot | the pot has ~3 dB in hand; R-11 (engine setting, not a plugin parameter since 0.9.0) ~7 dB more |
 
 Polyphonic headroom (measured 2026-12-20, six-note ff chord, worst tremolo phase, speaker off):
-- −14.0 dBFS peak at the default pot position (0.80); −11.1 at full volume; −3.7 at full volume with R-11 at 0 Ω (63 % of the amp's clip input)
+- −15.0 dBFS peak at the default pot position (0.80); −12.1 at full volume; −4.7 at full volume with R-11 at 0 Ω (57 % of the amp's clip input)
 
 ---
 

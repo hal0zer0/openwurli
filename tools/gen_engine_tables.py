@@ -7,8 +7,9 @@
     ... --only hammer|pickup|lumps [...]                 some of the groups below; the rest are read from the crate
     ... --jobs N                                         worker processes (default 4)
 
-Inputs: instrument.json (reeds, strike places, hammer), pickup_solves.json (the field solves behind each section's law)
-and pickup_lump_solves.json (what a solder lump adds). Outputs, in crates/openwurli-dsp/src/:
+Inputs: instrument.json (reeds, strike places, hammer), pickup_solves.json (the field solves behind each section's law),
+pickup_lump_solves.json (what a solder lump adds) and pickup_lifted_3d.json (the 3D field with the bass fingers really
+bent: a known answer the bent-up laws must meet, checked whenever the pickup group is built). Outputs, in crates/openwurli-dsp/src/:
   hammer
     hammer_tables.rs         tools/reed_beam.py's reeds at the crown's points, and the hammer
     hammer_oracle.rs         reference strikes by tools/round_strike.py, for the engine's tests
@@ -64,6 +65,10 @@ VMAX_DECIMALS = 3                       # the fastest key's speed in the referen
 SECTIONS = {"r01_14": range(1, 15), "r15_20": range(15, 21), "r21_42": range(21, 43), "r43_64": range(43, 65)}
 BASS = ("r01_14", "r15_20")             # the sections with bent-up fingers
 ENDS_LAST_REED = 42                     # the last reed whose lump's ends are counted (above, 3D moves the fundamental by 0.06 dB)
+# The bent-up laws against the 3D field with the fingers really bent: at most this far off, over the field's own range at the sampled
+# points, and in the slope at rest (per mm, the tables' unit; a parabola through the points within SLOPE_FIT_MM). Set on 2026-12-20
+# after seeing the laws within 1.5 % and 0.006 per mm.
+LIFTED_TOL, LIFTED_SLOPE_TOL, SLOPE_FIT_MM = 0.025, 0.03, 0.5
 SHAPE_POINTS = 400                      # along a lump, for mode 1's mean square over it
 KG_TO_MG = 1e6
 # The top notes on the softest felt the engine allows: most of these strikes pass the point where the felt's wall starts.
@@ -252,13 +257,11 @@ def air_drag(rows, swing, out):
 
 # ---- the pickup
 
-def additive(sec, C, end=True):
+def additive(sec, C):
     """s [C(u) + E(u) - E(rest)] at the section's knots, pF/m: C the 2D table, E the 3D end term."""
-    e = np.zeros(len(sec["u"]))
-    if end:
-        s = CubicSpline(sec["end_u"], sec["end_pF_per_m"], bc_type="natural")
-        e = s(np.array(sec["u"])) - s(-AL.REST_OFFSET_MM)
-    return 1.0 / sec["r_rest"] * (np.array(C) + np.zeros(len(e)) + e)
+    end = CubicSpline(sec["end_u"], sec["end_pF_per_m"], bc_type="natural")
+    e = end(np.array(sec["u"])) - end(-AL.REST_OFFSET_MM)
+    return 1.0 / sec["r_rest"] * (np.array(C) + e)
 
 
 def table_set(solves):
@@ -288,18 +291,38 @@ def tabulated(T, name, C):
     return dict(section=name.upper(), u0=float(u[0]), du=F.U_STEP, y=printed(y), m=printed(cs(u, 2)))
 
 
+def lifted_known_answer(solves, families):
+    """The bent-up laws against tools/data/pickup_lifted_3d.json, as built but for mode 1's shape (the 3D reed moves as one piece)."""
+    unit, rest = solves["unit_pF_per_m"], -AL.REST_OFFSET_MM
+    for cell in load("pickup_lifted_3d.json")["cells"]:
+        sec, key, u = solves["sections"][cell["section"]], cell["section"].upper(), np.array(cell["u"])
+        assert cell["t_r"] == sec["t_r"], f"{key}: the bent 3D field is for {cell['t_r']} mm reeds, the tables for {sec['t_r']}"
+        with contextlib.redirect_stdout(io.StringIO()):
+            law = AL.angled_law(None, SECTIONS[cell["section"]][0] + REED_OFFSET, GV.theta_deg(key, cell["lift_mm"]), GV.GAP_END, GV.SLICES, True,
+                                family=AL.load_family(families[key], key))
+        at = lambda x: AL.eval_table(law["u0"], law["du"], law["y"], law["m"], x)  # noqa: E731
+        built = at(u) - at(rest)
+        field = (np.array(cell["total_3d_re_rest_pF_per_m"]) - np.array(cell["grid_error_re_rest_pF_per_m"])) / sec["r_rest"] / unit
+        near = np.abs(u - rest) <= SLOPE_FIT_MM
+        slope = [float(np.polyfit(u[near] - rest, y[near], 2)[1]) for y in (built, field)]
+        worst = float(np.abs(built - field).max() / np.ptp(field))
+        print(f"{key}, fingers bent {cell['lift_mm']:.3f} mm: {100 * worst:.2f} % of the 3D field's range off it, slope at rest {slope[0]:+.3f} for {slope[1]:+.3f} /mm")
+        assert worst <= LIFTED_TOL and abs(slope[0] - slope[1]) <= LIFTED_SLOPE_TOL, "the bent-up law misses the 3D field"
+
+
 def voiced_tables(solves, T, tables, out):
-    """The bass under the bent-up fingers: each slice reads the section's clearance family, the end term apart."""
+    """The bass under the bent-up fingers: each slice reads the section's clearance family, the end term in every member, so it rises with the slice."""
     with tempfile.TemporaryDirectory() as tmp:
-        fams, ends = {}, {}
+        fams = {}
         for name in BASS:
             sec, fam, key = solves["sections"][name], solves["bass_family"][name], name.upper()
-            members = [dict(tabulated(T, name, additive(sec, m["C_pF_per_m"], end=False)), clearance_mm=m["clearance_mm"]) for m in fam["members"]]
-            fams[key], ends[key] = (os.path.join(tmp, f"{k}_{name}.json") for k in ("family", "end"))
+            members = [dict(tabulated(T, name, additive(sec, m["C_pF_per_m"])), clearance_mm=m["clearance_mm"]) for m in fam["members"]]
+            fams[key] = os.path.join(tmp, f"family_{name}.json")
             json.dump(dict(section=key, shield_mm=fam["shield_mm"], members=members), open(fams[key], "w"))
-            json.dump(tabulated(T, name, additive(sec, np.zeros(len(sec["u"])))), open(ends[key], "w"))
-        text = GV.emit(GV.laws_text(fams, "cubic", ends), GV.provenance_lines(fams, "cubic", ends), tables=tables,
-                       emitted_by=f"{SELF} with `tools/gen_voiced_pickup_tables.py`'s law")
+        lifted_known_answer(solves, fams)
+        notes = [*GV.provenance_lines(fams, "cubic"), "Every member carries the section's 3D end term, so it rises with each slice (checked against the 3D field with the fingers bent, "
+                 "`tools/data/pickup_lifted_3d.json`)."]
+        text = GV.emit(GV.laws_text(fams, "cubic"), notes, tables=tables, emitted_by=f"{SELF} with `tools/gen_voiced_pickup_tables.py`'s law")
     open(out, "w").write(text)
 
 
