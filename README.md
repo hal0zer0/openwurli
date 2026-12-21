@@ -12,7 +12,15 @@ OpenWurli is GPL-3.0, and other people have built on it. These are independent p
 |---|---|---|
 | [Retromulator](https://www.discodsp.com/retromulator/) by DiscoDSP | Standalone, VST3, AU, AAX | Its Wurlitzer 200A core is a C++ port of OpenWurli's engine (currently the 0.9 core). The route for Logic and Pro Tools users. |
 | [TC Wurl](https://community.vcvrack.com/t/tc-wurl-by-twisted-cable/25876) by Twisted Cable ([source](https://github.com/Eurikon/TC-Wurl)) | VCV Rack 2 | A C++ port of OpenWurli as a Rack module, in the VCV Library. |
-| [Wurl for Akai MPC](https://sd88me.github.io/mpc-vst-plugins/index.html#p=wurl) ([source](https://github.com/saustin2010/mpc-vst-wurl)) | Akai MPC standalone (VST2) | Built from the "Wurl" Schwung module, itself a port of OpenWurli, with a touchscreen skin. |
+| [Wurl for Akai MPC](https://open-mpc.github.io/index.html#p=wurl) ([source](https://github.com/saustin2010/mpc-vst-wurl)) | Akai MPC standalone (VST2) | Built from the "Wurl" Schwung module, itself a port of OpenWurli, with a touchscreen skin. |
+| [Wurl on Pung](https://pung.live/instruments/wurl/), brought to Pung by filliformes ([source](https://github.com/filliformes/wurl-move)) | Ableton Push 3 Standalone and Move; VST3 on Mac | The "Wurl" Schwung module, a port of OpenWurli, built and signed by Pung; also runs in the Pung Rack without a DAW. |
+| [RF-EPiano](https://github.com/kalexis1994/rackforge-plugin-rf-epiano) for [RackForge](https://github.com/kalexis1994/rackforge) | RackForge (computer, phone, Raspberry Pi) | A RackForge plugin built on OpenWurli's DSP crate (vendored from 0.9.1), with a speaker blend, five factory programs and a continuous half-pedal. |
+| [Wurly Bird](https://github.com/chmaha/DSP-Ports-JSFX) by chmaha, in DSP-Ports-JSFX | REAPER (JSFX) | A JSFX port of OpenWurli 0.9.0, with half-pedalling and an optional 88-key range. |
+| [Atlas](https://blindproducers.org/atlas/) by Blind Producers ([source](https://github.com/BlindProducers/atlas)) | AU, VST3 (macOS, Windows) | An accessible synthesizer built on Vital, with full screen-reader support. Its OpenWurli oscillator and amp effect are a C++ port of OpenWurli 0.9.0, bit-identical to the Rust on macOS. |
+| [Preseter](https://github.com/raphaleandrodasilva-pixel/Preseter) | Windows, Linux | A live-performance host (in Portuguese). Its built-in "Preseter Wurly" runs OpenWurli's own Rust engine (0.9.1). |
+| [Dōri](https://github.com/triadwoozie/douri) | Linux, Windows | A Rust DAW, in alpha. Its Electric Piano is a port of OpenWurli's reed, hammer and pickup, with its own preamp, tremolo and speaker. |
+| [Reed](https://ograndebe.github.io/fm1-reed/) by ograndebe ([source](https://github.com/ograndebe/fm1-reed)) | Web browser; M-VAVE FM-1 firmware in alpha | A fixed-point C port of OpenWurli, with no floating point. The browser version is playable; the firmware isn't validated on hardware yet. |
+| [Wurlie](https://github.com/ossia/score-addon-emulation) for ossia score | ossia score (build from source) | One of seven instruments in an emulation add-on. It uses OpenWurli's engine by way of Retromulator's C++ port. |
 
 **Built something on OpenWurli?** [Open an issue](https://github.com/hal0zer0/openwurli/issues) with a link and we'll add it to this list.
 
