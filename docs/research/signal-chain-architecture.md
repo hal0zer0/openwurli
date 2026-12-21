@@ -845,7 +845,7 @@ At note-off, a felt damper progressively contacts the reed. This is NOT an ampli
 ### Damper Rate Computation
 
 ```
-base_damper_rate = 55.0 * max(2^((key - 60) / 24), 0.5)
+base_damper_rate = max(55.0 * 2^((key - 60) / 24), 0.5)   // 1/s; the floor never binds on a damped key (A1: 25.2)
 
 for each mode m:
     damper_factor = min(base_damper_rate * 3^m, 2000)
