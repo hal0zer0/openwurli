@@ -29,8 +29,9 @@ import numpy as np
 # Swing prior's dynamic admitted edges, mm at the finger region (tools/swing_prior.py EDGES): the pickup
 # tables' reach, a NUMERICAL limit; retired as a falsifier from pass 3 on.
 EDGE_MM = {"bass": 4.29, "middle": 2.90, "treble": 2.89}
-# Notes with a clean own mode-2 line in the reference-set survey (plan §5c/§5d; exclusions listed there). In the
-# treble that line is a pickup sideband, not mode 2 (study M's correction of 2026-12-21); a label only, nothing re-run.
+# Notes with a clean own mode-2 line in the reference-set survey (plan §5c/§5d; exclusions listed there). At treble
+# notes 76, 77, 79, 83 and 84 that line is a pickup sideband, not mode 2 (study M's correction of 2026-12-21); 74,
+# 81, 86 and 88 unchecked. A label only, nothing re-run.
 SCORED = (47, 48, 50, 59, 60, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88)
 ALLOW_DB = 10.0            # falsifier 10a's allowance above the recording (plan §5, registered)
 MAX_FAIL_FRACTION = 0.25   # robust rule: at most a quarter of a grade's scored notes may fail (plan §5d)
