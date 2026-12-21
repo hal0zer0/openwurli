@@ -1220,6 +1220,16 @@ L13083-13087]
   observation, and the technician may never answer; the 72|73 grade and the top's effective mass
   are open. T2 and T2b wait on a recording with C4 and a soft top note; T2b's pair rule is to be
   registered anew on the methods reviewer's five conditions. [log L16131-16143, L16351-16356]
+  - *2026-12-21, on the core setup (z\* 0.20-0.21 mm from MIDI 81, m_h 4.02 g):* at MIDI 32 each
+    treble strike is one contact of 1.42 (C6) to 2.35 (C7) reed periods. The physics review: that
+    is plausible (a grand's treble also contacts for several periods), and past one period the
+    level is set by the felt's loss and exponent, not by the contact's length (C7 at MIDI 32: τ_d
+    ×2 +4.5 dB, p 4.0 +13.4 dB). A6 and G6 sit on the null comb; any single change lifts A6 by
+    19-37 dB. The held piano-felt figures span τ_d 0.03-0.44 ms (Giordano & Winans to Stulov), with
+    the shipped 0.058 ms inside, so nothing moves without a measurement. The measurement that
+    settles the loss is a drop-rebound of a treble tip under a ~4 g slug from 10.6 mm: rebound 5.4
+    mm at 0.058 ms, 3.0 at 0.12, 1.25 at 0.23, and ±0.5 mm reads τ_d to ±15 %. A piezo disc under
+    the block adds the contact time and p. The maintainer's call: a labelled known issue for 0.10.
 - **The held technician list** (until they answer the request already with them; three earlier
   questions a week unanswered by 2026-11-30) [log L754-830, L2998-3000, L12241-12245]: bass side
   gaps at reeds 1-14 and 15-20 (and which reeds the 0.008 in figure covered); three light C4

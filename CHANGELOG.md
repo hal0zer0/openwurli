@@ -121,11 +121,15 @@ What you will hear against 0.9.1 (each at its default settings, tremolo off):
   only if you build from source.
 
 ### Known issues
-- **The top octave is very quiet at a soft touch.** At velocity 32, A6's and
-  C7's attacks sit about 35 and 39 dB under C4's (0.9.1: 3 to 4 dB), and the
-  notes are gone within a fraction of a second; at velocity 64, about 21 and
-  25 dB. It depends on the treble hammer felt, whose stiffness is a best
-  guess; nothing measures it yet.
+- **The top octave is very quiet at a soft touch.** At velocity 32, C6's
+  attack sits about 16 dB under C4's, E6's 27 and C7's 50 (0.9.1: 5 to 11 dB);
+  at velocity 64, C6 12 and C7 33; struck as hard as possible, 4 to 14 dB
+  (0.9.1: 2 to 9). It comes from the hammer strike: at a soft touch the treble
+  felt stays on the reed for two or more of the reed's vibrations, and how
+  much then reaches the reed depends on how quickly the felt gives back its
+  squeeze, which nobody has measured for a Wurlitzer felt. A few keys (G6 and
+  A6 at velocity 32) land where the felt's release nearly cancels the note, so
+  they can be far quieter than their neighbours. Nothing measures it yet.
 - Some of the instrument is a best guess, to be replaced when measurements
   arrive: the reeds' thickness and grind, the solder's size, the exact strike
   points and the felt. They are listed in `hammer_tables::INFERRED`.
