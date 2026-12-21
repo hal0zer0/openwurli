@@ -592,11 +592,12 @@ impl WurliEngine {
         let slot = &mut self.voices[slot_idx];
 
         if slot.state != VoiceState::Free {
-            // Stealing an active voice: a linear crossfade over FADE_S.
-            let fade_samples = (self.sample_rate * FADE_S) as u32;
+            // Stealing an active voice: a linear crossfade over FADE_S (at least one sample: the
+            // render divides by its length).
+            let fade = fade_samples(self.sample_rate);
             slot.steal_voice = slot.voice.take();
-            slot.steal_fade = fade_samples;
-            slot.steal_fade_len = fade_samples;
+            slot.steal_fade = fade;
+            slot.steal_fade_len = fade;
         }
 
         self.age_counter += 1;
@@ -1332,6 +1333,20 @@ mod tests {
         e.note_on(96, 0.8); // a re-strike of a held key, with every slot taken
         assert_eq!(e.held_voice_count(), MAX_VOICES);
         assert!(e.has_steal_voice_for(96));
+    }
+
+    #[test]
+    fn test_steal_fade_takes_the_shared_fade_length() {
+        // The steal crossfade divides by its length, so it takes the engine's fade length, which
+        // is never shorter than one sample (a sample rate under 1 / FADE_S would otherwise give 0).
+        let mut e = engine();
+        for n in 0..MAX_VOICES {
+            e.note_on(tables::MIDI_LO + n as u8, 0.8);
+        }
+        e.note_on(96, 0.8);
+        let slot = e.voices.iter().find(|s| s.steal_voice.is_some()).unwrap();
+        assert_eq!(slot.steal_fade_len, fade_samples(e.sample_rate));
+        assert_eq!(fade_samples(0.5 / FADE_S), 1);
     }
 
     #[test]
