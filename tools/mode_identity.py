@@ -10,27 +10,32 @@ are printed from the full geometry, and again with the tongue 10 % thinner and w
 pitch each time), to show how far the guess moves them.
 Known answer: the physics review's own FE (its modes_check.json, HEAD geometry rows) within KA_RATIO_TOL.
 
-survey: the registered test (local-docs registration "which reed mode makes the recordings' 5-6 x f1 line", rev 2).
+survey: the registered test (local-docs registration "which reed mode makes the recordings' 5-6 x f1 line", rev 3).
 Per take, the Sensor's decay-mode lines in the late window (ended before the take's sustain loop) from LO_RATIO to
 HI_RATIO x f1 (below NYQ_FRAC of Nyquist): prominence >= the survey's PROM_DB, clear of every harmonic and of the
 undamped top reeds by CLEAR_HZ; a line recurring within SYMP_HZ in SYMP_MIN_KEYS other keys of the same source is a
 sympathetic and dropped. Per key the top TOP_N lines (the reference set: clusters across layers within SYMP_HZ, present
 in at least half of them). Per break, a line pair counts for a family if both lines sit in its ratio envelope (its
 geometry variants' range, widened by ABS_WIDEN) and the pair's step lies in its band of predicted steps (widened by
-MATCH_TOL) and outside the other's. The call needs both CALL_BREAKS to follow one family and a chance under the null
-(NULL_DRAWS reassigned draws) of at most CHANCE_MAX. Like for like: the model's flapwise-2 line re H1 against each
-take's local floor re H1 at that frequency. Known answers first, fail-closed: synthetic takes (KA-S), the scorer on
-synthetic line sets (KA-V) and the model's own line (KA-M).
+MATCH_TOL) and outside the other's; a pair whose step is within FIXED_HZ_TOL of a line held at one frequency counts for
+neither ("fixed-Hz"). A scored break's flank key with no kept line is replaced by the next key outward on its side, if
+no other break lies between (rev 3). The call needs both CALL_BREAKS to follow one family and a chance of at most
+CHANCE_MAX under the null, which enumerates every assignment of the kept-line sets of keys flanking no break to the
+breaks' keys. Like for like: the model's flapwise-2 line re H1 against each take's local floor re H1 at that frequency.
+The reference set is scored by none of this (rev 3: its 30-60 persistent lines per key leave no line through the
+sympathetic filter); --counts-only prints its counts. Known answers first, fail-closed: synthetic takes (KA-S), the
+scorer on planted line sets (KA-V) and the model's own line (KA-M).
 
 Usage:
     python3 -I tools/mode_identity.py predict OUT.json [--review REVIEW_MODES_CHECK.json]
     python3 -I tools/mode_identity.py survey OUT.json --predict PREDICT.json --analyze ANALYZE --bench BENCH
-        [--samples REFERENCE_SET_DIR] [--obm] [--ka-only]
+        [--obm] [--ka-only] | [--samples REFERENCE_SET_DIR] [--obm] --counts-only
 """
 
 import argparse
 import copy
 import csv
+import itertools
 import json
 import os
 import subprocess
@@ -64,8 +69,8 @@ TOP_N = 3                           # lines kept per key
 PERSIST_FRAC = 0.5                  # a reference-set line must show in at least this share of a key's layers
 MATCH_TOL = 0.05                    # log-ratio margin on each family's band of predicted steps
 ABS_WIDEN = 0.10                    # a line's ratio must sit in its family's envelope widened by this (the methods review's 10 %)
-NULL_DRAWS = 10_000                 # the chance null: kept-line sets of keys flanking no break, reassigned to a break's keys
-NULL_SEED = 20261221
+FIXED_HZ_TOL = 0.05                 # a pair within this of a fixed-frequency line's step counts for no family (the methods
+                                    # review's rule: at four-semitone pairs a fixed line's step sits in the lateral band)
 CHANCE_MAX = 0.05                   # a call stands only if its chance under the null is at most this
 MIN_WINDOW_MS = 1000 * (1.5 * 8 + 1.6) / LATE[2]    # 2 half-overlapping Sensor candidate segments (8/B) + its band filter (1.6/B)
 BASS_T_IN = (0.020, 0.024)          # the bass blanks' thickness bracket, inches (reeds 1-20)
@@ -80,6 +85,8 @@ FAMILIES = ("flap2", "lat1")
 BREAKS = {"20|21": dict(kw=(52, 53), obm=(50, 54)), "42|43": dict(kw=(74, 76), obm=(74, 78)),
           "14|15": dict(kw=(45, 47), obm=(46, 50))}
 CALL_BREAKS = ("20|21", "42|43")
+# The last key below each break: a break "r|r+1" lies between MIDI REED_OFFSET + r and the next key.
+BREAK_LOW_MIDI = {k: REED_OFFSET + int(k.split("|")[0]) for k in ("20|21", "42|43", "14|15", "50|51")}
 REPORTED_BREAKS = {"50|51": dict(kw=(81, 83), obm=(82, 86))}
 # Model renders for the like-for-like read: (velocity, extra bench flags).
 MODEL_RENDERS = ((127, ["--no-poweramp", "--speaker", "0", "--no-mlp"]), (64, ["--speaker", "0", "--no-mlp"]))
@@ -96,6 +103,7 @@ KA_PEAK = 0.5
 KA_LEVEL_TOL_DB = 1.0
 KA_M_MIDI = 60
 KA_V_FLAT = 5.5                     # a line that stays near 5.5x across a break (the methods review's example)
+KA_V_FIXED_PAIR = (50, 54)          # where a fixed-frequency line's step sits inside the lateral band (the methods review)
 
 
 def ratios(midi, e, tongue=1.0, flare=True, resolve=False, bass_t=None):
@@ -264,6 +272,26 @@ def ratio_envelope(pred, m, fam):
     return min(r) * (1 - ABS_WIDEN), max(r) * (1 + ABS_WIDEN)
 
 
+def fixed_hz_step(a, b):
+    """The log step of a line held at one frequency from key a to key b: its ratio to f1 falls as f1 rises."""
+    return -(b - a) * np.log(2) / 12
+
+
+def step_out(k, a, b, keys, kept):
+    """Rev 3: a flank key of break k with no kept line is replaced by the next key of the source outward on its side,
+    if no other break lies between. One step only."""
+    others = [x for o, x in BREAK_LOW_MIDI.items() if o != k]
+    if not kept.get(a):
+        below = [m for m in sorted(keys) if m < a]
+        if below and not any(below[-1] <= x < a for x in others):
+            a = below[-1]
+    if not kept.get(b):
+        above = [m for m in sorted(keys) if m > b]
+        if above and not any(b <= x < above[0] for x in others):
+            b = above[0]
+    return a, b
+
+
 def break_verdict(pred, a, b, la, lb):
     """One break: a line pair counts for a family if both lines sit in that family's ratio envelope at their keys and
     the pair's step lies in that family's step band and outside the other's. The break follows a family if some pair
@@ -272,11 +300,16 @@ def break_verdict(pred, a, b, la, lb):
         return dict(verdict="UNDECIDED", why="no line on one side", pairs=[])
     bands = {fam: step_band(pred, a, b, fam) for fam in FAMILIES}
     env = {fam: (ratio_envelope(pred, a, fam), ratio_envelope(pred, b, fam)) for fam in FAMILIES}
+    fixed = fixed_hz_step(a, b)
     pairs, n = [], {fam: 0 for fam in FAMILIES}
     for x in la:
         for y in lb:
             step = float(np.log(y["ratio"] / x["ratio"]))
             row = dict(ratios=(x["ratio"], y["ratio"]), step=step, counts=[])
+            if abs(step - fixed) <= FIXED_HZ_TOL:
+                row["counts"].append("fixed-Hz")
+                pairs.append(row)
+                continue
             for fam in FAMILIES:
                 (lo_a, hi_a), (lo_b, hi_b) = env[fam]
                 other = [o for o in FAMILIES if o != fam][0]
@@ -286,7 +319,8 @@ def break_verdict(pred, a, b, la, lb):
                     n[fam] += 1
             pairs.append(row)
     follows = [fam for fam in FAMILIES if n[fam] > 0 and all(n[o] == 0 for o in FAMILIES if o != fam)]
-    return dict(verdict=follows[0] if follows else "UNDECIDED", step_bands=bands, envelopes=env, pairs=pairs)
+    return dict(verdict=follows[0] if follows else "UNDECIDED", keys=(a, b), step_bands=bands, envelopes=env,
+                fixed_hz_step=fixed, pairs=pairs)
 
 
 def call(verdicts):
@@ -295,31 +329,26 @@ def call(verdicts):
     return v[0] if v[0] in FAMILIES and all(x == v[0] for x in v) else "UNDECIDED"
 
 
-def chance(pred, kept, flank, source):
-    """The null: NULL_DRAWS draws of two kept-line sets from keys flanking no break, reassigned to each break's keys.
-    Per break, each family's verdict rate; and the rate of reaching each call."""
+def chance(pred, kept, flank, used):
+    """The null, enumerated: every ordered assignment of two distinct kept-line sets, from keys flanking no break, to
+    each scored break's keys (used = {break: (a, b)}). Per break, how many assignments follow each family; and how many
+    of all combinations over CALL_BREAKS reach each call."""
     pool = [kept[m] for m in sorted(kept) if m not in flank and kept[m]]    # keys with no kept line can only give
     # UNDECIDED, so leaving them out can only raise a family's chance rate (conservative)
     if len(pool) < 2:
-        return dict(pool_keys=len(pool), distinct_pairs_per_break=0, distinct_call_combinations=0, per_break=None,
-                    call={f: None for f in FAMILIES})
-    rng = np.random.default_rng(NULL_SEED)
-    per = {k: {fam: 0 for fam in FAMILIES} for k in BREAKS}
-    calls = {fam: 0 for fam in FAMILIES}
-    for _ in range(NULL_DRAWS):
-        ver = {}
-        for k, keys in BREAKS.items():
-            i, j = rng.choice(len(pool), 2, replace=False)
-            ver[k] = break_verdict(pred, *keys[source], pool[i], pool[j])
-            if ver[k]["verdict"] in FAMILIES:
-                per[k][ver[k]["verdict"]] += 1
-        c = call(ver)
+        return dict(pool_keys=len(pool), assignments_per_break=0, call_combinations=0, per_break=None,
+                    call_counts=None, call={f: None for f in FAMILIES})
+    ordered = [(i, j) for i in range(len(pool)) for j in range(len(pool)) if i != j]
+    per = {k: [break_verdict(pred, a, b, pool[i], pool[j])["verdict"] for i, j in ordered] for k, (a, b) in used.items()}
+    calls, total = {fam: 0 for fam in FAMILIES}, 0
+    for combo in itertools.product(*(per[k] for k in CALL_BREAKS)):
+        total += 1
+        c = call({k: dict(verdict=v) for k, v in zip(CALL_BREAKS, combo)})
         if c in FAMILIES:
             calls[c] += 1
-    pairs = len(pool) * (len(pool) - 1)
-    return dict(pool_keys=len(pool), distinct_pairs_per_break=pairs, distinct_call_combinations=pairs ** len(CALL_BREAKS),
-                per_break={k: {f: n / NULL_DRAWS for f, n in v.items()} for k, v in per.items()},
-                call={f: n / NULL_DRAWS for f, n in calls.items()})
+    return dict(pool_keys=len(pool), assignments_per_break=len(ordered), call_combinations=total,
+                per_break={k: {f: v.count(f) for f in FAMILIES} for k, v in per.items()},
+                call_counts=calls, call={f: n / total for f, n in calls.items()})
 
 
 def local_read(sensor, wav, f, f1):
@@ -399,25 +428,47 @@ def ka_synthetic(a, tmp):
     return ok, rows
 
 
+def ka_pairs(k):
+    """Every key pair a scored break can use on the reference recordings: its registered pair and the pairs step_out
+    gives when one flank key, the other, or both hold no line."""
+    a, b = BREAKS[k]["obm"]
+    keys = SW.OBM_TRUE_NOTES
+    out = {(a, b)}
+    for empty in ((a,), (b,), (a, b)):
+        out.add(step_out(k, a, b, keys, {m: [] if m in empty else [None] for m in keys}))
+    return sorted(out)
+
+
 def ka_verdict(pred):
-    """KA-V: line sets placed at HEAD's predicted ratios follow that family at every call break; a line held at one
-    ratio across a break (KA_V_FLAT x f1 on both sides) is assigned to neither."""
+    """KA-V: on every key pair the scorer can use, line sets placed at HEAD's predicted ratios follow that family; a
+    line held at one ratio across a break (KA_V_FLAT x f1 on both sides) follows neither; and a line held at one
+    frequency across 50|54, placed inside the lateral envelopes at both keys, does not follow lateral."""
     ok, rows = True, {}
-    for want in FAMILIES:
-        ver = {}
-        for k, keys in BREAKS.items():
-            a, b = keys["obm"]
-            ver[k] = break_verdict(pred, a, b, [dict(ratio=pred[str(a)]["head"][want])],
-                                   [dict(ratio=pred[str(b)]["head"][want])])
-        got = call(ver)
-        rows[want] = got
-        ok &= got == want
-    flat = {k: break_verdict(pred, *keys["obm"], [dict(ratio=KA_V_FLAT)], [dict(ratio=KA_V_FLAT)])["verdict"]
-            for k, keys in BREAKS.items() if k in CALL_BREAKS}
-    rows["flat"] = flat
-    ok &= all(v == "UNDECIDED" for v in flat.values())
-    print(f"KA-V: lines on flapwise -> {rows['flap2']}, on lateral -> {rows['lat1']}, a flat {KA_V_FLAT}x line -> {flat}: "
-          f"{'PASS' if ok else 'FAIL'}")
+    for k in CALL_BREAKS:
+        for a, b in ka_pairs(k):
+            for want in FAMILIES:
+                ra, rb = pred[str(a)]["head"][want], pred[str(b)]["head"][want]
+                # where the family's own step is within FIXED_HZ_TOL of a fixed line's, the pair cannot tell them apart
+                expect = "UNDECIDED" if abs(np.log(rb / ra) - fixed_hz_step(a, b)) <= FIXED_HZ_TOL else want
+                got = break_verdict(pred, a, b, [dict(ratio=ra)], [dict(ratio=rb)])["verdict"]
+                rows[f"{k} {a}|{b} {want}"] = dict(expect=expect, got=got)
+                ok &= got == expect
+            got = break_verdict(pred, a, b, [dict(ratio=KA_V_FLAT)], [dict(ratio=KA_V_FLAT)])["verdict"]
+            rows[f"{k} {a}|{b} flat"] = got
+            ok &= got == "UNDECIDED"
+    a, b = KA_V_FIXED_PAIR
+    f1a, f1b = (A4_HZ * 2 ** ((m - A4_MIDI) / 12) for m in (a, b))
+    (la, ha), (lb, hb) = ratio_envelope(pred, a, "lat1"), ratio_envelope(pred, b, "lat1")
+    lo_hz, hi_hz = max(la * f1a, lb * f1b), min(ha * f1a, hb * f1b)
+    bites = lo_hz < hi_hz            # a fixed line can sit inside both lateral envelopes, so the plant tests the rule
+    hz = (lo_hz + hi_hz) / 2
+    got = break_verdict(pred, a, b, [dict(ratio=hz / f1a)], [dict(ratio=hz / f1b)])
+    rows["fixed-Hz"] = dict(hz=hz, verdict=got["verdict"], counts=got["pairs"][0]["counts"], bites=bites)
+    ok &= bites and got["verdict"] != "lat1" and got["pairs"][0]["counts"] == ["fixed-Hz"]
+    blind = [c for c, v in rows.items() if isinstance(v, dict) and v.get("expect") == "UNDECIDED"]
+    print(f"KA-V: {len(rows) - 1} planted cases on {[(k, ka_pairs(k)) for k in CALL_BREAKS]}; family not separable "
+          f"from a fixed line at {blind}; fixed-Hz line {hz:.0f} Hz at {a}|{b} -> {got['verdict']} "
+          f"{got['pairs'][0]['counts']}: {'PASS' if ok else 'FAIL'}")
     return ok, rows
 
 
@@ -500,22 +551,27 @@ def survey(a):
         for name, takes in sources.items():
             counts(name, takes)
         return 0
+    if "kw" in sources:
+        print("the reference set is unreadable by this method (rev 3): --counts-only only")
+        sources.pop("kw")
     for name, takes in sources.items():
         kept, dropped = key_lines(takes)
-        verdicts = {k: break_verdict(pred, *v[name], kept[v[name][0]], kept[v[name][1]]) for k, v in BREAKS.items()}
+        used = {k: step_out(k, *v[name], takes, kept) for k, v in BREAKS.items()}
+        verdicts = {k: break_verdict(pred, a, b, kept[a], kept[b]) for k, (a, b) in used.items()}
         reported = {k: break_verdict(pred, *v[name], kept[v[name][0]], kept[v[name][1]])
                     for k, v in REPORTED_BREAKS.items()}
-        flank = {m for v in list(BREAKS.values()) + list(REPORTED_BREAKS.values()) for m in v[name]}
-        null = chance(pred, kept, flank, name)
+        flank = ({m for v in list(BREAKS.values()) + list(REPORTED_BREAKS.values()) for m in v[name]}
+                 | {m for ab in used.values() for m in ab})
+        null = chance(pred, kept, flank, used)
         raw_call = call(verdicts)
         final = (raw_call if raw_call in FAMILIES and null["call"][raw_call] is not None
                  and null["call"][raw_call] <= CHANCE_MAX else "UNDECIDED")
         like = {m: like_for_like(a, pred, m, takes[m], tmp) for m in sorted(takes)}
-        res[name] = dict(kept=kept, sympathetic=dropped, breaks=verdicts, reported_breaks=reported, null=null,
-                         raw_call=raw_call, call=final, like_for_like=like)
-        print(f"{name}: " + "; ".join(f"{k} {v['verdict']}" for k, v in verdicts.items())
-              + f" | 50|51 {reported['50|51']['verdict']} -> call {raw_call}, chance {null['call']} "
-              f"({null['distinct_call_combinations']} combinations from {null['pool_keys']} keys) -> {final}")
+        res[name] = dict(kept=kept, sympathetic=dropped, pairs_used=used, breaks=verdicts, reported_breaks=reported,
+                         null=null, raw_call=raw_call, call=final, like_for_like=like)
+        print(f"{name}: " + "; ".join(f"{k} ({a}|{b}) {verdicts[k]['verdict']}" for k, (a, b) in used.items())
+              + f" | 50|51 {reported['50|51']['verdict']} -> call {raw_call}; null: {null['call_counts']} of "
+              f"{null['call_combinations']} combinations from {null['pool_keys']} keys -> {final}")
     json.dump(res, open(a.out, "w"), indent=1, default=float)
     return 0
 
