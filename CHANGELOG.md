@@ -135,9 +135,17 @@ What you will hear against 0.9.1 (each at its default settings, tremolo off):
   a 200A reed's higher modes decay than its fundamental has not been
   measured. Against a reference sample set that is too slow in the middle
   register.
-- Carried from 0.9.1: the reed decay law (0.005·f^1.22 dB/s) and the
-  authentic-speaker low-pass at 5500 Hz were calibrated against reference
-  recordings at their mislabelled pitch, and stay unverified.
+- The reed decay rule is carried from 0.9.1. This release checked it against
+  the reed's physics and against every recording we hold. From about C6 up,
+  notes fade faster than the real instruments in those recordings did, by
+  5-10 dB per second; around C4 they fade about 7 dB per second slower. The
+  physics on hand can't close the gap: most of the treble's decay is most
+  likely lost where the reed is screwed down, and nothing we hold says how
+  much. So the rule stays as it was, labelled, rather than be swapped for a
+  guess.
+- Carried from 0.9.1: the authentic-speaker low-pass at 5500 Hz was
+  calibrated against reference recordings at their mislabelled pitch, and
+  stays unverified.
 
 ### For porters and library hosts
 This release replaces more of the voice than any since the pickup's overlap

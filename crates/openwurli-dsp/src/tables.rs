@@ -88,31 +88,29 @@ pub fn anchor_gain(cfg: &CalibrationConfig) -> f64 {
 
 /// Fundamental decay rate in dB/s for a given MIDI note.
 ///
-/// Frequency power law calibrated against 10 clean OBM 200A decay rates
-/// (excluding anomalous D6/F#6/D7): `decay = 0.005 * f^1.22`, floored at 3.0 dB/s.
+/// A frequency power law, `decay = 0.005 * f^1.22`, floored at 3.0 dB/s, carried from the first
+/// calibration against reference recordings. It stays because nothing held can replace it from
+/// physics (2026-12, a per-key loss budget: `tools/reed_loss_budget.py`, checked against the
+/// recordings by `tools/decay_budget_checks.py`). Its label:
+/// 1. The 3.0 dB/s floor's VALUE sits inside the reed's own thermoelastic + air losses (about
+///    2-5 dB/s across the keyboard). Its stated basis, "the recordings confirm ~3 dB/s in the bass",
+///    was a misread of recordings an octave off their labels.
+/// 2. The constants cannot be reproduced: the original fit's own code, rerun, gives 0.0038 f^1.32,
+///    0.0045 f^1.29 or 0.0062 f^1.11 depending on the extractor, never 0.005 f^1.22.
+/// 3. KNOWN GAP: above C4 the law rises more steeply than every trend source held. It is about
+///    7 dB/s too slow in the C4 octave, about right in the C5 octave and 5-10 dB/s too fast in the
+///    C6 octave; over Eb4-Eb5 a 1969 recording falls as f^1.07 against the law's f^1.33. Sources
+///    and weights: a reference sample set (corroboration only), the reference recordings (one to
+///    three keys per octave), the 1969 instrument (not a 200A).
+/// 4. Held physics has no form for the loss that would close it. From A3 up the reed's own losses
+///    (heat, air, the steel) come to 2.7-4.7 dB/s; the rest of the treble's decay is most likely
+///    loss at the clamped joint, whose size and frequency form no held source gives.
 ///
-/// ⚠ UNVERIFIED: calibrated against OBM reference data at the octave-mislabelled pitch
-/// (docs/reference/calibration-and-evaluation.md, Appendix D notice). Pending
-/// re-examination against correctly pitched evidence: keep, adjust, or label unsourced.
-///
-/// Physical basis claimed: Q ∝ f^(-0.22), a slight Q decrease with frequency. It was once
-/// attributed to thermoelastic (Zener) damping, but above f_Zener (~40-75 Hz for these reeds)
-/// thermoelastic loss gives a flat decay rate of a few dB/s, not a rising one
-/// (reed-and-hammer-physics.md §5.5). A constant-Q model (Q~1636) gives
-/// exponent 1.0 (decay ∝ f); the slight upward correction captures the trend
-/// in OBM data where treble reeds have modestly lower Q than bass.
-///
-/// Approximate values: F#3=3.0 (floor), D4=5.2, Bb4=8.5, F#5=16.0,
-/// Bb5=21.1, C6=24.2 dB/s.
-///
-/// The 3.0 dB/s floor handles frequency-independent losses (clamping friction,
-/// structural radiation, viscous air damping) that dominate for bass reeds
-/// MIDI 33-48. OBM confirms bass decay rates are ~3 dB/s throughout octaves
-/// 2-3, matching this floor.
+/// Approximate values: F#3=3.0 (floor), D4=5.2, Bb4=8.5, F#5=16.0, Bb5=21.1, C6=24.2 dB/s.
 const MIN_DECAY_RATE: f64 = 3.0;
 
-/// The power law's coefficient, dB/s at 1 Hz, and its exponent: the OBM calibration above
-/// (⚠ UNVERIFIED, octave-mislabelled pitch).
+/// The power law's coefficient, dB/s at 1 Hz, and its exponent, as first calibrated: not
+/// reproducible (label item 2 above).
 const DECAY_LAW_DB_S_AT_1HZ: f64 = 0.005;
 const DECAY_LAW_EXPONENT: f64 = 1.22;
 
