@@ -10,15 +10,33 @@ are printed from the full geometry, and again with the tongue 10 % thinner and w
 pitch each time), to show how far the guess moves them.
 Known answer: the physics review's own FE (its modes_check.json, HEAD geometry rows) within KA_RATIO_TOL.
 
+survey: the registered test (local-docs registration "which reed mode makes the recordings' 5-6 x f1 line", rev 2).
+Per take, the Sensor's decay-mode lines in the late window (ended before the take's sustain loop) from LO_RATIO to
+HI_RATIO x f1 (below NYQ_FRAC of Nyquist): prominence >= the survey's PROM_DB, clear of every harmonic and of the
+undamped top reeds by CLEAR_HZ; a line recurring within SYMP_HZ in SYMP_MIN_KEYS other keys of the same source is a
+sympathetic and dropped. Per key the top TOP_N lines (the reference set: clusters across layers within SYMP_HZ, present
+in at least half of them). Per break, a line pair counts for a family if both lines sit in its ratio envelope (its
+geometry variants' range, widened by ABS_WIDEN) and the pair's step lies in its band of predicted steps (widened by
+MATCH_TOL) and outside the other's. The call needs both CALL_BREAKS to follow one family and a chance under the null
+(NULL_DRAWS reassigned draws) of at most CHANCE_MAX. Like for like: the model's flapwise-2 line re H1 against each
+take's local floor re H1 at that frequency. Known answers first, fail-closed: synthetic takes (KA-S), the scorer on
+synthetic line sets (KA-V) and the model's own line (KA-M).
+
 Usage:
     python3 -I tools/mode_identity.py predict OUT.json [--review REVIEW_MODES_CHECK.json]
+    python3 -I tools/mode_identity.py survey OUT.json --predict PREDICT.json --analyze ANALYZE --bench BENCH
+        [--samples REFERENCE_SET_DIR] [--obm] [--ka-only]
 """
 
 import argparse
 import copy
+import csv
 import json
 import os
+import subprocess
 import sys
+import tempfile
+import wave
 
 import numpy as np
 from scipy.optimize import brentq
@@ -26,17 +44,67 @@ from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reed_beam as RB  # noqa: E402
 from reed_fe import N_REEDS, REED_OFFSET, WIDTH_BREAKS, pitch  # noqa: E402
+import swell_check as SW  # noqa: E402
+from decay_budget_checks import loop_start  # noqa: E402
+from mode2_survey import (CLEAR_HZ, PROM_DB, SEARCH_LO, SET_A4_HZ, SYMPATHETIC_HARMONICS, UNDAMPED_MIDI,  # noqa: E402
+                          WINDOWS, h1_of, sensor_bands)
 
 KA_RATIO_TOL = 0.01                 # the review printed its ratios to 0.01
 TONGUE_SCALE = 0.9                  # the thinner-tongue variant
 SOLDER_BRACKET_KG = (0.0, 0.05)     # the root search for the solder that puts f1 on pitch
 FIRST_KEY, LAST_KEY = REED_OFFSET + 1, REED_OFFSET + N_REEDS
 
+# The survey (registered rev 2).
+LO_RATIO, HI_RATIO = 3.0, 13.0      # the search, x f1
+NYQ_FRAC = 0.95                     # and below this fraction of Nyquist
+LATE = dict((w[0], w[1:]) for w in WINDOWS)["late"]     # (skip ms, window ms, band half-width Hz): the survey's
+SYMP_HZ = 20.0                      # one band width: a line "at the same Hz" in another key
+SYMP_MIN_KEYS = 3                   # ... in this many other keys of the same source makes it a sympathetic
+TOP_N = 3                           # lines kept per key
+PERSIST_FRAC = 0.5                  # a reference-set line must show in at least this share of a key's layers
+MATCH_TOL = 0.05                    # log-ratio margin on each family's band of predicted steps
+ABS_WIDEN = 0.10                    # a line's ratio must sit in its family's envelope widened by this (the methods review's 10 %)
+NULL_DRAWS = 10_000                 # the chance null: kept-line sets of keys flanking no break, reassigned to a break's keys
+NULL_SEED = 20261221
+CHANCE_MAX = 0.05                   # a call stands only if its chance under the null is at most this
+MIN_WINDOW_MS = 1000 * (1.5 * 8 + 1.6) / LATE[2]    # 2 half-overlapping Sensor candidate segments (8/B) + its band filter (1.6/B)
+BASS_T_IN = (0.020, 0.024)          # the bass blanks' thickness bracket, inches (reeds 1-20)
+VISIBLE_DB = 6.0                    # the model's line must stand this far over a take's floor for an absence to count
+FLOOR_SPAN_HZ = 4 * LATE[2]         # the local floor: bands within the Sensor's own prominence neighbourhood (+-4B)
+FLOOR_SEARCH = 2                    # the local read searches +-this many spans
+A4_HZ, A4_MIDI = 440.0, 69
+VARIANTS = ("head", "tongue_0.9", "no_flare", "bass_0.020", "bass_0.024")
+FAMILIES = ("flap2", "lat1")
+# Width breaks and the keys flanking them in each source. The call on the 5-6x line uses CALL_BREAKS; 14|15 (both
+# families at 7-10x there) is a separate bass finding; 50|51 does not part the families and is reported only.
+BREAKS = {"20|21": dict(kw=(52, 53), obm=(50, 54)), "42|43": dict(kw=(74, 76), obm=(74, 78)),
+          "14|15": dict(kw=(45, 47), obm=(46, 50))}
+CALL_BREAKS = ("20|21", "42|43")
+REPORTED_BREAKS = {"50|51": dict(kw=(81, 83), obm=(82, 86))}
+# Model renders for the like-for-like read: (velocity, extra bench flags).
+MODEL_RENDERS = ((127, ["--no-poweramp", "--speaker", "0", "--no-mlp"]), (64, ["--speaker", "0", "--no-mlp"]))
+RENDER_S = 3.0
+# KA-S: synthetic takes.
+KA_SR = 22050
+KA_KEYS = (60, 64, 67, 72)
+KA_LINE_RATIO, KA_LINE_DB = 5.3, -70.0      # each key's own inharmonic line, re H1
+KA_SHARED_HZ, KA_SHARED_DB = 3075.0, -75.0  # one line every key shares (clears every key's harmonics)
+KA_HARMONICS_DB = (0.0, -12.0, -20.0, -26.0, -30.0, -34.0)
+KA_DECAY_DB_S = 6.0
+KA_NOISE_DB = -115.0
+KA_PEAK = 0.5
+KA_LEVEL_TOL_DB = 1.0
+KA_M_MIDI = 60
+KA_V_FLAT = 5.5                     # a line that stays near 5.5x across a break (the methods review's example)
 
-def ratios(midi, e, tongue=1.0, flare=True, resolve=False):
-    """(flapwise f2 / f1, lateral 1 / flapwise f1, solder kg) for one key's geometry, optionally varied."""
+
+def ratios(midi, e, tongue=1.0, flare=True, resolve=False, bass_t=None):
+    """(flapwise f2 / f1, lateral 1 / flapwise f1, solder kg) for one key's geometry, optionally varied. bass_t (inches)
+    replaces a uniform (bass) blank's thickness."""
     e = copy.deepcopy(e)
     th = e["thickness"]
+    if "uniform_in" in th and bass_t is not None:
+        th["uniform_in"] = bass_t
     if "uniform_in" in th:
         th["uniform_in"] *= tongue
     else:
@@ -56,12 +124,18 @@ def ratios(midi, e, tongue=1.0, flare=True, resolve=False):
 
 def predict(a):
     notes = json.load(open(RB.INSTRUMENT))["notes"]
-    variants = (("head", 1.0, True, False), ("tongue_0.9", TONGUE_SCALE, True, True), ("no_flare", 1.0, False, True))
+    variants = (("head", 1.0, True, False, None), ("tongue_0.9", TONGUE_SCALE, True, True, None),
+                ("no_flare", 1.0, False, True, None), ("bass_0.020", 1.0, True, True, BASS_T_IN[0]),
+                ("bass_0.024", 1.0, True, True, BASS_T_IN[1]))
     rows = {}
     for m in range(FIRST_KEY, LAST_KEY + 1):
         e = notes[str(m)]
-        rows[m] = {name: dict(zip(("flap2", "lat1", "solder_kg"), ratios(m, e, s, fl, rs)))
-                   for name, s, fl, rs in variants}
+        rows[m] = {}
+        for name, s, fl, rs, bt in variants:
+            if bt is not None and "uniform_in" not in e["thickness"]:
+                rows[m][name] = dict(rows[m]["head"])      # the bass bracket leaves a ground (treble) blank alone
+            else:
+                rows[m][name] = dict(zip(("flap2", "lat1", "solder_kg"), ratios(m, e, s, fl, rs, bt)))
     ka = None
     if a.review:
         rev = json.load(open(a.review))
@@ -86,14 +160,348 @@ def predict(a):
     return 0 if ka is None or ka["passed"] else 1
 
 
+def symp_lines():
+    """The undamped top reeds' f and 2f at the reference set's tuning, as the survey clears them."""
+    return [SET_A4_HZ * 2 ** ((m - A4_MIDI) / 12) * k for m in UNDAMPED_MIDI for k in SYMPATHETIC_HARMONICS]
+
+
+def take_window_ms(wav):
+    """The late window's length for one take: the survey's, ended before the take's sustain loop (smpl chunk)."""
+    skip, window, _ = LATE
+    loop = loop_start(wav)
+    if loop is None:
+        return window
+    with wave.open(wav) as w:
+        sr = w.getframerate()
+    return min(window, 1000 * loop / sr - skip)
+
+
+def take_lines(sensor, wav, f_nom):
+    """One take's candidate lines (before the sympathetic filter): f1, H1's level, and every candidate as
+    (Hz, ratio to f1, level re H1 dB, prominence dB)."""
+    with wave.open(wav) as w:
+        sr = w.getframerate()
+    hi = min(HI_RATIO * f_nom, NYQ_FRAC * sr / 2)
+    skip, _, band = LATE
+    window = take_window_ms(wav)
+    if window < MIN_WINDOW_MS:
+        return dict(status="window too short before the loop", window_ms=window)
+    bands = sensor_bands(sensor, wav, skip, int(window), band, max(SEARCH_LO[0], SEARCH_LO[1] * f_nom), hi)
+    if not bands:
+        return dict(status="sensor refused")
+    h1 = h1_of(bands, f_nom)
+    if h1 is None:
+        return dict(status="no H1")
+    f1 = h1["centre_hz"]
+    harm = f1 * np.arange(1, int(hi / f1) + 2)
+    sym = symp_lines()
+    out = []
+    for b in bands:
+        f = b["centre_hz"]
+        if not (LO_RATIO * f1 <= f <= min(HI_RATIO * f1, hi)) or b["candidate_prominence_db"] < PROM_DB:
+            continue
+        if np.min(np.abs(harm - f)) < CLEAR_HZ or min(abs(x - f) for x in sym) < CLEAR_HZ:
+            continue
+        out.append((f, f / f1, b["candidate_dbfs"] - h1["candidate_dbfs"], b["candidate_prominence_db"]))
+    return dict(status="ok", f1=f1, h1_dbfs=h1["candidate_dbfs"], lines=out, sr=sr, window_ms=window)
+
+
+def key_lines(takes_by_key):
+    """{midi: [take results]} -> {midi: kept lines}, after the sympathetic filter, persistence and TOP_N.
+    A kept line: dict(hz, ratio, re_h1_db, n_layers)."""
+    cand_hz = {m: [l[0] for t in ts if t["status"] == "ok" for l in t["lines"]] for m, ts in takes_by_key.items()}
+
+    def sympathetic(m, f):
+        return sum(any(abs(f - g) <= SYMP_HZ for g in cand_hz[o]) for o in cand_hz if o != m) >= SYMP_MIN_KEYS
+
+    kept, dropped = {}, {}
+    for m, ts in takes_by_key.items():
+        ok = [t for t in ts if t["status"] == "ok"]
+        pts = sorted(((l[0], l[1], l[2], i) for i, t in enumerate(ok) for l in t["lines"]), key=lambda p: p[0])
+        clusters = []
+        for p in pts:
+            if clusters and abs(p[0] - np.median([q[0] for q in clusters[-1]])) <= SYMP_HZ:
+                clusters[-1].append(p)
+            else:
+                clusters.append([p])
+        need = max(1, int(np.ceil(PERSIST_FRAC * len(ok))))
+        lines, gone = [], []
+        for c in clusters:
+            hz = float(np.median([q[0] for q in c]))
+            row = dict(hz=hz, ratio=float(np.median([q[1] for q in c])), re_h1_db=float(np.median([q[2] for q in c])),
+                       n_layers=len({q[3] for q in c}))
+            if sympathetic(m, hz):
+                gone.append(row)
+            elif row["n_layers"] >= need:
+                lines.append(row)
+        kept[m] = sorted(lines, key=lambda r: -r["re_h1_db"])[:TOP_N]
+        dropped[m] = gone
+    return kept, dropped
+
+
+def step_band(pred, a, b, fam):
+    """A family's band of predicted log steps from key a to key b: its variants' range, widened by MATCH_TOL."""
+    st = [float(np.log(pred[str(b)][v][fam] / pred[str(a)][v][fam])) for v in VARIANTS]
+    return min(st) - MATCH_TOL, max(st) + MATCH_TOL
+
+
+def ratio_envelope(pred, m, fam):
+    """A family's absolute ratio envelope at key m: its variants' range, widened by ABS_WIDEN."""
+    r = [pred[str(m)][v][fam] for v in VARIANTS]
+    return min(r) * (1 - ABS_WIDEN), max(r) * (1 + ABS_WIDEN)
+
+
+def break_verdict(pred, a, b, la, lb):
+    """One break: a line pair counts for a family if both lines sit in that family's ratio envelope at their keys and
+    the pair's step lies in that family's step band and outside the other's. The break follows a family if some pair
+    counts for it and none for the other."""
+    if not la or not lb:
+        return dict(verdict="UNDECIDED", why="no line on one side", pairs=[])
+    bands = {fam: step_band(pred, a, b, fam) for fam in FAMILIES}
+    env = {fam: (ratio_envelope(pred, a, fam), ratio_envelope(pred, b, fam)) for fam in FAMILIES}
+    pairs, n = [], {fam: 0 for fam in FAMILIES}
+    for x in la:
+        for y in lb:
+            step = float(np.log(y["ratio"] / x["ratio"]))
+            row = dict(ratios=(x["ratio"], y["ratio"]), step=step, counts=[])
+            for fam in FAMILIES:
+                (lo_a, hi_a), (lo_b, hi_b) = env[fam]
+                other = [o for o in FAMILIES if o != fam][0]
+                inside = lo_a <= x["ratio"] <= hi_a and lo_b <= y["ratio"] <= hi_b
+                if inside and bands[fam][0] <= step <= bands[fam][1] and not bands[other][0] <= step <= bands[other][1]:
+                    row["counts"].append(fam)
+                    n[fam] += 1
+            pairs.append(row)
+    follows = [fam for fam in FAMILIES if n[fam] > 0 and all(n[o] == 0 for o in FAMILIES if o != fam)]
+    return dict(verdict=follows[0] if follows else "UNDECIDED", step_bands=bands, envelopes=env, pairs=pairs)
+
+
+def call(verdicts):
+    """The 5-6x line's family: every CALL_BREAKS break follows it, and none follows the other."""
+    v = [verdicts[k]["verdict"] for k in CALL_BREAKS]
+    return v[0] if v[0] in FAMILIES and all(x == v[0] for x in v) else "UNDECIDED"
+
+
+def chance(pred, kept, flank, source):
+    """The null: NULL_DRAWS draws of two kept-line sets from keys flanking no break, reassigned to each break's keys.
+    Per break, each family's verdict rate; and the rate of reaching each call."""
+    pool = [kept[m] for m in sorted(kept) if m not in flank and kept[m]]
+    rng = np.random.default_rng(NULL_SEED)
+    per = {k: {fam: 0 for fam in FAMILIES} for k in BREAKS}
+    calls = {fam: 0 for fam in FAMILIES}
+    for _ in range(NULL_DRAWS):
+        ver = {}
+        for k, keys in BREAKS.items():
+            i, j = rng.choice(len(pool), 2, replace=False)
+            ver[k] = break_verdict(pred, *keys[source], pool[i], pool[j])
+            if ver[k]["verdict"] in FAMILIES:
+                per[k][ver[k]["verdict"]] += 1
+        c = call(ver)
+        if c in FAMILIES:
+            calls[c] += 1
+    return dict(pool_keys=len(pool), per_break={k: {f: n / NULL_DRAWS for f, n in v.items()} for k, v in per.items()},
+                call={f: n / NULL_DRAWS for f, n in calls.items()})
+
+
+def local_read(sensor, wav, f, f1):
+    """At f Hz in one take (late window): the nearest Sensor band within SYMP_HZ (level dBFS, prominence), and the
+    local floor = the median over bands within FLOOR_SPAN_HZ of f, clear of the harmonics, of level - prominence (a
+    band's prominence is its height over the median of its own +-4B neighbourhood, so this is that median)."""
+    skip, _, band = LATE
+    bands = sensor_bands(sensor, wav, skip, int(take_window_ms(wav)), band, f - FLOOR_SEARCH * FLOOR_SPAN_HZ,
+                         f + FLOOR_SEARCH * FLOOR_SPAN_HZ) or []
+    harm = f1 * np.arange(1, int((f + FLOOR_SEARCH * FLOOR_SPAN_HZ) / f1) + 2)
+    near = [b for b in bands if abs(b["centre_hz"] - f) <= SYMP_HZ]
+    line = min(near, key=lambda b: abs(b["centre_hz"] - f)) if near else None
+    floors = [b["candidate_dbfs"] - b["candidate_prominence_db"] for b in bands
+              if abs(b["centre_hz"] - f) <= FLOOR_SPAN_HZ and np.min(np.abs(harm - b["centre_hz"])) >= CLEAR_HZ]
+    return dict(line_hz=line and line["centre_hz"], line_dbfs=line and line["candidate_dbfs"],
+                line_prom_db=line and line["candidate_prominence_db"],
+                floor_dbfs=float(np.median(floors)) if floors else None, n_floor=len(floors))
+
+
+def render(bench, midi, vel, flags, wav):
+    subprocess.run([bench, "render", "--note", str(midi), "--velocity", str(vel), "--duration", str(RENDER_S),
+                    *flags, "--output", wav], check=True, capture_output=True)
+
+
+def model_flap2(a, pred_ratio, midi, tmp):
+    """The model's flapwise-2 line at each MODEL_RENDERS setting (late window): level and local floor, re H1."""
+    f1 = A4_HZ * 2 ** ((midi - A4_MIDI) / 12)
+    out = {}
+    for vel, flags in MODEL_RENDERS:
+        wav = os.path.join(tmp, f"m{midi}_{vel}.wav")
+        render(a.bench, midi, vel, flags, wav)
+        t = take_lines(a.analyze, wav, f1)
+        r = local_read(a.analyze, wav, f1 * pred_ratio, f1) if t["status"] == "ok" else None
+        out[vel] = None if r is None or r["line_dbfs"] is None else dict(
+            hz=r["line_hz"], re_h1_db=r["line_dbfs"] - t["h1_dbfs"], prom_db=r["line_prom_db"],
+            floor_re_h1_db=None if r["floor_dbfs"] is None else r["floor_dbfs"] - t["h1_dbfs"])
+        os.remove(wav)
+    return out
+
+
+def write_take(path, sr, parts, dur, seed):
+    """A synthetic take: parts = [(Hz, dB re peak level of H1)], all decaying at KA_DECAY_DB_S, plus white noise."""
+    t = np.arange(int(dur * sr)) / sr
+    env = 10 ** (-KA_DECAY_DB_S * t / 20)
+    x = sum(10 ** (db / 20) * np.sin(2 * np.pi * f * t) for f, db in parts) * env
+    x = x + 10 ** (KA_NOISE_DB / 20) * np.random.default_rng(seed).standard_normal(len(t))
+    x = KA_PEAK * x / np.abs(x).max()
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(np.round(x * 32767).astype("<i2").tobytes())
+
+
+def ka_synthetic(a, tmp):
+    takes = {}
+    for i, m in enumerate(KA_KEYS):
+        f1 = SET_A4_HZ * 2 ** ((m - A4_MIDI) / 12)
+        parts = [(k * f1, db) for k, db in enumerate(KA_HARMONICS_DB, 1)]
+        parts += [(KA_LINE_RATIO * f1, KA_LINE_DB), (KA_SHARED_HZ, KA_SHARED_DB)]
+        p = os.path.join(tmp, f"ka{m}.wav")
+        write_take(p, KA_SR, parts, RENDER_S, i)
+        takes[m] = [take_lines(a.analyze, p, f1)]
+    kept, dropped = key_lines(takes)
+    ok, rows = True, {}
+    for m in KA_KEYS:
+        f1 = takes[m][0]["f1"]
+        own = [r for r in kept[m] if abs(r["hz"] - KA_LINE_RATIO * f1) <= SYMP_HZ]
+        shared_gone = any(abs(r["hz"] - KA_SHARED_HZ) <= SYMP_HZ for r in dropped[m])
+        shared_kept = any(abs(r["hz"] - KA_SHARED_HZ) <= SYMP_HZ for r in kept[m])
+        good = (len(own) == 1 and abs(own[0]["re_h1_db"] - KA_LINE_DB) <= KA_LEVEL_TOL_DB and shared_gone
+                and not shared_kept)
+        ok &= good
+        rows[m] = dict(own=own, shared_dropped=shared_gone, shared_kept=shared_kept, passed=good)
+        print(f"KA-S MIDI {m}: own line {own[0]['hz'] if own else None} re H1 {own[0]['re_h1_db'] if own else None}; "
+              f"shared dropped {shared_gone}: {'PASS' if good else 'FAIL'}")
+    return ok, rows
+
+
+def ka_verdict(pred):
+    """KA-V: line sets placed at HEAD's predicted ratios follow that family at every call break; a line held at one
+    ratio across a break (KA_V_FLAT x f1 on both sides) is assigned to neither."""
+    ok, rows = True, {}
+    for want in FAMILIES:
+        ver = {}
+        for k, keys in BREAKS.items():
+            a, b = keys["obm"]
+            ver[k] = break_verdict(pred, a, b, [dict(ratio=pred[str(a)]["head"][want])],
+                                   [dict(ratio=pred[str(b)]["head"][want])])
+        got = call(ver)
+        rows[want] = got
+        ok &= got == want
+    flat = {k: break_verdict(pred, *keys["obm"], [dict(ratio=KA_V_FLAT)], [dict(ratio=KA_V_FLAT)])["verdict"]
+            for k, keys in BREAKS.items() if k in CALL_BREAKS}
+    rows["flat"] = flat
+    ok &= all(v == "UNDECIDED" for v in flat.values())
+    print(f"KA-V: lines on flapwise -> {rows['flap2']}, on lateral -> {rows['lat1']}, a flat {KA_V_FLAT}x line -> {flat}: "
+          f"{'PASS' if ok else 'FAIL'}")
+    return ok, rows
+
+
+def ka_model(a, pred, tmp):
+    """KA-M: the like-for-like read sees the model's own flapwise-2 line at C4 (v127, preamp tap), at its predicted
+    frequency, with at least PROM_DB of prominence and VISIBLE_DB over its local floor."""
+    m = KA_M_MIDI
+    f1 = A4_HZ * 2 ** ((m - A4_MIDI) / 12)
+    ratio = pred[str(m)]["head"]["flap2"]
+    rd = model_flap2(a, ratio, m, tmp)[MODEL_RENDERS[0][0]]
+    ok = (rd is not None and rd["prom_db"] >= PROM_DB and rd["floor_re_h1_db"] is not None
+          and rd["re_h1_db"] >= rd["floor_re_h1_db"] + VISIBLE_DB)
+    print(f"KA-M C4 v{MODEL_RENDERS[0][0]}: want {ratio * f1:.1f} Hz; read {rd}: {'PASS' if ok else 'FAIL'}")
+    return ok, dict(read=rd)
+
+
+def like_for_like(a, pred, m, takes, tmp):
+    """The model's flapwise-2 line against each take's floor at that frequency (both re H1). A take shows the line if
+    a band within SYMP_HZ has PROM_DB of prominence. An absence counts against the model's line only where fewer
+    than half the takes show it and the model's line stands VISIBLE_DB over the takes' median floor."""
+    ratio = pred[str(m)]["head"]["flap2"]
+    model = model_flap2(a, ratio, m, tmp)
+    reads = []
+    for t in takes:
+        if t["status"] != "ok":
+            continue
+        r = local_read(a.analyze, t["path"], t["f1"] * ratio, t["f1"])
+        reads.append(dict(shows=bool(r["line_prom_db"] is not None and r["line_prom_db"] >= PROM_DB),
+                          line_re_h1_db=None if r["line_dbfs"] is None else r["line_dbfs"] - t["h1_dbfs"],
+                          floor_re_h1_db=None if r["floor_dbfs"] is None else r["floor_dbfs"] - t["h1_dbfs"]))
+    floors = [r["floor_re_h1_db"] for r in reads if r["floor_re_h1_db"] is not None]
+    floor = float(np.median(floors)) if floors else None
+    shown = sum(r["shows"] for r in reads)
+    absent = bool(reads) and shown < PERSIST_FRAC * len(reads)
+    counts = {v: bool(absent and floor is not None and r is not None and r["re_h1_db"] >= floor + VISIBLE_DB)
+              for v, r in model.items()}
+    return dict(ratio=ratio, model=model, takes_showing=shown, takes=len(reads), take_floor_re_h1_db=floor,
+                absence_counts_against_model=counts, per_take=reads)
+
+
+def survey(a):
+    pred = json.load(open(a.predict))["rows"]
+    tmp = tempfile.mkdtemp(prefix="modeid_")
+    ka_s, ka_s_rows = ka_synthetic(a, tmp)
+    ka_v, ka_v_rows = ka_verdict(pred)
+    ka_m, ka_m_row = ka_model(a, pred, tmp)
+    res = dict(ka_s=dict(passed=ka_s, rows=ka_s_rows), ka_v=dict(passed=ka_v, rows=ka_v_rows),
+               ka_m=dict(passed=ka_m, **ka_m_row))
+    good = ka_s and ka_v and ka_m
+    if not good or a.ka_only:
+        json.dump(res, open(a.out, "w"), indent=1, default=float)
+        print("known answers " + ("passed; --ka-only: no recording read" if good else "FAILED: stopped"))
+        return 0 if good else 1
+    sources = {}
+    if a.samples:
+        pc = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
+        takes = {}
+        for r in csv.DictReader(open(os.path.join(a.samples, "zonemap.csv"))):
+            if r["is_release"] != "0":
+                continue
+            m = 12 * (int(r["true_pitch"][-1]) + 1) + pc[r["true_pitch"][:-1]]
+            p = os.path.join(a.samples, "Wurlitzer 200a", r["file"])
+            t = take_lines(a.analyze, p, SET_A4_HZ * 2 ** ((m - A4_MIDI) / 12))
+            takes.setdefault(m, []).append(dict(t, path=p))
+        sources["kw"] = takes
+    if a.obm:
+        ref = SW.obm_reference()
+        sources["obm"] = {m: [dict(take_lines(a.analyze, ref[m]["source_file"], A4_HZ * 2 ** ((m - A4_MIDI) / 12)),
+                                   path=ref[m]["source_file"])] for m in ref}
+    for name, takes in sources.items():
+        kept, dropped = key_lines(takes)
+        verdicts = {k: break_verdict(pred, *v[name], kept[v[name][0]], kept[v[name][1]]) for k, v in BREAKS.items()}
+        reported = {k: break_verdict(pred, *v[name], kept[v[name][0]], kept[v[name][1]])
+                    for k, v in REPORTED_BREAKS.items()}
+        flank = {m for v in list(BREAKS.values()) + list(REPORTED_BREAKS.values()) for m in v[name]}
+        null = chance(pred, kept, flank, name)
+        raw_call = call(verdicts)
+        final = raw_call if raw_call in FAMILIES and null["call"][raw_call] <= CHANCE_MAX else "UNDECIDED"
+        like = {m: like_for_like(a, pred, m, takes[m], tmp) for m in sorted(takes)}
+        res[name] = dict(kept=kept, sympathetic=dropped, breaks=verdicts, reported_breaks=reported, null=null,
+                         raw_call=raw_call, call=final, like_for_like=like)
+        print(f"{name}: " + "; ".join(f"{k} {v['verdict']}" for k, v in verdicts.items())
+              + f" | 50|51 {reported['50|51']['verdict']} -> call {raw_call}, chance {null['call']} -> {final}")
+    json.dump(res, open(a.out, "w"), indent=1, default=float)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("predict")
     p.add_argument("out")
     p.add_argument("--review", help="the physics review's modes_check.json, for the known answer")
+    q = sub.add_parser("survey")
+    q.add_argument("out")
+    q.add_argument("--predict", required=True)
+    q.add_argument("--analyze", required=True)
+    q.add_argument("--bench", required=True)
+    q.add_argument("--samples")
+    q.add_argument("--obm", action="store_true")
+    q.add_argument("--ka-only", action="store_true")
     a = ap.parse_args()
-    return predict(a)
+    return predict(a) if a.cmd == "predict" else survey(a)
 
 
 if __name__ == "__main__":
