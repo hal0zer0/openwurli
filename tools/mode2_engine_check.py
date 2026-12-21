@@ -51,8 +51,9 @@ def engine_notes():
     src = open(TABLES_RS).read()
     tops = [int(x) for x in re.search(r"GRADE_TOP_MIDI: \[u8; 2\] = \[(\d+), (\d+)\]", src).groups()]
     notes = {}
-    for m in re.finditer(r"midi: (\d+),\s+grade: \d+,\s+f1_hz: ([-0-9.e+]+),\s+omega: \[\s+([-0-9.e+]+),\s+([-0-9.e+]+),",
-                         src):
+    # Fields the generator adds between f1_hz and omega are skipped, never past the next note's entry.
+    for m in re.finditer(r"midi: (\d+),\s+grade: \d+,\s+f1_hz: ([-0-9.e+]+),(?:(?!midi:).)*?omega: \[\s+([-0-9.e+]+),"
+                         r"\s+([-0-9.e+]+),", src, re.S):
         notes[int(m.group(1))] = (float(m.group(2)), float(m.group(4)) / float(m.group(3)))
     return notes, tops
 
