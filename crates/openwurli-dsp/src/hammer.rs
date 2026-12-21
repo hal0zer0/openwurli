@@ -814,8 +814,9 @@ mod tests {
 
     #[test]
     fn high_modes_share_the_fundamentals_q() {
-        // The high-mode decay law is constant Q (plan §5s, studies M-M3): each mode's rate is the
-        // fundamental's times its frequency ratio, and mode 1 keeps the fundamental's own rate.
+        // The high-mode decay law is constant Q, the sourced shape among modes 2-7 (loss into the bar,
+        // internal friction): each mode's rate is the fundamental's times its frequency ratio, and
+        // mode 1 keeps the fundamental's own rate. The anchor Q_n = Q_1 is unsourced.
         const REL_TOL: f64 = 1e-12;
         assert_eq!(ht::HIGH_MODE_DECAY_LAW, "constant_q");
         for note in ht::NOTES.iter() {

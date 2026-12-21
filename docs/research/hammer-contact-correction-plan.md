@@ -738,6 +738,10 @@ retrain waits" (L293) means ruling 6.
   cancellation, so its size and sign are unknown. The felt in every grade, the treble contacts, C7
   at −17 dB re C4, F4's verdicts, both ear gates' candidates and the strike cache were set under
   it; stage 6 and pair 1371 were never redone.
+  - **Correction (2026-12-21):** the mechanism stands (the swap from intercepts to a windowed level).
+    Its size doesn't: the "13-46 dB" falls and the treble's 6-10 dB were read on pickup sidebands and
+    changes between lines, not on mode 2 (hammer-contact-revision.md, study M's correction of
+    2026-12-21).
 - **A6** [log L899-972]: without the term the z* medians fall 41/67/74 % (bass/middle/treble;
   p10/p50/p90 bass 1.22/1.67/2.22 → 0.38/0.99/1.80, middle 0.96/1.30/1.74 → 0.17/0.43/1.03,
   treble 0.52/0.65/0.83 → 0.11/0.17/0.43 mm); 1371's felt lies above the new 90th percentile in
@@ -1377,9 +1381,10 @@ One line each; where a label means two things, both are given.
   the path; transduction ≤ 6 dB; onset alignment; identity; accuracy on the held-still strike.
 - **Finding A:** the biased mode-2 rule. **Findings 1, 2** (stage 11): the C2 reporting rule; the
   v_max range-test failure. **Rescue lead, "cannot fail", unresolved:** the mode-2 report's terms.
-- **Studies:** M (modes 2-7 fall 13-46 dB re H1), M3 (bar loss as the high-mode law), G (a coarse
-  3D solve; the spine's 1.2-2.9 dB), G2 (G at the measured comb; A1's far-plane 11-13 dB; the 0.01
-  dB band), G3 (the 3D end correction shipped); D (air drag, adopted), S, L closed; B became C1.
+- **Studies:** M (read on pickup sidebands, so it bears on no decay law: correction 2026-12-21),
+  M3 (bar loss as the high-mode law), G (a coarse 3D solve; the spine's 1.2-2.9 dB), G2 (G at the
+  measured comb; A1's far-plane 11-13 dB; the 0.01 dB band), G3 (the 3D end correction shipped);
+  D (air drag, adopted), S, L closed; B became C1.
 - **Treble study:** I (impulse), P (pulse), J = m_h·v·(1 − rebound), I_w, P_w, items a1-c2; the B6
   check (V0-V4); the seams' F1-F3, S1-S4 (S4 missed: the 14|15 residual +1.26 dB); the felt
   bracket. **The bass voicing rule:** δ 0-1.5875 mm. **The evenness read** (manual §18): done.

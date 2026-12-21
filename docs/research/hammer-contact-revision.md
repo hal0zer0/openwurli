@@ -4449,6 +4449,45 @@ registered before any new solve).**
       427 files, and every file is peak-normalised, so a layer's strike strength is not known. At
       v126 only B3 and C4 carry a large swing confound.
 
+- **Correction (2026-12-21, methods reviewer, after the comb check: tools/mode2_comb_check.py at
+  64c6927, local-docs/release-0.10/mode-identity/mcheck/).** At every note that carried a verdict,
+  the recording line that studies M, M2 and M3 scored is not the reed line they took it for.
+  - At the five treble notes the old law's contradiction rested on (E5, F5, G5, B5, C6), the scored
+    line is a pickup sideband. It sits one f1 above a stronger line, mirrored one f1 below that by a
+    line about as strong (E5, F5, B5, C6). At G5 and C6 the onset and late windows also scored
+    different lines.
+  - In the middle, B3, F4 and B4 are sidebands too, and at F4, G4 and C5 the two windows scored
+    different lines. That row stays "unknown (model transduction)".
+  - So these studies' recording data bear on no decay law. The old law (the fundamental's rate) is
+    no longer "contradicted" by them. The 13-46 dB falls, the error-by-register table and "closer
+    everywhere" describe sidebands and changes between lines, not a mode's decay, and are withdrawn.
+  - Constant Q stays. It stands, as the 2026-12-20 correction already said, on the sourced shape
+    among modes 2-7 (Photiadis & Judge eq. 7, internal friction, free-hung strips). The anchor
+    Q_2 = Q_1 is unsourced, as the old law's was.
+  - **Why the lines are sidebands.** The pickup's law mixes any non-f1 reed motion at F with f1 into
+    a comb F + k f1, and a memoryless law puts equal teeth at ±n f1 around the parent, so the parent
+    is the comb's centre of symmetry (the methods review's derivation of 2026-12-13). Mirror pairs,
+    dB re the scored line, onset | late. Around the stronger line one f1 below, its lower neighbour
+    against the scored line (equal if that line is the centre). Around the scored line, the line
+    one f1 below against the one f1 above (equal if the scored line were the centre):
+
+    | Note | Lower neighbour vs scored line | f1 below vs f1 above the scored line |
+    |---|---|---|
+    | E5 | -2.0 \| -3.1 | +13.8 \| none above |
+    | F5 | -1.1 \| -0.3 | +13.7 \| +21.7 |
+    | G5 | -1.3 (0.7 Hz off) \| other line | +15.5 (0.7-1.6 Hz off) \| other line |
+    | B5 | -1.2 \| +2.5 | none above \| none above |
+    | C6 | +0.9 \| other line | +12.4 (0.45 Hz off) \| other line |
+
+  - The parent lines' ratios, as observed and with no reading against any mode family: 3.83-4.57 x
+    f1 (E5 4.44, F5 4.57, G5 4.39, B5 3.83, C6 3.87, onset window).
+  - The windows' lines differ by +159.9 Hz (F4), -136.9 (G4), +74.5 (C5), -392.8 (G5) and +173.0
+    (C6). At the other notes they differ by 5.5-13.4 Hz while H1 moves about 0.02 Hz: probably the
+    same line gliding, not established.
+  - A4 is printed as "parent at 0.3 Hz; sideband pattern at 0.8 Hz": a line 6-9 dB stronger sits
+    one f1 below at 0.44-0.77 Hz off, mirrored at k-2. C4, G4 and C5 read as parents; the middle row
+    turns on none of them.
+  - No file's sustain loop starts before the late window ends (loops at 3.08-5.41 s).
 **M2. How much of the mode-2 excess the held loss laws explain (registered 2026-11-25, before
 any number).**
 - **Question.** At study M's scored notes, the reference set's mode 2 falls against H1 far faster
@@ -4491,6 +4530,8 @@ any number).**
   - **Caveat.** The excess assumes that the real transduction is like the model's. At B3 and C4
     the model's own swing-only change is about 10 dB.
 
+  - **Correction (2026-12-21):** the excess was measured on pickup sidebands and changes between
+    lines, not on mode 2 (study M's correction of 2026-12-21). It bears on no decay law.
 **M3. Loss into the bar as the high-mode decay law (registered 2026-11-25, before any run).**
 - **Source.** Photiadis and Judge 2004, eq. 7: a cantilever radiating flexural waves into a thin
   elastic plate at its edge, read by the source-holder. It is stated per mode, through
@@ -4553,6 +4594,8 @@ any number).**
     - **For the maintainer's decision (none is made here).** The shipped law is the worst of the
       readable ones by about 11 dB at the median. Constant Q is the closest that does not
       over-damp. A per-reed law cannot be sourced from one sample set.
+  - **Correction (2026-12-21):** M3 scored study M's recording lines, which are pickup sidebands
+    and changes between lines (study M's correction of 2026-12-21). Its scores bear on no law.
 - **Sources since M3 (2026-11-25, read by the source-holder; not scored).**
   - **No measured per-mode decay for modes ≥ 2 exists** for any reed, tine, comb or fork, in the
     held literature or in a sci-bot search.
@@ -4665,6 +4708,9 @@ unchanged.**
     "refuted", it now says "contradicted by a set admitted only as corroboration".
   - Constant Q stays. It stands on its physics: the shape among modes 2-7 from Photiadis & Judge,
     and the held per-mode sources.
+- **Correction (2026-12-21):** studies M, M2 and M3 measured pickup sidebands, not mode 2 (study
+  M's correction of 2026-12-21). Sections 1-3 above rest on those lines and are withdrawn as
+  evidence. The law stands on the sourced shape among modes 2-7, its anchor unsourced.
 - **No fresh central-tendency test on these data.** The medians are already printed, so any bound
   chosen now would be chosen knowing which law it admits. Such a test is registered only for a new
   data set: another instrument's set, or the technician's ring-down. Its design should:
@@ -4696,6 +4742,10 @@ contact phase included, with the same measurement:
 - The survey's onset-window Sensor fit.
 - The model's line at its known FE frequency. Every line found lies within 0.15 % of it, i.e. inside
   the voice's detune.
+
+- **Label (2026-12-21):** in the treble the recording's "mode-2 line" these checks compare against
+  is a pickup sideband (study M's correction of 2026-12-21). The rule binds in no grade on this set,
+  so nothing is re-run.
 
 Scored against the reference set's top layer (v126), at the shipped grades (46|47 · 72|73):
 - **10a (§5d per-note rule): pass in both scored grades.**

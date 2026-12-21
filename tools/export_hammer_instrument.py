@@ -30,14 +30,15 @@ MIDI_VEL_MIN, MIDI_VEL_MAX = 1, 127
 PORT_MODES = HC.N_RENDER_MODES
 PORT_STEPS_PER_CONTACT = 50.0
 PORT_STEPS_PER_T1_MIN = 500.0
-# High-mode decay law (plan §5s, studies M-M3 and the ruling of 2026-11-25): constant Q, each mode's rate in proportion
-# to its frequency, anchored at the fundamental's. The shape among modes 2-7 is sourced (loss into the bar, Photiadis &
-# Judge 2004 eq. 7, is constant Q there; so is internal friction); the anchor Q_n = Q_1 is not. It replaces the rate
-# at the fundamental's (fundamental_multiple 1.0), which study M refuted. The table generator turns the law into
-# per-note, per-mode multiples.
+# High-mode decay law (the ruling of 2026-11-25): constant Q, each mode's rate in proportion to its frequency, anchored
+# at the fundamental's. The shape among modes 2-7 is sourced (loss into the bar, Photiadis & Judge 2004 eq. 7, is
+# constant Q there; so is internal friction); the anchor Q_n = Q_1 is not. It replaces the rate at the fundamental's
+# (fundamental_multiple 1.0). Studies M-M3, once read as contradicting that rate, measured pickup sidebands and bear on
+# no decay law (their correction of 2026-12-21). The table generator turns the law into per-note, per-mode multiples.
 HIGH_MODE_DECAY_LAW = "constant_q"
 HIGH_MODE_DECAY_STATUS = "physics default, 2026-11-25; anchor unsourced"
-HIGH_MODE_DECAY_NOTE = "each mode decays at the fundamental's Q: rate in proportion to its frequency (plan §5s M-M3)"
+HIGH_MODE_DECAY_NOTE = ("each mode decays at the fundamental's Q: rate in proportion to its frequency (the sourced "
+                        "shape among modes 2-7: loss into the bar, internal friction)")
 
 
 def main():

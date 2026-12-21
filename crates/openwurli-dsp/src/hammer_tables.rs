@@ -78,7 +78,7 @@ pub const VEL_MIDI_MAX: f64 = 1.2700000000000000e+02;
 pub const V_MAX_MS: f64 = 3.6119260657164403e+00;
 
 /// High-mode decay law `constant_q` (physics default, 2026-11-25; anchor unsourced):
-/// each mode decays at the fundamental's Q: rate in proportion to its frequency (plan §5s M-M3).
+/// each mode decays at the fundamental's Q: rate in proportion to its frequency (the sourced shape among modes 2-7: loss into the bar, internal friction).
 /// Folded into each note's `decay_multiple`.
 pub const HIGH_MODE_DECAY_LAW: &str = "constant_q";
 

@@ -32,7 +32,7 @@
  "high_mode_decay": {
   "law": "constant_q",
   "status": "physics default, 2026-11-25; anchor unsourced",
-  "note": "each mode decays at the fundamental's Q: rate in proportion to its frequency (plan §5s M-M3)"
+  "note": "each mode decays at the fundamental's Q: rate in proportion to its frequency (the sourced shape among modes 2-7: loss into the bar, internal friction)"
  },
  "solder": {
   "density_g_cm3": 9.850000000000001,
