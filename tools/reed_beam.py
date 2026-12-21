@@ -68,8 +68,13 @@ def _mesh(L, stations):
     return np.concatenate([seg[0]] + [s[1:] for s in seg[1:]])
 
 
-def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm):
-    """(omega [nm] rad/s, node x m, mass-normalised displacement shapes [nodes, nm]); load kg over the last lump m."""
+def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm, full=False):
+    """(omega [nm] rad/s, node x m, mass-normalised displacement shapes [nodes, nm]); load kg over the last lump m.
+
+    full=True returns a dict instead, for loss budgets (tools/reed_loss_budget.py): the same omega and nodes; V, the
+    full mass-normalised vectors with the root's two zeros, every node as (displacement, rotation x h0); and per
+    element its width w, thickness t, length h, stiffness block k (EI times the scaled Hermite matrix, so that
+    q K q / 2 is the element's strain energy) and whether it is soldered."""
     gap, stations = MIN_STATION_GAP * L, []
     for x in ((L - lump,) if lump > 0 else ()) + tuple(breaks):
         if gap <= x <= L - gap and all(abs(x - y) >= gap for y in stations):
@@ -82,6 +87,7 @@ def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm):
     soldered = (xm >= L - lump) if lump > 0 else np.zeros(ne, bool)
     l_lump = float(hs[soldered].sum()) if soldered.any() else h0
     K, M = np.zeros((2 * (ne + 1), 2 * (ne + 1))), np.zeros((2 * (ne + 1), 2 * (ne + 1)))
+    elements = []
     for e in range(ne):
         w, t = w_at(xm[e]), t_at(xm[e])
         ei = E * w * t ** 3 / 12.0 * (stiffness if soldered[e] else 1.0)
@@ -93,6 +99,8 @@ def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm):
         i = 2 * e
         K[i:i + 4, i:i + 4] += ei * kb
         M[i:i + 4, i:i + 4] += rho_a * mb
+        if full:
+            elements.append((w, t, hs[e], ei * kb, bool(soldered[e])))
     if lump <= 0:
         M[-2, -2] += load
     K, M = K[2:, 2:], M[2:, 2:]                     # clamped: no displacement or rotation at the root
@@ -101,21 +109,30 @@ def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm):
     n = K.shape[0]
     mu, V = sl.eigh(M, K, subset_by_index=[n - nm, n - 1])
     om = np.sqrt(1.0 / mu[::-1])
+    if full:
+        w, t, h, k, sol = zip(*elements)
+        return dict(om=om, xe=xe, h0=h0, V=np.vstack([np.zeros((2, nm)), V[:, ::-1]]) * om, w=np.array(w),
+                    t=np.array(t), h=np.array(h), k=k, soldered=np.array(sol))
     return om, xe, np.vstack([np.zeros(nm), V[:, ::-1][0::2, :]]) * om
 
 
-def reed(midi, e, nm):
+def reed(midi, e, nm, full=False):
     """One note's reed: pitch f Hz; modes om scaled so that mode 1 sits at f; shapes; their mean over the pickup's
-    finger region (ph_pick) and at the tip (ph_tip). e: the note's entry in instrument.json."""
+    finger region (ph_pick) and at the tip (ph_tip). e: the note's entry in instrument.json. full=True adds `fe`,
+    modes()'s full form (its omega unscaled)."""
     L = e["free_mm"] * MM
     breaks = () if "uniform_in" in e["thickness"] else (e["thickness"]["step_mm"] * MM,)
-    om, xe, phi = modes(L, width_at(width(midi), e["neck"], L), thickness_at(e["thickness"], L), e["solder_kg"],
-                        e["solder_mm"] * MM, e["solder_stiffness"], breaks, nm)
+    fe = modes(L, width_at(width(midi), e["neck"], L), thickness_at(e["thickness"], L), e["solder_kg"],
+               e["solder_mm"] * MM, e["solder_stiffness"], breaks, nm, full=full)
+    om, xe, phi = (fe["om"], fe["xe"], fe["V"][0::2]) if full else fe
     f = pitch(midi)
     xx = np.linspace(L - FINGER_REGION_MM[0] * MM, L - FINGER_REGION_MM[1] * MM, FINGER_REGION_PTS)
     pick = np.array([np.mean(np.interp(xx, xe, phi[:, k])) for k in range(nm)])
-    return dict(f=f, om=om * (2 * np.pi * f / om[0]), f_solved=om[0] / 2 / np.pi, L=L, xe=xe, phi=phi, ph_pick=pick,
-                ph_tip=phi[-1])
+    out = dict(f=f, om=om * (2 * np.pi * f / om[0]), f_solved=om[0] / 2 / np.pi, L=L, xe=xe, phi=phi, ph_pick=pick,
+               ph_tip=phi[-1])
+    if full:
+        out["fe"] = fe
+    return out
 
 
 def thickness_profile(e, rd):

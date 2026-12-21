@@ -59,11 +59,12 @@ def window_centre_s(w):
 WINDOW_GAP_S = window_centre_s(LATE_WINDOW) - window_centre_s(CAL_SENSOR_ONSET)
 
 
-def ted_db_s(f, t):
-    """Thermoelastic amplitude decay rate, dB/s (Lifshitz & Roukes eq. 29)."""
+def ted_db_s(f, t, chi=CHI, alpha=ALPHA_TH):
+    """Thermoelastic amplitude decay rate, dB/s (Lifshitz & Roukes eq. 29); chi m^2/s and alpha 1/K default to the
+    handbook values above."""
     omega = 2 * np.pi * f
-    xi = t * np.sqrt(omega / (2 * CHI))
-    delta_e = E * ALPHA_TH ** 2 * T0_K / (RHO * C_P)
+    xi = t * np.sqrt(omega / (2 * chi))
+    delta_e = E * alpha ** 2 * T0_K / (RHO * C_P)
     q_inv = delta_e * (6 / xi ** 2 - 6 / xi ** 3 * (np.sinh(xi) + np.sin(xi)) / (np.cosh(xi) + np.cos(xi)))
     return DB_PER_NEPER * omega * q_inv / 2
 
