@@ -119,6 +119,11 @@ What you will hear against 0.9.1 (each at its default settings, tremolo off):
 - **The stated minimum Rust version is now the real one, 1.88.** The README
   and `Cargo.toml` said 1.85, which 0.9.1 could not build with. This matters
   only if you build from source.
+- **The opt-in circuit power amp no longer allocates memory while playing.**
+  Built with `--no-default-features`, its solver restarts when it loses track
+  under heavy chords, and each restart allocated memory on the audio thread,
+  which can cause dropouts. It now restarts in place. The shipping build's
+  amp is not affected.
 
 ### Known issues
 - **The top octave is very quiet at a soft touch.** At velocity 32, C6's

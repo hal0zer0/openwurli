@@ -329,7 +329,7 @@ pub use behavioral::PowerAmp;
 mod melange_adapter {
     //! Melange-generated 7-BJT Class AB circuit solver.
 
-    use crate::gen_power_amp::{self, CircuitState};
+    use crate::gen_power_amp::{self, CircuitState, CircuitStateCold};
     use std::sync::OnceLock;
 
     /// Rail headroom for output normalization (matches behavioral model).
@@ -356,7 +356,13 @@ mod melange_adapter {
 
     pub struct PowerAmp {
         state: CircuitState,
-        sample_rate: f64,
+        /// The settled state at this sample rate, which `reset` restores.
+        rest: CircuitState,
+        /// A spare solver-matrix block. `reset` runs on the audio thread (the divergence guard
+        /// calls it), so it fills this block from `rest` in place and swaps it in, and the block it
+        /// swaps out becomes the next spare: a reset neither allocates nor frees. `None` only
+        /// inside `reset`.
+        spare_cold: Option<Box<CircuitStateCold>>,
         /// Last confirmed-good adapter output; used to hold continuity when
         /// the melange solver diverges and we have to reset.
         last_good: f64,
@@ -382,9 +388,11 @@ mod melange_adapter {
         /// power amp is now run inside the same upsample/downsample block as
         /// the preamp.
         pub fn new_at_sample_rate(sample_rate: f64) -> Self {
+            let rest = init_state(sample_rate);
             Self {
-                state: init_state(sample_rate),
-                sample_rate,
+                state: rest.clone(),
+                spare_cold: Some(rest.cold.clone()),
+                rest,
                 last_good: 0.0,
                 rails: super::RailDynamics::new(sample_rate),
                 // Rail sag is correct physics with negligible CPU cost (+0.66%
@@ -490,8 +498,20 @@ mod melange_adapter {
             )
         }
 
+        /// Restore the settled state (`rest`) without allocating: `process` calls this on the
+        /// audio thread. The spare matrix block is filled from `rest` in place (`Box::clone_from`
+        /// keeps the allocation), the state is rebuilt around it (its other fields are plain data,
+        /// copied from `rest`), and the state's old block becomes the spare. The generated
+        /// `CircuitState::reset` is not used: it settles differently (50 warm-up samples, and a
+        /// matrix rebuild off the generated rate).
         pub fn reset(&mut self) {
-            self.state = init_state(self.sample_rate);
+            let mut cold = self
+                .spare_cold
+                .take()
+                .expect("reset returns the spare block before it ends");
+            cold.clone_from(&self.rest.cold);
+            let stale = std::mem::replace(&mut self.state, CircuitState { cold, ..self.rest });
+            self.spare_cold = Some(stale.cold);
             self.rails.reset();
             // Do NOT clear last_good — the divergence-guard hold relies on it
             // surviving the reset. Only `new()` zeros it.
@@ -501,6 +521,47 @@ mod melange_adapter {
     impl Default for PowerAmp {
         fn default() -> Self {
             Self::new()
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        /// A drive that moves every part of the state: 220 Hz at half the input scale.
+        fn drive(amp: &mut PowerAmp, sample_rate: f64) {
+            const DRIVE_HZ: f64 = 220.0;
+            const DRIVE_AMPLITUDE: f64 = 0.5;
+            const DRIVE_SAMPLES: usize = 2000;
+            for i in 0..DRIVE_SAMPLES {
+                let t = i as f64 / sample_rate;
+                amp.process(DRIVE_AMPLITUDE * (std::f64::consts::TAU * DRIVE_HZ * t).sin());
+            }
+        }
+
+        #[test]
+        fn test_reset_restores_the_settled_state_in_place() {
+            // The generated rate, and one off it (its matrices rebuilt at construction).
+            for sample_rate in [gen_power_amp::SAMPLE_RATE, 96_000.0] {
+                let mut amp = PowerAmp::new_at_sample_rate(sample_rate);
+                for _ in 0..2 {
+                    drive(&mut amp, sample_rate);
+                    let state_block: *const CircuitStateCold = &*amp.state.cold;
+                    let spare_block: *const CircuitStateCold = amp.spare_cold.as_deref().unwrap();
+                    amp.reset();
+                    // Exactly the state a fresh settle builds (Debug prints every f64 exactly).
+                    assert_eq!(
+                        format!("{:?}", amp.state),
+                        format!("{:?}", init_state(sample_rate))
+                    );
+                    // No block allocated or freed: the two swapped places.
+                    assert!(std::ptr::eq(&*amp.state.cold, spare_block));
+                    assert!(std::ptr::eq(
+                        amp.spare_cold.as_deref().unwrap(),
+                        state_block
+                    ));
+                }
+            }
         }
     }
 }
