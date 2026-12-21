@@ -35,6 +35,15 @@ const DB_FLOOR: f64 = -120.0;
 /// Peak a `--normalize`d render is scaled to, re full scale: listening headroom.
 const NORMALIZE_PEAK: f64 = 0.7;
 
+/// The bench's default LDR shunt, ohms: the cell dark, the vibrato pot's branch ignored. NOT the
+/// plugin's vibrato-off state, where the pot shorts the LDR branch and the shunt is
+/// `tremolo::vibrato_off_shunt()` (13.24 kOhm). There the preamp's gain is 8.0 dB higher, a pure
+/// level offset (A1, E2, C3 and C4 at MIDI 100 and 127, and C6 at 100: +8.0 to +8.1 dB; H2 to H5
+/// re H1 within 0.3 dB where measured; 2026-12-21), so a bench render drives the power amp 8 dB
+/// softer than the plugin does. Every bench-held statistic, the level anchor's among them
+/// (tables::CalibrationConfig::target_db), is taken on this default.
+const BENCH_LDR_OHMS: f64 = 1_000_000.0;
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
@@ -193,7 +202,7 @@ fn sine(freq: f64, amplitude: f64, n: usize) -> Vec<f64> {
 fn cmd_gain(args: &[String]) {
     let freq = parse_flag(args, "--freq", 1000.0);
     let amplitude = parse_flag(args, "--amplitude", 0.001);
-    let r_ldr = parse_flag(args, "--ldr", 1_000_000.0);
+    let r_ldr = parse_flag(args, "--ldr", BENCH_LDR_OHMS);
 
     let mut preamp = create_preamp(args);
 
@@ -260,7 +269,7 @@ fn cmd_sweep(args: &[String]) {
     let start = parse_flag(args, "--start", 20.0);
     let end = parse_flag(args, "--end", 20000.0);
     let points = parse_flag(args, "--points", 50.0) as usize;
-    let r_ldr = parse_flag(args, "--ldr", 1_000_000.0);
+    let r_ldr = parse_flag(args, "--ldr", BENCH_LDR_OHMS);
     let amplitude = parse_flag(args, "--amplitude", 0.001);
     let csv_path = parse_flag_str(args, "--csv", "");
 
@@ -298,7 +307,7 @@ fn cmd_sweep(args: &[String]) {
 fn cmd_harmonics(args: &[String]) {
     let freq = parse_flag(args, "--freq", 440.0);
     let amplitude = parse_flag(args, "--amplitude", 0.005);
-    let r_ldr = parse_flag(args, "--ldr", 1_000_000.0);
+    let r_ldr = parse_flag(args, "--ldr", BENCH_LDR_OHMS);
 
     let mut preamp = create_preamp(args);
     preamp.set_ldr_resistance(r_ldr);
@@ -444,7 +453,7 @@ fn cmd_render(args: &[String]) {
     let note = parse_flag(args, "--note", 60.0) as u8;
     let velocity = parse_flag(args, "--velocity", 100.0) as u8;
     let duration = parse_flag(args, "--duration", 2.0);
-    let r_ldr = parse_flag(args, "--ldr", 1_000_000.0);
+    let r_ldr = parse_flag(args, "--ldr", BENCH_LDR_OHMS);
     let volume = parse_flag(args, "--volume", 0.60);
     let speaker_char = parse_flag(args, "--speaker", 1.0);
     let tremolo_depth = parse_flag(args, "--tremolo-depth", 0.0);
@@ -789,7 +798,7 @@ fn cmd_h2_audit(args: &[String]) {
 
             // ── Stage 3: After preamp (oversampled) ──
             let mut preamp = create_preamp(args);
-            preamp.set_ldr_resistance(1_000_000.0);
+            preamp.set_ldr_resistance(BENCH_LDR_OHMS);
 
             let preamp_buf = process_oversampled(&pu_buf, preamp.as_mut());
             let pre_steady = &preamp_buf[measure_offset..];
@@ -1598,7 +1607,7 @@ fn run_calibrate(
 
             // ── T4: After preamp (oversampled) ──
             let mut preamp = create_preamp(args);
-            preamp.set_ldr_resistance(1_000_000.0);
+            preamp.set_ldr_resistance(BENCH_LDR_OHMS);
 
             let t4_buf = process_oversampled(&t3_buf, preamp.as_mut());
             let t4_window = &t4_buf[measure_start..measure_end];
@@ -1752,7 +1761,7 @@ fn cmd_render_poly(args: &[String]) {
     let duration = parse_flag(args, "--duration", 3.0);
     let volume = parse_flag(args, "--volume", 0.60);
     let speaker_char = parse_flag(args, "--speaker", 1.0);
-    let r_ldr = parse_flag(args, "--ldr", 1_000_000.0);
+    let r_ldr = parse_flag(args, "--ldr", BENCH_LDR_OHMS);
     let no_poweramp = has_flag(args, "--no-poweramp");
     let no_mlp = has_flag(args, "--no-mlp");
     let normalize = has_flag(args, "--normalize");
@@ -1810,8 +1819,9 @@ fn cmd_render_poly(args: &[String]) {
     // Process through oversampled preamp (shared — this is where intermod happens)
     eprint!("Processing through preamp...");
     let mut preamp = create_preamp(args);
-    preamp.set_ldr_resistance(r_ldr);
+    // After reset: the melange adapter's reset restores its nominal shunt.
     preamp.reset();
+    preamp.set_ldr_resistance(r_ldr);
 
     let preamp_output = process_oversampled(&sum_buf, preamp.as_mut());
     eprintln!(" done");
@@ -1823,27 +1833,23 @@ fn cmd_render_poly(args: &[String]) {
     }
     let final_output: Vec<f64> = preamp_output.iter().map(|&x| stage.process(x)).collect();
 
-    // Also render each voice through its OWN separate chain for comparison
+    // Also render each voice through its OWN separate chain for comparison: the same preamp and
+    // output stage as the shared chain, so the residual holds only what sharing the chain adds.
     let mut separate_sum = vec![0.0f64; n_samples];
     for voice_buf in &individual_bufs {
         let mut sep_preamp = create_preamp(args);
-        sep_preamp.set_ldr_resistance(r_ldr);
         sep_preamp.reset();
+        sep_preamp.set_ldr_resistance(r_ldr);
 
         let sep_preamp_out = process_oversampled(voice_buf, sep_preamp.as_mut());
 
-        let mut sep_pa = PowerAmp::new_at_sample_rate(BASE_SR);
-        let mut sep_spk = Speaker::new(BASE_SR);
-        sep_spk.set_character(speaker_char);
-
-        for i in 0..n_samples {
-            let attenuated = sep_preamp_out[i] * volume * volume;
-            let amplified = if no_poweramp {
-                attenuated
-            } else {
-                sep_pa.process(attenuated)
-            };
-            separate_sum[i] += sep_spk.process(amplified) * tables::POST_SPEAKER_GAIN;
+        let mut sep_stage =
+            OutputStage::new(create_preamp(args).as_ref(), volume, speaker_char, BASE_SR);
+        if no_poweramp {
+            sep_stage.power_amp = None;
+        }
+        for (acc, &x) in separate_sum.iter_mut().zip(&sep_preamp_out) {
+            *acc += sep_stage.process(x);
         }
     }
 
@@ -1905,8 +1911,8 @@ fn cmd_render_poly(args: &[String]) {
     println!("  Velocities: {:?}", velocities);
     println!("  Duration:  {duration:.1}s");
     println!(
-        "  Volume:    {volume:.3} (audio taper: {:.3})",
-        volume * volume
+        "  Volume:    {volume:.3} (the drawn pot's gain: {:.3})",
+        tables::volume_pot_gain(volume, tables::R11_REED_BAR_VOLUME_DEFAULT)
     );
     println!("  Speaker:   {speaker_char:.1}");
     println!("  Peak:      {peak_dbfs:.1} dBFS");
