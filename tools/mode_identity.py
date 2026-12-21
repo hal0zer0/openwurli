@@ -239,6 +239,19 @@ def key_lines(takes_by_key):
     return kept, dropped
 
 
+def counts(name, takes_by_key):
+    """Per key: takes read, candidates, clusters, clusters dropped as sympathetic, clusters short of persistence,
+    lines kept. Counts only: no frequency, ratio or level."""
+    kept, dropped = key_lines(takes_by_key)
+    print(f"{name}: key takes_ok/takes candidates sympathetic kept")
+    for m in sorted(takes_by_key):
+        ts = takes_by_key[m]
+        ok = [t for t in ts if t["status"] == "ok"]
+        print(f"  {m:3d} {len(ok):2d}/{len(ts):2d} {sum(len(t['lines']) for t in ok):4d} "
+              f"{len(dropped[m]):4d} {len(kept[m]):2d}")
+    print(f"{name}: keys with any kept line {sum(bool(v) for v in kept.values())} of {len(kept)}")
+
+
 def step_band(pred, a, b, fam):
     """A family's band of predicted log steps from key a to key b: its variants' range, widened by MATCH_TOL."""
     st = [float(np.log(pred[str(b)][v][fam] / pred[str(a)][v][fam])) for v in VARIANTS]
@@ -285,7 +298,11 @@ def call(verdicts):
 def chance(pred, kept, flank, source):
     """The null: NULL_DRAWS draws of two kept-line sets from keys flanking no break, reassigned to each break's keys.
     Per break, each family's verdict rate; and the rate of reaching each call."""
-    pool = [kept[m] for m in sorted(kept) if m not in flank and kept[m]]
+    pool = [kept[m] for m in sorted(kept) if m not in flank and kept[m]]    # keys with no kept line can only give
+    # UNDECIDED, so leaving them out can only raise a family's chance rate (conservative)
+    if len(pool) < 2:
+        return dict(pool_keys=len(pool), distinct_pairs_per_break=0, distinct_call_combinations=0, per_break=None,
+                    call={f: None for f in FAMILIES})
     rng = np.random.default_rng(NULL_SEED)
     per = {k: {fam: 0 for fam in FAMILIES} for k in BREAKS}
     calls = {fam: 0 for fam in FAMILIES}
@@ -299,7 +316,9 @@ def chance(pred, kept, flank, source):
         c = call(ver)
         if c in FAMILIES:
             calls[c] += 1
-    return dict(pool_keys=len(pool), per_break={k: {f: n / NULL_DRAWS for f, n in v.items()} for k, v in per.items()},
+    pairs = len(pool) * (len(pool) - 1)
+    return dict(pool_keys=len(pool), distinct_pairs_per_break=pairs, distinct_call_combinations=pairs ** len(CALL_BREAKS),
+                per_break={k: {f: n / NULL_DRAWS for f, n in v.items()} for k, v in per.items()},
                 call={f: n / NULL_DRAWS for f, n in calls.items()})
 
 
@@ -452,6 +471,14 @@ def survey(a):
         json.dump(res, open(a.out, "w"), indent=1, default=float)
         print("known answers " + ("passed; --ka-only: no recording read" if good else "FAILED: stopped"))
         return 0 if good else 1
+    cache_path = a.out + ".takes.json"
+    cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+
+    def lines_of(path, f_nom):
+        if path not in cache:
+            cache[path] = take_lines(a.analyze, path, f_nom)
+        return cache[path]
+
     sources = {}
     if a.samples:
         pc = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
@@ -461,13 +488,18 @@ def survey(a):
                 continue
             m = 12 * (int(r["true_pitch"][-1]) + 1) + pc[r["true_pitch"][:-1]]
             p = os.path.join(a.samples, "Wurlitzer 200a", r["file"])
-            t = take_lines(a.analyze, p, SET_A4_HZ * 2 ** ((m - A4_MIDI) / 12))
+            t = lines_of(p, SET_A4_HZ * 2 ** ((m - A4_MIDI) / 12))
             takes.setdefault(m, []).append(dict(t, path=p))
         sources["kw"] = takes
     if a.obm:
         ref = SW.obm_reference()
-        sources["obm"] = {m: [dict(take_lines(a.analyze, ref[m]["source_file"], A4_HZ * 2 ** ((m - A4_MIDI) / 12)),
+        sources["obm"] = {m: [dict(lines_of(ref[m]["source_file"], A4_HZ * 2 ** ((m - A4_MIDI) / 12)),
                                    path=ref[m]["source_file"])] for m in ref}
+    json.dump(cache, open(cache_path, "w"), default=float)
+    if a.counts_only:
+        for name, takes in sources.items():
+            counts(name, takes)
+        return 0
     for name, takes in sources.items():
         kept, dropped = key_lines(takes)
         verdicts = {k: break_verdict(pred, *v[name], kept[v[name][0]], kept[v[name][1]]) for k, v in BREAKS.items()}
@@ -476,12 +508,14 @@ def survey(a):
         flank = {m for v in list(BREAKS.values()) + list(REPORTED_BREAKS.values()) for m in v[name]}
         null = chance(pred, kept, flank, name)
         raw_call = call(verdicts)
-        final = raw_call if raw_call in FAMILIES and null["call"][raw_call] <= CHANCE_MAX else "UNDECIDED"
+        final = (raw_call if raw_call in FAMILIES and null["call"][raw_call] is not None
+                 and null["call"][raw_call] <= CHANCE_MAX else "UNDECIDED")
         like = {m: like_for_like(a, pred, m, takes[m], tmp) for m in sorted(takes)}
         res[name] = dict(kept=kept, sympathetic=dropped, breaks=verdicts, reported_breaks=reported, null=null,
                          raw_call=raw_call, call=final, like_for_like=like)
         print(f"{name}: " + "; ".join(f"{k} {v['verdict']}" for k, v in verdicts.items())
-              + f" | 50|51 {reported['50|51']['verdict']} -> call {raw_call}, chance {null['call']} -> {final}")
+              + f" | 50|51 {reported['50|51']['verdict']} -> call {raw_call}, chance {null['call']} "
+              f"({null['distinct_call_combinations']} combinations from {null['pool_keys']} keys) -> {final}")
     json.dump(res, open(a.out, "w"), indent=1, default=float)
     return 0
 
@@ -500,6 +534,7 @@ def main():
     q.add_argument("--samples")
     q.add_argument("--obm", action="store_true")
     q.add_argument("--ka-only", action="store_true")
+    q.add_argument("--counts-only", action="store_true", help="per key line counts through each filter; no ratios")
     a = ap.parse_args()
     return predict(a) if a.cmd == "predict" else survey(a)
 
