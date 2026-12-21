@@ -7,233 +7,137 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-- **The output is 2 dB lower, to match v0.9.1's loudness.** The rebuilt
-  instrument came out louder than v0.9.1. The fixed output gain is now +12 dB
+The biggest change to the instrument since 0.9.0's pickup. The felt hammer's
+strike is now computed from physics at every note-on, the reeds are rebuilt
+from photographs of a 200A, each reed's tuning solder is part of the pickup's
+signal, and the pickup sits under the reed bar's metal shield as on a real
+200A. Overall loudness is matched to 0.9.1.
+
+What you will hear against 0.9.1 (each at its default settings, tremolo off):
+
+- **Velocity shapes the tone more and the level less.** From A3 to E4,
+  velocity 32 to 127 now spans about 9 dB of level (0.9.1: 16 to 19); in the
+  bass about 13 (16 to 17). At C4, velocity 32 is about 6.5 dB louder than in
+  0.9.1 and velocity 127 about 2 dB quieter.
+- **The low bass sits lower against the middle:** A1 to A2 by about 1.5 to
+  9 dB against C4, most at a soft touch.
+- **More second harmonic in the bass and middle.** At a soft touch it sits
+  about 10 dB higher against the fundamental from E2 to A4.
+- **Notes ring differently.** Firm notes from A3 to C5 ring on longer (1 to
+  3.5 dB more left after two seconds); soft bass notes fade about 2 dB more by
+  then.
+  From C5 to A5, firm notes stand out more against C4 (up to 6.5 dB at E5).
+- **The top octave is very quiet at a soft touch.** See Known issues.
+
+### Changed — the sound
+- **The output is 2 dB lower, to keep 0.9.1's loudness.** The rebuilt
+  instrument came out louder than 0.9.1. The fixed output gain is now +12 dB
   (it was +14), set by a rule chosen before measuring: typical loudness as in
-  v0.9.1, with true peaks at or under -1 dBTP at the default settings. Over 38
+  0.9.1, with true peaks at or under -1 dBTP at the default settings. Over 38
   solo pieces at the defaults the median is about -25 LUFS and the peaks -11
-  to -2 dBTP. A song made with v0.9.1 changes by -3.0 to +2.4 LU (21 of 38
+  to -2 dBTP. A song made with 0.9.1 changes by -3.0 to +2.4 LU (21 of 38
   within 1): soft playing comes up a little, the hardest goes down. As before
   there is no over-protection: playing hard at full volume can still pass
-  0 dBFS (about +5 dBTP in the hottest piece), and you should set your
-  DAW's gain to taste.
-- **New reeds, a heavier hammer, and the solder at the pickup.** The instrument
-  behind the notes is rebuilt on better evidence, and a missing piece of the
-  pickup is added. The entries after this one are the steps that led here;
-  their level and velocity figures were measured before it.
-  - *Solder.* Every Wurlitzer reed is tuned by a lump of solder near its tip.
-    The lump swings through the pickup with the reed, and the model left it out
-    of the pickup. With it, the bass keeps its fundamental when played firmly: at
-    velocity 100, about 11 dB more at A1-C#2, 7 at D2-A#2 and 5 at B2-G#4.
-  - *Reeds.* Their free lengths come from photographs of a 200A: 47 of the 64
-    could be read, and the rest sit on the line through those.
-  - *Hammer.* It weighs two to three and a half times as much as in the steps
-    below, by dimensions read from photographs, and strikes with a round felt
-    at about 45 % of each reed's free length.
-  - *What you hear.* Against the setup described in the entries below, with C4
-    held at the same level: A1-C#2's fundamental is up 0.7 / 7 / 11 dB at velocity
-    64 / 100 / 127 and D2-A#2's up 0 / 2.5 / 6; B2-E3's is up 3 at 64 and down 3-4
-    at 100 and above. The low bass's overall level hardly moves (within about
-    1 dB): most of a low note is overtones, and the balance shifts from them
-    to the fundamental. The top keys no longer almost vanish at a soft touch.
-  - *Best guesses, to be replaced when measurements arrive:* the reeds' thickness
-    and grind, the solder's size, the exact strike points and the felt. They are
-    listed in `hammer_tables::INFERRED`.
-  - *Known.* C4 struck as hard as possible fades more slowly than our own rule
-    asks (4.3 dB in two seconds, where the rule wants 5.5).
-  - The learned per-note corrections (off by default) are retrained on this
-    instrument. Turned on, they change the sound by about 40 dB below the note
-    or less.
-- **The hammer strike is now integrated from physics.** The felt hammer's
-  contact with the reed is computed at every note-on from the key's speed: a
-  point-mass hammer through a felt crown sampled at 81 points (Stulov's
-  hereditary felt law, with loss) into the reed's first seven modes, whose
-  frequencies, shapes and pickup coupling come from a finite-element model of
-  each reed. The reed's motion during the contact is played out, so the attack
-  builds from rest, and the free reed rings on from exactly the state the
-  hammer left. This replaces five hand-set or recording-fitted pieces: the
-  dwell filter, the onset ramp, the velocity curve, the mode-amplitude table and
-  the provisional swing table. MIDI velocity now maps to hammer speed,
-  log-linear from 0.25 m/s at velocity 1 to 2.9 m/s at 127.
-- **Higher reed modes now follow the finite-element beam.** The old analytic
-  mode ratios ran up to 1.6 semitones sharp in the bass. Modes 2-7 now decay
-  at the fundamental's Q, so each mode's decay rate grows in proportion to its
-  frequency. This replaces a ratio-squared law that removed them within
-  milliseconds; a real 200A's C4 mode 2 lingers for seconds. Against a
-  reference sample set, the new law follows how fast mode 2 fades against the
-  fundamental in the treble, but is still too slow in the middle register. How
-  much faster a 200A reed's higher modes decay than its fundamental has not
-  been measured.
-- **The bass pickup tables now cover the hammer's full reach.** The
-  integrated strike swings the low reeds up to about 9 mm from rest at
-  velocity 127, past the 4.5 mm the bass capacitance tables used to cover.
-  Both bass sections are now field-solved to 12 mm, so every strike at any
-  felt setting stays on solved data. A test checks it at the fastest strike
-  the velocity map allows (MIDI 127); the guard is tied to the map's top, so
-  raising that top would need wider tables first. The in-range bass data
-  picks up the pickup solver's grid fix at the same time (at most 0.33 % of
-  the law's range, about 0.1 dB). The middle section's table now reaches 6 mm (3 before); the
-  treble's reach is unchanged.
-- **The pickup law now follows the fingers' own charge.** The pickup's signal
-  is the charge on its fingers, but the field-solved law so far was only the
-  part induced by the moving reed. The fingers' total also counts the field
-  lines the reed takes from the RF shield and the neighbouring reeds as it
-  moves. Every section is re-solved that way. The change is small: each
-  table's swing grows 1-3 %, and levels and harmonics move by under 0.3 dB.
-- **The pickup law now accounts for the fingers' finite length.** The field
-  solve treated the pickup's fingers as endlessly long. A 3D solve of the
-  comb's measured shape corrects each section's law: the fingers run a few
-  millimetres past the reed's tip into the comb's solid spine. The law's value
-  at the reed's rest point is unchanged, but the farther the reed swings, the
-  more the law departs from the 2D solve: its capacitance is 16-41 % higher 3 mm from rest and 57-78 %
-  higher 9 mm away. The bass comb's shape comes from a scaled photo of a
-  200A, the middle and treble from a 207VA. The effect is mostly where the
-  reed swings farthest. After a hard strike, the fundamental of notes up to
-  C4 swells 0.3-0.9 dB less. At a medium touch, the low notes' third
-  harmonic sits about 0.5 dB lower against the fundamental. Middle and
-  treble notes decay at most 0.07 dB/s faster.
-- **The bass pickup fingers are voiced down.** The service manual's remedy for
-  a note that is too loud is to bend the pickup fingers' free ends up, away
-  from the reed, by up to 1/16 in. The bass reeds (A1 to E3) now have that
-  bend at its full 1/16 in, the spine held, so each finger rises at about
-  7.5-8.3 degrees. Each note's law is its section's field-solved law
-  averaged along the tilted finger; no new field solve. The bass barks later
-  in the velocity range (A1 from about velocity 50 instead of 20, E3 from 86
-  instead of 54) and is quieter, most at a soft touch: about 3.5-8.5 dB at
-  velocity 16 and 0.5-1 dB at 127. Chosen by ear as the best setup at that
-  step.
-- **The bass pickup tables follow the bass reeds' thickness.** The rebuilt
-  bass reeds are .020 in (0.51 mm) thick, but the bass pickup laws were still
-  solved for the .024 in reeds before them. The bass sections, their solder
-  lumps and their 3D corrections are solved again at .020 in, and the bent-up
-  fingers now read the motion of the reeds that are struck. A1 to E3 lose
-  0.2-0.5 dB of fundamental; F3 and up are unchanged, bit for bit. The bass
-  figures in the first entry were measured before this.
-- **Held notes from B2 to E3 ring on.** When the bass fingers were bent up,
-  the correction for their finite length stayed where it was instead of rising
-  with them. From B2 to E3 that almost cancelled the pickup's response around
-  the reed's rest point, so those notes lost their fundamental and died as the
-  swing got small. The correction now rises with the fingers, and matches a 3D
-  field solve with the fingers bent to within 1.5 %. A held B2 to E3 at
-  velocity 100 now loses 24 dB between 0.1 and 6 seconds (it was about 40) and
-  starts about 2 dB quieter. A1 to A#2 ring slightly longer and start under
-  1 dB quieter. F3 and up are unchanged, bit for bit. The bass figures in the
-  entries around this one were measured before it, and the soft touch they
-  describe at B2 to E3 was partly this error.
-- **The pickup now sits under the reed bar shield, in the comb's measured
-  layout.** A 200A has a grounded metal shield screwed over the reed bar, a
-  few millimetres above the pickup fingers. Every section's field is now
-  solved with it in place: about 4.4 mm over the bass fingers, 6.0 mm in the
-  middle and 2.7 mm in the treble, heights read from video of real
-  instruments (the treble's unvalidated), none measured on a unit. The solves
-  also take the reed spacing measured on a 207VA comb (14.06 mm), the
-  measured gaps beside the reed in the middle and treble (0.203 and
-  0.152 mm; the bass's 0.237 and 0.203 mm are defaults), and open space
-  above the comb where the old solve assumed a solid plate 12.7 mm up. In
-  the middle and treble, where the reeds rest above the fingers, the old
-  solve had that plate and the floor on swapped sides; they now sit on
-  their physical sides. Under the bent-up bass fingers, each part of a
-  finger sees the shield at its own distance.
-  F3 to E4 are unchanged (the fundamental within 0.15 dB of C4's). Above,
-  the fundamental rises against C4's with pitch, by up to about 1 dB in the
-  top octave; at G3, C4 and C5 the second harmonic moves by up to about
-  2.7 dB at some velocities. The bass loses fundamental at a hard strike: at
-  velocity 127, A1 to A#2's fundamental falls 5.5 to 9.6 dB against C4's at
-  about the same loudness, because the shield deepens the pickup's fold at
-  large swing. B2 to E3 are quieter at a soft touch (at velocity 32, 3.5 to
-  8 dB overall and 7.5 to 12 dB in the fundamental) and 1.3 to 1.6 dB
-  louder at velocity 100-127. At velocity 32 E3's attack now sits about
-  8 dB under F3's (1 dB before). This thinned the bass; the solder at the
-  pickup gives the low notes their fundamental back.
+  0 dBFS (about +5 dBTP in the hottest piece), and you should set your DAW's
+  gain to taste.
+- **The hammer strike is computed from physics.** At every note-on the felt
+  hammer's contact with the reed is integrated from the key's speed: a hammer
+  mass through a round felt crown (Stulov's felt law, with loss) into the
+  reed's first seven modes, each from a finite-element model of that reed.
+  The attack builds from rest, and the free reed rings on from exactly the
+  state the hammer left. MIDI velocity is a hammer speed, log-linear from
+  0.25 m/s at velocity 1 to 2.9 m/s at 127. This replaces five hand-set or
+  recording-fitted pieces: the dwell filter, the onset ramp, the velocity
+  curve, the mode-amplitude table and the swing table.
+- **The reeds are rebuilt.** Their free lengths come from photographs of a
+  200A (47 of the 64 could be read; the rest sit on the line through those),
+  and the hammer strikes each at about 45 % of its free length. The higher
+  modes' pitches come from each reed's finite-element model (the old ratios
+  ran up to 1.6 semitones sharp in the bass), and they decay at the
+  fundamental's Q instead of vanishing within milliseconds.
+- **The solder is part of the pickup.** Every Wurlitzer reed is tuned by a
+  lump of solder near its tip, and the lump swings through the pickup with
+  the reed. Each key's pickup law now includes its reed's lump. It matters
+  most in the bass, where it holds the fundamental up when the reed swings
+  far.
+- **The pickup is modelled as built.**
+  - It sits under the reed bar's grounded shield, in the comb's measured
+    layout (the reed spacing and the middle and treble side gaps measured on
+    a 207VA comb; the shield's heights read from video of real instruments).
+  - Its law is the charge on the whole fingers, corrected in 3D for their
+    finite length. The bass tables now reach 12 mm, past the 9 mm the
+    hardest strike swings a low reed.
+  - The bass fingers carry the service manual's voicing: their free ends
+    bent up 1/16 in, away from the reed.
+- **The reed's air drag follows a published law** (Egorov et al., 2014,
+  computed over each key's reed) instead of a guessed constant, so it depends
+  on how far the reed swings.
 - **No per-note level correction.** A 200A has no per-note gain, so the
-  keyboard's balance is now whatever the strike and the pickup produce; one
-  level anchor sets the absolute level. The per-mode amplitude scatter is gone
-  with the hand-set amplitudes it scattered.
-- `WurliEngine::set_hammer_contact_scale` keeps its meaning (a multiplier on
-  the felt's contact time; below 1 is harder) and its 0.5-2 range; it now
-  changes the felt's stiffness inside the contact integration. Harder felt is
-  heard as a brighter strike (more of the reed's upper modes), not a louder
-  one: at C2 fortissimo it can even leave the fundamental slightly smaller,
-  since the harder felt loses more energy.
-- **The reed's air drag follows a published law.** The drag on the moving
-  reed used a guessed constant coefficient. It now follows Egorov et al.
-  (2014) for a strip oscillating in air, computed over each key's own reed,
-  so it depends on how far the reed swings. The bass barely changes. Above C4
-  at a moderate touch, notes ring a little longer, decaying 0.25-0.7 dB/s
-  more slowly.
-- **A voice ends at an absolute output level**, about 117 dB below a volt at
-  the preamp input: the level v0.9 used for C4 at velocity 100. Soft notes free
-  their voice sooner than loud ones, as before. The cut sits at least 115 dB
-  below full scale at full volume.
+  keyboard's balance is whatever the strike and the pickup produce.
 - **A note-on at velocity 0 is a note-off**, as in MIDI 1.0. It used to start
-  a silent voice; with the hammer integrated it would have struck at the
-  softest speed. A NaN hammer-contact scale is ignored.
-- **The level anchor is re-held** for the new strike: C4 at velocity 100 sits
-  at the same preamp-input level as before (`target_db` -29.55 -> -34.72 dB,
-  including the changes to the pickup law, the shield, the air drag, the
-  reeds, the hammer and the solder).
+  a silent voice.
+- The learned per-note corrections (off by default) are retrained on this
+  instrument. Turned on, they change the sound by about 40 dB below the note
+  or less.
 
 ### Added
-- **Precomputed hammer strikes.** Integrating the hammer's contact at every
-  note-on is costly on the top keys: ten of them at once overran a 64-sample
-  block. The plugin now precomputes every key x MIDI velocity at the default
-  felt in the background when it starts (about 0.7 s on a fast 32-thread desktop,
-  11-12 MB at 44.1-48 kHz, shared by every instance at the same sample
-  rate). The work is 2.5 s of one core, split over up to four threads and at
-  most half the machine's cores. Cached strikes play bit-identical to live ones,
-  and the worst block after a ten-key chord falls to about 5 % of a
-  64-sample block. Until the cache is ready, and for high-resolution
-  velocities, strikes integrate live as before. Library hosts opt in with
-  `WurliEngine::use_shared_strike_cache`: every engine in the process at
-  the same sample rate and felt setting shares one cache. A cache holds one
-  felt setting, so a host that changes it calls this again (off the audio
-  thread) to get that setting's cache; strikes integrate live meanwhile.
-  `spawn_strike_cache_build` and `build_strike_cache` build an unshared
-  cache instead. All of them start helper threads, also the blocking
-  `build_strike_cache` and `StrikeCache::build`; where threads can't start, the
-  calling thread does all the work, with the same result.
-- **Key tap, for library hosts** (`WurliEngine::set_key_tap`,
-  `render_with_key`). A read-only, tremolo-free copy of the output, for hosts
-  that build dynamics around the instrument (a compressor's detector, a
-  meter). While on, the engine runs a second copy of the shared chain with the
-  preamp held where the vibrato pot leaves it at depth 0, so the key is
-  exactly what the engine would play with tremolo depth 0: same notes, bark,
-  volume and speaker. Sample-aligned with the output; off by default and free
-  while off. On, it costs one more preamp and power-amp pass (about +40 % engine
-  CPU on a jazz piece). Tests prove the output unchanged and the key
-  bit-identical to a tremolo-off engine. The bench's `render-midi --key` writes
-  it to a WAV. The plugin does not use it.
-- **Stage levels, for library hosts** (`WurliEngine::set_stage_levels`,
-  `stage_levels`). A read-only window on the level at two wires inside the
-  instrument, for hosts that draw the signal chain: the preamp output (after
-  the tremolo, before the volume network) and the power-amp output (before the
-  speaker), per output sample, each as a fraction of that stage's own full
-  scale. The preamp's is TR-2's swing to saturation, 4.96 V from its DC point;
-  the amp's is its 22 V rail, which is also the engine's digital full scale.
-  The reed sum into the preamp gets no level: the pickup has no limit of its
-  own. Off by default and free while off; the output is bit-identical either
-  way. Tests check both levels sample-exact against the stages' own outputs.
-  The plugin does not use it.
+- **Precomputed hammer strikes.** Integrating the strike at every note-on is
+  costly on the top keys: ten of them at once overran a 64-sample block. The
+  plugin now precomputes every key at every MIDI velocity in the background
+  when it starts: about 0.7 s on a 32-thread desktop (2.5 s of one core, on
+  up to four threads and at most half the machine's cores), about 11 MB at
+  44.1-48 kHz, shared by every instance at the same sample rate. Cached
+  strikes play bit-identical to live ones, and the worst block after a
+  ten-key chord falls to about 5 % of a 64-sample block. Until the cache is
+  ready, and for velocities between MIDI steps, strikes are integrated live.
+- For library hosts, on `WurliEngine`:
+  - **Key tap** (`set_key_tap`, `render_with_key`): a read-only,
+    tremolo-free copy of the output, exactly what the engine would play at
+    tremolo depth 0, sample-aligned, for a compressor's detector or a meter.
+    Off by default and free while off; on, it runs a second preamp and power
+    amp.
+  - **Stage levels** (`set_stage_levels`, `stage_levels`): the level at the
+    preamp output and the power-amp output, per sample, each as a fraction of
+    that stage's own full scale (TR-2's 4.96 V swing to saturation; the amp's
+    22 V rail, which is also the engine's digital full scale). Off by default;
+    the output is bit-identical either way.
+  - `use_shared_strike_cache`: every engine in the process at the same sample
+    rate and felt setting shares one strike cache.
+
+  The plugin uses the shared strike cache and neither of the other two.
 
 ### Fixed
-- **Notes outside the 200A's 64 keys are ignored.** The engine used to fold any
-  note below A1 or above C7 (MIDI 33-96) onto the end key: on a 73- or 88-key
-  controller, E1 replayed A1, and letting go of E1 could silence an A1 still
-  held. The 200A has no reeds there, so those notes now make no sound, and
-  their note-offs and chokes no longer touch the end keys. Notes inside the
-  range are unchanged.
-- **Speaker Character now always lands on the value you set.** The speaker
-  skipped changes smaller than 0.002 along the 5 ms parameter ramp, so a move
-  could stop short of its target: 34 of 198 test moves to 0 or 1 did at
-  44.1 kHz. A move back to 0 could stop at ~0.0017, with the stage still
-  running (its filters and cone limiter) instead of bypassed. A small target
-  such as 0.0017 could never be reached. Every change now recomputes the speaker, so each ramp ends
-  exactly on its target. Sessions at fixed settings render byte-identically.
-- **The stated minimum Rust version is now the real one, 1.88.** The README and
-  `Cargo.toml` said 1.85, which v0.9.1 could not build with. The crates declare
-  it, so an older compiler says so instead of failing on syntax. This matters
+- **Notes outside the 200A's 64 keys are ignored.** The engine used to fold
+  any note below A1 or above C7 (MIDI 33-96) onto the end key: on a 73- or
+  88-key controller, E1 replayed A1, and letting go of E1 could silence an A1
+  still held. Those notes now make no sound, and their note-offs and chokes
+  no longer touch the end keys.
+- **Speaker Character now always lands on the value you set.** A move could
+  stop short of its target along the parameter ramp; a move back to 0 could
+  leave the speaker stage running instead of bypassed. Each ramp now ends
+  exactly on its target.
+- **The stated minimum Rust version is now the real one, 1.88.** The README
+  and `Cargo.toml` said 1.85, which 0.9.1 could not build with. This matters
   only if you build from source.
+
+### Known issues
+- **The top octave is very quiet at a soft touch.** At velocity 32, A6's and
+  C7's attacks sit about 35 and 39 dB under C4's (0.9.1: 3 to 4 dB), and the
+  notes are gone within a fraction of a second; at velocity 64, about 21 and
+  25 dB. It depends on the treble hammer felt, whose stiffness is a best
+  guess; nothing measures it yet.
+- Some of the instrument is a best guess, to be replaced when measurements
+  arrive: the reeds' thickness and grind, the solder's size, the exact strike
+  points and the felt. They are listed in `hammer_tables::INFERRED`.
+- C4 struck as hard as possible fades more slowly than our own decay rule
+  asks (4.3 dB in two seconds, where the rule wants 5.5).
+- The higher reed modes decay at the fundamental's Q because how much faster
+  a 200A reed's higher modes decay than its fundamental has not been
+  measured. Against a reference sample set that is too slow in the middle
+  register.
+- Carried from 0.9.1: the reed decay law (0.005·f^1.22 dB/s) and the
+  authentic-speaker low-pass at 5500 Hz were calibrated against reference
+  recordings at their mislabelled pitch, and stay unverified.
 
 ### For porters and library hosts
 This release replaces more of the voice than any since the pickup's overlap
@@ -245,26 +149,27 @@ law. If you port or embed `openwurli-dsp`:
   over. The felt crown is round, it stiffens toward a wall past half its
   thickness, and gravity pulls the hammer back. MIDI velocity is a hammer
   speed (`hammer::hammer_speed`).
-- **Copy the generated tables again.** `hammer_tables.rs` is new: per-key
-  finite-element modes, pickup coupling, felt and integrator settings, and
-  `INFERRED`, what in them is a guess.
-  `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
-  correction for their finite length, every section under the reed bar
-  shield, the bass sections out to ±12 mm at the bass reeds' .020 in
-  thickness and the middle one out to ±6 mm. Its comments' "the branch's
-  r(rest)" is the r(rest) of the tables this set replaces (the ones with a multiplicative end
-  correction), held fixed as each section's scale. Bass reeds now swing
-  about 9 mm at velocity 127, so a port that clamps swing to the old
-  tables' reach will clip the strike.
-  `pickup_voiced_tables.rs` is new: the bass reeds' voiced laws
-  (`tools/gen_voiced_pickup_tables.py`, from the bass sections' solves at
-  five finger-to-shield clearances, with the 3D end correction carried
-  apart), in `pickup_tables.rs`'s table format. The engine reads every
-  note's law through `pickup::engine_law_for`. `pickup_lump_tables.rs` is new
-  and comes first there: one law per key, with that reed's solder lump, on the
-  grid of the law it replaces. `pickup::plain_law_for` gives the law without
-  the lump (voiced in the bass, the section's table above).
-  `air_drag_tables.rs` is new too: each key's drag coefficient against swing.
+- **Copy the generated tables again.** `tools/gen_engine_tables.py` builds
+  every one of them from `tools/data/` (`--check` compares).
+  - `hammer_tables.rs` is new: per-key finite-element modes, pickup
+    coupling, felt and integrator settings, and `INFERRED`, what in them is
+    a guess.
+  - `pickup_tables.rs` is regenerated: the fingers' total charge with a 3D
+    correction for their finite length, every section under the reed bar
+    shield, the bass sections out to ±12 mm at the bass reeds' .020 in
+    thickness and the middle one out to ±6 mm. Its comments' "the branch's
+    r(rest)" is the r(rest) of the tables this set replaces (the ones with a
+    multiplicative end correction), held fixed as each section's scale. Bass
+    reeds now swing about 9 mm at velocity 127, so a port that clamps swing
+    to the old tables' reach will clip the strike.
+  - `pickup_voiced_tables.rs` is new: the bass reeds' voiced laws, in
+    `pickup_tables.rs`'s table format.
+  - `pickup_lump_tables.rs` is new: one law per key, with that reed's solder
+    lump, on the grid of the law it replaces. The engine reads every note's
+    law through `pickup::engine_law_for`, which takes this table first;
+    `pickup::plain_law_for` gives the law without the lump (voiced in the
+    bass, the section's table above).
+  - `air_drag_tables.rs` is new: each key's drag coefficient against swing.
 - **Removed from `tables`:**
   - the analytic mode model: `mode_ratios`, `mode_decay_rates`,
     `note_params`, `BASE_MODE_AMPLITUDES`, `MODE_DECAY_EXPONENT`,
@@ -284,10 +189,10 @@ law. If you port or embed `openwurli-dsp`:
   and `onset_ramp_time`; `variation::mode_amplitude_offsets`;
   `Voice::build_reed`; `Voice::render_note_with_scale`;
   `ModalReed::set_phases`.
-- **The strike cache starts threads.** `StrikeCache::build`,
-  `WurliEngine::build_strike_cache` and the background builds use up to three
-  helper threads beside their own (`std::thread`); where one can't start, the
-  work runs on the threads there are, with the same result.
+- **`WurliEngine::set_hammer_contact_scale`** keeps its meaning (a
+  multiplier on the felt's contact time; below 1 is harder) and its 0.5-2
+  range; it now changes the felt's stiffness inside the contact integration.
+  Harder felt is heard as a brighter strike, not a louder one.
 - **`CalibrationConfig`** loses `swing_pick`, `swing_scale`, `voicing_slope`
   and `zero_trim`.
   - `hammer_contact_scale` is now the felt's stiffness inside the contact
@@ -301,10 +206,17 @@ law. If you port or embed `openwurli-dsp`:
 - **Mode amplitudes are relative to mode 1.** The voice carries mode 1's
   swing in mm (`Voice::swing_mm`), and the pickup takes displacement in mm.
   A voice frees itself at an absolute level at the preamp input
-  (1.37e-6 V).
-- **The strike cache is optional** (`strike_cache.rs`,
-  `WurliEngine::use_shared_strike_cache`). A port can integrate every
-  strike live instead, at a CPU cost on the top keys.
+  (1.37e-6 V, about 117 dB below a volt).
+- **The strike cache is optional** (`strike_cache.rs`). A port can integrate
+  every strike live instead, at a CPU cost on the top keys. A cache holds
+  one felt setting, so a host that changes it calls
+  `use_shared_strike_cache` again (off the audio thread) to get that
+  setting's cache; strikes integrate live meanwhile.
+  `spawn_strike_cache_build` and `build_strike_cache` build an unshared
+  cache instead. All of them, also the blocking `build_strike_cache` and
+  `StrikeCache::build`, use up to three helper threads beside their own
+  (`std::thread`); where one can't start, the work runs on the threads there
+  are, with the same result.
 - **`mlp_weights.rs` is retrained** for every release.
 - **To check a port sample for sample against this release,** render with
   `preamp-bench render ... --no-mlp` (or `--no-preamp --no-poweramp
