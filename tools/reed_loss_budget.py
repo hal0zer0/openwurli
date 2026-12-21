@@ -6,11 +6,11 @@ carry steel friction and root loss as labelled defaults. Nothing here is fitted 
 
 Terms, as amplitude decay rates in dB/s (8.686 pi f Q^-1, or 8.686 delta f for a logarithmic decrement delta):
     ted     Lifshitz & Roukes 2000 eq. 29 (mode_loss_bound.ted_db_s) per element, weighted by the mode's strain
-            energy. Material variants: the centre (handbook alpha and k), k's bracket at the centre alpha, and the
+            energy. Material variants: the centre (the 20C datasheet), k's and alpha's brackets about it, and the
             four alpha-k corners.
     steel   constant Q, 8.686 pi f eta, paired with TED at each material variant: eta is Tofique's strip at 2 kHz less
             that strip's own TED (same alpha and k) and air, floored at 0. Beside it: the strip's 9 kHz residual (an
-            upper bound only) and the spring-steel bracket.
+            upper bound only) and the bracket, 0 to Yamane & Ueda's spring tempers.
     air     Egorov et al. 2014 eq. 7 at the modal-mass thickness 1 / (rho int b phi^2), the default: the drag tool's
             own small-swing viscous rate is the same integral (the registered known answer KA2 compares them). The
             bracket's top, at the steel's own modal thickness (the solder's mass left out), stands in for what
@@ -41,23 +41,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import air_drag_egorov as AD  # noqa: E402
 import reed_beam as RB  # noqa: E402
 from mode_loss_bound import ALPHA_TH, C_P, CHI, SMALL_SWING_MM, air_db_s, ted_db_s  # noqa: E402
-from reed_fe import RHO, width  # noqa: E402
+from reed_fe import RHO, E, width  # noqa: E402
 
 DB_PER_NEPER = AD.DB_PER_NEPER
 MODES = 2
 CORNER6_KEYS = range(78, 91)          # F#5-F#6, the median's span (the physics review's)
 
-# Steel's thermal constants. The centre is the handbook pair mode_loss_bound uses (alpha 12e-6 /K, chi 1.2e-5 m^2/s,
-# i.e. k = chi rho c_p = 45.2 W/mK). Brackets: k 35-50 W/mK (the physics review's); alpha 11-13e-6 /K, a handbook
-# placeholder for hardened carbon steel until the source-holder's answer replaces it.
-K_BRACKET_W_MK = (35.0, 50.0)
-ALPHA_BRACKET = (11e-6, 13e-6)
+# Steel's thermal constants for TED. The 200A's reeds are Sandvik steel of unstated grade; carbon, not stainless, since
+# the manuals say they were plated. Centre: the maker's datasheet for 20C (ASTM 1095; Alleima, formerly Sandvik,
+# 2025): alpha 10.4 (20-100 C) and 10.5 (30-100 C) x1e-6 /K, their mean; k 49 W/mK; c_p 460 J/(kg K); E 210 GPa, in
+# TED's Delta only (the FE keeps reed_fe's 200 GPa: G goes about as E, and corner 6 absorbs that). Brackets (the
+# physics review's): alpha 10.0e-6 (room temperature sits a little under the 20-100 C mean) to 12.0e-6, and k 40-50;
+# 12.0e-6 and 40 are a placeholder for other carbon and low-alloy spring steels, not a source.
+ALPHA_20C, K_20C_W_MK, C_P_20C, E_20C = 10.45e-6, 49.0, 460.0, 210e9
+ALPHA_BRACKET = (10.0e-6, 12.0e-6)
+K_BRACKET_W_MK = (40.0, 50.0)
 
-# Steel's internal friction. Bracket: spring steel across tempers, Yamane & Ueda 1963 (Q^-1 0.45-3.4e-4; it may
-# itself contain TED). Default's source: Tofique et al. 2018 (ICEC 1411), a hardened AISI 1095 strip 0.381 x 6 mm,
-# free-free, in air. Its 2 kHz point sets eta; at 9 kHz the strip is no longer compact and eq. 7 is far past its
-# validated beta, so that residual is an upper bound only.
-ETA_BRACKET = (0.45e-4, 3.4e-4)
+# The physics review's own table (KA1) used the handbook constants: alpha 12e-6, c_p 480, E 200 GPa, k 35 / 45.2 / 50.
+REVIEW_K_W_MK = (35.0, 50.0)
+
+# Steel's internal friction, constant Q. Default: Tofique et al. 2018 (ICEC 1411), a hardened 20C (AISI 1095) strip
+# 0.381 x 6 mm, free-free, in air; its 2 kHz Q^-1 less the strip's own TED (same constants) and air, floored at 0. At
+# 9 kHz the strip is no longer compact and eq. 7 is far past its validated beta, so that residual is an upper bound
+# only. Bracket: 0 to Yamane & Ueda 1963's 300-400 C tempers' top (flexure on 5 mm specimens, TED-free; another alloy,
+# temper match inferred). The physics review's table printed Yamane & Ueda's full temper span (REVIEW_ETA_SPAN).
+ETA_BRACKET = (0.0, 10.5e-5)
+REVIEW_ETA_SPAN = (0.45e-4, 3.4e-4)
 TOFIQUE_T_M = 0.381e-3
 TOFIQUE_QINV = {2000.0: 2.5e-4, 9000.0: 1.6e-4}
 TOFIQUE_DEFAULT_HZ, TOFIQUE_BOUND_HZ = 2000.0, 9000.0
@@ -80,27 +89,30 @@ def law_db_s(f):
     return max(0.005 * f ** 1.22, 3.0)
 
 
-def chi_of(k):
-    """Thermal diffusivity, m^2/s, of steel with conductivity k W/mK (the handbook density and specific heat)."""
-    return k / (RHO * C_P)
+def material(alpha, k, c_p, e):
+    """TED's constants: (chi m^2/s, alpha 1/K, c_p J/(kg K), Young's modulus Pa)."""
+    return (k / (RHO * c_p), alpha, c_p, e)
 
 
-# Material variants: (chi, alpha). The centre; k's bracket at the centre alpha (the physics review's columns); the
-# four corners.
-MATERIALS = {"centre": (CHI, ALPHA_TH),
-             **{f"k{k:g}": (chi_of(k), ALPHA_TH) for k in K_BRACKET_W_MK},
-             **{f"a{a * 1e6:g}_k{k:g}": (chi_of(k), a) for a in ALPHA_BRACKET for k in K_BRACKET_W_MK}}
+# Material variants. The registered set: the 20C centre, k's and alpha's brackets about it, and the four corners.
+MATERIALS = {"centre": material(ALPHA_20C, K_20C_W_MK, C_P_20C, E_20C),
+             **{f"k{k:g}": material(ALPHA_20C, k, C_P_20C, E_20C) for k in K_BRACKET_W_MK},
+             **{f"a{a * 1e6:g}": material(a, K_20C_W_MK, C_P_20C, E_20C) for a in ALPHA_BRACKET},
+             **{f"a{a * 1e6:g}_k{k:g}": material(a, k, C_P_20C, E_20C) for a in ALPHA_BRACKET for k in K_BRACKET_W_MK}}
+# KA1's set: the physics review's handbook constants.
+REVIEW_MATERIALS = {"centre": (CHI, ALPHA_TH, C_P, E),
+                    **{f"k{k:g}": material(ALPHA_TH, k, C_P, E) for k in REVIEW_K_W_MK}}
 
 
-def strip_residual(f, chi, alpha):
-    """Tofique's strip at f Hz less its own TED and air (Q^-1)."""
+def strip_residual(f, mat):
+    """Tofique's strip at f Hz less its own TED (material mat) and air (Q^-1)."""
     to_q = DB_PER_NEPER * np.pi * f
-    return TOFIQUE_QINV[f] - ted_db_s(f, TOFIQUE_T_M, chi, alpha) / to_q - air_db_s(f, TOFIQUE_T_M) / to_q
+    return TOFIQUE_QINV[f] - ted_db_s(f, TOFIQUE_T_M, *mat) / to_q - air_db_s(f, TOFIQUE_T_M) / to_q
 
 
-ETA = {name: dict(default=max(0.0, strip_residual(TOFIQUE_DEFAULT_HZ, *m)),
-                  bound=max(0.0, strip_residual(TOFIQUE_BOUND_HZ, *m)),
-                  residual_2k=strip_residual(TOFIQUE_DEFAULT_HZ, *m), residual_9k=strip_residual(TOFIQUE_BOUND_HZ, *m))
+ETA = {name: dict(default=max(0.0, strip_residual(TOFIQUE_DEFAULT_HZ, m)),
+                  bound=max(0.0, strip_residual(TOFIQUE_BOUND_HZ, m)),
+                  residual_2k=strip_residual(TOFIQUE_DEFAULT_HZ, m), residual_9k=strip_residual(TOFIQUE_BOUND_HZ, m))
        for name, m in MATERIALS.items()}
 
 
@@ -111,7 +123,8 @@ def mode_terms(fe, n, f_n, finger):
     u = np.array([0.5 * qe @ ke @ qe for qe, ke in zip(q, fe["k"])])
     weights = u / u.sum()
     to_rate = DB_PER_NEPER * np.pi * f_n
-    ted = {name: float(weights @ ted_db_s(f_n, fe["t"], chi, a)) for name, (chi, a) in MATERIALS.items()}
+    ted = {name: float(weights @ ted_db_s(f_n, fe["t"], *m)) for name, m in MATERIALS.items()}
+    ted_review = {name: float(weights @ ted_db_s(f_n, fe["t"], *m)) for name, m in REVIEW_MATERIALS.items()}
     steel = {name: to_rate * ETA[name]["default"] for name in MATERIALS}
     pair = {name: ted[name] + steel[name] for name in MATERIALS}
     m0 = fe["h0"] * (fe["k"][0] @ q[0])[1]          # rotation DOF is rotation x h0, so its force is moment / h0
@@ -131,6 +144,7 @@ def mode_terms(fe, n, f_n, finger):
     return dict(f=f_n, ted=ted, steel=steel, pair=pair, pair_lo=min(pair.values()), pair_hi=max(pair.values()),
                 steel_9k_bound=to_rate * ETA["centre"]["bound"],
                 steel_bracket=[to_rate * eta for eta in ETA_BRACKET],
+                ted_review=ted_review, steel_review=[to_rate * eta for eta in REVIEW_ETA_SPAN],
                 air=float(air_db_s(f_n, t_eff)), air_top=float(air_db_s(f_n, t_bare)), t_eff_mm=t_eff * 1e3,
                 t_bare_mm=t_bare * 1e3, G=g, S=g * fe["xe"][-1] / ei0,
                 lump=float(weights[fe["soldered"]].sum()), base=float(weights[fe["t"] > BASE_T_M].sum()),
@@ -173,12 +187,13 @@ def review_table(rows):
     by = {r["midi"]: r for r in rows}
     for midi in keys:
         r, m = by[midi], by[midi]["modes"][0]
-        ted = [m["ted"][f"k{K_BRACKET_W_MK[0]:g}"], m["ted"]["centre"], m["ted"][f"k{K_BRACKET_W_MK[1]:g}"]]
+        ted = [m["ted_review"][f"k{REVIEW_K_W_MK[0]:g}"], m["ted_review"]["centre"],
+               m["ted_review"][f"k{REVIEW_K_W_MK[1]:g}"]]
         lw = r["law"]
         print(f"{midi:3d} {r['f']:7.1f} {r['L_mm']:5.1f} | {lw:5.1f} {lw / (DB_PER_NEPER * np.pi * r['f']):.2e} | "
               f"{ted[0]:4.2f}/{ted[1]:4.2f}/{ted[2]:4.2f}  {m['base']:.2f} {m['lump']:.4f} | "
               f"{m['air']:4.2f} {m['t_eff_mm']:5.2f} | {m['rad']:.1e} {m['elec']:.1e} {m['m_eff_g']:6.3f} | "
-              f"{m['steel_bracket'][0]:5.2f}-{m['steel_bracket'][1]:5.2f} | {m['G']:.3e} {m['S']:5.2f}")
+              f"{m['steel_review'][0]:5.2f}-{m['steel_review'][1]:5.2f} | {m['G']:.3e} {m['S']:5.2f}")
 
 
 def main():
