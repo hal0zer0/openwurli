@@ -4427,8 +4427,9 @@ registered before any new solve).**
   - The unit's mode-2 line falls against H1 at every note, by 13-46 dB from the onset window to
     the late one.
   - Under the shipped law the model's line holds or rises against H1 (+0.1 to +12.6 dB). The
-    shipped low corner is therefore refuted as a description of the real reed, which was what 10b's
-    one-sided test could not see.
+    shipped low corner is therefore contradicted as a description of the real reed, by a set admitted
+    only as corroboration (correction of 2026-12-20, below), which was what 10b's one-sided test could
+    not see.
   - **Post hoc reading (not registered; for the follow-up only):**
     - *B3 and C4.* Under the shipped law the model's mode-2 line RISES 10-13 dB in absolute level,
       with H1 flat, as the unit's H1 is. The unit's line falls 14-16 dB.
@@ -4577,12 +4578,13 @@ unchanged.**
   - Under the standing policy, model defaults are ruled on the evidence, and when a change ships is
     the maintainer's call.
   - So the law goes through the step-6 ear gate like any change. If the old law is kept by ear, the
-    record will say a refuted law was shipped by preference. It is not a tie.
+    record will say a contradicted law was shipped by preference. It is not a tie.
 - **1. The registered results, as they stand.** Study M: no candidate supported; constant Q
   consistent at 2 of 12 notes (C5, F5). Study M3: no candidate supported; constant Q consistent at
   2 of 12 (C5, F5).
 - **2. The basis, each part with its status:**
-  - **Refuted (registered data):** the rate at the fundamental's (the old law). Consistent at 0 of
+  - **Contradicted by a set admitted only as corroboration (registered data):** the rate at the
+    fundamental's (the old law). Consistent at 0 of
     12, and its line moves the wrong way at all 12: it holds or rises by +0.1 to +12.6 dB, where
     the recording falls by 13-46 dB.
   - **The test's power (post hoc finding):** the registered ±6 dB test could support no smooth law,
@@ -4652,9 +4654,17 @@ unchanged.**
   - Constant Q's error in the middle (+13.9 to +46.3 dB in the table above) is confounded at every
     middle note by the model's own transduction: at its swing the mode-2 line cancels in the fold.
     The middle's row should read "unknown (model transduction)".
-  - The old law's refutation rests on the five treble notes, where transduction is at most 0.7 dB
+  - The old law's contradiction rests on the five treble notes, where transduction is at most 0.7 dB
     and the model's line holds or rises while the unit's falls 18-34 dB. It does not rest on 12 of
     12. The decision stands on the treble and on the sourced shape among modes 2-7.
+- **Correction to this record (2026-12-20, methods reviewer).**
+  - The reference set behind studies M and M3 is admitted only as corroboration: its files are
+    truncated and looped, and the maintainer ruled it never a level, decay or "sound like this"
+    reference.
+  - So it can contradict a law but not refute one. Where this record said the old law was
+    "refuted", it now says "contradicted by a set admitted only as corroboration".
+  - Constant Q stays. It stands on its physics: the shape among modes 2-7 from Photiadis & Judge,
+    and the held per-mode sources.
 - **No fresh central-tendency test on these data.** The medians are already printed, so any bound
   chosen now would be chosen knowing which law it admits. Such a test is registered only for a new
   data set: another instrument's set, or the technician's ring-down. Its design should:
