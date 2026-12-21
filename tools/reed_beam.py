@@ -68,8 +68,11 @@ def _mesh(L, stations):
     return np.concatenate([seg[0]] + [s[1:] for s in seg[1:]])
 
 
-def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm, full=False):
+def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm, full=False, lateral=False):
     """(omega [nm] rad/s, node x m, mass-normalised displacement shapes [nodes, nm]); load kg over the last lump m.
+
+    lateral=True bends the reed in its own plane (side to side) instead: EI = E t w^3 / 12, the solder's stretch as
+    stiff as flapwise, the same mass and a rigid clamp (the clamp's in-plane compliance is not modelled).
 
     full=True returns a dict instead, for loss budgets (tools/reed_loss_budget.py): the same omega and nodes; V, the
     full mass-normalised vectors with the root's two zeros, every node as (displacement, rotation x h0); and per
@@ -90,7 +93,7 @@ def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm, full=False):
     elements = []
     for e in range(ne):
         w, t = w_at(xm[e]), t_at(xm[e])
-        ei = E * w * t ** 3 / 12.0 * (stiffness if soldered[e] else 1.0)
+        ei = (E * t * w ** 3 / 12.0 if lateral else E * w * t ** 3 / 12.0) * (stiffness if soldered[e] else 1.0)
         rho_a = RHO * w * t + (load / l_lump if soldered[e] else 0.0)
         kb, mb = _K / hs[e] ** 3, _M * hs[e] / 420.0
         if hs[e] != h0:
@@ -116,14 +119,21 @@ def modes(L, w_at, t_at, load, lump, stiffness, breaks, nm, full=False):
     return om, xe, np.vstack([np.zeros(nm), V[:, ::-1][0::2, :]]) * om
 
 
+def beam_args(midi, e):
+    """modes()'s geometry for one note (e: its entry in instrument.json): L, w_at, t_at, load, lump, stiffness, breaks."""
+    L = e["free_mm"] * MM
+    breaks = () if "uniform_in" in e["thickness"] else (e["thickness"]["step_mm"] * MM,)
+    return (L, width_at(width(midi), e["neck"], L), thickness_at(e["thickness"], L), e["solder_kg"],
+            e["solder_mm"] * MM, e["solder_stiffness"], breaks)
+
+
 def reed(midi, e, nm, full=False):
     """One note's reed: pitch f Hz; modes om scaled so that mode 1 sits at f; shapes; their mean over the pickup's
     finger region (ph_pick) and at the tip (ph_tip). e: the note's entry in instrument.json. full=True adds `fe`,
     modes()'s full form (its omega unscaled)."""
-    L = e["free_mm"] * MM
-    breaks = () if "uniform_in" in e["thickness"] else (e["thickness"]["step_mm"] * MM,)
-    fe = modes(L, width_at(width(midi), e["neck"], L), thickness_at(e["thickness"], L), e["solder_kg"],
-               e["solder_mm"] * MM, e["solder_stiffness"], breaks, nm, full=full)
+    args = beam_args(midi, e)
+    L = args[0]
+    fe = modes(*args, nm, full=full)
     om, xe, phi = (fe["om"], fe["xe"], fe["V"][0::2]) if full else fe
     f = pitch(midi)
     xx = np.linspace(L - FINGER_REGION_MM[0] * MM, L - FINGER_REGION_MM[1] * MM, FINGER_REGION_PTS)
