@@ -90,6 +90,10 @@ with the bent-up fingers. Same procedure and rule; seed 123 again.
 - With corrections on against off (preamp output, nine notes at velocities 50,
   80 and 112) the difference is 39 to 79 dB below the note (the 2026-12-19
   weights: 39 to 78). Off, the default, renders are bit-identical.
+- Release retrain for 0.10.0 (2026-12-21): training on the shipped data
+  reproduced these weights byte for byte, stages 1-5 reproduced every file,
+  and the four seeds gave the same losses, so seed 123 ships unchanged (the
+  same three targets outside the clamp).
 
 2026-12-19: hidden 16, 507 parameters, seed 123,
 by the same procedure and rule as before (below), on renders of the integrated

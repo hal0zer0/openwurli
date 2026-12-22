@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.0] "ItGetsWurlier" - 2026-12-21
 
 The biggest change to the instrument since 0.9.0's pickup. The felt hammer's
 strike is now computed from physics at every note-on, the reeds are rebuilt
@@ -23,10 +23,11 @@ What you will hear against 0.9.1 (each at its default settings, tremolo off):
   9 dB against C4, most at a soft touch.
 - **More second harmonic in the bass and middle.** At a soft touch it sits
   about 10 dB higher against the fundamental from E2 to A4.
+- **Firm notes from C5 to A5 stand out more** against C4 (up to 6.5 dB at
+  E5).
 - **Notes ring differently.** Firm notes from A3 to C5 ring on longer (1 to
   3.5 dB more left after two seconds); soft bass notes fade about 2 dB more by
   then.
-  From C5 to A5, firm notes stand out more against C4 (up to 6.5 dB at E5).
 - **The top octave is very quiet at a soft touch.** See Known issues.
 
 ### Changed — the sound
@@ -236,8 +237,11 @@ law. If you port or embed `openwurli-dsp`:
   are, with the same result.
 - **`mlp_weights.rs` is retrained** for every release.
 - **To check a port sample for sample against this release,** render with
-  `preamp-bench render ... --no-mlp` (or `--no-preamp --no-poweramp
-  --speaker 0` for the voice alone).
+  `preamp-bench render-midi --midi FILE`, which runs the plugin's own engine
+  (learned corrections off, as shipped), or `preamp-bench render ... --no-mlp
+  --no-preamp --no-poweramp --speaker 0` for the voice alone. `render`'s full
+  chain is a bench chain, not the engine's: its default LDR leaves the preamp
+  8 dB below the plugin's.
 
 ## [0.9.1] "RestlessHeart" - 2026-11-06
 
@@ -1715,7 +1719,8 @@ derivation, real-instrument DC measurements) before any code moved.
   (Linux, macOS x64/arm64/universal, Windows)
 - GPL-3.0 license
 
-[Unreleased]: https://github.com/hal0zer0/openwurli/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/hal0zer0/openwurli/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/hal0zer0/openwurli/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/hal0zer0/openwurli/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/hal0zer0/openwurli/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/hal0zer0/openwurli/compare/v0.7.0...v0.8.0
