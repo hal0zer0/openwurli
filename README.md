@@ -21,6 +21,7 @@ OpenWurli is GPL-3.0, and other people have built on it. These are independent p
 | [Dōri](https://github.com/triadwoozie/douri) | Linux, Windows | A Rust DAW, in alpha. Its Electric Piano is a port of OpenWurli's reed, hammer and pickup, with its own preamp, tremolo and speaker. |
 | [Reed](https://ograndebe.github.io/fm1-reed/) by ograndebe ([source](https://github.com/ograndebe/fm1-reed)) | Web browser; M-VAVE FM-1 firmware in alpha | A fixed-point C port of OpenWurli, with no floating point. The browser version is playable; the firmware isn't validated on hardware yet. |
 | [Wurlie](https://github.com/ossia/score-addon-emulation) for ossia score | ossia score (build from source) | One of seven instruments in an emulation add-on. It uses OpenWurli's engine by way of Retromulator's C++ port. |
+| [DEViLBOX](https://devilbox.uprough.net/) by spotUP ([source](https://github.com/spotUP/DEViLBOX)) | Web browser | A tracker, producer and DJ app. Its OpenWurli synth is Retromulator's C++ port of OpenWurli's engine, compiled to WebAssembly. |
 
 **Built something on OpenWurli?** [Open an issue](https://github.com/hal0zer0/openwurli/issues) with a link and we'll add it to this list.
 
