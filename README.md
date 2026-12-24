@@ -2,7 +2,7 @@
 
 An *obsessively* physically-modeled Wurlitzer 200A electric piano plugin for CLAP and VST3 hosts. NOT IN ANY WAY OFFICIAL OR AFFILIATED WITH ANYONE.
 
-[![OpenWurli Demo](https://img.youtube.com/vi/2ELaBTO087I/maxresdefault.jpg)](https://youtu.be/2ELaBTO087I)
+[![OpenWurli Demo v0.10.0](https://img.youtube.com/vi/zWR6Zi_XHVk/maxresdefault.jpg)](https://youtu.be/zWR6Zi_XHVk)
 
 ### Downstream projects
 
